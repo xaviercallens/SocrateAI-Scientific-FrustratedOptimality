@@ -64,3 +64,9 @@ Leur équation de dominance est exactement notre borne F2 (13,41107) mais n'est 
 indépendance des exposants sur ℚ : faux pour Leech. Ne pas écrire « sup Re ρ = 13,41 ». Dans la simulation de la loi
 limite, la bissection plafonnée à σ = 6 tronque les quantiles ≥ 90 % (sortie `poisson_sigma_output.txt`) :
 ne citer que les quantiles ≤ 75 %.
+
+## LL-11 (14 déc. 2026) — F6x : un minimum numérique n'est pas une borne
+Sur le tore de Kronecker, le minimum trouvé vaut ~1e-15 pour σ ≤ 12,9 (les 400 premiers termes s'annulent à la précision machine)
+et dépasse le reste R_N dès σ = 13,0. L'échec d'un optimiseur local au-dessus de 13,0 ne prouve pas l'absence d'annulation ;
+ne citer que « estimation heuristique σ_K ∈ ]12,9 ; 13,0[, Tier C ». Les bornes certifiées restent [12,696 ; 13,412].
+Procédure : un `tee` vers fichier, pas `| tail` (tampon), pour lire les lignes partielles d'un calcul de 55 min.
