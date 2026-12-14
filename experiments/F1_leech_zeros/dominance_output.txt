@@ -1,0 +1,5 @@
+sigma = 13  g = 13.4475 (ne domine pas)
+sigma = 14  g = -4.69395 (domine)
+sigma = 16  g = -2.46138 (domine)
+sigma = 20  g = -0.18222 (domine)
+sigma* = 13.4110697057

@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | F1 | Zéros de la zêta de Leech avec Re s > 12 | B | **FAIT** — 3 zéros certifiés (voir `experiments/F1_leech_zeros`) | 0 |
 | F1-bis | Étendre la recherche à t ≤ 200 et estimer sup Re ρ | B | certificat Arb pour chaque zéro trouvé | 2 |
-| F1-rev | Revue de littérature : ce résultat est-il déjà connu ? | L | liste des articles post-2007 lus, verdict | 1 |
+| F1-rev | Revue de littérature : ce résultat est-il déjà connu ? | L | liste des articles post-2007 lus, verdict | 1 — revue partielle faite, voir `literature/F1_revue.md` ; verdict humain en attente |
 | D5 | Fermer `D5_riesz_zeros_on_one_line` | A (cond. RH+GRH) | `lake build` vert | 2 |
 | D6 | Fermer `D6_e8_zeros_on_two_lines` | A (cond. RH) | idem | 2 |
 | S1 | `rA2_eq_six_sum_divisors` (Dirichlet sur ℤ[ω]) | A | idem ; contrôle `decide` n ≤ 50 | 6 |

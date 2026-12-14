@@ -26,9 +26,9 @@ arithmétique d'intervalles (bibliothèque Arb, principe de l'argument) :
 Par contraste, les zêtas de A2 et E8 sont des produits eulériens et n'ont pas de zéro dans
 ce demi-plan (fait élémentaire). Ce contraste nous paraît intéressant ; il reste modeste :
 
-- nous n'avons **pas encore vérifié** que ce résultat est nouveau (revue de littérature à faire) ;
+- une revue de littérature partielle n'a trouvé aucun article sur ces zéros (un survey de 2007 dit n'en rien savoir), mais elle n'a pas utilisé zbMATH ni MathSciNet : voir `literature/F1_revue.md`. La nouveauté reste à confirmer ;
 - le phénomène est attendu pour une série de Dirichlet qui n'est pas un produit eulérien ;
-- la recherche n'a couvert que 12,1 ≤ Re s ≤ 16,1 et 0 < Im s ≤ 60.
+- la recherche n'a couvert que 12,1 ≤ Re s ≤ 16,1 et 0 < Im s ≤ 60. Un argument élémentaire de dominance du premier terme (calcul numérique, non certifié, `dominance.py`) donne Re ρ ≤ 13,411 pour tout zéro.
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
 Brouillon de l'article : `paper/frustrated_optimality.pdf`.
