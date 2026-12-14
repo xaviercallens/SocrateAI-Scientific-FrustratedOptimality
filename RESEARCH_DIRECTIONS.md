@@ -46,7 +46,11 @@
 
 ## 6. Pistes ouvertes à F1
 
-- Étendre la recherche (t ≤ 200), estimer sup Re ρ.
+- Étendre la recherche (t ≤ 200) : **fait**, 14 zéros certifiés (`certificate_ext.json`), Re ρ entre 12,0146 et 12,459 ; pas de conclusion sur sup Re ρ.
+- Borne supérieure numérique Re ρ ≤ 13,411 (dominance du terme n = 2, `dominance.py`), à certifier.
+
+### Verdict F1-rev (partiel, 14 déc. 2026 ; détails : `literature/F1_revue.md`)
+**Partiel.** Existence de zéros dans Re s > 12 : attendue (Davenport–Heilbronn, Bohr ; Strömbergsson–Södergren pour presque tout réseau, arXiv:1305.1333). Aucun article trouvé sur le Leech ; Steuding 2007 écrit que rien de précis n'est connu. Valeurs explicites et certificat : non trouvés. Sans zbMATH/MathSciNet : à confirmer.
 - Formaliser en Lean le corollaire de Bohr (infinité de zéros) à partir d'un zéro.
 - Lien avec Strömbergsson–Södergren (sup des parties réelles pour un réseau aléatoire) :
   Leech se comporte-t-il comme un réseau générique ?

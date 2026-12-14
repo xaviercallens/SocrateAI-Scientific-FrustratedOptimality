@@ -29,3 +29,20 @@ brouillon revendiquait U2. Relecture avant publication : la preuve pour A2 est u
 prépublication d'OpenAI, et l'unicité périodique est déjà dans Faulhuber–Petersen
 (arXiv:2611.06278). Textes corrigés. Règle : chercher l'antériorité avant d'écrire
 « prouvé ici ».
+
+## LL-6 (14 déc. 2026) — énoncés Lean : ce qui a dû changer pour typer
+Première compilation de `D5D6Uniqueness.lean` (Mathlib `85e3a25e00`, Lean v4.34.0-rc2). Quatre changements, aucun
+n'altère un énoncé D5 ou D6 :
+1. `rA2` marquée `noncomputable` (dépend d'une instance non calculable de `ℤ`).
+2. Commentaire de documentation `/-- -/` devant `variable` : interdit, remplacé par `/- -/`.
+3. **À valider par Xav (changement de sens apparent).** `hχ : χ ≠ 1` n'apparaissait dans aucun énoncé : S1 et S2 étaient donc
+   énoncés pour tout caractère modulo 3, y compris le trivial, pour lequel S1 est faux (Σ_{d∣n} 1 = nombre de diviseurs).
+   Ajout de `include hχ in` devant S1 et S2 seulement. D5 n'a pas besoin de `hχ` et n'est pas modifié.
+4. `lean-toolchain` aligné sur `v4.34.0-rc2` ; commit Mathlib épinglé dans `lakefile.lean`.
+Règle : un énoncé jamais typé peut être faux ; compiler avant de figer.
+
+## LL-7 (14 déc. 2026) — F1-bis : recherche étendue et fenêtre justifiée
+`scan.py` (forme complétée) est inutilisable pour t grand : perte d'environ 0,68·t chiffres (LL-2). `scan_ext.py`
+évalue Z directement avec Arb (N = 500). Fenêtre 12,1 ≤ σ ≤ 13,5, restreinte par la borne de dominance
+(numérique, non certifiée) σ* ≈ 13,411. 14 zéros trouvés pour 0 < Im s ≤ 200, tous certifiés par `certify_ext.py`
+(carrés de demi-côté 0,01, enroulement 1). **Aucune conclusion sur sup Re ρ** : la grille peut manquer des zéros.
