@@ -1,0 +1,269 @@
+% Guide illustré « Kal-Vénus » — XeLaTeX : xelatex guide_kal_venus.tex (deux passes)
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyvrb,microtype}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\pgfplotsset{compat=1.17}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\definecolor{simple}{RGB}{235,245,255}\definecolor{analog}{RGB}{255,246,225}
+\definecolor{leanc}{RGB}{238,248,238}\definecolor{warnc}{RGB}{253,236,234}
+\newtcolorbox{simple}{colback=simple,colframe=blue!40!black,boxrule=0.5pt,arc=2pt,title={En mots simples},fonttitle=\bfseries\small,breakable}
+\newtcolorbox{analogie}{colback=analog,colframe=orange!60!black,boxrule=0.5pt,arc=2pt,title={Analogie},fonttitle=\bfseries\small,breakable}
+\newtcolorbox{leanbox}{colback=leanc,colframe=green!40!black,boxrule=0.5pt,arc=2pt,title={Lean 4},fonttitle=\bfseries\small,breakable}
+\newtcolorbox{attention}{colback=warnc,colframe=red!50!black,boxrule=0.5pt,arc=2pt,title={Attention},fonttitle=\bfseries\small,breakable}
+\newtheorem{theoreme}{Théorème}\newtheorem{lemme}{Lemme}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+
+\title{\textbf{Kal-Vénus}\\[0.2em]\large Écouter les « notes silencieuses » du réseau de Leech\\[0.2em]\normalsize Guide illustré : mots simples, schémas, mathématiques et Lean~4}
+\author{SocrateAI Lab --- carnet de recherche, préparé avec Claude (Anthropic)\\
+\small \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}}
+\date{14 décembre 2026}
+
+\begin{document}\maketitle
+
+\begin{attention}
+Ce document est un \textbf{carnet de travail}, pas un article validé. Il n'a été relu par aucun relecteur extérieur. La nouveauté du résultat n'est pas confirmée (revue de littérature partielle). Les dépendances à l'hypothèse de Riemann (RH, GRH) viennent d'une preuve annoncée en novembre 2026 et \textbf{contestée}. Rien de ce qui suit n'est marqué « Tier A » ou « Tier B » de façon définitive : ce sont des propositions en attente de relecture.
+\end{attention}
+
+\section{L'essentiel}
+\begin{simple}
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item Un \emph{réseau} est une grille régulière de points, comme des oranges bien rangées. Le réseau de Leech vit en 24 dimensions et c'est le meilleur empilement connu dans cette dimension.
+\item À chaque réseau on associe une « fonction musicale » (sa fonction zêta d'Epstein). Elle s'écoute facilement dans une zone calme du plan complexe, la zone $\operatorname{Re} s>12$ pour Leech.
+\item Pour deux de nos trois réseaux célèbres (A$_2$ et E$_8$), cette fonction ne tombe \emph{jamais} à zéro dans la zone calme. Pour Leech, elle y tombe : nous avons trouvé \textbf{14 « notes silencieuses »} (des zéros) et nous avons \textbf{prouvé par calcul rigoureux} que chacune est unique dans son carré.
+\item Un argument simple montre qu'au-delà de $\operatorname{Re} s\approx 13{,}41$ il n'y en a plus ; la borne $\operatorname{Re} s\ge 13{,}412$ est \textbf{certifiée par Arb}.
+\item Le vérificateur Lean~4 a, lui, validé deux autres énoncés (D5, D6), \emph{sous hypothèse} RH/GRH. Il n'a \textbf{pas} validé les zéros de Leech.
+\end{itemize}
+\end{simple}
+
+\section{Les trois personnages}
+\begin{analogie}
+Imaginez des oranges sur un étal. En 2D, le rangement en nid d'abeille (le réseau \textbf{A$_2$}) est le plus serré. En 8 et en 24 dimensions, les rangements les plus serrés sont \textbf{E$_8$} et \textbf{Leech}. On dit qu'un rangement est \emph{universellement optimal} s'il reste le meilleur quelle que soit la règle de jeu (la façon de mesurer l'énergie entre deux oranges). C'est démontré pour E$_8$ et Leech (Cohn, Kumar, Miller, Radchenko, Viazovska, 2022). Pour A$_2$, c'était une conjecture ; \emph{OpenAI en a annoncé une preuve en 2026, que nous n'avons pas vérifiée}.
+\end{analogie}
+Notre question de départ : ces trois rangements « sans frustration » (un seul gagnant pour toutes les règles) sont-ils aussi sans frustration \emph{arithmétique} ? La réponse partielle de ce carnet : \textbf{non, pas pour Leech}.
+
+\section{La fonction zêta d'un réseau : un inventaire sonore}
+\begin{analogie}
+Placez-vous à l'origine du réseau et comptez les points voisins par distance. À chaque point à distance $r$, associez une note de volume $r^{-2s}$ ; la zêta est la somme de toutes les notes. Pour Leech il y a $196\,560$ points les plus proches, puis $16\,773\,120$ à la distance suivante, etc. Dans la « zone calme » ($\operatorname{Re} s>12$, où le volume total est fini), on entend un son bien défini. Un \emph{zéro} est une note de l'espace complexe où toutes les contributions s'annulent exactement : un silence.
+\end{analogie}
+\textbf{Mathématiquement.} Pour un réseau $L\subset\R^d$, $\zeta_L(s)=\sum_{x\in L\setminus\{0\}}\abs{x}^{-2s}$, absolument convergente pour $\operatorname{Re} s>d/2$. Pour le réseau de Leech $\Lambda$ ($d=24$), avec $a(n)=\tfrac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr)$,
+\[
+Z(s)=\sum_{n\ge 2}a(n)\,n^{-s}=\tfrac{65520}{691}\Bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\Bigr)=2^{s}\zeta_\Lambda(s),
+\]
+avec $a(2)=196\,560$ et $a(3)=16\,773\,120$.
+$Z$ et $\zeta_\Lambda$ ont les mêmes zéros. Ici $\tau$ est la fonction de Ramanujan et $\Delta$ la forme modulaire de poids 12.
+
+\section{Un instrument ou deux orchestres}
+\begin{analogie}
+\textbf{E$_8$} : sa fonction est $240\,\zeta(s)\zeta(s-3)$, un produit de deux « instruments » dont chacun a des harmoniques bien rangées (un produit eulérien) : dans la zone calme, il ne se tait jamais. \textbf{A$_2$} : même chose. \textbf{Leech} : sa fonction est une \emph{différence} de deux sons, $\zeta(s)\zeta(s-11)$ moins $L(\Delta,s)$. Deux orchestres joués l'un contre l'autre peuvent s'annuler à certains moments précis : c'est l'origine des silences.
+\end{analogie}
+\textbf{Mathématiquement} (Tier ``élémentaire''). Si $F(s)=\prod_p(\ldots)$ est un produit eulérien convergent, il ne s'annule pas là où il converge. Donc $\zeta_{E_8}\neq 0$ pour $\operatorname{Re} s>4$ et $\zeta_{A_2}\neq 0$ pour $\operatorname{Re} s>1$. Pour une combinaison de deux produits, rien n'empêche un zéro : c'est le cadre de Davenport--Heilbronn (1936) pour les formes binaires.
+
+\section{Où sont les silences ?}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\textwidth,height=9.2cm,xmin=11.7,xmax=13.9,ymin=0,ymax=208,
+  xlabel={partie réelle $\operatorname{Re} s$},ylabel={partie imaginaire $\operatorname{Im} s$},
+  grid=major,grid style={gray!20},tick label style={font=\small},label style={font=\small},clip=false]
+\fill[red!12] (axis cs:13.411,0) rectangle (axis cs:13.9,208);
+\draw[thick,blue!60!black] (axis cs:12,0)--(axis cs:12,208);
+\draw[thick,red!60!black,dashed] (axis cs:13.411,0)--(axis cs:13.411,208);
+\addplot[only marks,mark=*,mark size=2.2pt,orange!85!black] table[col sep=comma,x=re,y=im]{data_zeros.csv};
+\node[anchor=north west,font=\scriptsize,align=left,blue!60!black] at (axis cs:11.72,205) {série\\divergente};
+\node[anchor=north,font=\scriptsize,align=center,blue!60!black] at (axis cs:12.0,-18) {bord $\operatorname{Re} s=12$};
+\node[anchor=north,font=\scriptsize,align=center,red!60!black] at (axis cs:13.411,-18) {$13{,}411$};
+\node[font=\scriptsize,align=center,red!60!black,text width=2.1cm] at (axis cs:13.66,110) {aucun zéro (certifié dès $13{,}412$)};
+\node[font=\scriptsize,align=left,orange!70!black,anchor=west] at (axis cs:12.52,60) {14 zéros\\certifiés};
+\end{axis}
+\end{tikzpicture}
+\caption{Les 14 zéros certifiés ($0<\operatorname{Im} s\le 200$). Ils se tiennent tous près du bord, entre $\operatorname{Re} s=12{,}0146$ et $12{,}459$. La bande rose est la zone où le premier terme domine (section~\ref{sec:dom}). \emph{Absence d'autres zéros dans la fenêtre non affirmée.}}
+\end{figure}
+
+\section{Pourquoi pas au-delà de 13,41 ? Le jeu des flèches}\label{sec:dom}
+\begin{analogie}
+Chaque terme $a(n)n^{-s}$ de la somme est une \emph{flèche} dans le plan : sa longueur est $a(n)n^{-\sigma}$ et elle tourne quand on monte dans l'axe imaginaire. $Z(s)$ est le bout de la chaîne de flèches mises bout à bout. Un zéro, c'est une chaîne qui \emph{revient exactement à son point de départ}. Si la première flèche est plus longue que \emph{toutes les autres réunies}, la chaîne ne peut jamais se refermer.
+\end{analogie}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\begin{scope}
+\draw[->,very thick,blue!60!black] (0,0)--(4.2,0) node[midway,below] {$n=2$ (longue)};
+\draw[dashed,gray] (4.2,0) circle (1.6);
+\draw[->,orange!80!black] (4.2,0)--(4.9,0.6);\draw[->,orange!80!black] (4.9,0.6)--(5.0,-0.3);
+\draw[->,orange!80!black] (5.0,-0.3)--(4.5,-0.9);\draw[->,orange!80!black] (4.5,-0.9)--(4.7,-0.4);
+\fill (0,0) circle (2pt) node[left] {départ};
+\node[font=\scriptsize,align=center] at (3.2,-2.2) {$\operatorname{Re} s>13{,}41$ : la somme des autres\\reste dans le disque, qui\\ne contient pas le départ.\\Pas de zéro.};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\draw[->,very thick,blue!60!black] (0,0)--(2.4,0.7);
+\draw[->,orange!80!black] (2.4,0.7)--(3.1,-0.5);\draw[->,orange!80!black] (3.1,-0.5)--(1.7,-1.6);
+\draw[->,orange!80!black] (1.7,-1.6)--(0.5,-1.0);\draw[->,orange!80!black] (0.5,-1.0)--(0,0);
+\fill (0,0) circle (2pt) node[above left] {départ $=$ arrivée};
+\node[font=\scriptsize,align=center] at (1.6,-2.9) {$12<\operatorname{Re} s<13{,}41$ : les flèches sont\\comparables, la chaîne peut\\se refermer. Zéro possible.};
+\end{scope}
+\end{tikzpicture}
+\caption{Schéma (pas à l'échelle) : la chaîne de flèches $\sum a(n)n^{-s}$.}
+\end{figure}
+\textbf{Mathématiquement.} Comme $a(n)=r_\Lambda(n)\ge0$ (c'est un nombre de points), pour $\sigma>12$ réel posons $R(\sigma)=\sum_{n\ge3}a(n)n^{-\sigma}$.
+\begin{lemme}[dominance, élémentaire]
+Si $R(\sigma)<a(2)2^{-\sigma}$, alors $\abs{Z(s)}\ge a(2)2^{-\sigma}-R(\sigma)>0$ pour tout $s$ de partie réelle $\sigma$. Le rapport $R(\sigma)2^{\sigma}/a(2)=\sum_{n\ge3}\frac{a(n)}{a(2)}(2/n)^{\sigma}$ est décroissant en $\sigma$, donc $Z$ n'a pas de zéro dans $\operatorname{Re} s>\sigma^\ast$, où $\sigma^\ast$ est l'unique solution de $R(\sigma)=a(2)2^{-\sigma}$.
+\end{lemme}
+Le script \texttt{dominance.py} donne $\sigma^\ast\approx 13{,}4110697$ (flottant). Le script \texttt{certify\_dominance.py} le certifie avec Arb : pour $\sigma_0=13{,}412$ la marge $a(2)2^{-\sigma_0}-R(\sigma_0)=0{,}016025\pm3\cdot10^{-7}$ est strictement positive, donc \textbf{$Z$ n'a aucun zéro dans $\operatorname{Re} s\ge13{,}412$} (Tier B proposé ; relecture en attente). L'argument de monotonie est celui du lemme : $(2/n)^\sigma\le(2/n)^{\sigma_0}$ pour $n\ge3$.
+
+\section{Comment être sûr d'un zéro : le fil et le piquet}
+\begin{analogie}
+Tenez un fil attaché à un piquet (l'origine) et promenez-vous le long d'un petit enclos carré du plan $s$. À chaque pas, le fil est tendu vers la valeur $Z(s)$. Si, en revenant au point de départ, le fil a fait \textbf{un tour complet} autour du piquet, alors il y a \textbf{exactement un zéro} dans l'enclos. C'est le \emph{principe de l'argument}.
+\end{analogie}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) rectangle (3,3); \fill[orange!85!black] (1.4,1.6) circle (2.5pt) node[above right,font=\scriptsize] {un zéro};
+\foreach \p in {(0.5,0)}{} \draw[->,thick,blue!60!black] (0,0)--(1.7,0); \draw[->,thick,blue!60!black] (3,0)--(3,1.7);
+\draw[->,thick,blue!60!black] (3,3)--(1.3,3); \draw[->,thick,blue!60!black] (0,3)--(0,1.3);
+\node[font=\small] at (1.5,-0.5) {plan $s$ : carré de demi-côté $0{,}01$};
+\draw[->,thick] (3.7,1.5)--(5.0,1.5) node[midway,above,font=\scriptsize] {$s\mapsto Z(s)$};
+\begin{scope}[xshift=7.4cm,yshift=1.5cm]
+\fill (0,0) circle (2.5pt) node[below left,font=\scriptsize] {piquet $0$};
+\draw[thick,blue!60!black,->] (1.6,0) arc (0:340:1.6);
+\node[font=\small] at (0,2.2) {valeur de $Z$ le long du bord};
+\end{scope}
+\node[font=\small,align=center] at (5.2,-1.6) {tours du fil $=$ nombre de zéros dedans\\ici : $1{,}000000000\pm3\cdot10^{-11}$};
+\end{tikzpicture}
+\caption{Principe de l'argument : un tour complet $\Rightarrow$ un seul zéro.}
+\end{figure}
+\begin{simple}
+Le calcul n'est pas fait « au flair » : l'ordinateur manipule des \emph{boules} (une valeur et une marge d'erreur garantie, bibliothèque Arb). Si un seul morceau du bord laissait la possibilité que $Z$ s'annule, le programme refuse de conclure. Il a conclu pour les 14 carrés.
+\end{simple}
+\textbf{Mathématiquement.} Pour $\operatorname{Re} s>12$, $Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-\sum_{n\le N}\tau(n)n^{-s}-T_N(s)\bigr)$. Le reste est borné par Deligne ($\abs{\tau(n)}\le d(n)n^{11/2}$) et $d(n)\le2\sqrt n$ :
+\[
+\abs{T_N(s)}\le 2\sum_{n>N}n^{6-\sigma}\le\frac{2N^{7-\sigma}}{\sigma-7}\qquad(N=500).
+\]
+Chaque côté du carré est coupé en segments enveloppés par des boules $B$ ; si $Z(B)$ exclut $0$, la variation de l'argument sur le segment vaut l'argument principal de $Z(b)/Z(a)$.
+
+\begin{theoreme}[calculs F1 et F1-bis, relecture en attente]
+Chacun des 14 carrés fermés de demi-côté $0{,}01$ centrés aux points du tableau~\ref{tab:z} contient exactement un zéro de $\zeta_\Lambda$. En particulier $\zeta_\Lambda$ a des zéros avec $\operatorname{Re} s>12{,}0047$.
+\end{theoreme}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rr@{\qquad}rr@{}}\toprule
+$\operatorname{Re} s$ & $\operatorname{Im} s$ & $\operatorname{Re} s$ & $\operatorname{Im} s$\\\midrule
+12,384015 & 23,329960 & 12,078664 & 113,507607\\ 12,350433 & 38,414909 & 12,387241 & 132,540077\\
+12,222456 & 52,450430 & 12,459000 & 147,952319\\ 12,047291 & 57,113415 & 12,038607 & 160,905642\\
+12,015760 & 71,660159 & 12,021276 & 177,623635\\ 12,422646 & 85,856483 & 12,371142 & 194,045531\\
+12,059175 & 98,760381 & 12,014652 & 101,711899\\\bottomrule
+\end{tabular}
+\caption{Centres des 14 carrés certifiés (fichiers \texttt{certificate.json} et \texttt{certificate\_ext.json}, enroulement $1\pm1{,}4\cdot10^{-10}$ au pire).}\label{tab:z}
+\end{table}
+\textbf{Corollaire (esquissé, Bohr + Rouché).} Dans le demi-plan de convergence absolue, $t\mapsto Z(\sigma+it)$ est presque périodique ; un zéro stable se « recopie » donc par translations, ce qui donne une infinité de zéros avec $\operatorname{Re} s>12{,}36$. La preuve détaillée est dans le brouillon d'article, non relue.
+
+\section{La chaîne de travail}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[node distance=0.55cm,>=Stealth,
+  box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=4pt,minimum height=1.0cm,fill=white},
+  ok/.style={box,fill=green!8},wait/.style={box,fill=orange!12}]
+\node[box] (scan) {Scan\\Python 184\,s\\Rust 0,3\,s};
+\node[box,right=of scan] (new) {Newton\\30 chiffres};
+\node[ok,right=of new] (arb) {Certificat Arb\\28\,s\\(boules)};
+\node[wait,right=of arb] (rev) {Relecture\\2$^{\text{e}}$ agent\\ou humain};
+\node[wait,right=of rev] (zen) {Zenodo\\(brouillon)};
+\draw[->] (scan)--(new);\draw[->] (new)--(arb);\draw[->] (arb)--(rev);\draw[->] (rev)--(zen);
+\node[box,below=0.9cm of arb] (lean) {Énoncés Lean~4\\(D5, D6 prouvés ;\\S1, S2, U1 ouverts)};
+\draw[->,dashed] (lean)--(rev);
+\node[font=\scriptsize,gray,below=0.05cm of lean] {\emph{le certificat Arb n'est pas (encore) vérifié par Lean}};
+\end{tikzpicture}
+\caption{Du calcul à la publication. En vert : fait. En orange : en attente d'une personne ou d'un second agent.}
+\end{figure}
+Les scripts (Python, \texttt{python-flint} 0.9.0, \texttt{mpmath} 1.4.1) et le crate Rust \texttt{leech\_scan} (f64, non certifié, 14 zéros en $0{,}3$\,s, écart $4\cdot10^{-14}$ avec Python) sont dans le dépôt.
+
+\section{Lean 4 : l'arbitre qui ne croit personne}
+\begin{analogie}
+Lean est un notaire ultra-strict. On lui remet une preuve écrite ligne par ligne ; son \emph{noyau} (un tout petit programme que beaucoup de gens ont relu) revérifie chaque pas à partir des axiomes de base. Il n'accepte rien « sur parole » : s'il manque un pas, il refuse. Un \texttt{sorry} dans le texte veut dire « à faire plus tard » ; Lean le signale toujours.
+\end{analogie}
+\begin{simple}
+Ce que Lean a validé ici : « \emph{si} l'hypothèse de Riemann est vraie, \emph{alors} les zéros d'une certaine fonction (liée à A$_2$ ou E$_8$) sont sur des droites précises ». Lean n'a pas prouvé l'hypothèse de Riemann ; l'hypothèse est donnée en entrée. C'est comme valider une règle de calcul sans avoir la clé du coffre.
+\end{simple}
+\textbf{La définition pour E$_8$} (fonction zêta d'Epstein de E$_8$, $=240\,\zeta(s)\zeta(s-3)$) :
+\begin{leanbox}\scriptsize\VerbatimInput{lean_defs.txt}\end{leanbox}
+\textbf{L'énoncé et la preuve de D6} : sous RH, tout zéro de $240\zeta(s)\zeta(s-3)$ avec $0<\operatorname{Re} s<4$ et $s\neq1$ est sur $\operatorname{Re} s=\tfrac12$ ou $\tfrac72$.
+\begin{leanbox}\scriptsize\VerbatimInput{lean_D6.txt}\end{leanbox}
+\textbf{Lecture ligne à ligne.} \texttt{intro} : « soit $s$ vérifiant les hypothèses ». \texttt{mul\_eq\_zero} : un produit est nul seulement si un facteur est nul ; on traite les deux facteurs. \texttt{hRH s h ...} : on applique l'hypothèse RH à $s$ (cas $\zeta(s)=0$) ou à $s-3$ (cas $\zeta(s-3)=0$, d'où $\operatorname{Re} s-3=\tfrac12$). Les zéros « triviaux » ($-2,-4,\dots$) sont éliminés car $\operatorname{Re} s>0$ ; le cas $s=1$ est exclu dans l'énoncé (voir plus bas). \texttt{linarith} : « cette conséquence découle d'inégalités linéaires ».
+
+\textbf{D5} (A$_2$, énergie de Riesz, sous RH et GRH pour le caractère $\chi_{-3}$) : même principe, avec trois facteurs. Début de l'énoncé et de la preuve :
+\begin{leanbox}\scriptsize\VerbatimInput{lean_D5_head.txt}\end{leanbox}
+\textbf{Ce que le noyau garantit} (commande \texttt{\#print axioms}) :
+\begin{Verbatim}[fontsize=\scriptsize]
+D5_riesz_zeros_on_one_line : [propext, Classical.choice, Quot.sound]
+D6_e8_zeros_on_two_lines   : [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+Ces trois axiomes sont ceux de Mathlib : aucun axiome ajouté par nous. Le cas $s=1$ est un piège : en Mathlib, \texttt{riemannZeta 1} vaut une valeur conventionnelle finie, donc la formule vaudrait $0$ en $s=1$ alors que la vraie fonction y est finie et non nulle ; l'énoncé D6 l'exclut.
+
+\begin{attention}
+\textbf{Une erreur trouvée grâce à Lean.} L'hypothèse « le caractère $\chi$ est non trivial » n'était écrite dans \emph{aucun} énoncé de S1 et S2, donc ils étaient faux pour le caractère trivial. Nous l'avons ajoutée (journal \texttt{LL.md}, LL-6) : \textbf{c'est un changement de sens apparent que le propriétaire du projet doit valider.}
+\end{attention}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{3.6cm}p{3.0cm}p{6.4cm}@{}}\toprule
+Énoncé & État dans Lean & Remarque\\\midrule
+D5 (A$_2$, sous RH+GRH) & prouvé, noyau OK & conditionnel ; RH disputée\\
+D6 (E$_8$, sous RH) & prouvé, noyau OK & conditionnel\\
+S1 ($r_{A_2}(n)=6\sum_{d\mid n}\chi_{-3}(d)$) & \texttt{sorry} & \texttt{three\_pid} existe dans Mathlib ; reste à compter les éléments de norme $n$\\
+S2 (série de l'énergie de A$_2$) & \texttt{sorry} & dépend de S1\\
+U1 (Montgomery 1988) & \texttt{sorry} & long\\
+Zéros de Leech & \emph{hors Lean} & prouvés seulement par Arb ; Lean demanderait une arithmétique d'intervalles vérifiée\\\bottomrule
+\end{tabular}
+\caption{Qui valide quoi.}
+\end{table}
+
+\section{Où en est-on par rapport à la littérature ?}
+Revue \textbf{partielle} (web, arXiv ; pas de zbMATH ni MathSciNet ; aucun article lu en entier). Le survey de Steuding (2007) écrit que « rien de précis n'est connu » sur les zéros de cette fonction. L'existence de zéros dans $\operatorname{Re} s>n/2$ est attendue (Davenport--Heilbronn ; Strömbergsson--Södergren, \emph{pour presque tout réseau}, arXiv:1305.1333). Nous n'avons trouvé ni valeurs explicites ni certificat pour Leech. L'unicité de A$_2$ (notre ancien énoncé U2) a déjà été publiée par Faulhuber et Petersen (arXiv:2611.06278) : nous ne la revendiquons pas.
+
+\section{Établi, non établi, disputé}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{5.3cm}p{9.0cm}@{}}\toprule
+\textbf{Établi (relecture en attente)} & 14 zéros de $\zeta_\Lambda$ avec $\operatorname{Re} s>12$, chacun unique dans son carré (Arb) ; D5, D6 prouvés dans Lean sous RH/GRH.\\
+\textbf{Certifié (Arb), relecture en attente} & aucun zéro pour $\operatorname{Re} s\ge13{,}412$.\\ \textbf{Numérique seulement} & absence d'autres zéros dans la fenêtre non affirmée ; scan Rust (f64).\\
+\textbf{Non établi} & nouveauté du résultat ; $\sup\operatorname{Re}\rho$ ; S1, S2, U1 ; zéros de Leech vérifiés par Lean ; conjecture « indice de frustration » (Tier C).\\
+\textbf{Disputé} & preuve de RH/GRH d'Alpöge--Claude (critique de Nielsen ; audit indépendant arXiv:2611.37492 qui n'en certifie pas la preuve).\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prochaines étapes (boucle de travail)}
+Le but, la boucle et le flux de travail sont écrits dans \texttt{program/GOAL.md} et \texttt{program/LOOP.md}. En bref : (1) \emph{[fait]} borne $13{,}412$ certifiée ; (2) comparer Leech à la formule de Strömbergsson--Södergren ; (3) relecture par un second agent ou par le propriétaire ; (4) recherche zbMATH ; (5) chantier S1 ; (6) seulement ensuite, brouillon Zenodo.
+
+\section*{Glossaire en mots simples}
+\small\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=0pt]
+\item[Réseau] grille régulière de points dans l'espace (oranges bien rangées).
+\item[Zêta d'Epstein] somme de $\abs{x}^{-2s}$ sur les points du réseau : un « inventaire sonore ».
+\item[Zéro] valeur de $s$ où la somme s'annule : une note silencieuse.
+\item[Produit eulérien] écriture d'une fonction comme produit sur les nombres premiers ; interdit de s'annuler là où il converge.
+\item[Arithmétique de boules (Arb)] calcul qui garde une marge d'erreur garantie autour de chaque valeur.
+\item[Principe de l'argument] nombre de tours du fil $=$ nombre de zéros dans l'enclos.
+\item[Noyau de Lean] petit programme qui revérifie chaque pas d'une preuve.
+\item[RH / GRH] hypothèses de Riemann (classique et généralisée), prises ici comme hypothèses données.
+\item[Tier A, B, C, L] niveaux de confiance du dépôt : A vérifié par Lean ; B calcul certifié reproductible ; C conjecture ; L littérature.
+\end{description}
+
+\section*{Reproduire}
+\begin{Verbatim}[fontsize=\scriptsize]
+pip install -r requirements.txt
+python3 -I experiments/F1_leech_zeros/verify.py        # ~2 min
+python3 -I experiments/F1_leech_zeros/certify_Z.py     # ~7 s  (3 zéros)
+python3 -I experiments/F1_leech_zeros/certify_ext.py   # ~30 s (14 zéros)
+python3 -I experiments/F1_leech_zeros/certify_dominance.py # borne 13,412 (Arb)
+cargo build --release   # rust/leech_scan : scan f64 en 0,3 s
+\end{Verbatim}
+
+\section*{Références principales}
+\small\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item H.~Cohn, A.~Kumar, S.~Miller, D.~Radchenko, M.~Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices\ldots}, Ann.\ of Math.\ 196 (2022).
+\item H.~Davenport, H.~Heilbronn, J.\ London Math.\ Soc.\ 11 (1936).
+\item A.~Strömbergsson, A.~Södergren, arXiv:1305.1333. \quad J.~Steuding, Publ.\ Mat.\ (2007), vol.\ extra.
+\item M.~Faulhuber, P.~Petersen, arXiv:2611.06278. \quad E.~Schiller, arXiv:2611.37492.
+\item F.~Johansson, \emph{Arb}, IEEE Trans.\ Comput.\ 66 (2017).
+\end{itemize}
+\end{document}

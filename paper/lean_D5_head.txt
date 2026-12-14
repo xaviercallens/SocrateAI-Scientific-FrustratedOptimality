@@ -1,0 +1,9 @@
+theorem D5_riesz_zeros_on_one_line
+    (hRH : RiemannHypothesis)
+    (hGRH : ∀ w : ℂ, DirichletCharacter.LFunction χ w = 0 →
+      0 < w.re → w.re < 1 → w.re = 1 / 2) :
+    ∀ s : ℂ, a2EnergyCont χ s = 0 → 0 < s.re → s.re < 2 → s.re = 1 := by
+  intro s h hre0 hre2
+  unfold a2EnergyCont at h
+  have hpos : (0 : ℝ) < a2Scale := by unfold a2Scale; positivity
+  ...
