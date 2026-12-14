@@ -13,7 +13,7 @@ chacun relu par un second agent ou par le propriétaire (règles 2 et 3 de `AGEN
 | F1 | 3 zéros certifiés (Re s > 12) | certificat Arb reproduit | fait, relecture en attente |
 | F1-bis | zéros pour 0 < Im s ≤ 200 | un certificat Arb par zéro | fait (14 zéros), relecture en attente |
 | F2 | pas de zéro pour Re s ≥ σ₀ | certificat Arb | fait : σ₀ = 13,412 (`certify_dominance.py`) |
-| F3 | comparer à Strömbergsson–Södergren (σ_L générique) | calcul écrit, source lue | ouvert |
+| F3 | comparer à Strömbergsson–Södergren (σ_L générique) | calcul écrit, source lue | fait (Tier C) : Leech au 6e–12e percentile de la loi limite |
 | F4 | revue de littérature complète (zbMATH, MathSciNet) | verdict humain | **action humaine** |
 | F5 | étendre à Im s ≤ 1000 (scan Rust, certificat Arb) | un certificat par zéro | fait : 51 zéros certifiés (`certify_1000.py`), relecture en attente |
 | F6 | resserrer l'intervalle de sup Re ρ : [12,696 ; 13,412] (plus grand Re ρ certifié ; borne haute certifiée) | seulement avec un argument couvrant toute la bande | ouvert |

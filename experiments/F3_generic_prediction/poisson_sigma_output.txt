@@ -1,0 +1,9 @@
+essais 6000  J 4000  graine 20261214
+quantiles de sigma{T_j} : {'0.01': 0.5057, '0.05': 0.5263, '0.1': 0.5509, '0.25': 0.6326, '0.5': 0.8299, '0.75': 1.2573, '0.9': 2.0283, '0.99': 6.0}
+moyenne 1.1506  écart-type 0.9244
+Leech borne haute certifiée 13.412/24 = 0.5588 : P(sigma{T_j} <= valeur) = 0.1152
+Leech plus grand Re rho certifié 12.696/24 = 0.5290 : P(sigma{T_j} <= valeur) = 0.0555
+
+real	1m50.917s
+user	1m26.243s
+sys	0m25.141s

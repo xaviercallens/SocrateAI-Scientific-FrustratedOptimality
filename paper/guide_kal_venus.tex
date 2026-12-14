@@ -225,10 +225,30 @@ Zéros de Leech & \emph{hors Lean} & prouvés seulement par Arb ; Lean demandera
 \section{Où en est-on par rapport à la littérature ?}
 Revue \textbf{partielle} (web, arXiv ; pas de zbMATH ni MathSciNet ; aucun article lu en entier). Le survey de Steuding (2007) écrit que « rien de précis n'est connu » sur les zéros de cette fonction. L'existence de zéros dans $\operatorname{Re} s>n/2$ est attendue (Davenport--Heilbronn ; Strömbergsson--Södergren, \emph{pour presque tout réseau}, arXiv:1305.1333). Nous n'avons trouvé ni valeurs explicites ni certificat pour Leech. L'unicité de A$_2$ (notre ancien énoncé U2) a déjà été publiée par Faulhuber et Petersen (arXiv:2611.06278) : nous ne la revendiquons pas.
 
+\section{Leech est-il un réseau « ordinaire » ?}
+\begin{analogie}
+Tirez au hasard des milliers de réseaux (une loterie) et, pour chacun, mesurez jusqu'où à droite se trouve son zéro le plus éloigné, rapporté à la dimension $n$. Strömbergsson et Södergren ont décrit la loi de ce nombre quand $n$ est grand. Question : où se place Leech dans cette loterie ?
+\end{analogie}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=11cm,y=3cm]
+\draw[->] (0.40,0)--(1.30,0) node[right,font=\small] {$\sigma/n$};
+\foreach \x/\l in {0.5/0{,}5,0.75/0{,}75,1.0/1,1.25/1{,}25}{\draw (\x,2pt)--(\x,-2pt) node[below,font=\scriptsize] {$\l$};}
+\foreach \x/\l/\h in {0.526/5\,\%/0.12,0.551/10\,\%/0.32,0.633/25\,\%/0.12,0.830/50\,\%/0.12,1.257/75\,\%/0.12}{\fill[gray] (\x,0) circle (1.6pt); \node[font=\scriptsize,gray!50!black] at (\x,\h) {\l}; \draw[gray!50] (\x,0.03)--(\x,\h-0.07);}
+\fill[orange!70] (0.529,-0.34) rectangle (0.559,-0.20);
+\node[font=\scriptsize,orange!60!black,anchor=north west] at (0.52,-0.42) {Leech : entre 0,529 et 0,559};
+\draw[blue!60!black,thick] (0.4375,-0.22)--(0.4375,-0.04);
+\node[font=\scriptsize,blue!60!black,anchor=north east] at (0.4400,-0.24) {E$_8$ (sous RH) : 0,4375};
+\end{tikzpicture}
+\caption{Positions de Leech et de E$_8$ par rapport à la loi limite des réseaux aléatoires (points gris : quantiles d'une simulation). Résultat de type Tier~C (dimension 24 finie, loi limite).}
+\end{figure}
+\begin{simple}
+Leech se situe parmi les 6\,\% à 12\,\% des réseaux dont le dernier zéro est le plus proche du bord : il est \emph{plus calme que la plupart des réseaux tirés au hasard}, mais pas autant que E$_8$ ou A$_2$ (aucun zéro dans leur zone calme). La formule des auteurs, qui donne exactement la borne $13{,}411$, n'est une égalité que si les logarithmes des entiers sont « indépendants » ; ce n'est pas le cas ici, donc $13{,}412$ reste une \emph{borne}, pas la valeur de $\sup\operatorname{Re}\rho$.
+\end{simple}
+
 \section{Établi, non établi, disputé}
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}p{5.3cm}p{9.0cm}@{}}\toprule
-\textbf{Établi (relecture en attente)} & 14 zéros de $\zeta_\Lambda$ avec $\operatorname{Re} s>12$, chacun unique dans son carré (Arb) ; D5, D6 prouvés dans Lean sous RH/GRH.\\
+\textbf{Établi (relecture en attente)} & 51 zéros de $\zeta_\Lambda$ avec $\operatorname{Re} s>12$ pour $\operatorname{Im} s\le1000$ (14 jusqu'à 200), chacun unique dans son carré (Arb) ; D5, D6 prouvés dans Lean sous RH/GRH.\\
 \textbf{Certifié (Arb), relecture en attente} & aucun zéro pour $\operatorname{Re} s\ge13{,}412$.\\ \textbf{Numérique seulement} & absence d'autres zéros dans la fenêtre non affirmée ; scan Rust (f64).\\
 \textbf{Non établi} & nouveauté du résultat ; $\sup\operatorname{Re}\rho$ ; S1, S2, U1 ; zéros de Leech vérifiés par Lean ; conjecture « indice de frustration » (Tier C).\\
 \textbf{Disputé} & preuve de RH/GRH d'Alpöge--Claude (critique de Nielsen ; audit indépendant arXiv:2611.37492 qui n'en certifie pas la preuve).\\\bottomrule
@@ -236,7 +256,7 @@ Revue \textbf{partielle} (web, arXiv ; pas de zbMATH ni MathSciNet ; aucun artic
 \end{table}
 
 \section{Prochaines étapes (boucle de travail)}
-Le but, la boucle et le flux de travail sont écrits dans \texttt{program/GOAL.md} et \texttt{program/LOOP.md}. En bref : (1) \emph{[fait]} borne $13{,}412$ certifiée ; (2) comparer Leech à la formule de Strömbergsson--Södergren ; (3) relecture par un second agent ou par le propriétaire ; (4) recherche zbMATH ; (5) chantier S1 ; (6) seulement ensuite, brouillon Zenodo.
+Le but, la boucle et le flux de travail sont écrits dans \texttt{program/GOAL.md} et \texttt{program/LOOP.md}. En bref : (1) \emph{[fait]} borne $13{,}412$ certifiée ; (2) \emph{[fait, Tier C]} comparaison de Leech à Strömbergsson--Södergren ; (3) relecture par un second agent ou par le propriétaire ; (4) recherche zbMATH ; (5) chantier S1 ; (6) seulement ensuite, brouillon Zenodo.
 
 \section*{Glossaire en mots simples}
 \small\begin{description}[leftmargin=1.2em,labelindent=0pt,itemsep=0pt]

@@ -58,3 +58,9 @@ Préenregistré (`prereg/F5`). `leech_scan 1000` (Rust, f64, ζ par Euler-Maclau
 `certify_Z.py` suppose un carré de demi-côté 0,01 ; pour un zéro à Re s = 12,0027 il sortait de Re s > 12 (assertion).
 La variante essaie 10^-3 puis 10^-4 (7 zéros certifiés avec 10^-3 ou 10^-4). Plus grand Re ρ certifié : 12,696.
 **Toujours aucune affirmation d'exhaustivité** : une grille peut manquer des zéros ; sup Re ρ ∈ [12,696 ; 13,412].
+
+## LL-10 (14 déc. 2026) — F3 : ce que le Lemme 1 de Strömbergsson–Södergren permet et ne permet pas
+Leur équation de dominance est exactement notre borne F2 (13,41107) mais n'est l'égalité sup Re ρ = σ_f que sous
+indépendance des exposants sur ℚ : faux pour Leech. Ne pas écrire « sup Re ρ = 13,41 ». Dans la simulation de la loi
+limite, la bissection plafonnée à σ = 6 tronque les quantiles ≥ 90 % (sortie `poisson_sigma_output.txt`) :
+ne citer que les quantiles ≤ 75 %.

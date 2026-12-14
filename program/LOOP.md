@@ -31,4 +31,5 @@
 | # | Date | Échelon | Résultat |
 |---|---|---|---|
 | 1 | 2026-12-14 | F2 | borne certifiée Re s ≥ 13,412 ; accord avec la valeur numérique 13,4110697 |
+| 3 | 2026-12-14 | F3 | Lemme 1 de S–S appliqué à Leech : σ = 13,41107 (borne haute) ; rang 6 %–12 % dans la loi limite des réseaux aléatoires |
 | 2 | 2026-12-14 | F5 | scan Rust (4 s) : 51 zéros pour Im s ≤ 1000, tous certifiés Arb (2 min) ; Re ρ de 12,0027 à 12,696 |

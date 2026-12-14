@@ -53,4 +53,5 @@
 **Partiel.** Existence de zéros dans Re s > 12 : attendue (Davenport–Heilbronn, Bohr ; Strömbergsson–Södergren pour presque tout réseau, arXiv:1305.1333). Aucun article trouvé sur le Leech ; Steuding 2007 écrit que rien de précis n'est connu. Valeurs explicites et certificat : non trouvés. Sans zbMATH/MathSciNet : à confirmer.
 - Formaliser en Lean le corollaire de Bohr (infinité de zéros) à partir d'un zéro.
 - Lien avec Strömbergsson–Södergren (sup des parties réelles pour un réseau aléatoire) :
-  Leech se comporte-t-il comme un réseau générique ?
+  Leech se comporte-t-il comme un réseau générique ? **F3 (Tier C) : non.** En unités σ/24 il est entre 0,529 et 0,559, soit
+  environ le 6e à 12e percentile de la loi limite (médiane 0,83) ; voir `experiments/F3_generic_prediction/README.md`.

@@ -1,0 +1,4 @@
+sigma_Z (dominance de Z)          = 13.411069705661
+sigma_P (dominance du primitif)   = 13.411069688026  ; écart = 1.763e-8
+formule générique aveugle (1 seul plus court vecteur) : P(13) - 4*2^-13 = 61.4353 ; P(20) - 4*2^-20 = 0.192684 (toujours > 0 : aucune racine, formule inapplicable)
+sigma / 24 : 0.55879457
