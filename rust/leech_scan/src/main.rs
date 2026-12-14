@@ -1,8 +1,8 @@
 //! Seconde implémentation (Rust, f64, sans dépendance) de la recherche F1-bis.
 //! Z(s) = (65520/691) (zeta(s) zeta(s-11) - sum_{n<=N} tau(n) n^-s), N = 500.
-//! zeta par Euler-Maclaurin (N=200, 10 termes de Bernoulli). RIEN ICI N'EST CERTIFIE :
+//! zeta par Euler-Maclaurin (N=1000, 10 termes de Bernoulli ; valable pour t <= ~1500). RIEN ICI N'EST CERTIFIE :
 //! l'arithmétique est en f64 ; la certification reste celle d'Arb (certify_ext.py).
-//! Usage : leech_scan [liste_zeros_python.json]  (compare à la liste Python si fournie)
+//! Usage : leech_scan [t_max]   (défaut 200 ; zéros sur la sortie standard)
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
 #[derive(Clone, Copy, Debug)]
@@ -41,7 +41,7 @@ fn bern_coeffs() -> [f64; 10] {
 }
 
 fn zeta(s: C, bc: &[f64; 10]) -> C {
-    let n = 200usize;
+    let n = 1000usize;
     let nf = n as f64;
     let mut sum = C::new(0.0, 0.0);
     for k in 1..n { sum = sum + rpow_neg(k as f64, s); }
@@ -96,7 +96,8 @@ fn main() {
     let z0 = C::new(12.384014946450079, 23.329959574805830);
     eprintln!("contrôle |Z(s1)| = {:.3e} (attendu ~1e-12)", z(&cx, z0).abs());
     let sig: Vec<f64> = (0..15).map(|i| 12.1 + 0.1 * i as f64).collect();
-    let ts: Vec<f64> = (1..=800).map(|j| 0.25 * j as f64).collect();
+    let tmax: f64 = std::env::args().nth(1).and_then(|a| a.parse().ok()).unwrap_or(200.0);
+    let ts: Vec<f64> = (1..=(tmax * 4.0) as usize).map(|j| 0.25 * j as f64).collect();
     let mut grid = vec![vec![0f64; ts.len()]; sig.len()];
     std::thread::scope(|sc| {
         for (row, &s0) in grid.iter_mut().zip(sig.iter()) {

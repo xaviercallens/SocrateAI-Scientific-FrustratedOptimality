@@ -41,7 +41,7 @@ Ce document est un \textbf{carnet de travail}, pas un article validé. Il n'a é
 \item À chaque réseau on associe une « fonction musicale » (sa fonction zêta d'Epstein). Elle s'écoute facilement dans une zone calme du plan complexe, la zone $\operatorname{Re} s>12$ pour Leech.
 \item Pour deux de nos trois réseaux célèbres (A$_2$ et E$_8$), cette fonction ne tombe \emph{jamais} à zéro dans la zone calme. Pour Leech, elle y tombe : nous avons trouvé \textbf{14 « notes silencieuses »} (des zéros) et nous avons \textbf{prouvé par calcul rigoureux} que chacune est unique dans son carré.
 \item Un argument simple montre qu'au-delà de $\operatorname{Re} s\approx 13{,}41$ il n'y en a plus ; la borne $\operatorname{Re} s\ge 13{,}412$ est \textbf{certifiée par Arb}.
-\item Le vérificateur Lean~4 a, lui, validé deux autres énoncés (D5, D6), \emph{sous hypothèse} RH/GRH. Il n'a \textbf{pas} validé les zéros de Leech.
+\item Mise à jour : jusqu'à $\operatorname{Im} s=1000$, 51 zéros certifiés ($\operatorname{Re} s$ jusqu'à $12{,}696$).\item Le vérificateur Lean~4 a, lui, validé deux autres énoncés (D5, D6), \emph{sous hypothèse} RH/GRH. Il n'a \textbf{pas} validé les zéros de Leech.
 \end{itemize}
 \end{simple}
 
@@ -160,6 +160,9 @@ $\operatorname{Re} s$ & $\operatorname{Im} s$ & $\operatorname{Re} s$ & $\operat
 \end{tabular}
 \caption{Centres des 14 carrés certifiés (fichiers \texttt{certificate.json} et \texttt{certificate\_ext.json}, enroulement $1\pm1{,}4\cdot10^{-10}$ au pire).}\label{tab:z}
 \end{table}
+\begin{simple}
+\textbf{Mise à jour (itération 2).} La même recherche, étendue à $0<\operatorname{Im} s\le1000$, a trouvé \textbf{51 zéros}, tous certifiés par Arb (certains avec des carrés plus petits, près du bord $\operatorname{Re} s=12$). La plus grande partie réelle certifiée est $12{,}696$. La figure et le tableau ci-dessus restent limités à $\operatorname{Im} s\le200$. Aucune exhaustivité n'est affirmée.
+\end{simple}
 \textbf{Corollaire (esquissé, Bohr + Rouché).} Dans le demi-plan de convergence absolue, $t\mapsto Z(\sigma+it)$ est presque périodique ; un zéro stable se « recopie » donc par translations, ce qui donne une infinité de zéros avec $\operatorname{Re} s>12{,}36$. La preuve détaillée est dans le brouillon d'article, non relue.
 
 \section{La chaîne de travail}

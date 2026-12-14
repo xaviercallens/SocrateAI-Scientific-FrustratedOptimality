@@ -51,3 +51,10 @@ Règle : un énoncé jamais typé peut être faux ; compiler avant de figer.
 `certify_dominance.py` (Arb, 200 bits, N = 500) : marge a(2)2^-σ₀ − R(σ₀) > 0 pour σ₀ = 13,412 (0,016025 ± 3e-7),
 13,42 et 13,5. Donc aucun zéro dans Re s ≥ 13,412 (Tier B *proposé*). Accord avec la valeur flottante 13,4110697.
 Hypothèse utilisée : a(n) = r_Λ(n) ≥ 0 (nombres de vecteurs). Rien n'est affirmé sur sup Re ρ dans [12,459 ; 13,412].
+
+## LL-9 (14 déc. 2026) — F5 : 51 zéros jusqu'à Im s = 1000
+Préenregistré (`prereg/F5`). `leech_scan 1000` (Rust, f64, ζ par Euler-Maclaurin N = 1000) : 51 zéros en 4 s, dont les
+14 de F1-bis (écart 4,6e-14 avec Python). `certify_1000.py` : les 51 sont certifiés par Arb (enroulement 1). Difficulté :
+`certify_Z.py` suppose un carré de demi-côté 0,01 ; pour un zéro à Re s = 12,0027 il sortait de Re s > 12 (assertion).
+La variante essaie 10^-3 puis 10^-4 (7 zéros certifiés avec 10^-3 ou 10^-4). Plus grand Re ρ certifié : 12,696.
+**Toujours aucune affirmation d'exhaustivité** : une grille peut manquer des zéros ; sup Re ρ ∈ [12,696 ; 13,412].

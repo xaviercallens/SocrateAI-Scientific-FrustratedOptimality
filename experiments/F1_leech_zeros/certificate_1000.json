@@ -1,0 +1,568 @@
+{
+ "method": "Arb argument principle on Z directly",
+ "prec_bits": 200,
+ "N": 500,
+ "boxes": [
+  {
+   "center": [
+    "12.384014946450074",
+    "23.329959574805830"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.34e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.374014946450075
+  },
+  {
+   "center": [
+    "12.350432862311346",
+    "38.414908657392296"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.00e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.340432862311346
+  },
+  {
+   "center": [
+    "12.222456435371154",
+    "52.450430441303560"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 4.77e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.212456435371154
+  },
+  {
+   "center": [
+    "12.047290812074449",
+    "57.113415278788509"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.15e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.037290812074449
+  },
+  {
+   "center": [
+    "12.015760138184948",
+    "71.660158752667741"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.16e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.005760138184948
+  },
+  {
+   "center": [
+    "12.422646265427687",
+    "85.856483493532622"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.07e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.412646265427687
+  },
+  {
+   "center": [
+    "12.059175379332782",
+    "98.760380817119710"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 8.08e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.049175379332782
+  },
+  {
+   "center": [
+    "12.014652127630118",
+    "101.711899206636133"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.17e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.004652127630118
+  },
+  {
+   "center": [
+    "12.078664176487186",
+    "113.507606684275956"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 9.99e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.068664176487186
+  },
+  {
+   "center": [
+    "12.387241284556653",
+    "132.540076547860195"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.29e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.377241284556654
+  },
+  {
+   "center": [
+    "12.459000292605356",
+    "147.952318726133342"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 1.59e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.449000292605357
+  },
+  {
+   "center": [
+    "12.038606600482773",
+    "160.905642040340183"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.02e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.028606600482773
+  },
+  {
+   "center": [
+    "12.021275730774821",
+    "177.623634805440844"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.38e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.011275730774821
+  },
+  {
+   "center": [
+    "12.371141732010004",
+    "194.045531086427445"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.51e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.361141732010005
+  },
+  {
+   "center": [
+    "12.020815658513518",
+    "209.670143203452170"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.09e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.010815658513518
+  },
+  {
+   "center": [
+    "12.563373947720422",
+    "223.359132308685560"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 8.19e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.553373947720422
+  },
+  {
+   "center": [
+    "12.422929038489677",
+    "256.941574285803370"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 1.79e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.412929038489677
+  },
+  {
+   "center": [
+    "12.002652698686616",
+    "269.768526300604321"
+   ],
+   "half_side": 0.001,
+   "segments_per_side": 32,
+   "winding": "[1.0000000 +/- 1.11e-9]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.001652698686616
+  },
+  {
+   "center": [
+    "12.151212815761998",
+    "285.796129873427105"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 7.74e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.141212815761998
+  },
+  {
+   "center": [
+    "12.385664392711922",
+    "303.587245730909558"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.11e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.375664392711922
+  },
+  {
+   "center": [
+    "12.267823711745661",
+    "318.839359396798386"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 4.27e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.257823711745662
+  },
+  {
+   "center": [
+    "12.546518044229105",
+    "332.976481363289395"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 8.87e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.536518044229105
+  },
+  {
+   "center": [
+    "12.376943132245977",
+    "348.111307558459998"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.24e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.366943132245977
+  },
+  {
+   "center": [
+    "12.604187026038881",
+    "394.557070671839767"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 7.05e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.594187026038881
+  },
+  {
+   "center": [
+    "12.287961188986685",
+    "428.305669500051636"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.22e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.277961188986685
+  },
+  {
+   "center": [
+    "12.142572266856872",
+    "441.307997846938292"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 7.72e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.132572266856872
+  },
+  {
+   "center": [
+    "12.074279063741743",
+    "456.974815114549870"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.000000 +/- 2.11e-8]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.074179063741743
+  },
+  {
+   "center": [
+    "12.068206764097177",
+    "474.238559315154305"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 9.38e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.058206764097177
+  },
+  {
+   "center": [
+    "12.689061908468361",
+    "503.666431478150628"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 4.32e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.679061908468361
+  },
+  {
+   "center": [
+    "12.379420207420969",
+    "518.696156836397222"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.08e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.36942020742097
+  },
+  {
+   "center": [
+    "12.015744052766740",
+    "532.492943121234475"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.00000000 +/- 1.14e-10]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.00574405276674
+  },
+  {
+   "center": [
+    "12.631611581255669",
+    "565.521060421640300"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 5.61e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.621611581255669
+  },
+  {
+   "center": [
+    "12.217069337005126",
+    "595.060523862617401"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 4.56e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.207069337005127
+  },
+  {
+   "center": [
+    "12.368802233478904",
+    "612.944174285065287"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.39e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.358802233478904
+  },
+  {
+   "center": [
+    "12.320115703012155",
+    "628.564732347309132"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.31e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.310115703012155
+  },
+  {
+   "center": [
+    "12.441198681003865",
+    "674.903124858457204"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 1.87e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.431198681003865
+  },
+  {
+   "center": [
+    "12.267973416752186",
+    "703.689592262583574"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 4.23e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.257973416752186
+  },
+  {
+   "center": [
+    "12.149537937672585",
+    "720.517608422480407"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 6.92e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.139537937672586
+  },
+  {
+   "center": [
+    "12.557526586802068",
+    "750.345066114329256"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 6.85e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.547526586802068
+  },
+  {
+   "center": [
+    "12.304024922408344",
+    "765.367987957502010"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.30e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.294024922408344
+  },
+  {
+   "center": [
+    "12.214306540015741",
+    "783.608160999288089"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 5.59e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.204306540015741
+  },
+  {
+   "center": [
+    "12.112762425836843",
+    "799.575621333756771"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.000000 +/- 1.80e-8]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.112662425836843
+  },
+  {
+   "center": [
+    "12.082076135110965",
+    "812.503912821140148"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.000000 +/- 2.08e-8]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.081976135110965
+  },
+  {
+   "center": [
+    "12.086639218382443",
+    "845.421653816479420"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.000000 +/- 2.02e-8]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.086539218382443
+  },
+  {
+   "center": [
+    "12.226155670768202",
+    "860.334552338969843"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.0000000 +/- 8.63e-9]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.226055670768202
+  },
+  {
+   "center": [
+    "12.696350753612059",
+    "875.011242135889347"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.0000000000 +/- 4.00e-12]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.686350753612059
+  },
+  {
+   "center": [
+    "12.068849197751440",
+    "894.038484571792992"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 8.03e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.05884919775144
+  },
+  {
+   "center": [
+    "12.238015548258463",
+    "908.466030104970173"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.76e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.228015548258464
+  },
+  {
+   "center": [
+    "12.081058048184913",
+    "921.856328074788280"
+   ],
+   "half_side": 0.0001,
+   "segments_per_side": 64,
+   "winding": "[1.000000 +/- 2.32e-8]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.080958048184913
+  },
+  {
+   "center": [
+    "12.276722049010745",
+    "955.324845863136829"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.12e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.266722049010745
+  },
+  {
+   "center": [
+    "12.388193226550378",
+    "984.375468361128810"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 2.42e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.378193226550378
+  }
+ ]
+}
