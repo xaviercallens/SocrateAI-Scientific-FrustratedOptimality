@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyvrb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+
+\title{\textbf{Universally optimal, arithmetically frustrated}\\[0.3em]
+\large Certified zeros of the Leech lattice Epstein zeta function in its half-plane of
+absolute convergence, with conditional corollaries, uniqueness results and research
+directions}
+\author{SocrateAI Lab --- working draft, prepared with Claude (Anthropic)\\
+\small Repository: \texttt{SocrateAI-Scientific-FrustratedOptimality}}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent For a lattice $L \subset \R^d$ let $\zeta_L(s) = \sum_{x \in L\setminus\{0\}}\abs{x}^{-2s}$,
+absolutely convergent for $\Re s > d/2$. We certify, by ball arithmetic and the argument
+principle, three zeros of $\zeta_{\Lambda_{24}}$ for the Leech lattice with real part
+greater than $12.21$, i.e.\ inside the half-plane of absolute convergence; by Bohr's theory
+there are then infinitely many. By contrast $\zeta_{A_2}$ and $\zeta_{E_8}$ are, up to
+elementary factors, Euler products and have no zeros there. The three lattices that are
+universally optimal for energy minimization therefore split into two arithmetic types. We
+add conditional corollaries on the zeros of the energy functions of $A_2$ and $E_8$, a
+discussion of uniqueness of optimizers, and a programme of research directions.
+Lean~4 statements are included; none is compiled yet.
+\end{abstract}
+
+\section{Status of every claim}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Status & Depends on \\ \midrule
+Thm~\ref{thm:main} (Leech zeros, $\Re s>12$) & Tier B: certified computation & Arb; Deligne's bound \\
+Cor.~\ref{cor:bohr} (infinitely many) & Proof from Thm~\ref{thm:main} & Bohr almost periodicity \\
+Prop.~\ref{prop:euler} ($A_2$, $E_8$ zero-free) & Elementary & Euler products \\
+D5, D6 & Conditional & RH, GRH (Alp\"oge--Claude Lean archive) \\
+U1 & Literature & Montgomery (1988) \\
+U2 & Conditional & strengthened universal optimality of $A_2$ \\
+U3 & Proved here (sketch) & --- \\
+U4, frustration conjecture & Tier C (conjecture) & --- \\ \bottomrule
+\end{tabular}
+\end{center}
+Novelty of Theorem~\ref{thm:main} has not yet been checked against the literature after
+2007; a 2007 survey of value distribution of Epstein zeta functions states that nothing
+definite was known about the zeros of $\zeta_{\Lambda_{24}}$. This must be settled before
+submission.
+
+\section{Setup}
+
+For an even unimodular lattice $L$ of dimension $d$ with $\theta_L(\tau) = \sum_{n\ge0}r_L(n)q^n$,
+$q = e^{2\pi i\tau}$, $r_L(n) = \#\{x : \abs{x}^2 = 2n\}$, we use
+\[
+Z_L(s) := \sum_{n\ge1} r_L(n)\,n^{-s} = 2^{s}\,\zeta_L(s), \qquad \Re s > d/2,
+\]
+which has the same zeros as $\zeta_L$.
+\begin{itemize}[leftmargin=1.5em]
+\item $E_8$: $\theta = E_4$, so $Z_{E_8}(s) = 240\,\zeta(s)\zeta(s-3)$.
+\item Leech: $\theta = E_{12} - \tfrac{65520}{691}\Delta$, so with $a(n) = \tfrac{65520}{691}(\sigma_{11}(n) - \tau(n))$,
+\[ Z_{\Lambda}(s) = \sum_{n\ge2}a(n)n^{-s} = \tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11) - L(\Delta,s)\bigr). \]
+Check: $a(1)=0$, $a(2) = 196560$, $a(3) = 16773120$.
+\item $A_2$ (not unimodular; $d=2$): with $Q(m,n)=m^2+mn+n^2$ and the minimal vector of
+length one, $\zeta_{A_2}(s) = \sum' Q(m,n)^{-s} = 6\,\zeta(s)L(s,\chi_{-3}) = 6\,\zeta_{\mathbb{Q}(\sqrt{-3})}(s)$.
+Verified by exact enumeration of $r(n)$ for $n \le 3000$.
+\end{itemize}
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Each of the closed squares of half-side $0.01$ centred at
+\begin{align*}
+s_1 &= 12.38401494645007904953\ldots + 23.32995957480583024836\ldots\,i,\\
+s_2 &= 12.35043286231134296545\ldots + 38.41490865739230360978\ldots\,i,\\
+s_3 &= 12.22245643537115156141\ldots + 52.45043044130356961276\ldots\,i
+\end{align*}
+contains exactly one zero of $\zeta_{\Lambda_{24}}$, counted with multiplicity. In particular
+$\zeta_{\Lambda_{24}}$ has zeros with $\Re s > 12.37$, inside its half-plane of absolute convergence.
+\end{theorem}
+
+\begin{proof}[Method of proof]
+On each square $S$ we compute the winding number of $Z_\Lambda$ along $\partial S$ rigorously.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Evaluation.} For $\Re s>12$, $\zeta(s)$ and $\zeta(s-11)$ are evaluated with Arb's
+rigorous \texttt{acb\_zeta}. For $L(\Delta,s)$ we sum $\tau(n)n^{-s}$ for $n \le N=500$ and bound the
+remainder using Deligne's bound $\abs{\tau(n)} \le d(n)n^{11/2}$ and $d(n)\le 2\sqrt n$:
+\[ \Bigl|\sum_{n>N}\tau(n)n^{-s}\Bigr| \le 2\sum_{n>N}n^{6-\sigma} \le \frac{2N^{7-\sigma}}{\sigma-7}, \]
+with $\sigma$ the smallest real part reached by the input ball. This bound is added as an
+explicit error radius.
+\item \emph{Argument principle.} Each side of $\partial S$ is cut into $32$ segments, each
+enclosed in a complex ball $B$. If the Arb enclosure $F(B) \ni Z_\Lambda(B)$ excludes $0$, then
+$F(B)$ (a rectangle, hence convex) subtends an angle $<\pi$ at the origin, so the variation of
+$\arg Z_\Lambda$ along the segment equals the principal argument of $Z_\Lambda(b)/Z_\Lambda(a)$ at
+its endpoints, itself computed as a ball. Summing gives an enclosure of the winding number.
+\item \emph{Output} (200-bit precision): the three enclosures are
+$1 \pm 3.4\cdot10^{-11}$, $1\pm 3.0\cdot10^{-11}$, $1\pm 4.8\cdot10^{-11}$, each containing
+the single integer $1$.
+\end{enumerate}
+The script \texttt{experiments/F1\_leech\_zeros/certify\_Z.py} reproduces this in about one
+minute on two cores. Independently, the zeros were located with the Hecke representation
+of the completed function and refined to $90$ digits; a second evaluation through
+$\zeta(s)\zeta(s-11)-L(\Delta,s)$ gives $\abs{Z_\Lambda(s_j)} < 10^{-66}$ while each of the two terms
+has modulus about $95$.
+\end{proof}
+
+\begin{remark}
+The search covered $12.1 \le \Re s \le 16.1$, $0 < \Im s \le 60$ on a grid of step $0.2\times0.25$.
+We do not claim there are no other zeros in that window, nor estimate
+$\sup\{\Re\rho\}$.
+\end{remark}
+
+\begin{corollary}\label{cor:bohr}
+$\zeta_{\Lambda_{24}}$ has infinitely many zeros with $\Re s > 12.36$; more precisely, the
+number of such zeros with $0 < \Im s \le T$ is $\gg T$.
+\end{corollary}
+\begin{proof}
+Let $S$ be the first square of Theorem~\ref{thm:main} and
+$\varepsilon = \min_{\partial S}\abs{Z_\Lambda} > 0$ (positive since every enclosure on
+$\partial S$ excludes $0$). As $Z_\Lambda$ is an absolutely convergent Dirichlet series on
+$\Re s \ge 12.37$, the function $\tau \mapsto Z_\Lambda(s+i\tau)$ is almost periodic uniformly
+for $s$ in that closed half-plane (Bohr). Hence the set of $\tau$ with
+$\sup_{s\in S}\abs{Z_\Lambda(s+i\tau)-Z_\Lambda(s)} < \varepsilon$ is relatively dense: every
+interval of some length $\ell$ contains one. For such $\tau$, Rouch\'e's theorem gives a zero
+in $S + i\tau$. Choosing such $\tau$ in disjoint intervals of length $\max(\ell,1)$ gives
+$\gg T$ distinct zeros up to height $T$.
+\end{proof}
+
+\begin{proposition}\label{prop:euler}
+$\zeta_{A_2}(s) \neq 0$ for $\Re s > 1$ and $\zeta_{E_8}(s) \ne 0$ for $\Re s > 4$, unconditionally.
+\end{proposition}
+\begin{proof}
+$\zeta(s)$, $L(s,\chi_{-3})$ and $\zeta(s-3)$ are non-vanishing Euler products in their
+half-planes of absolute convergence.
+\end{proof}
+
+\paragraph{Frustration index.} Define $\varphi(L) = \sup\{\Re\rho : \zeta_L(\rho)=0\} - d/2$.
+Then $\varphi(A_2) \le 0$ and $\varphi(E_8)\le 0$ unconditionally ($=-1/2$ under GRH and RH
+respectively), whereas $\varphi(\Lambda_{24}) > 0.37$. Geometric non-frustration (one
+configuration optimal for every completely monotone potential) therefore does not imply
+arithmetic non-frustration. For a random lattice of large dimension the corresponding
+supremum, scaled by $1/d$, has a limit distribution (Str\"ombergsson--S\"odergren); in this
+respect Leech behaves like a generic lattice and $E_8$ does not.
+
+\begin{conjecture}[Tier C]
+Among even unimodular lattices, $\varphi(L) \le 0$ if and only if $\theta_L$ is a Hecke
+eigenform (equivalently $Z_L$ is an Euler product up to a constant).
+\end{conjecture}
+The ``if'' direction is elementary; the content is the converse. First test: the $24$
+Niemeier lattices.
+
+\section{Conditional corollaries D5 and D6}
+
+Inputs: (RH) and (GRH) for Dirichlet $L$-functions as in the Lean archive released by
+L.~Alp\"oge on 20 November 2026 and replayed independently through the Lean kernel (not yet
+peer reviewed).
+
+\begin{theorem}[D5]
+Let $E_{A}(s) = \sum_{x \in A\setminus 0}\abs{x}^{-s}$ be the Riesz energy of the density-one
+triangular lattice, $a^2 = 2/\sqrt3$. Then
+$E_A(s) = 6\,(2/\sqrt3)^{-s/2}\zeta(s/2)L(s/2,\chi_{-3})$ for $\Re s > 2$, this continues
+$E_A$ with a single pole at $s=2$ (the convergence threshold of the Riesz sum), and under (RH)
+and (GRH) every zero of $E_A$ with $0 < \Re s < 2$ lies on $\Re s = 1$.
+\end{theorem}
+\begin{proof}
+Lemma: $r_{A_2}(n) = 6\sum_{d\mid n}\chi_{-3}(d)$ ($\Z[\omega]$ is a PID with six units).
+Group the Riesz sum by $n = Q(v)$ and expand the Dirichlet product. The prefactors never
+vanish; a zero in the strip is a zero of $\zeta$ or $L(\cdot,\chi_{-3})$ with $0<\Re(s/2)<1$.
+\end{proof}
+\begin{remark}
+The square lattice satisfies the same conclusion ($\zeta(w)L(w,\chi_{-4})$): D5 is not a
+signature of optimality.
+\end{remark}
+
+\begin{theorem}[D6]
+Under (RH) alone, every zero of $240\zeta(s)\zeta(s-3)$ with $0<\Re s<4$, $s \ne 1$, lies on
+$\Re s = 1/2$ or $\Re s = 7/2$. (At $s=1$ the product is finite and non-zero: pole times the
+trivial zero $\zeta(-2)$. Lean's \texttt{riemannZeta 1} is a finite conventional value, so
+the Lean statement excludes $s=1$.)
+\end{theorem}
+
+\section{Uniqueness of optimizers}
+
+\begin{theorem}[U1, Montgomery 1988 + Bernstein]
+Among planar lattices of density one, $A_2$ is, up to rotation, the unique minimizer of the
+$f$-energy for every non-constant completely monotone $f$ of squared distance.
+\end{theorem}
+\begin{proof}
+Montgomery: for every $\alpha > 0$, $\sum_{x\in L}e^{-\pi\alpha\abs x^2}$ is uniquely minimized at
+$A_2$ among covolume-one lattices. Write $f(r^2) = \int e^{-tr^2}d\mu(t)$ with
+$\mu((0,\infty))>0$ and integrate the strict inequality (Tonelli).
+\end{proof}
+
+\begin{theorem}[U2, conditional]
+Assume the sharp two-dimensional auxiliary function $g_\alpha$ of the (imported, not peer
+reviewed) universal optimality theorem for $A_2$ satisfies $g_\alpha(r) < e^{-\alpha r^2}$
+for all $r$ outside the distance set $D_{A_2}$. Then a periodic configuration of density one
+with the same $G_\alpha$-energy as $A_2$ is a rigid motion of $A_2$.
+\end{theorem}
+\begin{proof}
+Equality in the periodic LP bound forces every pairwise distance into $D_{A_2}$, hence the
+minimal distance is at least that of $A_2$. A periodic circle packing with the hexagonal
+density is hexagonal (Fejes T\'oth, uniqueness among periodic packings).
+\end{proof}
+For comparison, the Leech lattice is the unique optimal periodic sphere packing in
+dimension 24 (Cohn--Kumar--Miller--Radchenko--Viazovska, Annals 2017).
+
+\begin{theorem}[U3, grain boundaries]
+Let $A'$ be a rotation of $A_2$ by an angle not in $\frac\pi3\Z$, and let $C$ be the points of
+$A_2$ with $x_2<0$ together with the points of $A'+(0,1)$ with $x_2\ge1$. Then $C$ has density
+one and the same lower energy as $A_2$ for every admissible $f$ with finite lattice energy,
+but differs from every rigid motion of $A_2$ on a set of positive density.
+\end{theorem}
+\begin{proof}[Sketch]
+Points within the boundary strip and interactions across it involve $O(R)$ points of
+$B(0,R)$ with bounded extra energy, against $\asymp R^2$ points; for Riesz $s>2$ the
+cross-boundary sum per unit length is $O(R^{\max(0,3-s)}\log R) = o(R)$. The energy per point
+has the same $\liminf$ as for $A_2$. Any rigid motion of $A_2$ mismatches one half-plane.
+\end{proof}
+
+\begin{conjecture}[U4, Tier C]
+Every density-one optimizer of the lower $G_\alpha$-energy has the radial pair correlation
+of $A_2$. (Consistent with vacancies and grain boundaries.)
+\end{conjecture}
+
+\section{Research directions}
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{F1 continued.} Extend the certified search to $\Im s \le 200$; bound
+$\sup\Re\rho$; literature review; Lean formalization of Corollary~\ref{cor:bohr}.
+\item \textbf{Frustration conjecture.} Compute $\varphi$ for the Niemeier lattices, $D_4$,
+$K_{12}$, Barnes--Wall.
+\item \textbf{D5, D6, U1 in Lean} (files in Appendix~B).
+\item \textbf{OpenAI corollaries} (12 Dec.\ 2026, not independently verified beyond the
+Riemann files): Schanuel $\Rightarrow$ algebraic independence of $e$ and $\pi$; explicit abc
+$\Rightarrow$ effective Fermat, Brocard, non-Wieferich primes.
+\item \textbf{The ``right definition''} announced by Alp\"oge on 7 December 2026 (a candidate
+notion of absolute shtuki, not yet released). Working hypothesis: a Frobenius on
+$\mathrm{Spec}\,\Z$ supplying the multiplicity that the Stepanov--Bombieri method obtains for
+free over $\mathbb F_q[X]$; its arithmetic derivation $\delta(x)=(\varphi(x)-x^p)/p$ would be
+the computable shadow. Ladder: Appendix~B, \texttt{LadderE1.lean}. Budget capped at one day
+until publication.
+\end{enumerate}
+
+\appendix
+\section{Reproducibility}
+\begin{Verbatim}[fontsize=\small]
+pip install mpmath python-flint
+python3 -I experiments/F1_leech_zeros/scan.py       # ~9 min
+python3 -I experiments/F1_leech_zeros/verify.py     # ~1 min
+python3 -I experiments/F1_leech_zeros/certify_Z.py  # ~1 min, writes certificate.json
+\end{Verbatim}
+Pitfalls recorded in \texttt{LL.md}: argument order of \texttt{gamma\_upper} in
+python-flint; catastrophic cancellation of the completed function in ball arithmetic;
+tail-bound margin.
+
+\section{Lean statements (not yet compiled)}
+\subsection*{LeechZeros.lean}
+\VerbatimInput[fontsize=\scriptsize]{../lean/FrustratedOptimality/LeechZeros.lean}
+\subsection*{D5D6Uniqueness.lean}
+\VerbatimInput[fontsize=\scriptsize]{../lean/FrustratedOptimality/D5D6Uniqueness.lean}
+\subsection*{LadderE1.lean}
+\VerbatimInput[fontsize=\scriptsize]{../lean/FrustratedOptimality/LadderE1.lean}
+
+\section*{References}
+\begin{itemize}[leftmargin=1.5em]
+\item H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, \emph{Universal optimality
+of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ 196 (2022).
+\item H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, \emph{The sphere packing
+problem in dimension 24}, Ann.\ of Math.\ 185 (2017).
+\item H.~L.~Montgomery, \emph{Minimal theta functions}, Glasgow Math.\ J.\ 30 (1988).
+\item H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series}, J.\ London
+Math.\ Soc.\ 11 (1936).
+\item A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a
+random Epstein zeta function}, arXiv:1305.1333.
+\item J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions}, Publ.\ Mat.\
+(2007), volume extra.
+\item L.~Alp\"oge (with Claude), Lean archive for RH and GRH, \url{https://alpo.ge/}, 20 Nov.\ 2026.
+\item F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
+arithmetic}, IEEE Trans.\ Comput.\ 66 (2017).
+\end{itemize}
+\end{document}
