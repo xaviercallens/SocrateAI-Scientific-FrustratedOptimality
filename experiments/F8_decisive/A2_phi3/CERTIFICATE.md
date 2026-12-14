@@ -56,3 +56,7 @@ Caveat: float arithmetic only picks vectors/lambda/splits; vector pool |z_i|<=4 
 * Method/lemmas: docstring of cert2.py (Loewner lower covariance bound, Taylor-Lagrange, LDL certificate) [Tier C, derived here, sampled soundness test only, no independent verifier yet].
 * Controls: negative t=6.9e-4 (box with F_min 6.845e-4) stays open; planted fault (comparator lowered by 2e-4) wrongly closes t=6.9e-4 -> control is sensitive.
 * Domain reduction: DOMAIN.md (Tier L citations: Minkowski/Seeber reduction, Minkowski's second theorem; not machine checked).
+
+
+## Re-run with the fixed certifier (2026-12-14)
+After the verifier findings F1/F2 (VERIFY_cert2.md) were fixed in cert2.py, the LOCAL statement F_S >= 6.84e-4 on the box mcc +-0.0234 was re-run: complete, 46 371 boxes, 23 186 closed, 0 failed (runs/fix_local_6.84e-4.*), identical to the earlier run. Controls re-run: planted fault closes (2 527 boxes), tight negative t = 6.9e-4 stays open. Global status unchanged: no global t certified (run at t = 3e-4 in progress).

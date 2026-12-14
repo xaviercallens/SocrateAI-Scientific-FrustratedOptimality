@@ -1,0 +1,51 @@
+{
+ "config": {
+  "beta": 1.327152,
+  "t": 0.000684,
+  "prec": 80,
+  "R": 4,
+  "cut": 1e-10,
+  "nlam": 16,
+  "split": "grad",
+  "nproc": 1,
+  "local": true,
+  "use_order": false,
+  "minkowski3": false,
+  "poisson1d": false,
+  "root_lo": [
+   1.1836700439453125,
+   1.1836700439453125,
+   0.4765625,
+   0.4765625,
+   -0.2305450439453125
+  ],
+  "root_hi": [
+   1.2305450439453125,
+   1.2305450439453125,
+   0.5234375,
+   0.5234375,
+   -0.1836700439453125
+  ],
+  "abcmax": 1000000000.0,
+  "maxdepth": 80,
+  "maxboxes": 300000,
+  "minwidth": 9.313225746154785e-10,
+  "checkpoint": "runs/ckpt/fix_local_6.84e-4.ckpt.json"
+ },
+ "stats": {
+  "closed": 23186,
+  "infeasible": 0,
+  "evaluated": 46371,
+  "failed": 0
+ },
+ "depth_levels": 30,
+ "coverage_exact": true,
+ "covered_numerator": 1073741824,
+ "covered_denominator": 1073741824,
+ "open_boxes": null,
+ "open_volume_fraction": null,
+ "seconds": 514.6109039783478,
+ "thFCC_upper": "[1.062944330286015 +/- 3.20e-16]",
+ "t": 0.000684,
+ "beta": 1.327152
+}
