@@ -36,7 +36,7 @@ kernel-checked steps towards periodic uniqueness of the hexagonal lattice, and o
 \begin{abstract}
 \noindent A point configuration can be optimal in one sense and obstructed in another. The
 lattices $A_2$, $E_8$ and $\Lambda_{24}$ (Leech) minimise every completely monotone energy
-(universal optimality), yet their Epstein zeta functions behave in two different ways: those
+(universal optimality; for $A_2$ this rests on a 2026 preprint with a Lean proof), yet their Epstein zeta functions behave in two different ways: those
 of $A_2$ and $E_8$ are Euler products and have no zero in the half-plane of absolute
 convergence, while that of $\Lambda_{24}$ is a difference of two Euler products and does have
 zeros there. We call this second phenomenon \emph{arithmetic frustration} and measure it by a
@@ -45,7 +45,8 @@ $51$ zeros of $\zeta_{\Lambda_{24}}$ with $0<\Im s\le 1000$ certified by ball ar
 a certified zero-free half-plane $\Re s\ge 13.412$, hence $0.686<\varphi(\Lambda_{24})<1.412$;
 (ii) reports a Lean~4 formalisation, checked by the kernel with the three standard axioms
 only, of the minimum-separation route of Faulhuber and Petersen to the periodic uniqueness of
-the hexagonal lattice, complete except for three inputs kept as explicit hypotheses; (iii)
+the hexagonal lattice, complete except for inputs kept as explicit hypotheses (the planar packing theorem, the periodic
+deficit identity with its summability and sign conditions, and first-shell strictness); (iii)
 describes the neuro-symbolic method used, in which language models propose and only symbolic
 checkers (the Lean kernel, interval arithmetic) decide; and (iv) proposes a programme that
 builds on the 2026 Lean developments of OpenAI and of Alp\"oge with Claude, and on a
@@ -120,7 +121,7 @@ Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr),\qquad a(2)=1
 \]
 
 \begin{theorem}[\tier{B}]\label{thm:zeros}
-There are $51$ pairwise disjoint closed squares, centred at points $s_k$ with
+There are $51$ closed squares, centred at points $s_k$ with
 $0<\Im s_k\le1000$ and of half-side $10^{-2}$, $10^{-3}$ or $10^{-4}$, each contained in
 $\Re s>12$ and each containing exactly one zero of $\zeta_{\Lambda_{24}}$ counted with
 multiplicity. The rightmost square is centred at $12.69635\ldots+875.01124\ldots i$ and lies
@@ -130,10 +131,9 @@ in $\Re s>12.6864$; the leftmost is centred at $12.00265\ldots+269.76853\ldots i
 enclosed by Arb ball arithmetic \cite{Arb}; $\zeta(s)$ and $\zeta(s-11)$ are evaluated
 rigorously and $L(\Delta,s)$ is summed to $N=500$ with the tail bound
 $\abs{T_N}\le 2N^{7-\sigma}/(\sigma-7)$ from Deligne's bound and $d(n)\le2\sqrt n$. The
-squares come from a floating-point grid search (Python, and an independent Rust
-implementation agreeing to $4.6\cdot10^{-14}$ on the first $14$ zeros); the search makes
-\emph{no claim of exhaustivity}. By Bohr almost periodicity there are then infinitely many
-zeros in $\Re s>12$ (Corollary~3.2 of the companion draft), the phenomenon first found by Davenport and Heilbronn \cite{DH36} for binary forms.
+squares come from a floating-point grid search (the $14$ zeros with $\Im s\le200$ were found by Python and by an independent Rust implementation, agreeing to $4.3\cdot10^{-14}$; the range $200<\Im s\le1000$ was searched by the Rust scan only); the search makes
+\emph{no claim of exhaustivity}. The squares are pairwise disjoint (minimum gap in $\Im s$: $2.95$), a check made on the certificate file but not yet part of the certification script. By Bohr almost periodicity there are then infinitely many
+zeros in $\Re s>12$ (Corollary~3.3 of the companion draft), the phenomenon first found by Davenport and Heilbronn \cite{DH36} for binary forms.
 
 \begin{theorem}[\tier{B}]\label{thm:dom}
 $\zeta_{\Lambda_{24}}(s)\ne0$ for $\Re s\ge13.412$.
@@ -159,15 +159,16 @@ $\zeta(s)L(s,\chi_{-3})$ and $\zeta(s)\zeta(s-3)$.
 
 \paragraph{Where Leech sits among lattices \tier{X}.} For a random lattice of large dimension
 $n$, $\sup\Re\rho/n$ has an explicit limit law \cite[Thm~1]{SS13}. In a simulation of that
-law (6000 samples) the certified bracket for Leech, $[12.6864,13.412]/24$, falls between the
-6th and the 12th percentile (median of the law: $0.83$; only quantiles up to $75\%$ are
-reliable in our simulation). Leech is frustrated, but less than most lattices.
+law (6000 samples) the certified bracket for Leech, $[12.6864,13.412]/24$, falls roughly between the
+5th and the 12th percentile (median of the law: $0.83$; only quantiles up to $75\%$ are
+reliable in our simulation). This is a heuristic comparison: the law is a limit as $n\to\infty$,
+and $n=24$ is finite. Under it, Leech is less frustrated than a typical lattice.
 
 \paragraph{A heuristic for the true value \tier{X/C}.} By Kronecker's theorem the closure of
 $\{Z(\sigma+it)\}_t$ is the range of $H(\sigma,\theta)=\sum a(n)n^{-\sigma}
 e^{i\sum_p v_p(n)\theta_p}$ on a torus. A local optimiser (400 terms, 78 primes, 200 starts
-per $\sigma$) cancels the truncated sum to $10^{-15}$ for $\sigma\le12.9$ and fails to bring
-it below the exact tail for $\sigma\ge13.0$. This suggests $\sup\Re\rho\in(12.9,13.0)$; a
+per $\sigma$) brings the truncated sum below $10^{-14}$ at the four tested values $\sigma\in[12.696,12.9]$ and
+fails to bring it below the tail (computed with mpmath) at the five tested values $\sigma\in[13.0,13.4]$. This suggests $\sup\Re\rho\in(12.9,13.0)$; a
 failing local optimiser proves nothing, and the certified bracket is unchanged.
 
 \begin{conjecture}[\tier{C}]\label{conj:hecke}
@@ -184,7 +185,7 @@ minimum. We formalised their minimum-separation route (their Section~3) and the 
 part of their single-Gaussian route (Section~4) on top of the pinned OpenAI development
 (Lean~4.34.1, Mathlib \texttt{d13f23b7}). The files are in the branch
 \texttt{d8a-periodic-uniqueness} of \texttt{triangular-universal-optimality-lean} (about
-$2100$ lines in eleven files); each theorem below prints only the three standard axioms.
+$2150$ lines in twelve files); each theorem below prints only the three standard axioms.
 
 \begin{theorem}[\tier{A}, conditional on statement fidelity]\label{thm:lean}
 Let $\Lambda$ be a $\Z$-lattice of the plane of covolume $n$, let $v_1,\dots,v_n$ lie in
@@ -201,19 +202,20 @@ $-\frac1{\pi\alpha}\log\sum_{p}e^{-\pi\alpha d_p^2}\to r^2$ as $\alpha\to\infty$
 $\frac1n\sum_p e^{-\pi\alpha d_p^2}$ (\texttt{upEnergy\_gauss\_eq}); the copied definitions
 used in the proof are equal to the upstream ones by \texttt{rfl}.
 \item \emph{(Separation rigidity.)} If the Gaussian energies of $C$ and $A$ agree along a
-sequence $\alpha_k\to\infty$, the minimum separation of $C$ is $\sqrt{2/\sqrt3}$
+sequence $\alpha_k\to\infty$ with $\alpha_k\ge1$, the minimum separation of $C$ is $\sqrt{2/\sqrt3}$
 (\texttt{periodic\_minSep\_eq\_of\_energy}).
 \item \emph{(Uniqueness, conditional.)} Under the hypothesis \texttt{h\_pack} (uniqueness of
 the densest periodic circle packing, Thue and Fejes T\'oth, \tier{L}), such a $C$ is an
-isometric image of $A$ (\texttt{periodic\_unique\_of\_packing}).
+isometric image of $A$ (\texttt{periodic\_unique\_of\_packing}, stated with the coset sums of
+item~3; the version with the upstream energy is proved for the single-Gaussian route).
 \item \emph{(Single Gaussian, conditional.)} If the periodic deficit identity
 \cite[eq.~(14)]{FP26} and first-shell strictness \cite[Lemma~4.2]{FP26} hold for an auxiliary
 function $f$, equality of energies at \emph{one} $\alpha_0$ already forces the separation
 bound. The minorant hypothesis is discharged with the genuine auxiliary function of the
 OpenAI development (\texttt{fAlpha\_minorant}).
 \item \emph{(Controls.)} $A$ itself is such a configuration (positive control); the vacancy
-$A\setminus\{0\}$, which has the same density and energy, is the carrier of \emph{no}
-periodic configuration (\texttt{vacancy\_not\_periodic}), so periodicity cannot be dropped.
+$A\setminus\{0\}$, which has the same density and energy as $A$ (kernel-checked in the same
+repository, \texttt{vacancy\_energy}), is the carrier of \emph{no} periodic configuration (\texttt{vacancy\_not\_periodic}), so periodicity cannot be dropped.
 \end{enumerate}
 \end{theorem}
 
@@ -237,16 +239,21 @@ periodic configuration (\texttt{vacancy\_not\_periodic}), so periodicity cannot 
 \end{center}
 
 \paragraph{What is \emph{not} proved.} The uniqueness theorem is not unconditional in Lean.
-Three inputs remain hypotheses: the shifted Poisson summation for a rank-two lattice behind
-the deficit identity (Mathlib has Poisson summation in dimension one only; our search found
-none for general lattices), first-shell strictness, which the source derives from numerical
+The inputs that remain hypotheses are: the shifted Poisson summation for a rank-two lattice behind
+the deficit identity, together with the sign of its Fourier term ($T\ge0$, left free in the formal
+statement) and the summability of its terms (Mathlib has Poisson summation in dimension one only;
+our search found none for general lattices), first-shell strictness, which the source derives from numerical
 estimates of the OpenAI preprint and which has no formal counterpart upstream (established by
 text search, not by proof of absence), and the planar packing theorem. Whether our formal
 statements faithfully render the literature must be confirmed by a human reader.
 
 \paragraph{Conditional corollaries D5, D6 \tier{A}.} Taking RH and GRH as \emph{hypotheses},
-the Lean kernel checks that the analytically continued energy functions of $E_8$ and $A_2$
-have no zero in explicit regions. We do not rely on the 2026 Lean archive of Alp\"oge and
+the Lean kernel checks that all zeros in the critical strip of $6a^{-s/2}\zeta(s/2)L(s/2,\chi_{-3})$
+(for $A_2$) lie on $\Re s=1$, and those of $240\,\zeta(s)\zeta(s-3)$ (for $E_8$) on
+$\Re s=\tfrac12$ or $\tfrac72$; both print the three standard axioms
+(\texttt{lean/D5D6\_axioms\_2026-12-14.log}). The identification of these functions with the
+lattice energies (statements S1, S2) still contains \texttt{sorry}, and this file uses an
+older pin (Mathlib \texttt{85e3a25e}). We do not rely on the 2026 Lean archive of Alp\"oge and
 Claude \cite{AC26}, whose status is disputed \cite{Schiller26}; see Section~\ref{sec:further}.
 
 \section{The neuro-symbolic method}\label{sec:method}
@@ -284,13 +291,13 @@ instance and shown not to be droppable. (6)~\emph{Human gates}: statement fideli
 promotion and publication are decided by a person.
 
 \paragraph{What we observed (anecdotal, one project, no benchmark).} Four orchestrated rounds
-used fourteen model runs; all five Lean files they produced passed the independent verifier
-and the final recompilation. Two failures are worth recording. A false belief (``the
+produced five Lean files; each was recompiled by the lead before commit, and an independent
+verifier agent reviewed every round (its reports are kept in the session, not in the repository). Two failures are worth recording. A false belief (``the
 upstream energy module is not built'') was stated by one run and repeated by later runs
 until a scout checked the build directory; the proofs written under that belief stayed
 valid, because they had copied the definitions verbatim and these were later proved equal
 to the originals by reflexivity. A locally run 7-billion-parameter prover model
-(JEPA-LeanLM~v3, CPU) answered two test goals in $100$ to $130$ seconds each; neither answer
+(JEPA-LeanLM~v3, CPU; test not archived in the repositories) answered two test goals in $100$ to $130$ seconds each; neither answer
 compiled (one cites a lemma that does not exist). The symbolic check is what kept both
 failures harmless. A third lesson is numerical: a lower bound read off as ``$12.696$'' from a
 centre of a certified square is really $12.6864$, the left edge of the square; the
@@ -318,8 +325,8 @@ the flat torus).
 \end{problem}
 
 \paragraph{The Riemann hypothesis archive of Alp\"oge and Claude \cite{AC26}.} If that proof
-is accepted by the community, D5 and D6 become unconditional and give
-$\varphi(A_2)=\varphi(E_8)=-\tfrac12$. We do not assume this. The archive has been criticised,
+is accepted by the community, D5 and D6 become unconditional; with S2 and the classical
+non-vanishing on the edge of the strip, this would give $\varphi(A_2)=\varphi(E_8)=-\tfrac12$. We do not assume this. The archive has been criticised,
 and an audit \cite{Schiller26} does not certify it. The proposal compatible with our rules is
 to keep RH and GRH as hypotheses of every statement, and to treat the archive as an object
 of audit (statement fidelity of its top-level theorem, axiom footprint, non-vacuity of its
