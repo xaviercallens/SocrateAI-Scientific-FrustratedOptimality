@@ -39,5 +39,7 @@ Le but, les échelons à jour et la boucle de travail sont dans `program/GOAL.md
 
 F5 (préenregistré le 2026-12-14, tag `prereg/F5`) : scan Rust 12,1 ≤ Re s ≤ 13,5, 0 < Im s ≤ 1000 ; succès = chaque zéro trouvé a un certificat Arb (carré de demi-côté ≤ 0,01, enroulement 1) ; aucune conclusion sur sup Re ρ ni sur l'exhaustivité ; arrêt si un seul zéro échoue à la certification (le noter dans LL.md).
 
+F3 (préenregistré le 2026-12-14, tag `prereg/F3`) : comparer σ_Leech/24 à la loi limite de σ_L/n pour un réseau aléatoire (Strömbergsson–Södergren, Thm 1 : σ{T_j} racine de T_1^{-2σ} = Σ_{j≥2} T_j^{-2σ}, T_j processus de Poisson d'intensité 1/2), par simulation (graine fixée) ; succès = un tableau de quantiles et le rang de Leech, avec les hypothèses du lemme 1 (indépendance des exposants) discutées ; le résultat est Tier C (n = 24 fini, limite n → ∞) ; aucune promotion.
+
 Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer
 `prereg/<id>`. Une métrique changée après coup doit être déclarée dans `LL.md`.
