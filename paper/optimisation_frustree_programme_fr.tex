@@ -1,0 +1,796 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollaire}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\newtheorem{problem}[theorem]{Problème}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+
+\title{\textbf{Optimalité frustrée}\\[0.3em]
+\large Un programme de recherche neuro-symbolique : frustration à double échelle, zéros certifiés\\
+de la fonction zêta de Leech, étapes vérifiées par le noyau vers l'unicité périodique,\\
+et un solveur Rust}
+\author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
+\small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
+\texttt{triangular-universal-optimality-lean}}
+\date{Version 2, 14 décembre 2026 --- non relu par des pairs}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Une configuration peut être optimale en un sens et obstruée en un autre. Nous
+rendons cela précis au moyen de deux indices. La \emph{frustration d'échelle} $\Phi$ d'une
+famille d'objectifs $(E_\alpha)_{\alpha>0}$ est la plus petite perte relative dans le pire
+cas, $\inf_x\sup_\alpha\log(E_\alpha(x)/\inf E_\alpha)$ ; elle s'annule exactement lorsqu'il
+existe un optimum universel. La \emph{frustration arithmétique} $\varphi(L)$ d'un réseau
+mesure à quel point les zéros de sa fonction zêta d'Epstein pénètrent dans le demi-plan de
+convergence absolue. L'\emph{optimalité frustrée}, c'est $\Phi=0$ avec $\varphi>0$, et le
+réseau de Leech en est l'exemple. Cet article (i) développe un cadre purement mathématique
+\emph{à double échelle}, construit uniquement sur l'involution qui échange une échelle
+$\alpha$ et $1/\alpha$. Il démontre un lemme de réflexion, un principe minimax autodual et un
+théorème d'obstruction : un optimum parmi les réseaux pour la gaussienne à toute échelle doit
+être un réseau le plus dense dont le dual est lui aussi le plus dense. Par conséquent,
+l'indice de frustration gaussien parmi les réseaux est strictement positif en dimensions
+$3,5,6,7$. (ii) Il introduit \texttt{frustopt}, un solveur Rust sans dépendance, proposé comme
+premier module d'optimisation de la lignée Numerica issue de \texttt{rusty-SUNDIALS}. Ses cas
+d'usage retrouvent des réponses exactes, trouvent $\Phi_2\approx0$ au réseau hexagonal et
+$\Phi_4\approx0$ en $D_4$, et trouvent $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ sur une
+grille d'échelles raffinée. Numériquement, en dimension trois, le compromis minimax entre FCC
+et BCC est le réseau « mean-centred cuboidal », que Conway et Sloane décrivent comme le
+réseau isodual le plus dense. (iii) Il consigne $51$ zéros de la fonction zêta de Leech
+certifiés par arithmétique d'intervalles (boules) ainsi qu'un demi-plan sans zéro certifié,
+qui donnent $0.686<\varphi(\Lambda_{24})<1.412$. (iv) Il présente une formalisation en
+Lean~4, vérifiée par le noyau, de la voie par séparation minimale vers l'unicité périodique du
+réseau hexagonal, les données restantes étant conservées comme hypothèses explicites. Tout au
+long de l'article, les modèles de langage proposent et seuls des vérificateurs symboliques
+décident, et chaque affirmation porte un statut explicite. Les sorties du solveur sont en
+virgule flottante ; l'article n'est pas relu par des pairs, et la nouveauté de ses résultats
+n'est pas confirmée.
+\end{abstract}
+
+\section{Introduction : ce que « frustré » signifie ici}
+
+En physique, un système est frustré lorsque ses préférences locales ne peuvent pas toutes être
+satisfaites à la fois. Nous employons ce mot pour une situation voisine, purement
+mathématique : \emph{un objet est optimal pour toute une famille de critères, et un critère
+compagnon naturel est pourtant mis en échec}.
+
+Soit $L\subset\R^d$ un réseau et $\zeta_L(s)=\sum_{x\in L\setminus\{0\}}\abs{x}^{-2s}$,
+absolument convergente pour $\Re s>d/2$. Pour $s>d/2$ réel, c'est l'énergie de Riesz de $L$,
+de sorte que $\zeta_L$ est à la fois une énergie (géométrie) et une série de Dirichlet
+(arithmétique).
+
+\begin{definition}[Indice de frustration]\label{def:phi}
+$\varphi(L)=\sup\{\Re\rho:\zeta_L(\rho)=0\}-d/2$. Nous disons que $L$ est
+\emph{arithmétiquement non frustré} si $\varphi(L)\le 0$, et \emph{frustré} sinon.
+\end{definition}
+
+\begin{definition}[Optimalité frustrée]
+Une configuration présente une \emph{optimalité frustrée} si elle est universellement optimale
+(elle minimise l'énergie de tout potentiel complètement monotone du carré de la distance parmi
+les configurations de même densité) et si $\varphi>0$.
+\end{definition}
+
+L'optimalité universelle est connue pour $E_8$ et $\Lambda_{24}$ \cite{CKMRV22} et, en
+dimension deux, fait l'objet d'une prépublication d'OpenAI de 2026 accompagnée d'une preuve en
+Lean~4 \cite{OpenAI26}, que nous importons et que nous n'avons auditée qu'au niveau décrit à
+la section~\ref{sec:lean}. La question compagnon de l'unicité dans le plan a été résolue par
+Faulhuber et Petersen \cite{FP26} ; parmi les réseaux, elle remonte à Montgomery
+\cite{Montgomery88}.
+
+La section~\ref{sec:dual} ajoute un second indice, indépendant, la frustration d'échelle
+$\Phi$, et précise la définition : l'optimalité frustrée signifie $\Phi=0$ et $\varphi>0$. La
+thèse du programme est que ces deux faces, énergie et arithmétique, doivent être étudiées
+ensemble, avec des énoncés vérifiés par machine partout où c'est possible, et que l'écart entre
+elles est mesurable : pour $A_2$ et $E_8$ l'indice est $\le0$, pour $\Lambda_{24}$ il est
+strictement positif et nous pouvons l'encadrer.
+
+\section{Statut de chaque affirmation}\label{sec:status}
+
+Niveaux : \tier{A} énoncé vérifié par le noyau de Lean~4 avec les trois axiomes standard
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), sous réserve de la fidélité
+de l'énoncé formel ; \tier{B} calcul certifié (arithmétique d'intervalles), pas encore
+réexécuté par une partie indépendante ; \tier{L} cité de la littérature, non redémontré ;
+\tier{C} argument humain, heuristique ou conjecture ; \tier{X} expérience en virgule flottante.
+Aucun niveau n'a été attribué par un modèle de langage seul à un résultat qui n'avait pas passé
+le vérificateur correspondant ; l'attribution elle-même attend encore une relecture humaine.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+Résultat & Niveau & Dépend de \\ \midrule
+Th.~\ref{thm:zeros} : 51 zéros de $\zeta_{\Lambda_{24}}$, $\Re s>12$ & B & Arb, borne de Deligne \\
+Th.~\ref{thm:dom} : aucun zéro avec $\Re s\ge 13.412$ & B & Arb, borne de Deligne \\
+Cor.~\ref{cor:bracket} : $0.686<\varphi(\Lambda_{24})<1.412$ & B & les deux théorèmes ci-dessus \\
+Prop.~\ref{prop:euler} : $\varphi(A_2),\varphi(E_8)\le0$ & élémentaire & produits eulériens \\
+Position de Leech dans la loi des réseaux aléatoires & X & \cite{SS13}, simulation \\
+Estimation sur le tore de Kronecker $\sigma_K\in(12.9,13.0)$ & X/C & optimiseur local, ne démontre rien \\
+D5, D6 (zéros des énergies de $A_2$, $E_8$) & A, conditionnel & RH, GRH comme hypothèses \\
+Th.~\ref{thm:lean} : chaîne d'unicité périodique & A, conditionnel & trois hypothèses explicites \\
+Lemme~\ref{lem:reflection}, Prop.~\ref{prop:selfdual}, \ref{prop:toy}, Lemme~\ref{lem:attain} & C & preuves dans cet article \\
+Th.~\ref{thm:obstruction}, Cor.~\ref{cor:dims} : $\Phi_d>0$ pour $d=3,5,6,7$ & C & réseaux les plus denses \tier{L} \\
+$\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ au réseau m.c.c.\ ; $\Phi_4\approx0$ en $D_4$ & X & \texttt{frustopt} \\
+Conjecture de frustration~\ref{conj:hecke} & C & --- \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Le versant arithmétique : zéros de la fonction zêta de Leech}\label{sec:zeros}
+
+Écrivons $Z(s)=2^{s}\zeta_{\Lambda_{24}}(s)=\sum_{n\ge2}a(n)n^{-s}$ avec
+$a(n)=\tfrac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr)\ge0$, de sorte que
+\[
+Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr),\qquad a(2)=196560 .
+\]
+
+\begin{theorem}[\tier{B}]\label{thm:zeros}
+Il existe $51$ carrés fermés, centrés en des points $s_k$ avec $0<\Im s_k\le1000$ et de
+demi-côté $10^{-2}$, $10^{-3}$ ou $10^{-4}$, chacun contenu dans $\Re s>12$ et chacun
+contenant exactement un zéro de $\zeta_{\Lambda_{24}}$ compté avec multiplicité. Le carré le
+plus à droite est centré en $12.69635\ldots+875.01124\ldots i$ et se trouve dans
+$\Re s>12.6864$ ; le plus à gauche est centré en $12.00265\ldots+269.76853\ldots i$.
+\end{theorem}
+\noindent\emph{Méthode.} Le nombre d'enroulement de $Z$ le long du bord de chaque carré est encadré par
+l'arithmétique d'intervalles (boules) d'Arb \cite{Arb} ; $\zeta(s)$ et $\zeta(s-11)$ sont
+évaluées rigoureusement et $L(\Delta,s)$ est sommée jusqu'à $N=500$ avec la borne de reste
+$\abs{T_N}\le 2N^{7-\sigma}/(\sigma-7)$ issue de la borne de Deligne et de $d(n)\le2\sqrt n$.
+Les carrés proviennent d'une recherche sur grille en virgule flottante (les $14$ zéros avec
+$\Im s\le200$ ont été trouvés par Python et par une implémentation Rust indépendante, en
+accord à $4.3\cdot10^{-14}$ près ; la plage $200<\Im s\le1000$ n'a été explorée que par le
+balayage Rust) ; la recherche ne prétend \emph{nullement à l'exhaustivité}. Les carrés sont
+deux à deux disjoints (écart minimal en $\Im s$ : $2.95$), vérification faite sur le fichier
+de certificats mais ne faisant pas encore partie du script de certification. Par la presque
+périodicité de Bohr, il existe alors une infinité de zéros dans $\Re s>12$ (corollaire~3.3 du
+brouillon compagnon), phénomène découvert d'abord par Davenport et Heilbronn \cite{DH36} pour
+les formes binaires.
+
+\begin{theorem}[\tier{B}]\label{thm:dom}
+$\zeta_{\Lambda_{24}}(s)\ne0$ pour $\Re s\ge13.412$.
+\end{theorem}
+\noindent\emph{Méthode.} Si $\sum_{n\ge3}a(n)n^{-\sigma}<a(2)2^{-\sigma}$, le premier terme
+domine et il n'y a aucun zéro sur $\Re s=\sigma$ ; le rapport est décroissant en $\sigma$. En
+$\sigma=13.412$, Arb donne $a(2)2^{-\sigma}-\sum_{n\ge3}a(n)n^{-\sigma}=0.016025\pm3\cdot10^{-7}$.
+Le croisement en virgule flottante est $13.4110697$. C'est l'équation de dominance de
+Str\"ombergsson et S\"odergren \cite[lemme~1]{SS13} ; leur égalité avec $\sup\Re\rho$
+requiert que les exposants $\log n$ soient indépendants sur $\mathbb Q$, ce qui est faux ici
+($\log4=2\log2$), si bien que pour Leech la valeur n'est qu'une borne supérieure.
+
+\begin{corollary}[\tier{B}]\label{cor:bracket}
+$0.686<\varphi(\Lambda_{24})<1.412$.
+\end{corollary}
+
+\begin{proposition}\label{prop:euler}
+$\zeta_{A_2}$ n'a aucun zéro dans $\Re s>1$ et $\zeta_{E_8}$ aucun dans $\Re s>4$ ; par
+conséquent $\varphi(A_2)\le0$, $\varphi(E_8)\le0$.
+\end{proposition}
+\noindent En effet, $\zeta_{A_2}$ et $\zeta_{E_8}$ sont, à des facteurs élémentaires près,
+$\zeta(s)L(s,\chi_{-3})$ et $\zeta(s)\zeta(s-3)$.
+
+\paragraph{Où se situe Leech parmi les réseaux \tier{X}.} Pour un réseau aléatoire de grande
+dimension $n$, $\sup\Re\rho/n$ suit une loi limite explicite \cite[th.~1]{SS13}. Dans une
+simulation de cette loi (6000 tirages), l'encadrement certifié pour Leech,
+$[12.6864,13.412]/24$, tombe à peu près entre le 5\textsuperscript{e} et le
+12\textsuperscript{e} centile (médiane de la loi : $0.83$ ; seuls les quantiles jusqu'à
+$75\%$ sont fiables dans notre simulation). Il s'agit d'une comparaison heuristique : la loi
+est une limite quand $n\to\infty$, et $n=24$ est fini. Selon elle, Leech est moins frustré
+qu'un réseau typique.
+
+\paragraph{Une heuristique pour la vraie valeur \tier{X/C}.} Par le théorème de Kronecker,
+l'adhérence de $\{Z(\sigma+it)\}_t$ est l'image de $H(\sigma,\theta)=\sum a(n)n^{-\sigma}
+e^{i\sum_p v_p(n)\theta_p}$ sur un tore. Un optimiseur local (400 termes, 78 nombres premiers,
+200 points de départ par $\sigma$) fait descendre la somme tronquée sous $10^{-14}$ aux quatre
+valeurs testées $\sigma\in[12.696,12.9]$ et ne parvient pas à la faire descendre sous le reste
+(calculé avec mpmath) aux cinq valeurs testées $\sigma\in[13.0,13.4]$. Cela suggère
+$\sup\Re\rho\in(12.9,13.0)$ ; un optimiseur local qui échoue ne démontre rien, et
+l'encadrement certifié reste inchangé.
+
+\begin{conjecture}[\tier{C}]\label{conj:hecke}
+Parmi les réseaux pairs unimodulaires, $\varphi(L)\le0$ si et seulement si la série thêta de
+$L$ est une forme propre de Hecke.
+\end{conjecture}
+\noindent Le sens « si » est élémentaire. Premier test : les $24$ réseaux de Niemeier.
+
+\section{Frustration à double échelle : un cadre purement mathématique}\label{sec:dual}
+
+Cette section remplace le « point de vue à double échelle » informel du premier brouillon par
+des définitions et des démonstrations. Aucun principe physique n'est utilisé : la seule donnée
+est une involution qui échange une échelle $\alpha$ et l'échelle inverse $1/\alpha$.
+
+\subsection{Familles d'échelles et indice de frustration}
+
+\begin{definition}[Famille d'échelles, frustration]\label{def:scale}
+Soit $X$ un ensemble et $E:X\times(0,\infty)\to(0,\infty)$, $(x,\alpha)\mapsto E_\alpha(x)$,
+avec $m_\alpha=\inf_X E_\alpha>0$. Le \emph{profil de frustration} de $x$ est
+$r_x(\alpha)=\log E_\alpha(x)-\log m_\alpha\ge0$, sa \emph{frustration} est
+$F(x)=\sup_{\alpha>0}r_x(\alpha)\in[0,\infty]$, et l'\emph{indice de frustration} de la
+famille est $\Phi=\inf_X F$. Pour une fenêtre $W\subset(0,\infty)$, nous notons $F^W,\Phi^W$
+les mêmes quantités avec $\alpha\in W$ ; clairement $\Phi^W\le\Phi$.
+\end{definition}
+
+Un \emph{optimum universel} est un $x$ tel que $F(x)=0$, c'est-à-dire un minimiseur de chaque
+$E_\alpha$. Par conséquent $\Phi=0$ s'il existe un optimum universel, et $\Phi>0$ signifie que
+la famille est \emph{frustrée} : tout candidat perd un facteur au moins $e^{\Phi}$ à une
+certaine échelle. Lorsque l'infimum est atteint, $\Phi=0$ équivaut à l'existence d'un optimum
+universel.
+
+\subsection{Structure à double échelle}
+
+\begin{definition}[Structure à double échelle]\label{def:dualscale}
+Une famille d'échelles possède une \emph{structure à double échelle} s'il existe une
+involution $x\mapsto x^*$ de $X$ et une fonction $c:(0,\infty)\to(0,\infty)$ telles que
+$E_\alpha(x)=c(\alpha)\,E_{1/\alpha}(x^*)$ pour tous $x$ et $\alpha$. Un point est
+\emph{autodual} si $E_\alpha(x^*)=E_\alpha(x)$ pour tout $\alpha$.
+\end{definition}
+
+\begin{lemma}[Réflexion]\label{lem:reflection}
+Sous une structure à double échelle, $m_\alpha=c(\alpha)\,m_{1/\alpha}$ et
+$r_x(\alpha)=r_{x^*}(1/\alpha)$. Par conséquent
+\[
+F(x)=\max\Bigl(\sup_{\alpha\ge1}r_x(\alpha),\ \sup_{\alpha\ge1}r_{x^*}(\alpha)\Bigr),\qquad
+F(x^*)=F(x),
+\]
+et pour $x$ autodual, $F(x)=\sup_{\alpha\ge1}r_x(\alpha)$. Il en va de même sur toute fenêtre
+$W$ telle que $W=W^{-1}$.
+\end{lemma}
+\begin{proof}
+Comme $x\mapsto x^*$ est une bijection de $X$,
+$m_\alpha=\inf_x c(\alpha)E_{1/\alpha}(x^*)=c(\alpha)\inf_y E_{1/\alpha}(y)=c(\alpha)m_{1/\alpha}$.
+En divisant, $E_\alpha(x)/m_\alpha=E_{1/\alpha}(x^*)/m_{1/\alpha}$, ce qui est la seconde
+identité. En scindant $\sup_{\alpha>0}$ en $\alpha\ge1$ et $\alpha\le1$ et en substituant
+$\alpha\mapsto1/\alpha$ dans la seconde partie, on obtient la formule pour $F$, qui est
+symétrique en $x,x^*$.
+\end{proof}
+
+Le lemme est le principe de calcul du solveur de la section~\ref{sec:solver} : on n'a jamais
+besoin d'une échelle inférieure à $1$, où les sommes sur réseau convergent lentement ; on
+évalue à la place l'objet dual à l'échelle inverse.
+
+\begin{proposition}[Minimax autodual, cas convexe]\label{prop:selfdual}
+Soit $X$ une partie convexe d'un espace vectoriel réel, $x\mapsto x^*$ une involution affine
+de $X$ donnant une structure à double échelle, et supposons $x\mapsto r_x(\alpha)$ convexe
+pour tout $\alpha$. Alors $F((x+x^*)/2)\le F(x)$ et $(x+x^*)/2$ est un point fixe de
+l'involution. Par conséquent $\Phi=\inf\{F(x):x=x^*\}$ : le minimax peut être recherché parmi
+les points autoduaux.
+\end{proposition}
+\begin{proof}
+$F$ est un supremum de fonctions convexes, donc convexe, et $F(x^*)=F(x)$ par le
+lemme~\ref{lem:reflection}. Donc $F(\tfrac{x+x^*}2)\le\tfrac12F(x)+\tfrac12F(x^*)=F(x)$. Une
+involution affine fixe le milieu de $x$ et $x^*$.
+\end{proof}
+
+\begin{proposition}[Une famille à double échelle sous forme close]\label{prop:toy}
+Sur $X=(0,\infty)$, soit $E_\alpha(R)=R/\sqrt\alpha+\sqrt\alpha/R$, avec $R^*=1/R$ et
+$c\equiv1$. Alors $m_\alpha=2$, $\Phi=\infty$ (aucun optimum universel), et sur la fenêtre
+$W_A=[1/A,A]$, $A\ge1$,
+\[
+\Phi^{W_A}=\log\cosh\bigl(\tfrac12\log A\bigr),\quad\text{atteint seulement au point autodual } R=1 .
+\]
+\end{proposition}
+\begin{proof}
+Avec $u=\log R$ et $v=\tfrac12\log\alpha$, $E_\alpha(R)=2\cosh(u-v)$, donc $m_\alpha=2$ et
+$r_R(\alpha)=\log\cosh(u-v)$, non borné en $v$. Sur $W_A$, $v\in[-\frac12\log A,\frac12\log A]$
+et $\sup_v\log\cosh(u-v)=\log\cosh(\abs u+\frac12\log A)$, minimal exactement en $u=0$.
+\end{proof}
+\noindent La fonction $R+\alpha/R$ est l'« échelle effective » des travaux antérieurs de
+l'auteur sur la double échelle, utilisée ici comme une simple fonction : aucune interprétation
+physique n'intervient.
+
+\subsection{Réseaux : réflexion, atteinte et un théorème d'obstruction}
+
+Soit $\mathcal L_d$ l'espace des réseaux de covolume un dans $\R^d$ et
+$\theta_L(\alpha)=\sum_{x\in L}e^{-\pi\alpha\abs x^2}$. La formule sommatoire de Poisson donne
+$\theta_L(\alpha)=\alpha^{-d/2}\theta_{L^*}(1/\alpha)$ \cite{SPLAG}, et $L\mapsto L^*$ est une
+involution de $\mathcal L_d$ : la famille gaussienne $E_\alpha=\theta_\cdot(\alpha)$ possède une
+structure à double échelle avec $c(\alpha)=\alpha^{-d/2}$. Notons $\Phi_d$ son indice de
+frustration et $\lambda(L)$ le carré de la norme minimale. Comme $\theta_L(\alpha)\le\theta_M(\alpha)$
+pour tout $\alpha$ équivaut à $\theta_{L^*}(\alpha)\le\theta_{M^*}(\alpha)$ pour tout $\alpha$,
+$L$ est un optimum universel si et seulement si $L^*$ en est un.
+
+\begin{lemma}[Atteinte]\label{lem:attain}
+$\Phi_d$ est atteint, et $\Phi_d=0$ si et seulement si un réseau minimise $\theta_L(\alpha)$
+parmi les réseaux de covolume un pour tout $\alpha>0$.
+\end{lemma}
+\begin{proof}
+Comme $\theta\ge1$, $m_\alpha\ge1$ ; et $F(\Z^d)<\infty$ car
+$1\le m_\alpha\le\theta_{\Z^d}(\alpha)$, qui tend vers $1$ quand $\alpha\to\infty$. Par
+conséquent $\Phi_d<\infty$. Si $v\in L$ vérifie $\abs v^2=\lambda(L)$, alors
+$\theta_L(1)\ge\sum_{k\in\Z}e^{-\pi k^2\lambda(L)}=\lambda(L)^{-1/2}\sum_ke^{-\pi k^2/\lambda(L)}\ge\lambda(L)^{-1/2}$
+par la formule de Poisson en dimension un. Par conséquent
+$F(L)\ge r_L(1)\ge-\tfrac12\log\lambda(L)-\log m_1$, de sorte que tout ensemble de sous-niveau
+$\{F\le C\}$ est contenu dans $\{\lambda\ge\delta\}$ pour un certain $\delta>0$, qui est
+compact par le critère de compacité de Mahler \cite{Cassels59}. Chaque $r_\cdot(\alpha)$ est
+continue sur $\mathcal L_d$ (la série définissant $\theta$ converge localement uniformément sur
+les compacts de matrices de Gram), donc $F$ est semi-continue inférieurement et atteint son
+infimum sur un ensemble de sous-niveau compact.
+\end{proof}
+
+\begin{theorem}[Obstruction à double échelle]\label{thm:obstruction}
+Si $L\in\mathcal L_d$ minimise $\theta(\alpha)$ pour tout $\alpha>0$, alors $L$ et $L^*$ sont
+tous deux des empilements de réseau les plus denses de $\R^d$.
+\end{theorem}
+\begin{proof}
+Supposons que $M\in\mathcal L_d$ vérifie $\lambda(M)>\lambda(L)$. Pour $\alpha\ge1$, chaque
+terme non nul de $\theta_M$ vérifie $e^{-\pi\alpha q}\le e^{-\pi(\alpha-1)\lambda(M)}e^{-\pi q}$,
+donc $\theta_M(\alpha)-1\le e^{-\pi(\alpha-1)\lambda(M)}(\theta_M(1)-1)$, tandis que
+$\theta_L(\alpha)-1\ge e^{-\pi\alpha\lambda(L)}$. Par conséquent $\theta_M(\alpha)<\theta_L(\alpha)$
+pour tout $\alpha$ assez grand, une contradiction. Donc $\lambda(L)$ est maximal : $L$ est un
+réseau le plus dense. Comme $L^*$ est aussi un optimum universel, le même argument s'applique
+à $L^*$.
+\end{proof}
+
+\noindent Autrement dit : la petite échelle $\alpha\to\infty$ ne voit que l'empilement de $L$,
+la grande échelle $\alpha\to0$ ne voit que l'empilement de $L^*$, et un optimum universel doit
+l'emporter aux deux. L'énoncé est élémentaire et très probablement connu (comparer
+\cite{SS06,CK07}) ; nous ne revendiquons pas de nouveauté.
+
+\begin{corollary}\label{cor:dims}
+$\Phi_2=\Phi_8=\Phi_{24}=0$, et $\Phi_d>0$ pour $d=3,5,6,7$. De plus, $\Phi_4=0$ si et
+seulement si $D_4$ minimise $\theta(\alpha)$ parmi les réseaux de covolume un pour tout
+$\alpha$.
+\end{corollary}
+\begin{proof}
+$d=2$ : le réseau hexagonal minimise $\theta$ pour tout $\alpha$ \cite{Montgomery88} \tier{L}.
+$d=8,24$ : $E_8$ et $\Lambda_{24}$ sont universellement optimaux parmi toutes les
+configurations de leur densité \cite{CKMRV22} \tier{L}, en particulier parmi les réseaux. En
+dimensions $3\le d\le8$, le réseau le plus dense est connu et unique à similitude près
+($A_3,D_4,D_5,E_6,E_7,E_8$ ; voir \cite[chap.~1]{SPLAG}) \tier{L}. Pour $d=3,5,6,7$, son dual,
+renormalisé au covolume un, a un nombre de contact différent ($8,10,54,56$ contre
+$12,40,72,126$ ; recalculés à la section~\ref{sec:usecases}), il n'est donc pas le plus dense,
+et le théorème~\ref{thm:obstruction} joint au lemme~\ref{lem:attain} donne $\Phi_d>0$. Pour
+$d=4$, le seul candidat est $D_4$, qui est semblable à son dual.
+\end{proof}
+
+\begin{remark}[Image de Mellin : l'équation fonctionnelle d'Epstein]\label{rem:mellin}
+La transformée de Mellin change la réflexion $\alpha\mapsto1/\alpha$ en
+$\pi^{-s}\Gamma(s)Z_L(s)=\pi^{-(d/2-s)}\Gamma(d/2-s)Z_{L^*}(d/2-s)$, avec
+$Z_L(s)=\sum_{x\ne0}\abs x^{-2s}$. Au point fixe $s=d/4$, $Z_L(d/4)=Z_{L^*}(d/4)$ pour tout
+$L$ : par exemple $Z_{\mathrm{FCC}}(3/4)=Z_{\mathrm{BCC}}(3/4)$, ce que le solveur reproduit
+sur tous les chiffres imprimés (section~\ref{sec:usecases}).
+\end{remark}
+
+\subsection{Deux frustrations, une définition}
+
+Nous disposons maintenant de deux indices : la \emph{frustration d'échelle} $\Phi$, qui porte
+sur les énergies, et la \emph{frustration arithmétique} $\varphi$ de la
+définition~\ref{def:phi}, qui porte sur les zéros. Aucun des deux ne détermine l'autre :
+$F(\Lambda_{24})=0$ (corollaire~\ref{cor:dims}) et pourtant $\varphi(\Lambda_{24})>0.686$
+(corollaire~\ref{cor:bracket}), tandis que $F(A_2)=F(E_8)=0$ avec $\varphi\le0$. C'est le sens
+précis de l'\emph{optimalité frustrée} : optimal à toute échelle, frustré dans son
+arithmétique. Par contraste, $A_2$ et $E_8$ ne sont frustrés sur aucun des deux plans, et FCC
+est frustré dès le niveau des échelles.
+
+\section{Le versant géométrique en Lean 4 : unicité périodique du réseau hexagonal}\label{sec:lean}
+
+Faulhuber et Petersen \cite{FP26} ont démontré que, à un déplacement euclidien près, le réseau
+hexagonal $A$ est l'unique configuration \emph{périodique} de densité un qui atteint le minimum
+universel. Nous avons formalisé leur voie par séparation minimale (leur section~3) et la partie
+algébrique de leur voie par une seule gaussienne (section~4) au-dessus du développement
+d'OpenAI épinglé (Lean~4.34.1, Mathlib \texttt{d13f23b7}). Les fichiers se trouvent dans la
+branche \texttt{d8a-periodic-uniqueness} de \texttt{triangular-universal-optimality-lean}
+(environ $2150$ lignes dans douze fichiers) ; chaque théorème ci-dessous n'affiche que les
+trois axiomes standard.
+
+\begin{theorem}[\tier{A}, sous réserve de la fidélité des énoncés]\label{thm:lean}
+Soit $\Lambda$ un $\Z$-réseau du plan de covolume $n$, soient $v_1,\dots,v_n$ dans des classes
+distinctes, et $C=\bigcup_i(v_i+\Lambda)$. Les énoncés suivants sont vérifiés par le noyau.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{(Structure.)} $C$ est localement fini, a une séparation minimale strictement
+positive, et a une densité un au sens du développement d'OpenAI
+(\texttt{ofZLattice\_upDensityOne}).
+\item \emph{(Asymptotique de Laplace ; \cite[lemme~3.1]{FP26}.)} La plus petite distance non
+nulle $r>0$ entre points de $C$ est atteinte et
+$-\frac1{\pi\alpha}\log\sum_{p}e^{-\pi\alpha d_p^2}\to r^2$ quand $\alpha\to\infty$
+(\texttt{periodic\_gaussian\_asymptotic}) ; pour $A$, la limite vaut $2/\sqrt3$.
+\item \emph{(Pont énergétique.)} Pour tout $\alpha>0$, l'énergie inférieure de $C$ définie par
+OpenAI (une $\liminf$ sur des disques centrés à l'origine) est égale à
+$\frac1n\sum_p e^{-\pi\alpha d_p^2}$ (\texttt{upEnergy\_gauss\_eq}) ; les définitions copiées
+utilisées dans la preuve sont égales à celles de l'amont par \texttt{rfl}.
+\item \emph{(Rigidité de la séparation.)} Si les énergies gaussiennes de $C$ et de $A$
+coïncident le long d'une suite $\alpha_k\to\infty$ avec $\alpha_k\ge1$, la séparation minimale
+de $C$ vaut $\sqrt{2/\sqrt3}$ (\texttt{periodic\_minSep\_eq\_of\_energy}).
+\item \emph{(Unicité, conditionnelle.)} Sous l'hypothèse \texttt{h\_pack} (unicité de
+l'empilement périodique de disques le plus dense, Thue et Fejes T\'oth, \tier{L}), un tel $C$
+est une image isométrique de $A$ (\texttt{periodic\_unique\_of\_packing}, énoncé avec les
+sommes sur les classes du point~3 ; la version avec l'énergie de l'amont est démontrée pour la
+voie par une seule gaussienne).
+\item \emph{(Une seule gaussienne, conditionnel.)} Si l'identité de déficit périodique
+\cite[éq.~(14)]{FP26} et la stricte inégalité sur la première couche \cite[lemme~4.2]{FP26}
+valent pour une fonction auxiliaire $f$, l'égalité des énergies en \emph{un seul} $\alpha_0$
+force déjà la borne de séparation. L'hypothèse de minorant est levée avec la véritable fonction
+auxiliaire du développement d'OpenAI (\texttt{fAlpha\_minorant}).
+\item \emph{(Contrôles.)} $A$ lui-même est une telle configuration (contrôle positif) ; la
+lacune $A\setminus\{0\}$, qui a la même densité et la même énergie que $A$ (vérifié par le
+noyau dans le même dépôt, \texttt{vacancy\_energy}), n'est le support d'\emph{aucune}
+configuration périodique (\texttt{vacancy\_not\_periodic}), de sorte qu'on ne peut pas
+supprimer la périodicité.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  hyp/.style={draw, dashed, rounded corners=2pt, align=center, inner sep=3pt},
+  >={Stealth[length=2mm]}]
+\node[box] (lap) {asymptotique\\de Laplace (2)};
+\node[box, right=of lap] (bridge) {pont\\énergétique (3)};
+\node[box, right=of bridge] (sep) {rigidité de la\\séparation (4)};
+\node[box, right=of sep] (uniq) {$C\cong A$\\(5)};
+\node[hyp, below=22mm of sep, xshift=16mm] (pack) {\texttt{h\_pack} : l'empilement périodique\\le plus dense est unique \tier{L}};
+\node[hyp, below=of bridge, xshift=8mm] (def) {identité de déficit (Poisson)\\stricte inégalité sur\\la première couche \tier{L}};
+\node[box, below=of lap, xshift=-6mm] (dens) {densité un,\\finitude locale (1)};
+\draw[->] (lap) -- (bridge); \draw[->] (bridge) -- (sep); \draw[->] (sep) -- (uniq);
+\draw[->] (pack.north -| uniq.south) -- (uniq.south); \draw[->] (def) -- (sep); \draw[->] (dens) -- (bridge);
+\end{tikzpicture}
+
+\small Cadres pleins : vérifiés par le noyau. Cadres en tirets : hypothèses explicites, jamais des axiomes.
+\end{center}
+
+\paragraph{Ce qui n'est \emph{pas} démontré.} Le théorème d'unicité n'est pas inconditionnel en
+Lean. Les données qui restent des hypothèses sont : la formule sommatoire de Poisson décalée
+pour un réseau de rang deux qui sous-tend l'identité de déficit, ainsi que le signe de son
+terme de Fourier ($T\ge0$, laissé libre dans l'énoncé formel) et la sommabilité de ses termes
+(Mathlib ne dispose de la formule de Poisson qu'en dimension un ; notre recherche n'en a trouvé
+aucune pour des réseaux généraux), la stricte inégalité sur la première couche, que la source
+déduit d'estimations numériques de la prépublication d'OpenAI et qui n'a pas d'équivalent
+formel en amont (établi par recherche textuelle, non par une preuve d'absence), et le théorème
+d'empilement plan. La fidélité de nos énoncés formels à la littérature doit être confirmée par un lecteur
+humain.
+
+\paragraph{Corollaires conditionnels D5, D6 \tier{A}.} En prenant RH et GRH comme
+\emph{hypothèses}, le noyau de Lean vérifie que tous les zéros dans la bande critique de
+$6a^{-s/2}\zeta(s/2)L(s/2,\chi_{-3})$ (pour $A_2$) se trouvent sur $\Re s=1$, et ceux de
+$240\,\zeta(s)\zeta(s-3)$ (pour $E_8$) sur $\Re s=\tfrac12$ ou $\tfrac72$ ; les deux
+n'affichent que les trois axiomes standard (\texttt{lean/D5D6\_axioms\_2026-12-14.log}).
+L'identification de ces fonctions avec les énergies des réseaux (énoncés S1, S2) contient
+encore \texttt{sorry}, et ce fichier utilise un épinglage plus ancien (Mathlib
+\texttt{85e3a25e}). Nous ne nous appuyons pas sur l'archive Lean de 2026 d'Alp\"oge et Claude
+\cite{AC26}, dont le statut est contesté \cite{Schiller26} ; voir la section~\ref{sec:further}.
+
+\section{\texttt{frustopt} : un solveur à double échelle pour l'optimisation frustrée}\label{sec:solver}
+
+\paragraph{Filiation.} \texttt{rusty-SUNDIALS} \cite{rustySUNDIALS} est le portage en Rust, par
+l'auteur, des solveurs SUNDIALS pour les équations différentielles ordinaires raides. Numerica
+est une évolution prévue de cette lignée vers un calcul numérique audité, organisée en trois
+couches : \emph{Solve} (solveurs rapides), \emph{Certify} (encadrements validés et certificats
+vérifiables) et \emph{Audit} (provenance, pré-enregistrement, contrôles négatifs, producteur
+distinct du vérificateur). Numerica est au stade de la planification, sans code de production
+pour l'instant. L'auteur appelle « Veridials » la continuation vérifiée de
+\texttt{rusty-SUNDIALS}. Nous proposons \texttt{frustopt} comme premier module
+d'\emph{optimisation} de cette lignée : même langage, mêmes trois couches. Il fournit
+aujourd'hui la couche Solve ; la couche Certify est spécifiée ci-dessous mais non implémentée.
+La crate se trouve dans \texttt{rust/frustopt} (environ $1000$ lignes, aucune dépendance
+externe, $10$ tests unitaires).
+
+\paragraph{Problème résolu.} Étant donné une famille d'échelles munie d'une structure à double
+échelle, calculer les minima intérieurs $m_\alpha$, le profil $r_x$, la frustration $F(x)$ et
+l'indice $\Phi^W=\min_x\max_{\alpha\in W}r_x(\alpha)$, un problème minimax. Pour les réseaux,
+$x$ parcourt $\mathcal L_d$, paramétré par une base triangulaire inférieure avec $\det=1$
+($d(d+1)/2-1$ paramètres réels).
+
+\paragraph{Algorithme (couche Solve).}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Évaluation à double échelle.} Par le lemme~\ref{lem:reflection}, $\theta$ n'est
+jamais sommée qu'en $\alpha\ge1$ : sur $L$ pour $r_L(\alpha)$, et sur $L^*$ (matrice de Gram
+$G^{-1}$) pour $r_L(1/\alpha)$. Les sommes utilisent l'énumération de Fincke--Pohst
+\cite{FP85} sur le facteur de Cholesky de la matrice de Gram, tronquée là où
+$\pi\alpha\abs x^2>40$.
+\item \emph{Minima intérieurs.} $m_\alpha$ est obtenu par Nelder--Mead multi-départs
+\cite{NM65} sur une grille géométrique de $\alpha\in[1,A]$. Les points de départ sont des
+réseaux connus, le minimiseur de l'échelle précédente et des perturbations aléatoires à graine
+fixée.
+\item \emph{Minimax extérieur.} $\Phi^W$ avec $W=[1/A,A]$ est obtenu par Nelder--Mead
+multi-départs sur $L\mapsto\max_{\alpha\in W\cap[1,\infty)}\max(r_L(\alpha),r_{L^*}(\alpha))$.
+\item \emph{Même dualité pour zêta.} $Z_L(s)$ en $s$ réel est calculée par le découpage de
+Riemann en $\alpha=1$ :
+$\pi^{-s}\Gamma(s)Z_L(s)=-\frac1s+\frac1{s-d/2}+\sum_{x\ne0}\frac{\Gamma(s,\pi\abs x^2)}{(\pi\abs x^2)^{s}}
++\sum_{y\in L^*\setminus0}\frac{\Gamma(d/2-s,\pi\abs y^2)}{(\pi\abs y^2)^{d/2-s}}$,
+valable pour tout réel $s\ne0,d/2$ (prolongement analytique compris).
+\end{enumerate}
+\noindent Temps d'exécution sur deux cœurs : $0.2$\,s pour $d=2$, $6$\,s pour $d=3$, $54$\,s
+pour $d=4$ ($33$ échelles). Tous les nombres sont en double précision \tier{X}.
+
+\paragraph{Couche Certify (spécifiée, non implémentée).}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Encadrements de $\theta$.} Utiliser l'arithmétique d'intervalles (boules) (Arb,
+comme à la section~\ref{sec:zeros}, ou un type boule en Rust pur ; c'est l'une des décisions
+de conception ouvertes de Numerica). Le reste est borné par
+$\sum_{\abs x^2>R^2}e^{-\pi\alpha\abs x^2}\le e^{-\pi(\alpha-\alpha_0)R^2}\theta_L(\alpha_0)$
+pour $\alpha>\alpha_0$, avec un encadrement en $\alpha_0$.
+\item \emph{Des bornes supérieures certifiées sur $\Phi$} nécessitent des bornes
+\emph{inférieures} certifiées sur $m_\alpha$. Les bornes de programmation linéaire de type
+Cohn--Elkies \cite{CE03,CK07} en fournissent de valides, avec des certificats duaux
+vérifiables. Elles valent sur toutes les configurations périodiques, de sorte qu'elles peuvent
+être trop faibles pour $d=3$ ; une méthode par séparation et évaluation restreinte aux
+réseaux est l'alternative.
+\item \emph{Bornes inférieures certifiées.} Le lemme~\ref{lem:reflection} donne, pour toute
+échelle $\alpha_0\ge1$,
+\[\Phi_d\ge\min_{L}\max\bigl(r_L(\alpha_0),r_{L^*}(\alpha_0)\bigr).\]
+C'est un problème à une seule échelle sur un compact (lemme~\ref{lem:attain}), et une
+méthode par séparation et évaluation avec arithmétique d'intervalles peut le trancher.
+\end{enumerate}
+
+\paragraph{Couche Audit.} L'expérience a été pré-enregistrée avant qu'aucune ligne de code ne
+soit écrite (\nolinkurl{experiments/F7_dualscale_solver/PREREG.md}). Les graines sont fixées.
+Les contrôles positifs aux réponses connues passent en premier. Chaque fichier de sortie est
+versionné (commit). Le lemme de réflexion~\ref{lem:reflection} est un premier candidat naturel
+pour un énoncé vérifié par le noyau.
+
+\section{Cas d'usage théoriques}\label{sec:usecases}
+
+Les cas d'usage ont trois objectifs. Certains confrontent le solveur à des réponses exactes,
+d'autres illustrent les théorèmes de la section~\ref{sec:dual}, et d'autres explorent des cas
+ouverts. Le tableau suit le pré-enregistrement ; toutes les valeurs sont \tier{X}.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Id & Cas et réponse attendue & Résultat \\ \midrule
+C0 & $\theta_L(2)=2^{-d/2}\theta_{L^*}(1/2)$, six réseaux, $d\le4$ & écart rel.\ $\le9.3\cdot10^{-15}$ \\
+U0 & $E_t(x)=(1-t)\abs{x-a}^2+t\abs{x-b}^2$, déficit additif ; exact $\Phi=\abs{a-b}^2/4=2.5$ & $2.5\pm8\cdot10^{-15}$ \\
+U5 & Prop.~\ref{prop:toy}, $A=2,8,64$ ; exact $\log\cosh(\frac12\log A)$ en $R=1$ & erreur $\le3.1\cdot10^{-15}$, $R=1$ \\
+U1 & $d=2$ ; Montgomery : $\Phi_2=0$ au réseau hexagonal & $4\cdot10^{-16}$, hexagonal \\
+U2 & $d=3$ ; corollaire~\ref{cor:dims} : $\Phi_3>0$ & $6.823\cdot10^{-4}$ (33 échelles) ; $6.845\cdot10^{-4}$ (raffiné) \\
+U2b & $d=3$, minimiseur intérieur pour $\alpha\in[1,8]$ & FCC aux $161$ échelles (à égalité avec BCC en $\alpha=1$) \\
+U3 & $d=4$ ; $\Phi_4=0$ ssi $D_4$ est un optimum universel & $\Phi_4^{[1/8,8]}\approx9\cdot10^{-15}$, $D_4$ \\
+U4 & $Z_{\Z^2}(2)=4\zeta(2)\beta(2)$, $Z_{\Z^2}(\frac12)=4\zeta(\frac12)\beta(\frac12)$ & erreur rel.\ $\le4\cdot10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{L'obstruction, calculée.} Pour les réseaux les plus denses renormalisés au covolume
+un, le solveur recalcule le carré de la norme minimale et le nombre de contact de $L$ et de
+$L^*$ :
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+$L$ & $A_2$ & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$\\ \midrule
+$\lambda(L)$, contact & 1.1547, 6 & 1.2599, 12 & 1.4142, 24 & 1.5157, 40 & 1.6654, 72 & 1.8114, 126 & 2, 240\\
+$\lambda(L^*)$, contact & 1.1547, 6 & 1.1906, 8 & 1.4142, 24 & 1.3195, 10 & 1.6012, 54 & 1.6561, 56 & 2, 240\\
+\bottomrule
+\end{tabular}
+\end{center}
+En dimensions $3,5,6,7$, le dual est strictement moins dense, ce qui est la donnée d'entrée du
+corollaire~\ref{cor:dims}.
+
+\paragraph{Dimension trois : le compromis est le réseau m.c.c.} FCC l'emporte aux petites
+échelles et BCC $=$ FCC$^*$ aux grandes échelles, si bien qu'aucun des deux n'est le meilleur
+compromis : $F(\mathrm{FCC})=F(\mathrm{BCC})=9.511\cdot10^{-4}$. Le minimax converge vers le
+réseau de matrice de Gram
+\[
+G_\star=\begin{pmatrix}a&-\frac12&\frac12\\-\frac12&a&b\\\frac12&b&a\end{pmatrix},\qquad
+a=\tfrac{1+\sqrt2}2,\ b=\tfrac{\sqrt2-1}2,\ \det G_\star=1,
+\]
+dont la norme minimale est $a$ avec un nombre de contact $8$, et qui est \emph{isodual} : avec
+la matrice unimodulaire
+$U=\left(\begin{smallmatrix}-1&-1&0\\-1&-1&1\\0&1&0\end{smallmatrix}\right)$ on a
+$U^{\mathsf T}G_\star U=G_\star^{-1}$, vérifié exactement dans $\mathbb Q(\sqrt2)$. Sur la
+grille raffinée (121 échelles sur $[1,2]$, 40 sur $[2,8]$), sa frustration est
+$F(G_\star)=6.8454\cdot10^{-4}$, maximale aux échelles de la grille $\alpha=1.327$ et
+$1/\alpha=0.753$ ; l'exécution pré-enregistrée à 33 échelles donnait $6.823\cdot10^{-4}$. Un
+échantillonnage plus grossier et des minima intérieurs manqués ne peuvent que diminuer ces
+valeurs. Changer le signe du troisième vecteur de base transforme exactement $G_\star$ en la
+matrice de Gram du réseau \emph{mean-centred cuboidal} (m.c.c.) du catalogue de Nebe--Sloane
+\cite{NebeSloane}, de sorte que les deux réseaux sont isométriques. Conway et Sloane
+\cite{CS94} ainsi que le catalogue le décrivent comme le réseau isodual le plus dense en
+dimension trois. Ainsi, le compromis minimax numérique entre FCC et BCC est un réseau que
+Conway et Sloane avaient déjà distingué pour une autre raison. La
+proposition~\ref{prop:selfdual} ne garantit un optimum autodual que dans le cas convexe ;
+l'espace des réseaux n'est pas convexe, et pourtant l'optimum trouvé ici est autodual.
+
+\paragraph{Zêta d'Epstein, FCC contre BCC.} Valeurs en $s$ réel (covolume un) :
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$s$ & $0.5$ & $0.75$ & $1.25$ & $2$ & $4$\\ \midrule
+$Z_{\mathrm{FCC}}(s)$ & $-2.888282$ & $-4.920602$ & $-21.631459$ & $15.962131$ & $5.080452$\\
+$Z_{\mathrm{BCC}}(s)$ & $-2.888462$ & $-4.920602$ & $-21.629783$ & $15.971880$ & $5.154264$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Aux points échantillonnés, BCC est plus bas pour $s<3/4$ et FCC pour $s>3/4$ ; les deux
+coïncident au point fixe $s=d/4$ (remarque~\ref{rem:mellin}). C'est l'image zêta de la
+frustration d'échelle.
+
+\section{La méthode neuro-symbolique}\label{sec:method}
+
+Par \emph{neuro-symbolique}, nous entendons une division stricte du travail. Les composants
+neuronaux (modèles de langage) \emph{proposent} : énoncés, preuves, stratégies de recherche,
+code. Les composants symboliques \emph{décident} : le noyau de Lean accepte ou rejette un terme
+de preuve ; l'arithmétique d'intervalles encadre un nombre ou échoue à l'encadrer. Aucune
+proposition n'est enregistrée comme résultat sur la parole d'un modèle.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm and 4mm, every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  >={Stealth[length=2mm]}]
+\node[box] (pre) {pré-enregistrement\\(cible, contrôles,\\critère d'arrêt)};
+\node[box, right=of pre] (prod) {producteur\\(modèle choisi\\selon la difficulté)};
+\node[box, right=of prod] (sym) {vérification\\symbolique\\(noyau Lean, Arb)};
+\node[box, right=of sym] (ver) {vérificateur\\indépendant\\(autre agent)};
+\node[box, right=of ver] (lead) {le responsable\\recompile\\et versionne};
+\node[box, right=of lead] (hum) {validation\\humaine\\(fidélité,\\niveau,\\publication)};
+\draw[->] (pre)--(prod); \draw[->] (prod)--(sym); \draw[->] (sym)--(ver);
+\draw[->] (ver)--(lead); \draw[->] (lead)--(hum);
+\draw[->] (ver.south) -- ++(0,-5mm) -| node[pos=0.25,below]{rejet : cycle de réparation} (prod.south);
+\end{tikzpicture}
+\end{center}
+
+Les règles qui ont porté le travail sont peu nombreuses. (1)~\emph{Pré-enregistrer} : l'énoncé
+cible, les contrôles positifs et négatifs et la règle d'arrêt sont versionnés avant le code.
+(2)~\emph{Le producteur n'est pas le vérificateur} : chaque fichier produit est recompilé et
+lu par un agent différent, chargé de rejeter par défaut, puis recompilé une fois de plus avant
+le commit. (3)~\emph{Auditer les axiomes} : un code de sortie n'est pas une preuve ; chaque
+théorème est affiché avec ses axiomes, et un \texttt{sorry} planté doit être signalé par
+l'audit. (4)~\emph{Des hypothèses, pas des axiomes} : tout résultat tiré de la littérature
+entre comme hypothèse explicite du théorème. (5)~\emph{Des contrôles contre la vacuité} : on
+montre que les hypothèses sont satisfiables sur une instance et qu'on ne peut pas les
+supprimer. (6)~\emph{Des validations humaines} : la fidélité des énoncés, la promotion de niveau et
+la publication sont décidées par une personne.
+
+\paragraph{Ce que nous avons observé (anecdotique, un seul projet, aucun banc d'essai).}
+Quatre cycles orchestrés ont produit cinq fichiers Lean ; chacun a été recompilé par le
+responsable avant le commit, et un agent vérificateur indépendant a relu chaque cycle (ses
+rapports sont conservés dans la session, pas dans le dépôt). Deux échecs méritent d'être
+consignés. Une croyance fausse (« le module d'énergie de l'amont n'est pas compilé ») a été
+énoncée par une exécution et répétée par les exécutions suivantes jusqu'à ce qu'un éclaireur
+vérifie le répertoire de compilation ; les preuves écrites sous cette croyance sont restées
+valides, parce qu'elles avaient copié les définitions mot pour mot et que celles-ci ont ensuite
+été démontrées égales aux originales par réflexivité. Un modèle prouveur de 7 milliards de
+paramètres exécuté localement (JEPA-LeanLM~v3, CPU ; test non archivé dans les dépôts) a
+répondu à deux buts de test en $100$ à $130$ secondes chacun ; aucune des deux réponses n'a
+compilé (l'une cite un lemme qui n'existe pas). C'est la vérification symbolique qui a rendu
+les deux échecs inoffensifs. Une troisième leçon est numérique : une borne inférieure lue
+comme « $12.696$ » à partir du centre d'un carré certifié vaut en réalité $12.6864$, le bord
+gauche du carré ; c'est le certificat, non le résumé, qui fait foi.
+
+\section{Aller plus loin}\label{sec:further}
+
+\paragraph{S'appuyer sur le développement Lean d'OpenAI \cite{OpenAI26}.} Notre script d'audit
+trouve $227$ modules dans le cône d'importation du théorème d'optimalité universelle plane,
+aucun \texttt{sorry}, aucun axiome ad hoc, et des certificats numériques déchargés dans Lean
+par \texttt{decide} ; ces décomptes proviennent d'un balayage textuel, non d'une recompilation
+\tier{C}. Trois cibles concrètes rendraient le théorème~\ref{thm:lean} inconditionnel :
+\begin{problem}[Formule sommatoire de Poisson pour les réseaux de rang deux]\label{pb:poisson}
+Formaliser, pour $f$ de Schwartz,
+\[\sum_{\lambda\in\Lambda}f(c+\lambda)=\frac1N\sum_{\xi\in\Lambda^*}\hat f(\xi)\,e^{2\pi i\langle\xi,c\rangle},\]
+et en déduire l'identité de déficit périodique.
+\end{problem}
+\begin{problem}[Stricte inégalité sur la première couche]
+Extraire des certificats de l'amont une preuve formelle que la fonction auxiliaire est
+strictement inférieure à la gaussienne sur $0<\abs x<\sqrt{2/\sqrt3}$.
+\end{problem}
+\begin{problem}[Rigidité de l'empilement plan]
+Formaliser l'unicité de l'empilement périodique de disques le plus dense (borne sur l'aire de
+la cellule de Voronoï sur le tore plat).
+\end{problem}
+
+\paragraph{L'archive d'Alp\"oge et Claude sur l'hypothèse de Riemann \cite{AC26}.} Si cette
+preuve est acceptée par la communauté, D5 et D6 deviennent inconditionnels ; avec S2 et la
+non-annulation classique sur le bord de la bande, cela donnerait
+$\varphi(A_2)=\varphi(E_8)=-\tfrac12$. Nous ne le supposons pas. L'archive a été critiquée, et
+un audit \cite{Schiller26} ne la certifie pas. La proposition compatible avec nos règles est
+de conserver RH et GRH comme hypothèses de chaque énoncé, et de traiter l'archive comme un
+objet d'audit (fidélité de l'énoncé de son théorème principal, empreinte axiomatique,
+non-vacuité de ses prédicats) plutôt que comme une importation.
+
+\paragraph{Problèmes à double échelle.}
+\begin{conjecture}[\tier{C}]\label{conj:mcc}
+$\Phi_3$ n'est atteint qu'au réseau m.c.c.\ (à isométrie près), avec
+$\Phi_3=F(\mathrm{m.c.c.})\approx6.845\cdot10^{-4}$.
+\end{conjecture}
+\begin{problem} Existe-t-il toujours un minimiseur autodual de $\Phi_d$, comme la
+proposition~\ref{prop:selfdual} en fournit un dans le cas convexe ? Coïncide-t-il toujours
+avec le réseau isodual le plus dense ?
+\end{problem}
+\begin{problem} Calculer $\Phi_5,\Phi_6,\Phi_7$ et leurs minimiseurs, et certifier des
+encadrements bilatéraux de $\Phi_3$ avec la couche Certify de la section~\ref{sec:solver}.
+\end{problem}
+\begin{problem} Formaliser le lemme~\ref{lem:reflection} et le théorème~\ref{thm:obstruction}
+en Lean~4. Pour $d=2$, l'identité de Poisson du problème~\ref{pb:poisson} est l'outil
+manquant. Pour $d$ général, le travail de l'auteur sur le carré symétrique, vérifié par le
+noyau \cite{Callens26}, fournit un modèle : arithmétique d'intervalles, puis reconnaissance
+exacte, puis un énoncé Lean.
+\end{problem}
+
+\paragraph{Problèmes ouverts du versant arithmétique.}
+\begin{problem} Déterminer $\sup\Re\rho$ pour $\zeta_{\Lambda_{24}}$ ; en particulier, décider
+s'il se trouve dans $(12.9,13.0)$ comme le suggère l'heuristique. Une preuve requiert un
+argument sur le tore de Kronecker tout entier, et non une recherche.
+\end{problem}
+\begin{problem} Calculer $\varphi$ pour les réseaux de Niemeier, $D_4$, $K_{12}$ et le réseau
+de Barnes--Wall, et tester la conjecture~\ref{conj:hecke}.
+\end{problem}
+\begin{problem} Transférer les certificats dans Lean : formaliser le lemme de dominance et le
+décompte par le principe de l'argument afin que les théorèmes~\ref{thm:zeros}
+et~\ref{thm:dom} passent du niveau \tier{B} au niveau \tier{A}.
+\end{problem}
+
+\section{Limites et déclaration}
+
+Les calculs certifiés n'ont pas été réexécutés par une personne indépendante. La revue de la
+littérature sur laquelle repose la question de la nouveauté est partielle : nous n'avons trouvé
+aucun article traitant des zéros de $\zeta_{\Lambda_{24}}$ dans $\Re s>12$, et une synthèse de
+2007 \cite{Steuding07} indique que rien de définitif n'était connu, mais zbMATH et MathSciNet
+n'ont pas été consultés. Les résultats Lean sont conditionnés à la fidélité des énoncés et,
+pour la chaîne d'unicité, à trois hypothèses explicites. Les résultats du solveur de la
+section~\ref{sec:usecases} sont en virgule flottante. Leurs minima intérieurs sont numériques,
+de sorte qu'un minimum global manqué rendrait $\Phi$ trop petit. L'identification avec le
+réseau m.c.c.\ est numérique. Le théorème d'obstruction est très probablement connu. Les
+observations de la section~\ref{sec:method} sont des anecdotes. Ce document, le code et les
+preuves ont été préparés avec Claude (Anthropic) sous la direction du propriétaire des
+dépôts ; des erreurs sont possibles et les corrections sont les bienvenues via les gestionnaires
+de tickets des dépôts.
+
+\paragraph{Reproductibilité.} Scripts, certificats et journaux :
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}
+(\texttt{experiments/}, \texttt{lean/}) et
+\url{https://github.com/xaviercallens/triangular-universal-optimality-lean}
+(pull request 6 : \texttt{lean/Triangular/}, \texttt{verification/D8a/}, un journal de
+compilation par fichier). Solveur : \texttt{rust/frustopt} ; cas d'usage :
+\texttt{experiments/F7\_dualscale\_solver/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{CKMRV22} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, \emph{Universal
+optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ 196 (2022).
+\bibitem{OpenAI26} OpenAI, \emph{Universal optimality of the triangular lattice}, preprint and
+Lean~4 development (2026), \url{https://github.com/openai/math}.
+\bibitem{FP26} M.~Faulhuber, P.~Petersen, \emph{Uniqueness of the hexagonal lattice's universal
+optimality}, arXiv:2611.06278 (2026).
+\bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free
+half-plane of a random Epstein zeta function}, arXiv:1305.1333.
+\bibitem{Steuding07} J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions},
+Publ.\ Mat.\ (2007), volume extra.
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
+arithmetic}, IEEE Trans.\ Comput.\ 66 (2017).
+\bibitem{AC26} L.~Alp\"oge (with Claude), Lean archive for RH and GRH,
+\url{https://alpo.ge/}, 20 November 2026.
+\bibitem{Schiller26} E.~Schiller, \emph{Does a trivially true predicate invalidate a
+kernel-checked proof?}, arXiv:2611.37492 (2026).
+\bibitem{Callens26} X.~Callens, \emph{A kernel-checked symmetric-square structure theorem for
+Cooper's sporadic Ap\'ery-like operators, and the monodromy lattice of the $s_7$ family},
+Zenodo (2026), doi:10.5281/zenodo.22853238.
+\bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series},
+J.\ London Math.\ Soc.\ 11 (1936).
+\bibitem{Montgomery88} H.~L.~Montgomery, \emph{Minimal theta functions}, Glasgow Math.\ J.\ 30 (1988).
+\bibitem{SPLAG} J.~H.~Conway, N.~J.~A.~Sloane, \emph{Sphere packings, lattices and groups},
+3rd ed., Springer (1999).
+\bibitem{CS94} J.~H.~Conway, N.~J.~A.~Sloane, \emph{On lattices equivalent to their duals},
+J.\ Number Theory 48 (1994) 373--382.
+\bibitem{NebeSloane} G.~Nebe, N.~J.~A.~Sloane, \emph{Catalogue of lattices}, entry ``mcc'',
+\url{https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/mcc.html}.
+\bibitem{SS06} P.~Sarnak, A.~Str\"ombergsson, \emph{Minima of Epstein's zeta function and heights
+of flat tori}, Invent.\ Math.\ 165 (2006) 115--151.
+\bibitem{CK07} H.~Cohn, A.~Kumar, \emph{Universally optimal distribution of points on spheres},
+J.\ Amer.\ Math.\ Soc.\ 20 (2007) 99--148.
+\bibitem{CE03} H.~Cohn, N.~Elkies, \emph{New upper bounds on sphere packings I}, Ann.\ of
+Math.\ 157 (2003) 689--714.
+\bibitem{Cassels59} J.~W.~S.~Cassels, \emph{An introduction to the geometry of numbers},
+Springer (1959).
+\bibitem{FP85} U.~Fincke, M.~Pohst, \emph{Improved methods for calculating vectors of short
+length in a lattice}, Math.\ Comp.\ 44 (1985) 463--471.
+\bibitem{NM65} J.~A.~Nelder, R.~Mead, \emph{A simplex method for function minimization},
+Comput.\ J.\ 7 (1965) 308--313.
+\bibitem{rustySUNDIALS} X.~Callens, \texttt{rusty-SUNDIALS}, Rust port of SUNDIALS,
+\url{https://github.com/xaviercallens/rusty-SUNDIALS}.
+\end{thebibliography}
+\end{document}
