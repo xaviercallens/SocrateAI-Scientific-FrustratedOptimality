@@ -1,0 +1,24 @@
+analytic exclusion a<0.66 : (beta a0)^-1/2 = [1.0684832030623907348192 +/- 1.28e-23] > thF e^t = [1.063263261422380 +/- 5.70e-16] : True
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF = [0.061042727608393 +/- 5.44e-16]
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  1s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  1s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  1s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  1s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  1s
+level 5: eval 32 closed 0 infeasible 0 split 32  total 63  1s
+level 6: eval 64 closed 0 infeasible 4 split 60  total 127  1s
+level 7: eval 120 closed 0 infeasible 1 split 119  total 247  1s
+level 8: eval 238 closed 0 infeasible 12 split 226  total 485  1s
+level 9: eval 452 closed 1 infeasible 15 split 436  total 937  2s
+level 10: eval 872 closed 2 infeasible 31 split 839  total 1809  4s
+level 11: eval 1678 closed 2 infeasible 40 split 1636  total 3487  7s
+level 12: eval 3272 closed 2 infeasible 75 split 3195  total 6759  14s
+level 13: eval 6390 closed 1 infeasible 123 split 6266  total 13149  26s
+level 14: eval 12532 closed 0 infeasible 256 split 12276  total 25681  45s
+level 15: eval 24552 closed 0 infeasible 400 split 24152  total 50233  92s
+level 16: eval 48304 closed 1 infeasible 507 split 47796  total 98537  148s
+level 17: eval 95592 closed 2 infeasible 727 split 94863  total 194129  302s
+level 18: eval 189726 closed 2 infeasible 1078 split 188646  total 383855  622s
+STOP: cap reached; open boxes 377292
+RESULT complete=False closed=13 infeasible=3269 evaluated=383855 failed=0 seconds=622.2
+open boxes at stop: 377292 (volume fraction 7.196e-01)

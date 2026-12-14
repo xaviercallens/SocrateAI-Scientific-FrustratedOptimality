@@ -1,0 +1,4 @@
+control sigma = 13.412: exclusion succeeds (expected success)
+control sigma = 12.7: exclusion fails (expected failure)
+h(sigma) < 0 at 12.926341700473371443327716103127603;  h > 0 at 12.926341700473371443327716103128569
+method lemma: certified no zero for 12.9263417004733714433277161031 <= Re s <= 13.412 (147 sigma-boxes)  [814.8s]

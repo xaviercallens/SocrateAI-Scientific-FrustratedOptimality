@@ -1,0 +1,118 @@
+{
+ "leech": [
+  {
+   "centre": [
+    12.384014946450074,
+    23.32995957480583
+   ],
+   "half_side": 0.01,
+   "winding": "[1.00000000 +/- 5.19e-10]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 12.374014946450075
+  },
+  {
+   "centre": [
+    12.350432862311346,
+    38.414908657392296
+   ],
+   "half_side": 0.01,
+   "winding": "[1.00000000 +/- 4.59e-10]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 12.340432862311346
+  },
+  {
+   "centre": [
+    12.222456435371154,
+    52.45043044130356
+   ],
+   "half_side": 0.01,
+   "winding": "[1.00000000 +/- 6.83e-10]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 12.212456435371154
+  },
+  {
+   "centre": [
+    12.047290812074449,
+    57.11341527878851
+   ],
+   "half_side": 0.01,
+   "winding": "[1.0000000 +/- 1.50e-9]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 12.037290812074449
+  }
+ ],
+ "rank32_extremal": [
+  {
+   "centre": [
+    16.42021936373339,
+    23.32691309833078
+   ],
+   "half_side": 0.01,
+   "winding": "[1.000000000 +/- 6e-15]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 16.41021936373339
+  },
+  {
+   "centre": [
+    16.376638492427873,
+    38.4213354211409
+   ],
+   "half_side": 0.01,
+   "winding": "[1.000000000 +/- 6e-15]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 16.36663849242787
+  },
+  {
+   "centre": [
+    16.242953387229115,
+    52.45197126679031
+   ],
+   "half_side": 0.01,
+   "winding": "[1.000000000 +/- 8e-15]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 16.232953387229113
+  },
+  {
+   "centre": [
+    16.064803917521775,
+    57.1109633443715
+   ],
+   "half_side": 0.01,
+   "winding": "[1.000000000 +/- 1.4e-14]",
+   "one_zero": true,
+   "no_zero": false,
+   "re_lower": 16.054803917521774
+  }
+ ],
+ "negative": [
+  {
+   "centre": [
+    13.5,
+    30.0
+   ],
+   "half_side": 0.01,
+   "winding": "[+/- 8.49e-15]",
+   "one_zero": false,
+   "no_zero": true,
+   "re_lower": 13.49
+  },
+  {
+   "centre": [
+    17.5,
+    10.0
+   ],
+   "half_side": 0.01,
+   "winding": "[+/- 1.01e-19]",
+   "one_zero": false,
+   "no_zero": true,
+   "re_lower": 17.49
+  }
+ ]
+}

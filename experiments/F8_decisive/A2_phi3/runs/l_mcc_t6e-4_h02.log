@@ -1,0 +1,22 @@
+analytic exclusion a<1.18367 : (beta a0)^-1/2 = [0.79785567546762589892587 +/- 2.99e-24] > thF e^t = [1.063582288252438 +/- 1.17e-16] : False
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF = [0.061042727608393 +/- 5.44e-16]
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  0s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  0s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  0s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  0s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  0s
+level 5: eval 32 closed 0 infeasible 0 split 32  total 63  0s
+level 6: eval 64 closed 0 infeasible 0 split 64  total 127  1s
+level 7: eval 128 closed 0 infeasible 0 split 128  total 255  1s
+level 8: eval 256 closed 0 infeasible 0 split 256  total 511  1s
+level 9: eval 512 closed 0 infeasible 0 split 512  total 1023  2s
+level 10: eval 1024 closed 11 infeasible 0 split 1013  total 2047  3s
+level 11: eval 2026 closed 150 infeasible 0 split 1876  total 4073  6s
+level 12: eval 3752 closed 1060 infeasible 0 split 2692  total 7825  11s
+level 13: eval 5384 closed 2469 infeasible 0 split 2915  total 13209  17s
+level 14: eval 5830 closed 2839 infeasible 0 split 2991  total 19039  24s
+level 15: eval 5982 closed 2875 infeasible 0 split 3107  total 25021  31s
+level 16: eval 6214 closed 4135 infeasible 0 split 2079  total 31235  39s
+level 17: eval 4158 closed 3899 infeasible 0 split 259  total 35393  44s
+level 18: eval 518 closed 518 infeasible 0 split 0  total 35911  45s
+RESULT complete=True closed=17956 infeasible=0 evaluated=35911 failed=0 seconds=44.9

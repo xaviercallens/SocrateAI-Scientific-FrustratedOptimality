@@ -1,0 +1,55 @@
+{
+ "lemma": "|ell_2(sigma,theta)| >= ell_2(sigma,pi) for all theta, all sigma >= sigma_listed if certified",
+ "K": 60,
+ "prec": 256,
+ "rows": [
+  {
+   "sigma": "11.5",
+   "B_lower": "[-47782227379.1115 +/- 3.01e-5]",
+   "certified": false,
+   "tierX_grid_min": 0.5432199845663137,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.5432199845663137
+  },
+  {
+   "sigma": "12",
+   "B_lower": "[-8338146938.90012 +/- 1.24e-6]",
+   "certified": false,
+   "tierX_grid_min": 0.41146304517883525,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.41146304517883525
+  },
+  {
+   "sigma": "12.5",
+   "B_lower": "[-1564506650.53635 +/- 8.86e-8]",
+   "certified": false,
+   "tierX_grid_min": 0.30699641764070273,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.30699641764070273
+  },
+  {
+   "sigma": "12.6",
+   "B_lower": "[-899178834.320796 +/- 3.83e-7]",
+   "certified": false,
+   "tierX_grid_min": 0.2890673979254605,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.2890673979254605
+  },
+  {
+   "sigma": "12.8",
+   "B_lower": "[130729646.759448 +/- 2.25e-7]",
+   "certified": true,
+   "tierX_grid_min": 0.255920386463939,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.255920386463939
+  },
+  {
+   "sigma": "12.9",
+   "B_lower": "[536336837.721430 +/- 4.32e-7]",
+   "certified": true,
+   "tierX_grid_min": 0.24063674990005826,
+   "tierX_argmin": 3.141592653589793,
+   "tierX_A": 0.24063674990005826
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "config": {
+  "beta": 1.327152,
+  "t": 0.0003,
+  "prec": 96,
+  "R": 4,
+  "cut": 1e-11,
+  "nlam": 16,
+  "split": "grad",
+  "nproc": 2,
+  "root_lo": [
+   0.66,
+   0.66,
+   0.0,
+   0.0,
+   -1.18
+  ],
+  "root_hi": [
+   1.54,
+   2.36,
+   0.77,
+   0.77,
+   1.18
+  ],
+  "abcmax": 3.65,
+  "maxdepth": 60,
+  "maxboxes": 100000
+ },
+ "stats": {
+  "closed": 139,
+  "infeasible": 1285,
+  "evaluated": 113231,
+  "failed": 0
+ },
+ "depth_levels": 16,
+ "coverage_exact": false,
+ "covered_numerator": 10344,
+ "covered_denominator": 65536,
+ "open_boxes": 110384,
+ "open_volume_fraction": 0.8421630859375,
+ "seconds": 164.81865906715393,
+ "thFCC_upper": "[1.062944330286015 +/- 3.20e-16]",
+ "t": 0.0003,
+ "beta": 1.327152
+}

@@ -1,0 +1,18 @@
+control sigma = 12.6864: Krawczyk succeeds (expected success)
+control sigma = 13.5: Krawczyk fails (expected failure)
+sigma0 = sneg - 1e-2: certified  theta2 = 3.29652226309 theta3 = 0.240694365825 box r = 1e-3  [3s]
+sigma0 = sneg - 1e-3: certified  theta2 = 3.19078510347 theta3 = 0.0760693401758 box r = 1e-3  [4s]
+sigma0 = sneg - 1e-4: certified  theta2 = 3.15715493105 theta3 = 0.0240538701201 box r = 1e-3  [5s]
+sigma0 = sneg - 1e-5: certified  theta2 = 3.14651407560 theta3 = 0.00760645853562 box r = 1e-3  [6s]
+sigma0 = sneg - 1e-6: certified  theta2 = 3.14314895013 theta3 = 0.00240537202834 box r = 1e-6  [7s]
+sigma0 = sneg - 1e-7: certified  theta2 = 3.14208479797 theta3 = 0.000760645379902 box r = 1e-6  [8s]
+sigma0 = sneg - 1e-8: certified  theta2 = 3.14174828331 theta3 = 0.000240537187856 box r = 1e-6  [8s]
+sigma0 = sneg - 1e-9: certified  theta2 = 3.14164186803 theta3 = 7.60645375165e-5 box r = 1e-6  [9s]
+sigma0 = sneg - 1e-10: certified  theta2 = 3.14160821656 theta3 = 2.40537187706e-5 box r = 1e-6  [9s]
+sigma0 = sneg - 1e-11: certified  theta2 = 3.14159757503 theta3 = 7.60645375123e-6 box r = 1e-6  [10s]
+sigma0 = sneg - 1e-12: certified  theta2 = 3.14159420989 theta3 = 2.40537187719e-6 box r = 1e-10  [11s]
+sigma0 = sneg - 1e-13: certified  theta2 = 3.14159314573 theta3 = 7.60645375583e-7 box r = 1e-10  [12s]
+sigma0 = sneg - 1e-14: certified  theta2 = 3.14159280922 theta3 = 2.40537189177e-7 box r = 1e-10  [13s]
+sigma0 = sneg - 1e-15: certified  theta2 = 3.14159270280 theta3 = 7.60645421684e-8 box r = 1e-10  [14s]
+sigma0 = sneg - 1e-16: certified  theta2 = 3.14159266915 theta3 = 2.40537334959e-8 box r = 1e-10  [15s]
+sigma0 = sneg - 1e-17: certified  theta2 = 3.14159265851 theta3 = 7.60650031716e-9 box r = 1e-10  [16s]

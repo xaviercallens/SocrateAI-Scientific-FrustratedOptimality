@@ -29,7 +29,7 @@ Leech zeta function, kernel-checked steps towards periodic uniqueness, and a Rus
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 2, 14 December 2026 --- not peer reviewed}
+\date{Version 3, 14 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -605,6 +605,15 @@ compiled (one cites a lemma that does not exist). The symbolic check is what kep
 failures harmless. A third lesson is numerical: a lower bound read off as ``$12.696$'' from a
 centre of a certified square is really $12.6864$, the left edge of the square; the
 certificate, not the summary, is the source.
+
+\section{Decisive axes (F8): what was settled and what was not}\label{sec:f8}
+Four axes were preregistered (commit 85482d5) and run by independent producers, each followed by an adversarial verifier. Nothing below is peer reviewed; verifier notes are listed in \texttt{experiments/F8\_decisive/RESULTS.md}.
+\begin{itemize}
+\item \textbf{A1, Hecke for even unimodular lattices} [Tier C, classical tools cited]. For an even unimodular lattice of rank $2k$ with $k\equiv 0 \pmod 4$: $\varphi(L)\le 0$ iff $\theta_L$ is a Hecke eigenform iff $2k\in\{8,16\}$; for $2k\ge 24$ the function $Z_L$ has infinitely many zeros with $\operatorname{Re}s>k$. The proof combines the Bernoulli-number integrality argument ($-2k/B_k\notin\mathbb Z$ for $k\ge 12$) with a Bohr-torus/Rouch\'e argument for Eisenstein plus cusp form. It is a routine extension of Davenport--Heilbronn and Booker--Thorne, not covered verbatim by a theorem we read; novelty against the older Epstein-zeta literature is \emph{not} established, and several theorem numbers are unchecked. Controls: 24 Niemeier lattices have $c\ne0$; $E_8$ has $c=0$.
+\item \textbf{A3, Leech $\sigma^*$} [Tier B/C]. $\sigma^*=\sup\operatorname{Re}\rho\in[12.9263417004733714433277161021,\,12.9263417004733714433277161031]$ (width $1.0\times10^{-27}$, from $0.7256$). The bracket is sound but not optimal (verifier: about $10^{-30}$ reachable); whether the sup is attained is undecided.
+\item \textbf{A4, Lean rank-2 Poisson} [Lean, standard axioms only]. Rungs R1--R2 reached: a sorry-free Gaussian rank-2 theta transformation with controls. R3 (Schwartz Poisson on $\mathbb Z^2$) and R4 (\texttt{DeficitIdentity}) were \emph{not} reached; R2 adds no constraint on \texttt{DeficitIdentity}.
+\item \textbf{A2, certified lower bound for $\Phi_3$}: \emph{not reached}. No $t>0$ is certified globally; only a local statement on a neighbourhood of the m.c.c. lattice (not a bound on $\Phi_3$). The global cover stayed 72--84\% open at $t=3\times10^{-4}$; a Hessian-minorant bound or a justified-interval Rust scheme is the untried next step.
+\end{itemize}
 
 \section{Going further}\label{sec:further}
 

@@ -1,0 +1,3 @@
+control sigma = 13.412: exclusion succeeds (expected success)
+control sigma = 12.7: exclusion fails (expected failure)
+method tri: certified no zero for 12.9760417785644531250000000000 <= Re s <= 13.412 (97 sigma-boxes)  [94.1s]

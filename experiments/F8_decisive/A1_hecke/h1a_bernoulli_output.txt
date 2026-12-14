@@ -1,0 +1,14 @@
+k=  4  B_k=-1/30  A_k=-2k/B_k=240  ~240.00000  integer=True  (2pi)^k/(k-1)!=[259.76 +/- 2.43e-3]  bound_holds=True
+k=  8  B_k=-1/30  A_k=-2k/B_k=480  ~480.00000  integer=True  (2pi)^k/(k-1)!=[481.96 +/- 2.87e-3]  bound_holds=True
+k= 12  B_k=-691/2730  A_k=-2k/B_k=65520/691  ~[94.819103 +/- 2.51e-7]  integer=False  (2pi)^k/(k-1)!=[94.842 +/- 4.37e-4]  bound_holds=True
+k= 16  B_k=-3617/510  A_k=-2k/B_k=16320/3617  ~[4.5120265 +/- 4.14e-8]  integer=False  (2pi)^k/(k-1)!=[4.5121 +/- 4.51e-6]  bound_holds=True
+k= 20  B_k=-174611/330  A_k=-2k/B_k=13200/174611  ~[0.075596612 +/- 1.03e-10]  integer=False  (2pi)^k/(k-1)!=[0.075597 +/- 3.17e-7]  bound_holds=True
+k= 24  B_k=-236364091/2730  A_k=-2k/B_k=131040/236364091  ~[0.00055439893 +/- 3.64e-12]  integer=False  (2pi)^k/(k-1)!=[0.00055440 +/- 1.04e-9]  bound_holds=True
+k (multiple of 4, <= 400) with A_k integer: [4, 8]
+(2pi)^20/19! = [0.07559668401 +/- 3.61e-12]  < 1: True
+ratio step (2pi)/k < 1 for k >= 7 (monotone decrease of (2pi)^k/(k-1)!): trivial since 2pi < 7
+691 prime: 1  3617 prime: 1
+65520 mod 691 = 566 ; 16320 mod 3617 = 1852
+POSITIVE CONTROL (k=4,8 -> 240,480): PASS
+NEGATIVE CONTROL (k=12,16 non-integer): PASS
+ALL CHECKS: PASS

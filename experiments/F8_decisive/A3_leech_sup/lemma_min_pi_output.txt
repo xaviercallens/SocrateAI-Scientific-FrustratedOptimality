@@ -1,0 +1,7 @@
+K = 60; B(y)/1 lower bound at y = 2^-sigma (must be > 0)
+sigma = 11.5    B >= [-4.778222738e+10 +/- 0.889]  certified>0: False   [Tier X: min_grid|ell2| = 0.5432199846 at theta = 3.1416; |ell2(pi)| = 0.5432199846]
+sigma = 12      B >= [-8.338146939e+9 +/- 0.0999]  certified>0: False   [Tier X: min_grid|ell2| = 0.4114630452 at theta = 3.1416; |ell2(pi)| = 0.4114630452]
+sigma = 12.5    B >= [-1.564506651e+9 +/- 0.464]  certified>0: False   [Tier X: min_grid|ell2| = 0.3069964176 at theta = 3.1416; |ell2(pi)| = 0.3069964176]
+sigma = 12.6    B >= [-899178834.3 +/- 0.0209]  certified>0: False   [Tier X: min_grid|ell2| = 0.2890673979 at theta = 3.1416; |ell2(pi)| = 0.2890673979]
+sigma = 12.8    B >= [130729646.8 +/- 0.0406]  certified>0: True   [Tier X: min_grid|ell2| = 0.2559203865 at theta = 3.1416; |ell2(pi)| = 0.2559203865]
+sigma = 12.9    B >= [536336837.7 +/- 0.0215]  certified>0: True   [Tier X: min_grid|ell2| = 0.2406367499 at theta = 3.1416; |ell2(pi)| = 0.2406367499]

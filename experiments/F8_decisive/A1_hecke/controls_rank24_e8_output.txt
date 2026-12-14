@@ -1,0 +1,33 @@
+lattice      rank  h   N_2   c = N_2 - 65520/691   c != 0
+A1^24          24   2    48       -32352/691 ~   -46.8191   True
+A2^12          24   3    72       -15768/691 ~   -22.8191   True
+A3^8           24   4    96          816/691 ~     1.1809   True
+A4^6           24   5   120        17400/691 ~    25.1809   True
+A5^4 D4        24   6   144        33984/691 ~    49.1809   True
+D4^6           24   6   144        33984/691 ~    49.1809   True
+A6^4           24   7   168        50568/691 ~    73.1809   True
+A7^2 D5^2      24   8   192        67152/691 ~    97.1809   True
+A8^3           24   9   216        83736/691 ~   121.1809   True
+A9^2 D6        24  10   240       100320/691 ~   145.1809   True
+D6^4           24  10   240       100320/691 ~   145.1809   True
+A11 D7 E6      24  12   288       133488/691 ~   193.1809   True
+E6^4           24  12   288       133488/691 ~   193.1809   True
+A12^2          24  13   312       150072/691 ~   217.1809   True
+D8^3           24  14   336       166656/691 ~   241.1809   True
+A15 D9         24  16   384       199824/691 ~   289.1809   True
+A17 E7         24  18   432       232992/691 ~   337.1809   True
+D10 E7^2       24  18   432       232992/691 ~   337.1809   True
+D12^2          24  22   528       299328/691 ~   433.1809   True
+A24            24  25   600       349080/691 ~   505.1809   True
+D16 E8         24  30   720       432000/691 ~   625.1809   True
+E8^3           24  30   720       432000/691 ~   625.1809   True
+D24            24  46  1104       697344/691 ~  1009.1809   True
+Leech          24 None     0       -65520/691 ~   -94.8191   True
+count = 24
+Leech: theta coefficient of q^2 = 196560 (must be 196560 = kissing number): True
+note: c(Leech) = -65520/691 = -94.8191027496382  (the q^1 coefficient of theta_Leech is N_2 = 0)
+E8: min over sigma in [4.01, 8] of certified lower bound of |240 zeta(s)zeta(s-3)| = [3.6028207 +/- 3.36e-9]
+    (as sigma -> 4+, bound ~ 240*zeta(8)/zeta(4) * zeta(2+2e)/zeta(1+e) -> 0: no zero, but no uniform gap)
+E8: c = N_2 - A_4 = 240 - 240 = 0
+NEGATIVE CONTROL E8 (no zero in Re s > 4, c = 0): PASS
+RANK-24 CONTROL (24 lattices, all c != 0, Leech q^2 = 196560): PASS
