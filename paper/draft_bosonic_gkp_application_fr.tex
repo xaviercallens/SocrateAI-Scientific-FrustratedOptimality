@@ -1,0 +1,87 @@
+% Brouillon autonome d'une sous-section d'application quantique destinée à être intégrée
+% dans paper/optimisation_frustree_programme_fr.tex (après validation humaine et recompilation XeLaTeX).
+% Macros supposées définies par le document parent : \R, \Z, \abs{...}, \tier{...},
+% références : lem:reflection, thm:obstruction, cor:dims, sec:solver, cor:bracket.
+
+\section{Application quantique : codes de grille bosoniques multimodes (GKP)}\label{sec:bosonic_gkp}
+
+Les sections précédentes ont maintenu le cadre à double échelle à l'écart de toute
+interprétation physique. Une application quantique directe et vérifiable apparaît toutefois
+dès que la dimension $d=2m$ est paire : l'espace de phase $\R^{2m}$ de $m$ modes bosoniques
+(oscillateurs harmoniques) muni de la forme symplectique canonique $\omega(u,v)=u^{\mathsf T}Jv$,
+où $J=\bigl(\begin{smallmatrix}0&I_m\\-I_m&0\end{smallmatrix}\bigr)\in O(2m)\cap\mathrm{Sp}(2m,\R)$.
+
+\paragraph{Dualité symplectique $q\leftrightarrow p$ et involution thêta.}
+Dans la formulation en réseaux des codes correcteurs d'erreurs de
+Gottesman--Kitaev--Preskill (GKP) \cite{GKP01,CEA22,RSG22} \tier{L}, un code stabilisateur
+de dimension logique $D$ est spécifié par un réseau plein $\Lambda\subset\R^{2m}$
+symplectiquement entier ($\Lambda\subseteq\Lambda^\perp$), dont le \emph{dual symplectique}
+$\Lambda^\perp=\{w\in\R^{2m}:\omega(w,u)\in\Z\ \forall u\in\Lambda\}=J\Lambda^*$ engendre
+les opérateurs logiques ($\det\Lambda=D$, $\det\Lambda^\perp=1/D$). Comme $J$ est une
+isométrie euclidienne ($\abs{Jv}=\abs{v}$), les séries thêta du dual symplectique et du
+dual euclidien coïncident identiquement : $\theta_{\Lambda^\perp}(\alpha)=\theta_{\Lambda^*}(\alpha)$
+pour tout $\alpha>0$. La formule sommatoire de Poisson donne alors l'identité exacte
+\[
+\theta_{\Lambda^\perp}(\alpha)=D\,\alpha^{-m}\,\theta_{\Lambda}(1/\alpha),
+\]
+qui relie directement le réseau logique $\Lambda^\perp$ au réseau stabilisateur $\Lambda$ par
+échange $q\leftrightarrow p$ et inversion d'échelle $\alpha\leftrightarrow1/\alpha$. Sous un
+bruit de déplacement gaussien isotrope $\mathcal N(0,\sigma^2 I_{2m})$ de paramètre
+$\alpha=(2\pi\sigma^2)^{-1}$, le décodage par vraisemblance maximale par classes et les
+bornes d'erreur gaussiennes s'expriment en termes de séries thêta de $\Lambda$ et
+$\Lambda^\perp$ \cite{CEA22} \tier{L}.
+
+\paragraph{Conséquences par nombre de modes ($m=1,2,3,4,12$).}
+Les codes GKP \emph{scalés} reposent sur un réseau symplectiquement autodual
+$L_0\in\mathcal L_{2m}^{\mathrm{Sp}}$ ($L_0=L_0^\perp$, donc automatiquement euclidiennement
+isodual puisque $L_0^*=-JL_0\cong L_0$). Le corollaire~\ref{cor:dims} et le solveur
+\texttt{frustopt} (section~\ref{sec:solver}) fournissent une lecture unifiée :
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{$m=1$ ($d=2$) :} $A_2$ (GKP hexagonal) vérifie $\Phi_2=\Phi_2^{\mathrm{Sp}}=0$
+  parmi les réseaux \cite{Montgomery88} \tier{L} ; aucun compromis d'échelle n'apparaît.
+\item \emph{$m=2$ ($d=4$) :} $D_4$ (code GKP à deux modes de \cite{RSG22} \tier{L}) est
+  symplectiquement autodual ; \texttt{frustopt} donne $\Phi_4^{[1/8,8]}\approx8.54\cdot10^{-15}$
+  \tier{X} (une prépublication récente, non relue par des pairs, annonce $\Phi_4=0$ parmi
+  les réseaux \cite{LW26d4}).
+\item \emph{$m=3$ ($d=6$, première dimension paire frustrée) :} comme $E_6$ est l'unique réseau
+  le plus dense en dimension six ($\lambda(E_6)\approx1.6654$, contact $72$) alors que son dual
+  $E_6^*$ est strictement moins dense ($\lambda(E_6^*)\approx1.6012$, contact $54$), on a
+  $E_6\notin\mathcal L_6^{\mathrm{Sp}}$. L'indice de frustration ambiant des réseaux
+  symplectiques par rapport au plancher euclidien $m_\alpha$ vérifie donc
+  \[
+  \Phi_6^{\mathrm{amb,Sp}}:=\inf_{L\in\mathcal L_6^{\mathrm{Sp}}}\sup_{\alpha>0}
+  \bigl[\log\theta_L(\alpha)-\log m_\alpha\bigr]\ge\Phi_6>0.
+  \]
+  En revanche, comme tout $L\in\mathcal L_6^{\mathrm{Sp}}$ est déjà isodual
+  ($\theta_{L^*}=\theta_L$), le théorème~\ref{thm:obstruction} ne tranche pas seul la
+  frustration \emph{intrinsèque} $\Phi_6^{\mathrm{Sp}}$ (restreinte à $\mathcal L_6^{\mathrm{Sp}}$),
+  qui reste un problème ouvert \tier{C}.
+\item \emph{$m=4$ ($d=8$) et $m=12$ ($d=24$) :} $E_8$ et $\Lambda_{24}$ vérifient
+  $\Phi_8=\Phi_{24}=0$ inconditionnellement \cite{CKMRV22} \tier{L} ; $\Lambda_{24}$ illustre
+  le contraste complet entre absence de frustration d'échelle ($\Phi_{24}=0$) et frustration
+  arithmétique certifiée ($\varphi(\Lambda_{24})>0.6864$, corollaire~\ref{cor:bracket}).
+\end{itemize}
+
+\paragraph{Lien avec l'Axe~A2 ($\Phi_3>0$, Arb) et \texttt{frustopt} sur $\mathbb H_3$.}
+La certification par intervalles Arb de $\Phi_3\ge t>0$ (Axe~A2,
+\nolinkurl{experiments/F8_decisive/PREREG.md}) sert de gabarit méthodologique pour certifier
+$\Phi_6^{\mathrm{amb,Sp}}\ge\Phi_6\ge t_6>0$ (Axe~A2-Sp, spécifié dans
+\nolinkurl{experiments/F8_decisive/DESIGN_AXE_A2_BOSONIC_GKP.md}). Côté solveur, les matrices
+de Gram symplectiques se paramètrent sans contrainte sur le demi-espace supérieur de Siegel
+$\mathbb H_m$ par $G(X,Y)=\bigl(\begin{smallmatrix}Y+XY^{-1}X&XY^{-1}\\Y^{-1}X&Y^{-1}\end{smallmatrix}\bigr)$
+($X=X^{\mathsf T}$, $Y=Y^{\mathsf T}>0$), réduisant la dimension de $20$ à $12$ paramètres
+réels pour $m=3$. Par contraste, la dimension impaire $d=3$ (et le compromis minimax
+\emph{m.c.c.}) relève de réseaux spatiaux 3D (par exemple d'arrangements de cavités
+micro-ondes) plutôt que d'un espace de phase symplectique ; de même, les \emph{cat qubits}
+dissipatifs 1D ne possèdent pas d'involution de Poisson exacte $\alpha\leftrightarrow1/\alpha$
+et ne relèvent de \texttt{frustopt} que par son moteur minimax générique.
+
+% Entrées bibliographiques correspondantes à ajouter dans \begin{thebibliography} :
+% \bibitem{GKP01} D.~Gottesman, A.~Kitaev, J.~Preskill, \emph{Encoding a qubit in an oscillator},
+%   Phys.\ Rev.\ A 64 (2001), 012310, arXiv:quant-ph/0008040.
+% \bibitem{CEA22} J.~Conrad, J.~Eisert, F.~Arzani, \emph{Gottesman--Kitaev--Preskill codes:
+%   A lattice perspective}, Quantum 6 (2022), 648, arXiv:2109.14645.
+% \bibitem{RSG22} B.~Royer, S.~Singh, S.~M.~Girvin, \emph{Encoding qubits in multimode grid
+%   states}, PRX Quantum 3 (2022), 010335, arXiv:2201.12337.
+% \bibitem{LW26d4} S.~Luo, J.~Wei, \emph{On minima of theta and Epstein zeta functions in
+%   dimension four}, arXiv:2609.37615 (2026, prépublication non relue par des pairs).
