@@ -30,13 +30,14 @@ section A2
 
 /-- Nombre de représentations de n par la forme d'Eisenstein m² + mk + k².
 Les bornes `|m|, |k| ≤ n` suffisent car Q(m,k) ≥ (3/4)·max(m²,k²). -/
-def rA2 (n : ℕ) : ℕ :=
+noncomputable def rA2 (n : ℕ) : ℕ :=
   ((Finset.Icc (-(n : ℤ)) n ×ˢ Finset.Icc (-(n : ℤ)) n).filter
     (fun v => v.1 ^ 2 + v.1 * v.2 + v.2 ^ 2 = (n : ℤ))).card
 
-/-- Le caractère de Dirichlet non trivial modulo 3 (c'est χ₋₃ : il n'y en a que deux). -/
+/- Le caractère de Dirichlet non trivial modulo 3 (c'est χ₋₃ : il n'y en a que deux). -/
 variable (χ : DirichletCharacter ℂ 3) (hχ : χ ≠ 1)
 
+include hχ in
 /-- S1 (arithmétique, cœur combinatoire). Formule de Dirichlet pour ℤ[ω] :
 r(n) = 6 Σ_{d∣n} χ₋₃(d). Voie conseillée : ℤ[ω] est principal, unités d'ordre 6,
 factorisation des premiers selon p mod 3. Contrôle : `decide` pour n ≤ 50. -/
@@ -54,6 +55,7 @@ noncomputable def a2EnergyCont (s : ℂ) : ℂ :=
   ((a2Scale : ℂ) ^ (-s / 2)) * 6 * riemannZeta (s / 2) *
     DirichletCharacter.LFunction χ (s / 2)
 
+include hχ in
 /-- S2 (analytique). Pour Re s > 2, la somme sur le réseau converge (D1b)
 et vaut le prolongement. Preuve : regrouper par n = Q(v), appliquer S1,
 puis le produit de Dirichlet des séries ζ et L (Mathlib : `LSeries_mul`). -/
@@ -74,7 +76,35 @@ theorem D5_riesz_zeros_on_one_line
     (hGRH : ∀ w : ℂ, DirichletCharacter.LFunction χ w = 0 →
       0 < w.re → w.re < 1 → w.re = 1 / 2) :
     ∀ s : ℂ, a2EnergyCont χ s = 0 → 0 < s.re → s.re < 2 → s.re = 1 := by
-  sorry
+  intro s h hre0 hre2
+  unfold a2EnergyCont at h
+  have hpos : (0 : ℝ) < a2Scale := by unfold a2Scale; positivity
+  have hne : (a2Scale : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
+  have hscale : (a2Scale : ℂ) ^ (-s / 2) ≠ 0 := by
+    rw [Ne, Complex.cpow_eq_zero_iff]
+    exact fun hh => hne hh.1
+  have hre : (s / 2).re = s.re / 2 := by simp
+  rcases mul_eq_zero.1 h with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · rcases mul_eq_zero.1 h with h | h
+      · exact absurd h hscale
+      · norm_num at h
+    · have h1 : (s / 2).re = 1 / 2 := by
+        refine hRH (s / 2) h ?_ ?_
+        · rintro ⟨n, hn⟩
+          have h2 := congrArg Complex.re hn
+          have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+          simp at h2
+          linarith
+        · intro h2
+          have h3 := congrArg Complex.re h2
+          simp at h3
+          linarith
+      rw [hre] at h1
+      linarith
+  · have h1 := hGRH (s / 2) h (by rw [hre]; linarith) (by rw [hre]; linarith)
+    rw [hre] at h1
+    linarith
 
 end A2
 
@@ -94,7 +124,37 @@ finie conventionnelle, donc la définition ci-dessus vaut 0 en s = 1. -/
 theorem D6_e8_zeros_on_two_lines (hRH : RiemannHypothesis) :
     ∀ s : ℂ, e8EnergyCont s = 0 → s ≠ 1 → 0 < s.re → s.re < 4 →
       s.re = 1 / 2 ∨ s.re = 7 / 2 := by
-  sorry
+  intro s h hs1 hre0 hre4
+  unfold e8EnergyCont at h
+  rcases mul_eq_zero.1 h with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · norm_num at h
+    · left
+      refine hRH s h ?_ hs1
+      rintro ⟨n, hn⟩
+      have h2 := congrArg Complex.re hn
+      have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      simp at h2
+      linarith
+  · right
+    have h3 : (s - 3).re = 1 / 2 := by
+      refine hRH (s - 3) h ?_ ?_
+      · rintro ⟨n, hn⟩
+        have h2 := congrArg Complex.re hn
+        simp at h2
+        rcases Nat.eq_zero_or_pos n with rfl | hpos
+        · apply hs1
+          have h4 : s = (s - 3) + 3 := by ring
+          rw [h4, hn]
+          norm_num
+        · have h5 : (1 : ℝ) ≤ n := by exact_mod_cast hpos
+          linarith
+      · intro h2
+        have h3 := congrArg Complex.re h2
+        simp at h3
+        linarith
+    simp at h3
+    linarith
 
 end E8
 
