@@ -21,5 +21,5 @@ R_N(σ) = Z(σ) − Σ_{n≤400} a(n)n^{-σ}.
 estimation heuristique σ_K ∈ ]12,9 ; 13,0[. Ce n'est PAS un résultat : (i) un minimiseur local qui échoue ne prouve pas que
 le minimum global est > R_N ; (ii) le reste R_N est borné par le terme exact, mais l'annulation à 1e-15 sur les 400 premiers
 termes dit seulement que le tore est assez grand pour les annuler ; (iii) aucune certification par boules. Les bornes
-certifiées restent : sup Re ρ ∈ [12,696 ; 13,412]. Aucune promotion de tier.
+certifiées restent : sup Re ρ ∈ ]12,6864 ; 13,412[ (12,696 est le centre du carré certifié, pas la borne). Aucune promotion de tier.
 Durée : 55 min (un cœur). Sortie : `kronecker_torus_output.txt/.json`.

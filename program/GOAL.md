@@ -16,7 +16,7 @@ chacun relu par un second agent ou par le propriétaire (règles 2 et 3 de `AGEN
 | F3 | comparer à Strömbergsson–Södergren (σ_L générique) | calcul écrit, source lue | fait (Tier C) : Leech au 6e–12e percentile de la loi limite |
 | F4 | revue de littérature complète (zbMATH, MathSciNet) | verdict humain | **action humaine** |
 | F5 | étendre à Im s ≤ 1000 (scan Rust, certificat Arb) | un certificat par zéro | fait : 51 zéros certifiés (`certify_1000.py`), relecture en attente |
-| F6 | resserrer l'intervalle de sup Re ρ : [12,696 ; 13,412] (plus grand Re ρ certifié ; borne haute certifiée) | seulement avec un argument couvrant toute la bande | ouvert ; F6x (Tier C) : estimation heuristique σ_K ∈ ]12,9 ; 13,0[, rien de certifié |
+| F6 | resserrer l'intervalle de sup Re ρ : ]12,6864 ; 13,412[ (borne basse = bord gauche du carré certifié le plus à droite, centre 12,6964 ; borne haute certifiée) | seulement avec un argument couvrant toute la bande | ouvert ; F6x (Tier C) : estimation heuristique σ_K ∈ ]12,9 ; 13,0[, rien de certifié |
 | L1 | S1 : r_{A2}(n) = 6 Σ χ₋₃(d) | `lake build` vert, `#print axioms` | ouvert ; estimation 14 déc. : plusieurs semaines (Mathlib 85e3a25e n'a ni la formule de Jacobi pour r₂, ni le comptage d'idéaux par norme ; il a `three_pid` et `NumberField.dedekindZeta`) |
 | L2 | S2 : série de l'énergie de A2 | idem, dépend de L1 | ouvert |
 | L3 | zéros de Leech vérifiés par Lean | arithmétique d'intervalles vérifiée | long terme |

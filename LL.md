@@ -70,3 +70,8 @@ Sur le tore de Kronecker, le minimum trouvé vaut ~1e-15 pour σ ≤ 12,9 (les 4
 et dépasse le reste R_N dès σ = 13,0. L'échec d'un optimiseur local au-dessus de 13,0 ne prouve pas l'absence d'annulation ;
 ne citer que « estimation heuristique σ_K ∈ ]12,9 ; 13,0[, Tier C ». Les bornes certifiées restent [12,696 ; 13,412].
 Procédure : un `tee` vers fichier, pas `| tail` (tampon), pour lire les lignes partielles d'un calcul de 55 min.
+
+## LL-12 (14 déc. 2026) — la borne certifiée est le bord du carré, pas son centre
+Nous avons écrit « plus grand Re ρ certifié : 12,696 » (LL-8, LL-10, LL-11, README, brouillon Zenodo). Le certificat dit :
+exactement un zéro dans le carré de centre 12,69635 et de demi-côté 0,01, donc **Re ρ > 12,6864**. La borne correcte est
+sup Re ρ ∈ ]12,6864 ; 13,412[. Règle : citer la ligne du certificat (`certify_1000_output.txt`), jamais le centre arrondi.

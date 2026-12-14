@@ -27,4 +27,4 @@ Source lue : A. Strömbergsson, A. Södergren, arXiv:1305.1333 (introduction, Le
 - Tier C : n = 24 est fini, la loi est la limite n → ∞ ; le modèle de Poisson décrit des réseaux aléatoires, pas Leech.
 - Les quantiles au-dessus de 90 % sont tronqués par le plafond de la bissection (σ ≤ 6) : ne pas les utiliser ;
   la moyenne et l'écart-type affichés sont donc sous-estimés.
-- Aucun résultat sur la valeur exacte de sup Re ρ pour Leech : [12,696 ; 13,412].
+- Aucun résultat sur la valeur exacte de sup Re ρ pour Leech : ]12,6864 ; 13,412[ (correction du 14 déc. : 12,696 était le centre du carré, la borne certifiée est son bord gauche 12,6864 ; le rang 0,056 ci-dessus devient P(σ ≤ 12,6864/24), très proche).

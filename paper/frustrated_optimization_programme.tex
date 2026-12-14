@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+
+\title{\textbf{Frustrated optimality}\\[0.3em]
+\large A neuro-symbolic research programme: certified zeros of the Leech lattice zeta function,\\
+kernel-checked steps towards periodic uniqueness of the hexagonal lattice, and open problems}
+\author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
+\small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
+\texttt{triangular-universal-optimality-lean}}
+\date{14 December 2026 --- not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A point configuration can be optimal in one sense and obstructed in another. The
+lattices $A_2$, $E_8$ and $\Lambda_{24}$ (Leech) minimise every completely monotone energy
+(universal optimality), yet their Epstein zeta functions behave in two different ways: those
+of $A_2$ and $E_8$ are Euler products and have no zero in the half-plane of absolute
+convergence, while that of $\Lambda_{24}$ is a difference of two Euler products and does have
+zeros there. We call this second phenomenon \emph{arithmetic frustration} and measure it by a
+\emph{frustration index} $\varphi(L)$. This paper (i) records what we have established:
+$51$ zeros of $\zeta_{\Lambda_{24}}$ with $0<\Im s\le 1000$ certified by ball arithmetic, and
+a certified zero-free half-plane $\Re s\ge 13.412$, hence $0.686<\varphi(\Lambda_{24})<1.412$;
+(ii) reports a Lean~4 formalisation, checked by the kernel with the three standard axioms
+only, of the minimum-separation route of Faulhuber and Petersen to the periodic uniqueness of
+the hexagonal lattice, complete except for three inputs kept as explicit hypotheses; (iii)
+describes the neuro-symbolic method used, in which language models propose and only symbolic
+checkers (the Lean kernel, interval arithmetic) decide; and (iv) proposes a programme that
+builds on the 2026 Lean developments of OpenAI and of Alp\"oge with Claude, and on a
+dual-scale viewpoint. Every claim carries an explicit status. Nothing here has been reviewed
+by a mathematician other than through the cited sources, and the novelty of (i) is not
+confirmed.
+\end{abstract}
+
+\section{Introduction: what ``frustrated'' means here}
+
+In physics a system is frustrated when its local preferences cannot all be satisfied at once.
+We use the word for a related, purely mathematical situation: \emph{one object is optimal
+for a whole family of criteria, and a natural companion criterion still fails}.
+
+Let $L\subset\R^d$ be a lattice and $\zeta_L(s)=\sum_{x\in L\setminus\{0\}}\abs{x}^{-2s}$,
+absolutely convergent for $\Re s>d/2$. For real $s>d/2$ this is the Riesz energy of $L$, so
+$\zeta_L$ is at once an energy (geometry) and a Dirichlet series (arithmetic).
+
+\begin{definition}[Frustration index]\label{def:phi}
+$\varphi(L)=\sup\{\Re\rho:\zeta_L(\rho)=0\}-d/2$. We say $L$ is \emph{arithmetically
+unfrustrated} if $\varphi(L)\le 0$, and \emph{frustrated} otherwise.
+\end{definition}
+
+\begin{definition}[Frustrated optimality]
+A configuration exhibits \emph{frustrated optimality} if it is universally optimal (it
+minimises the energy of every completely monotone potential of squared distance among
+configurations of its density) and $\varphi>0$.
+\end{definition}
+
+Universal optimality is known for $E_8$ and $\Lambda_{24}$ \cite{CKMRV22} and, in dimension
+two, is the subject of a 2026 OpenAI preprint with a Lean~4 proof \cite{OpenAI26}, which we
+import and have audited only at the level described in Section~\ref{sec:lean}. The companion
+uniqueness question in the plane was answered by Faulhuber and Petersen \cite{FP26}; among lattices it goes back to Montgomery \cite{Montgomery88}.
+
+The thesis of the programme is that these two faces, energy and arithmetic, should be
+studied together, with machine-checked statements wherever possible, and that the gap
+between them is measurable: for $A_2$ and $E_8$ the index is $\le0$, for $\Lambda_{24}$ it is
+positive and we can bracket it.
+
+\section{Status of every claim}\label{sec:status}
+
+Tiers: \tier{A} statement checked by the Lean~4 kernel with the three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), conditional on the
+fidelity of the formal statement; \tier{B} certified computation (ball arithmetic), not yet
+re-run by an independent party; \tier{L} cited from the literature, not re-proved;
+\tier{C} human argument, heuristic or conjecture; \tier{X} floating-point experiment.
+No tier was assigned by a language model alone to a result that had not passed the
+corresponding checker; the assignment itself still awaits human review.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+Result & Tier & Depends on \\ \midrule
+Thm~\ref{thm:zeros}: 51 zeros of $\zeta_{\Lambda_{24}}$, $\Re s>12$ & B & Arb, Deligne's bound \\
+Thm~\ref{thm:dom}: no zero with $\Re s\ge 13.412$ & B & Arb, Deligne's bound \\
+Cor.~\ref{cor:bracket}: $0.686<\varphi(\Lambda_{24})<1.412$ & B & the two theorems above \\
+Prop.~\ref{prop:euler}: $\varphi(A_2),\varphi(E_8)\le0$ & elementary & Euler products \\
+Position of Leech in the random-lattice law & X & \cite{SS13}, simulation \\
+Kronecker-torus estimate $\sigma_K\in(12.9,13.0)$ & X/C & local optimiser, proves nothing \\
+D5, D6 (zeros of $A_2$, $E_8$ energies) & A, conditional & RH, GRH as hypotheses \\
+Thm~\ref{thm:lean}: periodic uniqueness chain & A, conditional & three explicit hypotheses \\
+Frustration conjecture~\ref{conj:hecke} & C & --- \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The arithmetic side: zeros of the Leech zeta function}\label{sec:zeros}
+
+Write $Z(s)=2^{s}\zeta_{\Lambda_{24}}(s)=\sum_{n\ge2}a(n)n^{-s}$ with
+$a(n)=\tfrac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr)\ge0$, so that
+\[
+Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr),\qquad a(2)=196560 .
+\]
+
+\begin{theorem}[\tier{B}]\label{thm:zeros}
+There are $51$ pairwise disjoint closed squares, centred at points $s_k$ with
+$0<\Im s_k\le1000$ and of half-side $10^{-2}$, $10^{-3}$ or $10^{-4}$, each contained in
+$\Re s>12$ and each containing exactly one zero of $\zeta_{\Lambda_{24}}$ counted with
+multiplicity. The rightmost square is centred at $12.69635\ldots+875.01124\ldots i$ and lies
+in $\Re s>12.6864$; the leftmost is centred at $12.00265\ldots+269.76853\ldots i$.
+\end{theorem}
+\noindent\emph{Method.} The winding number of $Z$ along the boundary of each square is
+enclosed by Arb ball arithmetic \cite{Arb}; $\zeta(s)$ and $\zeta(s-11)$ are evaluated
+rigorously and $L(\Delta,s)$ is summed to $N=500$ with the tail bound
+$\abs{T_N}\le 2N^{7-\sigma}/(\sigma-7)$ from Deligne's bound and $d(n)\le2\sqrt n$. The
+squares come from a floating-point grid search (Python, and an independent Rust
+implementation agreeing to $4.6\cdot10^{-14}$ on the first $14$ zeros); the search makes
+\emph{no claim of exhaustivity}. By Bohr almost periodicity there are then infinitely many
+zeros in $\Re s>12$ (Corollary~3.2 of the companion draft), the phenomenon first found by Davenport and Heilbronn \cite{DH36} for binary forms.
+
+\begin{theorem}[\tier{B}]\label{thm:dom}
+$\zeta_{\Lambda_{24}}(s)\ne0$ for $\Re s\ge13.412$.
+\end{theorem}
+\noindent\emph{Method.} If $\sum_{n\ge3}a(n)n^{-\sigma}<a(2)2^{-\sigma}$ the first term
+dominates and there is no zero on $\Re s=\sigma$; the ratio is decreasing in $\sigma$. At
+$\sigma=13.412$ Arb gives $a(2)2^{-\sigma}-\sum_{n\ge3}a(n)n^{-\sigma}=0.016025\pm3\cdot10^{-7}$.
+The floating-point crossing is $13.4110697$. This is the dominance equation of
+Str\"ombergsson and S\"odergren \cite[Lemma~1]{SS13}; their equality with $\sup\Re\rho$
+needs the exponents $\log n$ to be independent over $\mathbb Q$, which fails here
+($\log4=2\log2$), so for Leech the value is an upper bound only.
+
+\begin{corollary}[\tier{B}]\label{cor:bracket}
+$0.686<\varphi(\Lambda_{24})<1.412$.
+\end{corollary}
+
+\begin{proposition}\label{prop:euler}
+$\zeta_{A_2}$ has no zero in $\Re s>1$ and $\zeta_{E_8}$ none in $\Re s>4$; hence
+$\varphi(A_2)\le0$, $\varphi(E_8)\le0$.
+\end{proposition}
+\noindent Indeed $\zeta_{A_2}$ and $\zeta_{E_8}$ are, up to elementary factors,
+$\zeta(s)L(s,\chi_{-3})$ and $\zeta(s)\zeta(s-3)$.
+
+\paragraph{Where Leech sits among lattices \tier{X}.} For a random lattice of large dimension
+$n$, $\sup\Re\rho/n$ has an explicit limit law \cite[Thm~1]{SS13}. In a simulation of that
+law (6000 samples) the certified bracket for Leech, $[12.6864,13.412]/24$, falls between the
+6th and the 12th percentile (median of the law: $0.83$; only quantiles up to $75\%$ are
+reliable in our simulation). Leech is frustrated, but less than most lattices.
+
+\paragraph{A heuristic for the true value \tier{X/C}.} By Kronecker's theorem the closure of
+$\{Z(\sigma+it)\}_t$ is the range of $H(\sigma,\theta)=\sum a(n)n^{-\sigma}
+e^{i\sum_p v_p(n)\theta_p}$ on a torus. A local optimiser (400 terms, 78 primes, 200 starts
+per $\sigma$) cancels the truncated sum to $10^{-15}$ for $\sigma\le12.9$ and fails to bring
+it below the exact tail for $\sigma\ge13.0$. This suggests $\sup\Re\rho\in(12.9,13.0)$; a
+failing local optimiser proves nothing, and the certified bracket is unchanged.
+
+\begin{conjecture}[\tier{C}]\label{conj:hecke}
+Among even unimodular lattices, $\varphi(L)\le0$ if and only if the theta series of $L$ is a
+Hecke eigenform.
+\end{conjecture}
+\noindent The ``if'' direction is elementary. First test: the $24$ Niemeier lattices.
+
+\section{The geometric side in Lean 4: periodic uniqueness of the hexagonal lattice}\label{sec:lean}
+
+Faulhuber and Petersen \cite{FP26} proved that, up to Euclidean motion, the hexagonal lattice
+$A$ is the unique \emph{periodic} configuration of density one attaining the universal
+minimum. We formalised their minimum-separation route (their Section~3) and the algebraic
+part of their single-Gaussian route (Section~4) on top of the pinned OpenAI development
+(Lean~4.34.1, Mathlib \texttt{d13f23b7}). The files are in the branch
+\texttt{d8a-periodic-uniqueness} of \texttt{triangular-universal-optimality-lean} (about
+$2100$ lines in eleven files); each theorem below prints only the three standard axioms.
+
+\begin{theorem}[\tier{A}, conditional on statement fidelity]\label{thm:lean}
+Let $\Lambda$ be a $\Z$-lattice of the plane of covolume $n$, let $v_1,\dots,v_n$ lie in
+distinct cosets, and $C=\bigcup_i(v_i+\Lambda)$. The following are kernel-checked.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{(Structure.)} $C$ is locally finite, has a positive minimum separation, and has
+density one in the sense of the OpenAI development (\texttt{ofZLattice\_upDensityOne}).
+\item \emph{(Laplace asymptotics; \cite[Lemma~3.1]{FP26}.)} The least nonzero distance $r>0$
+between points of $C$ is attained and
+$-\frac1{\pi\alpha}\log\sum_{p}e^{-\pi\alpha d_p^2}\to r^2$ as $\alpha\to\infty$
+(\texttt{periodic\_gaussian\_asymptotic}); for $A$ the limit is $2/\sqrt3$.
+\item \emph{(Energy bridge.)} For every $\alpha>0$ the lower energy of $C$ defined by OpenAI
+(a $\liminf$ over disks centred at the origin) equals
+$\frac1n\sum_p e^{-\pi\alpha d_p^2}$ (\texttt{upEnergy\_gauss\_eq}); the copied definitions
+used in the proof are equal to the upstream ones by \texttt{rfl}.
+\item \emph{(Separation rigidity.)} If the Gaussian energies of $C$ and $A$ agree along a
+sequence $\alpha_k\to\infty$, the minimum separation of $C$ is $\sqrt{2/\sqrt3}$
+(\texttt{periodic\_minSep\_eq\_of\_energy}).
+\item \emph{(Uniqueness, conditional.)} Under the hypothesis \texttt{h\_pack} (uniqueness of
+the densest periodic circle packing, Thue and Fejes T\'oth, \tier{L}), such a $C$ is an
+isometric image of $A$ (\texttt{periodic\_unique\_of\_packing}).
+\item \emph{(Single Gaussian, conditional.)} If the periodic deficit identity
+\cite[eq.~(14)]{FP26} and first-shell strictness \cite[Lemma~4.2]{FP26} hold for an auxiliary
+function $f$, equality of energies at \emph{one} $\alpha_0$ already forces the separation
+bound. The minorant hypothesis is discharged with the genuine auxiliary function of the
+OpenAI development (\texttt{fAlpha\_minorant}).
+\item \emph{(Controls.)} $A$ itself is such a configuration (positive control); the vacancy
+$A\setminus\{0\}$, which has the same density and energy, is the carrier of \emph{no}
+periodic configuration (\texttt{vacancy\_not\_periodic}), so periodicity cannot be dropped.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  hyp/.style={draw, dashed, rounded corners=2pt, align=center, inner sep=3pt},
+  >={Stealth[length=2mm]}]
+\node[box] (lap) {Laplace asymptotics\\(2)};
+\node[box, right=of lap] (bridge) {energy bridge\\(3)};
+\node[box, right=of bridge] (sep) {separation rigidity\\(4)};
+\node[box, right=of sep] (uniq) {$C\cong A$\\(5)};
+\node[hyp, below=16mm of sep, xshift=12mm] (pack) {\texttt{h\_pack}: densest periodic packing is unique \tier{L}};
+\node[hyp, below=of bridge] (def) {deficit identity (Poisson)\\first-shell strictness \tier{L}};
+\node[box, below=of lap] (dens) {density one, local\\finiteness (1)};
+\draw[->] (lap) -- (bridge); \draw[->] (bridge) -- (sep); \draw[->] (sep) -- (uniq);
+\draw[->] (pack.north -| uniq.south) -- (uniq.south); \draw[->] (def) -- (sep); \draw[->] (dens) -- (bridge);
+\end{tikzpicture}
+
+\small Solid boxes: kernel-checked. Dashed boxes: explicit hypotheses, never axioms.
+\end{center}
+
+\paragraph{What is \emph{not} proved.} The uniqueness theorem is not unconditional in Lean.
+Three inputs remain hypotheses: the shifted Poisson summation for a rank-two lattice behind
+the deficit identity (Mathlib has Poisson summation in dimension one only; our search found
+none for general lattices), first-shell strictness, which the source derives from numerical
+estimates of the OpenAI preprint and which has no formal counterpart upstream (established by
+text search, not by proof of absence), and the planar packing theorem. Whether our formal
+statements faithfully render the literature must be confirmed by a human reader.
+
+\paragraph{Conditional corollaries D5, D6 \tier{A}.} Taking RH and GRH as \emph{hypotheses},
+the Lean kernel checks that the analytically continued energy functions of $E_8$ and $A_2$
+have no zero in explicit regions. We do not rely on the 2026 Lean archive of Alp\"oge and
+Claude \cite{AC26}, whose status is disputed \cite{Schiller26}; see Section~\ref{sec:further}.
+
+\section{The neuro-symbolic method}\label{sec:method}
+
+By \emph{neuro-symbolic} we mean a strict division of labour. Neural components (language
+models) \emph{propose}: statements, proofs, search strategies, code. Symbolic components
+\emph{decide}: the Lean kernel accepts or rejects a proof term; ball arithmetic encloses or
+fails to enclose a number. No proposal is recorded as a result on the word of a model.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm and 4mm, every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  >={Stealth[length=2mm]}]
+\node[box] (pre) {preregistration\\(target, controls,\\kill criterion)};
+\node[box, right=of pre] (prod) {producer\\(model chosen\\by difficulty)};
+\node[box, right=of prod] (sym) {symbolic check\\(Lean kernel,\\Arb)};
+\node[box, right=of sym] (ver) {independent\\verifier\\(other agent)};
+\node[box, right=of ver] (lead) {lead recompiles,\\commits};
+\node[box, right=of lead] (hum) {human gate\\(fidelity, tier,\\publication)};
+\draw[->] (pre)--(prod); \draw[->] (prod)--(sym); \draw[->] (sym)--(ver);
+\draw[->] (ver)--(lead); \draw[->] (lead)--(hum);
+\draw[->] (ver.south) -- ++(0,-5mm) -| node[pos=0.25,below]{reject: repair round} (prod.south);
+\end{tikzpicture}
+\end{center}
+
+The rules that carried the work are few. (1)~\emph{Preregister}: the target statement, the
+positive and negative controls and the stopping rule are committed before the code.
+(2)~\emph{Producer is not verifier}: every produced file is recompiled and read by a
+different agent instructed to reject by default, then recompiled once more before commit.
+(3)~\emph{Audit the axioms}: an exit code is not a proof; each theorem is printed with its
+axioms, and a planted \texttt{sorry} must be reported by the audit. (4)~\emph{Hypotheses, not
+axioms}: any result taken from the literature enters as an explicit hypothesis of the
+theorem. (5)~\emph{Controls against vacuity}: hypotheses are shown satisfiable on an
+instance and shown not to be droppable. (6)~\emph{Human gates}: statement fidelity, tier
+promotion and publication are decided by a person.
+
+\paragraph{What we observed (anecdotal, one project, no benchmark).} Four orchestrated rounds
+used fourteen model runs; all five Lean files they produced passed the independent verifier
+and the final recompilation. Two failures are worth recording. A false belief (``the
+upstream energy module is not built'') was stated by one run and repeated by later runs
+until a scout checked the build directory; the proofs written under that belief stayed
+valid, because they had copied the definitions verbatim and these were later proved equal
+to the originals by reflexivity. A locally run 7-billion-parameter prover model
+(JEPA-LeanLM~v3, CPU) answered two test goals in $100$ to $130$ seconds each; neither answer
+compiled (one cites a lemma that does not exist). The symbolic check is what kept both
+failures harmless. A third lesson is numerical: a lower bound read off as ``$12.696$'' from a
+centre of a certified square is really $12.6864$, the left edge of the square; the
+certificate, not the summary, is the source.
+
+\section{Going further}\label{sec:further}
+
+\paragraph{Building on the OpenAI Lean development \cite{OpenAI26}.} Our audit script finds
+$227$ modules in the import cone of the planar universal optimality theorem, no
+\texttt{sorry}, no custom axiom, and numerical certificates discharged inside Lean by
+\texttt{decide}; these counts come from a text scan, not from a rebuild \tier{C}. Three
+concrete targets would make Theorem~\ref{thm:lean} unconditional:
+\begin{problem}[Poisson summation for rank-two lattices]\label{pb:poisson}
+Formalise, for Schwartz $f$,
+\[\sum_{\lambda\in\Lambda}f(c+\lambda)=\frac1N\sum_{\xi\in\Lambda^*}\hat f(\xi)\,e^{2\pi i\langle\xi,c\rangle},\]
+and deduce the periodic deficit identity.
+\end{problem}
+\begin{problem}[First-shell strictness]
+Extract from the upstream certificates a formal proof that the auxiliary function lies
+strictly below the Gaussian on $0<\abs x<\sqrt{2/\sqrt3}$.
+\end{problem}
+\begin{problem}[Planar packing rigidity]
+Formalise the uniqueness of the densest periodic circle packing (Voronoi cell area bound on
+the flat torus).
+\end{problem}
+
+\paragraph{The Riemann hypothesis archive of Alp\"oge and Claude \cite{AC26}.} If that proof
+is accepted by the community, D5 and D6 become unconditional and give
+$\varphi(A_2)=\varphi(E_8)=-\tfrac12$. We do not assume this. The archive has been criticised,
+and an audit \cite{Schiller26} does not certify it. The proposal compatible with our rules is
+to keep RH and GRH as hypotheses of every statement, and to treat the archive as an object
+of audit (statement fidelity of its top-level theorem, axiom footprint, non-vacuity of its
+predicates) rather than as an import.
+
+\paragraph{The dual-scale viewpoint.} In the author's earlier work ``dual scale'' names
+several things; the one relevant here is the self-dual effective scale
+$R_{\mathrm{eff}}(\alpha,R)=\max(R,\alpha/R)\ge\sqrt\alpha$, a toy form of T-duality whose real
+version is proved in Lean in the \texttt{DualScale} files of the author's repositories, the
+physical reading being cited from the literature there. The same involution organises the
+present subject, and this part is classical mathematics, not a proposal: for a lattice $L$ of
+covolume one in $\R^d$, Poisson summation gives
+$\theta_L(\alpha)=\alpha^{-d/2}\theta_{L^*}(1/\alpha)$ for
+$\theta_L(\alpha)=\sum_{x\in L}e^{-\pi\alpha\abs x^2}$. At the small scale ($\alpha\to\infty$)
+the energy sees only the shortest vectors: this is exactly item~2 of Theorem~\ref{thm:lean},
+decay rate $=$ squared minimum separation, the packing regime. At the large scale
+($\alpha\to0$) the dual lattice takes over, the density regime. Universal optimality is
+optimality at every scale $\alpha$ at once; the proof of Faulhuber and Petersen, and the
+OpenAI construction for $\alpha<1$, both pass through $\alpha\mapsto1/\alpha$. The Mellin
+transform turns this involution into the functional equation $s\mapsto d/2-s$ of $\zeta_L$,
+and the frustration index measures how far the zeros stray to the right of the range that an
+Euler product would allow. We therefore propose \tier{C}, as directions and not as results:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{A two-regime formal statement.} Formalise the small-$\alpha$ counterpart of item~2
+(decay governed by the dual lattice) and state universal optimality as a property of the
+pair (scale, dual scale); the Poisson identity of Problem~\ref{pb:poisson} is the missing tool.
+\item \emph{Certificate, recognition, kernel.} Reuse the workflow of the author's kernel-checked
+symmetric-square theorem for Ap\'ery-like operators \cite{Callens26} (ball arithmetic, exact
+recognition, then a Lean statement) to move Theorems~\ref{thm:zeros} and~\ref{thm:dom} into Lean.
+\item \emph{Arithmetic of the Golay code and $M_{24}$.} Check whether the author's existing Lean
+files on the Golay code can support formal statements about the theta coefficients of
+$\Lambda_{24}$; their content has not been audited for this paper.
+\end{enumerate}
+We do not claim that any ``dual-scale theory'' is established, nor that the numerical
+dual-scale solver of the same name is formally verified; in that solver ``frustration''
+denotes a triadic transfer ratio unrelated to Definition~\ref{def:phi}.
+
+
+\paragraph{Open problems on the arithmetic side.}
+\begin{problem} Determine $\sup\Re\rho$ for $\zeta_{\Lambda_{24}}$; in particular decide
+whether it lies in $(12.9,13.0)$ as the heuristic suggests. A proof needs an argument on the
+whole Kronecker torus, not a search.
+\end{problem}
+\begin{problem} Compute $\varphi$ for the Niemeier lattices, $D_4$, $K_{12}$ and the
+Barnes--Wall lattice, and test Conjecture~\ref{conj:hecke}.
+\end{problem}
+\begin{problem} Move the certificates into Lean: formalise the dominance lemma and the
+argument-principle count so that Theorems~\ref{thm:zeros} and~\ref{thm:dom} rise from
+\tier{B} to \tier{A}.
+\end{problem}
+
+\section{Limitations and disclosure}
+
+The certified computations have not been re-run by an independent person. The literature
+review behind the novelty question is partial: we found no paper treating the zeros of
+$\zeta_{\Lambda_{24}}$ in $\Re s>12$, and a 2007 survey \cite{Steuding07} states that nothing
+definite was known, but zbMATH and MathSciNet have not been searched. The Lean results are
+conditional on statement fidelity and, for the uniqueness chain, on three explicit
+hypotheses. The observations of Section~\ref{sec:method} are anecdotes. This document, the
+code and the proofs were prepared with Claude (Anthropic) under the direction of the
+repository owner; errors are possible and corrections are welcome through the repositories'
+issue trackers.
+
+\paragraph{Reproducibility.} Scripts, certificates and logs:
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}
+(\texttt{experiments/}, \texttt{lean/}) and
+\url{https://github.com/xaviercallens/triangular-universal-optimality-lean}
+(pull request 6: \texttt{lean/Triangular/}, \texttt{verification/D8a/}, one compile log per
+file).
+
+\begin{thebibliography}{99}\small
+\bibitem{CKMRV22} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, \emph{Universal
+optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann.\ of Math.\ 196 (2022).
+\bibitem{OpenAI26} OpenAI, \emph{Universal optimality of the triangular lattice}, preprint and
+Lean~4 development (2026), \url{https://github.com/openai/math}.
+\bibitem{FP26} M.~Faulhuber, P.~Petersen, \emph{Uniqueness of the hexagonal lattice's universal
+optimality}, arXiv:2611.06278 (2026).
+\bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free
+half-plane of a random Epstein zeta function}, arXiv:1305.1333.
+\bibitem{Steuding07} J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions},
+Publ.\ Mat.\ (2007), volume extra.
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
+arithmetic}, IEEE Trans.\ Comput.\ 66 (2017).
+\bibitem{AC26} L.~Alp\"oge (with Claude), Lean archive for RH and GRH,
+\url{https://alpo.ge/}, 20 November 2026.
+\bibitem{Schiller26} E.~Schiller, \emph{Does a trivially true predicate invalidate a
+kernel-checked proof?}, arXiv:2611.37492 (2026).
+\bibitem{Callens26} X.~Callens, \emph{A kernel-checked symmetric-square structure theorem for
+Cooper's sporadic Ap\'ery-like operators, and the monodromy lattice of the $s_7$ family},
+Zenodo (2026), doi:10.5281/zenodo.22853238.
+\bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series},
+J.\ London Math.\ Soc.\ 11 (1936).
+\bibitem{Montgomery88} H.~L.~Montgomery, \emph{Minimal theta functions}, Glasgow Math.\ J.\ 30 (1988).
+\end{thebibliography}
+\end{document}
