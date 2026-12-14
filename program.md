@@ -41,5 +41,7 @@ F5 (préenregistré le 2026-12-14, tag `prereg/F5`) : scan Rust 12,1 ≤ Re s �
 
 F3 (préenregistré le 2026-12-14, tag `prereg/F3`) : comparer σ_Leech/24 à la loi limite de σ_L/n pour un réseau aléatoire (Strömbergsson–Södergren, Thm 1 : σ{T_j} racine de T_1^{-2σ} = Σ_{j≥2} T_j^{-2σ}, T_j processus de Poisson d'intensité 1/2), par simulation (graine fixée) ; succès = un tableau de quantiles et le rang de Leech, avec les hypothèses du lemme 1 (indépendance des exposants) discutées ; le résultat est Tier C (n = 24 fini, limite n → ∞) ; aucune promotion.
 
+F6x (préenregistré le 2026-12-14, tag `prereg/F6x`, exploratoire, Tier C) : estimer sup Re ρ de Leech par le tore de Kronecker. Pour σ ∈ {12,70 ; 12,80 ; … ; 13,40}, minimiser |H_N(σ,θ)| = |Σ_{n≤400} a(n) n^{-σ} e^{iΣ_p v_p(n) θ_p}| sur θ ∈ ℝ^{78} (200 départs aléatoires, graine fixée) et comparer au reste exact R_N(σ) = Σ_{n>400} a(n) n^{-σ} (calculé via Z(σ), les a(n) étant positifs). Contrôle obligatoire : à σ = 12,696 le minimum trouvé doit être ≤ R_N (un zéro certifié existe à cette abscisse) ; sinon le test est faux et on s'arrête. Résultat : σ_K = plus grand σ où min trouvé ≤ R_N ; il estime sup Re ρ par le bas (l'optimisation ne donne que des majorants du minimum), ne certifie rien, aucune promotion.
+
 Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer
 `prereg/<id>`. Une métrique changée après coup doit être déclarée dans `LL.md`.
