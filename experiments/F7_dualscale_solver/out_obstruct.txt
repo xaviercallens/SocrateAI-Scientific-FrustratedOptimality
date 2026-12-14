@@ -1,0 +1,10 @@
+# Dual-scale obstruction: densest lattice L (covolume 1) versus its dual L* (covolume 1)
+# A universal theta-optimum must be densest AND have a densest dual (Theorem). 
+d  lattice  min|x|^2(L)   kiss(L)  min|y|^2(L*)  kiss(L*)  dual also densest?
+2  A2      1.1547005384      6    1.1547005384      6     yes (L* similar to L)
+3  A3=FCC  1.2599210499     12    1.1905507890      8     NO -> Phi_d > 0
+4  D4      1.4142135624     24    1.4142135624     24     yes (L* similar to L)
+5  D5      1.5157165665     40    1.3195079108     10     NO -> Phi_d > 0
+6  E6      1.6653663553     72    1.6012492736     54     NO -> Phi_d > 0
+7  E7      1.8114473285    126    1.6561342705     56     NO -> Phi_d > 0
+8  E8      2.0000000000    240    2.0000000000    240     yes (L* similar to L)

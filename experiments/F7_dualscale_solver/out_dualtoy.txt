@@ -1,0 +1,5 @@
+# U5: dual-scale toy E_alpha(R) = R/sqrt(alpha) + sqrt(alpha)/R on R > 0, duality R -> 1/R, alpha -> 1/alpha
+# relative deficit log E - log m (m_alpha = 2); exact: Phi_A = ln cosh(ln(A)/2) at the self-dual point R = 1
+A = 2     Phi = 0.058891517828  exact = 0.058891517828  error 1.0e-15  argmin R = 1.000000000
+A = 8     Phi = 0.464356625936  exact = 0.464356625936  error 2.3e-15  argmin R = 1.000000000
+A = 64    Phi = 1.401798547656  exact = 1.401798547656  error 3.1e-15  argmin R = 1.000000000

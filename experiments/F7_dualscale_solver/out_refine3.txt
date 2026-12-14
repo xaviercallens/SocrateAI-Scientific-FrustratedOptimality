@@ -1,0 +1,9 @@
+# d = 3 compromise X: exact Gram [[a,-1/2,1/2],[-1/2,a,b],[1/2,b,a]], a=(1+sqrt2)/2, b=(sqrt2-1)/2
+min|x|^2(X) = 1.207106781186547 (a = 1.207106781186547), kissing 8;  X*: min = 1.207106781186548, kissing 8
+theta shells of X up to norm 2 (catalogue mcc: 8 at 1.20711, 4 at 1.41421, 2 at 2.00000): [("1.20711", 8), ("1.41421", 4), ("2.00000", 2)]
+isoduality check: max_alpha |theta_X - theta_X*| / theta_X = 2.07e-16 (alpha in 1, 1.3, 2, 3.7)
+fine grid (161 points in [1,8]): max over alpha of log theta_FCC - log m_alpha = 2.72e-15
+F(X) = 6.8454384991e-4, attained at alpha = 1.327152 and at 1/alpha = 0.753493 (isodual)
+F(FCC) = F(BCC) = 9.5111364492e-4
+re-run minimax on the fine grid: Phi_3 = 6.8454384991e-4; argmin min|x|^2 = 1.2071067812, kissing 8
+argmin Gram: 1.207106781 -0.500000000 0.500000000 -0.500000000 1.207106781 0.207106781 0.500000000 0.207106781 1.207106781
