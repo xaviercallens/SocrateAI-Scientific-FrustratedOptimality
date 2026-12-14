@@ -37,5 +37,7 @@ Le but, les échelons à jour et la boucle de travail sont dans `program/GOAL.md
 
 ## Pré-enregistrement
 
+F5 (préenregistré le 2026-12-14, tag `prereg/F5`) : scan Rust 12,1 ≤ Re s ≤ 13,5, 0 < Im s ≤ 1000 ; succès = chaque zéro trouvé a un certificat Arb (carré de demi-côté ≤ 0,01, enroulement 1) ; aucune conclusion sur sup Re ρ ni sur l'exhaustivité ; arrêt si un seul zéro échoue à la certification (le noter dans LL.md).
+
 Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer
 `prereg/<id>`. Une métrique changée après coup doit être déclarée dans `LL.md`.
