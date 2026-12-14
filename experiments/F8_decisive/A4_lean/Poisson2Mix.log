@@ -1,0 +1,48 @@
+lean/Triangular/Poisson2Mix.lean:30:25: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Triangular/Poisson2Mix.lean:94:33: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Triangular/Poisson2Mix.lean:150:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.continuous_Kfac`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/Triangular/Poisson2Mix.lean:199:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.atomC_apply`:
+  [CompactSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/Triangular/Poisson2Mix.lean:225:49: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Triangular/Poisson2Mix.lean:428:51: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'TriangularPeriodic.Poisson2.D2_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.D2_inversion_1D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.D2_inversion_without_factor_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TriangularPeriodic.Poisson2.mix_poisson2_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.mix_poisson2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.Kfac_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.lattice_gauss_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.atomC_apply_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.dualC_apply_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.mix_lattice_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

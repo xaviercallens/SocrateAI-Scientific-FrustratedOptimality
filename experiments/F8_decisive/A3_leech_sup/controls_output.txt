@@ -1,0 +1,10 @@
+[1] A(12.7) = [0.272052951462032 +/- 2.66e-16]  M(12.7) = [0.351844500995066 +/- 2.52e-16]  A > M certified: False  (expected False; A < M certified: True)
+[4] sneg-1e-20 unperturbed: dlT=0 Krawczyk SUCCEEDS (expected success) r=1e-11
+[2] sneg-1e-20 lT+1e-18: dlT=[1.000000000000000000000000000000000000000000000000000000000000000000000000000e-18 +/- 5.4e-97] Krawczyk fails (expected failure) r=None
+[2] sneg-1e-20 lT+1e-12: dlT=[1.000000000000000000000000000000000000000000000000000000000000000000000000000e-12 +/- 8.58e-90] Krawczyk fails (expected failure) r=None
+[2] sneg-1e-20 lT+1e-6: dlT=[1.000000000000000000000000000000000000000000000000000000000000000000000000000e-6 +/- 7.77e-84] Krawczyk fails (expected failure) r=None
+[2] sneg-1e-20 lT-1e-12 (diagnostic): dlT=[-1.000000000000000000000000000000000000000000000000000000000000000000000000000e-12 +/- 8.58e-90] Krawczyk SUCCEEDS (expected success) r=1e-6
+[3] spos+1e-20: dlT=0 Krawczyk fails (expected failure) r=None
+[3] spos+1e-12: dlT=0 Krawczyk fails (expected failure) r=None
+[3] spos+1e-6: dlT=0 Krawczyk fails (expected failure) r=None
+all controls as expected

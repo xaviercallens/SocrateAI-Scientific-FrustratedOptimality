@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from flint import arb, acb, ctx
 import common as C
 ctx.prec = 256
+RADII = ["1e-%d" % k for k in range(1, 61)]
 RULE = sys.argv[1] if len(sys.argv) > 1 else "R1"
 
 
@@ -19,14 +20,14 @@ def dlog_g(p, tp, x):
     return -1 / (1 - x) - P / (1 - P * x) - (-tp + 2 * P * x) / (1 - tp * x + P * x * x)
 
 
-def tailconst(sig):
-    """log of the fixed tail T = prod_{p>=5} g_p(p^-sigma z_p)."""
+def tailconst(sig, dlT=0):
+    """log of the fixed tail T = prod_{p>=5} g_p(p^-sigma z_p). dlT: deliberate perturbation (negative controls only)."""
     s = arb(sig)
     M = C.M_of(s)
     m3 = -C.g_p(3, 252, arb(3) ** (-s)).log()
     M5 = M - m3
     if RULE == "R1":
-        return acb(-M5)
+        return acb(-M5 + dlT)
     # R2: z_5 = -1: replace -m_5 by log g_5(-5^-sigma)
     m5 = -C.g_p(5, 4830, arb(5) ** (-s)).log()
     l5m = C.g_p(5, 4830, -(arb(5) ** (-s))).log()
@@ -80,9 +81,9 @@ def krawczyk(sig, m2, m3, r, lT):
     return bool(X2.contains_interior(K2) and X3.contains_interior(K3))
 
 
-def attempt(sig, guess=None):
+def attempt(sig, guess=None, dlT=0):
     """Float scan for a start, arb Newton, then Krawczyk with shrinking radii. Returns (ok, theta2, theta3)."""
-    lT = tailconst(sig)
+    lT = tailconst(sig, dlT)
     sf = float(arb(sig).mid())
     # Tier X start: coarse grid on |F| (floats only used to pick a start)
     best = None
@@ -101,7 +102,8 @@ def attempt(sig, guess=None):
         t2, t3 = newton(sig, best[1], best[2], lT)
     else:
         t2, t3 = newton(sig, arb(guess[0]), arb(guess[1]), lT)
-    for r in ("1e-3", "1e-6", "1e-10", "1e-14", "1e-20", "1e-26", "1e-32", "1e-40", "1e-60"):
+    # radii: every power of ten (the old list skipped 1e-16, 1e-17, ... and stalled at eps = 1e-27, see LOG "Corrections")
+    for r in RADII:
         if krawczyk(sig, t2, t3, arb(r), lT):
             return True, t2, t3, r
     return False, t2, t3, None
@@ -116,10 +118,10 @@ if __name__ == "__main__":
         res[f"control_{sc}"] = ok
         assert ok == expect, "CONTROL FAILED"
     # push sigma0 towards the fold: sigma0 = 12.926341700473371443327593664 - eps
-    # h(sneg) < 0 certified (upper_bound.py lemma, A3_NTAU=60000: h<0 at 12.926341700473371443327716103027184)
-    sneg = arb(os.environ.get("A3_SNEG", "12.926341700473371443327716103027184"))
+    # default sneg = largest certified h<0 point at A3_NTAU=300000 (runs/upper_lemma_N300000.txt); defaults: A3_NTAU=300000, A3_SNEG below
+    sneg = arb(os.environ.get("A3_SNEG", "12.926341700473371443327716103127603"))
     best = None
-    EMAX = int(os.environ.get("A3_EMAX", "30"))
+    EMAX = int(os.environ.get("A3_EMAX", "40"))
     for e in range(2, EMAX):
         sig = sneg - arb(10) ** (-e)
         sq = math.sqrt(10.0 ** (-e))
@@ -134,4 +136,4 @@ if __name__ == "__main__":
             break
     res["sigma_low"] = best
     print("best certified sigma_low (Krawczyk):", best)
-    json.dump(res, open(f"lower_krawczyk_{RULE}.json", "w"), indent=1)
+    json.dump(res, open(f"lower_krawczyk_{RULE}_v2.json", "w"), indent=1)

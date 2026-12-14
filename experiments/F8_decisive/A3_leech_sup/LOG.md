@@ -16,6 +16,10 @@ Run 1 crashed mid-way (session loss). Iterations marked "recovered, re-verified"
 | I8 | NTAU 60000 -> 300000 | 2.5e-25 | gap of h-sign 9.7e-28, low = sneg - 1e-27, width 1.001e-27 | keep | cover 147 boxes, 815 s |
 | I9 | (not run) NTAU 3e6: would shrink the h-bracket to ~1e-31 and the Krawczyk limit to ~1e-31 | 1.0e-27 | - | stopped | gains < 4 orders for ~10x cost; the result sup Re rho = root of h is already identified to 27 digits; also tail_infinity.py replaced the cited dominance bound |
 | I10 | tail_infinity.py: exclusion for ALL sigma >= 13.412 proved here (monotone argument), removing the dependence on the cited F1 dominance theorem | cited | self-contained (Tier B+C) | keep | controls ok: holds at 13.412, fails at 12.7 |
+| I11 | lower: radii list every power of ten 1e-1..1e-60 (was skipping 1e-16/1e-17), defaults A3_NTAU=300000, A3_SNEG=s_neg, EMAX 40 (CORRECTION of I7/I8 explanation) | 1.001e-27 | Krawczyk certified for sneg - 1e-e, e <= 39 (lower_krawczyk_R1_output_v2.txt, 93 s); sigma_low = sneg - 1e-39, width 9.66e-31 | keep | theta3 stuck at 1.886e-15 means root offset ~6.2e-31 above sneg |
+| I12 | lower: push_above.py, sigma = sneg + j e-32 | 9.66e-31 | j = 54 certified, j = 55 fails; sigma_low = sneg + 5.4e-31, width 4.26e-31 | keep | fold: Tier X root estimate sneg + 6.2e-31; limit is the tail enclosure and shrinking margin |
+| I13 | controls: controls.py (A(12.7) < M(12.7) computed; Krawczyk fails for lT + 1e-18/1e-12/1e-6 and for sigma = s_pos + 1e-20/1e-12/1e-6; succeeds unperturbed and for lT - 1e-12) | hard-coded control | all as expected | keep | replaces the vacuous control |
+| I14 | CERTIFICATE: Kronecker corrected to the continuous k-dimensional theorem (HW Thm 444, number not re-checked) + one-sequence passage to T^infinity | cited Thm 442 | corrected | keep | |
 
 Stop rule: metric from 2.5e-25 to 1.0e-27 at I8 (still improving), but next step is 10x compute for the same order of gain; stopped by budget, goal (a bracket of the exact value sup Re rho = root of h) reached.
 Note on I3/I5 reading: I5 explanation "R1 extremal" is the content of Lemma E (CERTIFICATE.md), not a separate computation.
@@ -25,3 +29,5 @@ Note on I3/I5 reading: I5 explanation "R1 extremal" is the content of Lemma E (C
 - The explanation "limited by the tail bound" for sigma_low is wrong: the Krawczyk box-radius list skipped 1e-16 and 1e-17; the verifier certified down to s_neg - 1e-34 with those radii. The bracket is sound but not optimal (about 9.7e-31 is reachable). Not re-run here.
 - The 'exclusion fails at 12.7' control in upper_bound.py (lemma) is hard-coded; the real control is tail_infinity.py (2 c1 y - m2 = 0.2514 < M = 0.3518).
 - To reproduce the N=300000 result set A3_NTAU=300000 and A3_SNEG=12.926341700473371443327716103127603.
+
+- (2026-12-14, second pass) Corrections applied and re-run: width 1.001e-27 -> 4.26e-31 (I11-I13). The earlier "stop rule" statement that gains were limited by the tail bound is superseded: the limit was the radius list. The remaining limit is now the h-sign gap on the exclusion side (9.66e-31) and the Krawczyk failure at sneg + 5.5e-31. Old outputs kept (lower_krawczyk_R1_output.txt, runs/, runs/lower_krawczyk_R1_before_fix.json).

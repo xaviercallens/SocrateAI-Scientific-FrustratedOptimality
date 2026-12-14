@@ -13,7 +13,7 @@ from flint import arb, acb, fmpz_poly, fmpz, ctx
 
 ctx.prec = 256
 import os
-NTAU = int(os.environ.get("A3_NTAU", "6000"))  # L(Delta,s) summed to n <= NTAU, tail by Deligne + d(n) <= 2 sqrt(n)
+NTAU = int(os.environ.get("A3_NTAU", "300000"))  # L(Delta,s) summed to n <= NTAU, tail by Deligne + d(n) <= 2 sqrt(n)
 
 
 def tau_list(N):
