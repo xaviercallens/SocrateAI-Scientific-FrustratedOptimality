@@ -62,8 +62,13 @@ pub fn upper_gamma(a: f64, x: f64) -> f64 {
         }
         (-x + a * x.ln()).exp() * h
     } else {
-        // here a > x - 1 > -1; use Gamma(a) - gamma(a, x), with the series for gamma(a, x)
-        assert!(a > 0.0, "series branch needs a > 0 (a = {a}, x = {x})");
+        if a <= 0.0 {
+            // x <= a + 1 <= 1: recurrence Gamma(a, x) = (Gamma(a + 1, x) - x^a e^{-x}) / a
+            // (a = 0 exactly would need E1 by series; it cannot occur here since then x <= 1 < a + 1 fails only for a > 0)
+            assert!(a != 0.0, "Gamma(0, x) with x <= 1 is not handled");
+            return (upper_gamma(a + 1.0, x) - (-x + a * x.ln()).exp()) / a;
+        }
+        // here a > 0; use Gamma(a) - gamma(a, x), with the series for gamma(a, x)
         let mut sum = 1.0 / a;
         let mut term = sum;
         let mut ap = a;
@@ -120,7 +125,7 @@ mod tests {
         }
         assert!((upper_gamma(0.0, x) - e1).abs() < 1e-14, "{} {}", upper_gamma(0.0, x), e1);
         // recurrence Gamma(a+1, x) = a Gamma(a, x) + x^a e^{-x}, across both branches
-        for &(a, x) in &[(2.5, 1.0), (1.5, 3.0), (-1.5, 3.0), (-0.3, 4.0), (4.2, 3.5)] {
+        for &(a, x) in &[(2.5, 1.0), (1.5, 3.0), (-1.5, 3.0), (-0.3, 4.0), (4.2, 3.5), (-0.4, 0.3), (-1.7, 0.2)] {
             let lhs = upper_gamma(a + 1.0, x);
             let rhs = a * upper_gamma(a, x) + f64::powf(x, a) * (-x).exp();
             assert!(((lhs - rhs) / lhs).abs() < 1e-12, "a={a} x={x}: {lhs} {rhs}");

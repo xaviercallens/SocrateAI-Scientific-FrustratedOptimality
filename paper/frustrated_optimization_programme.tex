@@ -13,6 +13,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{problem}[theorem]{Problem}
@@ -23,35 +24,40 @@
 \newcommand{\tier}[1]{\textsf{[#1]}}
 
 \title{\textbf{Frustrated optimality}\\[0.3em]
-\large A neuro-symbolic research programme: certified zeros of the Leech lattice zeta function,\\
-kernel-checked steps towards periodic uniqueness of the hexagonal lattice, and open problems}
+\large A neuro-symbolic research programme: dual-scale frustration, certified zeros of the\\
+Leech zeta function, kernel-checked steps towards periodic uniqueness, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{14 December 2026 --- not peer reviewed}
+\date{Version 2, 14 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent A point configuration can be optimal in one sense and obstructed in another. The
-lattices $A_2$, $E_8$ and $\Lambda_{24}$ (Leech) minimise every completely monotone energy
-(universal optimality; for $A_2$ this rests on a 2026 preprint with a Lean proof), yet their Epstein zeta functions behave in two different ways: those
-of $A_2$ and $E_8$ are Euler products and have no zero in the half-plane of absolute
-convergence, while that of $\Lambda_{24}$ is a difference of two Euler products and does have
-zeros there. We call this second phenomenon \emph{arithmetic frustration} and measure it by a
-\emph{frustration index} $\varphi(L)$. This paper (i) records what we have established:
-$51$ zeros of $\zeta_{\Lambda_{24}}$ with $0<\Im s\le 1000$ certified by ball arithmetic, and
-a certified zero-free half-plane $\Re s\ge 13.412$, hence $0.686<\varphi(\Lambda_{24})<1.412$;
-(ii) reports a Lean~4 formalisation, checked by the kernel with the three standard axioms
-only, of the minimum-separation route of Faulhuber and Petersen to the periodic uniqueness of
-the hexagonal lattice, complete except for inputs kept as explicit hypotheses (the planar packing theorem, the periodic
-deficit identity with its summability and sign conditions, and first-shell strictness); (iii)
-describes the neuro-symbolic method used, in which language models propose and only symbolic
-checkers (the Lean kernel, interval arithmetic) decide; and (iv) proposes a programme that
-builds on the 2026 Lean developments of OpenAI and of Alp\"oge with Claude, and on a
-dual-scale viewpoint. Every claim carries an explicit status. Nothing here has been reviewed
-by a mathematician other than through the cited sources, and the novelty of (i) is not
+\noindent A configuration can be optimal in one sense and obstructed in another. We make this
+precise with two indices. The \emph{scale frustration} $\Phi$ of a family of objectives
+$(E_\alpha)_{\alpha>0}$ is the least worst-case relative loss, $\inf_x\sup_\alpha\log(E_\alpha(x)/\inf E_\alpha)$;
+it vanishes exactly when a universal optimum exists. The \emph{arithmetic frustration} $\varphi(L)$
+of a lattice measures how far the zeros of its Epstein zeta function enter the half-plane of
+absolute convergence. \emph{Frustrated optimality} is $\Phi=0$ with $\varphi>0$, and the Leech
+lattice is the example. This paper (i) develops a purely mathematical \emph{dual-scale}
+framework, built only on the involution that exchanges a scale $\alpha$ with $1/\alpha$. It
+proves a reflection lemma, a self-dual minimax principle and an obstruction theorem: an
+optimum among lattices for the Gaussian at every scale must be a densest lattice whose dual is also densest.
+Hence the Gaussian frustration index among lattices is positive in dimensions $3,5,6,7$.
+(ii) It introduces \texttt{frustopt}, a dependency-free Rust solver, proposed as the first
+optimisation module of the Numerica line that grows out of \texttt{rusty-SUNDIALS}. Its use
+cases recover exact answers, find $\Phi_2\approx0$ at the hexagonal lattice and
+$\Phi_4\approx0$ at $D_4$, and find $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ on a refined scale grid. Numerically, in dimension
+three the minimax compromise between FCC and BCC is the mean-centred cuboidal lattice, which
+Conway and Sloane describe as the densest isodual lattice. (iii) It records $51$ zeros of the Leech zeta function
+certified by ball arithmetic and a certified zero-free half-plane, which give
+$0.686<\varphi(\Lambda_{24})<1.412$. (iv) It reports a Lean~4 formalisation, checked by the kernel, of
+the minimum-separation route to periodic uniqueness of the hexagonal lattice, with the
+remaining inputs kept as explicit hypotheses. Throughout, language models propose and only
+symbolic checkers decide, and every claim carries an explicit status. Solver outputs are
+floating point; the paper is not peer reviewed, and the novelty of its results is not
 confirmed.
 \end{abstract}
 
@@ -81,7 +87,8 @@ two, is the subject of a 2026 OpenAI preprint with a Lean~4 proof \cite{OpenAI26
 import and have audited only at the level described in Section~\ref{sec:lean}. The companion
 uniqueness question in the plane was answered by Faulhuber and Petersen \cite{FP26}; among lattices it goes back to Montgomery \cite{Montgomery88}.
 
-The thesis of the programme is that these two faces, energy and arithmetic, should be
+Section~\ref{sec:dual} adds a second, independent index, the scale frustration $\Phi$, and
+refines the definition: frustrated optimality means $\Phi=0$ and $\varphi>0$. The thesis of the programme is that these two faces, energy and arithmetic, should be
 studied together, with machine-checked statements wherever possible, and that the gap
 between them is measurable: for $A_2$ and $E_8$ the index is $\le0$, for $\Lambda_{24}$ it is
 positive and we can bracket it.
@@ -108,6 +115,9 @@ Position of Leech in the random-lattice law & X & \cite{SS13}, simulation \\
 Kronecker-torus estimate $\sigma_K\in(12.9,13.0)$ & X/C & local optimiser, proves nothing \\
 D5, D6 (zeros of $A_2$, $E_8$ energies) & A, conditional & RH, GRH as hypotheses \\
 Thm~\ref{thm:lean}: periodic uniqueness chain & A, conditional & three explicit hypotheses \\
+Lemma~\ref{lem:reflection}, Prop.~\ref{prop:selfdual}, \ref{prop:toy}, Lemma~\ref{lem:attain} & C & proofs in this paper \\
+Thm~\ref{thm:obstruction}, Cor.~\ref{cor:dims}: $\Phi_d>0$ for $d=3,5,6,7$ & C & densest lattices \tier{L} \\
+$\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ at the m.c.c.\ lattice; $\Phi_4\approx0$ at $D_4$ & X & \texttt{frustopt} \\
 Frustration conjecture~\ref{conj:hecke} & C & --- \\ \bottomrule
 \end{tabularx}
 \end{center}
@@ -176,6 +186,166 @@ Among even unimodular lattices, $\varphi(L)\le0$ if and only if the theta series
 Hecke eigenform.
 \end{conjecture}
 \noindent The ``if'' direction is elementary. First test: the $24$ Niemeier lattices.
+
+\section{Dual-scale frustration: a purely mathematical framework}\label{sec:dual}
+
+This section replaces the informal ``dual-scale viewpoint'' of the first draft by definitions
+and proofs. No physical principle is used: the only input is an involution that exchanges a
+scale $\alpha$ with the inverse scale $1/\alpha$.
+
+\subsection{Scale families and the frustration index}
+
+\begin{definition}[Scale family, frustration]\label{def:scale}
+Let $X$ be a set and $E:X\times(0,\infty)\to(0,\infty)$, $(x,\alpha)\mapsto E_\alpha(x)$, with
+$m_\alpha=\inf_X E_\alpha>0$. The \emph{frustration profile} of $x$ is
+$r_x(\alpha)=\log E_\alpha(x)-\log m_\alpha\ge0$, its \emph{frustration} is
+$F(x)=\sup_{\alpha>0}r_x(\alpha)\in[0,\infty]$, and the \emph{frustration index} of the family
+is $\Phi=\inf_X F$. For a window $W\subset(0,\infty)$ we write $F^W,\Phi^W$ for the same
+quantities with $\alpha\in W$; clearly $\Phi^W\le\Phi$.
+\end{definition}
+
+A \emph{universal optimum} is an $x$ with $F(x)=0$, i.e.\ a minimiser of every $E_\alpha$.
+Hence $\Phi=0$ if a universal optimum exists, and $\Phi>0$ means that the family is
+\emph{frustrated}: every candidate loses a factor at least $e^{\Phi}$ at some scale. When the
+infimum is attained, $\Phi=0$ is equivalent to the existence of a universal optimum.
+
+\subsection{Dual-scale structure}
+
+\begin{definition}[Dual-scale structure]\label{def:dualscale}
+A scale family has a \emph{dual-scale structure} if there are an involution $x\mapsto x^*$ of
+$X$ and a function $c:(0,\infty)\to(0,\infty)$ with
+$E_\alpha(x)=c(\alpha)\,E_{1/\alpha}(x^*)$ for all $x$ and $\alpha$. A point is
+\emph{self-dual} if $E_\alpha(x^*)=E_\alpha(x)$ for all $\alpha$.
+\end{definition}
+
+\begin{lemma}[Reflection]\label{lem:reflection}
+Under a dual-scale structure, $m_\alpha=c(\alpha)\,m_{1/\alpha}$ and
+$r_x(\alpha)=r_{x^*}(1/\alpha)$. Consequently
+\[
+F(x)=\max\Bigl(\sup_{\alpha\ge1}r_x(\alpha),\ \sup_{\alpha\ge1}r_{x^*}(\alpha)\Bigr),\qquad
+F(x^*)=F(x),
+\]
+and for self-dual $x$, $F(x)=\sup_{\alpha\ge1}r_x(\alpha)$. The same holds on any window
+$W$ with $W=W^{-1}$.
+\end{lemma}
+\begin{proof}
+Since $x\mapsto x^*$ is a bijection of $X$,
+$m_\alpha=\inf_x c(\alpha)E_{1/\alpha}(x^*)=c(\alpha)\inf_y E_{1/\alpha}(y)=c(\alpha)m_{1/\alpha}$.
+Dividing, $E_\alpha(x)/m_\alpha=E_{1/\alpha}(x^*)/m_{1/\alpha}$, which is the second identity.
+Splitting $\sup_{\alpha>0}$ into $\alpha\ge1$ and $\alpha\le1$ and substituting $\alpha\mapsto1/\alpha$
+in the second part gives the formula for $F$, which is symmetric in $x,x^*$.
+\end{proof}
+
+The lemma is the computational principle of the solver of Section~\ref{sec:solver}: one never
+needs a scale below $1$, where lattice sums converge slowly; the dual object is evaluated at
+the inverse scale instead.
+
+\begin{proposition}[Self-dual minimax, convex case]\label{prop:selfdual}
+Let $X$ be a convex subset of a real vector space, $x\mapsto x^*$ an affine involution of $X$
+giving a dual-scale structure, and suppose $x\mapsto r_x(\alpha)$ is convex for every
+$\alpha$. Then $F((x+x^*)/2)\le F(x)$ and $(x+x^*)/2$ is a fixed point of the involution.
+Hence $\Phi=\inf\{F(x):x=x^*\}$: the minimax can be searched among self-dual points.
+\end{proposition}
+\begin{proof}
+$F$ is a supremum of convex functions, hence convex, and $F(x^*)=F(x)$ by
+Lemma~\ref{lem:reflection}. So $F(\tfrac{x+x^*}2)\le\tfrac12F(x)+\tfrac12F(x^*)=F(x)$. An affine
+involution fixes the midpoint of $x$ and $x^*$.
+\end{proof}
+
+\begin{proposition}[A closed-form dual-scale family]\label{prop:toy}
+On $X=(0,\infty)$ let $E_\alpha(R)=R/\sqrt\alpha+\sqrt\alpha/R$, with $R^*=1/R$ and $c\equiv1$.
+Then $m_\alpha=2$, $\Phi=\infty$ (no universal optimum), and on the window
+$W_A=[1/A,A]$, $A\ge1$,
+\[
+\Phi^{W_A}=\log\cosh\bigl(\tfrac12\log A\bigr),\quad\text{attained only at the self-dual point } R=1 .
+\]
+\end{proposition}
+\begin{proof}
+With $u=\log R$ and $v=\tfrac12\log\alpha$, $E_\alpha(R)=2\cosh(u-v)$, so $m_\alpha=2$ and
+$r_R(\alpha)=\log\cosh(u-v)$, unbounded in $v$. On $W_A$, $v\in[-\frac12\log A,\frac12\log A]$ and
+$\sup_v\log\cosh(u-v)=\log\cosh(\abs u+\frac12\log A)$, minimal exactly at $u=0$.
+\end{proof}
+\noindent The function $R+\alpha/R$ is the ``effective scale'' of the author's earlier
+dual-scale work, used here as a plain function: no physical interpretation enters.
+
+\subsection{Lattices: reflection, attainment and an obstruction theorem}
+
+Let $\mathcal L_d$ be the space of lattices of covolume one in $\R^d$ and
+$\theta_L(\alpha)=\sum_{x\in L}e^{-\pi\alpha\abs x^2}$. Poisson summation gives
+$\theta_L(\alpha)=\alpha^{-d/2}\theta_{L^*}(1/\alpha)$ \cite{SPLAG}, and $L\mapsto L^*$ is an
+involution of $\mathcal L_d$: the Gaussian family $E_\alpha=\theta_\cdot(\alpha)$ has a dual-scale
+structure with $c(\alpha)=\alpha^{-d/2}$. Write $\Phi_d$ for its frustration index and
+$\lambda(L)$ for the squared minimal norm. Since $\theta_L(\alpha)\le\theta_M(\alpha)$ for all
+$\alpha$ is equivalent to $\theta_{L^*}(\alpha)\le\theta_{M^*}(\alpha)$ for all $\alpha$,
+$L$ is a universal optimum if and only if $L^*$ is.
+
+\begin{lemma}[Attainment]\label{lem:attain}
+$\Phi_d$ is attained, and $\Phi_d=0$ if and only if some lattice minimises $\theta_L(\alpha)$
+among covolume-one lattices for every $\alpha>0$.
+\end{lemma}
+\begin{proof}
+Since $\theta\ge1$, $m_\alpha\ge1$; and $F(\Z^d)<\infty$ because
+$1\le m_\alpha\le\theta_{\Z^d}(\alpha)$, which tends to $1$ as $\alpha\to\infty$. Hence $\Phi_d<\infty$.
+If $v\in L$ has $\abs v^2=\lambda(L)$, then
+$\theta_L(1)\ge\sum_{k\in\Z}e^{-\pi k^2\lambda(L)}=\lambda(L)^{-1/2}\sum_ke^{-\pi k^2/\lambda(L)}\ge\lambda(L)^{-1/2}$
+by the one-dimensional Poisson formula. Hence
+$F(L)\ge r_L(1)\ge-\tfrac12\log\lambda(L)-\log m_1$, so every sublevel set $\{F\le C\}$ lies in
+$\{\lambda\ge\delta\}$ for some $\delta>0$, which is compact by Mahler's criterion
+\cite{Cassels59}. Each $r_\cdot(\alpha)$ is continuous on $\mathcal L_d$ (the series for $\theta$ converges locally
+uniformly on compact sets of Gram matrices), so $F$ is lower
+semicontinuous and attains its infimum on a compact sublevel set.
+\end{proof}
+
+\begin{theorem}[Dual-scale obstruction]\label{thm:obstruction}
+If $L\in\mathcal L_d$ minimises $\theta(\alpha)$ for every $\alpha>0$, then $L$ and $L^*$ are both
+densest lattice packings of $\R^d$.
+\end{theorem}
+\begin{proof}
+Suppose $M\in\mathcal L_d$ has $\lambda(M)>\lambda(L)$. For $\alpha\ge1$ every nonzero term of
+$\theta_M$ satisfies $e^{-\pi\alpha q}\le e^{-\pi(\alpha-1)\lambda(M)}e^{-\pi q}$, so
+$\theta_M(\alpha)-1\le e^{-\pi(\alpha-1)\lambda(M)}(\theta_M(1)-1)$, while
+$\theta_L(\alpha)-1\ge e^{-\pi\alpha\lambda(L)}$. Hence $\theta_M(\alpha)<\theta_L(\alpha)$ for all
+large $\alpha$, a contradiction. So $\lambda(L)$ is maximal: $L$ is a densest lattice. Since $L^*$
+is also a universal optimum, the same argument applies to $L^*$.
+\end{proof}
+
+\noindent In words: the small scale $\alpha\to\infty$ sees only the packing of $L$, the large
+scale $\alpha\to0$ sees only the packing of $L^*$, and a universal optimum must win at both.
+The statement is elementary and very probably known (compare \cite{SS06,CK07}); we do not
+claim novelty.
+
+\begin{corollary}\label{cor:dims}
+$\Phi_2=\Phi_8=\Phi_{24}=0$, and $\Phi_d>0$ for $d=3,5,6,7$. Moreover $\Phi_4=0$ if and only
+if $D_4$ minimises $\theta(\alpha)$ among covolume-one lattices for every $\alpha$.
+\end{corollary}
+\begin{proof}
+$d=2$: the hexagonal lattice minimises $\theta$ for all $\alpha$ \cite{Montgomery88} \tier{L}.
+$d=8,24$: $E_8$ and $\Lambda_{24}$ are universally optimal among all configurations of their
+density \cite{CKMRV22} \tier{L}, in particular among lattices. In dimensions $3\le d\le8$ the
+densest lattice is known and unique up to similarity ($A_3,D_4,D_5,E_6,E_7,E_8$; see
+\cite[Ch.~1]{SPLAG}) \tier{L}. For $d=3,5,6,7$ its dual, rescaled to covolume one, has a
+different kissing number ($8,10,54,56$ against $12,40,72,126$; recomputed in
+Section~\ref{sec:usecases}), so it is not densest, and Theorem~\ref{thm:obstruction} with
+Lemma~\ref{lem:attain} gives $\Phi_d>0$. For $d=4$ the only candidate is $D_4$, which is
+similar to its dual.
+\end{proof}
+
+\begin{remark}[Mellin image: the Epstein functional equation]\label{rem:mellin}
+The Mellin transform turns the reflection $\alpha\mapsto1/\alpha$ into
+$\pi^{-s}\Gamma(s)Z_L(s)=\pi^{-(d/2-s)}\Gamma(d/2-s)Z_{L^*}(d/2-s)$, with
+$Z_L(s)=\sum_{x\ne0}\abs x^{-2s}$. At the fixed point $s=d/4$, $Z_L(d/4)=Z_{L^*}(d/4)$ for every
+$L$: for instance $Z_{\mathrm{FCC}}(3/4)=Z_{\mathrm{BCC}}(3/4)$, which the solver reproduces to
+all printed digits (Section~\ref{sec:usecases}).
+\end{remark}
+
+\subsection{Two frustrations, one definition}
+
+We now have two indices: the \emph{scale frustration} $\Phi$, about energies, and the
+\emph{arithmetic frustration} $\varphi$ of Definition~\ref{def:phi}, about zeros. Neither determines the other: $F(\Lambda_{24})=0$ (Corollary~\ref{cor:dims}) yet
+$\varphi(\Lambda_{24})>0.686$ (Corollary~\ref{cor:bracket}), while $F(A_2)=F(E_8)=0$ with $\varphi\le0$. This is the precise sense of
+\emph{frustrated optimality}: optimal at every scale, frustrated in its arithmetic. By
+contrast, $A_2$ and $E_8$ are unfrustrated on both counts, and FCC is frustrated already at
+the level of scales.
 
 \section{The geometric side in Lean 4: periodic uniqueness of the hexagonal lattice}\label{sec:lean}
 
@@ -256,6 +426,139 @@ lattice energies (statements S1, S2) still contains \texttt{sorry}, and this fil
 older pin (Mathlib \texttt{85e3a25e}). We do not rely on the 2026 Lean archive of Alp\"oge and
 Claude \cite{AC26}, whose status is disputed \cite{Schiller26}; see Section~\ref{sec:further}.
 
+\section{\texttt{frustopt}: a dual-scale solver for frustrated optimisation}\label{sec:solver}
+
+\paragraph{Lineage.} \texttt{rusty-SUNDIALS} \cite{rustySUNDIALS} is the author's Rust port of the SUNDIALS
+solvers for stiff ordinary differential equations. Numerica is a planned evolution of that
+line towards audited numerics, organised in three layers: \emph{Solve} (fast solvers),
+\emph{Certify} (validated enclosures and checkable certificates) and \emph{Audit} (provenance,
+preregistration, negative controls, producer distinct from verifier). Numerica is at the
+planning stage, with no product code yet. The author calls the verified continuation of
+\texttt{rusty-SUNDIALS} ``Veridials''. We propose \texttt{frustopt} as the first
+\emph{optimisation} module of this line: same language, same three layers. It ships the
+Solve layer today; the Certify layer is specified below but not implemented. The crate is
+in \texttt{rust/frustopt} (about $1000$ lines, no external dependency, $10$ unit tests).
+
+\paragraph{Problem solved.} Given a scale family with a dual-scale structure, compute the
+inner minima $m_\alpha$, the profile $r_x$, the frustration $F(x)$ and the index
+$\Phi^W=\min_x\max_{\alpha\in W}r_x(\alpha)$, a minimax problem. For lattices, $x$ ranges over
+$\mathcal L_d$, parametrised by a lower-triangular basis with $\det=1$ ($d(d+1)/2-1$ real
+parameters).
+
+\paragraph{Algorithm (Solve layer).}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Dual-scale evaluation.} By Lemma~\ref{lem:reflection}, $\theta$ is only ever
+summed at $\alpha\ge1$: on $L$ for $r_L(\alpha)$, and on $L^*$ (Gram matrix $G^{-1}$) for
+$r_L(1/\alpha)$. Sums use Fincke--Pohst enumeration \cite{FP85} on the Cholesky factor of the
+Gram matrix, truncated where $\pi\alpha\abs x^2>40$.
+\item \emph{Inner minima.} $m_\alpha$ is found by multi-start Nelder--Mead \cite{NM65} on a
+geometric grid of $\alpha\in[1,A]$. The starts are known lattices, the previous scale's minimiser
+and seeded random perturbations.
+\item \emph{Outer minimax.} $\Phi^W$ with $W=[1/A,A]$ is found by multi-start Nelder--Mead on
+$L\mapsto\max_{\alpha\in W\cap[1,\infty)}\max(r_L(\alpha),r_{L^*}(\alpha))$.
+\item \emph{Same duality for zeta.} $Z_L(s)$ at real $s$ is computed by Riemann's splitting
+at $\alpha=1$:
+$\pi^{-s}\Gamma(s)Z_L(s)=-\frac1s+\frac1{s-d/2}+\sum_{x\ne0}\frac{\Gamma(s,\pi\abs x^2)}{(\pi\abs x^2)^{s}}
++\sum_{y\in L^*\setminus0}\frac{\Gamma(d/2-s,\pi\abs y^2)}{(\pi\abs y^2)^{d/2-s}}$,
+valid for every real $s\ne0,d/2$ (analytic continuation included).
+\end{enumerate}
+\noindent Wall times on two cores: $0.2$\,s for $d=2$, $6$\,s for $d=3$, $54$\,s for $d=4$
+($33$ scales). All numbers are double precision \tier{X}.
+
+\paragraph{Certify layer (specified, not implemented).}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Enclosures of $\theta$.} Use ball arithmetic (Arb, as in Section~\ref{sec:zeros},
+or a pure-Rust ball type; this is one of Numerica's open design decisions). The tail is
+bounded by $\sum_{\abs x^2>R^2}e^{-\pi\alpha\abs x^2}\le e^{-\pi(\alpha-\alpha_0)R^2}\theta_L(\alpha_0)$ for
+$\alpha>\alpha_0$, together with an enclosure at $\alpha_0$.
+\item \emph{Certified upper bounds on $\Phi$} need certified \emph{lower} bounds on
+$m_\alpha$. Linear-programming bounds of Cohn--Elkies type \cite{CE03,CK07} give valid ones, with
+checkable dual certificates. They hold over all periodic configurations, so they may be too weak
+for $d=3$; branch and bound restricted to lattices is the alternative.
+\item \emph{Certified lower bounds.} Lemma~\ref{lem:reflection} gives, for every scale
+$\alpha_0\ge1$,
+\[\Phi_d\ge\min_{L}\max\bigl(r_L(\alpha_0),r_{L^*}(\alpha_0)\bigr).\]
+This is a single-scale problem on a
+compact set (Lemma~\ref{lem:attain}), and branch and bound with interval arithmetic can settle it.
+\end{enumerate}
+
+\paragraph{Audit layer.} The experiment was preregistered before any code was written
+(\nolinkurl{experiments/F7_dualscale_solver/PREREG.md}). Seeds are fixed. Positive controls with
+known answers come first. Every output file is committed. The reflection
+lemma~\ref{lem:reflection} is a natural first candidate for a kernel-checked statement.
+
+\section{Theoretical use cases}\label{sec:usecases}
+
+The use cases have three aims. Some check the solver against exact answers, some illustrate
+the theorems of Section~\ref{sec:dual}, and some explore open cases. The table follows the
+preregistration; all values are \tier{X}.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Id & Case and expected answer & Result \\ \midrule
+C0 & $\theta_L(2)=2^{-d/2}\theta_{L^*}(1/2)$, six lattices, $d\le4$ & rel.\ gap $\le9.3\cdot10^{-15}$ \\
+U0 & $E_t(x)=(1-t)\abs{x-a}^2+t\abs{x-b}^2$, additive deficit; exact $\Phi=\abs{a-b}^2/4=2.5$ & $2.5\pm8\cdot10^{-15}$ \\
+U5 & Prop.~\ref{prop:toy}, $A=2,8,64$; exact $\log\cosh(\frac12\log A)$ at $R=1$ & error $\le3.1\cdot10^{-15}$, $R=1$ \\
+U1 & $d=2$; Montgomery: $\Phi_2=0$ at the hexagonal lattice & $4\cdot10^{-16}$, hexagonal \\
+U2 & $d=3$; Corollary~\ref{cor:dims}: $\Phi_3>0$ & $6.823\cdot10^{-4}$ (33 scales); $6.845\cdot10^{-4}$ (refined) \\
+U2b & $d=3$, inner minimiser for $\alpha\in[1,8]$ & FCC at all $161$ scales (tied with BCC at $\alpha=1$) \\
+U3 & $d=4$; $\Phi_4=0$ iff $D_4$ is a universal optimum & $\Phi_4^{[1/8,8]}\approx9\cdot10^{-15}$, $D_4$ \\
+U4 & $Z_{\Z^2}(2)=4\zeta(2)\beta(2)$, $Z_{\Z^2}(\frac12)=4\zeta(\frac12)\beta(\frac12)$ & rel.\ error $\le4\cdot10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The obstruction, computed.} For the densest lattices rescaled to covolume one, the
+solver recomputes squared minimal norm and kissing number of $L$ and of $L^*$:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+$L$ & $A_2$ & $A_3$ & $D_4$ & $D_5$ & $E_6$ & $E_7$ & $E_8$\\ \midrule
+$\lambda(L)$, kissing & 1.1547, 6 & 1.2599, 12 & 1.4142, 24 & 1.5157, 40 & 1.6654, 72 & 1.8114, 126 & 2, 240\\
+$\lambda(L^*)$, kissing & 1.1547, 6 & 1.1906, 8 & 1.4142, 24 & 1.3195, 10 & 1.6012, 54 & 1.6561, 56 & 2, 240\\
+\bottomrule
+\end{tabular}
+\end{center}
+In dimensions $3,5,6,7$ the dual is strictly less dense, which is the input of
+Corollary~\ref{cor:dims}.
+
+\paragraph{Dimension three: the compromise is the m.c.c.\ lattice.} FCC wins at small scales
+and BCC $=$ FCC$^*$ at large scales, so neither is the best compromise:
+$F(\mathrm{FCC})=F(\mathrm{BCC})=9.511\cdot10^{-4}$. The minimax converges to the
+lattice with Gram matrix
+\[
+G_\star=\begin{pmatrix}a&-\frac12&\frac12\\-\frac12&a&b\\\frac12&b&a\end{pmatrix},\qquad
+a=\tfrac{1+\sqrt2}2,\ b=\tfrac{\sqrt2-1}2,\ \det G_\star=1,
+\]
+whose minimal norm is $a$ with kissing number $8$, and which is \emph{isodual}: with the unimodular
+$U=\left(\begin{smallmatrix}-1&-1&0\\-1&-1&1\\0&1&0\end{smallmatrix}\right)$ one has
+$U^{\mathsf T}G_\star U=G_\star^{-1}$, checked exactly in $\mathbb Q(\sqrt2)$. On the refined grid (121 scales on $[1,2]$, 40 on $[2,8]$) its frustration is
+$F(G_\star)=6.8454\cdot10^{-4}$, largest at the grid scales $\alpha=1.327$ and $1/\alpha=0.753$; the
+preregistered 33-scale run gave $6.823\cdot10^{-4}$. Coarser sampling and missed inner minima can only
+lower these values. Changing the sign of
+the third basis vector turns $G_\star$ exactly into the Gram matrix of the \emph{mean-centred
+cuboidal} (m.c.c.) lattice of the Nebe--Sloane catalogue \cite{NebeSloane}, so the two lattices are
+isometric. Conway and Sloane \cite{CS94} and the catalogue describe it as the densest isodual
+lattice in dimension three. So the numerical minimax
+compromise between FCC and BCC is a lattice that Conway and Sloane had already singled out
+for a different reason. Proposition~\ref{prop:selfdual} guarantees a self-dual optimum only in the convex case; the
+lattice space is not convex, yet the optimum found here is self-dual.
+
+\paragraph{Epstein zeta, FCC against BCC.} Values at real $s$ (covolume one):
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$s$ & $0.5$ & $0.75$ & $1.25$ & $2$ & $4$\\ \midrule
+$Z_{\mathrm{FCC}}(s)$ & $-2.888282$ & $-4.920602$ & $-21.631459$ & $15.962131$ & $5.080452$\\
+$Z_{\mathrm{BCC}}(s)$ & $-2.888462$ & $-4.920602$ & $-21.629783$ & $15.971880$ & $5.154264$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the sampled points BCC is lower for $s<3/4$ and FCC for $s>3/4$; the two agree at the fixed point $s=d/4$
+(Remark~\ref{rem:mellin}). This is the zeta image of the scale frustration.
+
 \section{The neuro-symbolic method}\label{sec:method}
 
 By \emph{neuro-symbolic} we mean a strict division of labour. Neural components (language
@@ -332,38 +635,23 @@ to keep RH and GRH as hypotheses of every statement, and to treat the archive as
 of audit (statement fidelity of its top-level theorem, axiom footprint, non-vacuity of its
 predicates) rather than as an import.
 
-\paragraph{The dual-scale viewpoint.} In the author's earlier work ``dual scale'' names
-several things; the one relevant here is the self-dual effective scale
-$R_{\mathrm{eff}}(\alpha,R)=\max(R,\alpha/R)\ge\sqrt\alpha$, a toy form of T-duality whose real
-version is proved in Lean in the \texttt{DualScale} files of the author's repositories, the
-physical reading being cited from the literature there. The same involution organises the
-present subject, and this part is classical mathematics, not a proposal: for a lattice $L$ of
-covolume one in $\R^d$, Poisson summation gives
-$\theta_L(\alpha)=\alpha^{-d/2}\theta_{L^*}(1/\alpha)$ for
-$\theta_L(\alpha)=\sum_{x\in L}e^{-\pi\alpha\abs x^2}$. At the small scale ($\alpha\to\infty$)
-the energy sees only the shortest vectors: this is exactly item~2 of Theorem~\ref{thm:lean},
-decay rate $=$ squared minimum separation, the packing regime. At the large scale
-($\alpha\to0$) the dual lattice takes over, the density regime. Universal optimality is
-optimality at every scale $\alpha$ at once; the proof of Faulhuber and Petersen, and the
-OpenAI construction for $\alpha<1$, both pass through $\alpha\mapsto1/\alpha$. The Mellin
-transform turns this involution into the functional equation $s\mapsto d/2-s$ of $\zeta_L$,
-and the frustration index measures how far the zeros stray to the right of the range that an
-Euler product would allow. We therefore propose \tier{C}, as directions and not as results:
-\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
-\item \emph{A two-regime formal statement.} Formalise the small-$\alpha$ counterpart of item~2
-(decay governed by the dual lattice) and state universal optimality as a property of the
-pair (scale, dual scale); the Poisson identity of Problem~\ref{pb:poisson} is the missing tool.
-\item \emph{Certificate, recognition, kernel.} Reuse the workflow of the author's kernel-checked
-symmetric-square theorem for Ap\'ery-like operators \cite{Callens26} (ball arithmetic, exact
-recognition, then a Lean statement) to move Theorems~\ref{thm:zeros} and~\ref{thm:dom} into Lean.
-\item \emph{Arithmetic of the Golay code and $M_{24}$.} Check whether the author's existing Lean
-files on the Golay code can support formal statements about the theta coefficients of
-$\Lambda_{24}$; their content has not been audited for this paper.
-\end{enumerate}
-We do not claim that any ``dual-scale theory'' is established, nor that the numerical
-dual-scale solver of the same name is formally verified; in that solver ``frustration''
-denotes a triadic transfer ratio unrelated to Definition~\ref{def:phi}.
-
+\paragraph{Dual-scale problems.}
+\begin{conjecture}[\tier{C}]\label{conj:mcc}
+$\Phi_3$ is attained only at the m.c.c.\ lattice (up to isometry), with
+$\Phi_3=F(\mathrm{m.c.c.})\approx6.845\cdot10^{-4}$.
+\end{conjecture}
+\begin{problem} Is there always a self-dual minimiser of $\Phi_d$, as
+Proposition~\ref{prop:selfdual} gives in the convex case? Does it always coincide with the
+densest isodual lattice?
+\end{problem}
+\begin{problem} Compute $\Phi_5,\Phi_6,\Phi_7$ and their minimisers, and certify two-sided
+enclosures of $\Phi_3$ with the Certify layer of Section~\ref{sec:solver}.
+\end{problem}
+\begin{problem} Formalise Lemma~\ref{lem:reflection} and Theorem~\ref{thm:obstruction} in Lean~4. For
+$d=2$ the Poisson identity of Problem~\ref{pb:poisson} is the missing tool. For general $d$,
+the kernel-checked symmetric-square work of the author \cite{Callens26} gives a template:
+ball arithmetic, then exact recognition, then a Lean statement.
+\end{problem}
 
 \paragraph{Open problems on the arithmetic side.}
 \begin{problem} Determine $\sup\Re\rho$ for $\zeta_{\Lambda_{24}}$; in particular decide
@@ -385,7 +673,9 @@ review behind the novelty question is partial: we found no paper treating the ze
 $\zeta_{\Lambda_{24}}$ in $\Re s>12$, and a 2007 survey \cite{Steuding07} states that nothing
 definite was known, but zbMATH and MathSciNet have not been searched. The Lean results are
 conditional on statement fidelity and, for the uniqueness chain, on three explicit
-hypotheses. The observations of Section~\ref{sec:method} are anecdotes. This document, the
+hypotheses. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
+minima are numerical, so a missed global minimum would make $\Phi$ too small. The identification
+with the m.c.c.\ lattice is numerical. The obstruction theorem is very probably known. The observations of Section~\ref{sec:method} are anecdotes. This document, the
 code and the proofs were prepared with Claude (Anthropic) under the direction of the
 repository owner; errors are possible and corrections are welcome through the repositories'
 issue trackers.
@@ -395,7 +685,7 @@ issue trackers.
 (\texttt{experiments/}, \texttt{lean/}) and
 \url{https://github.com/xaviercallens/triangular-universal-optimality-lean}
 (pull request 6: \texttt{lean/Triangular/}, \texttt{verification/D8a/}, one compile log per
-file).
+file). Solver: \texttt{rust/frustopt}; use cases: \texttt{experiments/F7\_dualscale\_solver/}.
 
 \begin{thebibliography}{99}\small
 \bibitem{CKMRV22} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko, M.~Viazovska, \emph{Universal
@@ -420,5 +710,25 @@ Zenodo (2026), doi:10.5281/zenodo.22853238.
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series},
 J.\ London Math.\ Soc.\ 11 (1936).
 \bibitem{Montgomery88} H.~L.~Montgomery, \emph{Minimal theta functions}, Glasgow Math.\ J.\ 30 (1988).
+\bibitem{SPLAG} J.~H.~Conway, N.~J.~A.~Sloane, \emph{Sphere packings, lattices and groups},
+3rd ed., Springer (1999).
+\bibitem{CS94} J.~H.~Conway, N.~J.~A.~Sloane, \emph{On lattices equivalent to their duals},
+J.\ Number Theory 48 (1994) 373--382.
+\bibitem{NebeSloane} G.~Nebe, N.~J.~A.~Sloane, \emph{Catalogue of lattices}, entry ``mcc'',
+\url{https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/mcc.html}.
+\bibitem{SS06} P.~Sarnak, A.~Str\"ombergsson, \emph{Minima of Epstein's zeta function and heights
+of flat tori}, Invent.\ Math.\ 165 (2006) 115--151.
+\bibitem{CK07} H.~Cohn, A.~Kumar, \emph{Universally optimal distribution of points on spheres},
+J.\ Amer.\ Math.\ Soc.\ 20 (2007) 99--148.
+\bibitem{CE03} H.~Cohn, N.~Elkies, \emph{New upper bounds on sphere packings I}, Ann.\ of
+Math.\ 157 (2003) 689--714.
+\bibitem{Cassels59} J.~W.~S.~Cassels, \emph{An introduction to the geometry of numbers},
+Springer (1959).
+\bibitem{FP85} U.~Fincke, M.~Pohst, \emph{Improved methods for calculating vectors of short
+length in a lattice}, Math.\ Comp.\ 44 (1985) 463--471.
+\bibitem{NM65} J.~A.~Nelder, R.~Mead, \emph{A simplex method for function minimization},
+Comput.\ J.\ 7 (1965) 308--313.
+\bibitem{rustySUNDIALS} X.~Callens, \texttt{rusty-SUNDIALS}, Rust port of SUNDIALS,
+\url{https://github.com/xaviercallens/rusty-SUNDIALS}.
 \end{thebibliography}
 \end{document}
