@@ -1,0 +1,11 @@
+[package]
+name = "leech_scan"
+version = "0.1.0"
+edition = "2021"
+description = "Scan f64 (non certifié) des zéros de la zêta d'Epstein de Leech dans Re s > 12 : seconde implémentation, indépendante de Python"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
