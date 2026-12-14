@@ -46,3 +46,8 @@ Règle : un énoncé jamais typé peut être faux ; compiler avant de figer.
 évalue Z directement avec Arb (N = 500). Fenêtre 12,1 ≤ σ ≤ 13,5, restreinte par la borne de dominance
 (numérique, non certifiée) σ* ≈ 13,411. 14 zéros trouvés pour 0 < Im s ≤ 200, tous certifiés par `certify_ext.py`
 (carrés de demi-côté 0,01, enroulement 1). **Aucune conclusion sur sup Re ρ** : la grille peut manquer des zéros.
+
+## LL-8 (14 déc. 2026) — F2 : la borne de dominance est certifiée
+`certify_dominance.py` (Arb, 200 bits, N = 500) : marge a(2)2^-σ₀ − R(σ₀) > 0 pour σ₀ = 13,412 (0,016025 ± 3e-7),
+13,42 et 13,5. Donc aucun zéro dans Re s ≥ 13,412 (Tier B *proposé*). Accord avec la valeur flottante 13,4110697.
+Hypothèse utilisée : a(n) = r_Λ(n) ≥ 0 (nombres de vecteurs). Rien n'est affirmé sur sup Re ρ dans [12,459 ; 13,412].

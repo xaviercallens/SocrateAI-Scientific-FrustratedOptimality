@@ -28,7 +28,7 @@ ce demi-plan (fait élémentaire). Ce contraste nous paraît intéressant ; il r
 
 - une revue de littérature partielle n'a trouvé aucun article sur ces zéros (un survey de 2007 dit n'en rien savoir), mais elle n'a pas utilisé zbMATH ni MathSciNet : voir `literature/F1_revue.md`. La nouveauté reste à confirmer ;
 - le phénomène est attendu pour une série de Dirichlet qui n'est pas un produit eulérien ;
-- la recherche n'a couvert que 12,1 ≤ Re s ≤ 16,1 et 0 < Im s ≤ 60. Un argument élémentaire de dominance du premier terme (calcul numérique, non certifié, `dominance.py`) donne Re ρ ≤ 13,411 pour tout zéro.
+- la recherche n'a couvert que 12,1 ≤ Re s ≤ 16,1 et 0 < Im s ≤ 60. Un argument élémentaire de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (certifié par Arb, relecture en attente : `certify_dominance.py`).
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
 Brouillon de l'article : `paper/frustrated_optimality.pdf`.

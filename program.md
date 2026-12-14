@@ -33,6 +33,8 @@ Budget réduit, 1 jour au plus : formaliser Stepanov–Bombieri sur F_q[X]
 définition des « chtoucas absolus » est publiée, arrêt et lecture de la définition
 avec E2 comme grille.
 
+Le but, les échelons à jour et la boucle de travail sont dans `program/GOAL.md` et `program/LOOP.md`.
+
 ## Pré-enregistrement
 
 Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer

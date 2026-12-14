@@ -1,0 +1,22 @@
+{
+ "claim": "Z(s) != 0 for Re s >= sigma0",
+ "prec_bits": 200,
+ "N": 500,
+ "results": [
+  {
+   "sigma0": "13.412",
+   "certified": true,
+   "margin": "[0.016025275 +/- 3.10e-10]"
+  },
+  {
+   "sigma0": "13.42",
+   "certified": true,
+   "margin": "[0.15208943 +/- 3.35e-9]"
+  },
+  {
+   "sigma0": "13.5",
+   "certified": true,
+   "margin": "[1.3536302 +/- 1.75e-8]"
+  }
+ ]
+}
