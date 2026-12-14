@@ -1,0 +1,22 @@
+analytic exclusion a<1.18367 : False
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF used = [0.061042727608393 +/- 5.44e-16] fault 0.0
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  open_vol 1.000e+00  0s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  open_vol 1.000e+00  0s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  open_vol 1.000e+00  0s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  open_vol 1.000e+00  0s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  open_vol 1.000e+00  0s
+level 5: eval 32 closed 0 infeasible 0 split 32  total 63  open_vol 1.000e+00  1s
+level 6: eval 64 closed 0 infeasible 0 split 64  total 127  open_vol 1.000e+00  1s
+level 7: eval 128 closed 0 infeasible 0 split 128  total 255  open_vol 1.000e+00  1s
+level 8: eval 256 closed 0 infeasible 0 split 256  total 511  open_vol 1.000e+00  2s
+level 9: eval 512 closed 1 infeasible 0 split 511  total 1023  open_vol 9.980e-01  4s
+level 10: eval 1022 closed 48 infeasible 0 split 974  total 2045  open_vol 9.512e-01  8s
+level 11: eval 1948 closed 278 infeasible 0 split 1670  total 3993  open_vol 8.154e-01  15s
+level 12: eval 3340 closed 759 infeasible 0 split 2581  total 7333  open_vol 6.301e-01  27s
+level 13: eval 5162 closed 1611 infeasible 0 split 3551  total 12495  open_vol 4.335e-01  45s
+level 14: eval 7102 closed 2865 infeasible 0 split 4237  total 19597  open_vol 2.586e-01  75s
+level 15: eval 8474 closed 5258 infeasible 0 split 3216  total 28071  open_vol 9.814e-02  108s
+level 16: eval 6432 closed 3553 infeasible 0 split 2879  total 34503  open_vol 4.393e-02  147s
+STOP: cap reached; open boxes 5758
+RESULT complete=False closed=14373 infeasible=0 evaluated=34503 failed=0 seconds=147.4
+open boxes at stop: 5758  open volume fraction 4.393e-02

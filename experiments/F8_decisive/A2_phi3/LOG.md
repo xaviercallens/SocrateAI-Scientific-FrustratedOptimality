@@ -43,3 +43,11 @@ Estimated remainder: width-split run has 5.6% of the root volume open after 53k 
 falls x0.85 per level, so a closed cover needs >= 1e6-1e7 more boxes (not reached). Uncovered remainder at the last run: 5.6e-2 of the root box volume.
 Next steps if resumed: (i) run split='width' with maxboxes 1e7 detached with checkpointing on an idle machine (4 ms/box -> hours),
 (ii) per-box adaptive lam over 3 values, (iii) tighter weights (Taylor centred ratios) to cut the Hessian-enclosure radius, which is what limits boxes at width > 0.05.
+
+## Round 3 (2026-12-14, after the independent verification VERIFY_cert2.md)
+| # | single change | before | after | keep/discard | note |
+|---|---|---|---|---|---|
+| 17 | fix verifier findings F1, F2 in cert2.py: Gershgorin fallback computed in Arb (was float); negative lower weights clamped to 0; if the summed lower weight is not certified > 0 the Hessian enclosure is set to [+/- inf] (box cannot close) | 2 non-rigorous paths, fired on global boxes, never on a closed box | no float path left in the bound | keep | the earlier local Tier B statement did not use either path (verifier instrumentation, VERIFY_cert2.md 2.4) |
+| 18 | controls re-run with the fixed code | - | planted fault: complete, 2 527 boxes (identical to row 11); tight negative t=6.9e-4: NOT covered (34 503 boxes, 4.4% open at cap) | keep | runs/fix_ctl_* |
+| 19 | per-level checkpoint and resume (LL-7) | - | stop at 509 boxes + resume = 2 527 boxes, complete (identical to uninterrupted run) | keep | key 'checkpoint' in the config |
+| 20 | global t=3e-4, split width, maxboxes 5e6, detached, checkpointed | - | running | - | runs/h4_global_t3e-4_fixed*; an earlier unpatched run (h3_global_*) was stopped at level 18 and is not used |

@@ -19,7 +19,8 @@ Arb enclosure from 2-jets over the box).  So  D^T Hess D >= D^T M D.  Let M' = s
 Then min over |delta_j|<=1 of  g'.delta + mu/2 |delta|^2  is separable and explicit (mu>0), else -sum|g'| + 5 mu/2.
 Floats choose only: vectors kept, lam, split coordinate, lambda_lb candidates (the LDL test is in Arb).
 """
-import json, math, sys, time, itertools
+import json
+import os, math, sys, time, itertools
 from multiprocessing import Pool
 from flint import arb, ctx
 
@@ -191,6 +192,8 @@ def hess_form(Gj, Gc, sel, w):
             if m[k]:
                 u[k] += m[k] * wz
         wl = (2 * e.lower() / Thi).lower()
+        if wl < 0:          # fix F2 (verifier 2026-12-14): the true weight is >= 0, so 0 is a valid lower weight
+            wl = arb(0)
         wlo.append(wl)
         Wsum = Wsum + wl
         for k in range(6):
@@ -200,10 +203,14 @@ def hess_form(Gj, Gc, sel, w):
                     if m[l]:
                         C[k][l] += m[k] * m[l] * wl
     Wl = Wsum.lower()
-    for k in range(6):
-        for l in range(k, 6):
-            C[k][l] = C[k][l] - mu_lo[k] * mu_lo[l] / Wl
-            C[l][k] = C[k][l]
+    if not (Wl > 0):        # fix F2: the covariance lemma needs a positive total lower weight; else no Hessian bound
+        BAD = arb(0, float('inf'))
+        C = [[BAD] * 6 for _ in range(6)]
+    else:
+        for k in range(6):
+            for l in range(k, 6):
+                C[k][l] = C[k][l] - mu_lo[k] * mu_lo[l] / Wl
+                C[l][k] = C[k][l]
     u = [c1 * x for x in u]
     A = [Gj[k].g for k in range(6)]               # 6x5
     CA = [[sum((C[k][l] * A[l][j] for l in range(6)), arb(0)) for j in range(5)] for k in range(6)]
@@ -267,10 +274,14 @@ def lam_lower(Mid):
         lam = cand - sh * (abs(cand) + 1e-12)
         if ldl_ok(Mid, arb(lam)):
             return arb(lam)
-    # Gershgorin fallback (certified)
-    g = min(float(Mid[i][i]) - sum(abs(float(Mid[i][j])) for j in range(5) if j != i) for i in range(5))
-    lam = arb(g - 1e-9 * (abs(g) + 1e-12))
-    return lam
+    # Gershgorin fallback, in Arb (fix F1, verifier 2026-12-14: the earlier version used floats)
+    gs = [Mid[i][i] - sum((Mid[i][j].abs_upper() for j in range(5) if j != i), arb(0)) for i in range(5)]
+    m = gs[0].lower()
+    for x in gs[1:]:
+        xl = x.lower()          # exact Arb points: the comparison is exact
+        if xl < m:
+            m = xl
+    return m
 
 
 def quad_lower(g, Mbox, w):
@@ -410,6 +421,17 @@ def main(cfgfile, outfile):
     maxdepth = cfg.get('maxdepth', 200); maxboxes = cfg.get('maxboxes', 10 ** 8)
     open_remaining = None
     openlist = None
+    ckpt = cfg.get('checkpoint')          # per-level checkpoint (LL-7); boxes are dyadic, so JSON floats are exact
+    t_prev = 0.0
+    if ckpt and os.path.exists(ckpt):
+        ck = json.load(open(ckpt))
+        keep = lambda c: {k: v for k, v in c.items() if k not in ('maxboxes', 'checkpoint', 'nproc')}
+        assert keep(ck['config']) == keep(cfg), 'checkpoint was written with a different configuration'
+        frontier = [(tuple(lo), tuple(hi)) for lo, hi in ck['frontier']]
+        depth = ck['depth']; stats = ck['stats']; t_prev = ck['seconds']
+        leaves = {int(k): tuple(v) for k, v in ck['leaves'].items()}
+        print('resumed from checkpoint at level %d, %d open boxes, %d evaluated' % (depth, len(frontier), stats['evaluated']), flush=True)
+    t0 = time.time() - t_prev
     while frontier:
         n = len(frontier)
         cs = max(1, min(500, n // (nproc * 8) + 1))
@@ -441,6 +463,11 @@ def main(cfgfile, outfile):
             depth, n, c_cl, c_in, len(nxt) // 2, stats['evaluated'], 1 - cov_ / 2 ** Dm_, time.time() - t0), flush=True)
         frontier = nxt
         depth += 1
+        if ckpt:
+            tmp = ckpt + '.tmp'
+            json.dump(dict(config=cfg, depth=depth, stats=stats, leaves={str(k): list(v) for k, v in leaves.items()},
+                           seconds=time.time() - t0, frontier=[[list(lo), list(hi)] for lo, hi in frontier]), open(tmp, 'w'))
+            os.replace(tmp, ckpt)
         if stats['evaluated'] > maxboxes or depth > maxdepth:
             open_remaining = len(frontier)
             print('STOP: cap reached; open boxes', open_remaining, flush=True)

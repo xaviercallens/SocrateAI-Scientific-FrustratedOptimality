@@ -7,3 +7,4 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.xdv
+experiments/F8_decisive/A2_phi3/runs/ckpt/
