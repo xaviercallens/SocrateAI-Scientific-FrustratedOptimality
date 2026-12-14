@@ -1,0 +1,14 @@
+s0 = 12.3840149465 + 23.3299595748 i | square half-side 0.01 | winding = [1.000000000 +/- 3.34e-11] | CERTIFIED: exactly one zero, Re s > 12.3740
+s0 = 12.3504328623 + 38.4149086574 i | square half-side 0.01 | winding = [1.000000000 +/- 3.00e-11] | CERTIFIED: exactly one zero, Re s > 12.3404
+s0 = 12.2224564354 + 52.4504304413 i | square half-side 0.01 | winding = [1.000000000 +/- 4.77e-11] | CERTIFIED: exactly one zero, Re s > 12.2125
+s0 = 12.0472908121 + 57.1134152788 i | square half-side 0.01 | winding = [1.00000000 +/- 1.15e-10] | CERTIFIED: exactly one zero, Re s > 12.0373
+s0 = 12.0157601382 + 71.6601587527 i | square half-side 0.01 | winding = [1.00000000 +/- 1.16e-10] | CERTIFIED: exactly one zero, Re s > 12.0058
+s0 = 12.4226462654 + 85.8564834935 i | square half-side 0.01 | winding = [1.000000000 +/- 2.07e-11] | CERTIFIED: exactly one zero, Re s > 12.4126
+s0 = 12.0591753793 + 98.7603808171 i | square half-side 0.01 | winding = [1.000000000 +/- 8.08e-11] | CERTIFIED: exactly one zero, Re s > 12.0492
+s0 = 12.0146521276 + 101.7118992066 i | square half-side 0.01 | winding = [1.00000000 +/- 1.17e-10] | CERTIFIED: exactly one zero, Re s > 12.0047
+s0 = 12.0786641765 + 113.5076066843 i | square half-side 0.01 | winding = [1.00000000 +/- 9.99e-11] | CERTIFIED: exactly one zero, Re s > 12.0687
+s0 = 12.3872412846 + 132.5400765479 i | square half-side 0.01 | winding = [1.000000000 +/- 2.29e-11] | CERTIFIED: exactly one zero, Re s > 12.3772
+s0 = 12.4590002926 + 147.9523187261 i | square half-side 0.01 | winding = [1.000000000 +/- 1.59e-11] | CERTIFIED: exactly one zero, Re s > 12.4490
+s0 = 12.0386066005 + 160.9056420403 i | square half-side 0.01 | winding = [1.00000000 +/- 1.02e-10] | CERTIFIED: exactly one zero, Re s > 12.0286
+s0 = 12.0212757308 + 177.6236348054 i | square half-side 0.01 | winding = [1.00000000 +/- 1.38e-10] | CERTIFIED: exactly one zero, Re s > 12.0113
+s0 = 12.3711417320 + 194.0455310864 i | square half-side 0.01 | winding = [1.000000000 +/- 2.51e-11] | CERTIFIED: exactly one zero, Re s > 12.3611
