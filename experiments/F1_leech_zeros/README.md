@@ -1,0 +1,14 @@
+# F1 — zéros de la zêta d'Epstein de Leech dans Re s > 12
+
+| Script | Rôle | Durée (2 cœurs) |
+|---|---|---|
+| `leech_zeta.py` | Λ(s) complétée (Hecke) et Z(s) ; contrôles | < 1 s |
+| `scan.py` | grille 12,1 ≤ σ ≤ 16,1, 0 < t ≤ 60, minima de |Z|, Newton | ~9 min |
+| `verify.py` | 90 chiffres ; second calcul indépendant ζ(s)ζ(s−11) − L(Δ,s) | ~1 min |
+| `certify_Z.py` | certificat Arb (principe de l'argument, reste borné par Deligne) | ~1 min |
+
+Sorties : `zeros_re_gt_12.json`, `zeros_re_gt_12_verified.json`, `certificate.json`.
+
+Normalisation : Z(s) = Σ (|x|²/2)^{-s} = 2^s ζ_Λ(s), mêmes zéros que ζ_Λ(s) = Σ |x|^{-2s}.
+Recherche limitée à t ≤ 60 et σ ≤ 16,1 : l'absence d'autres zéros hors de cette fenêtre
+n'est pas affirmée.

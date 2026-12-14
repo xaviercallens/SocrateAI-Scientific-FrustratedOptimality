@@ -1,0 +1,51 @@
+# RESEARCH_DIRECTIONS.md
+
+## 1. Optimalité frustrée : deux indices
+
+- **Géométrique** : une dimension est non frustrée si une seule configuration minimise
+  l'énergie pour tout potentiel complètement monotone (2 conditionnel, 8, 24).
+- **Arithmétique** : φ(L) = sup{Re ρ : ζ_L(ρ) = 0} − d/2, avec ζ_L(s) = Σ |x|^{-2s}.
+  - A2 : ζ_A2 ∝ ζ_{Q(√−3)}(s). φ ≤ 0 sans condition ; φ = −1/2 sous GRH.
+  - E8 : ζ_E8 ∝ ζ(s)ζ(s−3). φ ≤ 0 sans condition ; φ = −1/2 sous RH.
+  - Leech : φ ≥ 0,37 (certifié, F1).
+- **Question ouverte** : quels réseaux de petite dimension ont φ ≤ 0 ? Conjecture de
+  travail (Tier C) : exactement ceux dont la série thêta est une forme propre de Hecke
+  (pas une combinaison). À tester sur D4, K12, réseaux de Barnes–Wall.
+
+## 2. Corollaires conditionnels (fichier `D5D6Uniqueness.lean`, section du papier)
+
+- D5 : zéros de l'énergie de Riesz de A2 sur une seule droite (RH + GRH χ₋₃).
+- D6 : zéros de E8 sur deux droites (RH seul).
+- Le réseau carré vérifie aussi D5 : ce n'est pas une signature d'optimalité.
+
+## 3. Unicité
+
+- U1 (L) : unicité parmi les réseaux, Montgomery 1988 + Bernstein.
+- U2 (conditionnel) : unicité parmi les configurations périodiques, via égalité dans la
+  borne LP + Fejes Tóth.
+- U3 (prouvé) : pas d'unicité en général — joints de grains entre deux demi-plans tournés.
+- U4 (C) : l'unicité correcte porte sur la corrélation de paires.
+
+## 4. Corollaires des annonces d'OpenAI (12 déc. 2026, non vérifiés hors fichiers Riemann)
+
+- Schanuel ⇒ e et π algébriquement indépendants (annexe pédagogique).
+- abc explicite ⇒ Fermat effectif, Brocard, premiers non-Wieferich.
+
+## 5. La « bonne définition » d'Alpöge (en attente de publication)
+
+- Intuition retenue : chtoucas absolus sur Spec ℤ (seul item sans fichier dans
+  l'archive du 7 déc.). La dérivation arithmétique (δ-anneaux) en est l'ombre :
+  δ(x) = (φ(x) − xᵖ)/p.
+- Échelle `LadderE1.lean` : Stepanov–Bombieri sur F_q[X], lemme clé
+  `derivative(a · bᵖ) = derivative(a) · bᵖ`.
+- Spécification `MultiplicityEngine` (E2) : multiplicité m ≈ √x à tous les premiers
+  pour un coût linéaire en m.
+- Budget : 1 jour maximum avant publication ; ensuite lecture de la définition avec E2
+  comme grille.
+
+## 6. Pistes ouvertes à F1
+
+- Étendre la recherche (t ≤ 200), estimer sup Re ρ.
+- Formaliser en Lean le corollaire de Bohr (infinité de zéros) à partir d'un zéro.
+- Lien avec Strömbergsson–Södergren (sup des parties réelles pour un réseau aléatoire) :
+  Leech se comporte-t-il comme un réseau générique ?

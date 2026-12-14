@@ -1,0 +1,39 @@
+# program.md — boucle autoresearch
+
+## Principe
+
+- **Fichier modifiable** : une preuve ou un script par branche `exp/<id>`.
+- **Fichiers figés** : énoncés Lean (`lean/FrustratedOptimality/*.lean`, côté énoncés) et
+  critères ci-dessous.
+- **Métrique** : nombre d'échelons clos (Tier A sans `sorry`, ou Tier B avec certificat
+  archivé), vérifiés par un second agent.
+- **Budget** : 30 min d'agent par expérience. Garder si la métrique monte, sinon
+  `git reset` et noter la raison dans `LL.md`.
+- **Arrêt** : 5 expériences sans progrès sur une branche → branche gelée, budget
+  réalloué.
+
+## Échelons et budget (3 jours, ~20 expériences)
+
+| id | Échelon | Tier visé | Critère de succès | Budget |
+|---|---|---|---|---|
+| F1 | Zéros de la zêta de Leech avec Re s > 12 | B | **FAIT** — 3 zéros certifiés (voir `experiments/F1_leech_zeros`) | 0 |
+| F1-bis | Étendre la recherche à t ≤ 200 et estimer sup Re ρ | B | certificat Arb pour chaque zéro trouvé | 2 |
+| F1-rev | Revue de littérature : ce résultat est-il déjà connu ? | L | liste des articles post-2007 lus, verdict | 1 |
+| D5 | Fermer `D5_riesz_zeros_on_one_line` | A (cond. RH+GRH) | `lake build` vert | 2 |
+| D6 | Fermer `D6_e8_zeros_on_two_lines` | A (cond. RH) | idem | 2 |
+| S1 | `rA2_eq_six_sum_divisors` (Dirichlet sur ℤ[ω]) | A | idem ; contrôle `decide` n ≤ 50 | 6 |
+| S2 | `a2Energy_hasSum` | A | idem | 3 |
+| U-inv | U2/U4 déjà connus ? (openai/math, CKMRV §7) | L | verdict écrit | 2 |
+| U1 | Montgomery 1988 en Lean (démarrage) | A | lemmes de réduction de formes | 5 |
+
+## Hypothèses en attente de la publication d'Alpöge (« bonne définition »)
+
+Budget réduit, 1 jour au plus : formaliser Stepanov–Bombieri sur F_q[X]
+(`LadderE1.lean`, S1–S7) et la spécification `MultiplicityEngine` (E2). Dès que la
+définition des « chtoucas absolus » est publiée, arrêt et lecture de la définition
+avec E2 comme grille.
+
+## Pré-enregistrement
+
+Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer
+`prereg/<id>`. Une métrique changée après coup doit être déclarée dans `LL.md`.

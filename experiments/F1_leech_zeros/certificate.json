@@ -1,0 +1,40 @@
+{
+ "method": "Arb argument principle on Z directly",
+ "prec_bits": 200,
+ "N": 500,
+ "boxes": [
+  {
+   "center": [
+    "12.3840149464500790495341127442",
+    "23.3299595748058302483668934228"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.34e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.37401494645008
+  },
+  {
+   "center": [
+    "12.3504328623113429654501170827",
+    "38.4149086573923036097827331042"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 3.00e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.340432862311344
+  },
+  {
+   "center": [
+    "12.2224564353711515614123600299",
+    "52.4504304413035696127692424541"
+   ],
+   "half_side": 0.01,
+   "segments_per_side": 32,
+   "winding": "[1.000000000 +/- 4.77e-11]",
+   "certified_exactly_one_zero": true,
+   "re_lower_bound": 12.212456435371152
+  }
+ ]
+}
