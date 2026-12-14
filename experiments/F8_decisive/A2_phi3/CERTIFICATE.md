@@ -49,3 +49,10 @@ cd experiments/F8_decisive/A2_phi3; taskset -c 2,3 /mnt/data/xdev-cache/venv-arb
 Files: certify.py (certifier), runs/*.json (configs), runs/*.log, runs/*_out.json (stats). planner.py, explore_float.py,
 nm_float.py: Tier X heuristics only, not part of any certificate.
 Caveat: float arithmetic only picks vectors/lambda/splits; vector pool |z_i|<=4 and cut 1e-10 are lower-bound choices (truncation is valid).
+
+## Addendum 2026-12-14 evening: cert2.py (second-order certifier)
+* GLOBAL: still **none** (only Phi_3 >= 0). Best global attempt: t=6.8e-4, 'width' split, 53 097 boxes, 5.6e-2 of root volume uncovered (runs/h2e_g_split_width*).
+* LOCAL [Tier B, same meaning as above, not a Phi_3 bound]: F_S >= 6.84e-4 on the box mcc +-0.0234 (46 371 boxes; runs/h2e_l_6.84e-4.*; Tier X min is 6.8454e-4), and >= 6e-4 with 7 181 boxes.
+* Method/lemmas: docstring of cert2.py (Loewner lower covariance bound, Taylor-Lagrange, LDL certificate) [Tier C, derived here, sampled soundness test only, no independent verifier yet].
+* Controls: negative t=6.9e-4 (box with F_min 6.845e-4) stays open; planted fault (comparator lowered by 2e-4) wrongly closes t=6.9e-4 -> control is sensitive.
+* Domain reduction: DOMAIN.md (Tier L citations: Minkowski/Seeber reduction, Minkowski's second theorem; not machine checked).

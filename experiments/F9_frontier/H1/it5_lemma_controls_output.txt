@@ -1,0 +1,15 @@
+p=2 sigma=12.19: cover holds (9 boxes); Q(0) = [-0.21689597 +/- 4.81e-9]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+p=2 sigma=12.0: cover holds (13 boxes); Q(0) = [-0.22790023 +/- 3.35e-9]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+p=2 sigma=11.8: cover holds (27 boxes); Q(0) = [-0.23817404 +/- 1.34e-9]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+p=2 sigma=11.6: cover holds (75 boxes); Q(0) = [-0.24680358 +/- 2.02e-9]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+p=2 sigma=11.4: cover holds (217 boxes); Q(0) = [-0.25352326 +/- 6.79e-10]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+p=2 sigma=11.2: cover holds (1725 boxes); Q(0) = [-0.258 +/- 2.54e-4]; [X] grid argmax theta = 3.14159 (pi = 3.14159), max - value(pi) = 0.000e+00
+[X] p=2 sigma=12.19412678602763: grid argmax index 10000 (pi is 10000)
+[X] p=2 sigma=12.56907475897405: grid argmax index 10000 (pi is 10000)
+[X] p=3 sigma=12.19412678602763: grid argmax index 10000 (pi is 10000)
+[X] p=3 sigma=12.56907475897405: grid argmax index 10000 (pi is 10000)
+[X] p=5 sigma=12.19412678602763: grid argmax index 10000 (pi is 10000)
+[X] p=5 sigma=12.56907475897405: grid argmax index 10000 (pi is 10000)
+[X] p=7 sigma=12.19412678602763: grid argmax index 10000 (pi is 10000)
+[X] p=7 sigma=12.56907475897405: grid argmax index 10000 (pi is 10000)
+negative control (mirrored curve): Q_flip(0) = [1.384745521 +/- 1.67e-10] > 0, so the cover cannot certify Q < 0: True

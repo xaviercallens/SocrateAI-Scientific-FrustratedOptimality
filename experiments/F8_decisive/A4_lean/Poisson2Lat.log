@@ -1,0 +1,19 @@
+lean/Triangular/Poisson2Lat.lean:71:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.latPt_eq`:
+  [DiscreteTopology ↥L]
+  [IsZLattice ℝ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥L] [IsZLattice ℝ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/Triangular/Poisson2Lat.lean:95:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.inner_latPt`:
+  [DiscreteTopology ↥L]
+  [IsZLattice ℝ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥L] [IsZLattice ℝ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'TriangularPeriodic.Poisson2.gram_eq_covolume_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.gram_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.tsum_lattice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.dualVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.mem_dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,48 @@
+k = 16: tau_k(2,3,5) = 216, -3348, 52110  N = 8000; Hecke checks passed
+P2 analogue: {'u': '1.2', 'B_lower': '[-0.528903302036 +/- 1.22e-13]', 'certified_pos': False, 'certified_neg': True}
+P2 analogue: {'u': '1.5', 'B_lower': '[-0.179770229921 +/- 3.38e-13]', 'certified_pos': False, 'certified_neg': True}
+P2 analogue: {'u': '1.6', 'B_lower': '[-0.103611847381 +/- 2.25e-13]', 'certified_pos': False, 'certified_neg': True}
+P2 analogue: {'u': '1.8', 'B_lower': '[0.0142459855001 +/- 4.64e-14]', 'certified_pos': True, 'certified_neg': False}
+P2 analogue: {'u': '1.9', 'B_lower': '[0.0606497398331 +/- 3.23e-14]', 'certified_pos': True, 'certified_neg': False}
+m_2 + M at u = 1.8: [0.630605730377 +/- 1.73e-13] < 2 pi
+control: A(1.8) = [0.250564619742 +/- 8.79e-14], M(1.8) = [0.293970481915 +/- 3.18e-13], A < M certified: True
+h < 0 at u = 1.947412682178043880379787945417686387871
+h > 0 at u = 1.947412682178043880379787953818739484112   [8s]
+h > 0 certified on [u_pos, 2.45]: True (126 boxes)  [21s]
+range to infinity at 2.45: 2 C1 Y - m2 = [0.162691048885 +/- 2.61e-13] > M = [0.106552360241 +/- 2.07e-13]: True
+negative control, same test at 1.8: holds = False (expected False)
+Krawczyk at u_neg - 1e-2: certified theta2 = 3.29730435783 theta3 = 0.239425226952 r = 1e-2 [23s]
+Krawczyk at u_neg - 1e-3: certified theta2 = 3.19102760135 theta3 = 0.0756757308038 r = 1e-2 [23s]
+Krawczyk at u_neg - 1e-4: certified theta2 = 3.15723146573 theta3 = 0.0239296403564 r = 1e-3 [23s]
+Krawczyk at u_neg - 1e-5: certified theta2 = 3.14653827326 theta3 = 0.00756718122640 r = 1e-3 [23s]
+Krawczyk at u_neg - 1e-6: certified theta2 = 3.14315660195 theta3 = 0.00239295169261 r = 1e-4 [23s]
+Krawczyk at u_neg - 1e-7: certified theta2 = 3.14208721768 theta3 = 0.000756717732472 r = 1e-4 [23s]
+Krawczyk at u_neg - 1e-8: certified theta2 = 3.14174904849 theta3 = 0.000239295156923 r = 1e-5 [24s]
+Krawczyk at u_neg - 1e-9: certified theta2 = 3.14164211000 theta3 = 7.56717728570e-5 r = 1e-5 [24s]
+Krawczyk at u_neg - 1e-10: certified theta2 = 3.14160829308 theta3 = 2.39295156800e-5 r = 1e-6 [24s]
+Krawczyk at u_neg - 1e-11: certified theta2 = 3.14159759923 theta3 = 7.56717728531e-6 r = 1e-6 [24s]
+Krawczyk at u_neg - 1e-12: certified theta2 = 3.14159421754 theta3 = 2.39295156799e-6 r = 1e-7 [24s]
+Krawczyk at u_neg - 1e-13: certified theta2 = 3.14159314815 theta3 = 7.56717728531e-7 r = 1e-7 [24s]
+Krawczyk at u_neg - 1e-14: certified theta2 = 3.14159280998 theta3 = 2.39295156799e-7 r = 1e-8 [24s]
+Krawczyk at u_neg - 1e-15: certified theta2 = 3.14159270305 theta3 = 7.56717728532e-8 r = 1e-8 [25s]
+Krawczyk at u_neg - 1e-16: certified theta2 = 3.14159266923 theta3 = 2.39295156801e-8 r = 1e-9 [25s]
+Krawczyk at u_neg - 1e-17: certified theta2 = 3.14159265854 theta3 = 7.56717728591e-9 r = 1e-9 [25s]
+Krawczyk at u_neg - 1e-18: certified theta2 = 3.14159265515 theta3 = 2.39295156988e-9 r = 1e-10 [25s]
+Krawczyk at u_neg - 1e-19: certified theta2 = 3.14159265408 theta3 = 7.56717734531e-10 r = 1e-10 [25s]
+Krawczyk at u_neg - 1e-20: certified theta2 = 3.14159265375 theta3 = 2.39295175772e-10 r = 1e-11 [25s]
+Krawczyk at u_neg - 1e-21: certified theta2 = 3.14159265364 theta3 = 7.56718328530e-11 r = 1e-11 [26s]
+Krawczyk at u_neg - 1e-22: certified theta2 = 3.14159265361 theta3 = 2.39297054157e-11 r = 1e-12 [26s]
+Krawczyk at u_neg - 1e-23: certified theta2 = 3.14159265359 theta3 = 7.56777726116e-12 r = 1e-12 [26s]
+control positive: u_low again: succeeds (expected success)
+control negative: u_low, tail constant + 1e-6: fails (expected failure)
+control negative: u_low, tail constant + 1e-12: fails (expected failure)
+control negative: u_pos + 1e-6: fails (expected failure)
+control negative: u_pos + 1e-12: fails (expected failure)
+control negative: u = 2.5 (grid start): fails (expected failure)
+u_low = 1.947412682178043880379777945417686387871 
+u_up  = 1.947412682178043880379787953818739484112 
+[28s]
+
+real	0m28.773s
+user	0m15.580s
+sys	0m0.051s

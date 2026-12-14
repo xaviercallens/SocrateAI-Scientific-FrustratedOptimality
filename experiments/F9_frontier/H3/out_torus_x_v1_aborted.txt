@@ -1,0 +1,17 @@
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H3/torus_x.py:47: RuntimeWarning: overflow encountered in scalar power
+  cons = {"type": "eq", "fun": lambda x: (lambda v: np.array([v.real, v.imag]) * lead ** x[0])(F(x[0], x[1:], b))}
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H3/torus_x.py:47: RuntimeWarning: invalid value encountered in multiply
+  cons = {"type": "eq", "fun": lambda x: (lambda v: np.array([v.real, v.imag]) * lead ** x[0])(F(x[0], x[1:], b))}
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H3/torus_x.py:26: RuntimeWarning: overflow encountered in exp
+  return np.sum(b * np.exp(-u * logn + 1j * (V @ th)))
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H3/torus_x.py:26: RuntimeWarning: invalid value encountered in multiply
+  return np.sum(b * np.exp(-u * logn + 1j * (V @ th)))
+/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: overflow encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+Terminated                 taskset -c 2,3 /mnt/data/xdev-cache/venv-jax-uv/bin/python torus_x.py
+
+real	10m29.445s
+user	2m30.866s
+sys	0m17.455s

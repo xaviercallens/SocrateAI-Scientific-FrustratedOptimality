@@ -1,0 +1,6 @@
+h= 2: Krawczyk at sigma_up: fails (expected); with |w| pushed outwards by 0.05: fails (expected); at sigma_low - 1e-3: certified (expected); hull exclusion at sigma_low: fails (expected)  [11s]
+h= 3: Krawczyk at sigma_up: fails (expected); with |w| pushed outwards by 0.05: fails (expected); at sigma_low - 1e-3: certified (expected); hull exclusion at sigma_low: fails (expected)  [23s]
+h= 4: Krawczyk at sigma_up: fails (expected); with |w| pushed outwards by 0.05: fails (expected); at sigma_low - 1e-3: certified (expected); hull exclusion at sigma_low: fails (expected)  [34s]
+h= 9: Krawczyk at sigma_up: fails (expected); with |w| pushed outwards by 0.05: fails (expected); at sigma_low - 1e-3: certified (expected); hull exclusion at sigma_low: fails (expected)  [46s]
+h=46: Krawczyk at sigma_up: fails (expected); with |w| pushed outwards by 0.05: fails (expected); at sigma_low - 1e-3: certified (expected); hull exclusion at sigma_low: fails (expected)  [58s]
+done

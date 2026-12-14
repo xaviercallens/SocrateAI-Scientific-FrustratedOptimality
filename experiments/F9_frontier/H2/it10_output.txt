@@ -1,0 +1,5 @@
+a_s in [ 13.74789730491248863738965 , 13.74789730491248863739642 ]
+FCC diag signs at lo ['+', '+', '+', '+', '+']
+FCC diag signs at hi ['-', '+', '-', '+', '+']
+BCC diag signs at lo ['+', '+', '+', '+', '+']
+BCC diag signs at hi ['-', '-', '+', '+', '+']

@@ -1,0 +1,33 @@
+mcc a=1.327: |grad|/(T-2) <= 1.63e-88; diag Hess/(T-2) = Bain:-0.754348, x2-y2:6.31538, xy:6.31538, xz:13.1709, yz:13.1709; max|offdiag| <= 6.3e-88; PD certified: False; not-PD certified: True
+mcc a=3: |grad|/(T-2) <= 5.95e-88; diag Hess/(T-2) = Bain:-3.75646, x2-y2:39.0287, xy:39.0287, xz:101.367, yz:101.367; max|offdiag| <= 4.0e-87; PD certified: False; not-PD certified: True
+mcc a=6: |grad|/(T-2) <= 1.71e-87; diag Hess/(T-2) = Bain:-9.01008, x2-y2:156.049, xy:156.049, xz:465.34, yz:465.34; max|offdiag| <= 2.0e-86; PD certified: False; not-PD certified: True
+mcc a=9: |grad|/(T-2) <= 3.51e-87; diag Hess/(T-2) = Bain:-3.81386, x2-y2:361.39, xy:361.39, xz:1080.7, yz:1080.7; max|offdiag| <= 5.9e-86; PD certified: False; not-PD certified: True
+mcc a=10: |grad|/(T-2) <= 3.75e-87; diag Hess/(T-2) = Bain:0.707913, x2-y2:450.123, xy:450.123, xz:1341.11, yz:1341.11; max|offdiag| <= 6.5e-86; PD certified: True; not-PD certified: False
+mcc a=10.7: |grad|/(T-2) <= 4.99e-87; diag Hess/(T-2) = Bain:4.65418, x2-y2:518.227, xy:518.227, xz:1539.88, yz:1539.88; max|offdiag| <= 9.8e-86; PD certified: True; not-PD certified: False
+mcc a=10.8: |grad|/(T-2) <= 5.06e-87; diag Hess/(T-2) = Bain:5.26906, x2-y2:528.357, xy:528.357, xz:1569.39, yz:1569.39; max|offdiag| <= 1.0e-85; PD certified: True; not-PD certified: False
+mcc a=12: |grad|/(T-2) <= 5.53e-87; diag Hess/(T-2) = Bain:13.6193, x2-y2:657.719, xy:657.719, xz:1945.15, yz:1945.15; max|offdiag| <= 1.2e-85; PD certified: True; not-PD certified: False
+mcc a=16: |grad|/(T-2) <= 7.74e-87; diag Hess/(T-2) = Bain:53.8329, x2-y2:1192.28, xy:1192.28, xz:3487.32, yz:3487.32; max|offdiag| <= 2.3e-85; PD certified: True; not-PD certified: False
+mcc a=24: |grad|/(T-2) <= 2.04e-86; diag Hess/(T-2) = Bain:189.051, x2-y2:2735.82, xy:2735.82, xz:7910.94, yz:7910.94; max|offdiag| <= 8.3e-85; PD certified: True; not-PD certified: False
+mcc a=30: |grad|/(T-2) <= 3.53e-86; diag Hess/(T-2) = Bain:337.914, x2-y2:4308.04, xy:4308.04, xz:12401.1, yz:12401.1; max|offdiag| <= 1.9e-84; PD certified: True; not-PD certified: False
+FCC a=1.327: |grad|/(T-2) <= 2.16e-88; diag Hess/(T-2) = Bain:1.48262, x2-y2:11.8118, xy:1.48262, xz:11.8118, yz:11.8118; max|offdiag| <= 7.4e-88; PD certified: True; not-PD certified: False
+BCC a=1.327: |grad|/(T-2) <= 2.68e-88; diag Hess/(T-2) = Bain:1.48262, x2-y2:1.48262, xy:11.8118, xz:11.8118, yz:11.8118; max|offdiag| <= 9.6e-88; PD certified: True; not-PD certified: False
+FCC a=3: |grad|/(T-2) <= 6.57e-88; diag Hess/(T-2) = Bain:7.96249, x2-y2:87.6449, xy:7.96249, xz:87.6449, yz:87.6449; max|offdiag| <= 5.1e-87; PD certified: True; not-PD certified: False
+BCC a=3: |grad|/(T-2) <= 8.17e-88; diag Hess/(T-2) = Bain:7.96249, x2-y2:7.96249, xy:87.6449, xz:87.6449, yz:87.6449; max|offdiag| <= 5.5e-87; PD certified: True; not-PD certified: False
+FCC a=6: |grad|/(T-2) <= 2.21e-87; diag Hess/(T-2) = Bain:24.1753, x2-y2:396.422, xy:24.1753, xz:396.422, yz:396.422; max|offdiag| <= 3.9e-86; PD certified: True; not-PD certified: False
+BCC a=6: |grad|/(T-2) <= 2.59e-87; diag Hess/(T-2) = Bain:24.1753, x2-y2:24.1753, xy:396.422, xz:396.422, yz:396.422; max|offdiag| <= 3.8e-86; PD certified: True; not-PD certified: False
+FCC a=10.7: |grad|/(T-2) <= 6.65e-87; diag Hess/(T-2) = Bain:22.2702, x2-y2:1340.94, xy:22.2702, xz:1340.94, yz:1340.94; max|offdiag| <= 2.4e-85; PD certified: True; not-PD certified: False
+BCC a=10.7: |grad|/(T-2) <= 8.35e-87; diag Hess/(T-2) = Bain:22.2702, x2-y2:22.2702, xy:1340.94, xz:1340.94, yz:1340.94; max|offdiag| <= 2.8e-85; PD certified: True; not-PD certified: False
+FCC a=12: |grad|/(T-2) <= 7.74e-87; diag Hess/(T-2) = Bain:14.172, x2-y2:1702.1, xy:14.172, xz:1702.1, yz:1702.1; max|offdiag| <= 3.2e-85; PD certified: True; not-PD certified: False
+BCC a=12: |grad|/(T-2) <= 8.13e-87; diag Hess/(T-2) = Bain:14.172, x2-y2:14.172, xy:1702.1, xz:1702.1, yz:1702.1; max|offdiag| <= 3.1e-85; PD certified: True; not-PD certified: False
+FCC a=16: |grad|/(T-2) <= 1.13e-86; diag Hess/(T-2) = Bain:-21.3337, x2-y2:3080.99, xy:-21.3337, xz:3080.99, yz:3080.99; max|offdiag| <= 6.5e-85; PD certified: False; not-PD certified: True
+BCC a=16: |grad|/(T-2) <= 1.46e-86; diag Hess/(T-2) = Bain:-21.3337, x2-y2:-21.3337, xy:3080.99, xz:3080.99, yz:3080.99; max|offdiag| <= 8.0e-85; PD certified: False; not-PD certified: True
+FCC a=24: |grad|/(T-2) <= 2.88e-86; diag Hess/(T-2) = Bain:-95.7889, x2-y2:7033.64, xy:-95.7889, xz:7033.64, yz:7033.64; max|offdiag| <= 2.5e-84; PD certified: False; not-PD certified: True
+BCC a=24: |grad|/(T-2) <= 2.84e-86; diag Hess/(T-2) = Bain:-95.7889, x2-y2:-95.7889, xy:7033.64, xz:7033.64, yz:7033.64; max|offdiag| <= 2.4e-84; PD certified: False; not-PD certified: True
+FCC a=30: |grad|/(T-2) <= 4.74e-86; diag Hess/(T-2) = Bain:-139.446, x2-y2:11037.9, xy:-139.446, xz:11037.9, yz:11037.9; max|offdiag| <= 5.1e-84; PD certified: False; not-PD certified: True
+BCC a=30: |grad|/(T-2) <= 4.90e-86; diag Hess/(T-2) = Bain:-139.446, x2-y2:-139.446, xy:11037.9, xz:11037.9, yz:11037.9; max|offdiag| <= 5.3e-84; PD certified: False; not-PD certified: True
+control, Bain point c/a = 1.1, a = 12: gradient along Bain = [1.368489280e-19 +/- 1.72e-29]  non-zero certified: True
+control, a=6: Bain second derivative/(T-2) by finite differences [-9.01007530876 +/- 4.65e-12]  vs Hessian [-9.01007530876 +/- 4.65e-12]
+control, a=12: Bain second derivative/(T-2) by finite differences [13.6193217853 +/- 9.41e-13]  vs Hessian [13.6193217853 +/- 9.41e-13]
+a_h (a zero of the Bain eigenvalue at mcc) in [ 9.861032025804360777551416 , 9.861032025804360777560734 ]
+Hessian of T_a at mcc: all 5 diagonal entries > 0 for every a in [10.7, 30] (interval a): 5068 pieces
+   and on [a_h + 1e-6, 10.7]: 14411 pieces

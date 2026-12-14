@@ -1,0 +1,13 @@
+[single] a=0.5: refs BCC=1.840809175346e+00, FCC=1.841979935066e+00, mcc=1.841513357962e+00
+    best = 1.840809175346e+00  (best - FCC)/FCC = -6.356e-04; nearest reference: BCC (shell distance 1.01e-07); 15s
+    local min value 1.840809175346e+00  hits  10  nearest BCC (dist 1.01e-07)  rel to FCC: -6.356e-04
+[single] a=2.0: refs BCC=4.791642040610e-03, FCC=4.377715972171e-03, mcc=4.626682123541e-03
+    best = 4.377715972171e-03  (best - FCC)/FCC = 1.981e-16; nearest reference: FCC (shell distance 1.05e-08); 16s
+    local min value 4.377715972171e-03  hits  10  nearest FCC (dist 1.05e-08)  rel to FCC: 1.981e-16
+[single] a=6.0: refs BCC=1.435878155503e-09, FCC=5.822940024460e-10, mcc=1.061106312778e-09
+    best = 5.822940024460e-10  (best - FCC)/FCC = 5.327e-16; nearest reference: FCC (shell distance 3.60e-09); 24s
+    local min value 5.822940024460e-10  hits  10  nearest FCC (dist 3.60e-09)  rel to FCC: 5.327e-16
+[single] a=12.0: refs BCC=2.575004286218e-19, FCC=2.825552543901e-20, mcc=1.379757866900e-19
+    best = 2.825552543901e-20  (best - FCC)/FCC = 1.278e-15; nearest reference: FCC (shell distance 2.28e-09); 29s
+    local min value 2.825552543901e-20  hits   9  nearest FCC (dist 2.28e-09)  rel to FCC: 1.278e-15
+    local min value 2.825554533725e-20  hits   1  nearest FCC (dist 1.22e-04)  rel to FCC: 7.042e-07

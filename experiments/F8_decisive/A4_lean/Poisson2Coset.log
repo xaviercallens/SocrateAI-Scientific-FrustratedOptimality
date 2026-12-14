@@ -1,0 +1,17 @@
+lean/Triangular/Poisson2Coset.lean:46:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.summable_all`:
+  [DiscreteTopology ↥L]
+  [IsZLattice ℝ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥L] [IsZLattice ℝ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/Triangular/Poisson2Coset.lean:143:0: warning: automatically included section variable(s) unused in theorem `TriangularPeriodic.Poisson2.xi_zero`:
+  [DiscreteTopology ↥L]
+  [IsZLattice ℝ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥L] [IsZLattice ℝ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'TriangularPeriodic.Poisson2.sum_pair_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.tsum_pairIdx_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangularPeriodic.Poisson2.deficit_core' depends on axioms: [propext, Classical.choice, Quot.sound]

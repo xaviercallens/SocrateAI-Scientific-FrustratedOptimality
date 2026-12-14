@@ -1,0 +1,4 @@
+1.0 ref 0.2965223466856309 metric 1.889680521156097e-09 at_ref 199 conv 194 below 1 distinct [(np.float64(-0.0), 194)] 265s
+1.5 ref 0.03458802419153667 metric 6.559324517231732e-12 at_ref 200 conv 192 below 0 distinct [(np.float64(-0.0), 192)] 249s
+3.0 ref 6.285031217651794e-05 metric 1.2547788068553406e-10 at_ref 200 conv 192 below 0 distinct [(np.float64(-0.0), 192)] 257s
+6.0 ref 2.189085297075095e-10 metric 6.044342400032269e-11 at_ref 200 conv 182 below 0 distinct [(np.float64(-0.0), 182)] 313s

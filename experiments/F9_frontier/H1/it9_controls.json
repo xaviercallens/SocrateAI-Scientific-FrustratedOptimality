@@ -1,0 +1,37 @@
+[
+ {
+  "h": 2,
+  "neg_above": false,
+  "neg_shift": false,
+  "pos_inside": true,
+  "upper_at_low": false
+ },
+ {
+  "h": 3,
+  "neg_above": false,
+  "neg_shift": false,
+  "pos_inside": true,
+  "upper_at_low": false
+ },
+ {
+  "h": 4,
+  "neg_above": false,
+  "neg_shift": false,
+  "pos_inside": true,
+  "upper_at_low": false
+ },
+ {
+  "h": 9,
+  "neg_above": false,
+  "neg_shift": false,
+  "pos_inside": true,
+  "upper_at_low": false
+ },
+ {
+  "h": 46,
+  "neg_above": false,
+  "neg_shift": false,
+  "pos_inside": true,
+  "upper_at_low": false
+ }
+]

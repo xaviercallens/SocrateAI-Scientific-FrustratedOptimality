@@ -1,0 +1,23 @@
+S(12.8) = sum_p m_p(12.8) = [0.635795827247469162000271669974 +/- 8.43e-32]  [F8 value 0.6357958272]
+h=0 (Leech): |w| = 0  S(12.8) < |w| ? False  (negative control: must be False)
+h= 2 c= -0.49377 w=+0.705680      |w|=0.705679596707 S(12.8)<|w|: True   disk bound: sigma* < 12.71883468 certified=True
+h= 3 c= -0.24066 w=+1.424373      |w|=1.42437286969 S(12.8)<|w|: True   disk bound: sigma* < 12.28262644 certified=True
+h= 4 c= +0.01245 w=+4.385696+i pi |w|=5.39480648350 S(12.8)<|w|: True   disk bound: sigma* < 12.00457822 certified=True
+h= 5 c= +0.26557 w=+1.325885+i pi |w|=3.40992317407 S(12.8)<|w|: True   disk bound: sigma* < 12.03388167 certified=True
+h= 6 c= +0.51868 w=+0.656466+i pi |w|=3.20944722707 S(12.8)<|w|: True   disk bound: sigma* < 12.04158388 certified=True
+h= 7 c= +0.77179 w=+0.259036+i pi |w|=3.15225384386 S(12.8)<|w|: True   disk bound: sigma* < 12.04409408 certified=True
+h= 8 c= +1.02491 w=-0.024603+i pi |w|=3.14168899190 S(12.8)<|w|: True   disk bound: sigma* < 12.04457450 certified=True
+h= 9 c= +1.27802 w=-0.245314+i pi |w|=3.15115584197 S(12.8)<|w|: True   disk bound: sigma* < 12.04414376 certified=True
+h=10 c= +1.53114 w=-0.426010+i pi |w|=3.17034518818 S(12.8)<|w|: True   disk bound: sigma* < 12.04328370 certified=True
+h=12 c= +2.03736 w=-0.711656+i pi |w|=3.22118904632 S(12.8)<|w|: True   disk bound: sigma* < 12.04108691 certified=True
+h=13 c= +2.29048 w=-0.828760+i pi |w|=3.24906865220 S(12.8)<|w|: True   disk bound: sigma* < 12.03993112 certified=True
+h=14 c= +2.54359 w=-0.933576+i pi |w|=3.27737230663 S(12.8)<|w|: True   disk bound: sigma* < 12.03879174 certified=True
+h=16 c= +3.04982 w=-1.115082+i pi |w|=3.33361834063 S(12.8)<|w|: True   disk bound: sigma* < 12.03662511 certified=True
+h=18 c= +3.55604 w=-1.268649+i pi |w|=3.38807819729 S(12.8)<|w|: True   disk bound: sigma* < 12.03464495 certified=True
+h=22 c= +4.56850 w=-1.519185+i pi |w|=3.48963121471 S(12.8)<|w|: True   disk bound: sigma* < 12.03123898 certified=True
+h=25 c= +5.32784 w=-1.672946+i pi |w|=3.55926279706 S(12.8)<|w|: True   disk bound: sigma* < 12.02910245 certified=True
+h=30 c= +6.59341 w=-1.886070+i pi |w|=3.66426868651 S(12.8)<|w|: True   disk bound: sigma* < 12.02615769 certified=True
+h=46 c=+10.64322 w=-2.364923+i pi |w|=3.93223435936 S(12.8)<|w|: True   disk bound: sigma* < 12.01993823 certified=True
+min |w| over h>=2 = [0.70567959670675307323 +/- 2.75e-21] ; S(12.8) < min|w| : True  margin [0.069883769 +/- 4.60e-10]
+METRIC: Niemeier lattices certified with sigma* < 12.8 < sigma_low(Leech): 23 of 24
+[115s]

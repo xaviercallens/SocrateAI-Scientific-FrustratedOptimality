@@ -22,3 +22,24 @@ for an exact-minimum certifier; but the bound used loses the cancellation betwee
 (c = N/D has second derivatives ~20), so widths ~0.01 are needed and the box count is ~1e7-1e8. Multi-scale S
 did not help (float test: median F_S 0.050 -> 0.062 for 3-8 scales). Untested next steps: a Hessian-minorant
 (covariance) quadratic bound, or a Rust/Arb-free scheme with a justified rigorous float interval.
+
+## Session 2026-12-14 (evening): iterations 9-15 (cert2.py, Hessian certifier). Metric unchanged: NO global t > 0.
+
+Cores 2,3 were shared with other sessions (throughput fell ~3x during runs 12-14: 190 -> ~70 boxes/s).
+
+| id | single change | metric before | metric after | keep/discard | note |
+|---|---|---|---|---|---|
+| 9 | H2e: cert2.py. Second-order Taylor of Phi = lam f_G + (1-lam) f_I with Lagrange remainder; Hessian lower bound = (pi beta)^2 A^T C_lo A + sum u_k G''_k with C_lo the Loewner-lower covariance from lower weights (lemma in the docstring), certified lambda_min by Arb LDL, closed-form box minimum. Weights by mean-value form in p (not interval G). | local t=6e-4 on mcc+-0.0234: 35 911 boxes | 7 181 boxes (31 s); t=6.84e-4 covered (46 371 boxes, 198 s; before: not covered at 199k) | keep | local only; sampled soundness test 60+ boxes, 0 violations (LB <= min of 160 samples, median slack 4e-3) |
+| 10 | global t=3e-4 probe with cert2 (grad split) | 72-84% open at 384k boxes | 195 367 boxes, 5.7% of volume open | keep (better, not closed) | open-box growth 1.55x per level; first global cover not reached |
+| 11 | controls: tight negative t=6.9e-4 (mcc box); planted fault (logF lowered by 2e-4, t=6.9e-4) | - | negative: NOT covered (62k boxes, 0.16% open); fault: covered in 2 527 boxes, 9.5 s (sound certifier wrongly closes) | keep (controls) | planted fault is detected as sensitivity of the control; it must never be used for a bound |
+| 12 | global t=6.8e-4 (grad split), run to level 22 | - | 499 651 boxes, 3.3% open, still x1.5 boxes/level; killed (cost ~1 h per further level) | discard as incomplete | |
+| 13 | diagnosis of open boxes (3 125 sampled at level 19, Tier X float F): centre F median 0.028, 50% have max width > 0.39 | - | the 'grad' split rule leaves coordinates unsplit | - | motivates 14 |
+| 14 | split rule 'width' (widest coordinate relative to root range) instead of gradient score | 8.9% open at 74k boxes (120k: 7.2%) | 5.6% open at 53k boxes | keep | ~3x fewer boxes at equal open volume; still not closing |
+| 15 | H2f (many scales / adaptive S), H2g (Rust / outward-rounded floats) | - | NOT run | - | H2f: earlier float test gave median F_S 0.050 -> 0.062 only, bulk difficulty is the Hessian enclosure, not F_S; H2g: no written rigour argument for float outward rounding, so Arb kept (it would give ~30x at best, but 1e7+ boxes remain) |
+| 16 | H2h (symmetry) | - | domain reduction written in DOMAIN.md (M1 Minkowski/Seeber reduction, M2 Minkowski second theorem, Tier L); duality G<->G^-1 gives no usable shrink | discard (no gain) | the old 'abc <= 2 det' not used |
+
+Stop: three consecutive iterations (12, 14->15, 16) without a closed global cover; global t certified: none.
+Estimated remainder: width-split run has 5.6% of the root volume open after 53k boxes, boxes growing x1.7 per level while the open volume
+falls x0.85 per level, so a closed cover needs >= 1e6-1e7 more boxes (not reached). Uncovered remainder at the last run: 5.6e-2 of the root box volume.
+Next steps if resumed: (i) run split='width' with maxboxes 1e7 detached with checkpointing on an idle machine (4 ms/box -> hours),
+(ii) per-box adaptive lam over 3 values, (iii) tighter weights (Taylor centred ratios) to cut the Hessian-enclosure radius, which is what limits boxes at width > 0.05.

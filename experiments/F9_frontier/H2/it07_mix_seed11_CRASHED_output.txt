@@ -1,0 +1,51 @@
+[mix] a=2.0: refs BCC=9.169358012781e-03, FCC=9.169358012781e-03, mcc=9.253364247082e-03
+    best = 9.169358012752e-03  (best - mcc)/mcc = -9.078e-03; nearest reference: BCC (shell distance 2.57e-06); 173s
+    local min value 9.169358012752e-03  hits  39  nearest BCC (dist 2.57e-06)  rel to mcc: -9.078e-03
+    local min value 9.549754512516e-03  hits   1  nearest BCC (dist 2.29e-01)  rel to mcc: 3.203e-02
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py", line 86, in <module>
+    res = run(mode, a, nstart, rng)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py", line 73, in run
+    r = minimize(f, p0, method="BFGS", options={"gtol": 1e-9, "maxiter": 400})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 779, in minimize
+    res = _minimize_bfgs(fun, x0, args, jac, callback, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 1443, in _minimize_bfgs
+    _line_search_wolfe12(f, myfprime, xk, pk, gfk,
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 1172, in _line_search_wolfe12
+    ret = line_search_wolfe1(f, fprime, xk, pk, gfk,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 101, in line_search_wolfe1
+    stp, fval, old_fval = scalar_search_wolfe1(
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 176, in scalar_search_wolfe1
+    stp, phi1, phi0, task = dcsrch(
+                            ^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_dcsrch.py", line 255, in __call__
+    phi1 = self.phi(stp)
+           ^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 92, in phi
+    return f(xk + s*pk, *args)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py", line 69, in <lambda>
+    f = lambda p: math.log(E(p, a, mode))
+                           ^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py", line 46, in E
+    return S(G, a, P) + S(np.linalg.inv(G), a, P)
+                          ^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

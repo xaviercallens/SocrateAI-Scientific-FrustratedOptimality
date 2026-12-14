@@ -1,0 +1,22 @@
+control F(20): closed form [0.002026329635719666512432236 +/- 1.46e-29]  Euler partial sum p<=3000 [0.002026329635719666512432236 +/- 1.23e-29]  tail bound [2.2724e-30 +/- 2.28e-35]
+negative control (no Liouville twist): [0.00198069791527205 +/- 1.51e-18]  differs from Euler sum: True
+h=2: c = -674/1365, w = log(1/|c|) = [0.70567959670675307323 +/- 2.75e-21], float root 12.569074758974
+   newton 0: |F-w| ~ 1.27e-15
+   newton 1: |F-w| ~ 9.77e-25
+   newton 2: |F-w| ~ 1.13e-31
+   F(s_neg) > w > F(s_pos) certified: s_neg = 12.56907475897405163909206314858680996810  s_pos = 12.56907475897405163909206314858880996810  (half-width 1e-30)
+   Lemma PM at s_pos: analytic for p >= 2; covers:   => lemma holds
+h=3: c = -219/910, w = log(1/|c|) = [1.4243728696943949047 +/- 1.06e-20], float root 12.194126786028
+   newton 0: |F-w| ~ 2.55e-15
+   newton 1: |F-w| ~ 1.89e-24
+   newton 2: |F-w| ~ 1.36e-29
+   F(s_neg) > w > F(s_pos) certified: s_neg = 12.19412678602763187294651883702046945617  s_pos = 12.19412678602763187294651883704046945617  (half-width 1e-29)
+   Lemma PM at s_pos: analytic for p >= 3; covers: p=2: ok (7 boxes, max Q <= -0.0023282120933353877)  => lemma holds
+control c=-0.99 (fictitious): c = -99/100, w = log(1/|c|) = [0.010050335853501441184 +/- 4.52e-22], float root 17.740639924557
+   newton 0: |F-w| ~ 4.94e-18
+   newton 1: |F-w| ~ 5.22e-27
+   F(s_neg) > w > F(s_pos) certified: s_neg = 17.74063992455747109378524618222734868867  s_pos = 17.74063992455747109378524618222754868867  (half-width 1e-31)
+   Lemma PM at s_pos: analytic for p >= 2; covers:   => lemma holds
+negative control Lemma PM p=2 at sigma=12.02: holds
+[197s]
+done

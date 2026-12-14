@@ -51,3 +51,31 @@ for the pieces of upstream `f_alpha`, drop `Re` by `inputComplex_real`; dual sid
 (b) `ZLattice` basis `e1, e2` of `L` in `Plane`: `D = covol^2` (Mathlib `ZLattice.covolume` vs Gram determinant) and `L*` = `{xi_p}`;
 (c) transport `Z x Z` sums to the `PairIdx L v` coset sums and the algebra `T = (1/N^2) sum f^(xi) |S(xi)|^2`; (d) `FirstShellStrict`
 and `h_pack` stay hypotheses. The route avoids the Schwartz partial-Fourier development.
+
+## Round 3 (2026-12-14): attack order on the R4 gaps (written BEFORE the work)
+Files (new only): `lean/Triangular/Poisson2Lat.lean`, then `Poisson2Coset.lean`, then `Poisson2Inst.lean`.
+Order and reason (shortest path to `DeficitIdentity`):
+1. gap (b) first: `ZLattice.basis` of `L` -> `D = covolume^2` and `L* = {xi_p}`, `Z x Z ~ L`. Cheap (no upstream import, imports only Mathlib
+   + `Poisson2Mix` + `PeriodicConfig`), and every later step (coset sums over `PairIdx L v`, the `1/covol` factor `1/N`, dual lattice sums)
+   needs exactly these three facts. Pure linear algebra on `EuclideanSpace R (Fin 2)`, reuses the `covolume_latticeA` pattern.
+2. gap (c): re-index `PairIdx L v` coset sums as `Z x Z` sums via the basis equivalence, and the algebra of (14). Needs only (b) and `mix_lattice_poisson`.
+3. gap (a) last: instantiate `X = Spectrum` for the real `f_alpha`; most expensive (upstream import 56 s per compile) and it is a pure
+   specialisation of `mix_lattice_poisson`, so it is safe to postpone; it is also the place where the real obstruction (identifying the
+   upstream definition of `f_alpha`/`T`) lives.
+
+| id | single change | before | after | keep/discard | note |
+|---|---|---|---|---|---|
+| K1 | `Poisson2Lat.lean` (gap b): `gram_coord`, `covolume_eq_abs_det`, `gram_eq_covolume_sq` (`D = covol^2` for any `Basis (Fin 2) Z L`), `gram_pos`, `norm_sq_pos`, `latCoord : Z x Z ~ L`, `tsum_lattice_eq`, `summable_lattice_iff`, `dualVec_injective`, `mem_dual_iff` (`xi in L*` iff `xi = dualVec p`) | R3m | R3m + gap (b) closed | keep | compiled in 3 rounds (`volume` namespace, `rw` motive on a subtype element: fixed by quantifying over `l' : L`); 38 s; axioms standard |
+| K2 | `Poisson2Coset.lean` (gap c): `sum_pair_exp` (`sum_{i,j} e^{2 pi i <xi, v_i - v_j>} = normSq S(xi)`), `summable_all`, `tsum_pairIdx_add` (`sum'_{PairIdx} f(disp) + n f(0) = sum_{i,j} sum'_l f(v_i-v_j+l)`, uses `hv`), defs `xi`, `Sfac`, `Tpaper`, `ShiftedPoisson`, `deficit_core` | R3m | gap (c) closed modulo `ShiftedPoisson` | keep | many rounds (timeouts from `set`/defeq on subtype; fixed with opaque `obtain` + `Equiv.subtypeEquivRight`; off-by-one `sed` that overwrote a line); axioms standard |
+| K3 | `Poisson2Def.lean`: `deficit_identity_of_poisson` : `ShiftedPoisson L b f fh` + `hv` + `covol L = n` + `EA alpha = fh 0 - f 0` => `DeficitIdentity L v alpha f (Tpaper L v b fh)` and summability of the deficit terms | | | keep | compiled first try; this is the exact statement of `PeriodicDeficit.DeficitIdentity` with `T = (1/n^2) sum_{p != 0} fh(xi_p) normSq S(xi_p)` |
+| K4 | `Poisson2Inst.lean` (gap a, generic part): `atomX`, `dualX`, `exists_coords`, `lattice_poisson_clm` (complex Poisson on `L` for `F(x) = Lambda(u e^{-pi z |x|^2})`, any `c`, with both summabilities), `shiftedPoisson_of_clm` (bridge to `ShiftedPoisson` when `Lambda(atom_x) = f(x)`, `Lambda(dual_xi) = fh(xi)` as real casts), `shiftedPoisson_gauss` (control: plain Gaussian, `X = Unit`) | | | keep | 5 rounds; axioms standard |
+
+Round 3 final state: R3m + gaps (b) and (c) closed; gap (a) closed only in its generic form (no upstream import was made).
+`DeficitIdentity` for the real `fAlpha` is NOT discharged. What is missing is exactly `ShiftedPoisson L b (fAlpha a ha) (second a ha)`
+(then `deficit_identity_of_poisson` applies, with `hA` from the already proved `EA_eq_sharp_value`). Obstacles, in order of size:
+(i) outputComplex a is not of the form `Lambda(atom)`: upstream gives `pairComplex a1 a2 = inputComplex a1 + outputComplex a2` (real: `pairComplex_eq`),
+and Poisson for `inputComplex a1` fits `lattice_poisson_clm` (X = Spectrum, z t = b(h - i t) resp. b(H - i t), u = 1, sum of two CLM terms,
+dual side from `fourier_atomFunction`/`transformed_spectral_wave`), but the `outputComplex a2` half needs Poisson on the dual lattice `L*`
+(apply `lattice_poisson_clm` to `L*` with the dual basis, covol(L*) = 1/covol(L), and re-read at `L`); (ii) the case alpha < 1 (`reciprocalGaussianPair`:
+`G_alpha - alpha^-1 * second'`, needs linearity of `ShiftedPoisson` and `shiftedPoisson_gauss`); (iii) summability clauses for the real Schwartz `f`, `f^`
+over `L`-cosets and over `L*` (Schwartz decay + `ZLattice.summable_norm_rpow`); (iv) `FirstShellStrict`, `h_pack` stay hypotheses.

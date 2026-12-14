@@ -1,0 +1,3 @@
+h=0 control: min_phi D at 12.8 = 0.525985, at 13.4 = 0.284454 (>0: hull criterion does not exclude Leech, as required)
+h= 2 c= -0.49377 sigma_hull [X] = 12.569074759  phi* = +0.000000 (arg w = +0.000000)  [73s]
+h= 3 c= -0.24066 sigma_hull [X] = 12.194126804  phi* = -0.000000 (arg w = +0.000000)  [148s]

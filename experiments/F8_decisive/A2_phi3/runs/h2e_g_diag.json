@@ -1,0 +1,1 @@
+{"beta": 1.327152, "t": 0.00068, "prec": 80, "R": 4, "cut": 1e-08, "nlam": 16, "split": "grad", "nproc": 2, "use_order": true, "minkowski3": true, "root_lo": [0.65625, 0.65625, 0, 0, -1.1875], "root_hi": [1.54296875, 2.375, 0.7734375, 0.7734375, 1.1875], "abcmax": 3.65, "maxdepth": 60, "maxboxes": 110000, "minwidth": 9.313225746154785e-10, "dump_open": 3000}

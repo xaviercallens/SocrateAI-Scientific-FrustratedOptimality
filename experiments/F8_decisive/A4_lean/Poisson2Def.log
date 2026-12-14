@@ -1,0 +1,1 @@
+'TriangularPeriodic.deficit_identity_of_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]

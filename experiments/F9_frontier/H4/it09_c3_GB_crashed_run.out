@@ -1,0 +1,66 @@
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:104: RuntimeWarning: divide by zero encountered in scalar divide
+  mu[i, j] = (A[i, j] - sum(mu[i, k]*mu[j, k]*Bs[k] for k in range(j)))/Bs[j]
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:105: RuntimeWarning: invalid value encountered in scalar multiply
+  Bs[i] = A[i, i] - sum(mu[i, k]**2*Bs[k] for k in range(i))
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:123: RuntimeWarning: invalid value encountered in sqrt
+  N = np.floor(np.sqrt(R2*np.diag(np.linalg.inv(Mr))) + 1e-9).astype(int)
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:123: RuntimeWarning: invalid value encountered in cast
+  N = np.floor(np.sqrt(R2*np.diag(np.linalg.inv(Mr))) + 1e-9).astype(int)
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:27: RuntimeWarning: overflow encountered in scalar negative
+  g = np.meshgrid(*[np.arange(-n, n+1) for n in N], indexing='ij')
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/multistart_c3.py", line 49, in <module>
+    r = minimize(lambda x: f_and_grad_red(x, c, b, tol=1e-11), p, jac=True, method='BFGS', options=dict(gtol=1e-9*ref, maxiter=300))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 779, in minimize
+    res = _minimize_bfgs(fun, x0, args, jac, callback, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 1443, in _minimize_bfgs
+    _line_search_wolfe12(f, myfprime, xk, pk, gfk,
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 1172, in _line_search_wolfe12
+    ret = line_search_wolfe1(f, fprime, xk, pk, gfk,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 101, in line_search_wolfe1
+    stp, fval, old_fval = scalar_search_wolfe1(
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 176, in scalar_search_wolfe1
+    stp, phi1, phi0, task = dcsrch(
+                            ^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_dcsrch.py", line 255, in __call__
+    phi1 = self.phi(stp)
+           ^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_linesearch.py", line 92, in phi
+    return f(xk + s*pk, *args)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 544, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 80, in __call__
+    self._compute_if_needed(x, *args)
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 74, in _compute_if_needed
+    fg = self.fun(x, *args)
+         ^^^^^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/multistart_c3.py", line 49, in <lambda>
+    r = minimize(lambda x: f_and_grad_red(x, c, b, tol=1e-11), p, jac=True, method='BFGS', options=dict(gtol=1e-9*ref, maxiter=300))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py", line 147, in f_and_grad_red
+    th, S = theta_red(M, beta, grad=True, tol=tol)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py", line 135, in theta_red
+    V = box(N)
+        ^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py", line 27, in box
+    g = np.meshgrid(*[np.arange(-n, n+1) for n in N], indexing='ij')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 5208, in meshgrid
+    output = tuple(x.copy() for x in output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/venv-jax-uv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py", line 5208, in <genexpr>
+    output = tuple(x.copy() for x in output)
+                   ^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 497. PiB for an array with shape (1, 256635, 717121, 380067, 1, 1) and data type int64

@@ -1,0 +1,19 @@
+analytic exclusion a<1.18367 : False
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF used = [0.061042727608393 +/- 5.44e-16] fault 0.0
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  0s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  0s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  1s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  1s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  1s
+level 5: eval 32 closed 0 infeasible 0 split 32  total 63  1s
+level 6: eval 64 closed 0 infeasible 0 split 64  total 127  1s
+level 7: eval 128 closed 0 infeasible 0 split 128  total 255  2s
+level 8: eval 256 closed 0 infeasible 0 split 256  total 511  3s
+level 9: eval 512 closed 41 infeasible 0 split 471  total 1023  6s
+level 10: eval 942 closed 326 infeasible 0 split 616  total 1965  10s
+level 11: eval 1232 closed 373 infeasible 0 split 859  total 3197  15s
+level 12: eval 1718 closed 932 infeasible 0 split 786  total 4915  22s
+level 13: eval 1572 closed 1250 infeasible 0 split 322  total 6487  28s
+level 14: eval 644 closed 619 infeasible 0 split 25  total 7131  31s
+level 15: eval 50 closed 50 infeasible 0 split 0  total 7181  31s
+RESULT complete=True closed=3591 infeasible=0 evaluated=7181 failed=0 seconds=31.3

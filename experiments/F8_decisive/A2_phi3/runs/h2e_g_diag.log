@@ -1,0 +1,25 @@
+analytic exclusion a<0.65625 : True
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF used = [0.061042727608393 +/- 5.44e-16] fault 0.0
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  open_vol 1.000e+00  1s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  open_vol 1.000e+00  1s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  open_vol 1.000e+00  1s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  open_vol 1.000e+00  1s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  open_vol 1.000e+00  2s
+level 5: eval 32 closed 0 infeasible 2 split 30  total 63  open_vol 9.375e-01  2s
+level 6: eval 60 closed 0 infeasible 1 split 59  total 123  open_vol 9.219e-01  2s
+level 7: eval 118 closed 0 infeasible 14 split 104  total 241  open_vol 8.125e-01  3s
+level 8: eval 208 closed 1 infeasible 36 split 171  total 449  open_vol 6.680e-01  5s
+level 9: eval 342 closed 4 infeasible 64 split 274  total 791  open_vol 5.352e-01  7s
+level 10: eval 548 closed 3 infeasible 84 split 461  total 1339  open_vol 4.502e-01  10s
+level 11: eval 922 closed 4 infeasible 166 split 752  total 2261  open_vol 3.672e-01  17s
+level 12: eval 1504 closed 5 infeasible 246 split 1253  total 3765  open_vol 3.059e-01  34s
+level 13: eval 2506 closed 15 infeasible 440 split 2051  total 6271  open_vol 2.504e-01  61s
+level 14: eval 4102 closed 25 infeasible 769 split 3308  total 10373  open_vol 2.019e-01  111s
+level 15: eval 6616 closed 39 infeasible 1171 split 5406  total 16989  open_vol 1.650e-01  191s
+level 16: eval 10812 closed 52 infeasible 1962 split 8798  total 27801  open_vol 1.342e-01  319s
+level 17: eval 17596 closed 65 infeasible 3216 split 14315  total 45397  open_vol 1.092e-01  518s
+level 18: eval 28630 closed 122 infeasible 5278 split 23230  total 74027  open_vol 8.862e-02  783s
+level 19: eval 46460 closed 618 infeasible 8347 split 37495  total 120487  open_vol 7.152e-02  1190s
+STOP: cap reached; open boxes 74990
+RESULT complete=False closed=953 infeasible=21796 evaluated=120487 failed=0 seconds=1189.9
+open boxes at stop: 74990  open volume fraction 7.152e-02

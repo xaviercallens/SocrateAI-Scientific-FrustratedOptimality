@@ -1,0 +1,9 @@
+wedge 2.0 ref 0.002791682202783122 metric 7.841942125433268e-13 at_ref 8 conv 8 below 0 distinct [(-7.842e-13, 8)] named {'D4': 4.441e-15, 'A4': 0.7128, 'Z4': 7.102, 'A2+A2': 3.19, 'A4*': 0.7128, 'A2xA2(tensor)': 0.3731} 210s
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:40: RuntimeWarning: invalid value encountered in sqrt
+  N = np.floor(np.sqrt(R2*np.diag(Mi)) + 1e-9).astype(int)
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:40: RuntimeWarning: invalid value encountered in cast
+  N = np.floor(np.sqrt(R2*np.diag(Mi)) + 1e-9).astype(int)
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:27: RuntimeWarning: overflow encountered in scalar negative
+  g = np.meshgrid(*[np.arange(-n, n+1) for n in N], indexing='ij')
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H4/narain.py:45: RuntimeWarning: overflow encountered in exp
+  w = np.exp(-np.pi*beta*q); w[q > R2] = 0.0

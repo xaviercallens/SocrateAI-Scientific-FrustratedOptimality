@@ -1,0 +1,14 @@
+[
+ {
+  "file": "it04_multistart_c2_a.json",
+  "beta": "1.0",
+  "start": 81,
+  "float_f": 0.2965223461252984,
+  "float_rel_gap": 1.889680521156097e-09,
+  "hp_theta_minus_1": "0.2965223483253503093111246",
+  "hp_ref": "0.2965223466856307903249559",
+  "hp_rel_gap": "-5.5298346e-9",
+  "hp_min_norm": "1.33323586093",
+  "below_ref_in_hp": false
+ }
+]

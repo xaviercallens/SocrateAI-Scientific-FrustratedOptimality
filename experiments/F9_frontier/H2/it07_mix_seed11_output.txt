@@ -1,0 +1,42 @@
+[mix] a=2.0: refs BCC=9.169358012781e-03, FCC=9.169358012781e-03, mcc=9.253364247082e-03
+    best = 9.169358012781e-03  (best - mcc)/mcc = -9.078e-03; nearest reference: BCC (shell distance 1.74e-08); 87s
+    local min value 9.169358012781e-03  hits  24  nearest BCC (dist 1.74e-08)  rel to mcc: -9.078e-03
+[mix] a=6.0: refs BCC=2.018172157949e-09, FCC=2.018172157949e-09, mcc=2.122212625555e-09
+    best = 2.018172157949e-09  (best - mcc)/mcc = -4.902e-02; nearest reference: BCC (shell distance 1.76e-08); 135s
+    local min value 2.018172157949e-09  hits  23  nearest BCC (dist 1.76e-08)  rel to mcc: -4.902e-02
+    local min value 2.060315047797e-09  hits   1  nearest BCC (dist 1.19e-01)  rel to mcc: -2.917e-02
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py:37: RuntimeWarning: overflow encountered in exp
+  return 2.0 * np.exp(-math.pi * a * q).sum()
+[mix] a=10.0: refs BCC=5.340268663332e-16, FCC=5.340268663332e-16, mcc=5.432062294079e-16
+    best = 5.340268663332e-16  (best - mcc)/mcc = -1.690e-02; nearest reference: BCC (shell distance 3.44e-08); 103s
+    local min value 5.340268663332e-16  hits  18  nearest BCC (dist 3.44e-08)  rel to mcc: -1.690e-02
+    local min value 5.426144506573e-16  hits   1  nearest mcc (dist 2.32e-01)  rel to mcc: -1.089e-03
+    local min value 5.432062294079e-16  hits   5  nearest mcc (dist 1.21e-07)  rel to mcc: 4.175e-15
+[mix] a=10.7: refs BCC=3.815088171701e-17, FCC=3.815088171701e-17, mcc=3.819289540739e-17
+    best = 3.815088171701e-17  (best - mcc)/mcc = -1.100e-03; nearest reference: BCC (shell distance 1.18e-07); 75s
+    local min value 3.815088171701e-17  hits   5  nearest BCC (dist 1.18e-07)  rel to mcc: -1.100e-03
+    local min value 3.819289540739e-17  hits  19  nearest mcc (dist 2.60e-08)  rel to mcc: 1.936e-15
+[mix] a=10.8: refs BCC=2.617438958063e-17, FCC=2.617438958063e-17, mcc=2.613814945103e-17
+    best = 2.613814945103e-17  (best - mcc)/mcc = 3.183e-15; nearest reference: mcc (shell distance 5.10e-08); 140s
+    local min value 2.613814945103e-17  hits  13  nearest mcc (dist 5.10e-08)  rel to mcc: 3.183e-15
+    local min value 2.617438958063e-17  hits  11  nearest BCC (dist 4.05e-08)  rel to mcc: 1.386e-03
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py:37: RuntimeWarning: overflow encountered in exp
+  return 2.0 * np.exp(-math.pi * a * q).sum()
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F9_frontier/H2/it07_multistart.py:37: RuntimeWarning: overflow encountered in exp
+  return 2.0 * np.exp(-math.pi * a * q).sum()
+[mix] a=12.0: refs BCC=2.857559540608e-19, FCC=2.857559540608e-19, mcc=2.759515733800e-19
+    best = 2.759515733800e-19  (best - mcc)/mcc = 6.979e-16; nearest reference: mcc (shell distance 1.95e-08); 319s
+    local min value 2.759515733800e-19  hits  21  nearest mcc (dist 1.95e-08)  rel to mcc: 6.979e-16
+    local min value 2.857559540608e-19  hits   2  nearest BCC (dist 2.52e-08)  rel to mcc: 3.553e-02
+    local min value 4.321898365252e-14  hits   1  nearest BCC (dist 5.57e-01)  rel to mcc: 1.566e+05
+[mix] a=16.0: refs BCC=8.566971364881e-26, FCC=8.566971364881e-26, mcc=7.127862971226e-26
+    best = 7.127862971226e-26  (best - mcc)/mcc = 8.053e-16; nearest reference: mcc (shell distance 1.71e-09); 178s
+    local min value 7.127862971226e-26  hits  24  nearest mcc (dist 1.71e-09)  rel to mcc: 8.053e-16
+[mix] a=24.0: refs BCC=8.354836114284e-39, FCC=8.354836114284e-39, mcc=4.757395386071e-39
+    best = 4.757395386071e-39  (best - mcc)/mcc = 1.646e-15; nearest reference: mcc (shell distance 2.88e-09); 195s
+    local min value 4.757395386071e-39  hits  23  nearest mcc (dist 2.88e-09)  rel to mcc: 1.646e-15
+    local min value 1.186457524627e-35  hits   1  nearest BCC (dist 2.57e-01)  rel to mcc: 2.493e+03
+[mix] a=30.0: refs BCC=1.490223884041e-48, FCC=1.490223884041e-48, mcc=6.247144031748e-49
+    best = 6.247144031748e-49  (best - mcc)/mcc = 1.946e-15; nearest reference: mcc (shell distance 1.44e-09); 128s
+    local min value 6.247144031748e-49  hits  23  nearest mcc (dist 1.44e-09)  rel to mcc: 1.946e-15
+    local min value 1.353442453935e-48  hits   1  nearest BCC (dist 1.17e-01)  rel to mcc: 1.166e+00

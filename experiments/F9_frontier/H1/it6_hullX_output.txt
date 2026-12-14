@@ -1,0 +1,21 @@
+h=0 control: min_phi D at 12.8 = 0.525985, at 13.4 = 0.284454 (>0: hull criterion does not exclude Leech, as required)
+h= 4 c= +0.01245 sigma_hull [X] = 12.002884246  phi* = +0.601620 (arg w = +0.621600)  [18s]
+h= 5 c= +0.26557 sigma_hull [X] = 12.023476387  phi* = +1.117007 (arg w = +1.171433)  [30s]
+h= 6 c= +0.51868 sigma_hull [X] = 12.030056051  phi* = +1.300310 (arg w = +1.364801)  [40s]
+h= 7 c= +0.77179 sigma_hull [X] = 12.032784594  phi* = +1.419157 (arg w = +1.488529)  [55s]
+h= 8 c= +1.02491 sigma_hull [X] = 12.033846209  phi* = +1.506682 (arg w = +1.578628)  [73s]
+h= 9 c= +1.27802 sigma_hull [X] = 12.034078585  phi* = +1.575430 (arg w = +1.648724)  [89s]
+h=10 c= +1.53114 sigma_hull [X] = 12.033869348  phi* = +1.631646 (arg w = +1.705577)  [103s]
+h=12 c= +2.03736 sigma_hull [X] = 12.032833532  phi* = +1.719511 (arg w = +1.793564)  [121s]
+h=13 c= +2.29048 sigma_hull [X] = 12.032179806  phi* = +1.754930 (arg w = +1.828723)  [139s]
+h=14 c= +2.54359 sigma_hull [X] = 12.031494169  phi* = +1.786237 (arg w = +1.859652)  [156s]
+h=16 c= +3.04982 sigma_hull [X] = 12.030109363  phi* = +1.839416 (arg w = +1.911867)  [170s]
+h=18 c= +3.55604 sigma_hull [X] = 12.028773934  phi* = +1.883239 (arg w = +1.954594)  [184s]
+h=22 c= +4.56850 sigma_hull [X] = 12.026359978  phi* = +1.952127 (arg w = +2.021215)  [198s]
+h=25 c= +5.32784 sigma_hull [X] = 12.024784245  phi* = +1.992666 (arg w = +2.060116)  [213s]
+h=30 c= +6.59341 sigma_hull [X] = 12.022546821  phi* = +2.046532 (arg w = +2.111477)  [228s]
+h=46 c=+10.64322 sigma_hull [X] = 12.017605583  phi* = +2.157397 (arg w = +2.216073)  [241s]
+ordering among h>=4 (decreasing sigma_hull): [9, 10, 8, 12, 7, 13, 14, 16, 6, 18, 22, 25, 5, 30, 46, 4]
+min over h>=4 at h = 4 ; max at h = 9
+overall least frustrated (smallest sigma_hull) at h = 4
+done
