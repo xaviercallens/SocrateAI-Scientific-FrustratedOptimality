@@ -1,0 +1,13 @@
+{
+  "title": "Kal-Vénus: certified zeros of the Leech lattice Epstein zeta function beyond the abscissa of absolute convergence",
+  "upload_type": "software",
+  "description": "<p>Research notebook, work in progress, <b>not peer reviewed</b>. Three zeros of the Epstein zeta function of the Leech lattice with real part greater than 12.21 (inside its half-plane of absolute convergence) are certified by ball arithmetic (Arb via python-flint) and the argument principle. The repository contains the scripts, the certificate, a draft paper, an unproved Lean 4 statement set (not compiled), and a partial literature review whose novelty verdict is still open. Prepared with Claude (Anthropic); independent verification by other people or models has not been done.</p>",
+  "creators": [
+    {"name": "Callens, Xavier", "affiliation": "SocrateAI Lab"}
+  ],
+  "license": "MIT",
+  "keywords": ["Epstein zeta function", "Leech lattice", "certified numerics", "ball arithmetic", "universal optimality"],
+  "access_right": "open",
+  "language": "eng",
+  "notes": "Status of every claim is listed in README.md and in the paper (Section 1). Corrections welcome via GitHub issues."
+}
