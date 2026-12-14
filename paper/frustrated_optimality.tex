@@ -32,8 +32,10 @@ absolutely convergent for $\Re s > d/2$. We certify, by ball arithmetic and the 
 principle, three zeros of $\zeta_{\Lambda_{24}}$ for the Leech lattice with real part
 greater than $12.21$, i.e.\ inside the half-plane of absolute convergence; by Bohr's theory
 there are then infinitely many. By contrast $\zeta_{A_2}$ and $\zeta_{E_8}$ are, up to
-elementary factors, Euler products and have no zeros there. The three lattices that are
-universally optimal for energy minimization therefore split into two arithmetic types. We
+elementary factors, Euler products and have no zeros there. These three lattices, universally
+optimal for energy minimization ($E_8$ and Leech by Cohn--Kumar--Miller--Radchenko--Viazovska,
+$A_2$ by a 2026 OpenAI preprint that we have not verified), therefore split into two arithmetic
+types. We
 add conditional corollaries on the zeros of the energy functions of $A_2$ and $E_8$, a
 discussion of uniqueness of optimizers, and a programme of research directions.
 Lean~4 statements are included; none is compiled yet.
@@ -48,9 +50,9 @@ Result & Status & Depends on \\ \midrule
 Thm~\ref{thm:main} (Leech zeros, $\Re s>12$) & Tier B: certified computation & Arb; Deligne's bound \\
 Cor.~\ref{cor:bohr} (infinitely many) & Proof from Thm~\ref{thm:main} & Bohr almost periodicity \\
 Prop.~\ref{prop:euler} ($A_2$, $E_8$ zero-free) & Elementary & Euler products \\
-D5, D6 & Conditional & RH, GRH (Alp\"oge--Claude Lean archive) \\
+D5, D6 & Conditional & RH, GRH (Alp\"oge--Claude Lean archive, disputed) \\
 U1 & Literature & Montgomery (1988) \\
-U2 & Conditional & strengthened universal optimality of $A_2$ \\
+U2 & Not ours: Faulhuber--Petersen 2026 & OpenAI preprint on $A_2$ \\
 U3 & Proved here (sketch) & --- \\
 U4, frustration conjecture & Tier C (conjecture) & --- \\ \bottomrule
 \end{tabular}
@@ -165,7 +167,9 @@ Niemeier lattices.
 
 Inputs: (RH) and (GRH) for Dirichlet $L$-functions as in the Lean archive released by
 L.~Alp\"oge on 20 November 2026 and replayed independently through the Lean kernel (not yet
-peer reviewed).
+peer reviewed). The archive is disputed: J.~L.~Nielsen argues that it does not prove the
+Riemann Hypothesis; an independent audit (E.~Schiller, arXiv:2611.37492) answers that specific
+objection without certifying the proof. We have not built the archive ourselves.
 
 \begin{theorem}[D5]
 Let $E_{A}(s) = \sum_{x \in A\setminus 0}\abs{x}^{-s}$ be the Riesz energy of the density-one
@@ -202,6 +206,10 @@ Montgomery: for every $\alpha > 0$, $\sum_{x\in L}e^{-\pi\alpha\abs x^2}$ is uni
 $A_2$ among covolume-one lattices. Write $f(r^2) = \int e^{-tr^2}d\mu(t)$ with
 $\mu((0,\infty))>0$ and integrate the strict inequality (Tonelli).
 \end{proof}
+
+Uniqueness of $A_2$ among all periodic configurations has been proved by Faulhuber and
+Petersen (arXiv:2611.06278), building on the OpenAI universal optimality preprint. The
+conditional argument below was drafted before we read their paper; we claim no priority.
 
 \begin{theorem}[U2, conditional]
 Assume the sharp two-dimensional auxiliary function $g_\alpha$ of the (imported, not peer
@@ -285,6 +293,12 @@ problem in dimension 24}, Ann.\ of Math.\ 185 (2017).
 Math.\ Soc.\ 11 (1936).
 \item A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a
 random Epstein zeta function}, arXiv:1305.1333.
+\item M.~Faulhuber, P.~Petersen, \emph{Uniqueness of the hexagonal lattice's universal
+optimality}, arXiv:2611.06278 (2026).
+\item OpenAI, \emph{Universal optimality of the triangular lattice}, preprint (2026),
+\url{https://github.com/openai/math}.
+\item E.~Schiller, \emph{Does a trivially true predicate invalidate a kernel-checked proof?},
+arXiv:2611.37492 (2026).
 \item J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions}, Publ.\ Mat.\
 (2007), volume extra.
 \item L.~Alp\"oge (with Claude), Lean archive for RH and GRH, \url{https://alpo.ge/}, 20 Nov.\ 2026.

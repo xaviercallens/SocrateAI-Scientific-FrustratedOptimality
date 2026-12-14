@@ -22,7 +22,8 @@
 
 - U1 (L) : unicité parmi les réseaux, Montgomery 1988 + Bernstein.
 - U2 (conditionnel) : unicité parmi les configurations périodiques, via égalité dans la
-  borne LP + Fejes Tóth.
+  borne LP + Fejes Tóth. Déjà publié par Faulhuber–Petersen
+  (arXiv:2611.06278) : ne pas revendiquer.
 - U3 (prouvé) : pas d'unicité en général — joints de grains entre deux demi-plans tournés.
 - U4 (C) : l'unicité correcte porte sur la corrélation de paires.
 

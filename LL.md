@@ -21,3 +21,11 @@ relancé, résultat inchangé.
 `riemannZeta 1` a une valeur finie conventionnelle dans Mathlib ; 240 ζ(s) ζ(s−3)
 définie naïvement s'annule donc en s = 1 alors que la vraie fonction y est finie non
 nulle. L'énoncé D6 exclut s = 1.
+
+
+## LL-5 (14 déc. 2026) — statut de A2 et antériorité de U2
+Le README et le résumé présentaient A2 comme universellement optimal sans réserve, et le
+brouillon revendiquait U2. Relecture avant publication : la preuve pour A2 est une
+prépublication d'OpenAI, et l'unicité périodique est déjà dans Faulhuber–Petersen
+(arXiv:2611.06278). Textes corrigés. Règle : chercher l'antériorité avant d'écrire
+« prouvé ici ».

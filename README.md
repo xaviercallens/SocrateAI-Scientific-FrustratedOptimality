@@ -3,8 +3,10 @@
 Carnet de recherche de SocrateAI Lab, ouvert et en cours. Ce n'est pas une théorie :
 c'est un ensemble de questions, un premier calcul certifié, et des énoncés à vérifier.
 
-**Question de départ.** Les réseaux A2, E8 et Leech sont optimaux pour tous les potentiels
-complètement monotones à la fois (on dit « universellement optimaux »). Par le théorème de
+**Question de départ.** Les réseaux E8 et Leech sont optimaux pour tous les potentiels
+complètement monotones à la fois (on dit « universellement optimaux » ; Cohn, Kumar, Miller,
+Radchenko, Viazovska, *Annals* 2022). Pour A2, c'était la conjecture de Cohn et Kumar ; OpenAI
+en a annoncé une preuve en 2026, non relue par des pairs à notre connaissance. Par le théorème de
 Bernstein, c'est être optimal à toutes les échelles en même temps. Nous appelons
 *frustration* le cas contraire, où l'optimum dépend du critère. Ce dépôt étudie si cette
 absence de frustration géométrique se retrouve dans l'arithmétique de ces réseaux.
@@ -35,8 +37,13 @@ Brouillon de l'article : `paper/frustrated_optimality.pdf`.
 
 - **Lean** : aucun fichier n'est encore compilé. Les énoncés de `lean/` sont des cibles.
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
-  Lean d'Alpöge–Claude (vérifiée par le noyau, pas encore relue par des pairs).
-- **U2** dépend d'un théorème d'optimalité universelle de A2 généré par IA, non relu.
+  Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
+  discutée : une critique de Nielsen la conteste, un audit indépendant
+  ([arXiv:2611.37492](https://arxiv.org/abs/2611.37492)) répond à cette objection précise sans
+  certifier la preuve. Nous n'avons pas compilé l'archive.
+- **U2** (unicité de A2 parmi les configurations périodiques) n'est **pas un résultat à nous** :
+  Faulhuber et Petersen l'ont publié en prépublication
+  ([arXiv:2611.06278](https://arxiv.org/abs/2611.06278)), à partir de la preuve d'OpenAI.
 - **U4** et la conjecture sur l'indice de frustration sont des conjectures.
 
 Les erreurs trouvées en route sont consignées dans `LL.md`. Corrections et objections
