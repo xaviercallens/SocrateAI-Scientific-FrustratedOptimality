@@ -1,0 +1,2 @@
+nc_tight: open boxes 284008, sampled centres 2001, centres with Phi < Phi* + 0.0001: 1376; min Phi - Phi* over centres 3.236e-06
+nc_002: open boxes 308242, sampled centres 2002, centres with Phi < Phi* + 0.02: 1567; min Phi - Phi* over centres 1.903e-04

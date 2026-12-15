@@ -1,0 +1,17 @@
+Phi* = [-5.79032009518758812e1,-5.79032009518757036e1] target_hi -5.79232009518756854e1 delta 0.02 fault 0.04
+analytic exclusion g11 < 1.197265625: false
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.0000e0  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.0000e0  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.0000e0  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.0000e0  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.0000e0  0s
+level 5: eval 32 closed 0 infeasible 2 local 0 split 30  total 63  open_vol 9.3750e-1  0s
+level 6: eval 60 closed 3 infeasible 3 local 0 split 54  total 123  open_vol 8.4375e-1  0s
+level 7: eval 108 closed 9 infeasible 10 local 0 split 89  total 231  open_vol 6.9531e-1  0s
+level 8: eval 178 closed 36 infeasible 21 local 0 split 121  total 409  open_vol 4.7266e-1  0s
+level 9: eval 242 closed 66 infeasible 40 local 0 split 136  total 651  open_vol 2.6562e-1  0s
+level 10: eval 272 closed 112 infeasible 49 local 0 split 111  total 923  open_vol 1.0840e-1  0s
+level 11: eval 222 closed 124 infeasible 52 local 0 split 46  total 1145  open_vol 2.2461e-2  0s
+level 12: eval 92 closed 48 infeasible 36 local 0 split 8  total 1237  open_vol 1.9531e-3  0s
+level 13: eval 16 closed 10 infeasible 6 local 0 split 0  total 1253  open_vol 0.0000e0  0s
+RESULT complete=true closed=408 infeasible=219 local=0 evaluated=1253 failed=0 open=0 open_vol=0e0 seconds=0.2

@@ -1,0 +1,2 @@
+lines 40000 violations 0  max relative width (point inputs, normal range) 1.73e-14
+PROPERTY TEST exp_fast PASS

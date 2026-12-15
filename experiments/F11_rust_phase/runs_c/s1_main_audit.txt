@@ -1,0 +1,6 @@
+nominal claim audited: Phi >= Phi* + 0
+audited points 860129 (closed boxes 20000, local boxes 3, non-PD skipped 0)
+min Phi - (Phi* + delta) = 5.2529e-09  (local box, point [1.207107130993631, 1.2071070105445265, 0.5000014737334874, 0.4999966797289767, -0.20711036899085652])
+violations (Phi < Phi* + delta - 1e-12): 0
+recorded box lower bound vs sampled Phi: min (Phi - LB) = 1.624265166810801e-09, points with Phi < LB - 1e-9: 0
+KILL C not triggered

@@ -1,0 +1,11 @@
+rep [] max width 8.49e-07
+rep [0] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [1] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [] max width 8.49e-07
+rep [2] max width 8.49e-07
+1267650600228229401496703205371 2^100

@@ -1,0 +1,4 @@
+pi in [PI, next_up(PI)]: True  ln2 split eps = [1.1612e-26 +/- 2.28e-31] in (0, 2e-26): True
+Rust pi() = [3.141592653589793, 3.1415926535897936] contains Arb pi: True ; Rust ln2() series = [0.6931471805599371, 0.6931471805599534] contains: True
+lines 20000  violations 0  max relative width exp 3.45e-11 ln 9.71e-15
+PROPERTY TEST PASS

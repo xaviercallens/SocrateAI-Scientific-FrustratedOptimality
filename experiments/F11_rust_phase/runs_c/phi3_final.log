@@ -1,0 +1,39 @@
+theta_FCC = [1.06294433028600199e0,1.06294433028602819e0] logF used [6.10427276083799e-2,6.1042727608404894e-2] t [2.999999999999999e-4,3.0000000000000003e-4]
+analytic exclusion a < 0.65625: true
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.0000e0  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.0000e0  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.0000e0  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.0000e0  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.0000e0  0s
+level 5: eval 32 closed 0 infeasible 0 local 0 split 32  total 63  open_vol 1.0000e0  0s
+level 6: eval 64 closed 0 infeasible 0 local 0 split 64  total 127  open_vol 1.0000e0  0s
+level 7: eval 128 closed 0 infeasible 33 local 0 split 95  total 255  open_vol 7.4219e-1  0s
+level 8: eval 190 closed 0 infeasible 33 local 0 split 157  total 445  open_vol 6.1328e-1  0s
+level 9: eval 314 closed 0 infeasible 51 local 0 split 263  total 759  open_vol 5.1367e-1  0s
+level 10: eval 526 closed 0 infeasible 117 local 0 split 409  total 1285  open_vol 3.9941e-1  0s
+level 11: eval 818 closed 0 infeasible 113 local 0 split 705  total 2103  open_vol 3.4424e-1  0s
+level 12: eval 1410 closed 10 infeasible 389 local 0 split 1011  total 3513  open_vol 2.4683e-1  1s
+level 13: eval 2022 closed 4 infeasible 228 local 0 split 1790  total 5535  open_vol 2.1851e-1  1s
+level 14: eval 3580 closed 0 infeasible 429 local 0 split 3151  total 9115  open_vol 1.9232e-1  2s
+level 15: eval 6302 closed 0 infeasible 2691 local 0 split 3611  total 15417  open_vol 1.1020e-1  2s
+level 16: eval 7222 closed 73 infeasible 986 local 0 split 6163  total 22639  open_vol 9.4040e-2  4s
+level 17: eval 12326 closed 738 infeasible 3367 local 0 split 8221  total 34965  open_vol 6.2721e-2  6s
+level 18: eval 16442 closed 632 infeasible 1709 local 0 split 14101  total 51407  open_vol 5.3791e-2  8s
+level 19: eval 28202 closed 710 infeasible 3200 local 0 split 24292  total 79609  open_vol 4.6333e-2  13s
+level 20: eval 48584 closed 11274 infeasible 17022 local 0 split 20288  total 128193  open_vol 1.9348e-2  20s
+level 21: eval 40576 closed 5059 infeasible 4312 local 0 split 31205  total 168769  open_vol 1.4880e-2  28s
+level 22: eval 62410 closed 9321 infeasible 20894 local 0 split 32195  total 231179  open_vol 7.6759e-3  38s
+level 23: eval 64390 closed 5494 infeasible 6327 local 0 split 52569  total 295569  open_vol 6.2667e-3  57s
+level 24: eval 105138 closed 6537 infeasible 10616 local 0 split 87985  total 400707  open_vol 5.2443e-3  78s
+level 25: eval 175970 closed 70813 infeasible 56784 local 0 split 48373  total 576677  open_vol 1.4416e-3  103s
+level 26: eval 96746 closed 13684 infeasible 16574 local 0 split 66488  total 673423  open_vol 9.9075e-4  120s
+level 27: eval 132976 closed 21389 infeasible 42825 local 0 split 68762  total 806399  open_vol 5.1232e-4  139s
+level 28: eval 137524 closed 20379 infeasible 15989 local 0 split 101156  total 943923  open_vol 3.7684e-4  164s
+level 29: eval 202312 closed 23104 infeasible 23144 local 0 split 156064  total 1146235  open_vol 2.9069e-4  200s
+level 30: eval 312128 closed 178890 infeasible 101975 local 0 split 31263  total 1458363  open_vol 2.9116e-5  244s
+level 31: eval 62526 closed 17014 infeasible 5774 local 0 split 39738  total 1520889  open_vol 1.8504e-5  256s
+level 32: eval 79476 closed 25232 infeasible 23239 local 0 split 31005  total 1600365  open_vol 7.2189e-6  268s
+level 33: eval 62010 closed 24656 infeasible 8047 local 0 split 29307  total 1662375  open_vol 3.4118e-6  279s
+level 34: eval 58614 closed 20511 infeasible 6561 local 0 split 31542  total 1720989  open_vol 1.8360e-6  289s
+level 35: eval 63084 closed 39591 infeasible 23493 local 0 split 0  total 1784073  open_vol 0.0000e0  298s
+RESULT complete=true closed=495115 infeasible=396922 evaluated=1784073 failed=0 open=0 open_vol=0e0 seconds=297.6
