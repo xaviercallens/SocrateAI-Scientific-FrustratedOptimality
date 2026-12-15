@@ -55,6 +55,6 @@ Prediction: D_N = 0 for E8 (Eisenstein), D_N > 0 for every Niemeier lattice with
 Kill: D_N > 1e-12 for E8, or D_N = 0 for a Niemeier lattice.
 
 ## Out of scope here
-The physics bridge with the note's other dual-scale model (root counts 766/924), the compression coefficient
+The physics bridge with the note's other dual-scale model, the compression coefficient
 outside the Niemeier test, the pruning and trajectory toys. These belong to other projects and are not in this
 public repository.
