@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce dépôt, citez-le ainsi. Travail en cours, non relu par des pairs."
-title: "Kal-Vénus : zéros certifiés de la zêta d'Epstein du réseau de Leech au-delà de l'abscisse de convergence absolue"
-version: 0.1.0
-date-released: 2026-12-14
+title: "Frustrated optimality: a neuro-symbolic research programme"
+version: 3.3.0
+date-released: 2026-12-15
 license: MIT
 repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality"
 authors:

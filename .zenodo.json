@@ -1,7 +1,7 @@
 {
-  "title": "Kal-Vénus: certified zeros of the Leech lattice Epstein zeta function beyond the abscissa of absolute convergence",
+  "title": "Frustrated optimality: a neuro-symbolic research programme (dual-scale frustration, certified Leech zeta zeros, frustopt solver, Lean 4)",
   "upload_type": "software",
-  "description": "<p>Research notebook, work in progress, <b>not peer reviewed</b>. For the Epstein zeta function of the Leech lattice, 51 zeros with 0 &lt; Im s &le; 1000 and Re s &gt; 12 (centres of the certified squares between 12.0027 and 12.6964) are certified by ball arithmetic (Arb via python-flint) and the argument principle on a grid (no exhaustivity claim), and a dominance argument certifies that there is no zero with Re s &ge; 13.412, so the supremum of the real parts lies in (12.686, 13.412). A Rust f64 scan reproduces the Python zeros. Lean 4 (Mathlib): two conditional statements, D5 and D6, are kernel-checked with axioms [propext, Classical.choice, Quot.sound], taking RH/GRH as hypotheses (the status of recent RH claims is disputed); three other statements still contain <code>sorry</code>. Exploratory heuristic (Tier C, proves nothing): a Kronecker-torus estimate places the transition between 12.9 and 13.0. The novelty of the results is not confirmed (zbMATH/MathSciNet check pending). Prepared with Claude (Anthropic); independent verification of the certificates by another person or model has not been done.</p>",
+  "description": "<p>Research programme, work in progress, <b>not peer reviewed</b>. Paper (English and French) and all code, certificates and logs. Two indices: scale frustration Phi (no universal optimum) and arithmetic frustration phi (Epstein zeta zeros beyond the abscissa). Main verified items: dual-scale framework with an obstruction theorem; certified sup Re rho of the Leech zeta function to width 4e-31; zeros beyond the abscissa for every even unimodular lattice of rank at least 24; certified phi for all Niemeier lattices; a computer-assisted lower bound Phi_3 &gt; 3e-4; a completely monotone two-scale potential whose lattice ground state is neither FCC nor BCC; Lean 4 formalisation of the periodic uniqueness route for the hexagonal lattice with explicit hypotheses; the Rust solver frustopt. Every claim carries an explicit status (Lean, Arb-certified, cited, human proof, floating point); novelty is not established.</p>",
   "creators": [
     {
       "name": "Callens, Xavier",
@@ -10,11 +10,16 @@
   ],
   "license": "MIT",
   "keywords": [
+    "frustrated optimality",
+    "universal optimality",
     "Epstein zeta function",
     "Leech lattice",
+    "Niemeier lattices",
+    "dual-scale",
     "certified numerics",
     "ball arithmetic",
-    "universal optimality"
+    "Lean 4",
+    "Rust"
   ],
   "access_right": "open",
   "language": "eng",

@@ -60,3 +60,14 @@ Caveat: float arithmetic only picks vectors/lambda/splits; vector pool |z_i|<=4 
 
 ## Re-run with the fixed certifier (2026-12-14)
 After the verifier findings F1/F2 (VERIFY_cert2.md) were fixed in cert2.py, the LOCAL statement F_S >= 6.84e-4 on the box mcc +-0.0234 was re-run: complete, 46 371 boxes, 23 186 closed, 0 failed (runs/fix_local_6.84e-4.*), identical to the earlier run. Controls re-run: planted fault closes (2 527 boxes), tight negative t = 6.9e-4 stays open. Global status unchanged: no global t certified (run at t = 3e-4 in progress).
+
+## GLOBAL CERTIFICATE (2026-12-15): Phi_3 > 3e-4  [Tier B, computer-assisted; domain lemmas Tier L]
+Statement. For every 3D lattice L of covolume one, max(log theta_L(beta), log theta_{L*}(beta)) - log theta_FCC(beta) > 3/10^4
+at beta = 1.327152 (exact double). Since m_beta <= theta_FCC(beta) and theta_L(1/beta) = beta^{3/2} theta_{L*}(beta),
+Phi_3 > 3e-4 for every scale window containing beta and 1/beta (in particular [1/8, 8] and (0, inf)).
+Run: runs/h5_global_t3e-4_exact.{json,log,_out.json}; cert2.py sha256 df5d4de4918ca93db281423101c39be0abda9784e38268d87a6be15be716cb0a
+(stored in the output, equal to the committed file); threshold exact rational 3/10000; complete cover 2^35/2^35,
+1 950 815 boxes (546 059 closed, 429 349 outside the reduced domain), 0 failed, 4 613 s on 2 cores.
+Verification: VERIFY_global_math.md and VERIFY_global_code.md (both accept_with_notes) on the identical-count run of row 22;
+their notes G1-G3 were fixed before this run. Cited, not machine-checked: Minkowski reduction in dimension 3 and
+Minkowski's second theorem (DOMAIN.md). Not claimed: where Phi_3 is attained (m.c.c. value 6.845e-4 is Tier X).

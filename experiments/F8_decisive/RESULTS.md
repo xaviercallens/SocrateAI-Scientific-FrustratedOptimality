@@ -16,3 +16,9 @@ Open items from verifiers: theorem numbers of several cited results unchecked (A
 - A3: radius list fixed; bracket [...103128143, ...103128569], width 4.26e-31; real negative controls added; NOT independently re-verified.
 - A4: Poisson2Mix.lean (R3m, Gaussian-mixture Poisson on rank-2 lattice cosets), re-compiled by me: 0 sorry, standard axioms only. R4 still open (see A4_lean/A4_LOG.md round 2 for gaps).
 - A2: not retried.
+
+## Update 2026-12-15: A2 REACHED
+Phi_3 > 3e-4, computer-assisted global certificate (Arb branch and bound, cert2.py sha256 df5d4de4..., complete cover of the
+Minkowski-reduced domain, exact threshold 3/10^4), checked by two independent verifiers (VERIFY_global_math.md,
+VERIFY_global_code.md) whose notes were fixed before the final run. Domain lemmas cited (Tier L). Details:
+A2_phi3/CERTIFICATE.md, section GLOBAL CERTIFICATE. F10 S1 (m.c.c. as global ground state of f_16): not proved, see experiments/F10_S1.
