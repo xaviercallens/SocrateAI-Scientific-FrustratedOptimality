@@ -58,7 +58,9 @@ Status.
 - Proved for a >= 24 (F12-H4, [C]+[B]+[B*]; VERIFIED accept_with_notes. Notes: the far zone uses float64 intervals in Rust with no unit test, and only 1.9% of its leaves were re-checked in Arb).
 - Proved at the single point a = 16 (F11-C, [B], verified).
 - Below a_c the statement is false: FCC and BCC win there (F9-H2 Theorem B, [B]).
-- Open: (a_c, 24), apart from a = 16.
+- UPDATE 2026-12-15 (F13-T1, VERIFIED accept_with_notes): proved for every a >= 10.79296875 [C+B+B*]; the a-interval
+  certificates are float64 intervals in Rust, Arb-audited on samples only.
+- Open: only the window (a_c, 10.79296875), width 0.048.
 Proof strategy. Close the window (a_c + eps, 24) with the F11 Rust certifier, with the scale a as a sixth interval
 variable (the energy is monotone in each Gaussian scale term, which gives easy enclosures in a). Near a_c the gap
 vanishes, so the realistic target is [a_c + 0.05, 24], together with a separate local argument at a_c. A full proof
@@ -92,6 +94,11 @@ This would unify the obstruction theorem of the paper (Theorem obstruction, Coro
 link conjecture conj:mcc (mcc is the minimax lattice of Phi_3) to C1.
 Status. Open. First test (cheap): a max-min search in d = 4 and d = 5 with the Rust multistart, then comparison
 with the isodual and dual-extreme lattices of Conway-Sloane and Berge-Martinet.
+UPDATE 2026-12-15 (F13-T2, VERIFIED accept_with_notes): d = 4: M_4 = D4, unique [C+L, Korkine-Zolotarev cited].
+d = 5: max min(N, N*) >= 7/5 > 4^{1/5}, so D5 and D5* are excluded exactly [B+C]; Bavard's isodual Lambda_5 (7/5) is a
+certified strict local maximum; global maximality [X] only; known bound gives max <= sqrt2 (Berge-Martinet constant,
+secondary source only). Physics: lattice ground state at a = 40 and 80 is D4 / Lambda_5 [X]. The d = 5 prediction
+(neither the densest lattice nor its dual) holds.
 
 ### C7. The minimax lattice of Phi_3 is the max-min lattice
 Statement. The lattice that realises Phi_3 (inf over L of the sup over scales of the relative loss) is mcc, the same
