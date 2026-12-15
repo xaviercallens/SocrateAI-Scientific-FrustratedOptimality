@@ -22,3 +22,18 @@ level 18: eval 17192 closed 672 infeasible 1841 split 14679  total 53071  open_v
 level 19: eval 29358 closed 687 infeasible 3385 split 25286  total 82429  open_vol 4.823e-02  266s
 level 20: eval 50572 closed 10949 infeasible 17538 split 22085  total 133001  open_vol 2.106e-02  417s
 level 21: eval 44170 closed 5612 infeasible 4760 split 33798  total 177171  open_vol 1.612e-02  593s
+level 22: eval 67596 closed 10996 infeasible 21965 split 34635  total 244767  open_vol 8.258e-03  748s
+level 23: eval 69270 closed 6137 infeasible 6805 split 56328  total 314037  open_vol 6.715e-03  936s
+level 24: eval 112656 closed 6807 infeasible 11358 split 94491  total 426693  open_vol 5.632e-03  1239s
+level 25: eval 188982 closed 75626 infeasible 59812 split 53544  total 615675  open_vol 1.596e-03  1635s
+level 26: eval 107088 closed 16423 infeasible 18019 split 72646  total 722763  open_vol 1.083e-03  1903s
+level 27: eval 145292 closed 25377 infeasible 46075 split 73840  total 868055  open_vol 5.502e-04  2208s
+level 28: eval 147680 closed 21790 infeasible 17003 split 108887  total 1015735  open_vol 4.056e-04  2601s
+level 29: eval 217774 closed 24219 infeasible 24712 split 168843  total 1233509  open_vol 3.145e-04  3178s
+level 30: eval 337686 closed 193074 infeasible 109212 split 35400  total 1571195  open_vol 3.297e-05  3879s
+level 31: eval 70800 closed 19316 infeasible 6597 split 44887  total 1641995  open_vol 2.090e-05  4072s
+level 32: eval 89774 closed 28390 infeasible 26009 split 35375  total 1731769  open_vol 8.236e-06  4269s
+level 33: eval 70750 closed 27091 infeasible 9048 split 34611  total 1802519  open_vol 4.029e-06  4455s
+level 34: eval 69222 closed 22043 infeasible 7642 split 39537  total 1871741  open_vol 2.301e-06  4640s
+level 35: eval 79074 closed 50180 infeasible 28894 split 0  total 1950815  open_vol 0.000e+00  4797s
+RESULT complete=True closed=546059 infeasible=429349 evaluated=1950815 failed=0 seconds=4797.0
