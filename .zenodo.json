@@ -23,5 +23,7 @@
   ],
   "access_right": "open",
   "language": "eng",
-  "notes": "Status of every claim is listed in README.md and in the paper (Section 1). Corrections welcome via GitHub issues."
+  "notes": "Status of every claim is listed in README.md and in the paper (Section 1). Corrections welcome via GitHub issues.",
+  "version": "3.4.0",
+  "publication_date": "2026-12-15"
 }

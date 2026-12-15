@@ -1,0 +1,2 @@
+FAIL at (1.4921875, 1.5, 1.4921875, 1.5)
+{"Xmax": "3/2", "tau1": "5/4", "eta": "1/20", "wboxes": 0, "skipped": 0, "direction_boxes": 0, "max_dir_per_wbox": 0, "time_s": 0.1, "status": "FAILED"}

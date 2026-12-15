@@ -1,0 +1,1 @@
+{"Xmax": "3/2", "tau1": "5/4", "eta": "1/20", "wboxes": 42, "skipped": 17, "direction_boxes": 15060, "max_dir_per_wbox": 720, "time_s": 40.0, "status": "CERTIFIED"}

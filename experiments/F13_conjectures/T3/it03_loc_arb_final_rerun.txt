@@ -1,0 +1,10 @@
+level 0 leaves so far 0 t 0s
+level 5 leaves so far 10 t 0s
+level 10 leaves so far 98 t 0s
+level 15 leaves so far 870 t 0s
+level 20 leaves so far 4214 t 2s
+level 25 leaves so far 15490 t 9s
+level 30 leaves so far 42043 t 31s
+level 35 leaves so far 96976 t 79s
+level 40 leaves so far 132126 t 109s
+{"eta": "1/20", "Xmax": "3/2", "tau1": "5/4", "levels": 43, "leaves": 135920, "hint_ok": 135920, "hint_failed_other_ok": 0, "repaired_by_split": 0, "extra_leaves": 0, "failed": 0, "tests_used": {"1": 11188, "2": 8974, "3": 21407, "4": 2218, "10": 3872, "11": 3031, "12": 7017, "14": 24088, "100": 33877, "103": 3930, "118": 4611, "119": 5102, "123": 6605}, "time_s": 112.8, "status": "CERTIFIED"}

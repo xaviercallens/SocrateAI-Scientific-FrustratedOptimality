@@ -13,3 +13,15 @@ les spécificités de Claude Code.
 - Commits petits, un échelon par commit, message `E<id>: <énoncé> — <tier>`.
 - Quand tu es producteur d'une preuve, termine par une demande de vérification
   explicite (autre agent ou Xav). Ne marque jamais toi-même un tier A ou B.
+
+## Point d'entrée pour une nouvelle session
+- Chemin : `~/xdev/SocrateAI-Scientific-FrustratedOptimality` (lien vers
+  `/home/xavkal/SocrateAI-Scientific-FrustratedOptimality`). Branche `main`, dépôt public.
+- Lis dans l'ordre : `experiments/STRUCTURING_HYPOTHESIS.md` (conjectures C1-C8 et leurs statuts),
+  puis le dernier dossier `experiments/F<n>_*` (PREREG, LOG, RESULT, VERIFY).
+- Papier : `paper/frustrated_optimization_programme.tex` (EN) et `optimisation_frustree_programme_fr.tex`
+  (FR), compilés avec `latexmk -xelatex`. N'y mets que des résultats acceptés par un vérificateur.
+- Solveur Rust : `rust/frustopt` (`cargo test`). Arb : python-flint.
+- Calculs : `taskset -c 2,3` ; runs > 30 min détachés avec checkpoint ; gros fichiers (`*.npy`, `*.bin`,
+  `scratch/`) ignorés par git.
+- Le DOI Zenodo n'est publié que sur décision explicite de Xav.

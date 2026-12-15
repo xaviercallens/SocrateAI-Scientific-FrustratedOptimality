@@ -1,0 +1,1 @@
+300 points x 8 functions x 3 partials: 0 finite differences outside the Arb enclosure (+-1e-5); worst excess 2.31e-10

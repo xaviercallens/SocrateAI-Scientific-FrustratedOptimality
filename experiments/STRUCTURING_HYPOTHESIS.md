@@ -43,6 +43,9 @@ Statement. The lattices that are Pareto-optimal for the pair (N(L), N(L*)) are e
 between 1 (BCC) and sqrt2 (FCC).
 Status. Open. Evidence [X]: 0 counterexamples among 1.2e6 random lattices plus local ascents, at 19 trade-off
 values (F12-H1, section 4). A partial certification exists [B].
+UPDATE 2026-12-15: PROVED [B+C, Gauss Tier L] by F13-T3, verified accept_with_notes (F13_conjectures/T3/RESULT.md,
+VERIFY.md). Notes: local lemma differs from the prereg (U-lemma + Lemma W); localisation independently re-proved on a
+4% sample only; not formalised.
 Proof strategy. In a Minkowski-reduced basis, N(L) = g11 and N(L*) is a minimum of finitely many quadratic forms of
 the adjugate matrix. C2 is therefore a piecewise-polynomial problem. Reuse the H1 branch and bound with the
 weighted objective min(N, N* - s), one value of s at a time, then make it uniform in s by treating s as an interval
