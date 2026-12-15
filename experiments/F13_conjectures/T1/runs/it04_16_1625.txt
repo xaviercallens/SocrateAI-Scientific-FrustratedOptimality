@@ -1,0 +1,80 @@
+rep p*~[1.2071067811865475, 1.207106781186547, 0.20710678118654738, 0.5000000000000002, -0.4999999999999998] half-widths [5.781650543212891e-6, 9.417533874511719e-6, 1.1801719665527344e-5, 1.1801719665527344e-5, 2.7179718017578125e-5] interior true Hess PD for all a: Some(12.227772861069992)
+rep p*~[1.2071067811865475, 1.2071067811865475, 0.5000000000000002, 0.20710678118654738, -0.4999999999999999] half-widths [5.781650543212891e-6, 9.417533874511719e-6, 1.1801719665527344e-5, 1.1801719665527344e-5, 2.7179718017578125e-5] interior true Hess PD for all a: Some(6.664919799083177)
+rep p*~[1.2071067811865475, 1.2071067811865475, 0.5000000000000002, 0.5000000000000002, -0.20710678118654763] half-widths [5.781650543212891e-6, 9.417533874511719e-6, 1.1801719665527344e-5, 1.1801719665527344e-5, 2.7179718017578125e-5] interior true Hess PD for all a: Some(6.521744992631468)
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.0000e0  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.0000e0  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.0000e0  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.0000e0  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.0000e0  0s
+level 5: eval 32 closed 0 infeasible 3 local 0 split 29  total 63  open_vol 9.0625e-1  0s
+level 6: eval 58 closed 0 infeasible 6 local 0 split 52  total 121  open_vol 8.1250e-1  0s
+level 7: eval 104 closed 0 infeasible 11 local 0 split 93  total 225  open_vol 7.2656e-1  0s
+level 8: eval 186 closed 0 infeasible 29 local 0 split 157  total 411  open_vol 6.1328e-1  0s
+level 9: eval 314 closed 1 infeasible 47 local 0 split 266  total 725  open_vol 5.1953e-1  0s
+level 10: eval 532 closed 8 infeasible 76 local 0 split 448  total 1257  open_vol 4.3750e-1  0s
+level 11: eval 896 closed 21 infeasible 168 local 0 split 707  total 2153  open_vol 3.4521e-1  1s
+level 12: eval 1414 closed 46 infeasible 300 local 0 split 1068  total 3567  open_vol 2.6074e-1  1s
+level 13: eval 2136 closed 205 infeasible 450 local 0 split 1481  total 5703  open_vol 1.8079e-1  2s
+level 14: eval 2962 closed 390 infeasible 685 local 0 split 1887  total 8665  open_vol 1.1517e-1  2s
+level 15: eval 3774 closed 629 infeasible 906 local 0 split 2239  total 12439  open_vol 6.8329e-2  4s
+level 16: eval 4478 closed 858 infeasible 1056 local 0 split 2564  total 16917  open_vol 3.9124e-2  5s
+level 17: eval 5128 closed 1116 infeasible 1235 local 0 split 2777  total 22045  open_vol 2.1187e-2  6s
+level 18: eval 5554 closed 1249 infeasible 1114 local 0 split 3191  total 27599  open_vol 1.2173e-2  8s
+level 19: eval 6382 closed 1401 infeasible 1703 local 0 split 3278  total 33981  open_vol 6.2523e-3  9s
+level 20: eval 6556 closed 1478 infeasible 1484 local 0 split 3594  total 40537  open_vol 3.4275e-3  11s
+level 21: eval 7188 closed 1679 infeasible 1566 local 0 split 3943  total 47725  open_vol 1.8802e-3  13s
+level 22: eval 7886 closed 2003 infeasible 2004 local 0 split 3879  total 55611  open_vol 9.2483e-4  15s
+level 23: eval 7758 closed 1865 infeasible 1451 local 0 split 4442  total 63369  open_vol 5.2953e-4  17s
+level 24: eval 8884 closed 2165 infeasible 1557 local 0 split 5162  total 72253  open_vol 3.0768e-4  20s
+level 25: eval 10324 closed 2464 infeasible 2126 local 0 split 5734  total 82577  open_vol 1.7089e-4  23s
+level 26: eval 11468 closed 2976 infeasible 1991 local 0 split 6501  total 94045  open_vol 9.6872e-5  26s
+level 27: eval 13002 closed 3677 infeasible 2312 local 0 split 7013  total 107047  open_vol 5.2251e-5  29s
+level 28: eval 14026 closed 4216 infeasible 2456 local 0 split 7354  total 121073  open_vol 2.7396e-5  34s
+level 29: eval 14708 closed 4589 infeasible 2916 local 0 split 7203  total 135781  open_vol 1.3417e-5  38s
+level 30: eval 14406 closed 4470 infeasible 3130 local 0 split 6806  total 150187  open_vol 6.3386e-6  42s
+level 31: eval 13612 closed 4203 infeasible 2444 local 0 split 6965  total 163799  open_vol 3.2433e-6  45s
+level 32: eval 13930 closed 4480 infeasible 2546 local 0 split 6904  total 177729  open_vol 1.6075e-6  49s
+level 33: eval 13808 closed 4760 infeasible 2637 local 0 split 6411  total 191537  open_vol 7.4634e-7  53s
+level 34: eval 12822 closed 3770 infeasible 3043 local 0 split 6009  total 204359  open_vol 3.4977e-7  57s
+level 35: eval 12018 closed 3592 infeasible 2483 local 0 split 5943  total 216377  open_vol 1.7296e-7  61s
+level 36: eval 11886 closed 3677 infeasible 2271 local 0 split 5938  total 228263  open_vol 8.6409e-8  65s
+level 37: eval 11876 closed 3631 infeasible 2320 local 0 split 5925  total 240139  open_vol 4.3110e-8  69s
+level 38: eval 11850 closed 3622 infeasible 2489 local 0 split 5739  total 251989  open_vol 2.0878e-8  73s
+level 39: eval 11478 closed 3487 infeasible 2482 local 0 split 5509  total 263467  open_vol 1.0021e-8  77s
+level 40: eval 11018 closed 3276 infeasible 2153 local 0 split 5589  total 274485  open_vol 5.0832e-9  81s
+level 41: eval 11178 closed 3359 infeasible 2097 local 0 split 5722  total 285663  open_vol 2.6021e-9  84s
+level 42: eval 11444 closed 3596 infeasible 2145 local 0 split 5703  total 297107  open_vol 1.2967e-9  88s
+level 43: eval 11406 closed 3480 infeasible 2357 local 0 split 5569  total 308513  open_vol 6.3312e-10  91s
+level 44: eval 11138 closed 3388 infeasible 2257 local 0 split 5493  total 319651  open_vol 3.1224e-10  93s
+level 45: eval 10986 closed 3449 infeasible 2103 local 0 split 5434  total 330637  open_vol 1.5444e-10  96s
+level 46: eval 10868 closed 3462 infeasible 1950 local 0 split 5456  total 341505  open_vol 7.7534e-11  99s
+level 47: eval 10912 closed 3372 infeasible 1978 local 0 split 5562  total 352417  open_vol 3.9520e-11  101s
+level 48: eval 11124 closed 3260 infeasible 2331 local 0 split 5533  total 363541  open_vol 1.9657e-11  103s
+level 49: eval 11066 closed 3337 infeasible 2154 local 0 split 5575  total 374607  open_vol 9.9032e-12  106s
+level 50: eval 11150 closed 3404 infeasible 2078 local 0 split 5668  total 385757  open_vol 5.0342e-12  108s
+level 51: eval 11336 closed 3678 infeasible 1951 local 0 split 5707  total 397093  open_vol 2.5344e-12  110s
+level 52: eval 11414 closed 3627 infeasible 2170 local 0 split 5617  total 408507  open_vol 1.2472e-12  113s
+level 53: eval 11234 closed 3445 infeasible 2340 local 0 split 5449  total 419741  open_vol 6.0496e-13  115s
+level 54: eval 10898 closed 3359 infeasible 2157 local 0 split 5382  total 430639  open_vol 2.9876e-13  116s
+level 55: eval 10764 closed 3301 infeasible 1892 local 0 split 5571  total 441403  open_vol 1.5465e-13  119s
+level 56: eval 11142 closed 3502 infeasible 1925 local 0 split 5715  total 452545  open_vol 7.9381e-14  121s
+level 57: eval 11430 closed 3504 infeasible 2219 local 0 split 5707  total 463975  open_vol 3.9635e-14  123s
+level 58: eval 11414 closed 3474 infeasible 2414 local 0 split 5526  total 475389  open_vol 1.9207e-14  125s
+level 59: eval 11052 closed 3341 infeasible 2293 local 0 split 5418  total 486441  open_vol 9.4369e-15  127s
+level 60: eval 10836 closed 3378 infeasible 1975 local 0 split 5483  total 497277  open_vol 4.7740e-15  129s
+level 61: eval 10966 closed 3449 infeasible 2023 local 0 split 5494  total 508243  open_vol 2.4425e-15  131s
+level 62: eval 10988 closed 3347 infeasible 2149 local 0 split 5492  total 519231  open_vol 1.2212e-15  133s
+level 63: eval 10984 closed 3323 infeasible 2227 local 0 split 5434  total 530215  open_vol 6.6613e-16  136s
+level 64: eval 10868 closed 3325 infeasible 2107 local 0 split 5436  total 541083  open_vol 3.3307e-16  138s
+level 65: eval 10872 closed 3532 infeasible 1938 local 0 split 5402  total 551955  open_vol 2.2204e-16  140s
+level 66: eval 10804 closed 3444 infeasible 1867 local 0 split 5493  total 562759  open_vol 1.1102e-16  142s
+level 67: eval 10986 closed 3501 infeasible 1956 local 0 split 5529  total 573745  open_vol 1.1102e-16  144s
+level 68: eval 11058 closed 3307 infeasible 2180 local 0 split 5571  total 584803  open_vol 1.1102e-16  146s
+level 69: eval 11142 closed 3341 infeasible 2137 local 0 split 5664  total 595945  open_vol 1.1102e-16  148s
+level 70: eval 11328 closed 3437 infeasible 2043 local 0 split 5848  total 607273  open_vol 1.1102e-16  150s
+STOP: cap reached; open boxes 11696
+{"alo": 16, "ahi": 16.25, "complete": false, "shift": 0, "k": 16, "g11lo": 1.1640625, "root": [[1.1640625, 1.1640625, 0.0, 0.0, -0.890625],[1.54296875, 1.78125, 0.7734375, 0.7734375, 0.890625]], "phistar_lo_hi": -5.79032009518757e1, "phistar_hi_hi": -5.8851262661632354e1, "local_min_mu": 6.521744992631468e0, "closed": 178726, "infeasible": 119063, "local": 0, "evaluated": 607273, "failed": 0, "open": 11696, "open_vol": 0e0, "covered": "1180591620717411297576/2^70", "seconds": 150.4}
+
+real	2m30.929s
+user	2m39.583s
+sys	0m0.061s

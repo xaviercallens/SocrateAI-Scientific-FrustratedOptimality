@@ -1,0 +1,1 @@
+a0=10.79296875 Ztau=0.4 Zperp=1.0 xi=0.04: leaves=4984 (centre 99, tangent 4885, zeroth 0), open=0, time 1s

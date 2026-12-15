@@ -1,0 +1,11 @@
+D4: det = 4, min = 2 (kissing 24); dual: det = 1/4, min = 1 (kissing 24)
+D4 ~ 2 D4*: isometry found: True [[-1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, -1], [0, 1, -1, -1]] det U = 1
+|Aut(D4)| = 1152
+normalised: N(D4) = 2/4^(1/4) = sqrt2 ; N(D4*) = 1/(1/4)^(1/4) = sqrt2 (exact, from the mins above)
+Bavard Lambda_5: det = 1, min = 7/5 (kissing 20); dual: det = 1, min = 7/5 (kissing 20)
+Lambda_5 isodual (U with U L5^{-1} U^T = L5): True [[-1, -1, 0, 0, -1], [-1, 0, -1, 0, -1], [0, -1, -1, 0, -1], [0, 0, 0, 1, 0], [-1, -1, -1, 0, -2]]
+|Aut(Lambda_5)| = 240
+D5: det = 4, min = 2 (kissing 40); dual: det = 1/4, min = 1 (kissing 10)
+normalised D5: N = 2/4^(1/5), N* = 1/(1/4)^(1/5) = 4^(1/5); min(N,N*) = 4^(1/5)
+7/5 > 4^(1/5) <=> (7/5)^5 > 4: 16807/3125 > 4 : True
+(7/5)^5 < 8 (below gamma_5): True

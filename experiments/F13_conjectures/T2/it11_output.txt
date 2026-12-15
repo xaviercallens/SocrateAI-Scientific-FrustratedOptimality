@@ -1,0 +1,16 @@
+d=4 a= 40 it05_phys_d4_a40: 34 starts; best start 0 (seed:seeds_d4.npy) F_a=1.3834075235437; F_a(D4 exact Gram)=1.3834075235437; F_best - F_M = -2.22e-16
+   shells L [1.414214, 2.828427, 4.242641, 5.656854, 7.071068, 8.485281] [np.int64(24), np.int64(24), np.int64(96), np.int64(24), np.int64(144), np.int64(96)] | L* [1.414214, 2.828427, 4.242641, 5.656854, 7.071068, 8.485281] [np.int64(24), np.int64(24), np.int64(96), np.int64(24), np.int64(144), np.int64(96)]
+   counts match D4: True; max rel shell-norm deviation 1.08e-12; maxmin deficit 1.53e-12; #starts within 1e-10 of best F: 31
+   top distinct F_a values: [np.float64(1.383407524), np.float64(1.177955635), np.float64(0.066046381)]
+d=4 a= 80 it05_phys_d4_a80: 34 starts; best start 0 (seed:seeds_d4.npy) F_a=1.3988105429584; F_a(D4 exact Gram)=1.3988105429584; F_best - F_M = +4.44e-16
+   shells L [1.414214, 2.828427, 4.242641, 5.656854, 7.071068, 8.485281] [np.int64(24), np.int64(24), np.int64(96), np.int64(24), np.int64(144), np.int64(96)] | L* [1.414214, 2.828427, 4.242641, 5.656854, 7.071068, 8.485281] [np.int64(24), np.int64(24), np.int64(96), np.int64(24), np.int64(144), np.int64(96)]
+   counts match D4: True; max rel shell-norm deviation 4.92e-10; maxmin deficit 6.96e-10; #starts within 1e-10 of best F: 32
+   top distinct F_a values: [np.float64(1.398810543), np.float64(1.18711733)]
+d=5 a= 40 it06_phys_d5_a40: 32 starts; best start 0 (seed:seeds_d5.npy) F_a=1.3706448300203; F_a(Lambda5 exact Gram)=1.3706448300203; F_best - F_M = -2.22e-16
+   shells L [1.4, 1.6, 2.0, 2.6, 3.4, 3.6] [np.int64(20), np.int64(10), np.int64(20), np.int64(10), np.int64(50), np.int64(60)] | L* [1.4, 1.6, 2.0, 2.6, 3.4, 3.6] [np.int64(20), np.int64(10), np.int64(20), np.int64(10), np.int64(50), np.int64(60)]
+   counts match Lambda5: True; max rel shell-norm deviation 4.60e-09; maxmin deficit 2.72e-09; #starts within 1e-10 of best F: 19
+   top distinct F_a values: [np.float64(1.37064483), np.float64(1.362636178), np.float64(1.340046695), np.float64(1.301184521), np.float64(1.284499399)]
+d=5 a= 80 it06_phys_d5_a80: 32 starts; best start 0 (seed:seeds_d5.npy) F_a=1.3853224150102; F_a(Lambda5 exact Gram)=1.3853224150102; F_best - F_M = +2.22e-16
+   shells L [1.4, 1.6, 2.0, 2.6, 3.4, 3.6] [np.int64(20), np.int64(10), np.int64(20), np.int64(10), np.int64(50), np.int64(60)] | L* [1.4, 1.6, 2.0, 2.6, 3.4, 3.6] [np.int64(20), np.int64(10), np.int64(20), np.int64(10), np.int64(50), np.int64(60)]
+   counts match Lambda5: True; max rel shell-norm deviation 2.46e-09; maxmin deficit 1.43e-09; #starts within 1e-10 of best F: 16
+   top distinct F_a values: [np.float64(1.385322415), np.float64(1.385322132), np.float64(1.375982378), np.float64(1.353571527), np.float64(1.353571506)]

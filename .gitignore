@@ -14,3 +14,5 @@ experiments/F12_tropical/H4/*.npz
 experiments/F12_tropical/H4/far_*_sample.txt
 experiments/F12_tropical/H4/rust/target/
 experiments/F13_conjectures/*/scratch/
+experiments/F13_conjectures/T2/lit/
+__pycache__/

@@ -1,0 +1,1 @@
+end-points at 7/5: 456; exactly isometric to Lambda_5: 456; failures: []

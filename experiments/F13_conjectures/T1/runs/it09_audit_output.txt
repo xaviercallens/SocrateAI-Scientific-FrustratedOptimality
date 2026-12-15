@@ -1,0 +1,14 @@
+audit ../runs/it09_lo.json: A = [10.79296875, 11.79296875], claim Phi >= Phi* + 0.0: 3000 boxes, 12000 points, violations 0, smallest margin 1.430e-03
+audit ../runs/it09_hi.json: A = [19.25, 23.25], claim Phi >= Phi* + 0.0: 1000 boxes, 4000 points, violations 0, smallest margin 9.065e-02
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F13_conjectures/T1/audit/audit_t1.py", line 60, in <module>
+    import numpy as np, scipy.linalg as sl
+ModuleNotFoundError: No module named 'numpy'
+planted claim +1 on the audit side:
+VIOLATION of the claim at p = [1.181884765625, 1.251556396484375, 0.5196533203125, 0.4471435546875, -0.2386474609375] a = 10.79296875 margin -0.6446508244417553
+VIOLATION of the claim at p = [1.177792454081399, 1.250374090533487, 0.5304584808448447, 0.4458361782350419, -0.25224856153218167] a = 11.79296875 margin -0.5050204853516195
+VIOLATION of the claim at p = [1.2005615234375, 1.19549560546875, 0.425994873046875, 0.3308258056640625, -0.4509735107421875] a = 10.79296875 margin -0.9407515209651532
+VIOLATION of the claim at p = [1.2024342571004154, 1.1962328079481763, 0.4232836081731537, 0.33094293169392414, -0.45268621848530954] a = 11.79296875 margin -0.9097131975290685
+VIOLATION of the claim at p = [1.1756591796875, 1.19549560546875, 0.353485107421875, 0.365570068359375, -0.438690185546875] a = 10.79296875 margin -0.7601465087973747
+audit ../runs/it09_lo.json: A = [10.79296875, 11.79296875], claim Phi >= Phi* + 1.0: 200 boxes, 400 points, violations 372, smallest margin -9.984e-01
+near-zone audit a0=10.79296875 Zt=0.4 Zp=1.0: 3000 points, not confirmed: 0 (of which |z|_inf < 1e-3: 0), smallest margin 1.573e-13 at z, a = ([-0.0, -0.0, 0.0, -0.0, 0.0], 21.08672235003609)

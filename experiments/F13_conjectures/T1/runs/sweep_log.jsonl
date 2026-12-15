@@ -1,0 +1,27 @@
+{"alo": 16, "ahi": 16.25, "complete": true, "shift": 0, "k": 10, "g11lo": 1.1640625, "root": [[1.1640625, 1.1640625, 0.0, 0.0, -0.890625],[1.54296875, 1.78125, 0.7734375, 0.7734375, 0.890625]], "phistar_lo_hi": -5.79032009518757e1, "phistar_hi_hi": -5.8851262661632354e1, "local_min_mu": NaN, "closed": 54748, "infeasible": 42236, "local": 4661, "evaluated": 203289, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "549755813888/2^39", "seconds": 85.3}
+{"alo": 16.25, "ahi": 17.25, "complete": true, "shift": 0, "k": 10, "g11lo": 1.1640625, "root": [[1.1640625, 1.1640625, 0.0, 0.0, -0.890625],[1.54296875, 1.78125, 0.7734375, 0.7734375, 0.890625]], "phistar_lo_hi": -5.8851262661632354e1, "phistar_hi_hi": -6.264350657917035e1, "local_min_mu": NaN, "closed": 55755, "infeasible": 43111, "local": 4846, "evaluated": 207423, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "549755813888/2^39", "seconds": 98.3}
+{"alo": 17.25, "ahi": 19.25, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 18.25, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.75, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.5, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.375, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.3125, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.28125, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.265625, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.2578125, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 17.25390625, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 11.79296875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 11.29296875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 11.04296875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.91796875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.85546875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.82421875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.80859375, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.80078125, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 10.79296875, "ahi": 10.796875, "complete": false, "reason": "local test failed", "k": 10}
+{"alo": 17.25, "ahi": 19.25, "complete": true, "shift": 0, "k": 10, "g11lo": 1.16796875, "root": [[1.16796875, 1.16796875, 0.0, 0.0, -0.890625],[1.54296875, 1.78125, 0.7734375, 0.7734375, 0.890625]], "phistar_lo_hi": -6.264350657917035e1, "phistar_hi_hi": -7.022798703086967e1, "local_min_mu": NaN, "closed": 53647, "infeasible": 42014, "local": 4828, "evaluated": 200977, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "549755813888/2^39", "seconds": 52.4}
+{"alo": 19.25, "ahi": 23.25, "complete": true, "shift": 0, "k": 10, "g11lo": 1.171875, "root": [[1.171875, 1.171875, 0.0, 0.0, -0.8828125],[1.54296875, 1.765625, 0.7734375, 0.7734375, 0.8828125]], "phistar_lo_hi": -7.022798703086967e1, "phistar_hi_hi": -8.539693989719049e1, "local_min_mu": NaN, "closed": 51146, "infeasible": 39307, "local": 5033, "evaluated": 190971, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "549755813888/2^39", "seconds": 52.2}
+{"alo": 23.25, "ahi": 24, "complete": true, "shift": 0, "k": 10, "g11lo": 1.17578125, "root": [[1.17578125, 1.17578125, 0.0, 0.0, -0.8828125],[1.54296875, 1.765625, 0.7734375, 0.7734375, 0.8828125]], "phistar_lo_hi": -8.539693989719049e1, "phistar_hi_hi": -8.82411182960863e1, "local_min_mu": NaN, "closed": 38572, "infeasible": 29447, "local": 3587, "evaluated": 143211, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "274877906944/2^38", "seconds": 44.6}
+{"alo": 10.79296875, "ahi": 11.79296875, "complete": true, "shift": 0, "k": 10, "g11lo": 1.14453125, "root": [[1.14453125, 1.14453125, 0.0, 0.0, -0.8984375],[1.54296875, 1.796875, 0.7734375, 0.7734375, 0.8984375]], "phistar_lo_hi": -3.815646955585474e1, "phistar_hi_hi": -4.1948920522885054e1, "local_min_mu": NaN, "closed": 269051, "infeasible": 194274, "local": 9114, "evaluated": 944877, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "36028797018963968/2^55", "seconds": 459.8}
+{"alo": 11.79296875, "ahi": 13.79296875, "complete": true, "shift": 0, "k": 10, "g11lo": 1.1484375, "root": [[1.1484375, 1.1484375, 0.0, 0.0, -0.8984375],[1.54296875, 1.796875, 0.7734375, 0.7734375, 0.8984375]], "phistar_lo_hi": -4.1948920522885054e1, "phistar_hi_hi": -4.953356538133266e1, "local_min_mu": NaN, "closed": 124081, "infeasible": 90767, "local": 8026, "evaluated": 445747, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "8796093022208/2^43", "seconds": 212.1}
+{"alo": 13.79296875, "ahi": 16, "complete": true, "shift": 0, "k": 10, "g11lo": 1.15625, "root": [[1.15625, 1.15625, 0.0, 0.0, -0.890625],[1.54296875, 1.78125, 0.7734375, 0.7734375, 0.890625]], "phistar_lo_hi": -4.953356538133266e1, "phistar_hi_hi": -5.79032009518757e1, "local_min_mu": NaN, "closed": 76528, "infeasible": 57887, "local": 6613, "evaluated": 282055, "failed": 0, "open": 0, "open_vol": 0e0, "covered": "2199023255552/2^41", "seconds": 122.8}

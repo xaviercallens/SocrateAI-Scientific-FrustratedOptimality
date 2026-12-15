@@ -1,0 +1,4 @@
+lines per op: {'add': 12000, 'sub': 12000, 'mul': 12000, 'explo': 6000, 'cbrt': 6000, 'scal': 6000}
+checked inputs (operation evaluations): 90000
+violations: 0
+PROPERTY TEST PASSED

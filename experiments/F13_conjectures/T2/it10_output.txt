@@ -1,0 +1,2 @@
+(a) primal-only ascent, 20 starts: max 1.515716566510, #at gamma_5 (1e-9): 19; gamma_5 = 1.515716566510; kissing of best 40
+(b) perturbed Lambda_5 (entry (1,2): 2 -> 3): det 136/125 min 7/5 dual min 175/136 isometric to Lambda_5: False
