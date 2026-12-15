@@ -1,0 +1,16 @@
+depth 5 open 16 processed 19 minwidth 2.61e-01 t 0.0s
+depth 10 open 160 processed 275 minwidth 1.25e-01 t 0.1s
+depth 15 open 734 processed 2045 minwidth 6.25e-02 t 0.1s
+depth 20 open 1998 processed 9523 minwidth 3.12e-02 t 0.3s
+depth 25 open 3794 processed 29599 minwidth 1.56e-02 t 0.5s
+depth 30 open 3738 processed 61233 minwidth 7.81e-03 t 0.8s
+depth 35 open 2462 processed 90651 minwidth 3.91e-03 t 1.1s
+depth 40 open 2186 processed 110607 minwidth 1.95e-03 t 1.4s
+depth 45 open 2006 processed 128903 minwidth 9.77e-04 t 1.6s
+depth 50 open 632 processed 142095 minwidth 4.88e-04 t 1.7s
+leaves 72518 open 0 processed 145035 time 1.8
+codes {1: 12936, 2: 4270, 3: 261, 10: 2732, 11: 1395, 12: 5333, 14: 15997, 100: 19062, 103: 3050, 118: 1509, 119: 2580, 123: 3393}
+
+real	0m2.099s
+user	0m2.039s
+sys	0m0.057s

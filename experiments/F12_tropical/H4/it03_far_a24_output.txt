@@ -1,0 +1,9 @@
+a0=24.0 eps0=8.265e-08 gamma0=0.02758 Dmax=0.60936 root hi=[1.5      2.234375 0.5      0.5      0.75    ]
+charts: 48
+round 5: leaves 3, open 26, min width 2.50e-01, 0s
+round 10: leaves 110, open 240, min width 1.25e-01, 1s
+round 15: leaves 1046, open 1080, min width 6.25e-02, 2s
+round 20: leaves 4572, open 4318, min width 3.12e-02, 5s
+round 25: leaves 19104, open 19802, min width 1.56e-02, 20s
+round 30: leaves 84800, open 83840, min width 7.81e-03, 83s
+round 35: leaves 349643, open 197562, min width 3.91e-03, 276s

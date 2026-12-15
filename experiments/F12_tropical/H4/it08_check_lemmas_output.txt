@@ -1,0 +1,6 @@
+Lemma 3(i): min over samples of E_k - lower bound = 1.2958462428103168e-12 (must be >= 0 up to rounding)
+Lemma 3(ii): min over samples of (LHS - RHS)/|LHS| = -4.5919656032689506e-14 (must be >= 0 up to rounding)
+Lemma 8: min of bound - ||S - K0||_F = 0.0006265231055358349 (must be >= 0)
+a=20.0: V(FCC)/V(mcc)=1.442109 V(BCC)/V(mcc)=1.442109 min over 200 random near-mcc lattices=124.960692497
+a=24.0: V(FCC)/V(mcc)=1.756179 V(BCC)/V(mcc)=1.756179 min over 200 random near-mcc lattices=2067.756408339
+a=60.0: V(FCC)/V(mcc)=11.331506 V(BCC)/V(mcc)=11.331506 min over 200 random near-mcc lattices=248840680644.402465820

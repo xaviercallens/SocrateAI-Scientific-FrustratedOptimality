@@ -1,0 +1,2 @@
+float leaves read: 5788117
+STOPPED BY THE AUTHOR after 8 min 45 s CPU without reaching 2e6 nodes (budget): NOT CERTIFIED

@@ -1,0 +1,28 @@
+a = 16  u_FCC = 0.720361917079079  kappa/Theta_FCC = 21116.762  V''''/Theta_FCC = 1113298.7
+  u/u_FCC = 0.5    u = 0.3601809585  global min on the Bain path: c/a = 1.4142135624  (V - V_FCC)/V_FCC = -3.772e-59  V''/V = 47.18
+  u/u_FCC = 0.8    u = 0.5762895337  global min on the Bain path: c/a = 1.2965291975  (V - V_FCC)/V_FCC = -7.091e-03  V''/V = 15.35
+  u/u_FCC = 0.9    u = 0.6483257254  global min on the Bain path: c/a = 1.2669428970  (V - V_FCC)/V_FCC = -3.080e-02  V''/V = 24.56
+  u/u_FCC = 0.95   u = 0.6843438212  global min on the Bain path: c/a = 1.2556740027  (V - V_FCC)/V_FCC = -4.414e-02  V''/V = 27.49
+  u/u_FCC = 0.98   u = 0.7059546787  global min on the Bain path: c/a = 1.2495470135  (V - V_FCC)/V_FCC = -5.240e-02  V''/V = 28.91
+  u/u_FCC = 0.99   u = 0.7131582979  global min on the Bain path: c/a = 1.2475911517  (V - V_FCC)/V_FCC = -5.519e-02  V''/V = 29.34
+  u/u_FCC = 0.995  u = 0.7167601075  global min on the Bain path: c/a = 1.2466280536  (V - V_FCC)/V_FCC = -5.659e-02  V''/V = 29.55
+  u/u_FCC = 0.999  u = 0.7196415552  global min on the Bain path: c/a = 1.2458644474  (V - V_FCC)/V_FCC = -5.771e-02  V''/V = 29.71
+  u/u_FCC = 1.0    u = 0.7203619171  global min on the Bain path: c/a = 1.2456744831  (V - V_FCC)/V_FCC = -5.799e-02  V''/V = 29.75
+  u/u_FCC = 1.001  u = 0.7210822790  global min on the Bain path: c/a = 1.2454848897  (V - V_FCC)/V_FCC = -5.827e-02  V''/V = 29.79
+  u/u_FCC = 1.01   u = 0.7275655362  global min on the Bain path: c/a = 1.2437949155  (V - V_FCC)/V_FCC = -6.081e-02  V''/V = 30.14
+  u/u_FCC = 1.05   u = 0.7563800129  global min on the Bain path: c/a = 1.2366117542  (V - V_FCC)/V_FCC = -7.216e-02  V''/V = 31.52
+  coexistence u_1 = 0.548998243837 (u_1/u_FCC = 0.76211447): BCT minimum at c/a = 1.3141645677, jump of c/a = 0.100049, FCC still a local min there (V''_FCC > 0)
+a = 24  u_FCC = 0.193248715469281  kappa/Theta_FCC = 68735.943  V''''/Theta_FCC = 5762214.3
+  u/u_FCC = 0.5    u = 0.0966243577  global min on the Bain path: c/a = 1.4142135624  (V - V_FCC)/V_FCC = -5.587e-59  V''/V = 73.67
+  u/u_FCC = 0.8    u = 0.1545989724  global min on the Bain path: c/a = 1.4142135624  (V - V_FCC)/V_FCC = -1.899e-59  V''/V = 18.96
+  u/u_FCC = 0.9    u = 0.1739238439  global min on the Bain path: c/a = 1.3353487944  (V - V_FCC)/V_FCC = -1.030e-02  V''/V = 36.71
+  u/u_FCC = 0.95   u = 0.1835862797  global min on the Bain path: c/a = 1.3280693452  (V - V_FCC)/V_FCC = -1.665e-02  V''/V = 44.48
+  u/u_FCC = 0.98   u = 0.1893837412  global min on the Bain path: c/a = 1.3242267953  (V - V_FCC)/V_FCC = -2.069e-02  V''/V = 48.53
+  u/u_FCC = 0.99   u = 0.1913162283  global min on the Bain path: c/a = 1.3230140721  (V - V_FCC)/V_FCC = -2.207e-02  V''/V = 49.8
+  u/u_FCC = 0.995  u = 0.1922824719  global min on the Bain path: c/a = 1.3224191888  (V - V_FCC)/V_FCC = -2.276e-02  V''/V = 50.42
+  u/u_FCC = 0.999  u = 0.1930554668  global min on the Bain path: c/a = 1.3219485660  (V - V_FCC)/V_FCC = -2.332e-02  V''/V = 50.91
+  u/u_FCC = 1.0    u = 0.1932487155  global min on the Bain path: c/a = 1.3218316286  (V - V_FCC)/V_FCC = -2.346e-02  V''/V = 51.03
+  u/u_FCC = 1.001  u = 0.1934419642  global min on the Bain path: c/a = 1.3217149749  (V - V_FCC)/V_FCC = -2.360e-02  V''/V = 51.15
+  u/u_FCC = 1.01   u = 0.1951812026  global min on the Bain path: c/a = 1.3206775691  (V - V_FCC)/V_FCC = -2.486e-02  V''/V = 52.22
+  u/u_FCC = 1.05   u = 0.2029111512  global min on the Bain path: c/a = 1.3163136027  (V - V_FCC)/V_FCC = -3.057e-02  V''/V = 56.69
+  coexistence u_1 = 0.154675132507 (u_1/u_FCC = 0.80039410): BCT minimum at c/a = 1.3576049163, jump of c/a = 0.056609, FCC still a local min there (V''_FCC > 0)

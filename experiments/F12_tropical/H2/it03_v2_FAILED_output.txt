@@ -1,0 +1,16 @@
+a_B in [1.49930531818143636563112736837755546634736440, 1.49930531818143636563112736837755546634743787]
+B2 > 0 on [1, a_B - 1e-12]: 1332 pieces 8s
+B2 < 0 on [a_B + 1e-12, 30]: 5698 pieces 36s
+F2 > 0 on [1.49, 30]: 343 pieces 37s
+F3 > 0 on [1.49, 30]: 1024 pieces 44s
+B3 < 0 on [1.49, 8]: 5655 pieces 67s
+FCC tail at a1 = 30: {'ok2': True, 'ok3': True, 'lead2_e': '[36334.2381925 +/- 6.80e-9]', 'R2_e': '[1.62535e-46 +/- 3.53e-52]', 'lead3_e': '[1562658.57142 +/- 4.22e-6]', 'R3_e': '[5.18998e-44 +/- 2.34e-50]', 'ratio2': '[4.47334e-51 +/- 1.34e-57]', 'ratio3': '[3.32125e-50 +/- 1.36e-56]'}
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F12_tropical/H2/it03_notricrit.py", line 99, in <module>
+    assert abs(d[2] - l2) < R2 and abs(d[3] - l3) < R3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	1m7.350s
+user	0m30.027s
+sys	0m0.044s

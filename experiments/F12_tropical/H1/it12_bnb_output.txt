@@ -1,0 +1,20 @@
+depth 5 open 16 processed 19 minwidth 2.61e-01 t 0.2s
+depth 10 open 160 processed 275 minwidth 1.25e-01 t 0.3s
+depth 15 open 766 processed 2157 minwidth 6.25e-02 t 0.6s
+depth 20 open 2322 processed 10039 minwidth 3.12e-02 t 1.0s
+depth 25 open 5644 processed 34865 minwidth 1.56e-02 t 2.2s
+depth 30 open 14202 processed 92805 minwidth 7.81e-03 t 4.5s
+depth 35 open 36638 processed 244567 minwidth 3.91e-03 t 9.6s
+depth 40 open 86452 processed 633595 minwidth 1.95e-03 t 24.7s
+depth 45 open 180728 processed 1524455 minwidth 9.77e-04 t 63.1s
+depth 50 open 278334 processed 3270237 minwidth 4.88e-04 t 147.7s
+depth 55 open 329216 processed 5695847 minwidth 2.44e-04 t 253.8s
+depth 60 open 302418 processed 8580537 minwidth 1.22e-04 t 359.9s
+depth 65 open 104690 processed 10917105 minwidth 6.10e-05 t 438.3s
+depth 70 open 890 processed 11571923 minwidth 3.05e-05 t 457.7s
+leaves 5788117 open 0 processed 11576233 time 459.4
+codes {1: 14123, 2: 472558, 3: 27535, 4: 9604, 10: 20030, 11: 18446, 12: 29259, 14: 1082551, 100: 2461173, 103: 529602, 118: 47520, 119: 470820, 123: 604896}
+
+real	7m40.263s
+user	4m7.695s
+sys	0m2.392s

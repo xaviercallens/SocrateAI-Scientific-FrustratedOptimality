@@ -1,0 +1,5 @@
+a0 = 24: Arb audit of 20000 sampled leaves: code 1: 3435 checked, 0 failures, code 2: 15470 checked, 0 failures, code 3: 1095 checked, 0 failures, 48s
+
+real	0m49.472s
+user	0m27.468s
+sys	0m0.097s

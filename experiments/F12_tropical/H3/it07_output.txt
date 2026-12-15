@@ -1,0 +1,8 @@
+FCC m'(1) formula [3.0272678929356503062e-24 +/- 4.57e-44]  finite difference [3.0272678929356503062e-24 +/- 4.57e-44]  overlap: True
+BCC m'(1) formula [-3.1129376065844586453e-24 +/- 2.12e-44]  finite difference [-3.1129376065844586453e-24 +/- 2.12e-44]  overlap: True
+min over 168 grid points of E_L - l:  FCC [2.8628233e-49 +/- 1.44e-58]   BCC [2.8628233e-49 +/- 1.44e-58]  (both must be > 0)
+planted fault (c := m_FCC(1), no Maxwell gain): min of E_L - l on the grid = [-2.0701027e-48 +/- 4.98e-56]  -> detected: True
+
+real	0m0.859s
+user	0m0.832s
+sys	0m0.022s

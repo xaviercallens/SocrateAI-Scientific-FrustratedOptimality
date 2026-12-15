@@ -1,0 +1,30 @@
+28 rows read
+a= 12.0 u= 0.90  c/a F11 1.2462814916  Bain 1.2462814916  diff +4.0e-11  V rel diff -1.8e-11  V''/V 6.068  below FCC and BCC: True
+a= 12.0 u= 0.95  c/a F11 1.2146240873  Bain 1.2146240873  diff +4.6e-11  V rel diff -3.6e-12  V''/V 8.451  below FCC and BCC: True
+a= 12.0 u= 1.05  c/a F11 1.1655665579  Bain 1.1655665579  diff +1.5e-11  V rel diff -1.1e-11  V''/V 8.512  below FCC and BCC: True
+a= 12.0 u= 1.10  c/a F11 1.1408635339  Bain 1.1408635339  diff -1.3e-11  V rel diff -1.7e-11  V''/V 6.701  below FCC and BCC: True
+a= 16.0 u= 0.80  c/a F11 1.2265989572  Bain 1.2265989572  diff -5.5e-12  V rel diff -7.7e-12  V''/V 33.14  below FCC and BCC: True
+a= 16.0 u= 0.90  c/a F11 1.2065169264  Bain 1.2065169264  diff -1.1e-11  V rel diff -4.3e-13  V''/V 35.29  below FCC and BCC: True
+a= 16.0 u= 0.95  c/a F11 1.1975828632  Bain 1.1975828632  diff +2.9e-11  V rel diff +3.1e-12  V''/V 35.75  below FCC and BCC: True
+a= 16.0 u= 1.05  c/a F11 1.1812950236  Bain 1.1812950236  diff -2.0e-11  V rel diff -5.0e-12  V''/V 35.76  below FCC and BCC: True
+a= 16.0 u= 1.10  c/a F11 1.1737712839  Bain 1.1737712839  diff +5.2e-12  V rel diff -2.1e-12  V''/V 35.4  below FCC and BCC: True
+a= 16.0 u= 1.25  c/a F11 1.1529551318  Bain 1.1529551318  diff +1.2e-11  V rel diff -4.5e-12  V''/V 33.14  below FCC and BCC: True
+a= 24.0 u= 0.50  c/a F11 1.2388740056  Bain 1.2388740056  diff +7.6e-12  V rel diff -4.6e-12  V''/V 114.7  below FCC and BCC: True
+a= 24.0 u= 0.80  c/a F11 1.2048237776  Bain 1.2048237776  diff +1.7e-11  V rel diff +2.9e-12  V''/V 124.9  below FCC and BCC: True
+a= 24.0 u= 0.90  c/a F11 1.1965494377  Bain 1.1965494377  diff -1.4e-11  V rel diff +9.8e-12  V''/V 125.8  below FCC and BCC: True
+a= 24.0 u= 0.95  c/a F11 1.1927753516  Bain 1.1927753516  diff -7.2e-12  V rel diff -9.3e-13  V''/V 126  below FCC and BCC: True
+a= 24.0 u= 1.05  c/a F11 1.1858229334  Bain 1.1858229334  diff -1.5e-11  V rel diff -2.6e-12  V''/V 126  below FCC and BCC: True
+a= 24.0 u= 1.10  c/a F11 1.1826042712  Bain 1.1826042712  diff -4.3e-11  V rel diff -4.9e-12  V''/V 125.8  below FCC and BCC: True
+a= 24.0 u= 1.25  c/a F11 1.1737928722  Bain 1.1737928722  diff -4.2e-11  V rel diff +2.9e-12  V''/V 124.9  below FCC and BCC: True
+a= 24.0 u= 2.00  c/a F11 1.1415313873  Bain 1.1415313873  diff +5.0e-11  V rel diff -4.6e-12  V''/V 114.7  below FCC and BCC: True
+a= 40.0 u= 0.10  c/a F11 1.2669616500  Bain 1.2669616500  diff -2.5e-11  V rel diff -6.1e-12  V''/V 373.7  below FCC and BCC: True
+a= 40.0 u= 0.50  c/a F11 1.2118685902  Bain 1.2118685902  diff -6.2e-12  V rel diff -1.3e-11  V''/V 444  below FCC and BCC: True
+a= 40.0 u= 0.80  c/a F11 1.1964502655  Bain 1.1964502655  diff +3.5e-12  V rel diff -8.6e-12  V''/V 450.2  below FCC and BCC: True
+a= 40.0 u= 0.90  c/a F11 1.1926213619  Bain 1.1926213619  diff +2.3e-12  V rel diff +8.9e-12  V''/V 450.7  below FCC and BCC: True
+a= 40.0 u= 0.95  c/a F11 1.1908680460  Bain 1.1908680460  diff -4.8e-11  V rel diff +6.7e-12  V''/V 450.9  below FCC and BCC: True
+a= 40.0 u= 1.05  c/a F11 1.1876293885  Bain 1.1876293885  diff +1.7e-11  V rel diff +7.6e-12  V''/V 450.9  below FCC and BCC: True
+a= 40.0 u= 1.10  c/a F11 1.1861269849  Bain 1.1861269849  diff +1.6e-11  V rel diff +1.8e-11  V''/V 450.8  below FCC and BCC: True
+a= 40.0 u= 1.25  c/a F11 1.1820078136  Bain 1.1820078136  diff -3.0e-11  V rel diff -1.9e-11  V''/V 450.2  below FCC and BCC: True
+a= 40.0 u= 2.00  c/a F11 1.1669694007  Bain 1.1669694007  diff -4.3e-11  V rel diff -1.3e-11  V''/V 444  below FCC and BCC: True
+a= 40.0 u=10.00  c/a F11 1.1162244433  Bain 1.1162244433  diff -4.2e-11  V rel diff -6.1e-12  V''/V 373.7  below FCC and BCC: True
+max |c/a diff| = 5.00e-11 ; max rel V diff = 1.92e-11 ; all below FCC/BCC: True

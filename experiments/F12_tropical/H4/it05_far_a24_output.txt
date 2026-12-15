@@ -1,0 +1,8 @@
+a0 = 24 t0 in [75.39822368615500636, 75.39822368615506321] N0 in [1.20710678118654702, 1.20710678118654835] eps_up = 8.27e-8
+gamma0 <= 0.02757945 Dmax <= 0.60936285 root lo [1.0, 1.0, 0.0, 0.0, -0.75] hi [1.5, 2.234375, 0.5, 0.5, 0.75] charts 48 vectors 13+13+36
+boxes evaluated 4805911 leaves: infeasible 412683 far 1854765 near-chart 135508 | open 0 | smallest split width 1.46484375e-3
+FAR CERTIFICATE (machine intervals) PASSED for a0 = 24, near zone |tau| <= 3, others <= 4
+
+real	9m51.020s
+user	6m21.844s
+sys	0m0.046s

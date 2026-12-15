@@ -1,0 +1,2 @@
+exact: h_k(P(tau); tau) = 0 for the 8 functions at 120 rational tau (identity in tau)
+{"rho": "1/400", "npieces": 300, "pieces_done": [0, 221], "direction_boxes_total": 628709, "max_per_piece": 33227, "smallest_split_edge": 0.00390625, "time_s": 78.0, "conclusion": "CERTIFIED on these pieces: no P != P(tau) in P(tau)+[-rho,rho]^5 weakly dominates the arc lattice tau"}

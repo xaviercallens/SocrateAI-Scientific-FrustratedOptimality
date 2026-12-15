@@ -1,0 +1,28 @@
+{
+ "leaves": 74785,
+ "hinted_ok": 71353,
+ "hint_failed": 1165,
+ "extra_splits": 903,
+ "by_code": {
+  "1": 13465,
+  "2": 4342,
+  "3": 261,
+  "10": 2821,
+  "11": 1447,
+  "12": 5469,
+  "14": 16169,
+  "100": 19717,
+  "103": 3393,
+  "118": 1610,
+  "119": 2652,
+  "123": 3439
+ },
+ "time_s": 4.7,
+ "smallest_split_edge": 0.0004252929687499907,
+ "r_local": "1/400",
+ "conclusion": "CERTIFIED: every point of the root box outside B(P0, r) violates a necessary condition"
+}
+
+real	0m5.637s
+user	0m5.557s
+sys	0m0.077s
