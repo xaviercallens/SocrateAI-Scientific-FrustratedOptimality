@@ -1,0 +1,53 @@
+## 2026-12-15 08:57:06 [zb] query: ti:"universal optimality"
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22universal+optimality%22&page=0&results_per_page=20
+total hits: 38; shown: 20
+  zbl 1084.62066 | Shah, Kirti R.; Bose, Mausumi; Raghavarao, Damaraju | Universal optimality of Patterson's crossover designs | Ann. Stat. 33, No. 6, 2854-2872 (2005). | 10.1214/009053605000000723, math/0603083
+  zbl 1117.62352 | zbMATH Open Web Interface contents unavailable due to conflicting licenses.; zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | 10.1198/016214504000000331
+  zbl 1028.62060 | Hedayat, A. S.; Yang, Min | Universal optimality of balanced uniform crossover designs | Ann. Stat. 31, No. 3, 978-983 (2003). | 10.1214/aos/1056562469
+  zbl None | Haeupler, Bernhard; Hladík, Richard; Rozhoň, Václav; Tarjan, Robert E.; Tetĕk, Jakub | Universal optimality of Dijkstra via beyond-worst-case heaps | Proceedings of the 65th annual IEEE symposium on foundations of computer science, FOCS 2024, Chicago, IL, USA, October 27--30, 2024. Los Alamitos, CA: IEEE Computer Society. Proceedings of the annual IEEE symposium on foundations of computer science, FOCS 65, 2099-2130 (2024) | 10.1109/FOCS61266.2024.00125, 2311.11793
+  zbl 1271.62176 | Shah, Kirti R.; Sinha, Bikas K. | Universal optimality of completely randomized designs | Chaubey, Yogendra P. (ed.), Recent advances in statistical methods. Proceedings of statistics 2001 Canada: The 4th conference in applied statistics, Montreal, Canada 6--8 July, 2001. London: Imperial College Press (ISBN 1-86094-333-0/hbk; 978-1-86094-953-1/ebook). 290-295 (2002). | 
+  zbl 1509.11061 | Cohn, Henry; Kumar, Abhinav; Miller, Stephen; Radchenko, Danylo; Viazovska, Maryna | Universal optimality of the \(E_8\) and Leech lattices and interpolation formulas | Ann. Math. (2) 196, No. 3, 983-1082 (2022). | 10.4007/annals.2022.196.3.3, 1902.05438, infoscience.epfl.ch/record/269769
+  zbl 1145.62357 | Shah, Kirti R.; Sinha, Bikas K. | Universal optimality for the joint estimation of parameters | Liski, Erkki (ed.) et al., Festschrift for Tarmo Pukkila on his 60th birthday. Papers presented at a specific session of the fifteenth international workshop on matrices and statistics, Uppsala, Sweden, June 13--June 17, 2006. Tampere: Univ. Tampere, Department of Mathematics, Statistics and Philosophy (ISBN 978-951-44-6620-5/hbk). Report A 368, 315-326 (2006). | 
+  zbl None | Haeupler, Bernhard; Räcke, Harald; Ghaffari, Mohsen | Hop-constrained expander decompositions, oblivious routing, and distributed universal optimality | Leonardi, Stefano (ed.) et al., Proceedings of the 54th annual ACM SIGACT symposium on theory of computing, STOC '22, Rome, Italy June 20--24, 2022. New York, NY: Association for Computing Machinery (ACM). Proceedings of the annual ACM symposium on theory of computing, STOC 54, 1325-1338 (2022) | 10.1145/3519935.3520026
+  zbl 0887.62081 | zbMATH Open Web Interface contents unavailable due to conflicting licenses.; zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | 10.1080/03610929808832657
+  zbl 0972.62051 | Bhaumik, Dulal K.; Sen, Pranab K. | Universal optimality of Bayesian experimental designs and optimal data augmentations | Sankhyā, Ser. B 61, No. 3, 469-487 (1999). | 
+  zbl 1440.68013 | Ghaffari, Mohsen | Distributed broadcast revisited: towards universal optimality | Halldórsson, Magnús M. (ed.) et al., Automata, languages, and programming. 42nd international colloquium, ICALP 2015, Kyoto, Japan, July 6--10, 2015. Proceedings. Part II. Berlin: Springer. Lect. Notes Comput. Sci. 9135, 638-649 (2015). | 10.1007/978-3-662-47666-6_51
+  zbl 0539.62087 | Bondar, James V. | Universal optimality of experimental designs: definitions and a criterion | Can. J. Stat. 11, 325-331 (1983). | 10.2307/3314890
+  zbl None | Parter, Merav | Secure computation meets distributed universal optimality | Proceedings of the 64th annual IEEE symposium on foundations of computer science, FOCS 2023, Santa Cruz, CA, USA, November 6--9, 2023. Los Alamitos, CA: IEEE Computer Society. Proceedings of the annual IEEE symposium on foundations of computer science, FOCS 64, 2336-2368 (2023) | 10.1109/FOCS57990.2023.00144
+  zbl 0503.62071 | Mukerjee, Rahul | Universal optimality of fractional factorial plans derivable through orthogonal arrays | Bull., Calcutta Stat. Assoc. 31, 63-68 (1982). | 10.1177/0008068319820105
+  zbl 0507.62069 | Sinha, Bikas Kumar; Mukerjee, Rahul | A note on the universal optimality criterion for full rank models | J. Stat. Plann. Inference 7, 97-100 (1982). | 10.1016/0378-3758(82)90022-2, www.lib.ncsu.edu/resolver/1840.4/3490
+  zbl 1178.62080 | Ai, MingYao; Hickernell, Fred J. | Universal optimality of digital nets and lattice designs | Sci. China, Ser. A 52, No. 11, 2309-2320 (2009). | 10.1007/s11425-009-0171-y
+  zbl 0633.62073 | Yeh, Ching-Ming | Conditions for universal optimality of block designs | Biometrika 73, 701-706 (1986). | 10.2307/2336535
+  zbl 0656.62083 | Mukerjee, Rahul; Gupta, Sudhir | Universal optimality of main effect deletion designs | Stat. Probab. Lett. 7, No. 2, 89-91 (1988). | 10.1016/0167-7152(88)90031-4
+  zbl 0654.62062 | Kunert, J. | An example of universal optimality in a full-rank model | Metrika 34, 217-223 (1987). | 10.1007/BF02613152, 176122, MET_1987__34_176122/
+  zbl 0747.62074 | Das, Ashish; Dey, A. | Universal optimality and non-optimality of some row-column designs | J. Stat. Plann. Inference 31, No. 2, 263-271 (1992). | 10.1016/0378-3758(92)90035-Q
+
+## 2026-12-15 08:57:08 [zb] query: ab:"universally optimal" & ab:lattice
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22universally+optimal%22+%26+ab%3Alattice&page=0&results_per_page=20
+total hits: 14; shown: 14
+  zbl 1178.62080 | Ai, MingYao; Hickernell, Fred J. | Universal optimality of digital nets and lattice designs | Sci. China, Ser. A 52, No. 11, 2309-2320 (2009). | 10.1007/s11425-009-0171-y
+  zbl 1509.11061 | Cohn, Henry; Kumar, Abhinav; Miller, Stephen; Radchenko, Danylo; Viazovska, Maryna | Universal optimality of the \(E_8\) and Leech lattices and interpolation formulas | Ann. Math. (2) 196, No. 3, 983-1082 (2022). | 10.4007/annals.2022.196.3.3, 1902.05438, infoscience.epfl.ch/record/269769
+  zbl None | Hardin, Douglas P.; Tenpas, Nathaniel J. | Universally optimal periodic configurations in the plane | Discrete Anal. 2025, Paper No. 26, 63 p. (2025) | 10.19086/da.144978, 2307.15822
+  zbl 0723.62039 | Chang, Jane Y.; Notz, William I. | A method for constructing universally optimal block designs with nested rows and columns | Util. Math. 38, 263-276 (1990). | 
+  zbl arXiv:2512.25037 | S. V. Borodachov; P. G. Boyvalenkov; P. D. Dragnev; D. P. Hardin; E. B. Saff; M. M. Stoyanova | Universal polar dual pairs]{Universal polar dual pairs of spherical codes found in $E_8$ and the Leech lattice | Preprint, arXiv:2512.25037 [math.CO] (2026) | 2512.25037
+  zbl 1484.49002 | Coulangeon, Renaud; Schürmann, Achill | Erratum to: ``Energy minimization, periodic sets, and spherical designs'' | Int. Math. Res. Not. 2022, No. 4, 3198-3200 (2022). | 10.1093/imrn/rnaa188
+  zbl 1479.11117 | Viazovska, Maryna | Almost impossible \(E_8\) and Leech lattices | Eur. Math. Soc. Mag. 121, 4-8 (2021). | 10.4171/MAG-47
+  zbl None | Boyvalenkov, P. G.; Cherkashin, D. D.; Dragnev, P. D. | Universal optimality of \(T\)-avoiding spherical codes and designs | Constr. Approx. 64, No. 1, 145-182 (2026) | 10.1007/s00365-026-09759-2, 2501.13906
+  zbl arXiv:2503.22895 | Arian Joharian; Frank Vallentin; Marc Christian Zimmermannn | Critical modular lattices in the Gaussian core model | Preprint, arXiv:2503.22895 [math.MG] (2026) | 2503.22895
+  zbl 0803.41037 | Ramazanov, M. D. | Universal optimality of lattice cubature formulas | Russ. Acad. Sci., Dokl., Math. 45, No. 3, 665-669 (1992); translation from Dokl. Akad. Nauk, Ross. Akad. Nauk 324, No. 5, 933-937 (1992). | 
+  zbl 1437.41002 | Borodachov, Sergiy V.; Hardin, Douglas P.; Saff, Edward B. | Discrete energy on rectifiable sets | Springer Monographs in Mathematics. New York, NY: Springer (ISBN 978-0-387-84807-5/hbk; 978-0-387-84808-2/ebook). xviii, 666~p. (2019). | 10.1007/978-0-387-84808-2
+  zbl arXiv:2311.05594 | Nathaniel Tenpas | A Family of Universally Optimal Configurations on Rectangular Flat Tori | Preprint, arXiv:2311.05594 [math.CA] (2023) | 2311.05594
+  zbl 0828.20001 | Sims, Charles C. | Computation with finitely presented groups | Encyclopedia of Mathematics and Its Applications. 48. Cambridge: Cambridge University Press. xiii, 604 p. (1994). | 
+  zbl 1078.52500 |  | Discrete geometry | Oberwolfach Rep. 2, No. 2, Report 17, 925-994 (2005). | 10.4171/OWR/2005/17, www.ems-ph.org/journals/show_issue.php?issn=1660-8933&vol=2&iss=2
+
+## 2026-12-15 08:57:10 [zb] query: ti:theta & ti:lattice & ti:minim*
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3Atheta+%26+ti%3Alattice+%26+ti%3Aminim%2A&page=0&results_per_page=20
+total hits: 2; shown: 2
+  zbl 1583.11055 | Sun, Jingxuan; Song, Zhen; Zou, Wenming | Lattice energy minimization for the difference of theta and Epstein zeta functions | Stud. Appl. Math. 155, No. 2, Article ID e70092, 34 p. (2025). | 10.1111/sapm.70092
+  zbl 1445.74020 | Bétermin, Laurent | Minimal soft lattice theta functions | Constr. Approx. 52, No. 1, 115-138 (2020). | 10.1007/s00365-019-09494-x, 1809.00473
+
+## 2026-12-15 08:57:12 [zb] query: ab:"face-centered cubic" & ab:"Epstein zeta"
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22face-centered+cubic%22+%26+ab%3A%22Epstein+zeta%22&page=0&results_per_page=20
+total hits: 1; shown: 1
+  zbl None | Buchheit, Andreas A.; Busse, Jonathan K. | Epstein zeta method for many-body lattice sums | Numer. Math. 158, No. 5, 1809-1835 (2026) | 10.1007/s00211-026-01558-y, 2504.11989
+

@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/OshEuFBeFr84bPR+/fGgqToaDzY</id>
+  <title>arXiv Query: search_query=all:"Bain path" AND all:lattice AND all:energy&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:54:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Bain+path%22+AND+(all:lattice+AND+all:energy)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>9</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2507.01120v2</id>
+    <title>Magnetocrystalline anisotropy of FeNi and FeCo along the Bain path</title>
+    <updated>2025-07-03T20:21:30Z</updated>
+    <link href="https://arxiv.org/abs/2507.01120v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.01120v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We theoretically investigate magnetic anisotropy in materials with non-critical elements to determine which symmetry conditions and atomic shell filling favor enhanced magnetic anisotropy. We study the magnetocrystalline anisotropies (MCA) of the equiatomic ferrous compounds FeCo and FeNi using ab initio calculations and analytical approaches via the diatomic pair model. We find that when these materials undergo a Bain transformation, that is, the variation of the a and c lattice parameters adjust to interpolate between the B2 and L10 structural phases while keeping the unit cell volume constant, the MCA versus r = c/a ratio varies differently for FeCo and FeNi despite Co and Ni differing only by one valence electron. To uncover the physics governing these trends, we use a diatomic pair model to perform a theoretical analysis of the ab initio results. We find that the MCA variation along the Bain path is correlated with the structural phase of the material as well as the occupation of (l, m)-resolved states for each equiatomic ferrous compound. Accordingly, the MCA was found to differ depending on the element paired with Fe to form the Fe-X compound (X = Co, Ni). Our work could help guide the scientific community in solving the supply crisis of hard/strong permanent magnets that are crucial for various technological applications such as those depending on motors and generators for energy conversion and clean energy applications.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-01T18:32:02Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Nica Jane B. Ferrer</name>
+    </author>
+    <author>
+      <name>Gregory A. Fiete</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.09635v3</id>
+    <title>Lattice Instabilities Along the Transformation from Hexagonal to Cuboidal Structures in Hard- and Soft-Sphere Models</title>
+    <updated>2025-10-14T00:08:42Z</updated>
+    <link href="https://arxiv.org/abs/2406.09635v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.09635v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The diffusionless Burgers-Bain phase transition from a hcp arrangement to a cuboidal lattice (fcc and bcc) is analysed in great detail for Lennard-Jones solids. From the lattice vectors of an underlying bi-lattice smoothly connecting these phases, we are able to express the corresponding lattice sums for inverse power potentials in terms of fast converging Bessel function expansions resulting in an efficient evaluation to computer accuracy for cohesive energies. From the kissing hard-sphere limit we derive exact analytical expressions for the lattice parameters varying along the minimum energy path of the phase transition. This simple model suggests that for the Burgers-Bain transformation of a LJ solid requires a minimum of four lattice parameters, $(a,α,β,γ=c/a)$, describing the change in the base lattice lengths $a$ and $c$, the shear force acting on the hexagonal base plane ($α$), the sliding force of the middle layer of the original hexagonal packing arrangement($β$), and the cuboidal transformation ($γ=c/a$). This choice results in a two-step process: hcp$\to$fcc$\to$bcc. However, a further extension of the parameter space including an additional slide parameter for the middle layer, one suddenly observes a distinct symmetry-breaking effect along the hcp$\rightarrow$fcc transition path with a bifurcation point appearing joining the original Burgers with the Bain path of the bcc$\rightarrow$fcc cuboidal transition. Furthermore, for soft LJ potentials the bcc phase appears as a local minimum along the Burgers hcp$\rightarrow$fcc path with two transition states to either the hcp or fcc phase. The underlying topology of the Burgers-Bain phase transition also incorporates the rhombohedral distortion of the bcc phase, which is analyzed in detail.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-13T23:55:53Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Andres Robles-Navarro</name>
+    </author>
+    <author>
+      <name>Shaun Cooper</name>
+    </author>
+    <author>
+      <name>Andreas W. Hauser</name>
+    </author>
+    <author>
+      <name>Fabian Zehetmair</name>
+    </author>
+    <author>
+      <name>Odile Smits</name>
+    </author>
+    <author>
+      <name>Peter Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.07338v1</id>
+    <title>Exact lattice summations for Lennard-Jones potentials coupled to a three-body Axilrod-Teller-Muto term applied to cuboidal phase transitions</title>
+    <updated>2025-04-09T23:35:27Z</updated>
+    <link href="https://arxiv.org/abs/2504.07338v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.07338v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work provides a rigorous analysis of Bain-type cuboidal lattice transformations, which connect the face-centered cubic (fcc), mean-centered cubic (mcc), body-centered cubic (bcc) and axially centered cubic (acc) lattices. Our study incorporates a general $(n,m)$ Lennard-Jones two-body potential and a long-range repulsive Axilrod-Teller-Muto (ATM) three-body potential. The two-body lattice sums and their meromorphic continuations are evaluated to full precision using super-exponentially convergent series expansions. Furthermore, we introduce a novel approach to computing three-body lattice sums by converting the multi-dimensional sum into an integral involving products of Epstein zeta functions. This enables us to evaluate three-body lattice sums and their meromorphic continuations to machine precision within minutes on a standard laptop. Using our computational framework, we analyze the stability of cuboidal lattice phases relative to the close-packed fcc structure along a Bain transformation path for varying ATM coupling strengths. We analytically demonstrate that the ATM cohesive energy exhibits an extremum at the bcc phase and show numerically that it corresponds to a minimum for repulsive three-body forces along the Bain path. Our results indicate that strong repulsive three-body interactions can destabilize the fcc phase and render bcc energetically favorable for soft LJ potentials. However, even in this scenario, the bcc phase remains susceptible to further cuboidal distortions. These results suggest that the stability of the bcc phase is, besides vibrational, temperature, and pressure effects, strongly influenced by higher than two-body forces. Because of the wrong short-range behavior of the triple-dipole ATM model the LJ potential is limited to exponents $n&gt;9$ for the repulsive wall, otherwise one observes distortion into a set of linear chains collapsing to the origin.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-09T23:35:27Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Andres Robles-Navarro</name>
+    </author>
+    <author>
+      <name>Shaun Cooper</name>
+    </author>
+    <author>
+      <name>Andreas A. Buchheit</name>
+    </author>
+    <author>
+      <name>Jonathan Busse</name>
+    </author>
+    <author>
+      <name>Antony Burrows</name>
+    </author>
+    <author>
+      <name>Odile Smits</name>
+    </author>
+    <author>
+      <name>Peter Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.3948v1</id>
+    <title>Effect of pressure on the electronic structure of hcp Titanium</title>
+    <updated>2011-07-20T11:50:36Z</updated>
+    <link href="https://arxiv.org/abs/1107.3948v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1107.3948v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The effect of pressure on the hexagonal close-packed structure of titanium is investigated. The lattice parameters of the equilibrium structure were determined in terms of the Gibbs free energy using the Epitaxial Bain Path method. When this process was repeated for several pressures, the effect of pressure on the lattice parameters was revealed. The calculated lattice parameters were in good agreement with the experimental and theoretical results. The effects of pressure on parameters depending on the electronic structure such as conductivity and resistivity in the ground state were also investigated up to 30 GPa using density functional theory.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-07-20T11:50:36Z</published>
+    <arxiv:comment>7 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Condens. Matter Phys., 2011, vol. 14, No. 2, 23601:1-7</arxiv:journal_ref>
+    <author>
+      <name>M. Jafari</name>
+    </author>
+    <author>
+      <name>A. Jahandoost</name>
+    </author>
+    <author>
+      <name>Me. Vaezzadeh</name>
+    </author>
+    <author>
+      <name>N. Zarifi</name>
+    </author>
+    <arxiv:doi>10.5488/CMP.14.23601</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.5488/CMP.14.23601" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1106.1917v1</id>
+    <title>Quantitative model for anisotropy and reorientation thickness of the magnetic moment in thin epitaxially strained metal films</title>
+    <updated>2011-06-09T21:09:41Z</updated>
+    <link href="https://arxiv.org/abs/1106.1917v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1106.1917v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A quantitative mathematical model for the critical thickness of strained epitaxial metal films is presented, at which the magnetic moment experiences a reorientation from in-plane to perpendicular magnetic anisotropy. The model is based on the minimum of the magnetic anisotropy energy with respect to the orientation of the magnetic moment of the film. Magnetic anisotropy energies are taken as the sum of shape anisotropy, magnetocrystalline anisotropy and magnetoelastic anisotropy, the two latter ones being present as constant surface and variable volume contributions. Other than anisotropy materials constants, readily available from literature, only information about the strain in the films for the determination of the magnetoelastic anisotropy energy is required. Application of the epitaxial Bain path allows to express the strain in the film in terms of substrate lattice constant and film lattice parameter, and thus to obtain an approximate closed expression for the reorientation thickness in terms of lattice mismatch. The model can predict the critical spin reorientation transition thickness with surprising accuracy.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-06-09T21:09:41Z</published>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Physica B 373 (2006) 346--354</arxiv:journal_ref>
+    <author>
+      <name>Artur Braun</name>
+    </author>
+    <arxiv:doi>10.1016/j.physb.2005.12.247</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physb.2005.12.247" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.22855v1</id>
+    <title>Pressure-Dependent hcp-to-fcc Phase Transition Path Derived from Exact Lattice Summations over Inverse Power Law Potentials</title>
+    <updated>2026-10-16T02:55:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.22855v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.22855v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the phase transition between hexagonal close-packed (hcp) and face-centered cubic (fcc) structures along the Burgers-Bain transformation path at pressures up to several hundred gigapascals. We consider a hierarchy of interatomic potentials, from $(n,m)$-Lennard-Jones potentials to extended Lennard-Jones two-body interactions in terms of inverse-power expansions and the Axilrod-Teller-Muto three-body term, alongside density functional theory (DFT) calculations for solid argon. For inverse-power potentials, free energies are evaluated through exact lattice sums and efficient integral representations based on generalizations of the Epstein zeta function to anisotropic interaction kernels, followed by lattice-parameter optimization. This methodology enables an accurate determination of the pressure-dependent Burgers-Bain minimum-energy path and the associated activation barrier for the phase transition. The transformation exhibits pronounced symmetry breaking connecting the Burgers and Bain paths, a feature confirmed by DFT calculations. At high pressure, the hcp-to-fcc activation barrier increases approximately linearly with pressure, owing to the dominant pressure-volume contribution. Including entropy and anharmonic effects yields excellent agreement with experimental temperature-dependent volumes up to the melting point. DFT results also highlight the increasing importance of many-body interactions under compression. Whereas two-body potentials predict that the path passes through the body-centered cubic (bcc) structure only at very high pressures, DFT generally predicts a pathway that bypasses bcc. The Axilrod-Teller-Muto term slightly reduces this discrepancy. Furthermore, DFT performs better at high pressures, where dispersion forces become less important.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T02:55:29Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Tage W. Maltby</name>
+    </author>
+    <author>
+      <name>Andres Robles-Navarro</name>
+    </author>
+    <author>
+      <name>Jonathan K. Hartlaub</name>
+    </author>
+    <author>
+      <name>Andreas A. Buchheit</name>
+    </author>
+    <author>
+      <name>Øivind Wilhelmsen</name>
+    </author>
+    <author>
+      <name>Morten Hammer</name>
+    </author>
+    <author>
+      <name>Peter Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1304.1282v2</id>
+    <title>Prediction of first-order martensitic transitions in strained epitaxial films</title>
+    <updated>2015-01-31T11:03:25Z</updated>
+    <link href="https://arxiv.org/abs/1304.1282v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1304.1282v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coherent epitaxial growth allows to produce crystalline films with strained structures which are unstable in the bulk. Thereby, the relationship between the lattice parameters of the overlayer in the interface plane, $(a,b)$, and its minimum-energy out-of-plane lattice parameter, $c_{\text{min}}(a,b)$, need not be continuous. This general statement is proven by examples of total energy calculations. As a consequence, $c_{\text{min}}$, which is determined by the choice of the substrate, and $c_{\text{min}}$-dependent intrinsic properties of the overlayer cannot always be tuned in a continuous way as one may aim to do by means of strained epitaxy. Employing the model of the epitaxial Bain path we predict that such discontinuities occur in films of the elements V, Nb, Ru, La, Os, and Ir. The abrupt change of $c_{\text{min}}$ can be exploited to switch properties specific to the overlayer material. This is demonstrated for the example of the superconducting critical temperature of a V film which we predict to jump by 20% at a discontinuity of $c_{\text{min}}$</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-04-04T09:17:27Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>New J. Phys. 17 (2015) 023005</arxiv:journal_ref>
+    <author>
+      <name>Stephan Schönecker</name>
+    </author>
+    <author>
+      <name>Manuel Richter</name>
+    </author>
+    <author>
+      <name>Klaus Koepernik</name>
+    </author>
+    <author>
+      <name>Helmut Eschrig</name>
+    </author>
+    <arxiv:doi>10.1088/1367-2630/17/2/023005</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1367-2630/17/2/023005" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1408.3275v2</id>
+    <title>Role of magnetic degrees of freedom in a scenario of phase transformations in steel</title>
+    <updated>2014-09-04T11:09:09Z</updated>
+    <link href="https://arxiv.org/abs/1408.3275v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1408.3275v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The diversity of mesostructures formed in steel at cooling from a high-temperature austenite ("gamma") phase is determined by the interplay of shear reconstructions of crystal lattice and diffusion of carbon. Combining first-principles calculations with large-scale phase-field simulations we demonstrate a decisive role of magnetic degrees of freedom in the formation of energy relief along the Bain path of "gamma"-"alpha" transformation and, thus, in this interplay. We show that there is the main factor, namely, the magnetic state of iron and its evolution with temperature which controls the change in character of the transformation. Based on the computational results we propose a simple model which reproduces, in good agreement with experiment, the most important curves of the phase transformation in Fe-C, namely, the lines relevant to a start of ferrite, bainite, and martensite transformations. Phase-field simulations within the model describe qualitatively typical patterns at these transformations.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-08-14T13:32:41Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Phys. Rev. B 90, 094101 (2014)</arxiv:journal_ref>
+    <author>
+      <name>I. K. Razumov</name>
+    </author>
+    <author>
+      <name>D. V. Boukhvalov</name>
+    </author>
+    <author>
+      <name>M. V. Petrik</name>
+    </author>
+    <author>
+      <name>V. N. Urtsev</name>
+    </author>
+    <author>
+      <name>A. V. Shmakov</name>
+    </author>
+    <author>
+      <name>M. I. Katsnelson</name>
+    </author>
+    <author>
+      <name>Yu. N. Gornostyrev</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.90.094101</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.90.094101" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.01370v1</id>
+    <title>Benchmarking average atom potentials derived from atomic cluster expansions</title>
+    <updated>2026-10-01T09:40:34Z</updated>
+    <link href="https://arxiv.org/abs/2610.01370v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.01370v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Average atom (A-atom) potentials provide a mean-field description of a chemically disordered alloy and are used to predict the properties of solid solutions without short-range order. Such potentials are usually averaged from an existing interatomic potential and are therefore only as accurate as the parent model. Accurate interatomic potentials are themselves difficult to parameterize and can require large training datasets. Here we benchmark a recently developed formalism that computes an exact A-atom potential directly from a linear atomic cluster expansion (ACE). We first fit a linear ACE to Fe-W data generated with an embedded atom method (EAM) potential. The resulting A-atom potential reproduces the properties of the disordered phase computed from an explicit random supercell and from a conventional A-atom potential averaged from the same EAM potential. We then fit a linear ACE to energies and forces computed from electronic structure calculations for about 1500 small Mo-Nb structures with an average of 7 atoms per structure. The A-atom potential derived from this ACE reproduces the DFT elastic constants, lattice parameter, mixing enthalpy, and Bain path of special quasirandom structures. Of the three chemical site bases, only the occupation basis also reproduces the DFT surface energies of the alloy. For Mo-Nb, the A-atom potential also predicts that the ideal solution entropy outweighs the destabilizing vibrational contribution to the finite-temperature free energy of the disordered phase. These benchmarks show that the properties of disordered alloys can be recovered from small training datasets when the chemical site basis is chosen carefully.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T09:40:34Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Deepak Somani</name>
+    </author>
+    <author>
+      <name>Lorenzo Piersante</name>
+    </author>
+    <author>
+      <name>Anirudh Raju Natarajan</name>
+    </author>
+  </entry>
+</feed>

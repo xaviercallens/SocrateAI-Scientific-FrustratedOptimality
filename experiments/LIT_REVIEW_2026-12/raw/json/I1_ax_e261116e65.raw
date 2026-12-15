@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/IeTKzKIMfmzfAgQ3eIEr+x0BREg</id>
+  <title>arXiv Query: search_query=all:"double-Gaussian" AND all:fluid&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:57:25Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22double-Gaussian%22+AND+all:fluid&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1403.0725v1</id>
+    <title>Twofold reentrant melting in a double-Gaussian fluid</title>
+    <updated>2014-03-04T09:35:31Z</updated>
+    <link href="https://arxiv.org/abs/1403.0725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.0725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isotropic pair potentials that are bounded at the origin have been proposed from time to time as models of the effective interaction between macromolecules of interest in the chemical physics of soft matter. We present a thorough study of the phase behavior of point particles interacting through a potential which combines a bounded short-range repulsion with a much weaker attraction at moderate distances, both of Gaussian shape. Notwithstanding the fact that the attraction acts as a small perturbation of the Gaussian-core model potential, the phase diagram of the double-Gaussian model (DGM) is far richer, showing two fluid phases and four distinct solid phases in the case that we have studied. Using free-energy calculations, the various regions of confluence of three distinct phases in the DGM system have all been characterized in detail. Moreover, two distinct lines of reentrant melting are found, and for each of them a rationale is provided in terms of the elastic properties of the solid phases.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-04T09:35:31Z</published>
+    <arxiv:comment>16 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. 140, 084906 (2014)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>C. Speranza</name>
+    </author>
+    <author>
+      <name>G. Malescio</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1063/1.4866897</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4866897" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1410.7607v1</id>
+    <title>Phase behavior of a double-Gaussian fluid displaying water-like features</title>
+    <updated>2014-10-28T13:14:13Z</updated>
+    <link href="https://arxiv.org/abs/1410.7607v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1410.7607v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pair potentials that are bounded at the origin provide an accurate description of the effective interaction for many systems of dissolved soft macromolecules (e.g., flexible dendrimers). Using numerical free-energy calculations, we reconstruct the equilibrium phase diagram of a system of particles interacting through a potential that brings together a Gaussian repulsion with a much weaker Gaussian attraction, close to the thermodynamic stability threshold. Compared to the purely-repulsive model, only the reentrant branch of the melting line survives, since for lower densities solidification is overridden by liquid-vapor separation. As a result, the phase diagram of the system recalls that of water up to moderate (i.e., a few tens MPa) pressures. Upon superimposing a suitable hard core on the double-Gaussian potential, a further transition to a more compact solid phase is induced at high pressure, which might be regarded as the analog of the ice I to ice III transition in water.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-10-28T13:14:13Z</published>
+    <arxiv:comment>13 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review E 90, 012305 (2014)</arxiv:journal_ref>
+    <author>
+      <name>C. Speranza</name>
+    </author>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>G. Malescio</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.90.012305</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.90.012305" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1702.00166v1</id>
+    <title>An analytical model for a full wind turbine wake</title>
+    <updated>2017-02-01T08:56:09Z</updated>
+    <link href="https://arxiv.org/abs/1702.00166v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.00166v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An analytical wind turbine wake model is proposed to predict the wind velocity distribution for all distances downwind of a wind turbine, including the near-wake. This wake model augments the Jensen model and subsequent derivations thereof, and is a direct generalization of that recently proposed by Bastankhah and Porte-Agel. The model is derived by applying conservation of mass and momentum in the context of actuator disk theory, and assuming a distribution of the double-Gaussian type for the velocity deficit in the wake. The physical solutions are obtained by appropriate mixing of the waked- and freestream velocity deficit solutions, reflecting the fact that only a portion of the fluid particles passing through the rotor disk will interact with a blade.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ao-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-01T08:56:09Z</published>
+    <arxiv:comment>Conference Proceedings: The Science of Making Torque from Wind (TORQUE 2016), October 2016, Munich, Germany. Typographical corrections: Expressions for M, N corrected; Caligraphic C replaced with C in a number of places in section 2</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <arxiv:journal_ref>J. Phys.: Conf. Ser. 753 032039, 2016</arxiv:journal_ref>
+    <author>
+      <name>Aidan Keane</name>
+    </author>
+    <author>
+      <name>Pablo E. Olmos Aguirre</name>
+    </author>
+    <author>
+      <name>Hannah Ferchland</name>
+    </author>
+    <author>
+      <name>Peter Clive</name>
+    </author>
+    <author>
+      <name>Daniel Gallacher</name>
+    </author>
+    <arxiv:doi>10.1088/1742-6596/753/3/032039</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-6596/753/3/032039" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1511.04924v1</id>
+    <title>Phase behavior near and beyond the thermodynamic stability threshold</title>
+    <updated>2015-11-16T11:42:15Z</updated>
+    <link href="https://arxiv.org/abs/1511.04924v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1511.04924v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The phase behavior of stabilized dispersions of macromolecules is most easily described in terms of the effective interaction between the centers of mass of solute particles. For molecules like polymer chains, dendrimers, etc., the effective pair potential is {\em finite} at the origin, allowing "particles" to freely interpenetrate each other. Using a double-Gaussian model (DGM) for demonstration, we studied the behavior of the system as a function of the attraction strength $η$. Above a critical strength $η_{\rm c}$, the infinite-size system is Ruelle-unstable, in that it collapses to a cluster of finite volume. As $η_{\rm c}$ is approached from below, the liquid-vapor region exhibits an anomalous widening at low temperature, and the liquid density apparently diverges at the stability threshold. Above $η_{\rm c}$, the thermodynamic plane is divided in two regions, differing in the value of the {\em average} waiting time for collapse, being finite and small on one side of the boundary line, while large or even infinite in the other region. Upon adding a small hard core to the DGM potential, stability is fully recovered and the boundary line is converted to the spinodal line of a transition between fluid phases. We argue that the destabilization of a colloidal dispersion, as induced by the addition of salt or other flocculant, finds a suggestive analogy in the process by which a strengthening of the attraction pushes a stabilized-DGM system inside the fluid-fluid spinodal region.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-11-16T11:42:15Z</published>
+    <arxiv:comment>5 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. E 92, 050301(R) (2015)</arxiv:journal_ref>
+    <author>
+      <name>Gianpietro Malescio</name>
+    </author>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.92.050301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.92.050301" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2010.03873v1</id>
+    <title>A new wake-merging method for wind-farm power prediction in presence of heterogeneous background velocity fields</title>
+    <updated>2020-10-08T10:05:24Z</updated>
+    <link href="https://arxiv.org/abs/2010.03873v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2010.03873v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many wind farms are placed near coastal regions or in proximity of orographic obstacles. The meso-scale gradients that develop in these zones make wind farms operating in velocity fields that are rarely uniform. However, all existing wake-merging methods in engineering wind-farm wake models assume a homogeneous background velocity field in and around the farm, relying on a single wind-speed value usually measured several hundreds of meters upstream of the first row of turbines. In this study, we derive a new momentum-conserving wake-merging method capable of superimposing the waked flow on a heterogeneous background velocity field. We couple the proposed wake-merging method with four different wake models, i.e. the Gaussian, super-Gaussian, double-Gaussian and Ishihara model, and we test its performance against LES data, dual-Doppler radar measurements and SCADA data from the Horns Rev, London Array, and Westermost Rough farm. Next to this, as an additional point of reference, the standard Jensen model with quadratic superposition is also included. Results show that the new method performs similarly to linear superposition of velocity deficits in homogeneous conditions but it shows better performance when a spatially varying background velocity is used. The most accurate estimates are obtained when the wake-merging method is coupled with the double-Gaussian and Gaussian single-wake model. The Ishihara model also shows good agreements with observations. In contrast to this, the Jensen and super-Gaussian wake model underestimate the farm power output for all wind speeds, wind directions and wind farms considered in our analysis.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-10-08T10:05:24Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <arxiv:journal_ref>Wind Energy. 2022; 25( 2): 237- 259</arxiv:journal_ref>
+    <author>
+      <name>Luca Lanzilao</name>
+    </author>
+    <author>
+      <name>Johan Meyers</name>
+    </author>
+    <arxiv:doi>10.1002/we.2669</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1002/we.2669" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.00695v1</id>
+    <title>Discovering an interpretable mathematical expression for a full wind-turbine wake with artificial intelligence enhanced symbolic regression</title>
+    <updated>2024-06-02T10:17:54Z</updated>
+    <link href="https://arxiv.org/abs/2406.00695v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.00695v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The rapid expansion of wind power worldwide underscores the critical significance of engineering-focused analytical wake models in both the design and operation of wind farms. These theoretically-derived ana lytical wake models have limited predictive capabilities, particularly in the near-wake region close to the turbine rotor, due to assumptions that do not hold. Knowledge discovery methods can bridge these gaps by extracting insights, adjusting for theoretical assumptions, and developing accurate models for physical processes. In this study, we introduce a genetic symbolic regression (SR) algorithm to discover an interpretable mathematical expression for the mean velocity deficit throughout the wake, a previously unavailable insight. By incorporating a double Gaussian distribution into the SR algorithm as domain knowledge and designing a hierarchical equation structure, the search space is reduced, thus efficiently finding a concise, physically informed, and robust wake model. The proposed mathematical expression (equation) can predict the wake velocity deficit at any location in the full-wake region with high precision and stability. The model's effectiveness and practicality are validated through experimental data and high-fidelity numerical simulations.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-02T10:17:54Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Ding Wang</name>
+    </author>
+    <author>
+      <name>Yuntian Chen</name>
+    </author>
+    <author>
+      <name>Shiyi Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.13293v1</id>
+    <title>Spatial evolution of droplet size and velocity characteristics in a swirl spray</title>
+    <updated>2024-12-17T19:46:07Z</updated>
+    <link href="https://arxiv.org/abs/2412.13293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.13293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spray drop size distribution generated by atomization of fuel influences several facets of a combustion process such as, fuel-air mixing, reaction kinetics and thrust generation. In a typical spray, the drop size distribution evolves spatially, varying significantly between the near and far regions of the spray. Studies so far have focused on either one of these regions and are unclear on the exact axial location of transition. In this work, we address this crucial gap by considering a swirl atomizer and measuring the droplet characteristics for different liquid flow conditions of the ensuing spray at various radial and axial locations. Our results reveal an axial variation in the scaled radial droplet velocity profiles, not followed by the radial drop size profiles, from which we demarcate the near region as the zone which extends to 2.0 to 2.5 times film breakup length. Beyond this distance, the drop size characteristics are influenced by external factors such as airflow and identified as the far region. Further, we locate the point of origin of the droplet high-velocity stream along the spray centreline to the end of film breakup of the spray. We also find that the global probability density functions for droplet size and velocity which show a bimodal behavior in the near-region and unimodal in the far-region being well represented by the double Gaussian and Gamma distributions, respectively. We further quantify our results by number and volume flux distributions, global mean drop sizes, drop size ($D_d$) axial velocity ($U_a$) correlations, axial velocity based on drop size classification and turbulent kinetic energy (TKE) to reveal the effect of drop inertia and air flow in determining the statistics in both the near and far regions. We anticipate the findings of this work will guide future investigations on combustion processes and combustor design based on spray characteristics.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-17T19:46:07Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>S. K. Vankeswaram</name>
+    </author>
+    <author>
+      <name>V. Kulkarni</name>
+    </author>
+    <author>
+      <name>S. Deivandren</name>
+    </author>
+    <arxiv:doi>10.1016/j.ijmultiphaseflow.2024.105076</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ijmultiphaseflow.2024.105076" title="doi"/>
+  </entry>
+</feed>

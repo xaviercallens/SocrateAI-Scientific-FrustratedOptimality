@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/cgh8VT9sYmltLvctvC/TgEZ5xX8</id>
+  <title>arXiv Query: search_query=ti:"Lifshitz-Petrich"&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-12-15T08:03:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22Lifshitz-Petrich%22&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2509.11293v1</id>
+    <title>Derivative-informed Graph Convolutional Autoencoder with Phase Classification for the Lifshitz-Petrich Model</title>
+    <updated>2025-09-14T14:32:42Z</updated>
+    <link href="https://arxiv.org/abs/2509.11293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.11293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Lifshitz-Petrich (LP) model is a classical model for describing complex spatial patterns such as quasicrystals and multiphase structures. Solving and classifying the solutions of the LP model is challenging due to the presence of high-order gradient terms and the long-range orientational order characteristic of the quasicrystals. To address these challenges, we propose a Derivative-informed Graph Convolutional Autoencoder (DiGCA) to classify the multi-component multi-state solutions of the LP model. The classifier consists of two stages. In the offline stage, the DiGCA phase classifier innovatively incorporates both solutions and their derivatives for training a graph convolutional autoencoder which effectively captures intricate spatial dependencies while significantly reducing the dimensionality of the solution space. In the online phase, the framework employs a neural network classifier to efficiently categorize encoded solutions into distinct phase diagrams. The numerical results demonstrate that the DiGCA phase classifier accurately solves the LP model, classifies its solutions, and rapidly generates detailed phase diagrams in a robust manner, offering significant improvements in both efficiency and accuracy over traditional methods.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-14T14:32:42Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Yanlai Chen</name>
+    </author>
+    <author>
+      <name>Yajie Ji</name>
+    </author>
+    <author>
+      <name>Zhenli Xu</name>
+    </author>
+  </entry>
+</feed>

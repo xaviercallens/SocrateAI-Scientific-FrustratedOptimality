@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/sTYwQ/ISirBhBvTz4nzOgV9Og04</id>
+  <title>arXiv Query: search_query=au:Afkhami-Jeddi AND all:Narain&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:03:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Afkhami-Jeddi+AND+all:Narain&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2006.04839v2</id>
+    <title>Free partition functions and an averaged holographic duality</title>
+    <updated>2021-02-03T05:38:37Z</updated>
+    <link href="https://arxiv.org/abs/2006.04839v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.04839v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the torus partition functions of free bosonic CFTs in two dimensions. Integrating over Narain moduli defines an ensemble-averaged free CFT. We calculate the averaged partition function and show that it can be reinterpreted as a sum over topologies in three dimensions. This result leads us to conjecture that an averaged free CFT in two dimensions is holographically dual to an exotic theory of three-dimensional gravity with $U(1)^c \times U(1)^c$ symmetry and a composite boundary graviton. Additionally, for small central charge $c$, we obtain general constraints on the spectral gap of free CFTs using the spinning modular bootstrap, construct examples of Narain compactifications with a large gap, and find an analytic bootstrap functional corresponding to a single self-dual boson.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-08T18:03:49Z</published>
+    <arxiv:comment>47 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <arxiv:journal_ref>J. High Energ. Phys. 01 (2021) 130</arxiv:journal_ref>
+    <author>
+      <name>Nima Afkhami-Jeddi</name>
+    </author>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Thomas Hartman</name>
+    </author>
+    <author>
+      <name>Amirhossein Tajdini</name>
+    </author>
+    <arxiv:doi>10.1007/JHEP01(2021)130</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/JHEP01(2021)130" title="doi"/>
+  </entry>
+</feed>

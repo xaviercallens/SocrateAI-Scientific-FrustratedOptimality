@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/M4kiSCIoKUOd0MyM6HEgmCqjN9c</id>
+  <title>arXiv Query: search_query=all:"body-centered tetragonal" AND all:"ground state" AND all:potential&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:54:03Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22body-centered+tetragonal%22+AND+(all:%22ground+state%22+AND+all:potential)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0010331v1</id>
+    <title>Crystal structures and freezing of dipolar fluids</title>
+    <updated>2000-10-21T09:43:06Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0010331v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0010331v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We investigate the crystal structure of classical systems of spherical particles with an embedded point dipole at T=0. The ferroelectric ground state energy is calculated using generalizations of the Ewald summation technique. Due to the reduced symmetry compared to the nonpolar case the crystals are never strictly cubic. For the Stockmayer (i.e., Lennard-Jones plus dipolar) interaction three phases are found upon increasing the dipole moment: hexagonal, body-centered orthorhombic, and body-centered tetragonal. An even richer phase diagram arises for dipolar soft spheres with a purely repulsive inverse power law potential $\sim r^{-n}$. A crossover between qualitatively different sequences of phases occurs near the exponent $n=12$. The results are applicable to electro- and magnetorheological fluids. In addition to the exact ground state analysis we study freezing of the Stockmayer fluid by density-functional theory.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2000-10-21T09:43:06Z</published>
+    <arxiv:comment>submitted to Phys. Rev. E</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>B. Groh</name>
+    </author>
+    <author>
+      <name>S. Dietrich</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.63.021203</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.63.021203" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.10491v1</id>
+    <title>Metastable phase of UTe$_2$ formed under high pressure above 5 GPa</title>
+    <updated>2023-10-16T15:13:50Z</updated>
+    <link href="https://arxiv.org/abs/2310.10491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.10491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Uranium ditelluride (UTe$_2$) has attracted recent interest due to its unique superconducting properties, which include the potential for a topological odd-parity superconducting state. Recently, ac-calorimetry measurements under pressure indicate a change in the ground state of UTe$_2$ from superconducting to antiferromagnetic at 1.4 GPa. Here, we investigate the effect of pressure on the crystal structure of UTe$_2$ up to 25 GPa at room temperature using x-ray diffraction. We find that UTe$_2$, which at ambient conditions has an orthorhombic ($Immm$) structure, transforms to a body-centered tetragonal ($I4/mmm$) structure at 5 GPa in a quasi-hydrostatic neon (Ne) pressure transmitting medium. In the absence of a pressure-transmitting medium, this transformation occurs between 5 and 8 GPa. The data were fit with a third-order Birch-Murnaghan equation of state resulting in values of $B_0$=46.0 $\pm$ 0.6 GPa, $B^{\prime}$=9.3 $\pm$ 0.5 (no pressure medium) and $B_0$=42.5 $\pm$ 2.0 GPa, $B^{\prime}$=9.3 (fixed) (neon pressure medium) for the $Immm$ phase. For the $I4/mmm$ phase, $B_0$=78.9 $\pm$ 0.5 GPa and $B^{\prime}$=4.2 $\pm$ 0.1 (no pressure transmitting medium), and $B_0$=70.0 $\pm$ 1.1 GPa and $B^{\prime}$=4.1 $\pm$ 0.2 (neon pressure medium). The high-pressure tetragonal phase is retained after decompression to ambient pressure, with approximately 30% remaining after 2 days. We argue that the observed phase transition into a higher symmetry structure at P~5 GPa (orthorhombic to tetragonal), is accompanied by an increase in the shortest distance between uranium atoms from 3.6 Angstrom (orthorhombic) to 3.9 Angstrom (tetragonal), which suggests localization of the 5f electrons, albeit with a 10.7% decrease in volume.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-16T15:13:50Z</published>
+    <arxiv:comment>Includes supplemental material</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Physical Review Materials 6, 114801 (2022)</arxiv:journal_ref>
+    <author>
+      <name>L. Q. Huston</name>
+    </author>
+    <author>
+      <name>D. Y. Popov</name>
+    </author>
+    <author>
+      <name>A. Weiland</name>
+    </author>
+    <author>
+      <name>M. M. Bordelon</name>
+    </author>
+    <author>
+      <name>P. F. S. Rosa</name>
+    </author>
+    <author>
+      <name>R. L. Rowland</name>
+    </author>
+    <author>
+      <name>B. L. Scott</name>
+    </author>
+    <author>
+      <name>G. Shen</name>
+    </author>
+    <author>
+      <name>C. Park</name>
+    </author>
+    <author>
+      <name>E. K. Moss</name>
+    </author>
+    <author>
+      <name>S. M. Thomas</name>
+    </author>
+    <author>
+      <name>J. D. Thompson</name>
+    </author>
+    <author>
+      <name>B. T. Sturtevant</name>
+    </author>
+    <author>
+      <name>E. D. Bauer</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevMaterials.6.114801</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevMaterials.6.114801" title="doi"/>
+  </entry>
+</feed>

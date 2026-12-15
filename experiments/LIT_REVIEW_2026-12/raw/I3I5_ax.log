@@ -1,0 +1,49 @@
+## 2026-12-15 08:59:10 [ax] query: au:Steuding AND all:Epstein
+url: http://export.arxiv.org/api/query?search_query=au%3ASteuding+AND+all%3AEpstein&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:1506.00856v1 | 2015-06-02 | Nicola M. R. Oswald; Jörn Steuding | Aspects of Zeta-Function Theory in the Mathematical Works of Adolf Hurwitz
+
+## 2026-12-15 08:59:11 [ax] query: all:Epstein AND all:zeta AND all:"absolute convergence" AND all:zeros
+url: http://export.arxiv.org/api/query?search_query=all%3AEpstein+AND+all%3Azeta+AND+all%3A%22absolute+convergence%22+AND+all%3Azeros&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:1402.6682v1 | 2014-02-26 | Youness Lamzouri; Stephen Lester; Maksym Radziwill | Discrepancy bounds for the distribution of the Riemann zeta-function and applications
+
+## 2026-12-15 08:59:13 [ax] query: all:"Leech lattice" AND all:zeta AND all:zeros
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Leech+lattice%22+AND+all%3Azeta+AND+all%3Azeros&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:59:15 [ax] query: all:Niemeier AND all:"Epstein"
+url: http://export.arxiv.org/api/query?search_query=all%3ANiemeier+AND+all%3A%22Epstein%22&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:59:16 [ax] query: all:"Fibonacci zeta" AND all:zeros
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Fibonacci+zeta%22+AND+all%3Azeros&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2609.04993v1 | 2026-09-04 | Marco Mantovanelli | The Right Edge of the Zero Set of the Fibonacci Zeta Function
+
+## 2026-12-15 08:59:18 [ax] query: all:"Arias de Reyna" AND all:"van de Lune"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Arias+de+Reyna%22+AND+all%3A%22van+de+Lune%22&start=0&max_results=20&sortBy=relevance
+total hits: 12; shown: 12
+  arXiv:1404.2183v2 | 2014-04-08 | J. Arias de Reyna; J. van de Lune | Algorithms for determining integer complexity
+  arXiv:1404.1850v1 | 2014-04-07 | J. Arias de Reyna; J. van de Lune | "How many $1$'s are needed?" revisited
+  arXiv:1305.3844v2 | 2013-05-16 | Juan Arias de Reyna; Jan van de Lune | On the exact location of the non-trivial zeros of Riemann's zeta function
+  arXiv:1112.4910v2 | 2011-12-21 | Juan Arias de Reyna; Richard P. Brent; Jan van de Lune | A note on the real part of the Riemann zeta-function
+  arXiv:1107.5134v1 | 2011-07-26 | J. Arias de Reyna; J. van de Lune | Some bounds and limits in the theory of Riemann's zeta function
+  arXiv:1205.4423v2 | 2012-05-20 | Juan Arias de Reyna; Richard P. Brent; Jan van de Lune | On the sign of the real part of the Riemann zeta-function
+  arXiv:1510.06282v1 | 2015-10-17 | Wolfgang Gabcke | On an Inequality Related to a Certain Fourier Cosine Series
+  arXiv:2503.11734v2 | 2025-03-14 | Henk Bruin; Robbert Fokkink | On the records and zeros of a deterministic random walk
+  arXiv:1706.08424v4 | 2017-06-26 | Katherine Cordwell; Alyssa Epstein; Anand Hemmady; Steven J. Miller; Eyvindur A. Palsson; Aaditya Sharma; Stefan Steinerberger; Yen Nhi Truong Vu | On algorithms to calculate integer complexity
+  arXiv:2211.02995v1 | 2022-11-06 | Joshua Zelinsky | Upper Bounds on Integer Complexity
+  arXiv:1511.07842v2 | 2015-11-24 | Christopher E. Shriver | An Application of Markov Chain Analysis to Integer Complexity
+  arXiv:1004.0469v1 | 2010-04-03 | Juan Arias-de-Reyna; Jan van de Lune | A glimpse inside the mathematical kitchen
+
+## 2026-12-15 08:59:20 [ax] query: all:"sigma star" OR all:"supremum of the real parts" AND all:zeros AND all:Dirichlet
+url: http://export.arxiv.org/api/query?search_query=all%3A%22sigma+star%22+OR+all%3A%22supremum+of+the+real+parts%22+AND+all%3Azeros+AND+all%3ADirichlet&start=0&max_results=20&sortBy=relevance
+total hits: 6; shown: 6
+  arXiv:0708.3283v2 | 2007-08-24 | Y. Verbin | Sigma Model Q-balls and Q-Stars
+  arXiv:1108.6065v1 | 2011-08-30 | J. Strohaber; T. Mohamed; N. Hart; F. Zhu; R. Nava; F. Pham; A. A. Kolomenskii; H. Schroeder; G. G. Paulus; H. A. Schuessler | Intensity-resolved ionization yileds of aniline with femtosecond laser pulses
+  arXiv:2608.03022v1 | 2026-08-04 | Nie-Cheng Jian; Xian-Feng Zhao | Does strange meson condensation reduce the moment of inertia of massive proto neutron stars? insights at S = 1 and YL = 0.4
+  arXiv:0807.3430v1 | 2008-07-22 | Lucio Colombi Ciacchi | Modelling the onset of oxide formation on metal surfaces from first principles
+  arXiv:astro-ph/0302061v1 | 2003-02-04 | Neal Miller; Frazer Owen | Abell 2255: Increased Star Formation and AGN Activity in a Cluster-Cluster Merger
+  arXiv:1811.10262v1 | 2018-11-26 | J. M. Vilchez; M. Relano; R. Kennicutt; I. De Looze; M. Molla; M. Galametz | Metals and dust content across the galaxies M101 and NGC 628
+

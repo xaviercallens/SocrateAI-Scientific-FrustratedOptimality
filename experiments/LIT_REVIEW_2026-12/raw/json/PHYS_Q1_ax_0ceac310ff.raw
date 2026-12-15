@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/kKTT4e3nOZWXzBbYO2vLioQtASo</id>
+  <title>arXiv Query: search_query=ti:dipolar AND ti:supersolid AND ti:honeycomb&amp;id_list=&amp;start=0&amp;max_results=6</title>
+  <updated>2026-12-15T08:03:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:dipolar+AND+(ti:supersolid+AND+ti:honeycomb)&amp;start=0&amp;max_results=6&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>6</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2209.10450v1</id>
+    <title>Superfluid properties of a honeycomb dipolar supersolid</title>
+    <updated>2022-09-21T15:53:22Z</updated>
+    <link href="https://arxiv.org/abs/2209.10450v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.10450v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent breakthrough experiments on dipolar condensates have reported the creation of supersolids, including two-dimensional arrays of quantum droplets. Droplet arrays are, however, not the only possible non-trivial density arrangement resulting from the interplay of mean-field instability and quantum stabilization. Several other possible density patterns may occur in trapped condensates at higher densities, including the so-called honeycomb supersolid, a phase that exists, as it is also the case of a triangular droplet supersolid, in the thermodynamic limit. We show that compared to droplet supersolids, honeycomb supersolids have a much-enhanced superfluid fraction while keeping a large density contrast, and constitute in this sense a much better dipolar supersolid. However, in contrast to droplet supersolids, quantized vortices cannot be created in a honeycomb supersolid without driving a transition into a so-called labyrinthic phase. We show that the reduced moment of inertia, and with it the superfluid fraction, can be however reliably probed by studying the dynamics following a scissors-like perturbation.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-21T15:53:22Z</published>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <author>
+      <name>Albert Gallemí</name>
+    </author>
+    <author>
+      <name>Luis Santos</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.106.063301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.106.063301" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2202.13264v2</id>
+    <title>Supersolid-like square- and honeycomb-lattice crystallization of droplets in a dipolar condensate</title>
+    <updated>2022-03-17T17:09:44Z</updated>
+    <link href="https://arxiv.org/abs/2202.13264v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2202.13264v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We demonstrate a supersolid-like spatially-periodic square- and honeycomb-lattice crystallization of droplets, in addition to the commonly-studied triangular-lattice crystallization, in a cylindrically-symmetric quasi-two-dimensional trapped dipolar condensate, using a beyond-mean-field model including a quantum-fluctuation Lee-Huang-Yang-type interaction. These three types of crystallization of droplets may appear for the same atomic interactions and the same trap frequencies. The energy $E$ of all three crystallization as a function of number $N$ of atoms satisfy the universal scaling relation $E\sim N^{0.4}$ indicating that all three arrangements of the droplets should be energetically probable processes of phenomenological interest. The state of square-lattice crystallization may have the central site occupied or unoccupied, corresponding to a parity-symmetric or parity-antisymmetric state, respectively. The state of square-lattice crystallization with the occupied central site and the state of triangular-lattice crystallization, for a fixed $N$, constitute two quasi-degenerate ground states while the other states are low-lying excited states. This makes the square-lattice crystallization with the occupied central site an ideal candidate for future experimental observation.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.PS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-02-27T01:51:57Z</published>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Phys. Rev. A 105, 033311 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Luis E. Young-S.</name>
+    </author>
+    <author>
+      <name>S. K. Adhikari</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.105.033311</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.105.033311" title="doi"/>
+  </entry>
+</feed>

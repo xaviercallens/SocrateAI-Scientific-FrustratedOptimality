@@ -1,0 +1,50 @@
+## 2026-12-15 alphaXiv discover_papers (physics review)
+Q-A: "Vortex lattice phase diagram of two-component BEC: triangular, square, rectangular, stripes; proofs via theta minimization"
+  kw [two-component Bose-Einstein condensate, vortex lattice, square lattice, theta function]
+  hits: cond-mat/0303125 (Kasamatsu-Tsubota-Ueda? vortex phase diagram rotating 2-comp BEC); 1111.6714 (Aftalion-Mason-Wei vortex-peak);
+  1803.06606 (stripes/honeycomb 2-comp); 1110.2135; 1808.09747 (exotic vortex lattices, unequal masses); 2004.13882 (Luo-Wei,
+  minima of sum of theta functions and Mueller-Ho conjecture); 0810.5275; 2207.12913; 2008.02431; 1908.07848;
+  2110.08728 (universally optimal lattice phase transitions, completely monotone, two competing particles)
+Q-B: "Gaussian core model and two-length-scale soft-core potentials: ground states, BCC FCC, BCT"
+  kw [Gaussian core model, body-centered tetragonal, core-softened potential, cluster crystals]
+  hits: 2507.07240; 2508.13918; 2507.13573; 1912.03486 (freezing of two-length-scale systems); 1812.01113; 1707.07897 (soft spheres
+  BCC to Frank-Kasper); 2406.09635 (Burgers-Bain hcp->cuboidal, LJ); 2107.11380 (instability of BCC, sticky hard sphere/LJ,
+  Bain path); 2605.13289; 1709.05512; 1303.4204; 0706.2915; 2507.16277 (Rydberg-dressed bosonic mixtures 3D); 0707.3767
+Q-C: "Minimization of lattice theta and energies in 3D; local optimality; Bain path FCC BCC"
+  kw [lattice energy, theta function, Bain path, BCC, FCC, body-centred tetragonal]
+  hits: 2609.17356 (Luo-Wei SS conjecture); 2612.01679 (BCC/FCC Epstein 3D); 2611.19696 (LJ 3D FCC-tetragonal-simple hexagonal);
+  2610.31456 (Yukawa BCC->FCC); 2610.29732 (BCC Coulomb lattice energy); 2611.09523, 2610.39705, 2610.26553 (BCC quantizer);
+  2611.18368; 2603.27221; 2502.09828; 2504.07338 (Bain-type cuboidal transformations fcc, MCC (mean-centred cubic), bcc, acc;
+  LJ + ATM); 2406.09635; 2610.22855; 2610.28547; 2411.17199; 2511.03353 (hexagonal universally locally optimal)
+## reads (answer_pdf_queries), 2026-12-15
+- 2504.07338 (Robles-Navarro, Cooper, Buchheit, Busse, Burrows, Smits, Schwerdtfeger 2025): pages 1-2,5,7,9-11,24,29-30,33,38-40,42-43,66-67,70 returned.
+  p.7: Bain family A=1 fcc, A=1/sqrt2 "mean centred-cuboidal (mcc)", A=1/2 bcc, A=1/3 acc; "The mcc lattice is the densest isodual lattice in
+  three-dimensional space ... has not been observed in nature so far" (refs Conway-Sloane JNT 48 (1994) 373; Adv. Math. Commun. 1 (2007) 257).
+  LJ + ATM only; no Gaussian / completely monotone potential; mcc never a minimiser in the pages returned.
+- 2501.05746 (Cooper-Schwerdtfeger 2025) FULL (6 pages): Thm 3.1 dL/dA = 0 and d2L/dA2 > 0 at A=1/2 (bcc) for Epstein zeta along the Bain family
+  (local, 1D, symmetrisation of the derivative sum). mcc mentioned only as densest isodual [CS94, Thm 2].
+- 2611.19696 (Luo-Wei 2026, LJ 3D) pages 1-3,23,37,41,43,47,51,61,63,67-69,75,87,97 returned. Thm 1.1: FCC -> body-centred tetragonal L_X
+  (X in (0.23,0.307), i.e. beyond BCC, NOT mcc X=1/sqrt2) -> simple hexagonal. Methods: Lemma 5.5 tetragonal stationary basin (uniform strict
+  convexity on ||S||_F <= 19/1000 with stationary point forced into diag(2u,-u,-u)); degree-12 polynomial + rational monomial bounds; Euler
+  radial identity s^T grad F(S) > ||S||^2/1000 (star-shaped growth); Legendre/support-line functional J and "moment contraction"; Schur-pivot
+  interval Hessian tests; dyadic cell covers (e.g. 81 nodes); outward binary64 arithmetic (Lemma A.1).
+- 2610.31456 (Luo-Wei 2026, Yukawa 3D) pages 1-4,7,9,17,20,22-24,26-27 returned. Ewald split -> positive functional P(L,c) = primal + dual
+  convex-kernel sums; Prop 3.1 compact 5-box (y1,y2,x1,x2,x3); Lemma 3.3 SEPARATE MATRIX CONVEXITY of Y(xi) and Y(xi)^{-1} in each coordinate
+  -> tangent bound P(Y) >= p(c) + tr{S(Q-Y) + T(Q^{-1}-Y^{-1})}, maximised at the 32 corners (Lemma 5.1, Bernstein coefficients in c);
+  local: cubic symmetry reduces Hessian and 3rd variation to finitely many scalars + uniform 4th-variation bound -> FIXED-radius neighbourhood
+  (||log A||_F <= 1/40), Lemma A.2 h/2 - C3/240 - M4/38400 > 0; large kappa: convexity in kappa extends one comparison to a half-line (Lemma 5.4);
+  transition uniqueness: Laplace-transform monotonicity (Thm 6.1).
+- 2110.08728 (Luo-Wei-Zou 2021) pages 1-9,13,22-24,27,31 returned. Thm 1.1 minimum principle on curve Omega_e; Thm 1.2/1.3 square lattice for
+  kappa in [1/3,2/3] for EVERY completely monotone F; Lemma 4.1 duality z -> (z-1)/(z+1) swaps W_1 and W_0; Lemma 4.3-4.7 Montgomery operator
+  L Y = y^{-2}(y^2 Y')' >= 0 + AM-GM X e^{-pi a y} + Y e^{-pi a/y} >= 2 sqrt(XY) e^{-pi a (y+1/y)/2}.
+- 0905.2442 is NOT Cohn-Kumar-Schurmann (wrong id guessed; returned a cosmology paper) - discarded.
+- 0911.2169 (Cohn-Kumar-Schurmann, PRE 80 (2009) 061116) FULL (7 pages). 3D GCM: D3 (FCC) low density, D3* (BCC) high density,
+  coexistence 0.99899854 <= rho <= 1.00100312 (p.3); formal duality 2E_rho+1 / (2E~_{1/rho}+1) = rho; D+_n(alpha) dual to D+_n(1/alpha);
+  anisotropic (one-axis-compressed) ground states in d=5,6,7. Nothing on two-Gaussian potentials or BCT in d=3.
+- 0710.5315 (Torquato-Stillinger, PRL 100 (2008) 020602) FULL (11 pages). Thm 1 duality v(0)+sum_L' v = rho v~(0) + rho sum_{L*}' v~.
+  p.8-9 CONJECTURE: every admissible CM potential (in distance or squared distance) in 2<=d<=8, d=24 has ground states = densest-packing
+  Bravais lattice for rho <= rho1 and its reciprocal for rho >= rho2 (coexistence between). In d=3: FCC / BCC.
+- 2610.12203 (Luo-Wei 2026, complete Mueller-Ho) pages 1-3,5,7,11,13,15,17-21,23,25,27. Square phase for alpha in [alpha_b, alpha_c] with
+  alpha_b = -theta_xx(1;i)/J_xx(i;1/2,1/2), alpha_c = -theta_yy/J_yy (Hessian sign changes of the self-dual point = phase boundaries);
+  centered identity E(z;1/2,1/2) = (1-alpha) theta(1;z) + 2 alpha theta(2;(z+1)/2); concavity in alpha of min over shapes (inf of affine)
+  gives a single crossing; joint convexity on an affine prism + integration of the Hessian along segments; Sylvester / Schur tests.

@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/oGHhSrX+i2A3E8mLh823+PzY0tU</id>
+  <title>arXiv Query: search_query=au:Faulhuber AND au:Petersen&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:04:41Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Faulhuber+AND+au:Petersen&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.02610v2</id>
+    <title>The frame set of the first Hermite function</title>
+    <updated>2026-10-01T13:16:10Z</updated>
+    <link href="https://arxiv.org/abs/2609.02610v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.02610v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We determine the frame set of the first Hermite function, thereby proving a conjecture of Lyubarskii and Nes. A characterization of semi-regular Gabor frames due to Gröchenig, Romero, and Stöckler reduces the problem to a uniqueness question for entire functions in a Gaussian shift-invariant space. We address this question by forming Wronskians of finitely many translates of a Gaussian shift-invariant function. Their common critical points become zeros of increasing multiplicity, while automorphy shows that the Wronskians remain within a Gaussian shift-invariant class. A sharp zero-density theorem then rules out all possible failures of the frame property except at the known rational obstructions. This yields the complete rectangular frame set of the first Hermite function and introduces Wronskian amplification as a new method in Gabor frame theory.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-02T13:51:10Z</published>
+    <arxiv:comment>17 pages; 41 references</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Markus Faulhuber</name>
+    </author>
+    <author>
+      <name>Philipp Petersen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.06278v1</id>
+    <title>Uniqueness of the hexagonal lattice's universal optimality</title>
+    <updated>2026-11-04T10:20:41Z</updated>
+    <link href="https://arxiv.org/abs/2611.06278v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.06278v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We build on a recent proof of the universal optimality of the planar hexagonal lattice. We extend this result to demonstrate that, up to Euclidean motion, the hexagonal lattice is the only periodic configuration with this property.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-04T10:20:41Z</published>
+    <arxiv:comment>11 pages, 31 references</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Markus Faulhuber</name>
+    </author>
+    <author>
+      <name>Philipp Petersen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.05044v2</id>
+    <title>Linear dependence of time-frequency shifts of a Schwartz function</title>
+    <updated>2026-08-18T11:03:25Z</updated>
+    <link href="https://arxiv.org/abs/2608.05044v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.05044v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that a finite number of time-frequency shifts of a Schwartz function can be linearly dependent. This disproves the so-called HRT conjecture of Heil, Ramanathan, and Topiwala. In particular, we provide an example consisting of 12 time-frequency shifts.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-05T16:55:13Z</published>
+    <arxiv:comment>This version (v2) adds a separate, purely analytic proof of a qualitative counterexample, clarifying the construction mechanism; the certified numerical proof of the explicit 12-point counterexample is retained. Supplementary Python code available in the anc folder</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Markus Faulhuber</name>
+    </author>
+    <author>
+      <name>Philipp Petersen</name>
+    </author>
+    <author>
+      <name>Jordy Timo van Velthoven</name>
+    </author>
+    <author>
+      <name>Felix Voigtlaender</name>
+    </author>
+  </entry>
+</feed>

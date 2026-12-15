@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/9a/tekW1q2FOtT/qMtFKfSQCeaM</id>
+  <title>arXiv Query: search_query=all:"Gaussian core model" AND all:lattice&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:59:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Gaussian+core+model%22+AND+all:lattice&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2503.22895v2</id>
+    <title>Critical modular lattices in the Gaussian core model</title>
+    <updated>2026-02-19T15:54:04Z</updated>
+    <link href="https://arxiv.org/abs/2503.22895v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.22895v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss the local analysis of Gaussian potential energy of modular lattices. We present examples of $2$-modular lattices -- such as the $16$-dimensional Barnes-Wall lattice -- and $3$-modular lattices -- such as the $12$-dimensional Coxeter-Todd lattice -- that are locally universally optimal among lattices (in the sense of Cohn and Kumar). We also provide other $2$- and $3$-modular lattices that are not locally universally optimal, or not even critical in the Gaussian core model.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-28T21:50:29Z</published>
+    <arxiv:comment>32 pages, (v2): Computational results reported in Section 5 were wrong in (v1), due to an indexing mistake. Now corrected and thoroughly checked, relevant parts completely rewritten</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Arian Joharian</name>
+    </author>
+    <author>
+      <name>Frank Vallentin</name>
+    </author>
+    <author>
+      <name>Marc Christian Zimmermannn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1603.09684v6</id>
+    <title>The Gaussian core model in high dimensions</title>
+    <updated>2018-04-11T18:28:29Z</updated>
+    <link href="https://arxiv.org/abs/1603.09684v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1603.09684v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove lower bounds for energy in the Gaussian core model, in which point particles interact via a Gaussian potential. Under the potential function $t \mapsto e^{-αt^2}$ with $0 &lt; α&lt; 4π/e$, we show that no point configuration in $\mathbf{R}^n$ of density $ρ$ can have energy less than $(ρ+o(1))(π/α)^{n/2}$ as $n \to \infty$ with $α$ and $ρ$ fixed. This lower bound asymptotically matches the upper bound of $ρ(π/α)^{n/2}$ obtained as the expectation in the Siegel mean value theorem, and it is attained by random lattices. The proof is based on the linear programming bound, and it uses an interpolation construction analogous to those used for the Beurling-Selberg extremal problem in analytic number theory. In the other direction, we prove that the upper bound of $ρ(π/α)^{n/2}$ is no longer asymptotically sharp when $α&gt; πe$. As a consequence of our results, we obtain bounds in $\mathbf{R}^n$ for the minimal energy under inverse power laws $t \mapsto 1/t^{n+s}$ with $s&gt;0$, and these bounds are sharp to within a constant factor as $n \to \infty$ with $s$ fixed.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-03-31T17:08:48Z</published>
+    <arxiv:comment>30 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <arxiv:journal_ref>Duke Math. J. 167, no. 13 (2018), 2417â2455</arxiv:journal_ref>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Matthew de Courcy-Ireland</name>
+    </author>
+    <arxiv:doi>10.1215/00127094-2018-0018</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1215/00127094-2018-0018" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0803.3974v1</id>
+    <title>Gaussian core model phase diagram and pair correlations in high Euclidean dimensions</title>
+    <updated>2008-03-27T16:33:06Z</updated>
+    <link href="https://arxiv.org/abs/0803.3974v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0803.3974v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The physical properties of a classical many-particle system with interactions given by a repulsive Gaussian pair potential are extended to arbitrarily high Euclidean dimensions. The goals of this paper are to characterize the behavior of the pair correlation function (pcf) in various density regimes and to understand the phase properties of the Gaussian core model (GCM) as parametrized by dimension d. To this end, we explore the fluid and crystalline solid phases. For the dilute regime of the fluid phase, a cluster expansion of the pcf in reciprocal temperature is presented, the coefficients of which may be evaluated analytically due to the nature of the Gaussian potential. We present preliminary results concerning the convergence properties of this expansion. The analytical cluster expansion is related to numerical approximations for the pcf in the dense fluid regime by utilizing hypernetted chain, Percus-Yevick, and mean-field closures to the Ornstein-Zernike equation. Based on the results of these comparisons, we provide evidence in support of a decorrelation principle for the GCM in high Euclidean dimensions. In the solid phase, we consider the behavior of the freezing temperature in the limit of zero density and show that it approaches zero itself in this limit for any d via a collective coordinate argument. Duality relations with respect to the energies of a lattice and its dual are then discussed, and these relations aid in the Maxwell double-tangent construction of phase coexistence regions between dual lattices based on lattice summation energies. The results from this analysis are used to draw conclusions about the ground-state structures of the GCM for a given dimension.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-03-27T16:33:06Z</published>
+    <arxiv:comment>23 pages, 8 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Chase E. Zachary</name>
+    </author>
+    <author>
+      <name>Frank H. Stillinger</name>
+    </author>
+    <author>
+      <name>Salvatore Torquato</name>
+    </author>
+    <arxiv:doi>10.1063/1.2928843</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2928843" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.07868v2</id>
+    <title>Critical even unimodular lattices in the Gaussian core model</title>
+    <updated>2022-05-24T10:36:24Z</updated>
+    <link href="https://arxiv.org/abs/2105.07868v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.07868v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider even unimodular lattices which are critical for potential energy with respect to Gaussian potential functions in the manifold of lattices having point density 1. All even unimodular lattices up to dimension 24 are critical. We show how to determine the Morse index in these cases. While all these lattices are either local minima or saddle points, we find lattices in dimension 32 which are local maxima. Also starting from dimension 32 there are non-critical even unimodular lattices.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-17T14:06:17Z</published>
+    <arxiv:comment>31 pages, (v2) suggestions by referees incorporated, to appear in Int. Math. Res. Not. IMRN</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <arxiv:journal_ref>International Mathematics Research Notices, Volume 2023, Issue 6, March 2023, Pages 5352-5396</arxiv:journal_ref>
+    <author>
+      <name>Arne Heimendahl</name>
+    </author>
+    <author>
+      <name>Aurelio Marafioti</name>
+    </author>
+    <author>
+      <name>Antonia Thiemeyer</name>
+    </author>
+    <author>
+      <name>Frank Vallentin</name>
+    </author>
+    <author>
+      <name>Marc Christian Zimmermann</name>
+    </author>
+    <arxiv:doi>10.1093/imrn/rnac164</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/imrn/rnac164" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.11352v1</id>
+    <title>On the degeneracy of ordered ground state configurations of the aspherical Gaussian core model</title>
+    <updated>2020-07-22T11:53:08Z</updated>
+    <link href="https://arxiv.org/abs/2007.11352v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.11352v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We provide rigorous evidence that the ordered ground state configurations of a system of parallel oriented, ellipsoidal particles, interacting via a Gaussian interaction (termed in literature as Gaussian core nematics) {\it must} be infinitely degenerate: we have demonstrated that these configurations originate from the related ground state configuration of the corresponding symmetric Gaussian core system via a suitable stretching operation of this lattice in combination with an arbitrary rotation. These findings explain related observations in former investigations, which then remained unexplained. Our conclusions have far reaching consequences for the search of ground state configurations of other nematic particles.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-22T11:53:08Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Davide Pini</name>
+    </author>
+    <author>
+      <name>Markus Weissenhofer</name>
+    </author>
+    <author>
+      <name>Gerhard Kahl</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0811.1236v2</id>
+    <title>Counterintuitive ground states in soft-core models</title>
+    <updated>2008-12-19T20:23:29Z</updated>
+    <link href="https://arxiv.org/abs/0811.1236v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0811.1236v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  It is well known that statistical mechanics systems exhibit subtle behavior in high dimensions. In this paper, we show that certain natural soft-core models, such as the Gaussian core model, have unexpectedly complex ground states even in relatively low dimensions. Specifically, we disprove a conjecture of Torquato and Stillinger, who predicted that dilute ground states of the Gaussian core model in dimensions 2 through 8 would be Bravais lattices. We show that in dimensions 5 and 7, there are in fact lower-energy non-Bravais lattices. (The nearest three-dimensional analog is the hexagonal close-packing, but it has higher energy than the face-centered cubic lattice.) We believe these phenomena are in fact quite widespread, and we relate them to decorrelation in high dimensions.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-11-07T22:47:12Z</published>
+    <arxiv:comment>7 pages, 4 figures, appeared in Physical Review E (http://pre.aps.org/)</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Physical Review E 78, 061113 (2008)</arxiv:journal_ref>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Abhinav Kumar</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.78.061113</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.78.061113" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0811.0065v1</id>
+    <title>Structural Transitions in A Crystalline Bilayer : The Case of Lennard Jones and Gaussian Core Models</title>
+    <updated>2008-11-01T07:29:00Z</updated>
+    <link href="https://arxiv.org/abs/0811.0065v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0811.0065v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study structural transitions in a system of interacting particles arranged as a crystalline bilayer, as a function of the density $ρ$ and the distance $d$ between the layers. As $d$ is decreased a sequence of transitions involving triangular, rhombic, square and centered rectangular lattices is observed. The sequence of phases and the order of transitions depends on the nature of interactions.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-11-01T07:29:00Z</published>
+    <arxiv:comment>11 pages,6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Tamoghna Das</name>
+    </author>
+    <author>
+      <name>Surajit Sengupta</name>
+    </author>
+    <author>
+      <name>Subhasis Sinha</name>
+    </author>
+    <arxiv:doi>10.1088/0953-8984/21/19/195408</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/0953-8984/21/19/195408" title="doi"/>
+  </entry>
+</feed>

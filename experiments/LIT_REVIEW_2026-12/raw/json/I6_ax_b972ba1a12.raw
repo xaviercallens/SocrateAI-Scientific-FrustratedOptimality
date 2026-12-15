@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/eT708xq4ghBGTtR1veUWcdD0Khc</id>
+  <title>arXiv Query: search_query=all:Narain AND all:"spectral gap" AND all:"c=2"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:03:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Narain+AND+(all:%22spectral+gap%22+AND+all:%22c%3D2%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.22633v1</id>
+    <title>Maximizing the spectral gap for free bosonic CFTs</title>
+    <updated>2026-10-15T20:38:59Z</updated>
+    <link href="https://arxiv.org/abs/2610.22633v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.22633v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the spectral gap $Δ_1$ of Narain CFTs, the smallest scaling dimension of a nonvacuum $U(1)^c_L\times U(1)^c_R$ primary, as a function on the Narain moduli space. Using the exceptional isomorphisms for $SO^+(2,2)$ and $SO^+(3,3)$, we prove the sharp bounds $Δ_1\le 2/3$ at $c=2$ and $Δ_1\le 3/4$ at $c=3$, with equality exactly at the $SU(3)_1$ and $SU(4)_1$ WZW models up to $O(c)\times O(c)$, and we describe local maxima of $Δ_1$. For $4\le c\le 12$, we compare the Narain moduli space with the densest known Euclidean lattices: an arithmetic obstruction excludes five candidates, a computer-assisted classification shows that $E_8$, $K_{12}$, and $BW_{16}$ each admit a unique Narain structure up to lattice automorphisms, and a conceptual argument excludes the Leech lattice.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-15T20:38:59Z</published>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Hyeongjoe Chu</name>
+    </author>
+    <author>
+      <name>Yuchan Jung</name>
+    </author>
+  </entry>
+</feed>

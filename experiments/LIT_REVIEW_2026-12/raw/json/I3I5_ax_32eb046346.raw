@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/SABLVt2GNLbMYZfxKWuEuEKWR3E</id>
+  <title>arXiv Query: search_query=all:"sigma star" OR all:"supremum of the real parts" AND all:zeros AND all:Dirichlet&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:59:20Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22sigma+star%22+OR+(all:%22supremum+of+the+real+parts%22+AND+(all:zeros+AND+all:Dirichlet))&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0708.3283v2</id>
+    <title>Sigma Model Q-balls and Q-Stars</title>
+    <updated>2007-09-04T20:05:34Z</updated>
+    <link href="https://arxiv.org/abs/0708.3283v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0708.3283v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  A new kind of Q-balls is found: Q-balls in a non-linear sigma model. Their main properties are presented together with those of their self-gravitating generalization, sigma model Q-stars. A simple special limit of solutions which are bound by gravity alone (``sigma stars'') is also discussed briefly. The analysis is based on calculating the mass, global U(1) charge and binding energy for families of solutions parameterized by the central value of the scalar field. Two kinds (differing by the potential term) of the new sigma model Q-balls and Q-stars are analyzed. They are found to share some characteristics while differing in other respects like their properties for weak central scalar fields which depend strongly on the form of the potential term. They are also compared with their ``ordinary'' counterparts and although similar in some respects, significant differences are found like the existence of an upper bound on the central scalar field. The sigma model Q-stars also contain non-solitonic solutions whose relation with sigma star solutions is discussed.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-08-24T07:45:24Z</published>
+    <arxiv:comment>Erroneous fig 5 corrected</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <arxiv:journal_ref>Phys.Rev.D76:085018,2007</arxiv:journal_ref>
+    <author>
+      <name>Y. Verbin</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevD.76.085018</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevD.76.085018" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1108.6065v1</id>
+    <title>Intensity-resolved ionization yileds of aniline with femtosecond laser pulses</title>
+    <updated>2011-08-30T20:06:12Z</updated>
+    <link href="https://arxiv.org/abs/1108.6065v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1108.6065v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present experimental results for the ionization of aniline and benzene molecules subjected to intense ultrashort laser pulses. Measured parent molecular ions yields were obtained using a recently developed technique capable of three-dimensional imaging of ion distributions within the focus of a laser beam. By selecting ions originating from the central region of the focus, where the spatial intensity distribution is nearly uniform, volumetric-free intensity-dependent ionization yields were obtained. The measured data revealed a previously unseen resonant-like multiphoton ionization process. Comparison of benzene, aniline and Xe ion yields demonstrate that the observed intensity dependent structures are not due to geometric artifacts in the focus. Finally we attribute the ionization of aniline to a stepwise process going through the pi-sigma^star state which sits 3 photons above the ground state and 2 photons below the continuum.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-08-30T20:06:12Z</published>
+    <arxiv:comment>18 pages, 1 equation and 3 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>J. Strohaber</name>
+    </author>
+    <author>
+      <name>T. Mohamed</name>
+    </author>
+    <author>
+      <name>N. Hart</name>
+    </author>
+    <author>
+      <name>F. Zhu</name>
+    </author>
+    <author>
+      <name>R. Nava</name>
+    </author>
+    <author>
+      <name>F. Pham</name>
+    </author>
+    <author>
+      <name>A. A. Kolomenskii</name>
+    </author>
+    <author>
+      <name>H. Schroeder</name>
+    </author>
+    <author>
+      <name>G. G. Paulus</name>
+    </author>
+    <author>
+      <name>H. A. Schuessler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.03022v1</id>
+    <title>Does strange meson condensation reduce the moment of inertia of massive proto neutron stars? insights at S = 1 and YL = 0.4</title>
+    <updated>2026-08-04T02:08:42Z</updated>
+    <link href="https://arxiv.org/abs/2608.03022v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.03022v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the effects of strange mesons (sigma-star and phi) on the structural and rotational properties of massive proto neutron stars (PNSs) within the relativistic mean-field (RMF) framework. Using the TW99 parametrization with entropy per baryon S=1 and lepton fraction YL=0.4, we solve the TOV equations and compute the moment of inertia via the Hartle-Thorne approximation. Among eight parametrizations, TW99 is chosen as it gives the largest maximum mass. Our results show that strange mesons soften the equation of state at high densities, reducing both the maximum mass and radius. The moment of inertia peaks at a lower central density than the maximum mass, and strange mesons shift this peak toward higher densities while slightly lowering its value. The relative change in I is negligible for PNSs below 2.1 solar mass, but decreases to about -0.6 at 2.7 solar mass, indicating that strangeness effects are most relevant for the most massive stars. Our findings provide useful constraints on the rotational evolution of massive PNSs and their potential gravitational-wave signatures.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-04T02:08:42Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Nie-Cheng Jian</name>
+    </author>
+    <author>
+      <name>Xian-Feng Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0807.3430v1</id>
+    <title>Modelling the onset of oxide formation on metal surfaces from first principles</title>
+    <updated>2008-07-22T09:23:38Z</updated>
+    <link href="https://arxiv.org/abs/0807.3430v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0807.3430v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The formation of ultrathin oxide layers on metal surfaces is a non-thermally-activated process which takes place spontaneously at very low temperatures within nanoseconds. This paper reports mechanistic details of the initial oxidation of bare metal surfaces, in particular Al(111) and TiN(001), as obtained by means of first-principles molecular dynamics modelling within the Density-Functional Theory. It is shown that the reactions of bare metal surfaces with O2 molecules take place according to a 'hot-atom' dissociative mechanism which is triggered by the filling of the sigma-star antibonding molecular orbital and is characterised by a sudden release of a large amount of kinetic energy. This released energy provides a driving force for metal/oxygen place-exchange processes which are responsible for the onset of oxide formation at virtually 0 K and at oxygen coverages well below 1 monolayer (ML). Further simulations of the oxidation reactions reveal that a disordered ultrathin oxide forms on Al(111), whereas a rather ordered structure develops on TiN(001) following a selective oxidation process which leaves clusters of Ti vacancies in the TiN lattice underneath the oxide layer.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-07-22T09:23:38Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>International Journal of Materials Research 98 (2007) 708-716</arxiv:journal_ref>
+    <author>
+      <name>Lucio Colombi Ciacchi</name>
+    </author>
+    <arxiv:doi>10.3139/146.101532</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3139/146.101532" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/astro-ph/0302061v1</id>
+    <title>Abell 2255: Increased Star Formation and AGN Activity in a Cluster-Cluster Merger</title>
+    <updated>2003-02-04T19:37:30Z</updated>
+    <link href="https://arxiv.org/abs/astro-ph/0302061v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/astro-ph/0302061v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Deep VLA 1.4 GHz radio continuum imaging of Abell 2255 is presented. This cluster is among the better nearby candidates for rich cluster-cluster merger systems, with evidence including an elongated X-ray morphology, the presence of a radio halo, and substructure present in its galaxy distribution. Our radio observations reach an rms sensitivity of ~40 uJy/beam, enabling us to detect (at 5 sigma) star formation rates as low as 1.4 M(sun)/year from the center of the cluster out to a radial distance of 3 Mpc. The radio data are complemented by optical imaging and a large spectroscopic database, allowing us to separate all galaxies with M_R &lt; -20 into cluster members and foreground/background galaxies. The spectra are also used to associate the galaxies' radio emission with either star formation or AGN. We compare the resulting cluster radio galaxy population with those of nineteen other nearby Abell clusters, and find strong evidence for an increase in the frequency of radio galaxies in Abell 2255. This increase is seen in two separate types of galaxies: powerful radio AGN and optically-faint star forming galaxies. The optical spectra of the latter often indicate current or recent starbursts, and these galaxies appear to be distributed along an axis perpendicular to the probable merger axis. We assess these factors in light of models of galaxy evolution, and suggest that the cluster-cluster merger is responsible for triggering galaxy activity in Abell 2255.</summary>
+    <category term="astro-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-02-04T19:37:30Z</published>
+    <arxiv:comment>21 pages, plus 13 JPEG figures; to appear in the Astronomical Journal</arxiv:comment>
+    <arxiv:primary_category term="astro-ph"/>
+    <author>
+      <name>Neal Miller</name>
+      <arxiv:affiliation>NRC/NASA GSFC</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Frazer Owen</name>
+      <arxiv:affiliation>NRAO</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1086/374767</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1086/374767" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1811.10262v1</id>
+    <title>Metals and dust content across the galaxies M101 and NGC 628</title>
+    <updated>2018-11-26T10:04:15Z</updated>
+    <link href="https://arxiv.org/abs/1811.10262v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1811.10262v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a spatially resolved study of the relation between dust and metallicity in the nearby spiral galaxies M101 (NGC 5457) and NGC 628 (M74). We explore the relation between the chemical abundances of their gas and stars with their dust content and their chemical evolution. The empirical spatially resolved oxygen effective yield and the gas to dust mass ratio (GDR) across both disc galaxies are derived, sampling one dex in oxygen abundance. We find that the metal budget of the NGC 628 disc and most of the M101 disc appears consistent with the predictions of the simple model of chemical evolution for an oxygen yield between half and one solar, whereas the outermost region (R&lt;0.8R25) of M101 presents deviations suggesting the presence of gas flows. The GDR-metallicity relation shows a two slopes behaviour, with a break at 12+log(O/H)~8.4, a critical metallicity predicted by theoretical dust models when stardust production equals grain growth. A relation between GDR and the fraction of molecular to total gas, Sigma(H2)/Sigma(gas) is also found. We suggest an empirical relationship between GDR and the combination of 12+log(O/H), for metallicity, and Sigma(H2)/Sigma(gas), a proxy for the molecular clouds fraction. The GDR is closely related with metallicity at low abundance and with Sigma(H2)/Sigma(gas) for higher metallicities suggesting ISM dust growth. The ratio Sigma(dust)/Sigma(star) correlates well with 12 + log(O/H) and strongly with log(N/O) in both galaxies. For abundances below the critical one, the 'stardust' production gives us a constant value suggesting a stellar dust yield similar to the oxygen yield.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-11-26T10:04:15Z</published>
+    <arxiv:comment>16 pages, 14 Figures, accepted in MNRAS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <author>
+      <name>J. M. Vilchez</name>
+    </author>
+    <author>
+      <name>M. Relano</name>
+    </author>
+    <author>
+      <name>R. Kennicutt</name>
+    </author>
+    <author>
+      <name>I. De Looze</name>
+    </author>
+    <author>
+      <name>M. Molla</name>
+    </author>
+    <author>
+      <name>M. Galametz</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/sty3455</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/sty3455" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/sxQ9kuFti/S2pH40kt+3OsktmQk</id>
+  <title>arXiv Query: search_query=all:Lean AND all:"universal optimality"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:04:35Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Lean+AND+all:%22universal+optimality%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.11460v1</id>
+    <title>Trees with Benefits: Stochastic Hop-Constrained Ramsey-Type Embeddings with Logarithmic Expected Distortion</title>
+    <updated>2026-12-07T16:49:28Z</updated>
+    <link href="https://arxiv.org/abs/2612.11460v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.11460v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study graph embeddings into trees that aim to preserve hop-constrained (h.c.) distances, i.e., shortest distances restricted to paths with at most $h$ edges. Such constraints arise naturally in network design and distributed computing. However, the resulting h.c. distances are non-metric, making classical embeddings inapplicable. Recent breakthroughs show that this barrier can be overcome by so-called Ramsey trees, i.e., by excluding a small $\varepsilon$ fraction of outlier vertices and embedding the remainder. There, all $h$-hop distances are approximated with a polylogarithmic bicriteria loss in distance and hop-stretch.
+  We present a stochastic hop-constrained Ramsey-type embedding into a distribution of hierarchically separated trees (HSTs) that simultaneously achieves (1) worst-case distortion $\tilde{O}(\log n)/\varepsilon$, (2) worst-case hop-stretch $\tilde{O}(\log n)/\varepsilon$, and (3) expected distortion $\tilde{O}(\log n)$, while each vertex is excluded with probability at most $\varepsilon$. This improves several logarithmic factors over known results. In particular, in the $\varepsilon=n^{-Θ(1)}$ regime (used in several of the applications) our expected distortion constitutes a quadratic improvement over previously known bounds. We show that our bounds are tight (up to second-order terms) for each of the three parameters independently, even when the other two parameters are unrestricted and the target is allowed to be an arbitrary tree rather than being restricted to an HST. Our results directly improve h.c. oblivious routing and its many seemingly unrelated downstream applications, including universally-optimal distributed algorithms, completion-time competitive routing, buy-at-bulk set connectivity, and fault-tolerant network design.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-07T16:49:28Z</published>
+    <arxiv:comment>53 pages, 4 figures, 5 tables. Theorems 1-4 are formally verified in Lean 4</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Arnold Filtser</name>
+    </author>
+    <author>
+      <name>Goran Zuzic</name>
+    </author>
+  </entry>
+</feed>

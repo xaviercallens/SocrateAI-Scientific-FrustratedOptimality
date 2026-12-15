@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/N7t+6q1o5ZVNo2wj6faqMcOzeTI</id>
+  <title>arXiv Query: search_query=all:"universal optimality" AND all:lattice AND all:"dimension three"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:56:51Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22universal+optimality%22+AND+(all:lattice+AND+all:%22dimension+three%22)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>0</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+</feed>

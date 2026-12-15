@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/t6+nRBRcGWPb+4B3IgxYXV8pxHI</id>
+  <title>arXiv Query: search_query=ti:"formal duality" AND ti:"Gaussian core"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-15T08:01:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22formal+duality%22+AND+ti:%22Gaussian+core%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0911.2169v2</id>
+    <title>Ground states and formal duality relations in the Gaussian core model</title>
+    <updated>2010-08-16T21:14:34Z</updated>
+    <link href="https://arxiv.org/abs/0911.2169v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0911.2169v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study dimensional trends in ground states for soft-matter systems. Specifically, using a high-dimensional version of Parrinello-Rahman dynamics, we investigate the behavior of the Gaussian core model in up to eight dimensions. The results include unexpected geometric structures, with surprising anisotropy as well as formal duality relations. These duality relations suggest that the Gaussian core model possesses unexplored symmetries, and they have implications for a broad range of soft-core potentials.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-11-11T16:18:57Z</published>
+    <arxiv:comment>7 pages, 1 figure, appeared in Physical Review E (http://pre.aps.org)</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Physical Review E 80, 061116 (2009)</arxiv:journal_ref>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Abhinav Kumar</name>
+    </author>
+    <author>
+      <name>Achill Schuermann</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.80.061116</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.80.061116" title="doi"/>
+  </entry>
+</feed>

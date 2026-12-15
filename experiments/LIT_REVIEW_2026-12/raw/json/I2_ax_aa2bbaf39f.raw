@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/iD9/rVQcG2dKdTg9wXcjwHMUneM</id>
+  <title>arXiv Query: search_query=all:"no universally optimal"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:56:57Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22no+universally+optimal%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>360</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2307.15822v4</id>
+    <title>Universally Optimal Periodic Configurations in the Plane</title>
+    <updated>2025-10-15T12:07:55Z</updated>
+    <link href="https://arxiv.org/abs/2307.15822v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.15822v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop lower bounds for the energy of configurations in $\mathbb{R}^d$ periodic with respect to a lattice. In certain cases, the construction of sharp bounds can be formulated as a finite dimensional, multivariate polynomial interpolation problem. We use this framework to show a scaling of the equitriangular lattice $A_2$ is universally optimal among all configurations of the form $ω_4+ A_2$ where $ω_4$ is a 4-point configuration in $\mathbb{R}^2$. Likewise, we show a scaling and rotation of $A_2$ is universally optimal among all configurations of the form $ω_6+L$ where $ω_6$ is a 6-point configuration in $\mathbb{R}^2$ and $L=\mathbb{Z} \times \sqrt{3} \mathbb{Z}$.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-28T21:45:46Z</published>
+    <arxiv:comment>58 pages, 13 figures. Mathematica output attached. To view attachments, please download and extract the gzipped tar source file listed under "Other formats"</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <arxiv:journal_ref>Hardin, Doug, and Nathaniel Tenpas. 2025. Universally Optimal Periodic Configurations in the Plane. Discrete Analysis, October</arxiv:journal_ref>
+    <author>
+      <name>Doug Hardin</name>
+    </author>
+    <author>
+      <name>Nathaniel Tenpas</name>
+    </author>
+    <arxiv:doi>10.19086/da.144978</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.19086/da.144978" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0607447v3</id>
+    <title>The D_4 root system is not universally optimal</title>
+    <updated>2008-09-09T01:40:56Z</updated>
+    <link href="https://arxiv.org/abs/math/0607447v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0607447v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We prove that the D_4 root system (equivalently, the set of vertices of the regular 24-cell) is not a universally optimal spherical code. We further conjecture that there is no universally optimal spherical code of 24 points in S^3, based on numerical computations suggesting that every 5-design consisting of 24 points in S^3 is in a 3-parameter family (which we describe explicitly, based on a construction due to Sali) of deformations of the D_4 root system.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-07-19T02:35:49Z</published>
+    <arxiv:comment>11 pages, updated to incorporate small changes in published version</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <arxiv:journal_ref>Experimental Mathematics 16 (2007), 313-320</arxiv:journal_ref>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>John H. Conway</name>
+    </author>
+    <author>
+      <name>Noam D. Elkies</name>
+    </author>
+    <author>
+      <name>Abhinav Kumar</name>
+    </author>
+    <arxiv:doi>10.1080/10586458.2007.10129008</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1080/10586458.2007.10129008" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.17327v2</id>
+    <title>Simpler Universally Optimal Dijkstra</title>
+    <updated>2026-03-12T11:48:44Z</updated>
+    <link href="https://arxiv.org/abs/2504.17327v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.17327v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let G be a weighted (directed) graph with n vertices and m edges. Given a source vertex s, Dijkstra's algorithm computes the shortest path lengths from s to all other vertices in O(m + n log n) time. This bound is known to be worst-case optimal via a reduction to sorting. Theoretical computer science has developed numerous fine-grained frameworks for analyzing algorithmic performance beyond standard worst-case analysis, such as instance optimality and output sensitivity. Haeupler et al. [FOCS '24] consider the notion of universal optimality, a refined complexity measure that accounts for both the graph topology and the edge weights. For a fixed graph topology, the universal running time of a weighted graph algorithm is defined as its worst-case running time over all possible edge weightings of G. An algorithm is universally optimal if no other algorithm achieves a better asymptotic universal running time on any particular graph topology. They show that Dijkstra's algorithm can be made universally optimal by replacing the heap with a custom data structure.
+  We revisit their result. We introduce a simple heap property called timestamp optimality, where the cost of popping an element x is logarithmic in the number of elements inserted between pushing and popping x. We show that timestamp optimal heaps are not only easier to define but also easier to implement. Using these timestamps, we provide a significantly simpler proof that Dijkstra's algorithm, with the right kind of heap, is universally optimal.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-24T07:40:44Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Ivor van der Hoog</name>
+    </author>
+    <author>
+      <name>Eva Rotenberg</name>
+    </author>
+    <author>
+      <name>Daniel Rutschmann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.13812v4</id>
+    <title>A Characterization of Universally Optimal Queueing Regimes</title>
+    <updated>2026-07-08T06:40:29Z</updated>
+    <link href="https://arxiv.org/abs/2401.13812v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.13812v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider an M/M/s queueing model in which customers strategically decide, based on the service reward and waiting cost, whether to join upon arrival or balk and, at any time, whether to remain in the queue or renege. Rational strategic behavior yields an equilibrium whose outcome may be socially efficient or inefficient, depending on the queueing regime. Some regimes yield an efficient equilibrium only under precise calibration to the model parameters. Others are universally optimal, meaning that their equilibrium outcome is efficient for all parameter values. Universal optimality is therefore an appealing property for a planner choosing a queueing regime. We characterize the class of universally optimal queueing regimes. A by-product of our characterization is that preemption plays an unavoidable role in universally optimal regimes.</summary>
+    <category term="econ.TH" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-24T21:07:02Z</published>
+    <arxiv:primary_category term="econ.TH"/>
+    <author>
+      <name>Marco Scarsini</name>
+    </author>
+    <author>
+      <name>Eran Shmaya</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.15977v1</id>
+    <title>Universally Optimal Decremental Tree Minima</title>
+    <updated>2026-02-17T19:59:54Z</updated>
+    <link href="https://arxiv.org/abs/2602.15977v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.15977v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An algorithm on weighted graphs is called universally optimal if it is optimal for every input graph, in the worst case taken over all weight assignments. Informally, this means the algorithm is competitive even with algorithms that are optimized for only one specific input graph. Universal optimality was recently introduced [Haeupler et al. 2024] as an alternative to the stronger, but often unachievable instance optimality.
+  In this paper, we extend the concept of universal optimality to data structures. In particular, we investigate the following dynamic graph problem: Given a vertex-weighted forest, maintain the minimum-weight vertex of every tree under edge deletions. The problem requires $Θ(\log n)$ amortized time per operation in general, but only $O(1)$ time if the initial forest is a path.
+  We present a data structure that has optimal total running time for every fixed initial forest and every fixed number of operations/queries $m$, when taking the worst case over all weight assignments and operation sequences of length $m$. This definition of universal optimality is easily adapted to other data structure problems.
+  Our result combines two techniques: (1) A decomposition of the input into paths, to take advantage of the $O(1)$-time path-specific data structure; and (2) splay trees [Sleator and Tarjan 1985], which, informally speaking, are used to optimally handle a certain sorting-related subproblem. We apply our data structure to solve problems related to Cartesian trees, path minimum queries, and bottleneck vertex/edge queries, each with a certain universal optimality guarantee. Our data structure also can be modified to support edge weights instead of vertex weights. Further, it generalizes to support semigroup sum queries instead of minimum queries, in universally optimal time.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-17T19:59:54Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Benjamin Aram Berendsohn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1405.6257v2</id>
+    <title>Universally optimal designs for two interference models</title>
+    <updated>2015-04-03T05:37:41Z</updated>
+    <link href="https://arxiv.org/abs/1405.6257v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1405.6257v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A systematic study is carried out regarding universally optimal designs under the interference model, previously investigated by Kunert and Martin [Ann. Statist. 28 (2000) 1728-1742] and Kunert and Mersmann [J. Statist. Plann. Inference 141 (2011) 1623-1632]. Parallel results are also provided for the undirectional interference model, where the left and right neighbor effects are equal. It is further shown that the efficiency of any design under the latter model is at least its efficiency under the former model. Designs universally optimal for both models are also identified. Most importantly, this paper provides Kushner'ss type linear equations system as a necessary and sufficient condition for a design to be universally optimal. This result is novel for models with at least two sets of treatment-related nuisance parameters, which are left and right neighbor effects here. It sheds light on other models in deriving asymmetric optimal or efficient designs.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-05-24T02:14:53Z</published>
+    <arxiv:comment>Published in at http://dx.doi.org/10.1214/14-AOS1287 the Annals of Statistics (http://www.imstat.org/aos/) by the Institute of Mathematical Statistics (http://www.imstat.org)</arxiv:comment>
+    <arxiv:primary_category term="math.ST"/>
+    <arxiv:journal_ref>Annals of Statistics 2015, Vol. 43, 501-518</arxiv:journal_ref>
+    <author>
+      <name>Wei Zheng</name>
+    </author>
+    <arxiv:doi>10.1214/14-AOS1287</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1214/14-AOS1287" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.13556v2</id>
+    <title>Universally Optimal Multivariate Crossover Designs</title>
+    <updated>2024-07-15T06:56:25Z</updated>
+    <link href="https://arxiv.org/abs/2311.13556v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.13556v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this article, universally optimal multivariate crossover designs are studied. The multiple response crossover design is motivated by a $3 \times 3$ crossover setup, where the effect of $3$ doses of an oral drug are studied on gene expressions related to mucosal inflammation. Subjects are assigned to three treatment sequences and response measurements on $5$ different gene expressions are taken from each subject in each of the $3$ time periods. To model multiple or $g$ responses, where $g&gt;1$, in a crossover setup, a multivariate fixed effect model with both direct and carryover treatment effects is considered. It is assumed that there are non zero within response correlations, while between response correlations are taken to be zero. The information matrix corresponding to the direct effects is obtained and some results are studied. The information matrix in the multivariate case is shown to differ from the univariate case, particularly in the completely symmetric property. For the $g&gt;1$ case, with $t$ treatments and $p$ periods, for $p=t \geq 3$, the design represented by a Type $\rm{I}$ orthogonal array of strength $2$ is proved to be universally optimal over the class of binary designs, for the direct treatment effects.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-22T17:57:51Z</published>
+    <arxiv:comment>18 Pages, 2 Figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Shubham Niphadkar</name>
+    </author>
+    <author>
+      <name>Siuli Mukhopadhyay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.09040v1</id>
+    <title>Universally optimal (wiretap) codes</title>
+    <updated>2026-08-10T02:45:25Z</updated>
+    <link href="https://arxiv.org/abs/2608.09040v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.09040v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Universally optimal (UO) codes were introduced by H. Cohn and A. Kumar in 2007 and later extended to the discrete setting by Cohn and Y. Zhao. They minimize the ``energy'' among all codes of the same size for a certain class of potential functions. So far only a small number of specific functionals have been linked to information theory problems. We add one more, showing that UO codes optimize $α$-mutual information for $α=2$ in the context of wiretap channels with a noiseless main channel. This implies that UO codes are optimal for transmission over this type of wiretap channels.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-10T02:45:25Z</published>
+    <arxiv:comment>Accepted to IEEE ISIT 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Madhura Pathegama</name>
+    </author>
+    <author>
+      <name>Alexander Barg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.06317v1</id>
+    <title>Universally Optimal Deterministic Broadcasting in the HYBRID Distributed Model</title>
+    <updated>2023-04-13T07:55:23Z</updated>
+    <link href="https://arxiv.org/abs/2304.06317v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.06317v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In theoretical computer science, it is a common practice to show existential lower bounds for problems, meaning there is a family of pathological inputs on which no algorithm can do better. However, most inputs of interest can be solved much more efficiently, giving rise to the notion of universally optimal algorithms, which run as fast as possible on every input. Questions on the existence of universally optimal algorithms were first raised by Garay, Kutten, and Peleg in FOCS '93. This research direction reemerged recently through a series of works, including the influential work of Haeupler, Wajc, and Zuzic in STOC '21, which resolves some of these decades-old questions in the supported CONGEST model.
+  We work in the HYBRID distributed model, which analyzes networks combining both global and local communication. Much attention has recently been devoted to solving distance related problems, such as All-Pairs Shortest Paths (APSP) in HYBRID, culminating in a $\tilde Θ(n^{1/2})$ round algorithm for exact APSP. However, by definition, every problem in HYBRID is solvable in $D$ (diameter) rounds, showing that it is far from universally optimal.
+  We show the first universally optimal algorithms in HYBRID, by presenting a fundamental tool that solves any broadcasting problem in a universally optimal number of rounds, deterministically. Specifically, we consider the problem in a graph $G$ where a set of $k$ messages $M$ distributed arbitrarily across $G$, requires every node to learn all of $M$. We show a universal lower bound and a matching, deterministic upper bound, for any graph $G$, any value $k$, and any distribution of $M$ across $G$.
+  This broadcasting tool opens a new exciting direction of research into showing universally optimal algorithms in HYBRID. As an example, we use it to obtain algorithms for approximate and exact APSP in general and sparse graphs.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-13T07:55:23Z</published>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Yi-Jun Chang</name>
+    </author>
+    <author>
+      <name>Oren Hecht</name>
+    </author>
+    <author>
+      <name>Dean Leitersdorf</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.05594v2</id>
+    <title>A Family of Universally Optimal Configurations on Rectangular Flat Tori</title>
+    <updated>2023-11-28T19:17:25Z</updated>
+    <link href="https://arxiv.org/abs/2311.05594v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.05594v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We utilize recently introduced linear programming bounds for the energy of periodic configurations in $\mathbb{R}^d$ to construct configurations which are universally optimal among those of the form $ω_4+L_β$, where $ω_4$ is a 4-point multiset and $L_β\subseteq \mathbb{R}^2$ is a rectangular lattice. For two values of the parameter $β$, the configurations are obtained from the $A_2$ lattice. Other values of $β$ yield the third, and largest cardinality, class of examples of $Λ$-universally optimal configurations which do not arise from lattices $Λ$ known or conjectured to be universally optimal in $\mathbb{R}^d$.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-09T18:53:42Z</published>
+    <arxiv:comment>16 pages, 2 figures, Mathematica output attached. To view attachments, please download and extract the gzipped tar source file listed under "Other formats"</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Nathaniel Tenpas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.09548v2</id>
+    <title>Universally Optimal Information Dissemination and Shortest Paths in the HYBRID Distributed Model</title>
+    <updated>2024-05-17T16:07:02Z</updated>
+    <link href="https://arxiv.org/abs/2311.09548v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.09548v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work we consider the HYBRID model of distributed computing, introduced recently by Augustine, Hinnenthal, Kuhn, Scheideler, and Schneider (SODA 2020), where nodes have access to two different communication modes: high-bandwidth local communication along the edges of the graph and low-bandwidth all-to-all communication, capturing the non-uniform nature of modern communication networks.
+  Prior work in HYBRID has focused on showing existentially optimal algorithms, meaning there exists a pathological family of instances on which no algorithm can do better. This neglects the fact that such worst-case instances often do not appear or can be actively avoided in practice. In this work, we focus on the notion of universal optimality, first raised by Garay, Kutten, and Peleg (FOCS 1993). Roughly speaking, a universally optimal algorithm is one that, given any input graph, runs as fast as the best algorithm designed specifically for that graph.
+  We show the first universally optimal algorithms in HYBRID. We present universally optimal solutions for fundamental information dissemination tasks, such as broadcasting and unicasting multiple messages in HYBRID. Furthermore, we apply these tools to obtain universally optimal solutions for various shortest paths problems in HYBRID.
+  A main conceptual contribution of this work is the conception of a new graph parameter called neighborhood quality that captures the inherent complexity of many fundamental graph problems in HYBRID.
+  We also show new existentially optimal shortest paths algorithms in HYBRID, which are utilized as key subroutines in our universally optimal algorithms and are of independent interest. Our new algorithms for $k$-source shortest paths match the existing $\tildeΩ(\sqrt{k})$ lower bound for all $k$. Previously, the lower bound was only known to be tight when $k \in \tildeΩ(n^{2/3})$.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-16T04:00:56Z</published>
+    <arxiv:comment>This work combines the three preprints arXiv:2304.06317, arXiv:2304.07107, and arXiv:2306.05977 with some improved results</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yi-Jun Chang</name>
+    </author>
+    <author>
+      <name>Oren Hecht</name>
+    </author>
+    <author>
+      <name>Dean Leitersdorf</name>
+    </author>
+    <author>
+      <name>Philipp Schneider</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1303.2800v1</id>
+    <title>Universally optimal crossover designs under subject dropout</title>
+    <updated>2013-03-12T08:13:22Z</updated>
+    <link href="https://arxiv.org/abs/1303.2800v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1303.2800v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Subject dropout is very common in practical applications of crossover designs. However, there is very limited design literature taking this into account. Optimality results have not yet been well established due to the complexity of the problem. This paper establishes feasible, as well as necessary and sufficient conditions for a crossover design to be universally optimal in approximate design theory in the presence of subject dropout. These conditions are essentially linear equations with respect to proportions of all possible treatment sequences being applied to subjects and hence they can be easily solved. A general algorithm is proposed to derive exact designs which are shown to be efficient and robust.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-03-12T08:13:22Z</published>
+    <arxiv:comment>Published in at http://dx.doi.org/10.1214/12-AOS1074 the Annals of Statistics (http://www.imstat.org/aos/) by the Institute of Mathematical Statistics (http://www.imstat.org)</arxiv:comment>
+    <arxiv:primary_category term="math.ST"/>
+    <arxiv:journal_ref>Annals of Statistics 2013, Vol. 41, No. 1, 63-90</arxiv:journal_ref>
+    <author>
+      <name>Wei Zheng</name>
+    </author>
+    <arxiv:doi>10.1214/12-AOS1074</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1214/12-AOS1074" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.08074v1</id>
+    <title>Universally Optimal Designs for the Two-dimensional Interference Model</title>
+    <updated>2017-05-23T04:41:05Z</updated>
+    <link href="https://arxiv.org/abs/1705.08074v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.08074v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>There have been some major advances in the theory of optimal designs for interference models. However, the majority of them focus on one-dimensional layout of the block and the study for two-dimensional interference model is quite limited partly due to technical difficulties. This paper tries to fill this gap. Specifically, it systematically characterizes all possible universally optimal designs simultaneously. Computational issues are also addressed with theoretical backup.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-23T04:41:05Z</published>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>A. S. Hedayat</name>
+    </author>
+    <author>
+      <name>Heng Xu</name>
+    </author>
+    <author>
+      <name>Wei Zheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1008.0256v1</id>
+    <title>Impossibility of Differentially Private Universally Optimal Mechanisms</title>
+    <updated>2010-08-02T09:21:45Z</updated>
+    <link href="https://arxiv.org/abs/1008.0256v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1008.0256v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The notion of a universally utility-maximizing privacy mechanism was recently introduced by Ghosh, Roughgarden, and Sundararajan [STOC 2009]. These are mechanisms that guarantee optimal utility to a large class of information consumers, simultaneously, while preserving Differential Privacy [Dwork, McSherry, Nissim, and Smith, TCC 2006]. Ghosh et al. have demonstrated, quite surprisingly, a case where such a universally-optimal differentially-private mechanisms exists, when the information consumers are Bayesian. This result was recently extended by Gupte and Sundararajan [PODS 2010] to risk-averse consumers.
+  Both positive results deal with mechanisms (approximately) computing a single count query (i.e., the number of individuals satisfying a specific property in a given population), and the starting point of our work is a trial at extending these results to similar settings, such as sum queries with non-binary individual values, histograms, and two (or more) count queries. We show, however, that universally-optimal mechanisms do not exist for all these queries, both for Bayesian and risk-averse consumers.
+  For the Bayesian case, we go further, and give a characterization of those functions that admit universally-optimal mechanisms, showing that a universally-optimal mechanism exists, essentially, only for a (single) count query. At the heart of our proof is a representation of a query function $f$ by its privacy constraint graph $G_f$ whose edges correspond to values resulting by applying $f$ to neighboring databases.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-08-02T09:21:45Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Hai Brenner</name>
+    </author>
+    <author>
+      <name>Kobbi Nissim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1901.08022v3</id>
+    <title>A Universally Optimal Multistage Accelerated Stochastic Gradient Method</title>
+    <updated>2019-10-28T01:08:22Z</updated>
+    <link href="https://arxiv.org/abs/1901.08022v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1901.08022v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of minimizing a strongly convex, smooth function when we have noisy estimates of its gradient. We propose a novel multistage accelerated algorithm that is universally optimal in the sense that it achieves the optimal rate both in the deterministic and stochastic case and operates without knowledge of noise characteristics. The algorithm consists of stages that use a stochastic version of Nesterov's method with a specific restart and parameters selected to achieve the fastest reduction in the bias-variance terms in the convergence rate bounds.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-01-23T17:34:55Z</published>
+    <arxiv:comment>33rd Conference on Neural Information Processing Systems (NeurIPS 2019)</arxiv:comment>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Necdet Serhat Aybat</name>
+    </author>
+    <author>
+      <name>Alireza Fallah</name>
+    </author>
+    <author>
+      <name>Mert Gurbuzbalaban</name>
+    </author>
+    <author>
+      <name>Asuman Ozdaglar</name>
+    </author>
+  </entry>
+</feed>

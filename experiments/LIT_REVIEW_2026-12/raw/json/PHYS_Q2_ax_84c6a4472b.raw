@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/wQ9VfQQMw3OEOcgupTkjXM/LD9s</id>
+  <title>arXiv Query: search_query=au:Torquato AND au:Stillinger AND ti:duality&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-12-15T08:01:41Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Torquato+AND+(au:Stillinger+AND+ti:duality)&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0710.5315v3</id>
+    <title>New Duality Relations for Classical Ground States</title>
+    <updated>2008-01-14T21:02:25Z</updated>
+    <link href="https://arxiv.org/abs/0710.5315v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0710.5315v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We derive new duality relations that link the energy of configurations associated with a class of soft pair potentials to the corresponding energy of the dual (Fourier-transformed) potential. We apply them by showing how information about the classical ground states of short-ranged potentials can be used to draw new conclusions about the nature of the ground states of long-ranged potentials and vice versa. They also lead to bounds on the T=0 system energies in density intervals of phase coexistence, the identification of a one-dimensional system that exhibits an infinite number of ``phase transitions," and a conjecture regarding the ground states of purely repulsive monotonic potentials.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-10-28T22:02:16Z</published>
+    <arxiv:comment>11 pages, 2 figures. Slightly revised version that corrects typos. This article will be appearing in Physical Review Letters in a slightly shortened form</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>S. Torquato</name>
+    </author>
+    <author>
+      <name>F. H. Stillinger</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.100.020602</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.100.020602" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1009.1601v1</id>
+    <title>Duality Relations for the Classical Ground States of Soft-Matter Systems</title>
+    <updated>2010-09-08T18:04:31Z</updated>
+    <link href="https://arxiv.org/abs/1009.1601v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1009.1601v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Bounded interactions are particularly important in soft-matter systems, such as colloids, microemulsions, and polymers. We derive new duality relations for a class of soft potentials, including three-body and higher-order functions, that can be applied to ordered and disordered classical ground states. These duality relations link the energy of configurations associated with a real-space potential to the corresponding energy of the dual (Fourier-transformed) potential. We apply the duality relations by demonstrating how information about the classical ground states of short-ranged potentials can be used to draw new conclusions about the ground states of long-ranged potentials and vice versa. The duality relations also lead to bounds on the T=0 system energies in density intervals of phase coexistence. Additionally, we identify classes of "self-similar" potentials, for which one can relate low- and high-density ground-state energies. We analyze the ground state configurations and thermodynamic properties of a one-dimensional system previously thought to exhibit an infinite number of structural phase transitions and comment on the known ground states of purely repulsive monotonic potentials in the context of our duality relations.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-09-08T18:04:31Z</published>
+    <arxiv:comment>31 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Salvatore Torquato</name>
+    </author>
+    <author>
+      <name>Chase E. Zachary</name>
+    </author>
+    <author>
+      <name>Frank H. Stillinger</name>
+    </author>
+  </entry>
+</feed>

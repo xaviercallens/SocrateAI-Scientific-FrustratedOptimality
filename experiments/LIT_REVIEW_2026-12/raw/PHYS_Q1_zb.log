@@ -1,0 +1,11 @@
+## 2026-12-15 09:05:36 [zb] query: au:Nonnenmacher au:Voros
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ANonnenmacher+au%3AVoros&page=0&results_per_page=5
+total hits: 2; shown: 2
+  zbl 1079.81530 | Nonnenmacher, S.; Voros, A. | Chaotic eigenfunctions in phase space. | J. Stat. Phys. 92, No. 3-4, 431-518 (1998). | 10.1023/A:1023080303171, chao-dyn/9711016
+  zbl 0922.58026 | Nonnenmacher, S.; Voros, A. | Eigenstate structures around a hyperbolic point | J. Phys. A, Math. Gen. 30, No. 1, 295-315 (1997). | 10.1088/0305-4470/30/1/021, chao-dyn/9609002
+
+## 2026-12-15 09:05:40 [zb] query: au:Aftalion ti:two-component vortex lattice
+url: au:Aftalion ti:two-component vortex lattice
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+

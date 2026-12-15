@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ZCxxl/mhwYKbPfDvUxpt9an9hFM</id>
+  <title>arXiv Query: search_query=all:Lean AND all:"hexagonal lattice"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:04:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Lean+AND+all:%22hexagonal+lattice%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01414v1</id>
+    <title>Conway's thrackle conjecture: an upper bound of $5n/4$</title>
+    <updated>2026-12-01T09:45:04Z</updated>
+    <link href="https://arxiv.org/abs/2612.01414v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01414v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove, with computer assistance, that this holds for all graphs with at most $16$ vertices, extending the previous threshold of $12$. From the Jordan curve theorem we derive two purely local necessary conditions on the crossing pattern of a thrackle and encode them as Boolean formulas; for $244$ minimal graphs ($488$ rotation-system cases), a satisfiability solver refutes every formula. For all $384$ cases up to $15$ vertices, archived DRAT (.drup) certificates are rewritten to LRAT by drat-trim and checked by Lean's standard-library checker against formulas generated directly by a Lean encoder; for the $104$ cases at $16$ vertices, where proofs reach $18.4$ GiB, the solver streams LRAT proofs directly into a streaming Lean checker built on the same verified primitives. Soundness of the encoder and of both checkers is proved in Lean's kernel, with checking executed as compiled code; the classical mod-$2$ parity lemmas of Lovász, Pach and Szegedy independently exclude $250$ of the $488$ cases ($50$ of the $104$ at $16$ vertices) without computation. A face-only discharging argument then yields $m \le \lfloor \frac{5}{4}(n-1) \rfloor$ for every thrackleable graph with $n \ge 5$ vertices and $m$ edges (and $m \le \lfloor \frac{5}{4}(n-2) \rfloor$ if bipartite with $n \ge 10$), improving the previous best constant $4/3$ from $2026$. Finally, we prove analytically that the constant $5/4$ is best possible from the $16$-vertex threshold and surface-embedding properties alone, via a stretched all-decagon hexagonal lattice.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T09:45:04Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Ivan Filkovic</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2jqx0bMKf30tidyKUH7HSPwk9F0</id>
+  <title>arXiv Query: search_query=all:"Epstein zeta" AND all:FCC AND all:BCC&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:57:02Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Epstein+zeta%22+AND+(all:FCC+AND+all:BCC)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01679v1</id>
+    <title>Body-centred cubic and face-centred cubic lattices as minimizers of the three-dimensional Epstein zeta function</title>
+    <updated>2026-12-01T12:27:22Z</updated>
+    <link href="https://arxiv.org/abs/2612.01679v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01679v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Which crystal structure minimizes the energy of identical repelling particles is a classical question in mathematical physics. For lattices interacting through an inverse power law $|x|^{-2s}$ the energy is the Epstein zeta function. Sarnak and Strömbergsson conjectured in 2006 that, among three-dimensional lattices of fixed density, it is minimized by the body-centred cubic (BCC) lattice for $0&lt;s&lt;3/4$ and by the face-centred cubic (FCC) lattice for $s&gt;3/4$, the two lattices exchanging roles at the point fixed by the functional equation. The range $s&gt;3/2$, where the lattice sum converges, has recently been announced by Luo and Wei. In this paper we prove the conjecture in the complementary range $0&lt;s&lt;3/2$, in which the energy must be renormalized and which contains the Coulomb case. We show that BCC is the unique minimizer for $s&lt;3/4$, that FCC is the unique minimizer for $s&gt;3/4$, and that exactly these two lattices minimize at $s=3/4$. Together with the result of Luo and Wei, this completes the Epstein part of the conjecture. The proof is computer-assisted: duality reduces the problem to one half of the interval, and the remaining inequality is certified by local stability estimates near the two cubic lattices, combined with a rigorous interval subdivision of the space of lattices and exponents.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T12:27:22Z</published>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Zhongpu Qiu</name>
+    </author>
+    <author>
+      <name>Xinyu Cheng</name>
+    </author>
+    <author>
+      <name>Hongxia Hao</name>
+    </author>
+    <author>
+      <name>Jiazhen Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.22855v1</id>
+    <title>Pressure-Dependent hcp-to-fcc Phase Transition Path Derived from Exact Lattice Summations over Inverse Power Law Potentials</title>
+    <updated>2026-10-16T02:55:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.22855v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.22855v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the phase transition between hexagonal close-packed (hcp) and face-centered cubic (fcc) structures along the Burgers-Bain transformation path at pressures up to several hundred gigapascals. We consider a hierarchy of interatomic potentials, from $(n,m)$-Lennard-Jones potentials to extended Lennard-Jones two-body interactions in terms of inverse-power expansions and the Axilrod-Teller-Muto three-body term, alongside density functional theory (DFT) calculations for solid argon. For inverse-power potentials, free energies are evaluated through exact lattice sums and efficient integral representations based on generalizations of the Epstein zeta function to anisotropic interaction kernels, followed by lattice-parameter optimization. This methodology enables an accurate determination of the pressure-dependent Burgers-Bain minimum-energy path and the associated activation barrier for the phase transition. The transformation exhibits pronounced symmetry breaking connecting the Burgers and Bain paths, a feature confirmed by DFT calculations. At high pressure, the hcp-to-fcc activation barrier increases approximately linearly with pressure, owing to the dominant pressure-volume contribution. Including entropy and anharmonic effects yields excellent agreement with experimental temperature-dependent volumes up to the melting point. DFT results also highlight the increasing importance of many-body interactions under compression. Whereas two-body potentials predict that the path passes through the body-centered cubic (bcc) structure only at very high pressures, DFT generally predicts a pathway that bypasses bcc. The Axilrod-Teller-Muto term slightly reduces this discrepancy. Furthermore, DFT performs better at high pressures, where dispersion forces become less important.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T02:55:29Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Tage W. Maltby</name>
+    </author>
+    <author>
+      <name>Andres Robles-Navarro</name>
+    </author>
+    <author>
+      <name>Jonathan K. Hartlaub</name>
+    </author>
+    <author>
+      <name>Andreas A. Buchheit</name>
+    </author>
+    <author>
+      <name>Øivind Wilhelmsen</name>
+    </author>
+    <author>
+      <name>Morten Hammer</name>
+    </author>
+    <author>
+      <name>Peter Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.07338v1</id>
+    <title>Exact lattice summations for Lennard-Jones potentials coupled to a three-body Axilrod-Teller-Muto term applied to cuboidal phase transitions</title>
+    <updated>2025-04-09T23:35:27Z</updated>
+    <link href="https://arxiv.org/abs/2504.07338v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.07338v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work provides a rigorous analysis of Bain-type cuboidal lattice transformations, which connect the face-centered cubic (fcc), mean-centered cubic (mcc), body-centered cubic (bcc) and axially centered cubic (acc) lattices. Our study incorporates a general $(n,m)$ Lennard-Jones two-body potential and a long-range repulsive Axilrod-Teller-Muto (ATM) three-body potential. The two-body lattice sums and their meromorphic continuations are evaluated to full precision using super-exponentially convergent series expansions. Furthermore, we introduce a novel approach to computing three-body lattice sums by converting the multi-dimensional sum into an integral involving products of Epstein zeta functions. This enables us to evaluate three-body lattice sums and their meromorphic continuations to machine precision within minutes on a standard laptop. Using our computational framework, we analyze the stability of cuboidal lattice phases relative to the close-packed fcc structure along a Bain transformation path for varying ATM coupling strengths. We analytically demonstrate that the ATM cohesive energy exhibits an extremum at the bcc phase and show numerically that it corresponds to a minimum for repulsive three-body forces along the Bain path. Our results indicate that strong repulsive three-body interactions can destabilize the fcc phase and render bcc energetically favorable for soft LJ potentials. However, even in this scenario, the bcc phase remains susceptible to further cuboidal distortions. These results suggest that the stability of the bcc phase is, besides vibrational, temperature, and pressure effects, strongly influenced by higher than two-body forces. Because of the wrong short-range behavior of the triple-dipole ATM model the LJ potential is limited to exponents $n&gt;9$ for the repulsive wall, otherwise one observes distortion into a set of linear chains collapsing to the origin.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-09T23:35:27Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Andres Robles-Navarro</name>
+    </author>
+    <author>
+      <name>Shaun Cooper</name>
+    </author>
+    <author>
+      <name>Andreas A. Buchheit</name>
+    </author>
+    <author>
+      <name>Jonathan Busse</name>
+    </author>
+    <author>
+      <name>Antony Burrows</name>
+    </author>
+    <author>
+      <name>Odile Smits</name>
+    </author>
+    <author>
+      <name>Peter Schwerdtfeger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.17356v1</id>
+    <title>On Sarnak--Strömbergsson conjecture</title>
+    <updated>2026-09-15T15:55:32Z</updated>
+    <link href="https://arxiv.org/abs/2609.17356v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.17356v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $\Th(α,L)=\sum_{v\in L}e^{-πα|v|^2}$ for
+  $α&gt;0$ and
+  $E(L,s)=\sum_{v\in L\setminus\{0\}}|v|^{-2s}$ for
+  $s&gt;3/2$ be the theta and Epstein zeta functions associated to the lattice $L$, respectively. We are particularly interested in physically relevant dimension three. Fix the covolume of the lattice $L$ to $1$. Up to an orthogonal transformation, we prove that \begin{equation}\nonumber \argmin_{|L|=1}\Th(α,L)= \begin{cases}
+  \boldsymbol{\mathrm{FCC}}\;\;\mathrm{lattice},\;\;\;\;\;\;\;\;\; \;\;\;\;\;\;&amp;\text{if}\;\; α&gt;1,
+  \boldsymbol{\mathrm{BCC}}\;\;\mathrm{lattice}, \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;&amp;\text{if}\;\; α&lt;1,
+  \boldsymbol{\mathrm{FCC}}\;\;\mathrm{or}\;\; \boldsymbol{\mathrm{BCC}}\;\;\mathrm{lattice},\;\;&amp;\text{if}\;\;α=1, \end{cases} \end{equation} and \begin{equation}\nonumber \argmin_{|L|=1}E(L,s)=
+  \boldsymbol{\mathrm{FCC}}\;\;\mathrm{lattice},\;\;\;\;\;\;\;\;\; \;\;\;\;\;\;\text{if}\;\; s&gt;3/2. \end{equation} Therefore, we prove the Sarnak--Strömbergsson conjecture \cite[Inequalities (43)--(44), Section 5]{SS}.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-15T15:55:32Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Senping Luo</name>
+    </author>
+    <author>
+      <name>Juncheng Wei</name>
+    </author>
+  </entry>
+</feed>

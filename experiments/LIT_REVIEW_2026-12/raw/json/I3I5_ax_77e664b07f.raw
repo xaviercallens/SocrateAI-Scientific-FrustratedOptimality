@@ -1,0 +1,274 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/pAeJS2tSpEwMxhwMSUhp/eiGHEo</id>
+  <title>arXiv Query: search_query=all:"Arias de Reyna" AND all:"van de Lune"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:59:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Arias+de+Reyna%22+AND+all:%22van+de+Lune%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1404.2183v2</id>
+    <title>Algorithms for determining integer complexity</title>
+    <updated>2014-04-20T12:03:52Z</updated>
+    <link href="https://arxiv.org/abs/1404.2183v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1404.2183v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present three algorithms to compute the complexity $\Vert n\Vert$ of all natural numbers $ n\le N$. The first of them is a brute force algorithm, computing all these complexities in time $O(N^2)$ and space $O(N\log^2 N)$. The main problem of this algorithm is the time needed for the computation. In 2008 there appeared three independent solutions to this problem: V. V. Srinivas and B. R. Shankar [11], M. N. Fuller [7], and J. Arias de Reyna and J. van de Lune [3]. All three are very similar. Only [11] gives an estimation of the performance of its algorithm, proving that the algorithm computes the complexities in time $O(N^{1+β})$, where $1+β=\log3/\log2\approx1.584963$. The other two algorithms, presented in [7] and [3], were very similar but both superior to the one in [11]. In Section 2 we present a version of these algorithms and in Section 4 it is shown that they run in time $O(N^α)$ and space $O(N\log\log N)$. (Here $α= 1.230175$).
+  In Section 2 we present the algorithm of [7] and [3]. The main advantage of this algorithm with respect to that in [11] is the definition of kMax in Section 2.7. This explains the difference in performance from $O(N^{1+β})$ to $O(N^α)$.
+  In Section 3 we present a detailed description a space-improved algorithm of Fuller and in Section 5 we prove that it runs in time $O(N^α)$ and space $O(N^{(1+β)/2}\log\log N)$, where $α=1.230175$ and $(1+β)/2\approx0.792481$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-04-08T15:35:21Z</published>
+    <arxiv:comment>21 pages. v2: We improved the computations to get a better bound for $α$</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>J. Arias de Reyna</name>
+    </author>
+    <author>
+      <name>J. van de Lune</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1404.1850v1</id>
+    <title>"How many $1$'s are needed?" revisited</title>
+    <updated>2014-04-07T16:51:48Z</updated>
+    <link href="https://arxiv.org/abs/1404.1850v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1404.1850v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a rigorous and relatively fast method for the computation of the "complexity" of a natural number (sequence A005245), and answer some "old and new" questions related to the question in the title of this note. We also extend the known terms of the related sequence A005520.
+  We put this paper in the arXiv only for possible reference. This note was written in 2008. It is exactly the copy we have sent to Martin N. Fuller in February 11, 2009 proposing to him to join us as co-author. The ensuing collaboration resulted in a better program and many results about the complexity. We have waited four years in the hope of contacting him again. In the mean time Iraids et al. published arXiv:1203.6462 containing some of our results here. Our program is similar to the one posted in the OEIS by Martin N. Fuller, but its correctness is proved here for the first time.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-04-07T16:51:48Z</published>
+    <arxiv:comment>13 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>J. Arias de Reyna</name>
+    </author>
+    <author>
+      <name>J. van de Lune</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1305.3844v2</id>
+    <title>On the exact location of the non-trivial zeros of Riemann's zeta function</title>
+    <updated>2013-06-04T09:31:52Z</updated>
+    <link href="https://arxiv.org/abs/1305.3844v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1305.3844v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we introduce the real valued real analytic function kappa(t) implicitly defined by exp(2 pi i kappa(t)) = -exp(-2 i theta(t)) * (zeta'(1/2-it)/zeta'(1/2+it)) and kappa(0)=-1/2. (where theta(t) is the function appearing in the known formula zeta(1/2+it)= Z(t) * e^{-i theta(t)}). By studying the equation kappa(t) = n (without making any unproved hypotheses), we will show that (and how) this function is closely related to the (exact) position of the zeros of Riemann's zeta(s) and zeta'(s). Assuming the Riemann hypothesis and the simplicity of the zeros of zeta(s), it will follow that the ordinate of the zero 1/2 + i gamma_n of zeta(s) will be the unique solution to the equation kappa(t) = n.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-05-16T15:27:45Z</published>
+    <arxiv:comment>28 pages, 9 figures. Added a reference</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Acta Arithmetica, 163 (2014) 215-245</arxiv:journal_ref>
+    <author>
+      <name>Juan Arias de Reyna</name>
+      <arxiv:affiliation>Univ. Sevilla, Spain</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jan van de Lune</name>
+      <arxiv:affiliation>formerly at the CWI, Amsterdam</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.4064/aa163-3-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4064/aa163-3-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1112.4910v2</id>
+    <title>A note on the real part of the Riemann zeta-function</title>
+    <updated>2014-05-15T23:43:58Z</updated>
+    <link href="https://arxiv.org/abs/1112.4910v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1112.4910v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the real part $\Re(ζ(s))$ of the Riemann zeta-function $ζ(s)$ in the half-plane $\Re(s) \ge 1$. We show how to compute accurately the constant $σ_0 = 1.19\ldots$ which is defined to be the supremum of $σ$ such that $\Re(ζ(σ+it))$ can be negative (or zero) for some real $t$. We also consider intervals where $\Re(ζ(1+it)) \le 0$ and show that they are rare. The first occurs for $t$ approximately 682112.9, and has length about 0.05. We list the first fifty such intervals.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-12-21T02:19:41Z</published>
+    <arxiv:comment>8 pages, 1 table; In "Herman J. J. te Riele Liber Amicorum", CWI, Amsterdam, December 2010. Eqn. (4) corrected in v2</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Herman J. J. te Riele Liber Amicorum, CWI, Amsterdam, Dec. 2011, 30-36</arxiv:journal_ref>
+    <author>
+      <name>Juan Arias de Reyna</name>
+    </author>
+    <author>
+      <name>Richard P. Brent</name>
+    </author>
+    <author>
+      <name>Jan van de Lune</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.5134v1</id>
+    <title>Some bounds and limits in the theory of Riemann's zeta function</title>
+    <updated>2011-07-26T08:36:38Z</updated>
+    <link href="https://arxiv.org/abs/1107.5134v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1107.5134v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For any real a&gt;0 we determine the supremum of the real σ such that ζ(σ+it) = a for some real t. For 0 &lt; a &lt; 1, a = 1, and a &gt; 1 the results turn out to be quite different.}
+  We also determine the supremum E of the real parts of the `turning points', that is points σ+it where a curve Im ζ(σ+it) = 0 has a vertical tangent. This supremum E (also considered by Titchmarsh) coincides with the supremum of the real σ such that ζ'(σ+it) = 0 for some real t.
+  We find a surprising connection between the three indicated problems: ζ(s) = 1, ζ'(s) = 0 and turning points of ζ(s). The almost extremal values for these three problems appear to be located at approximately the same height.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-07-26T08:36:38Z</published>
+    <arxiv:comment>28 pages 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>J. Math. Anal. Appl. 396 (2012) 199-214</arxiv:journal_ref>
+    <author>
+      <name>J. Arias de Reyna</name>
+      <arxiv:affiliation>University of Seville</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. van de Lune</name>
+      <arxiv:affiliation>formerly at CWI</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1016/j.jmaa.2012.06.017</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.jmaa.2012.06.017" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1205.4423v2</id>
+    <title>On the sign of the real part of the Riemann zeta-function</title>
+    <updated>2012-07-27T03:20:20Z</updated>
+    <link href="https://arxiv.org/abs/1205.4423v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1205.4423v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the distribution of $\argζ(σ+it)$ on fixed lines $σ&gt; \frac12$, and in particular the density \[d(σ) = \lim_{T \rightarrow +\infty}
+  \frac{1}{2T}
+  |\{t \in [-T,+T]: |\argζ(σ+it)| &gt; π/2\}|\,,\] and the closely related density \[d_{-}(σ) = \lim_{T \rightarrow +\infty}
+  \frac{1}{2T}
+  |\{t \in [-T,+T]: \Reζ(σ+it) &lt; 0\}|\,.\] Using classical results of Bohr and Jessen, we obtain an explicit expression for the characteristic function $ψ_σ(x)$ associated with $\argζ(σ+it)$. We give explicit expressions for $d(σ)$ and $d_{-}(σ)$ in terms of $ψ_σ(x)$. Finally, we give a practical algorithm for evaluating these expressions to obtain accurate numerical values of $d(σ)$ and $d_{-}(σ)$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-05-20T15:13:02Z</published>
+    <arxiv:comment>22 pages, 3 tables. To appear in Proceedings of the International Number Theory Conference in Memory of Alf van der Poorten (Newcastle, Australia, 2011)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Springer Proceedings in Mathematics and Statistics, vol. 43, 2013, 75-97</arxiv:journal_ref>
+    <author>
+      <name>Juan Arias de Reyna</name>
+    </author>
+    <author>
+      <name>Richard P. Brent</name>
+    </author>
+    <author>
+      <name>Jan van de Lune</name>
+    </author>
+    <arxiv:doi>10.1007/978-1-4614-6642-0_3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-1-4614-6642-0_3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1510.06282v1</id>
+    <title>On an Inequality Related to a Certain Fourier Cosine Series</title>
+    <updated>2015-10-17T10:14:38Z</updated>
+    <link href="https://arxiv.org/abs/1510.06282v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1510.06282v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that the Fourier cosine series $\sum_{k=1}^{\infty}(-1)^{k+1}\frac{r^k\cos{kφ}}{k+2}$ assumes its maximum value at $φ= 0$ for $φ\in [0, π)$ regardless of $r$ if $r \in (0, 1]$. This was first proved by Arias de Reyna and van de Lune. The more compact proof presented here is based on a generating function of the Chebyshev Polynomials.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-10-17T10:14:38Z</published>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Wolfgang Gabcke</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.11734v2</id>
+    <title>On the records and zeros of a deterministic random walk</title>
+    <updated>2025-03-28T14:37:48Z</updated>
+    <link href="https://arxiv.org/abs/2503.11734v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.11734v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We settle two questions on sequence A120243 in the OEIS that were raised by Clark Kimberling and partly solve a conjecture of Van de Lune and Arias de Reyna. We extend Kimberling's questions to the framework of deterministic random walks, automatic sequences, and linear recurrences. Our results indicate that there may be a deeper connection between these structures. In particular, we conjecture that the records of deterministic random walks are $ξ$-Ostrowski automatic for a quadratic rotation number $ξ$.</summary>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-14T12:45:27Z</published>
+    <arxiv:primary_category term="math.DS"/>
+    <author>
+      <name>Henk Bruin</name>
+    </author>
+    <author>
+      <name>Robbert Fokkink</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.08424v4</id>
+    <title>On algorithms to calculate integer complexity</title>
+    <updated>2018-12-18T18:00:01Z</updated>
+    <link href="https://arxiv.org/abs/1706.08424v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.08424v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a problem first proposed by Mahler and Popken in 1953 and later developed by Coppersmith, Erdős, Guy, Isbell, Selfridge, and others. Let $f(n)$ be the complexity of $n \in \mathbb{Z^{+}}$, where $f(n)$ is defined as the least number of $1$'s needed to represent $n$ in conjunction with an arbitrary number of $+$'s, $*$'s, and parentheses. Several algorithms have been developed to calculate the complexity of all integers up to $n$. Currently, the fastest known algorithm runs in time $\mathcal{O}(n^{1.230175})$ and was given by J. Arias de Reyna and J. van de Lune in 2014. This algorithm makes use of a recursive definition given by Guy and iterates through products, $f(d) + f\left(\frac{n}{d}\right)$, for $d \ |\ n$, and sums, $f(a) + f(n - a)$, for $a$ up to some function of $n$. The rate-limiting factor is iterating through the sums. We discuss potential improvements to this algorithm via a method that provides a strong uniform bound on the number of summands that must be calculated for almost all $n$. We also develop code to run J. Arias de Reyna and J. van de Lune's analysis in higher bases and thus reduce their runtime of $\mathcal{O}(n^{1.230175})$ to $\mathcal{O}(n^{1.222911236})$. All of our code can be found online at: https://github.com/kcordwel/Integer-Complexity.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-26T15:02:26Z</published>
+    <arxiv:comment>8 pages; more details were added for the complexity analysis and a link added to the code on GitHub; minor typos corrected</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Katherine Cordwell</name>
+    </author>
+    <author>
+      <name>Alyssa Epstein</name>
+    </author>
+    <author>
+      <name>Anand Hemmady</name>
+    </author>
+    <author>
+      <name>Steven J. Miller</name>
+    </author>
+    <author>
+      <name>Eyvindur A. Palsson</name>
+    </author>
+    <author>
+      <name>Aaditya Sharma</name>
+    </author>
+    <author>
+      <name>Stefan Steinerberger</name>
+    </author>
+    <author>
+      <name>Yen Nhi Truong Vu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.02995v1</id>
+    <title>Upper Bounds on Integer Complexity</title>
+    <updated>2022-11-06T00:46:25Z</updated>
+    <link href="https://arxiv.org/abs/2211.02995v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.02995v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Define $||n||$ to be the \emph{complexity} of $n$, which is the smallest number of $1$s needed to write $n$ using an arbitrary combination of addition and multiplication. John Selfridge showed that $||n|| \geq 3\log_3 n$ for all $n$. Richard Guy noted the trivial upper bound that $||n|| \leq 3\log_2 n$ for all $n&gt;1$ by writing $n$ in base 2. An upper bound for almost all $n$ was provided by Juan Arias de Reyna and Jan Van de Lune. This paper provides the first non-trivial upper bound for all $n$. In particular, for all $n&gt;1$ we have $||n|| \leq A \log n$ where $A = \frac{41}{\log 55296}$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-06T00:46:25Z</published>
+    <arxiv:comment>52 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Joshua Zelinsky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1511.07842v2</id>
+    <title>An Application of Markov Chain Analysis to Integer Complexity</title>
+    <updated>2017-01-11T06:18:07Z</updated>
+    <link href="https://arxiv.org/abs/1511.07842v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1511.07842v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The complexity $f(n)$ of an integer was introduced in 1953 by Mahler &amp; Popken: it is defined as the smallest number of $1$'s needed in conjunction with arbitrarily many +, * and parentheses to write an integer $n$ (for example, $f(6) \leq 5$ since $6 = (1+1)(1+1+1)$). The best known bounds are $$ 3 \log_{3}{n} \leq f(n) \leq 3.635 \log_{3}{n}.$$ The lower bound is due to Selfridge (with equality for powers of 3); the upper bound was recently proven by Arias de Reyna &amp; Van de Lune, and holds on a set of natural density one.
+  We use Markov chain methods to analyze a large class of algorithms, including one found by David Bevan that improves the upper bound to $$ f(n) \leq 3.52 \log_{3}{n}$$ on a set of logarithmic density one.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-11-24T19:40:09Z</published>
+    <arxiv:comment>18 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Christopher E. Shriver</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1004.0469v1</id>
+    <title>A glimpse inside the mathematical kitchen</title>
+    <updated>2010-04-03T21:49:09Z</updated>
+    <link href="https://arxiv.org/abs/1004.0469v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1004.0469v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove the inequality sum_{k=1}^infty (-1)^{k+1} r^k cos(k*phi) (k+2)^{-1} &lt; sum_{k=1}^infty(-1)^{k+1} r^k (k+2)^{-1} for 0 &lt; r &lt;= 1 and  0 &lt; phi &lt; pi. For the case  r = 1  we give two proofs. The first one is by means of a general numerical technique (maximal slope principle) for proving inequalities between elementary functions. The second proof is fully analytical. Finally we prove a general rearrangement theorem and apply it to the remaining case 0 &lt; r &lt; 1. Some of these inequalities are needed for obtaining general sharp bounds for the errors committed when applying the Riemann-Siegel expansion of Riemann's zeta function.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-04-03T21:49:09Z</published>
+    <arxiv:comment>14 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <arxiv:journal_ref>J. Math. Inequal. 5 (2011) 341-353</arxiv:journal_ref>
+    <author>
+      <name>Juan Arias-de-Reyna</name>
+      <arxiv:affiliation>University of Seville</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jan van de Lune</name>
+      <arxiv:affiliation>formerly at CWI Amsterdam</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.7153/jmi-05-30</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7153/jmi-05-30" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,83 @@
+### zbl 1155.11322: On the zero-distribution of Epstein zeta-functions
+zbMATH Open Web Interface contents unavailable due to conflicting licenses.
+(references listed: 20)
+
+### zbl 1183.11057: On the value-distribution of Epstein zeta-functions
+The paper is devoted to the investigation of the value-distribution of Epstein zeta-functions \(\zeta(s;{\mathcal Q})\) (\({\mathcal Q}\) is a positive definite quadratic form in \(n\) variables). It is proved the asymptotic formula for the number of \(c\)-values (the roots of the equation \(\zeta(s;{\mathcal Q})=c\) with fixed complex number \(c\)), and that these \(c\)-values have an asymmetric distribution with respect to the critical line \(\text{Re}\,s=n/4\).
+(references listed: 0)
+
+### zbl 0888.11015: On the zeros of the Epstein zeta functions
+The Epstein zeta function is a special case of an Eisenstein series for the general linear group. Given a positive definite quadratic form \(Q(x)\), the Epstein zeta function \(E(Q,s)\) is the sum of \(Q(x)^{-s}\) over non-zero \(x\) in the integer lattice in Euclidean \(n\)-space, assuming \(\text{Re}(s) > n/2\). It is interesting to compare Epstein and Riemann zeta functions. For example, \textit{H. Davenport} and \textit{H. Heilbronn} [J. Lond. Math. Soc. 11, 181-185, 307-312 (1936; Zbl 0014.21601, Zbl 0015.19802)] show that in certain cases (when \(n=2\)), the Epstein zeta function has infinitely many zeros in \(\text{Re}(s)>1\); i.e., outside the critical strip. Nevertheless \textit{H. M. Stark} [Mathematika 14, 47-55 (1967; Zbl 0242.12012)] has shown that when \(n=2\) and \(Q(x,y)=ax^2+bxy+cy^2\), for large \(k=\sqrt{|b^2-4ac|}/2a\), one has a \(k\)-analogue of the Riemann-von Mangoldt formula for the number of zeros of \(E(Q,s)\) in a rectangular box. 
+
+
+This paper mostly concerns the case \(G_d(s)=E(Q_d,s)\), where \(n=4\) and \(Q_d(x,y,u,v) = x^2+y^2 +d(u^2 + v^2)\). Theorem 1 is a Chowla-Selberg formula of the sort that comes out of a Fourier expansion of an Eisenstein series (see \textit{A. Terras} [Harmonic analysis on symmetric spaces and applications, Vol. I (1985; Zbl 0574.10029), p. 209, Vol. II (1988; Zbl 0668.10033), p. 223 ff.]). Theorem 4 says that if \(d\) is sufficiently large and \(k=d^{1/2}\) then all zeros of \(G_d(s)\) with \(-1/2 < \text{Re}(s) < 5/2\) and \(-k\leq \text{Im}(s) \leq k\), are simple, and with the exception of two real zeros between \(0\) and \(2\), all are on the line \(\text{Re}(s)=1\). It had earlier been noted that \(G_d(s)\) has no zeros in \(\text{Re}(s) \geq 5/2\), when \(k > 2.94\). 
+
+
+Theorem 5 gives a Riemann-von Mangoldt type formula for \(G_d(s)\) when \(d\) is sufficiently large. Theorem 6 shows the failure of the GUE law or Berry conjecture in the sense of \textit{M. V. Berry} [Nonlinearity 1, 399-407 (1988; Zbl 0664.10022)], for \(G_d(s)\) when \(d\) is sufficiently large. 
+
+
+There are some other references for behavior of Epstein zeta functions on the real line. The case \(n=3\) is considered in [\textit{A. Terras}, Ill. J. Math. 23, 1-14 (1979; Zbl 0392.10024)] and the general case in [\textit{A. Terras}, J. Number Theory 12, 258-272 (1980; Zbl 0432.10010)].
+(references listed: 0)
+
+### zbl 0931.11010: On the zeros of the Epstein zeta functions. II
+This continues a study of the behavior of the Epstein zeta-function for a quadratic form with \(8\times 8\) diagonal matrix having 4 ones and 4 \(d\)'s on the diagonal [Part I, cf. J. Math. Kyoto Univ. 36, 697-770 (1996; Zbl 0888.11015)]. Here \(d>0\). It is shown that the \(\sqrt{d}\)-analogue of the Riemann hypothesis holds. The terminology comes from a paper of \textit{H. M. Stark} [Mathematika 14, 47-55 (1967; Zbl 0242.12010)], who considered the case of binary quadratic forms. The author also considers the \(\sqrt{d}-\)analogue of the GUE and shows that it fails. Here the terminology comes from quantum physics. See, for example, \textit{N. M. Katz} and \textit{P. Sarnak} [Bull. Am. Math. Soc. 36, 1-26 (1999)].
+(references listed: 0)
+
+### zbl 1217.11040: On the zeros of certain Epstein zeta functions
+Summary: This paper studies the distribution of zeros of certain Epstein zeta functions, associated to positive definite binary quadratic forms with class number 2, in the region of absolute convergence of their Dirichlet series. In particular, one obtains upper and lower bounds for the rate of approach of zeros to the boundary of the zero-free half-plane for such functions. The proof for the lower bound depends on Bohr's method for studying simultaneous diophantine approximations. The upper bound uses instead a deep result on the diophantine type of the ratio of the logarithms of two rational numbers.
+(references listed: 5)
+
+### zbl 1275.11115: Some bounds and limits in the theory of Riemann's zeta function
+zbMATH Open Web Interface contents unavailable due to conflicting licenses.
+(references listed: 9)
+
+### zbl 0796.11021: Turán inequalities and zeros of Dirichlet series associated with certain cusp forms
+The ``Turán inequalities'' are a countable set of necessary (but not sufficient) conditions about the power series coefficients of certain entire functions in order that all zeros of the function be real. A particularly interesting case is the function \(\Xi(t)= \xi(1/2+ \text{it})\) (in the standard notation) occurring in the theory of Riemann's zeta-function, for Riemann's hypothesis is equivalent to the reality of its zeros. It is known that Riemann's hypothesis passes the test provided by the Turán inequalities, in other words, the coefficients of \(\Xi(t)\) satisfy these, as it was first shown by Yu. V. Matiyasevich. The authors construct a one-parameter family of generalized Dirichlet series, each satisfying a functional equation, such that the Turán inequalities hold for the associated \(\Xi\)-function. An example of these series is the Ramanujan zeta-function \(\sum_{n=1}^ \infty \tau(n) n^{-s}\), where \(\tau(n)\) is the Ramanujan function. If the Dirichlet series in question is the \(L\)-series associated to a modular form and has an Euler product, then one may expect that Riemann's hypothesis holds for this function, but otherwise there are counterexamples.
+(references listed: 0)
+
+### zbl 1205.11101: Zeros of Dirichlet series with periodic coefficients
+The paper is devoted to the investigation of zeros for Dirichlet series with periodic coefficients.
+
+Let \(a=(a_n)\), \(n \geq 1\), be a periodic sequence of complex numbers. Denote by \(F_a(s)\) the meromorphic continuation of Dirichlet series \(\sum_{n \geq 1}{a_n}/{n^s}\), by \(N_a(\sigma_1,\sigma_2,T)\) and \(N'_a(\sigma_1,\sigma_2,T)\) the number of zeros of \(F_a(s)\) in the region \(\sigma_1>\text{Re}\, s<\sigma_2\), \(|\text{Im}\, s| \leq T\), counted with their multiplicities and without their multiplicities, respectively. Then, the main result follows. Let \(a=(a_n)\) be such that \(F_a(s)\) is not in the form \(P(s)L_\chi(s)\), where \(P\) is a Dirichlet polynomial, and \(L_\chi(s)\) is the \(L\)-function associated with a Dirichlet character \(\chi\). Then there exists a positive number \(\eta\) such that, for all real numbers \(\sigma_1\) and \(\sigma_2\) with \(1/2<\sigma_1>\sigma_1\leq 1+\eta\), there exist positive numbers \(c_1, c_2\) and \(T_0\) such that for all \(T \geq T_0\) 
+\[
+ c_1T \leq N'_a(\sigma_1,\sigma_2,T)\leq N_a(\sigma_1,\sigma_2,T)\leq c_2T. 
+\]
+(references listed: 0)
+
+['Epstein zeta-function', 'quadratic forms', 'zero-distribution']
+['11E45', '11M41']
+- Bateman, P.T., Grosswald, E.: On Epstein's zeta function. Acta Arith. 9, 365--373 (1964)
+- Bombieri, E., Hejhal, D.A.: On the zeros of Epstein zeta-functions. C.R. Acad. Sci. Paris Sér. I Math. 304, 213--217 (1987)
+- Bombieri, E., Mueller, J.: On the zeros of certain Epstein zeta-functions. Oberwolfach Reports vol. 1(4), 2430--2431 (2004)
+- Buhler, J.P., Crandall, R.E.: Elementary function expansions for Madelung constants. J. Phys. Series A 20, 5497--5510 (1987)
+- Chowla, S., Selberg, A.: On Epstein's zeta function (1). Proc. Nat. Acad. Sci. U.S.A. 35, 371--374 (1949)
+- Conway, J.H., Sloane, N.J.A.: Sphere packings, lattices and codes, Springer 1993, 2nd Ed.
+- Davenport, H., Heilbronn, H.: On the zeros of certain Dirichlet series, I, II. J. London Math. Soc. 11, 181--185, 307--313 (1936)
+- Deuring, M.: Zetafunktionen quadratischer Formen. J. Reine Angew. Math. 172, 226--252 (1935)
+- Elizalde, E., Romeo, A.: Regularization of general multidimensional Epstein zeta-functions. Rev. Math. Phys. 1, 113--128 (1989)
+- Epstein, P.: Zur Theorie allgemeiner Zetafunctionen. Math. Annalen 56, 615--644 (1903)
+- Fujii, A.: On the zeros of the Epstein zeta-functions. J. Math. Kyoto Univ. 36, 697--770 (1996)
+- Hejhal, D.A.: Zeros of Epstein zeta functions and supercomputers. In:`Proc. Internat. Congress Math.', Berkeley 1986, Amer. Math. Soc. Providence 1987, pp. 1362--1384
+- Koecher, M., Krieg, A.: Elliptische Funktionen und Modulformen, Springer 1998
+- Levinson, N., Montgomery, H.L.: Zeros of the derivative of the Riemann zeta-function. Acta Math. 133, 49--65 (1974)
+- Littlewood, J.E.: On the zeros of the Riemann zeta-function. Proc. Cambridge Phil. Soc. 22, 295--318 (1924)
+- Potter, H.S.A., Titchmarsh, E.C.: The zeros of Epstein's zeta-functions. Proc. London Math. Soc. 39, 372--384 (1935)
+- Siegel, C.L.: Advanced analytic number theory. Tata Institute of Fundamental Research, Bombay 1980, 2nd Ed.
+- Stark, H.M.: On the zeros of Epstein's zeta function. Mathematika 14, 47--55 (1967)
+- Terras, A.: The minima of quadratic forms and the behavior of Epstein and Dedekind zeta functions. J. Number Theo. 12, 258--272 (1980)
+- Titchmarsh, E.C.: The theory of the Riemann zeta-function. 2nd Ed., revised by D.R. Heath-Brown, Oxford University Press 1986
+### Steuding 2007 Publ. Mat. 51 (read pp. 221-224 via pdftotext of ddd.uab.cat PDF):
+                                                  −1        −1 1 0
+A completely different example is given by
+(5)           ζ(s; L24 ) = 65691
+                              520
+                                  {ζ(s)ζ(s − 11) − L(s; ∆)},
+... "Nothing definite is known about the distribution of zeros of the function (5)." (p. 223)
+
+### zbl 1334.11026: On zeros and \(c\)-values of Epstein zeta-functions
+Summary: Let \(Q\) be a positive definite \(n\times n\) matrix and \(\zeta(s,Q)\) be the
+Epstein zeta-function associated with \(Q\). In the present paper, we prove
+that, for arbitrary given complex number \(c\), the equation \(\zeta(s,Q) = c\) has at
+least \(CT\), for some positive constant \(C\), solutions in the region \(\text{Re}\, s > (n-1)/2\) when \(n > 4\) is even and \(Q\) satisfies certain conditions. As a corollary, we show that \(\zeta(s, I_{2k})\), where \(\mathbb N\ni k\neq 1, 2, 4\) and \(I_n\) is the \(n\)-dimensional unit matrix, have complex zeros in the strip \(k-\frac 12 < \text{Re}\, s < k\).
+(references listed: 0)
+

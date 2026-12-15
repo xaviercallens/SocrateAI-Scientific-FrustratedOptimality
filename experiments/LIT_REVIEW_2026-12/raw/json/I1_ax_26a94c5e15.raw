@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/aWE89leCjbD3AbW5PEcL1xCU4Yg</id>
+  <title>arXiv Query: search_query=all:"double Gaussian" AND all:"reentrant melting"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:57:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22double+Gaussian%22+AND+all:%22reentrant+melting%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1403.0725v1</id>
+    <title>Twofold reentrant melting in a double-Gaussian fluid</title>
+    <updated>2014-03-04T09:35:31Z</updated>
+    <link href="https://arxiv.org/abs/1403.0725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.0725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isotropic pair potentials that are bounded at the origin have been proposed from time to time as models of the effective interaction between macromolecules of interest in the chemical physics of soft matter. We present a thorough study of the phase behavior of point particles interacting through a potential which combines a bounded short-range repulsion with a much weaker attraction at moderate distances, both of Gaussian shape. Notwithstanding the fact that the attraction acts as a small perturbation of the Gaussian-core model potential, the phase diagram of the double-Gaussian model (DGM) is far richer, showing two fluid phases and four distinct solid phases in the case that we have studied. Using free-energy calculations, the various regions of confluence of three distinct phases in the DGM system have all been characterized in detail. Moreover, two distinct lines of reentrant melting are found, and for each of them a rationale is provided in terms of the elastic properties of the solid phases.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-04T09:35:31Z</published>
+    <arxiv:comment>16 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. 140, 084906 (2014)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>C. Speranza</name>
+    </author>
+    <author>
+      <name>G. Malescio</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1063/1.4866897</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4866897" title="doi"/>
+  </entry>
+</feed>

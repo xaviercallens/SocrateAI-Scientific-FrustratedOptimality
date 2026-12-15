@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api//r37nt4SSIUjjMwnoAeJYlFrCT0</id>
+  <title>arXiv Query: search_query=all:"two-Gaussian" AND all:crystal&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:53:59Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22two-Gaussian%22+AND+all:crystal&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0805.2446v1</id>
+    <title>Test and Developments of Crystals for a High-Resolution Electromagnetic Calorimeter for PANDA</title>
+    <updated>2008-05-16T06:15:35Z</updated>
+    <link href="https://arxiv.org/abs/0805.2446v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0805.2446v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The energy resolution of PWO crystals and their dependence on the incoming energy has been investigated. The crystals used were first prototype crystals of a new generation, characterized by a higher light yield. Two crystal types with different shape and light yield, manufactured by suppliers in China and Russia, were used. An experiments were performed on two cooled arrays of 3x3 crystals. Photon beams of eight different energies, ranging from 64 MeV to 715 MeV, were directed into the center crystals. Photo Multiplier Tubes were used to read out the response of the scintillators. The energy resolution was calculated using three different methods - FWHM, a two gaussian fit and a right side fit. The two Gaussian method delivered the lowest sigma value and also the lowest energy resolution. The obtained energy resolution for the Russian crystals was 1.61%/sqrt(E)+0.73% and similarly 1.58%/sqrt(E)+4.25% for the Chinese crystals.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-05-16T06:15:35Z</published>
+    <arxiv:comment>Master Thesis</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Sophie Ohlsson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1405.1884v1</id>
+    <title>Generation of light with controllable spatial patterns via the sum frequency in quasi-phase matching crystals</title>
+    <updated>2014-05-08T11:18:11Z</updated>
+    <link href="https://arxiv.org/abs/1405.1884v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1405.1884v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Light beams with extraordinary spatial structures, such as the Airy beam (AB), the Bessel-Gaussian beam (BGB) and the Laguerre-Gaussian beam (LGB), are widely studied and applied in many optical scenarios. We report on preparation of light beams with controllable spatial structures through sum frequency generation (SFG) using two Gaussian pump beams in a quasi-phase matching (QPM) crystal. The spatial structures, including multi-ring-like BGB, donut-like LGB, and super-Gaussian-like beams, can be controlled periodically via crystal phase mismatching by tuning the pump frequency or crystal temperature. This phenomenon has not been reported or discussed previously. Additionally, we present numerical simulations of the phenomenon, which agree very well with the experimental observations. Our findings give further insight into the SFG process in QPM crystals, provide a new way to generate light with unusual spatial structures, and may find applications in the fields of laser optics, all-optical switching, and optical manipulation and trapping.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-05-08T11:18:11Z</published>
+    <arxiv:comment>comments are welcome</arxiv:comment>
+    <arxiv:primary_category term="physics.optics"/>
+    <arxiv:journal_ref>Scientific Reports, 4, 5650 (2014)</arxiv:journal_ref>
+    <author>
+      <name>Zhi-Yuan Zhou</name>
+    </author>
+    <author>
+      <name>Yan Li</name>
+    </author>
+    <author>
+      <name>Dong-Sheng Ding</name>
+    </author>
+    <author>
+      <name>Yun-Kun Jiang</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+    <author>
+      <name>Shuai Shi</name>
+    </author>
+    <author>
+      <name>Bao-Sen Shi</name>
+    </author>
+    <author>
+      <name>Guang-Can Guo</name>
+    </author>
+    <arxiv:doi>10.1038/srep05650</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/srep05650" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1009.4247v1</id>
+    <title>A new parametric equation of state and quark stars</title>
+    <updated>2010-09-22T02:17:36Z</updated>
+    <link href="https://arxiv.org/abs/1009.4247v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1009.4247v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is still a matter of debate to understand the equation of state of cold supra-nuclear matter in compact stars because of unknown on-perturbative strong interaction between quarks. Nevertheless, it is speculated from an astrophysical view point that quark clusters could form in cold quark matter due to strong coupling at realistic baryon densities. Although it is hard to calculate this conjectured matter from first principles, one can expect the inter-cluster interaction to share some general features to nucleon-nucleon interaction. We adopt a two-Gaussian component soft-core potential with these general features and show that quark clusters can form stable simple cubic crystal structure if we assume Gaussian form wave function. With this parameterizing, Tolman-Oppenheimer-Volkoff equation is solved with reasonable constrained parameter space to give mass-radius relation of crystalline solid quark star. With baryon densities truncated at 2 times nuclear density at surface and range of interaction fixed at 2fm we can reproduce similar mass-radius relation to that obtained with bag model equations of state. The maximum mass ranges from about 0.5 to 3 solar mass. Observed maximum pulsar mass (about 2 solar mass) is then used to constrain parameters of this simple interaction potential.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-09-22T02:17:36Z</published>
+    <arxiv:comment>5 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>X. S. Na</name>
+    </author>
+    <author>
+      <name>R. X. Xu</name>
+    </author>
+    <arxiv:doi>10.1088/1674-1137/35/7/004</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1674-1137/35/7/004" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1403.0526v1</id>
+    <title>Fragile antiferromagnetism in the heavy-fermion compound YbBiPt</title>
+    <updated>2014-03-03T19:09:02Z</updated>
+    <link href="https://arxiv.org/abs/1403.0526v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.0526v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report results from neutron scattering experiments on single crystals of YbBiPt that demonstrate antiferromagnetic order characterized by a propagation vector, $τ_{\rm{AFM}}$ = ($\frac{1}{2} \frac{1}{2} \frac{1}{2}$), and ordered moments that align along the [1 1 1] direction of the cubic unit cell. We describe the scattering in terms of a two-Gaussian peak fit, which consists of a narrower component that appears below $T_{\rm{N}}~\approx 0.4$ K and corresponds to a magnetic correlation length of $ξ_{\rm{n}} \approx$ 80 $\rmÅ$, and a broad component that persists up to $T^*\approx$ 0.7 K and corresponds to antiferromagnetic correlations extending over $ξ_{\rm{b}} \approx$ 20 $\rmÅ$. Our results illustrate the fragile magnetic order present in YbBiPt and provide a path forward for microscopic investigations of the ground states and fluctuations associated with the purported quantum critical point in this heavy-fermion compound.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-03T19:09:02Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Phys. Rev. B 89, 180403(R) (2014)</arxiv:journal_ref>
+    <author>
+      <name>B. G. Ueland</name>
+    </author>
+    <author>
+      <name>A. Kreyssig</name>
+    </author>
+    <author>
+      <name>K. Prokeš</name>
+    </author>
+    <author>
+      <name>J. W. Lynn</name>
+    </author>
+    <author>
+      <name>L. W. Harriger</name>
+    </author>
+    <author>
+      <name>D. K. Pratt</name>
+    </author>
+    <author>
+      <name>D. K. Singh</name>
+    </author>
+    <author>
+      <name>T. W. Heitmann</name>
+    </author>
+    <author>
+      <name>S. Sauerbrei</name>
+    </author>
+    <author>
+      <name>S. M. Saunders</name>
+    </author>
+    <author>
+      <name>E. D. Mun</name>
+    </author>
+    <author>
+      <name>S. L. Bud'ko</name>
+    </author>
+    <author>
+      <name>R. J. McQueeney</name>
+    </author>
+    <author>
+      <name>P. C. Canfield</name>
+    </author>
+    <author>
+      <name>A. I. Goldman</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.89.180403</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.89.180403" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0910.3202v1</id>
+    <title>Multicriticality in the Blume-Capel model under a continuous-field probability distribution</title>
+    <updated>2009-10-16T19:55:49Z</updated>
+    <link href="https://arxiv.org/abs/0910.3202v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0910.3202v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The multicritical behavior of the Blume-Capel model with infinite-range interactions is investigated by introducing quenched disorder in the crystal field $Δ_{i}$, which is represented by a superposition of two Gaussian distributions with the same width $σ$, centered at $Δ_{i} = Δ$ and $Δ_{i} = 0$, with probabilities $p$ and $(1-p)$, respectively. A rich variety of phase diagrams is presented, and their distinct topologies are shown for different values of $σ$ and $p$. The tricritical behavior is analyzed through the existence of fourth-order critical points as well as how the complexity of the phase diagrams is reduced by the strength of the disorder.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-10-16T19:55:49Z</published>
+    <arxiv:comment>Submitted to Journal of Physics A</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>J. Phys. A: Math. Theor. 43 (2010) 125003.</arxiv:journal_ref>
+    <author>
+      <name>Octavio D. Rodriguez Salmon</name>
+    </author>
+    <author>
+      <name>Justo Rojas Tapia</name>
+    </author>
+    <arxiv:doi>10.1088/1751-8113/43/12/125003</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1751-8113/43/12/125003" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.08984v2</id>
+    <title>Effective removal of global tilt from topography images of vicinal surfaces with narrow terraces</title>
+    <updated>2024-09-27T09:01:39Z</updated>
+    <link href="https://arxiv.org/abs/2406.08984v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.08984v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The main feature of vicinal surfaces of crystals characterized by the Miller indices (hhm) is rather small width (less than 10 nm) and substantially large length (more than 200 nm) of atomically-flat terraces on sample surface. This makes difficult to apply standard methods of image processing and correct visualization of crystalline lattices at the terraces and multiatomic steps. Here we consider two procedures allowing us to minimize effects of both small-scale noise and global tilt of sample: (i) analysis of the difference of two Gaussian blurred images, and (ii) subtraction of the plane, whose parameters are determined by optimization of the histogram of the visible heights, from raw topography image. It is shown that both methods provide nondistorted images demonstrating atomic structures on vicinal Si(556) and Si(557) surfaces.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-13T10:28:37Z</published>
+    <arxiv:comment>17 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Ultramicroscopy, vol. 267, 114053 (2024)</arxiv:journal_ref>
+    <author>
+      <name>A. Yu. Aladyshkin</name>
+    </author>
+    <author>
+      <name>A. N. Chaika</name>
+    </author>
+    <author>
+      <name>V. N. Semenov</name>
+    </author>
+    <author>
+      <name>A. M. Ionov</name>
+    </author>
+    <author>
+      <name>S. I. Bozhko</name>
+    </author>
+    <arxiv:doi>10.1016/j.ultramic.2024.114053</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ultramic.2024.114053" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1610.03683v2</id>
+    <title>Relaxation time spectrum of low-energy excitations in one- and two-dimensional materials with charge or spin density waves</title>
+    <updated>2016-10-13T09:21:15Z</updated>
+    <link href="https://arxiv.org/abs/1610.03683v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1610.03683v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The long-time thermal relaxation of (TMTTF)$_2$Br, Sr$_{14}$Cu$_{24}$O$_{41}$ and Sr$_2$Ca$_{12}$Cu$_{24}$O$_{41}$ single crystals at temperatures below 1 K and magnetic field up to 10 T is investigated. The data allow us to determine the relaxation time spectrum of the low energy excitations caused by the charge-density wave (CDW) or spin-density wave (SDW). The relaxation time is mainly determined by a thermal activated process for all investigated materials. The maximum relaxation time increases with increasing magnetic field. The distribution of barrier heights corresponds to one or two Gaussian functions. The doping of Sr$_{14-x}$Ca$_{x}$Cu$_{24}$O$_{41}$ with Ca leads to a drastic shift of the relaxation time spectrum to longer time. The maximum relaxation time changes from 50 s (x = 0) to 3000 s (x = 12) at 0.1 K and 10 T. The observed thermal relaxation at x=12 clearly indicates the formation of the SDW ground state at low temperatures.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-10-12T12:23:34Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Phys. Rev. B 94, 144107 (2016)</arxiv:journal_ref>
+    <author>
+      <name>S. Sahling</name>
+    </author>
+    <author>
+      <name>G. Remenyi</name>
+    </author>
+    <author>
+      <name>J. E. Lorenzo</name>
+    </author>
+    <author>
+      <name>P. Monceau</name>
+    </author>
+    <author>
+      <name>V. L. Katkov</name>
+    </author>
+    <author>
+      <name>V. A. Osipov</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.94.144107</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.94.144107" title="doi"/>
+  </entry>
+</feed>

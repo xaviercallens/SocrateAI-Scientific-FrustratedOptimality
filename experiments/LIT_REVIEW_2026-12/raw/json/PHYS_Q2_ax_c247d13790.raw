@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xSn6a7wWiZDJSr7ht2zcFSK4GVw</id>
+  <title>arXiv Query: search_query=ti:"Gaussian core model" AND ti:phase&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-15T08:01:48Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22Gaussian+core+model%22+AND+ti:phase&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0506012v1</id>
+    <title>Phase diagram of the Gaussian-core model</title>
+    <updated>2005-06-01T08:02:52Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0506012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0506012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We trace with unprecedented numerical accuracy the phase diagram of the Gaussian-core model, a classical system of point particles interacting via a Gaussian-shaped, purely repulsive potential. This model, which provides a reliable qualitative description of the thermal behavior of interpenetrable globular polymers, is known to exhibit a polymorphic FCC-BCC transition at low densities and reentrant melting at high densities. Extensive Monte Carlo simulations, carried out in conjunction with accurate calculations of the solid free energies, lead to a thermodynamic scenario that is partially modified with respect to previous knowledge. In particular, we find that: i) the fluid-BCC-FCC triple-point temperature is about one third of the maximum freezing temperature; ii) upon isothermal compression, the model exhibits a fluid-BCC-FCC-BCC-fluid sequence of phases in a narrow range of temperatures just above the triple point. We discuss these results in relation to the behavior of star-polymer solutions and of other softly repulsive systems.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-06-01T08:02:52Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review E 71, 050102(R) (2005)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>F. Saija</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.71.050102</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.71.050102" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.04323v1</id>
+    <title>Glassy phases of the Gaussian Core Model</title>
+    <updated>2023-09-08T13:40:11Z</updated>
+    <link href="https://arxiv.org/abs/2309.04323v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.04323v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present results from molecular dynamics simulations exploring the supercooled dynamics of the Gaussian Core Model in the low- and intermediate-density regimes. In particular, we discuss the transition from the low-density hard-sphere-like glassy dynamics to the high-density one. The dynamics at low densities is well described by the caging mechanism, giving rise to intermittent dynamics. At high densities, the particles undergo a more continuous motion in which the concept of cage loses its meaning. We elaborate on the idea that these different supercooled dynamics are in fact the precursors of two different glass states.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-08T13:40:11Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter, 2023, 19, 9531-9540</arxiv:journal_ref>
+    <author>
+      <name>Vittoria Sposini</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <author>
+      <name>Manuel Camargo</name>
+    </author>
+    <arxiv:doi>10.1039/D3SM01314F</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/D3SM01314F" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0007229v1</id>
+    <title>Fluid and solid phases of the Gaussian core model</title>
+    <updated>2000-07-13T14:23:40Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0007229v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0007229v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the structural and thermodynamic properties of a model of point particles interacting by means of a Gaussian pair potential first introduced by Stillinger [Stillinger F H 1976 J. Chem. Phys. 65, 3968]. By employing integral equation theories for the fluid state and comparing with Monte Carlo simulation results, we establish the limits of applicability of various common closures and examine the dependence of the correlation functions of the liquid on the density and temperature. We employ a simple, mean-field theory for the high density domain of the liquid and demonstrate that at infinite density the mean-field theory is exact and that the system reduces to an `infinite density ideal gas', where all correlations vanish and where the hypernetted chain (HNC) closure becomes exact. By employing an Einstein model for the solid phases, we subsequently calculate quantitatively the phase diagram of the model and find that the system possesses two solid phases, face centered cubic and body centered cubic, and also displays reentrant melting into a liquid at high densities. Moreover, the system remains fluid at all densities when the temperature exceeds 1% of the strength of the interactions.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2000-07-13T14:23:40Z</published>
+    <arxiv:comment>22 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Phys.: Condens. Matter 12, 5087 (2000)</arxiv:journal_ref>
+    <author>
+      <name>A. Lang</name>
+      <arxiv:affiliation>Technical University of Vienna</arxiv:affiliation>
+      <arxiv:affiliation>University of Duesseldorf</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. N. Likos</name>
+      <arxiv:affiliation>University of Duesseldorf</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Watzlawek</name>
+      <arxiv:affiliation>University of Duesseldorf</arxiv:affiliation>
+      <arxiv:affiliation>BAYER AG, Central Research Division</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Lowen</name>
+      <arxiv:affiliation>University of Duesseldorf</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1088/0953-8984/12/24/302</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/0953-8984/12/24/302" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.0828v1</id>
+    <title>Hexatic phase in the two-dimensional Gaussian-core model</title>
+    <updated>2011-07-05T09:21:13Z</updated>
+    <link href="https://arxiv.org/abs/1107.0828v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1107.0828v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a Monte Carlo simulation study of the phase behavior of two-dimensional classical particles repelling each other through an isotropic Gaussian potential. As in the analogous three-dimensional case, a reentrant-melting transition occurs upon compression for not too high temperatures, along with a spectrum of water-like anomalies in the fluid phase. However, in two dimensions melting is a continuous two-stage transition, with an intermediate hexatic phase which becomes increasingly more definite as pressure grows. All available evidence supports the Kosterlitz-Thouless-Halperin-Nelson-Young scenario for this melting transition. We expect that such a phenomenology can be checked in confined monolayers of charge-stabilized colloids with a softened core.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-07-05T09:21:13Z</published>
+    <arxiv:comment>5 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review Letters 106, 235701 (2011)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>F. Saija</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.106.235701</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.106.235701" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.02802v2</id>
+    <title>Melting of the two-dimensional solid phase in the Gaussian-core model</title>
+    <updated>2024-03-11T23:20:05Z</updated>
+    <link href="https://arxiv.org/abs/2209.02802v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.02802v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A general theory for the melting of two dimensional solids explaining the universal and non-universal properties is an open problem up to date. Although the celebrated KTHNY theory have been able to predict the critical properties of the melting transition in a variety cases, it is already known that it is not able to capture the occurrence of first order transitions observed in certain systems as well as it doesn't provide a clear way to calculate the melting temperature for a specific model. In the present work we have developed an analytical method that combines Self Consistent Variational Approximation with the Renormalization Group in order to deal simultaneously with the phonon fluctuations and the topological defects present in the melting process of two dimensional crystals. The method was applied with impressive success to the study of the phase diagram of the Gaussian-core model, capturing not only the reentrant feature of its 2D solid phase, but also the related critical temperatures as a function of the density in quantitative detail. The developed method can be directly applied to study the melting of any hexagonal simple crystal formed by particles interacting through any finite pairwise interaction potential. Additionally, it has the potential to explain the occurrence of first order transitions in the melting process of two dimensional crystals.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-06T20:10:24Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>PRB 109, 064101 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Alejandro Mendoza-Coto</name>
+    </author>
+    <author>
+      <name>Valéria Mattiello</name>
+    </author>
+    <author>
+      <name>Rômulo Cenci</name>
+    </author>
+    <author>
+      <name>Nicolò Defenu</name>
+    </author>
+    <author>
+      <name>Lucas Nicolao</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.109.064101</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.109.064101" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0803.3974v1</id>
+    <title>Gaussian core model phase diagram and pair correlations in high Euclidean dimensions</title>
+    <updated>2008-03-27T16:33:06Z</updated>
+    <link href="https://arxiv.org/abs/0803.3974v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0803.3974v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The physical properties of a classical many-particle system with interactions given by a repulsive Gaussian pair potential are extended to arbitrarily high Euclidean dimensions. The goals of this paper are to characterize the behavior of the pair correlation function (pcf) in various density regimes and to understand the phase properties of the Gaussian core model (GCM) as parametrized by dimension d. To this end, we explore the fluid and crystalline solid phases. For the dilute regime of the fluid phase, a cluster expansion of the pcf in reciprocal temperature is presented, the coefficients of which may be evaluated analytically due to the nature of the Gaussian potential. We present preliminary results concerning the convergence properties of this expansion. The analytical cluster expansion is related to numerical approximations for the pcf in the dense fluid regime by utilizing hypernetted chain, Percus-Yevick, and mean-field closures to the Ornstein-Zernike equation. Based on the results of these comparisons, we provide evidence in support of a decorrelation principle for the GCM in high Euclidean dimensions. In the solid phase, we consider the behavior of the freezing temperature in the limit of zero density and show that it approaches zero itself in this limit for any d via a collective coordinate argument. Duality relations with respect to the energies of a lattice and its dual are then discussed, and these relations aid in the Maxwell double-tangent construction of phase coexistence regions between dual lattices based on lattice summation energies. The results from this analysis are used to draw conclusions about the ground-state structures of the GCM for a given dimension.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-03-27T16:33:06Z</published>
+    <arxiv:comment>23 pages, 8 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Chase E. Zachary</name>
+    </author>
+    <author>
+      <name>Frank H. Stillinger</name>
+    </author>
+    <author>
+      <name>Salvatore Torquato</name>
+    </author>
+    <arxiv:doi>10.1063/1.2928843</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2928843" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1801.02132v1</id>
+    <title>Two-component Gaussian core model: strong-coupling limit, Bjerrum pairs, and gas-liquid phase transition</title>
+    <updated>2018-01-07T05:23:35Z</updated>
+    <link href="https://arxiv.org/abs/1801.02132v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1801.02132v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the present work we investigate a gas-liquid transition in a two-component Gaussian core model, where particles of the same species repel and those of different species attract. Unlike a similar transition in a one-component system with particles having attractive interactions at long separations, and repulsive interactions at short separations, a transition in the two-component system is not driven solely by interactions, but by a specific feature of the interactions, the correlations. This leads to extremely low critical temperature, as correlations are dominant in the strong-coupling limit. By carrying out various approximations based on standard liquid-state methods, we show that a gas-liquid transition of the two-component system posses a challenging theoretical problem.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-01-07T05:23:35Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. (2018)</arxiv:journal_ref>
+    <author>
+      <name>Derek Frydel</name>
+    </author>
+    <author>
+      <name>Yan Levin</name>
+    </author>
+    <arxiv:doi>10.1063/1.5006947</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.5006947" title="doi"/>
+  </entry>
+</feed>

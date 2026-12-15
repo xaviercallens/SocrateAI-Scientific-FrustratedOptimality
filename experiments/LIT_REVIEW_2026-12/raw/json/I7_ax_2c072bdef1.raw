@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/5pH1vrQc2jKEoGWlyH6mYii2IFk</id>
+  <title>arXiv Query: search_query=all:Mathlib AND all:"theta function"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:04:39Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Mathlib+AND+all:%22theta+function%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.13159v2</id>
+    <title>Beyond Mock Modularity: Elliptic Corrections for Higher Dyson Ranks</title>
+    <updated>2026-11-07T15:55:55Z</updated>
+    <link href="https://arxiv.org/abs/2607.13159v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.13159v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When $m = 1$, the Dyson rank generating function is a classical bridge between partition theory, Ramanujan's mock theta functions, and the theory of harmonic Maass forms and nonholomorphic Jacobi forms. The rank is a statistic on partitions, and the higher Dyson systems, for $m \geq 2$, are a natural multivariable refinement of it, combining $m$ graded rank contributions. Unlike the classical case, these higher systems are not expected to fit the mock-modular framework, which raises the question of what analytic structure governs them. We show that their root-of-unity specializations carry a hidden elliptic structure. For $m\ge2$, the primitive $(2m+1)$st-root specialization of their generating function leads to a product deformation whose associated seed satisfies a finite $q$-difference recurrence with an explicit polynomial defect. Using bilateral periodization we construct a meromorphic lift satisfying a twisted index-$m$ elliptic transformation law, with at most simple poles on a prescribed lattice orbit. The poles can be removed by subtracting an explicit multiple of an Appell--Lerch kernel and a specified translation removes the twist. The resulting holomorphic finite parts admit a finite theta decomposition. These results grew out of a human--AI collaboration, and the key new formulas were formalized and machine-verified in Lean/Mathlib by AxiomProver.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-14T18:07:26Z</published>
+    <arxiv:comment>This version is improved with a more general theorem about a modified expression. A vacuous result has been deleted. Please note the new expressions for the main functions. These results have been formally verified in Lean</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Claudia Alfes</name>
+    </author>
+    <author>
+      <name>Ken Ono</name>
+    </author>
+    <author>
+      <name>Ashvin Swaminathan</name>
+    </author>
+  </entry>
+</feed>

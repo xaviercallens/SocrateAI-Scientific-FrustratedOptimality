@@ -1,0 +1,58 @@
+## 2026-12-15 08:55:32 [zb] query: au:Torquato & ti:duality
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ATorquato+%26+ti%3Aduality&page=0&results_per_page=15
+total hits: 1; shown: 1
+  zbl 1228.82007 | Torquato, S.; Stillinger, F. H. | New duality relations for classical ground states | Phys. Rev. Lett. 100, No. 2, Article ID 020602, 4 p. (2008). | 10.1103/PhysRevLett.100.020602, 0710.5315
+
+## 2026-12-15 08:55:34 [zb] query: au:Stillinger & ti:Gaussian
+url: au:Stillinger & ti:Gaussian
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+
+## 2026-12-15 08:55:35 [zb] query: au:Likos & ti:cluster
+url: au:Likos & ti:cluster
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+
+## 2026-12-15 08:55:37 [zb] query: ti:"Epstein zeta" & ti:three
+url: ti:"Epstein zeta" & ti:three
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+
+## 2026-12-15 08:55:39 [zb] query: au:Sarnak & au:Strömbergsson
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ASarnak+%26+au%3AStr%C3%B6mbergsson&page=0&results_per_page=15
+total hits: 1; shown: 1
+  zbl 1145.11033 | Sarnak, Peter; Strömbergsson, Andreas | Minima of Epstein's zeta function and heights of flat tori | Invent. Math. 165, No. 1, 115-151 (2006). | 10.1007/s00222-005-0488-2, A003082, A113862, A113863, A113864
+
+## 2026-12-15 08:55:40 [zb] query: ti:"universally optimal" & ti:lattice*
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22universally+optimal%22+%26+ti%3Alattice%2A&page=0&results_per_page=15
+total hits: 1; shown: 1
+  zbl arXiv:2110.08728 | Senping Luo; Juncheng Wei; Wenming Zou | On universally optimal lattice phase transitions and energy minimizers of completely monotone potentials | Preprint, arXiv:2110.08728 [math.CA] (2021) | 2110.08728
+
+## 2026-12-15 08:55:42 [zb] query: ti:"heights of flat tori"
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22heights+of+flat+tori%22&page=0&results_per_page=15
+total hits: 1; shown: 1
+  zbl 1145.11033 | Sarnak, Peter; Strömbergsson, Andreas | Minima of Epstein's zeta function and heights of flat tori | Invent. Math. 165, No. 1, 115-151 (2006). | 10.1007/s00222-005-0488-2, A003082, A113862, A113863, A113864
+
+## 2026-12-15 08:55:44 [zb] query: au:Faulhuber & ti:lattice*
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AFaulhuber+%26+ti%3Alattice%2A&page=0&results_per_page=15
+total hits: 7; shown: 7
+  zbl 1351.42039 | Faulhuber, Markus; Steinerberger, Stefan | Optimal Gabor frame bounds for separable lattices and estimates for Jacobi theta functions | J. Math. Anal. Appl. 445, No. 1, 407-422 (2017). | 10.1016/j.jmaa.2016.07.074, 1601.02972
+  zbl 1426.52008 | Faulhuber, Markus; Steinerberger, Stefan | An extremal property of the hexagonal lattice | J. Stat. Phys. 177, No. 2, 285-298 (2019). | 10.1007/s10955-019-02368-3, 1903.06856
+  zbl 1490.74033 | Bétermin, Laurent; Faulhuber, Markus; Knüpfer, Hans | On the optimality of the rock-salt structure among lattices with charge distributions | Math. Models Methods Appl. Sci. 31, No. 2, 293-325 (2021). | 10.1142/S021820252150007X, 2004.04553
+  zbl arXiv:2611.06278 | Markus Faulhuber; Philipp Petersen | Uniqueness of the hexagonal lattice's universal optimality | Preprint, arXiv:2611.06278 [math.MG] (2026) | 2611.06278
+  zbl None | Bétermin, Laurent; Faulhuber, Markus; Steinerberger, Stefan | A variational principle for Gaussian lattice sums | Forum Math. Pi 14, Paper No. e22, 61 p. (2026) | 10.1017/fmp.2026.10040, 2110.06008
+  zbl 1531.11063 | Bétermin, Laurent; Faulhuber, Markus | Maximal theta functions universal optimality of the hexagonal lattice for Madelung-like lattice energies | J. Anal. Math. 149, No. 1, 307-341 (2023). | 10.1007/s11854-022-0254-z, 2007.15977
+  zbl arXiv:2612.06218 | Markus Faulhuber; Costanza Lazzeri | Lattice automorphisms and the weaving of Gaussian Gabor frames: a research announcement | Preprint, arXiv:2612.06218 [math.FA] (2026) | 2612.06218
+
+## 2026-12-15 08:55:46 [zb] query: au:Petrache & au:Serfaty
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3APetrache+%26+au%3ASerfaty&page=0&results_per_page=15
+total hits: 2; shown: 2
+  zbl 1373.82013 | Petrache, Mircea; Serfaty, Sylvia | Next order asymptotics and renormalized energy for Riesz interactions | J. Inst. Math. Jussieu 16, No. 3, 501-569 (2017). | 10.1017/S1474748015000201, 1409.7534
+  zbl 1439.52025 | Petrache, Mircea; Serfaty, Sylvia | Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn-Kumar conjecture | Proc. Am. Math. Soc. 148, No. 7, 3047-3057 (2020). | 10.1090/proc/15003, 1908.09714
+
+## 2026-12-15 08:55:47 [zb] query: ti:"minimal theta functions"
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22minimal+theta+functions%22&page=0&results_per_page=15
+total hits: 2; shown: 2
+  zbl 0639.10017 | Montgomery, Hugh L. | Minimal theta functions | Glasg. Math. J. 30, No. 1, 75-85 (1988). | 10.1017/S0017089500007047
+  zbl 1387.42039 | Faulhuber, Markus | Minimal frame operator norms via minimal theta functions | J. Fourier Anal. Appl. 24, No. 2, 545-559 (2018). | 10.1007/s00041-017-9526-x, 1608.01168
+

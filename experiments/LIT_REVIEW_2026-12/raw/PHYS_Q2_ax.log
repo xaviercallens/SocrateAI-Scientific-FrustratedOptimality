@@ -1,0 +1,74 @@
+## 2026-12-15 08:59:33 [ax] query: all:"Gaussian core model" AND all:lattice
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Gaussian+core+model%22+AND+all%3Alattice&start=0&max_results=15&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:2503.22895v2 | 2025-03-28 | Arian Joharian; Frank Vallentin; Marc Christian Zimmermannn | Critical modular lattices in the Gaussian core model
+  arXiv:1603.09684v6 | 2016-03-31 | Henry Cohn; Matthew de Courcy-Ireland | The Gaussian core model in high dimensions
+  arXiv:0803.3974v1 | 2008-03-27 | Chase E. Zachary; Frank H. Stillinger; Salvatore Torquato | Gaussian core model phase diagram and pair correlations in high Euclidean dimensions
+  arXiv:2105.07868v2 | 2021-05-17 | Arne Heimendahl; Aurelio Marafioti; Antonia Thiemeyer; Frank Vallentin; Marc Christian Zimmermann | Critical even unimodular lattices in the Gaussian core model
+  arXiv:2007.11352v1 | 2020-07-22 | Davide Pini; Markus Weissenhofer; Gerhard Kahl | On the degeneracy of ordered ground state configurations of the aspherical Gaussian core model
+  arXiv:0811.1236v2 | 2008-11-07 | Henry Cohn; Abhinav Kumar | Counterintuitive ground states in soft-core models
+  arXiv:0811.0065v1 | 2008-11-01 | Tamoghna Das; Surajit Sengupta; Subhasis Sinha | Structural Transitions in A Crystalline Bilayer : The Case of Lennard Jones and Gaussian Core Models
+
+## 2026-12-15 08:59:37 [ax] query: all:"Gaussian core" AND all:"body-centered tetragonal"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Gaussian+core%22+AND+all%3A%22body-centered+tetragonal%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:59:42 [ax] query: all:"Gaussian core" AND all:duality AND all:Stillinger
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Gaussian+core%22+AND+all%3Aduality+AND+all%3AStillinger&start=0&max_results=10&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:0803.3974v1 | 2008-03-27 | Chase E. Zachary; Frank H. Stillinger; Salvatore Torquato | Gaussian core model phase diagram and pair correlations in high Euclidean dimensions
+
+## 2026-12-15 08:59:47 [ax] query: all:"body-centered tetragonal" AND all:"pair potential" AND all:"ground state"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22body-centered+tetragonal%22+AND+all%3A%22pair+potential%22+AND+all%3A%22ground+state%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:59:51 [ax] query: all:"two-scale" AND all:Gaussian AND all:"lattice sums"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22two-scale%22+AND+all%3AGaussian+AND+all%3A%22lattice+sums%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:01:32 [ax] query: ti:"formal duality" AND ti:"Gaussian core"
+url: http://export.arxiv.org/api/query?search_query=ti%3A%22formal+duality%22+AND+ti%3A%22Gaussian+core%22&start=0&max_results=5&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:0911.2169v2 | 2009-11-11 | Henry Cohn; Abhinav Kumar; Achill Schuermann | Ground states and formal duality relations in the Gaussian core model
+
+## 2026-12-15 09:01:41 [ax] query: au:Torquato AND au:Stillinger AND ti:duality
+url: http://export.arxiv.org/api/query?search_query=au%3ATorquato+AND+au%3AStillinger+AND+ti%3Aduality&start=0&max_results=8&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:0710.5315v3 | 2007-10-28 | S. Torquato; F. H. Stillinger | New Duality Relations for Classical Ground States
+  arXiv:1009.1601v1 | 2010-09-08 | Salvatore Torquato; Chase E. Zachary; Frank H. Stillinger | Duality Relations for the Classical Ground States of Soft-Matter Systems
+
+## 2026-12-15 09:01:48 [ax] query: ti:"Gaussian core model" AND ti:phase
+url: http://export.arxiv.org/api/query?search_query=ti%3A%22Gaussian+core+model%22+AND+ti%3Aphase&start=0&max_results=10&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:cond-mat/0506012v1 | 2005-06-01 | S. Prestipino; F. Saija; P. V. Giaquinta | Phase diagram of the Gaussian-core model
+  arXiv:2309.04323v1 | 2023-09-08 | Vittoria Sposini; Christos N. Likos; Manuel Camargo | Glassy phases of the Gaussian Core Model
+  arXiv:cond-mat/0007229v1 | 2000-07-13 | A. Lang; C. N. Likos; M. Watzlawek; H. Lowen | Fluid and solid phases of the Gaussian core model
+  arXiv:1107.0828v1 | 2011-07-05 | S. Prestipino; F. Saija; P. V. Giaquinta | Hexatic phase in the two-dimensional Gaussian-core model
+  arXiv:2209.02802v2 | 2022-09-06 | Alejandro Mendoza-Coto; Valéria Mattiello; Rômulo Cenci; Nicolò Defenu; Lucas Nicolao | Melting of the two-dimensional solid phase in the Gaussian-core model
+  arXiv:0803.3974v1 | 2008-03-27 | Chase E. Zachary; Frank H. Stillinger; Salvatore Torquato | Gaussian core model phase diagram and pair correlations in high Euclidean dimensions
+  arXiv:1801.02132v1 | 2018-01-07 | Derek Frydel; Yan Levin | Two-component Gaussian core model: strong-coupling limit, Bjerrum pairs, and gas-liquid phase transition
+
+## 2026-12-15 09:01:53 [ax] query: au:Likos AND ti:cluster AND ti:crystal
+url: http://export.arxiv.org/api/query?search_query=au%3ALikos+AND+ti%3Acluster+AND+ti%3Acrystal&start=0&max_results=8&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:1008.2303v1 | 2010-08-13 | Manuel Camargo; Angel J. Moreno; Christos N. Likos | Dynamics in binary cluster crystals
+  arXiv:1008.1881v1 | 2010-08-11 | Tim Neuhaus; Christos N. Likos | Phonon dispersions of cluster crystals
+  arXiv:1210.2839v1 | 2012-10-10 | Dominic A. Lenz; Ronald Blaak; Christos N. Likos; Bianca M. Mladek | Microscopically-resolved simulations prove the existence of soft cluster crystals
+  arXiv:0808.1363v2 | 2008-08-09 | Sven van Teeffelen; Angel J. Moreno; Christos N. Likos | Cluster Crystals in Confinement
+  arXiv:0706.0659v1 | 2007-06-05 | Angel J. Moreno; Christos N. Likos | Diffusion and Relaxation Dynamics in Cluster Crystals
+  arXiv:0802.2235v1 | 2008-02-15 | Sven van Teeffelen; Christos N. Likos; Hartmut Löwen | Colloidal crystal growth at externally imposed nucleation clusters
+  arXiv:cond-mat/0702240v2 | 2007-02-09 | Christos N. Likos; Bianca M. Mladek; Dieter Gottwald; Gerhard Kahl | Why do ultrasoft repulsive particles cluster and crystallize? Analytical results from density functional theory
+
+## 2026-12-15 09:03:32 [ax] query: ti:"Lifshitz-Petrich"
+url: http://export.arxiv.org/api/query?search_query=ti%3A%22Lifshitz-Petrich%22&start=0&max_results=8&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2509.11293v1 | 2025-09-14 | Yanlai Chen; Yajie Ji; Zhenli Xu | Derivative-informed Graph Convolutional Autoencoder with Phase Classification for the Lifshitz-Petrich Model
+
+## 2026-12-15 09:03:36 [ax] query: au:Alexander AND au:McTague
+url: http://export.arxiv.org/api/query?search_query=au%3AAlexander+AND+au%3AMcTague&start=0&max_results=4&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:41 [ax] query: ti:"phase field crystal" AND ti:"two length scales"
+url: http://export.arxiv.org/api/query?search_query=ti%3A%22phase+field+crystal%22+AND+ti%3A%22two+length+scales%22&start=0&max_results=6&sortBy=relevance
+total hits: 0; shown: 0
+

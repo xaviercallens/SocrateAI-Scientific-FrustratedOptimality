@@ -1,0 +1,178 @@
+## 2026-12-15 08:58:12 [zb] query: ti:"Epstein zeta" & ti:zeros
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22Epstein+zeta%22+%26+ti%3Azeros&page=0&results_per_page=25
+total hits: 27; shown: 25
+  zbl 0011.39101 | Potter, H. S. A.; Titchmarsh, E. C. | The zeros of Epstein's zeta-functions | Proc. Lond. Math. Soc., II. Ser. 39, 372-384 (1935). | 10.1112/plms/s2-39.1.372
+  zbl 61.0327.03 | Potter, H. S. A.; Titchmarsh, E. C. | The zeros of Epstein's zeta-functions. | Proc. London Math. Soc. (2) 39, 372-384 (1935). | 10.1112/plms/s2-39.1.372
+  zbl 0242.12010 | Stark, H. M. | On the zeros of Epstein's zeta function | Mathematika, Lond. 14, 47-55 (1967). | 10.1112/S0025579300008007, hdl.handle.net/2027.42/152926
+  zbl 0661.10032 | Hejhal, Dennis A. | Zeros of Epstein zeta functions and supercomputers | Proc. Int. Congr. Math., Berkeley/Calif. 1986, Vol. 2, 1362-1384 (1987). | 
+  zbl 1217.11040 | Bombieri, Enrico; Mueller, Julia | On the zeros of certain Epstein zeta functions | Forum Math. 20, No. 2, 359-385 (2008). | 10.1515/FORUM.2008.018
+  zbl 0638.10043 | Bombieri, Enrico; Hejhal, Dennis A. | Sur les zéros des fonctions zêta d'Epstein. (On the zeros of Epstein zeta-functions) | C. R. Acad. Sci., Paris, Sér. I 304, 213-217 (1987). | 
+  zbl 1356.11022 | Lee, Yoonbok | On the zeros of Epstein zeta functions | Forum Math. 26, No. 6, 1807-1836 (2014). | 10.1515/forum-2012-0057, 1204.6297
+  zbl 0888.11015 | Fujii, Akio | On the zeros of the Epstein zeta functions | J. Math. Kyoto Univ. 36, No. 4, 697-770 (1996). | 10.1215/kjm/1250518449
+  zbl 0931.11010 | Fujii, Akio | On the zeros of the Epstein zeta functions. II | Comment. Math. Univ. St. Pauli 47, No. 2, 155-236 (1998). | 
+  zbl 1166.11313 | Jutila, M.; Srinivas, K. | Gaps between the zeros of Epstein's zeta-functions of the critical line | Bull. Lond. Math. Soc. 37, No. 1, 45-53 (2005). | 10.1112/S0024609304003716
+  zbl 1334.11026 | Nakamura, Takashi; Pańkowski, Łukasz | On zeros and \(c\)-values of Epstein zeta-functions | Šiauliai Math. Semin. 8(16), 181-195 (2013). | 
+  zbl 1550.11092 | Ribeiro, Pedro; Yakubovich, Semyon | On the Epstein zeta function and the zeros of a class of Dirichlet series | J. Math. Anal. Appl. 530, No. 1, Article ID 127590, 44 p. (2024). | 10.1016/j.jmaa.2023.127590, 2112.10561
+  zbl 0819.11031 | Fujii, Akio | Number variance of the zeros of the Epstein zeta functions | Proc. Japan Acad., Ser. A 70, No. 5, 140-145 (1994). | 10.3792/pjaa.70.140
+  zbl 1510.11100 | Travěnec, Igor; Šamaj, Ladislav | Generation of off-critical zeros for hypercubic Epstein zeta functions | Appl. Math. Comput. 413, Article ID 126611, 18 p. (2022). | 10.1016/j.amc.2021.126611, 1909.07112
+  zbl 1070.11040 | Ki, Haseo | All but finitely many non-trivial zeros of the approximations of the Epstein zeta function are simple and on the critical line | Proc. Lond. Math. Soc., III. Ser. 90, No. 2, 321-344 (2005). | 10.1112/S0024611504015060
+  zbl 1480.11045 | Lamzouri, Youness | Zeros of the Epstein zeta function to the right of the critical line | Math. Proc. Camb. Philos. Soc. 171, No. 2, 265-276 (2021). | 10.1017/S0305004120000213, 1907.06387, hal-02938461
+  zbl 0790.11080 | Arenstorf, R. F.; Brewer, L. L. | A study of the motion of zeros of the Epstein zeta function associated to \(m^ 2+y^ 2n^ 2\) as \(y\) varies from 1 to \(\sqrt 6\) | Comput. Math. Appl. 26, No. 5, 57-69 (1993). | 10.1016/0898-1221(93)90074-6
+  zbl 1426.11030 | Baier, Stephan; Kotyada, Srinivas; Sangale, Usha Keshav | A note on the gaps between zeros of Epstein's zeta-functions on the critical line | Funct. Approximatio, Comment. Math. 57, No. 2, 235-253 (2017). | 10.7169/facm/1630, 1602.06069, facm/1490688026
+  zbl 1178.11038 | Ki, Haseo | On the nontrivial zeros of modified Epstein zeta functions | C. R., Math., Acad. Sci. Paris 342, No. 2, 79-81 (2006). | 10.1016/j.crma.2005.11.015, 10.1016/j.crma.2005.11.015
+  zbl arXiv:2611.32154 | Stephan Baier; Srinivas Kotyada; Usha Keshav Sangale | Gaps between zeros of Epstein zeta-functions of binary quadratic forms on the critical line | Preprint, arXiv:2611.32154 [math.NT] (2026) | 2611.32154
+  zbl arXiv:2110.09368 | Laurent Bétermin; Ladislav Šamaj; Igor Travěnec | Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions | Preprint, arXiv:2110.09368 [math.NT] (2021) | 2110.09368
+  zbl 1436.11036 | Lee, Yoonbok | On the zeros of Epstein zeta functions near the critical line | J. Math. Anal. Appl. 487, No. 1, Article ID 123973, 29 p. (2020). | 10.1016/j.jmaa.2020.123973, 1811.01613
+  zbl 1329.11099 | Rezvyakova, Irina S. | On the zeros of the Epstein zeta-function on the critical line | Russ. Math. Surv. 70, No. 4, 785-787 (2015); translation from Usp. Mat. Nauk 70, No. 4, 213-214 (2015). | 10.1070/RM2015v070n04ABEH004963
+  zbl 1578.11121 | Garunkštis, Ramūnas; Kondratavičius, Tomas; Putrius, Jokūbas | Sum of the Epstein zeta function over the Riemann zeta function zeros | Lith. Math. J. 65, No. 2, 240-253 (2025). | 10.1007/s10986-025-09678-y
+  zbl None | Rezvyakova, Irina S. | The Epstein zeta-function contains a positive proportion of non-trivial zeros on the critical line | Izv. Math. 90, No. 2, 311-386 (2026); translation from Izv. Ross. Akad. Nauk, Ser. Mat. 90, No. 2, 62-137 (2026). | 10.4213/im9664e, 2411.18492, eng/im9664
+
+## 2026-12-15 08:58:14 [zb] query: ti:zeros & ti:Epstein
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3Azeros+%26+ti%3AEpstein&page=0&results_per_page=25
+total hits: 27; shown: 25
+  zbl 0638.10043 | Bombieri, Enrico; Hejhal, Dennis A. | Sur les zéros des fonctions zêta d'Epstein. (On the zeros of Epstein zeta-functions) | C. R. Acad. Sci., Paris, Sér. I 304, 213-217 (1987). | 
+  zbl 0011.39101 | Potter, H. S. A.; Titchmarsh, E. C. | The zeros of Epstein's zeta-functions | Proc. Lond. Math. Soc., II. Ser. 39, 372-384 (1935). | 10.1112/plms/s2-39.1.372
+  zbl 61.0327.03 | Potter, H. S. A.; Titchmarsh, E. C. | The zeros of Epstein's zeta-functions. | Proc. London Math. Soc. (2) 39, 372-384 (1935). | 10.1112/plms/s2-39.1.372
+  zbl 0242.12010 | Stark, H. M. | On the zeros of Epstein's zeta function | Mathematika, Lond. 14, 47-55 (1967). | 10.1112/S0025579300008007, hdl.handle.net/2027.42/152926
+  zbl 0661.10032 | Hejhal, Dennis A. | Zeros of Epstein zeta functions and supercomputers | Proc. Int. Congr. Math., Berkeley/Calif. 1986, Vol. 2, 1362-1384 (1987). | 
+  zbl 1217.11040 | Bombieri, Enrico; Mueller, Julia | On the zeros of certain Epstein zeta functions | Forum Math. 20, No. 2, 359-385 (2008). | 10.1515/FORUM.2008.018
+  zbl 1356.11022 | Lee, Yoonbok | On the zeros of Epstein zeta functions | Forum Math. 26, No. 6, 1807-1836 (2014). | 10.1515/forum-2012-0057, 1204.6297
+  zbl 0888.11015 | Fujii, Akio | On the zeros of the Epstein zeta functions | J. Math. Kyoto Univ. 36, No. 4, 697-770 (1996). | 10.1215/kjm/1250518449
+  zbl 0931.11010 | Fujii, Akio | On the zeros of the Epstein zeta functions. II | Comment. Math. Univ. St. Pauli 47, No. 2, 155-236 (1998). | 
+  zbl 1166.11313 | Jutila, M.; Srinivas, K. | Gaps between the zeros of Epstein's zeta-functions of the critical line | Bull. Lond. Math. Soc. 37, No. 1, 45-53 (2005). | 10.1112/S0024609304003716
+  zbl 1334.11026 | Nakamura, Takashi; Pańkowski, Łukasz | On zeros and \(c\)-values of Epstein zeta-functions | Šiauliai Math. Semin. 8(16), 181-195 (2013). | 
+  zbl 1550.11092 | Ribeiro, Pedro; Yakubovich, Semyon | On the Epstein zeta function and the zeros of a class of Dirichlet series | J. Math. Anal. Appl. 530, No. 1, Article ID 127590, 44 p. (2024). | 10.1016/j.jmaa.2023.127590, 2112.10561
+  zbl 0819.11031 | Fujii, Akio | Number variance of the zeros of the Epstein zeta functions | Proc. Japan Acad., Ser. A 70, No. 5, 140-145 (1994). | 10.3792/pjaa.70.140
+  zbl 1510.11100 | Travěnec, Igor; Šamaj, Ladislav | Generation of off-critical zeros for hypercubic Epstein zeta functions | Appl. Math. Comput. 413, Article ID 126611, 18 p. (2022). | 10.1016/j.amc.2021.126611, 1909.07112
+  zbl 1070.11040 | Ki, Haseo | All but finitely many non-trivial zeros of the approximations of the Epstein zeta function are simple and on the critical line | Proc. Lond. Math. Soc., III. Ser. 90, No. 2, 321-344 (2005). | 10.1112/S0024611504015060
+  zbl 1480.11045 | Lamzouri, Youness | Zeros of the Epstein zeta function to the right of the critical line | Math. Proc. Camb. Philos. Soc. 171, No. 2, 265-276 (2021). | 10.1017/S0305004120000213, 1907.06387, hal-02938461
+  zbl 0790.11080 | Arenstorf, R. F.; Brewer, L. L. | A study of the motion of zeros of the Epstein zeta function associated to \(m^ 2+y^ 2n^ 2\) as \(y\) varies from 1 to \(\sqrt 6\) | Comput. Math. Appl. 26, No. 5, 57-69 (1993). | 10.1016/0898-1221(93)90074-6
+  zbl 1426.11030 | Baier, Stephan; Kotyada, Srinivas; Sangale, Usha Keshav | A note on the gaps between zeros of Epstein's zeta-functions on the critical line | Funct. Approximatio, Comment. Math. 57, No. 2, 235-253 (2017). | 10.7169/facm/1630, 1602.06069, facm/1490688026
+  zbl 1178.11038 | Ki, Haseo | On the nontrivial zeros of modified Epstein zeta functions | C. R., Math., Acad. Sci. Paris 342, No. 2, 79-81 (2006). | 10.1016/j.crma.2005.11.015, 10.1016/j.crma.2005.11.015
+  zbl arXiv:2611.32154 | Stephan Baier; Srinivas Kotyada; Usha Keshav Sangale | Gaps between zeros of Epstein zeta-functions of binary quadratic forms on the critical line | Preprint, arXiv:2611.32154 [math.NT] (2026) | 2611.32154
+  zbl arXiv:2110.09368 | Laurent Bétermin; Ladislav Šamaj; Igor Travěnec | Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions | Preprint, arXiv:2110.09368 [math.NT] (2021) | 2110.09368
+  zbl 1436.11036 | Lee, Yoonbok | On the zeros of Epstein zeta functions near the critical line | J. Math. Anal. Appl. 487, No. 1, Article ID 123973, 29 p. (2020). | 10.1016/j.jmaa.2020.123973, 1811.01613
+  zbl 1329.11099 | Rezvyakova, Irina S. | On the zeros of the Epstein zeta-function on the critical line | Russ. Math. Surv. 70, No. 4, 785-787 (2015); translation from Usp. Mat. Nauk 70, No. 4, 213-214 (2015). | 10.1070/RM2015v070n04ABEH004963
+  zbl 1578.11121 | Garunkštis, Ramūnas; Kondratavičius, Tomas; Putrius, Jokūbas | Sum of the Epstein zeta function over the Riemann zeta function zeros | Lith. Math. J. 65, No. 2, 240-253 (2025). | 10.1007/s10986-025-09678-y
+  zbl None | Rezvyakova, Irina S. | The Epstein zeta-function contains a positive proportion of non-trivial zeros on the critical line | Izv. Math. 90, No. 2, 311-386 (2026); translation from Izv. Ross. Akad. Nauk, Ser. Mat. 90, No. 2, 62-137 (2026). | 10.4213/im9664e, 2411.18492, eng/im9664
+
+## 2026-12-15 08:58:16 [zb] query: au:Bombieri & au:Mueller
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ABombieri+%26+au%3AMueller&page=0&results_per_page=25
+total hits: 8; shown: 8
+  zbl 0516.10024 | Bombieri, Enrico; Mueller, Julia | On effective measures of irrationality for \(\root r\of {a/b}\) and related numbers | J. Reine Angew. Math. 342, 173-196 (1983). | 152541, JRAM_1983__342_152541/
+  zbl 1217.11040 | Bombieri, Enrico; Mueller, Julia | On the zeros of certain Epstein zeta functions | Forum Math. 20, No. 2, 359-385 (2008). | 10.1515/FORUM.2008.018
+  zbl 0824.11013 | Bombieri, Enrico; Mueller, Julia | Trinomial equations in function fields | Columbia University number theory seminar, New York, 1992. Paris: Société Mathématique de France, Astérisque. 228, 19-40 (1995). | 
+  zbl 0903.11013 | Bombieri, Enrico; Mueller, Julia | On a conjecture of Siegel | Monatsh. Math. 125, No. 4, 293-308 (1998). | 10.1007/BF01305344, 178815, MOMA_1998__125_4_178815/
+  zbl 0739.11012 | Bombieri, E.; Mueller, J. | The generalized Fermat equation in function fields | J. Number Theory 39, No. 3, 339-350 (1991). | 10.1016/0022-314X(91)90053-E
+  zbl 0593.10031 | Bombieri, E.; Mueller, J. | Remarks on the approximation to an algebraic number by algebraic numbers | Mich. Math. J. 33, 83-93 (1986). | 10.1307/mmj/1029003292
+  zbl 0973.11014 | Bombieri, Enrico; Mueller, Julia; Zannier, Umberto | Equations in one variable over function fields | Acta Arith. 99, No. 1, 27-39 (2001). | 10.4064/aa99-1-3
+  zbl 0877.11018 | Bombieri, E.; Mueller, J.; Poe, M. | The unit equation and the cluster principle | Acta Arith. 79, No. 4, 361-389 (1997). | 10.4064/aa-79-4-361-389, 206984
+
+## 2026-12-15 08:58:18 [zb] query: au:Fujii & ti:Epstein
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AFujii+%26+ti%3AEpstein&page=0&results_per_page=25
+total hits: 3; shown: 3
+  zbl 0931.11010 | Fujii, Akio | On the zeros of the Epstein zeta functions. II | Comment. Math. Univ. St. Pauli 47, No. 2, 155-236 (1998). | 
+  zbl 0888.11015 | Fujii, Akio | On the zeros of the Epstein zeta functions | J. Math. Kyoto Univ. 36, No. 4, 697-770 (1996). | 10.1215/kjm/1250518449
+  zbl 0819.11031 | Fujii, Akio | Number variance of the zeros of the Epstein zeta functions | Proc. Japan Acad., Ser. A 70, No. 5, 140-145 (1994). | 10.3792/pjaa.70.140
+
+## 2026-12-15 08:58:19 [zb] query: au:Steuding & ti:Epstein
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ASteuding+%26+ti%3AEpstein&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 1155.11322 | Steuding, Jörn | On the zero-distribution of Epstein zeta-functions | Math. Ann. 333, No. 3, 689-697 (2005). | 10.1007/s00208-005-0695-6
+  zbl 1183.11057 | Steuding, Jörn | On the value-distribution of Epstein zeta-functions | Publ. Mat., Barc. 51, Spec. Iss., 221-244 (2007). | 10.5565/PUBLMAT_PJTN05_12, 41924, mat.uab.es/pubmat/fitxers/download/FileType:abstract/FolderName:Extravol07/FileName:APJTN05_12.pdf, ddd.uab.cat/record/138513
+
+## 2026-12-15 08:58:21 [zb] query: au:Saias & au:Weingartner
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ASaias+%26+au%3AWeingartner&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 1205.11101 | Saias, Eric; Weingartner, Andreas | Zeros of Dirichlet series with periodic coefficients | Acta Arith. 140, No. 4, 335-344 (2009). | 10.4064/aa140-4-4, 0807.0783
+  zbl 1291.11119 | Saias, Eric; Weingartner, Andreas | On the sum of two almost periodic functions | Ann. Sci. Math. Qué. 36, No. 1, 231-234 (2012). | 
+
+## 2026-12-15 08:58:24 [zb] query: au:Righetti
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ARighetti&page=0&results_per_page=25
+total hits: 33; shown: 25
+  zbl 1469.11361 | Perelli, A.; Righetti, M. | A rigidity theorem for translates of uniformly convergent Dirichlet series | Arch. Math. 115, No. 6, 647-656 (2020). | 10.1007/s00013-020-01498-5, 1702.01683
+  zbl 1102.37050 | Righetti, Ludovic; Buchli, Jonas; Ijspeert, Auke Jan | Dynamic Hebbian learning in adaptive frequency oscillators | Physica D 216, No. 2, 269-281 (2006). | 10.1016/j.physd.2006.02.009, infoscience.epfl.ch/record/98363/files/righetti06b.pdf
+  zbl 0678.73049 | Del Grosso, A.; Righetti, G. | Finite element techniques and artificial intelligence on parallel machines | Comput. Struct. 30, No. 4, 999-1007 (1988). | 10.1016/0045-7949(88)90141-1
+  zbl 1058.76517 | Righetti, M.; Romano, G. P. | Particle-fluid interactions in a plane near-wall turbulent flow | J. Fluid Mech. 505, 93-121 (2004). | 10.1017/S0022112004008304
+  zbl 1161.92300 | Buchli, Jonas; Righetti, Ludovic; Ijspeert, Auke Jan | Engineering entrainment and adaptation in limit cycle systems | Biol. Cybern. 95, No. 6, 645-664 (2006). | 10.1007/s00422-006-0128-y, infoscience.epfl.ch/record/142760
+  zbl 1455.76104 | Boscheri, Walter; Dumbser, M.; Righetti, M. | A semi-implicit scheme for 3D free surface flows with high-order velocity reconstruction on unstructured Voronoi meshes | Int. J. Numer. Methods Fluids 72, No. 6, 607-631 (2013). | 10.1002/fld.3753
+  zbl 1437.11127 | Righetti, Mattia | Corrigendum to: ``On Bohr's equivalence theorem''. | J. Math. Anal. Appl. 449, No. 1, 939-940 (2017). | 10.1016/j.jmaa.2016.12.035
+  zbl 1405.11118 | Righetti, Mattia | Zeros of combinations of Euler products for \(\sigma > 1\) | Monatsh. Math. 180, No. 2, 337-356 (2016). | 10.1007/s00605-015-0773-0, 1412.6331
+  zbl 1559.68270 | Righetti, Guendalina; Galliani, Pietro; Masolo, Claudio | Concept combination in weighted DL | Gaggl, Sarah (ed.) et al., Logics in artificial intelligence. 18th European conference, JELIA 2023, Dresden, Germany, September 20--22, 2023. Proceedings. Cham: Springer. Lect. Notes Comput. Sci. 14281, 385-401 (2023). | 10.1007/978-3-031-43619-2_27
+  zbl 1149.34321 | Buchli, Jonas; Righetti, Ludovic; Ijspeert, Auke Jan | Frequency analysis with coupled nonlinear oscillators | Physica D 237, No. 13, 1705-1718 (2008). | 10.1016/j.physd.2008.01.014, infoscience.epfl.ch/record/118459
+  zbl 1551.90096 | Pfeiffer, Kai; Escande, Adrien; Righetti, Ludovic | \(\mathcal{N}\)IPM-HLSP: an efficient interior-point method for hierarchical least-squares programs | Optim. Eng. 25, No. 2, 759-794 (2024). | 10.1007/s11081-023-09823-x, 2106.13602
+  zbl 1386.11098 | Righetti, Mattia | On Bohr's equivalence theorem | J. Math. Anal. Appl. 445, No. 1, 650-654 (2017); corrigendum ibid. 449, No. 1, 939-940 (2017). | 10.1016/j.jmaa.2016.08.028, 1601.05212
+  zbl 1506.76123 | Avesani, Diego; Dumbser, Michael; Vacondio, Renato; Righetti, Maurizio | An alternative SPH formulation: ADER-WENO-SPH | Comput. Methods Appl. Mech. Eng. 382, Article ID 113871, 25 p. (2021). | 10.1016/j.cma.2021.113871, www.sciencedirect.com/science/article/pii/S0045782521002085
+  zbl 1369.93416 | Gregg, Robert D.; Righetti, Ludovic | Controlled reduction with unactuated cyclic variables: application to 3D bipedal walking with passive yaw rotation | IEEE Trans. Autom. Control 58, No. 10, 2679-2685 (2013). | 10.1109/TAC.2013.2256011, europepmc.org/articles/pmc4279450
+  zbl 1506.11116 | Pańkowski, Łukasz; Righetti, Mattia | Zeros of \(L(s)+L(2s)+\cdots + L(Ns)\) in the region of absolute convergence | J. Number Theory 242, 647-659 (2023). | 10.1016/j.jnt.2022.05.005, 1909.08301
+  zbl 1442.65191 | Boscheri, Walter; Dumbser, Michael; Righetti, Maurizio | FORCE schemes on moving unstructured meshes for hyperbolic systems | Comput. Math. Appl. 78, No. 2, 362-380 (2019). | 10.1016/j.camwa.2018.09.008
+  zbl 1477.11164 | Righetti, Mattia | On the density of zeros of linear combinations of Euler products for \(\sigma>1\) | Algebra Number Theory 11, No. 9, 2131-2163 (2017). | 10.2140/ant.2017.11.2131, 1506.05716
+  zbl 1492.34037 | Righetti, Ludovic; Buchli, Jonas; Ijspeert, Auke Jan | Slow-fast dynamics of strongly coupled adaptive frequency oscillators | SIAM J. Appl. Dyn. Syst. 20, No. 4, 1985-2012 (2021). | 10.1137/20M1357755, 2108.07423
+  zbl 1513.70018 | Hammoud, Bilal; Olivieri, Luca; Righetti, Ludovic; Carpentier, Justin; Del Prete, Andrea | Exponential integration for efficient and accurate multibody simulation with stiff viscoelastic contacts | Multibody Syst. Dyn. 54, No. 4, 443-460 (2022). | 10.1007/s11044-022-09818-z, 2101.06846, hdl.handle.net/11572/376888
+  zbl 1480.92082 | Righetti, Elena; Kahramanoğulları, Ozan | The inverse correlation between robustness and sensitivity to autoregulation in two-component systems | Math. Biosci. 341, Article ID 108706, 12 p. (2021). | 10.1016/j.mbs.2021.108706
+  zbl 1487.42013 | Righetti, M.; Sepulcre, J. M.; Vidal, T. | The converse of Bohr's equivalence theorem with Fourier exponents linearly independent over the rational numbers | J. Math. Anal. Appl. 513, No. 2, Article ID 126240, 13 p. (2022). | 10.1016/j.jmaa.2022.126240, 1901.07917
+  zbl 0938.35099 | Zhukov, Mikhail Yu.; Ermakov, Sergey V.; Righetti, Pier Giorgio | Modeling of transport processes in the presence of substance-locking effects | SIAM J. Appl. Math. 59, No. 2, 743-776 (1999). | 10.1137/S0036139996302082
+  zbl 1587.57012 | Baumheckel, Audrey; Caprau, Carmen; Righetti, Conor | On an invariant for colored classical and singular links | Caprau, Carmen (ed.) et al., Algebraic structures in knot theory. AMS western sectional meeting, California State University, Fresno, CA, USA, May 6--7, 2023. Providence, RI: American Mathematical Society (AMS). Contemp. Math. 827, 207-219 (2025). | 10.1090/conm/827/16538, 2401.11073
+  zbl arXiv:2206.11341 | Armand Jordana; Bilal Hammoud; Justin Carpentier; Ludovic Righetti | Stagewise Newton Method for Dynamic Game Control with Imperfect State Observation | Preprint, arXiv:2206.11341 [math.OC] (2022) | 10.1109/LCSYS.2022.3184657, 2206.11341
+  zbl 0875.68934 | Righetti, F.; Telley, H.; Liebling, Th. M.; Mocellin, A. | 2D-CELL: Image processing software for extraction and analysis of 2-dimensional cellular structures | Comput. Phys. Commun. 67, No. 3, 509-526 (1991). | 10.1016/0010-4655(92)90056-5, infoscience.epfl.ch/record/77136
+
+## 2026-12-15 08:58:25 [zb] query: ti:Niemeier & ti:zeta
+url: ti:Niemeier & ti:zeta
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+
+## 2026-12-15 08:58:27 [zb] query: ab:"Leech lattice" & ab:"Epstein"
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22Leech+lattice%22+%26+ab%3A%22Epstein%22&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 0970.11023 | Chua, Kok Seng | The height of the Leech lattice | Bull. Aust. Math. Soc. 62, No. 2, 243-251 (2000). | 10.1017/S0004972700018724
+  zbl 0895.11001 | Koecher, Max; Krieg, Aloys | Elliptic functions and modular forms | Berlin: Springer. xi, 289 S. (1998). | 
+
+## 2026-12-15 08:58:29 [zb] query: ab:"half-plane of absolute convergence" & ab:zeros
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22half-plane+of+absolute+convergence%22+%26+ab%3Azeros&page=0&results_per_page=25
+total hits: 3; shown: 3
+  zbl arXiv:2008.05947 | Johan Andersson | Joint universality on the half plane of absolute convergence | Preprint, arXiv:2008.05947 [math.NT] (2020) | 2008.05947
+  zbl arXiv:2609.04993 | Marco Mantovanelli | The Right Edge of the Zero Set of the Fibonacci Zeta Function | Preprint, arXiv:2609.04993 [math.NT] (2026) | 2609.04993
+  zbl 1112.11040 | Farmer, David W.; Mezzadri, Francesco; Snaith, Nina C. | Random polynomials, random matrices and \(L\)-functions | Nonlinearity 19, No. 4, 919-936 (2006). | 10.1088/0951-7715/19/4/008, math-ph/0509044
+
+## 2026-12-15 08:58:30 [zb] query: au:Arias de Reyna & au:van de Lune
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AArias+de+Reyna+%26+au%3Avan+de+Lune&page=0&results_per_page=25
+total hits: 10; shown: 10
+  zbl 1330.11054 | Arias de Reyna, Juan; Brent, Richard P.; van de Lune, Jan | On the sign of the real part of the Riemann zeta function | Borwein, Jonathan M. (ed.) et al., Number theory and related fields. In memory of Alf van der Poorten. Based on the proceedings of the international number theory conference, Newcastle, Australia, March 12--16, 2012. New York, NY: Springer (ISBN 978-1-4614-6641-3/hbk; 978-1-4614-6642-0/ebook). Springer Proceedings in Mathematics \& Statistics 43, 75-97 (2013). | 10.1007/978-1-4614-6642-0_3, 1205.4423, A002190, A201559, A217940
+  zbl arXiv:1112.4910 | Juan Arias de Reyna; Richard P. Brent; Jan van de Lune | A note on the real part of the Riemann zeta-function | Preprint, arXiv:1112.4910 [math.NT] (2011) | 1112.4910
+  zbl 1301.11062 | Arias de Reyna, Juan; van de Lune, Jan | On the exact location of the non-trivial zeros of Riemann's zeta function | Acta Arith. 163, No. 3, 215-245 (2014). | 10.4064/aa163-3-3, 1305.3844, A225961, A225962, A365317, A365318, A365319
+  zbl 1226.26012 | Arias de Reyna, Juan; van de Lune, Jan | A proof of a trigonometric inequality. A glimpse inside the mathematical kitchen | J. Math. Inequal. 5, No. 3, 341-353 (2011). | 10.7153/jmi-05-30, 1004.0469, files.ele-math.com/articles/jmi-05-30.pdf
+  zbl 1275.11115 | Arias de Reyna, J.; van de Lune, J. | Some bounds and limits in the theory of Riemann's zeta function | J. Math. Anal. Appl. 396, No. 1, 199-214 (2012). | 10.1016/j.jmaa.2012.06.017, 1107.5134, A242069, A242070
+  zbl 1202.42003 | Arias de Reyna, J.; van de Lune, J. | High precision computation of a constant in the theory of trigonometric series | Math. Comput. 78, No. 268, 2187-2191 (2009). | 10.1090/S0025-5718-09-02222-4, A157957
+  zbl arXiv:1404.1850 | J. Arias de Reyna; J. van de Lune | ''How many $1$'s are needed?'' revisited | Preprint, arXiv:1404.1850 [math.NT] (2014) | 1404.1850
+  zbl arXiv:1404.2183 | J. Arias de Reyna; J. van de Lune | Algorithms for determining integer complexity | Preprint, arXiv:1404.2183 [math.NT] (2014) | 1404.2183
+  zbl 1209.11081 | Arias de Reyna, Juan; van de Lune, Jan | A first encounter with the Riemann hypothesis and its numerical proof | Gac. R. Soc. Mat. Esp. 13, No. 1, 109-133 (2010). | 
+  zbl 1247.11098 | Arias de Reyna, J.; van de Lune, J. | On some oscillating sums | Unif. Distrib. Theory 3, No. 1, 35-72 (2008). | udt.mat.savba.sk/vol03/no1/ReyLu08-1.pdf
+
+## 2026-12-15 08:58:32 [zb] query: ti:"zeros of Dirichlet series" & py:2010-2026
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22zeros+of+Dirichlet+series%22+%26+py%3A2010-2026&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 1331.11069 | Vaughan, R. C. | Zeros of Dirichlet series | Indag. Math., New Ser. 26, No. 5, 897-909 (2015). | 10.1016/j.indag.2015.09.007
+  zbl 1552.42011 | Favorov, Sergii | Generalized Fourier quasicrystals, almost periodic sets, and zeros of Dirichlet series | J. Math. Phys. Anal. Geom. 20, No. 3, 279-297 (2024). | 10.15407/mag20.03.02, 2311.02728
+
+## 2026-12-15 08:58:34 [zb] query: ab:"Hecke eigenform" & ab:"theta series" & ab:zeros
+url: ab:"Hecke eigenform" & ab:"theta series" & ab:zeros
+total hits: 0; shown: 1
+  0 hits (HTTP 404: zbMATH returns 404 for an empty result)
+
+## 2026-12-15 08:58:36 [zb] query: au:Conrey & au:Ghosh & ti:zeros
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AConrey+%26+au%3AGhosh+%26+ti%3Azeros&page=0&results_per_page=25
+total hits: 13; shown: 13
+  zbl 0907.11025 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Simple zeros of the Riemann zeta-function | Proc. Lond. Math. Soc., III. Ser. 76, No. 3, 497-522 (1998). | 10.1112/S0024611598000306
+  zbl 0536.10033 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | A note on gaps between zeros of the zeta function | Bull. Lond. Math. Soc. 16, 421-424 (1984). | 10.1112/blms/16.4.421
+  zbl 0653.10038 | Conrey, J. B.; Ghosh, A. | Simple zeros of the Ramanujan \(\tau\)-Dirichlet series | Invent. Math. 94, No. 2, 403-419 (1988). | 10.1007/BF01394330, 143631, IM_1988__94_2_143631/
+  zbl 0615.10048 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Large gaps between zeros of the zeta-function | Mathematika 33, 212-238 (1986). | 10.1112/S0025579300011219
+  zbl 0717.11034 | Conrey, J. B.; Ghosh, A. | Zeros of derivatives of the Riemann zeta-function near the critical line | Analytic number theory, Proc. Conf. in Honor of Paul T. Bateman, Urbana/IL (USA) 1989, Prog. Math. 85, 95-110 (1990). | 
+  zbl 0796.11021 | Conrey, J. B.; Ghosh, A. | Turán inequalities and zeros of Dirichlet series associated with certain cusp forms | Trans. Am. Math. Soc. 342, No. 1, 407-419 (1994). | 10.2307/2154701
+  zbl 0604.12013 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Simple zeros of the zeta function of a quadratic number field. I | Invent. Math. 86, 563-576 (1986). | 10.1007/BF01389269, 143408, IM_1986__86_143408/
+  zbl 0665.30002 | zbMATH Open Web Interface contents unavailable due to conflicting licenses.; zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | 10.2307/2322757
+  zbl 0712.11052 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Simple zeros of zeta functions | Publ. Math. Orsay 88/02, 77-83 (1988). | 
+  zbl 0557.10028 | Conrey, J. B.; Ghosh, A.; Goldston, D.; Gonek, S. M.; Heath-Brown, D. R. | On the distribution of gaps between zeros of the zeta-function | Q. J. Math., Oxf. II. Ser. 36, 43-51 (1985). | 10.1093/qmath/36.1.43, A100060
+  zbl 0652.10030 | Conrey, J. B.; Ghosh, A. | Simple zeros of the Dirichlet series formed with Ramanujan's tau- functions | C. R. Math. Acad. Sci., Soc. R. Can. 10, No. 2, 95-99 (1988). | 
+  zbl 0671.10035 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Mean values of the Riemann zeta-function with application to the distribution of zeros | Number theory, trace formulas and discrete groups, Symp. in Honor of Atle Selberg, Oslo/Norway 1987, 185-199 (1989). | 
+  zbl 0631.12007 | Conrey, J. B.; Ghosh, A.; Gonek, S. M. | Simple zeros of the zeta-function of a quadratic number field. II | Analytic number theory and diophantine problems, Proc. Conf., Stillwater/Okla. 1984, Prog. Math. 70, 87-114 (1987). | 
+

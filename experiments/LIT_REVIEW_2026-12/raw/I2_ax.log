@@ -1,0 +1,65 @@
+## 2026-12-15 08:56:49 [ax] query: all:"universally optimal" AND all:"three dimensions"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22universally+optimal%22+AND+all%3A%22three+dimensions%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:56:51 [ax] query: all:"universal optimality" AND all:lattice AND all:"dimension three"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22universal+optimality%22+AND+all%3Alattice+AND+all%3A%22dimension+three%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:56:53 [ax] query: all:minimax AND all:theta AND all:lattice
+url: http://export.arxiv.org/api/query?search_query=all%3Aminimax+AND+all%3Atheta+AND+all%3Alattice&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:56:54 [ax] query: all:"Gaussian core" AND all:minimax
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Gaussian+core%22+AND+all%3Aminimax&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:56:56 [ax] query: all:"approximately universally optimal"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22approximately+universally+optimal%22&start=0&max_results=15&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:cs/0512028v1 | 2005-12-07 | Petros Elia; P. Vijay Kumar | Approximately universal optimality over several dynamic and non-dynamic cooperative diversity schemes for wireless networks
+  arXiv:2411.01486v1 | 2024-11-03 | Yeyuan Chen | The Gap Between Greedy Algorithm and Minimum Multiplicative Spanner
+
+## 2026-12-15 08:56:57 [ax] query: all:"no universally optimal"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22no+universally+optimal%22&start=0&max_results=15&sortBy=relevance
+total hits: 360; shown: 15
+  arXiv:2307.15822v4 | 2023-07-28 | Doug Hardin; Nathaniel Tenpas | Universally Optimal Periodic Configurations in the Plane
+  arXiv:math/0607447v3 | 2006-07-19 | Henry Cohn; John H. Conway; Noam D. Elkies; Abhinav Kumar | The D_4 root system is not universally optimal
+  arXiv:2504.17327v2 | 2025-04-24 | Ivor van der Hoog; Eva Rotenberg; Daniel Rutschmann | Simpler Universally Optimal Dijkstra
+  arXiv:2401.13812v4 | 2024-01-24 | Marco Scarsini; Eran Shmaya | A Characterization of Universally Optimal Queueing Regimes
+  arXiv:2602.15977v1 | 2026-02-17 | Benjamin Aram Berendsohn | Universally Optimal Decremental Tree Minima
+  arXiv:1405.6257v2 | 2014-05-24 | Wei Zheng | Universally optimal designs for two interference models
+  arXiv:2311.13556v2 | 2023-11-22 | Shubham Niphadkar; Siuli Mukhopadhyay | Universally Optimal Multivariate Crossover Designs
+  arXiv:2608.09040v1 | 2026-08-10 | Madhura Pathegama; Alexander Barg | Universally optimal (wiretap) codes
+  arXiv:2304.06317v1 | 2023-04-13 | Yi-Jun Chang; Oren Hecht; Dean Leitersdorf | Universally Optimal Deterministic Broadcasting in the HYBRID Distributed Model
+  arXiv:2311.05594v2 | 2023-11-09 | Nathaniel Tenpas | A Family of Universally Optimal Configurations on Rectangular Flat Tori
+  arXiv:2311.09548v2 | 2023-11-16 | Yi-Jun Chang; Oren Hecht; Dean Leitersdorf; Philipp Schneider | Universally Optimal Information Dissemination and Shortest Paths in the HYBRID Distributed Model
+  arXiv:1303.2800v1 | 2013-03-12 | Wei Zheng | Universally optimal crossover designs under subject dropout
+  arXiv:1705.08074v1 | 2017-05-23 | A. S. Hedayat; Heng Xu; Wei Zheng | Universally Optimal Designs for the Two-dimensional Interference Model
+  arXiv:1008.0256v1 | 2010-08-02 | Hai Brenner; Kobbi Nissim | Impossibility of Differentially Private Universally Optimal Mechanisms
+  arXiv:1901.08022v3 | 2019-01-23 | Necdet Serhat Aybat; Alireza Fallah; Mert Gurbuzbalaban; Asuman Ozdaglar | A Universally Optimal Multistage Accelerated Stochastic Gradient Method
+
+## 2026-12-15 08:56:59 [ax] query: all:theta AND all:lattices AND all:"all scales" AND all:optimal
+url: http://export.arxiv.org/api/query?search_query=all%3Atheta+AND+all%3Alattices+AND+all%3A%22all+scales%22+AND+all%3Aoptimal&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2610.35437v1 | 2026-10-26 | Kaixin Deng; Senping Luo | The role of density in phase transitions and new perspectives on theta functions
+
+## 2026-12-15 08:57:00 [ax] query: all:"Sarnak" AND all:"Strombergsson" AND all:conjecture
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Sarnak%22+AND+all%3A%22Strombergsson%22+AND+all%3Aconjecture&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:57:02 [ax] query: all:"Epstein zeta" AND all:FCC AND all:BCC
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Epstein+zeta%22+AND+all%3AFCC+AND+all%3ABCC&start=0&max_results=15&sortBy=relevance
+total hits: 4; shown: 4
+  arXiv:2612.01679v1 | 2026-12-01 | Zhongpu Qiu; Xinyu Cheng; Hongxia Hao; Jiazhen Liu | Body-centred cubic and face-centred cubic lattices as minimizers of the three-dimensional Epstein zeta function
+  arXiv:2610.22855v1 | 2026-10-16 | Tage W. Maltby; Andres Robles-Navarro; Jonathan K. Hartlaub; Andreas A. Buchheit; Øivind Wilhelmsen; Morten Hammer; Peter Schwerdtfeger | Pressure-Dependent hcp-to-fcc Phase Transition Path Derived from Exact Lattice Summations over Inverse Power Law Potentials
+  arXiv:2504.07338v1 | 2025-04-09 | Andres Robles-Navarro; Shaun Cooper; Andreas A. Buchheit; Jonathan Busse; Antony Burrows; Odile Smits; Peter Schwerdtfeger | Exact lattice summations for Lennard-Jones potentials coupled to a three-body Axilrod-Teller-Muto term applied to cuboidal phase transitions
+  arXiv:2609.17356v1 | 2026-09-15 | Senping Luo; Juncheng Wei | On Sarnak--Strömbergsson conjecture
+
+## 2026-12-15 08:57:04 [ax] query: all:"bootstrapping" AND all:"Euclidean lattices"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22bootstrapping%22+AND+all%3A%22Euclidean+lattices%22&start=0&max_results=15&sortBy=relevance
+total hits: 3; shown: 3
+  arXiv:2606.13771v1 | 2026-06-11 | Francesco Bertucci; James Bonifacio | Bootstrapping Euclidean Lattices
+  arXiv:0907.0938v2 | 2009-07-06 | François Sausset; Cristina Toninelli; Giulio Biroli; Gilles Tarjus | Bootstrap percolation and kinetically constrained models on hyperbolic lattices
+  arXiv:2612.03720v1 | 2026-12-02 | Avi Mehra | Extremal Geometry of Narain Lattices
+

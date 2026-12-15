@@ -1,0 +1,50 @@
+## 2026-12-15 09:05:18 [zb] query: Berge Martinet dual
+url: https://api.zbmath.org/v1/document/_search?search_string=Berge+Martinet+dual&page=0&results_per_page=10
+total hits: 12; shown: 10
+  zbl 1132.11329 | Bergé, Anne-Marie; Martinet, Jacques | Symmetric groups and lattices | Monatsh. Math. 140, No. 3, 179-195 (2003). | 10.1007/s00605-003-0548-x
+  zbl 0677.10022 | Bergé, Anne-Marie; Martinet, Jacques | Sur un problème de dualité lié aux sphères en géométrie des nombres. (On a duality problem related to spheres in geometry of numbers) | J. Number Theory 32, No. 1, 14-42 (1989). | 10.1016/0022-314X(89)90095-4
+  zbl 0889.11023 | Martinet, Jacques | A set of dual-extreme lattices | J. Théor. Nombres Bordx. 9, No. 1, 169-181 (1997). | 10.5802/jtnb.194, JTNB_1997__9_1_169_0, 230916, JTNB_1997__9_1_169_0/, 44921
+  zbl 1093.11050 | Bergé, Anne-Marie; Martinet, Jacques | Sublattices of certain Coxeter lattices | J. Théor. Nombres Bordx. 17, No. 2, 455-465 (2005). | 10.5802/jtnb.501, JTNB_2005__17_2_455_0, 10711, JTNB_2005__17_2_455_0/, 44667
+  zbl 0948.11028 | Martinet, Jacques | Perfect and eutactic lattices: Extension of Voronoï theory | Engel, P. (ed.) et al., Voronoï's impact on modern science. Book I. Transl. from the Ukrainian. Kyiv: Institute of Mathematics. Proc. Inst. Math. Natl. Acad. Sci. Ukr., Math. Appl. 21(1), 186-198 (1998). | 
+  zbl 0997.11050 | Bergé, Anne-Marie | An irrational dual-extreme form | J. Théor. Nombres Bordx. 12, No. 2, 281-291 (2000). | 10.5802/jtnb.280, JTNB_2000__12_2_281_0, 226973, JTNB_2000__12_2_281_0/, 44886
+  zbl 1068.53027 | Bangert, Victor; Katz, Mikhail | An optimal Loewner-type systolic inequality and harmonic one-forms of constant norm | Commun. Anal. Geom. 12, No. 3, 703-732 (2004). | 10.4310/CAG.2004.v12.n3.a8, math/0304494
+  zbl 1572.11102 | Oggier, Frédérique; Liu, Shengwei; Liu, Hongwei | About the Rankin and Bergé-Martinet constants from a coding theory view point | Des. Codes Cryptography 93, No. 9, 3619-3640 (2025). | 10.1007/s10623-025-01654-4, 2501.08105
+  zbl arXiv:2612.03720 | Avi Mehra | Extremal Geometry of Narain Lattices | Preprint, arXiv:2612.03720 [math.MG] (2026) | 2612.03720
+  zbl 1219.11103 | Nebe, Gabriele; Venkov, Boris | Low-dimensional strongly perfect lattices. III: Dual strongly perfect lattices of dimension 14 | Int. J. Number Theory 6, No. 2, 387-409 (2010). | 10.1142/S1793042110003022, 0809.0593
+
+## 2026-12-15 09:05:21 [zb] query: isodual lattices
+url: https://api.zbmath.org/v1/document/_search?search_string=isodual+lattices&page=0&results_per_page=10
+total hits: 17; shown: 10
+  zbl 0810.11041 | Conway, J. H.; Sloane, N. J. A. | On lattices equivalent to their duals | J. Number Theory 48, No. 3, 373-382 (1994). | 10.1006/jnth.1994.1073, A028966, A028967, A037219, A222301, A222302, A222303
+  zbl 1210.52009 | Conway, J. H.; Sloane, N. J. A. | The optimal isodual lattice quantizer in three dimensions | Adv. Math. Commun. 1, No. 2, 257-260 (2007). | 10.3934/amc.2007.1.257, math/0701080, A222301, A222302, A222303
+  zbl 0963.94040 | Bachoc, Christine; Gulliver, T. Aaron; Harada, Masaaki | Isodual codes over \(\mathbb{Z}_{2k}\) and isodual lattices | J. Algebr. Comb. 12, No. 3, 223-240 (2000). | 10.1023/A:1011259823212, 43527
+  zbl 0910.11026 | Martinet, Jacques | Algebraic constructions of lattices; isodual lattices | Győry, Kálmán (ed.) et al., Number theory. Diophantine, computational and algebraic aspects. Proceedings of the international conference, Eger, Hungary, July 29--August 2, 1996. Berlin: de Gruyter. 349-360 (1998). | 
+  zbl 0898.30036 | Bernstein, M.; Sloane, N. J. A. | Some lattices obtained from Riemann surfaces | Quine, J. R. (ed.) et al., Extremal Riemann surfaces. From the proceedings of the AMS special session with related papers, January 4--5, 1995, San Francisco, CA, USA. Providence, RI: American Mathematical Society. Contemp. Math. 201, 29-32 (1997). | 
+  zbl arXiv:1411.2142 | Christophe Bavard | Isodualité des réseaux euclidiens en petite dimension | Preprint, arXiv:1411.2142 [math.NT] (2014) | 1411.2142
+  zbl 0848.52006 | Bergé, Anne-Marie; Martinet, Jacques | Density in families of lattices. Application to isodual lattices | Enseign. Math., II. Sér. 41, No. 3-4, 335-365 (1995). | 
+  zbl 0999.11033 | Bergé, Anne-Marie | Symplectic lattices | Bayer-Fluckiger, Eva (ed.) et al., Quadratic forms and their applications. Proceedings of the conference, University College Dublin, Ireland, July 5-9, 1999. Providence, RI: American Mathematical Society (AMS). Contemp. Math. 272, 9-22 (2000). | 
+  zbl 1046.11026 | Quebbemann, H.-G. | A shadow identity and an application to isoduality. | Abh. Math. Semin. Univ. Hamb. 68, 339-345 (1998). | 10.1007/BF02942571
+  zbl 0822.94009 | Bonnecaze, Alexis; Solé, Patrick; Calderbank, A. R. | Quaternary quadratic residue codes and unimodular lattices | IEEE Trans. Inf. Theory 41, No. 2, 366-377 (1995). | 10.1109/18.370138
+
+## 2026-12-15 09:05:25 [zb] query: au:Coulangeon ti:energy
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3ACoulangeon+ti%3Aenergy&page=0&results_per_page=10
+total hits: 3; shown: 3
+  zbl 1272.49004 | Coulangeon, Renaud; Schürmann, Achill | Energy minimization, periodic sets and spherical designs | Int. Math. Res. Not. 2012, No. 4, 829-848 (2012); erratum ibid. 2022, No. 4, 3198-3200 (2022). | 10.1093/imrn/rnr048, 1005.4373
+  zbl 1472.82004 | Coulangeon, Renaud; Schürmann, Achill | Local energy optimality of periodic sets | Commun. Number Theory Phys. 15, No. 3, 489-516 (2021). | 10.4310/CNTP.2021.v15.n3.a2, 1802.02072
+  zbl 1484.49002 | Coulangeon, Renaud; Schürmann, Achill | Erratum to: ``Energy minimization, periodic sets, and spherical designs'' | Int. Math. Res. Not. 2022, No. 4, 3198-3200 (2022). | 10.1093/imrn/rnaa188
+
+## 2026-12-15 09:05:29 [zb] query: au:Bétermin ti:local optimality
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AB%C3%A9termin+ti%3Alocal+optimality&page=0&results_per_page=8
+total hits: 1; shown: 1
+  zbl 1419.82005 | Bétermin, Laurent | Local optimality of cubic lattices for interaction energies | Anal. Math. Phys. 9, No. 1, 403-426 (2019). | 10.1007/s13324-017-0205-5, 1611.07798, hal-01401382
+
+## 2026-12-15 09:05:32 [zb] query: Torquato Stillinger conjecture
+url: https://api.zbmath.org/v1/document/_search?search_string=Torquato+Stillinger+conjecture&page=0&results_per_page=8
+total hits: 6; shown: 6
+  zbl 1113.52034 | zbMATH Open Web Interface contents unavailable due to conflicting licenses.; zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | zbMATH Open Web Interface contents unavailable due to conflicting licenses. | 10.1080/10586458.2006.10128964, math/0508381, em/1175789761, 232416, EXMA_2006__15_3_232416/
+  zbl 1228.82007 | Torquato, S.; Stillinger, F. H. | New duality relations for classical ground states | Phys. Rev. Lett. 100, No. 2, Article ID 020602, 4 p. (2008). | 10.1103/PhysRevLett.100.020602, 0710.5315
+  zbl 1152.52305 | Scardicchio, A.; Stillinger, F. H.; Torquato, S. | Estimates of the optimal density of sphere packings in high dimensions | J. Math. Phys. 49, No. 4, 043301, 15 p. (2008). | 10.1063/1.2897027, 0705.1482
+  zbl arXiv:2608.00920 | Carlo Vanoni; Alan Guo; Salvatore Torquato | Analysis of Conjectural Improvements to Minkowski's Lower Bound on the Sphere Packing Density | Preprint, arXiv:2608.00920 [math-ph] (2026) | 2608.00920
+  zbl arXiv:cond-mat/0403286 | Aleksandar Donev; Frank H. Stillinger; P. M. Chaikin; Salvatore Torquato | Superdense Crystal Packings of Ellipsoids | Preprint, arXiv:cond-mat/0403286 [cond-mat.stat-mech] (2004) | 10.1103/PhysRevLett.92.255506, cond-mat/0403286
+  zbl arXiv:0811.1236 | Henry Cohn; Abhinav Kumar | Counterintuitive ground states in soft-core models | Preprint, arXiv:0811.1236 [cond-mat.stat-mech] (2008) | 10.1103/PhysRevE.78.061113, 0811.1236
+

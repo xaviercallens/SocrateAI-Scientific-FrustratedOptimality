@@ -1,0 +1,117 @@
+## 2026-12-15 08:53:56 [ax] query: all:"Gaussian core" AND all:lattice AND all:ground
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Gaussian+core%22+AND+all%3Alattice+AND+all%3Aground&start=0&max_results=20&sortBy=relevance
+total hits: 3; shown: 3
+  arXiv:2007.11352v1 | 2020-07-22 | Davide Pini; Markus Weissenhofer; Gerhard Kahl | On the degeneracy of ordered ground state configurations of the aspherical Gaussian core model
+  arXiv:0803.3974v1 | 2008-03-27 | Chase E. Zachary; Frank H. Stillinger; Salvatore Torquato | Gaussian core model phase diagram and pair correlations in high Euclidean dimensions
+  arXiv:0811.1236v2 | 2008-11-07 | Henry Cohn; Abhinav Kumar | Counterintuitive ground states in soft-core models
+
+## 2026-12-15 08:53:58 [ax] query: all:"double Gaussian" AND all:lattice AND all:ground
+url: http://export.arxiv.org/api/query?search_query=all%3A%22double+Gaussian%22+AND+all%3Alattice+AND+all%3Aground&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:53:59 [ax] query: all:"two-Gaussian" AND all:crystal
+url: http://export.arxiv.org/api/query?search_query=all%3A%22two-Gaussian%22+AND+all%3Acrystal&start=0&max_results=20&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:0805.2446v1 | 2008-05-16 | Sophie Ohlsson | Test and Developments of Crystals for a High-Resolution Electromagnetic Calorimeter for PANDA
+  arXiv:1405.1884v1 | 2014-05-08 | Zhi-Yuan Zhou; Yan Li; Dong-Sheng Ding; Yun-Kun Jiang; Wei Zhang; Shuai Shi; Bao-Sen Shi; Guang-Can Guo | Generation of light with controllable spatial patterns via the sum frequency in quasi-phase matching crystals
+  arXiv:1009.4247v1 | 2010-09-22 | X. S. Na; R. X. Xu | A new parametric equation of state and quark stars
+  arXiv:1403.0526v1 | 2014-03-03 | B. G. Ueland; A. Kreyssig; K. Prokeš; J. W. Lynn; L. W. Harriger; D. K. Pratt; D. K. Singh; T. W. Heitmann; S. Sauerbrei; S. M. Saunders; E. D. Mun; S. L. Bud'ko; R. J. McQueeney; P. C. Canfield; A. I. Goldman | Fragile antiferromagnetism in the heavy-fermion compound YbBiPt
+  arXiv:0910.3202v1 | 2009-10-16 | Octavio D. Rodriguez Salmon; Justo Rojas Tapia | Multicriticality in the Blume-Capel model under a continuous-field probability distribution
+  arXiv:2406.08984v2 | 2024-06-13 | A. Yu. Aladyshkin; A. N. Chaika; V. N. Semenov; A. M. Ionov; S. I. Bozhko | Effective removal of global tilt from topography images of vicinal surfaces with narrow terraces
+  arXiv:1610.03683v2 | 2016-10-12 | S. Sahling; G. Remenyi; J. E. Lorenzo; P. Monceau; V. L. Katkov; V. A. Osipov | Relaxation time spectrum of low-energy excitations in one- and two-dimensional materials with charge or spin density waves
+
+## 2026-12-15 08:54:01 [ax] query: all:"generalized exponential model" AND all:cluster AND all:crystal
+url: http://export.arxiv.org/api/query?search_query=all%3A%22generalized+exponential+model%22+AND+all%3Acluster+AND+all%3Acrystal&start=0&max_results=20&sortBy=relevance
+total hits: 6; shown: 6
+  arXiv:1606.02885v3 | 2016-06-09 | Christian Leitold; Christoph Dellago | Nucleation and structural growth of cluster crystals
+  arXiv:1008.2303v1 | 2010-08-13 | Manuel Camargo; Angel J. Moreno; Christos N. Likos | Dynamics in binary cluster crystals
+  arXiv:0708.2979v1 | 2007-08-22 | Bianca M. Mladek; Patrick Charbonneau; Daan Frenkel | Phase coexistence of cluster crystals: beyond the Gibbs phase rule
+  arXiv:1209.1471v1 | 2012-09-07 | Daniele Coslovich; Marco Bernabei; Angel J. Moreno | Cluster glasses of ultrasoft particles
+  arXiv:1410.7610v1 | 2014-10-28 | S. Prestipino | Cluster phases of penetrable rods on a line
+  arXiv:1208.3780v2 | 2012-08-18 | Kai Zhang; Patrick Charbonneau | [N]pT ensemble and finite-size scaling study of the GEM-4 critical isostructural transition
+
+## 2026-12-15 08:54:03 [ax] query: all:"body-centered tetragonal" AND all:"ground state" AND all:potential
+url: http://export.arxiv.org/api/query?search_query=all%3A%22body-centered+tetragonal%22+AND+all%3A%22ground+state%22+AND+all%3Apotential&start=0&max_results=20&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:cond-mat/0010331v1 | 2000-10-21 | B. Groh; S. Dietrich | Crystal structures and freezing of dipolar fluids
+  arXiv:2310.10491v1 | 2023-10-16 | L. Q. Huston; D. Y. Popov; A. Weiland; M. M. Bordelon; P. F. S. Rosa; R. L. Rowland; B. L. Scott; G. Shen; C. Park; E. K. Moss; S. M. Thomas; J. D. Thompson; B. T. Sturtevant; E. D. Bauer | Metastable phase of UTe$_2$ formed under high pressure above 5 GPa
+
+## 2026-12-15 08:54:05 [ax] query: all:"completely monotone" AND all:lattice AND all:"three dimensions"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22completely+monotone%22+AND+all%3Alattice+AND+all%3A%22three+dimensions%22&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:54:06 [ax] query: all:"completely monotone" AND all:FCC
+url: http://export.arxiv.org/api/query?search_query=all%3A%22completely+monotone%22+AND+all%3AFCC&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2103.10286v2 | 2021-03-18 | Laurent Bétermin | On energy ground states among crystal lattice structures with prescribed bonds
+
+## 2026-12-15 08:54:09 [ax] query: all:theta AND all:FCC AND all:BCC AND all:lattice
+url: http://export.arxiv.org/api/query?search_query=all%3Atheta+AND+all%3AFCC+AND+all%3ABCC+AND+all%3Alattice&start=0&max_results=20&sortBy=relevance
+total hits: 3; shown: 3
+  arXiv:1607.08716v3 | 2016-07-29 | Laurent Bétermin; Mircea Petrache | Dimension reduction techniques for the minimization of theta functions on lattices
+  arXiv:1611.07798v2 | 2016-11-23 | Laurent Bétermin | Local optimality of cubic lattices for interaction energies
+  arXiv:2609.17356v1 | 2026-09-15 | Senping Luo; Juncheng Wei | On Sarnak--Strömbergsson conjecture
+
+## 2026-12-15 08:54:11 [ax] query: all:"Bain path" AND all:lattice AND all:energy
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Bain+path%22+AND+all%3Alattice+AND+all%3Aenergy&start=0&max_results=20&sortBy=relevance
+total hits: 9; shown: 9
+  arXiv:2507.01120v2 | 2025-07-01 | Nica Jane B. Ferrer; Gregory A. Fiete | Magnetocrystalline anisotropy of FeNi and FeCo along the Bain path
+  arXiv:2406.09635v3 | 2024-06-13 | Andres Robles-Navarro; Shaun Cooper; Andreas W. Hauser; Fabian Zehetmair; Odile Smits; Peter Schwerdtfeger | Lattice Instabilities Along the Transformation from Hexagonal to Cuboidal Structures in Hard- and Soft-Sphere Models
+  arXiv:2504.07338v1 | 2025-04-09 | Andres Robles-Navarro; Shaun Cooper; Andreas A. Buchheit; Jonathan Busse; Antony Burrows; Odile Smits; Peter Schwerdtfeger | Exact lattice summations for Lennard-Jones potentials coupled to a three-body Axilrod-Teller-Muto term applied to cuboidal phase transitions
+  arXiv:1107.3948v1 | 2011-07-20 | M. Jafari; A. Jahandoost; Me. Vaezzadeh; N. Zarifi | Effect of pressure on the electronic structure of hcp Titanium
+  arXiv:1106.1917v1 | 2011-06-09 | Artur Braun | Quantitative model for anisotropy and reorientation thickness of the magnetic moment in thin epitaxially strained metal films
+  arXiv:2610.22855v1 | 2026-10-16 | Tage W. Maltby; Andres Robles-Navarro; Jonathan K. Hartlaub; Andreas A. Buchheit; Øivind Wilhelmsen; Morten Hammer; Peter Schwerdtfeger | Pressure-Dependent hcp-to-fcc Phase Transition Path Derived from Exact Lattice Summations over Inverse Power Law Potentials
+  arXiv:1304.1282v2 | 2013-04-04 | Stephan Schönecker; Manuel Richter; Klaus Koepernik; Helmut Eschrig | Prediction of first-order martensitic transitions in strained epitaxial films
+  arXiv:1408.3275v2 | 2014-08-14 | I. K. Razumov; D. V. Boukhvalov; M. V. Petrik; V. N. Urtsev; A. V. Shmakov; M. I. Katsnelson; Yu. N. Gornostyrev | Role of magnetic degrees of freedom in a scenario of phase transformations in steel
+  arXiv:2610.01370v1 | 2026-10-01 | Deepak Somani; Lorenzo Piersante; Anirudh Raju Natarajan | Benchmarking average atom potentials derived from atomic cluster expansions
+
+## 2026-12-15 08:54:12 [ax] query: all:"mean-centered cuboidal" OR all:"mean centred cuboidal" OR all:"mean-centred cuboidal"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22mean-centered+cuboidal%22+OR+all%3A%22mean+centred+cuboidal%22+OR+all%3A%22mean-centred+cuboidal%22&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:math/0701080v1 | 2007-01-03 | J. H. Conway; N. J. A. Sloane | The Optimal Isodual Lattice Quantizer in Three Dimensions
+
+## 2026-12-15 08:54:14 [ax] query: all:isodual AND all:lattice AND all:energy
+url: http://export.arxiv.org/api/query?search_query=all%3Aisodual+AND+all%3Alattice+AND+all%3Aenergy&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 08:54:15 [ax] query: all:"soft-core" AND all:"ground states" AND all:counterintuitive
+url: http://export.arxiv.org/api/query?search_query=all%3A%22soft-core%22+AND+all%3A%22ground+states%22+AND+all%3Acounterintuitive&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:0811.1236v2 | 2008-11-07 | Henry Cohn; Abhinav Kumar | Counterintuitive ground states in soft-core models
+
+## 2026-12-15 08:57:24 [ax] query: au:Prestipino AND all:Gaussian
+url: http://export.arxiv.org/api/query?search_query=au%3APrestipino+AND+all%3AGaussian&start=0&max_results=20&sortBy=relevance
+total hits: 12; shown: 12
+  arXiv:1403.0725v1 | 2014-03-04 | S. Prestipino; C. Speranza; G. Malescio; P. V. Giaquinta | Twofold reentrant melting in a double-Gaussian fluid
+  arXiv:1410.7607v1 | 2014-10-28 | C. Speranza; S. Prestipino; G. Malescio; P. V. Giaquinta | Phase behavior of a double-Gaussian fluid displaying water-like features
+  arXiv:cond-mat/0510496v1 | 2005-10-19 | S. Prestipino; F. Saija; P. V. Giaquinta | Phase diagram of softly repulsive systems: The Gaussian and inverse-power-law potentials
+  arXiv:0704.0056v1 | 2007-03-31 | Santi Prestipino; Franz Saija | Phase diagram of Gaussian-core nematics
+  arXiv:1107.0828v1 | 2011-07-05 | S. Prestipino; F. Saija; P. V. Giaquinta | Hexatic phase in the two-dimensional Gaussian-core model
+  arXiv:1110.6730v2 | 2011-10-31 | Cristina Speranza; Santi Prestipino; Paolo V. Giaquinta | Thermodynamic and structural anomalies of the Gaussian-core model in one dimension
+  arXiv:cond-mat/0506012v1 | 2005-06-01 | S. Prestipino; F. Saija; P. V. Giaquinta | Phase diagram of the Gaussian-core model
+  arXiv:cond-mat/0605492v1 | 2006-05-19 | Franz Saija; Santi Prestipino; Paolo V. Giaquinta | Evaluation of phenomenological one-phase criteria for the melting and freezing of softly repulsive particles
+  arXiv:1812.02562v1 | 2018-12-06 | S. Prestipino; A. Sergi; E. Bruno | Clusterization of weakly-interacting bosons in one dimension: an analytic study at zero temperature
+  arXiv:1203.0134v1 | 2012-03-01 | Santi Prestipino | On the accuracy of the melting curves drawn from modelling a solid as an elastic medium
+  arXiv:1809.07515v1 | 2018-09-20 | Santi Prestipino; Alessandro Sergi; Ezio Bruno | Freezing of soft-core bosons at zero temperature: A variational theory
+  arXiv:1511.04924v1 | 2015-11-16 | Gianpietro Malescio; Santi Prestipino | Phase behavior near and beyond the thermodynamic stability threshold
+
+## 2026-12-15 08:57:25 [ax] query: all:"double-Gaussian" AND all:fluid
+url: http://export.arxiv.org/api/query?search_query=all%3A%22double-Gaussian%22+AND+all%3Afluid&start=0&max_results=20&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:1403.0725v1 | 2014-03-04 | S. Prestipino; C. Speranza; G. Malescio; P. V. Giaquinta | Twofold reentrant melting in a double-Gaussian fluid
+  arXiv:1410.7607v1 | 2014-10-28 | C. Speranza; S. Prestipino; G. Malescio; P. V. Giaquinta | Phase behavior of a double-Gaussian fluid displaying water-like features
+  arXiv:1702.00166v1 | 2017-02-01 | Aidan Keane; Pablo E. Olmos Aguirre; Hannah Ferchland; Peter Clive; Daniel Gallacher | An analytical model for a full wind turbine wake
+  arXiv:1511.04924v1 | 2015-11-16 | Gianpietro Malescio; Santi Prestipino | Phase behavior near and beyond the thermodynamic stability threshold
+  arXiv:2010.03873v1 | 2020-10-08 | Luca Lanzilao; Johan Meyers | A new wake-merging method for wind-farm power prediction in presence of heterogeneous background velocity fields
+  arXiv:2406.00695v1 | 2024-06-02 | Ding Wang; Yuntian Chen; Shiyi Chen | Discovering an interpretable mathematical expression for a full wind-turbine wake with artificial intelligence enhanced symbolic regression
+  arXiv:2412.13293v1 | 2024-12-17 | S. K. Vankeswaram; V. Kulkarni; S. Deivandren | Spatial evolution of droplet size and velocity characteristics in a swirl spray
+
+## 2026-12-15 08:57:27 [ax] query: all:"double Gaussian" AND all:"reentrant melting"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22double+Gaussian%22+AND+all%3A%22reentrant+melting%22&start=0&max_results=20&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:1403.0725v1 | 2014-03-04 | S. Prestipino; C. Speranza; G. Malescio; P. V. Giaquinta | Twofold reentrant melting in a double-Gaussian fluid
+
+## 2026-12-15 08:57:28 [ax] query: all:"two-Gaussian" AND all:"core-softened"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22two-Gaussian%22+AND+all%3A%22core-softened%22&start=0&max_results=20&sortBy=relevance
+total hits: 0; shown: 0
+

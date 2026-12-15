@@ -1,0 +1,53 @@
+## 2026-12-15 09:04:46 [zb] query: ab:Lean & ab:formaliz* & ab:lattice
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3ALean+%26+ab%3Aformaliz%2A+%26+ab%3Alattice&page=0&results_per_page=15
+total hits: 19; shown: 15
+  zbl arXiv:2610.31112 | Gregory V. Chudnovsky; David V. Chudnovsky | Irrationality Exponents of Real CM Elliptic Periods and Powers of the Lemniscate Period | Preprint, arXiv:2610.31112 [math.NT] (2026) | 2610.31112
+  zbl arXiv:2609.22380 | Ibrahim Mian; Shayaan Siddique | A Machine-Checked Proof that Gardam's $\tilde{A}_2$ Lattice Does Not Have Unique Products | Preprint, arXiv:2609.22380 [math.GR] (2026) | 2609.22380
+  zbl arXiv:2608.04992 | Jaume de Dios Pont; Karlheinz Gröchenig; Lukas Liehr; Irina Shafkulovska; Mitchell A. Taylor | Gabor Frames of Totally Positive Functions: A Complete Characterization | Preprint, arXiv:2608.04992 [math.FA] (2026) | 2608.04992
+  zbl arXiv:2603.01056 | Kenan Oggad | A Classifying Topos for the Spectrum of Equivalences | Preprint, arXiv:2603.01056 [cs.LO] (2026) | 2603.01056
+  zbl arXiv:2607.13159 | Claudia Alfes; Ken Ono; Ashvin Swaminathan | Beyond Mock Modularity: Elliptic Corrections for Higher Dyson Ranks | Preprint, arXiv:2607.13159 [math.NT] (2026) | 2607.13159
+  zbl arXiv:2612.13572 | Christopher Janjigian; Firas Rassoul-Agha; Timo Seppäläinen | Geodesics with a common direction in the planar corner growth model | Preprint, arXiv:2612.13572 [math.PR] (2026) | 2612.13572
+  zbl arXiv:2612.10202 | Sungmun Cho; Chul-hee Lee; Jungin Lee | A uniform closed formula for local densities of dyadic quadratic lattices | Preprint, arXiv:2612.10202 [math.NT] (2026) | 2612.10202
+  zbl arXiv:2609.13635 | Thijs Laarhoven | Spherical statistics and phase transitions in high-dimensional lattices | Preprint, arXiv:2609.13635 [math.NT] (2026) | 2609.13635
+  zbl arXiv:2611.33433 | Christopher Janjigian; Firas Rassoul-Agha; Timo Seppäläinen | Differentiability of the shape function in the planar corner growth model | Preprint, arXiv:2611.33433 [math.PR] (2026) | 2611.33433
+  zbl arXiv:2609.29498 | David Muñoz-Lahoz; Mitchell A. Taylor; Pedro Tradacete | Aliprantis's questions on locally solid topologies | Preprint, arXiv:2609.29498 [math.FA] (2026) | 2609.29498
+  zbl arXiv:2607.23828 | Thien Le; Melanie Weber | Powers of the Vandermonde determinant are eventually non-SNP | Preprint, arXiv:2607.23828 [math.CO] (2026) | 2607.23828
+  zbl arXiv:2611.13479 | Colin Defant | Log-Concavity in Narayana Transforms and Stack-Sorting Fibers | Preprint, arXiv:2611.13479 [math.CO] (2026) | 2611.13479
+  zbl arXiv:2609.39872 | Bruno Le Floch | Lattice of 456 semigroup varieties from equations of order up to 4 | Preprint, arXiv:2609.39872 [math.LO] (2026) | 2609.39872
+  zbl 1498.68017 |  | Automated reasoning. 10th international joint conference, IJCAR 2020, Paris, France, July 1--4, 2020. Proceedings. Part II | Lecture Notes in Computer Science 12167. Lecture Notes in Artificial Intelligence. Cham: Springer (ISBN 978-3-030-51053-4/pbk; 978-3-030-51054-1/ebook). xvii, 511~p. (2020). | 10.1007/978-3-030-51054-1
+  zbl arXiv:2604.14697 | David Muñoz-Lahoz | Wickstead's conjecture on positive projections and non-representable Banach lattice algebras | Preprint, arXiv:2604.14697 [math.FA] (2026) | 2604.14697
+
+## 2026-12-15 09:04:49 [zb] query: au:Faulhuber
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AFaulhuber&page=0&results_per_page=30
+total hits: 31; shown: 30
+  zbl arXiv:2408.08975 | Markus Faulhuber; Thomas Strohmer | Quantum paving: When sphere packings meet Gabor frames | Preprint, arXiv:2408.08975 [quant-ph] (2024) | 2408.08975
+  zbl 1351.42039 | Faulhuber, Markus; Steinerberger, Stefan | Optimal Gabor frame bounds for separable lattices and estimates for Jacobi theta functions | J. Math. Anal. Appl. 445, No. 1, 407-422 (2017). | 10.1016/j.jmaa.2016.07.074, 1601.02972
+  zbl 1387.42039 | Faulhuber, Markus | Minimal frame operator norms via minimal theta functions | J. Fourier Anal. Appl. 24, No. 2, 545-559 (2018). | 10.1007/s00041-017-9526-x, 1608.01168
+  zbl 1426.52008 | Faulhuber, Markus; Steinerberger, Stefan | An extremal property of the hexagonal lattice | J. Stat. Phys. 177, No. 2, 285-298 (2019). | 10.1007/s10955-019-02368-3, 1903.06856
+  zbl 1440.81058 | Faulhuber, Markus; de Gosson, Maurice A.; Rottensteiner, David | Gaussian distributions and phase space Weyl-Heisenberg frames | Appl. Comput. Harmon. Anal. 48, No. 1, 374-394 (2020). | 10.1016/j.acha.2018.06.001, 1708.01551
+  zbl 1550.52020 | Faulhuber, Markus; Steinerberger, Stefan | Maximal polarization for periodic configurations on the real line | Int. Math. Res. Not. 2024, No. 9, 7914-7943 (2024). | 10.1093/imrn/rnae003, 2305.01532
+  zbl 1490.74033 | Bétermin, Laurent; Faulhuber, Markus; Knüpfer, Hans | On the optimality of the rock-salt structure among lattices with charge distributions | Math. Models Methods Appl. Sci. 31, No. 2, 293-325 (2021). | 10.1142/S021820252150007X, 2004.04553
+  zbl 1359.42015 | Faulhuber, Markus | Gabor frame sets of invariance: a Hamiltonian approach to Gabor frame deformations | J. Pseudo-Differ. Oper. Appl. 7, No. 2, 213-235 (2016). | 10.1007/s11868-016-0146-z, 1509.04603
+  zbl 1526.42042 | Faulhuber, Markus; Shafkulovska, Irina | Gabor frame bound optimizations | Appl. Comput. Harmon. Anal. 67, Article ID 101574, 34 p. (2023). | 10.1016/j.acha.2023.101574, 2204.02917
+  zbl 1462.58017 | Faulhuber, Markus | Extremal determinants of Laplace-Beltrami operators for rectangular tori | Math. Z. 297, No. 1-2, 175-195 (2021). | 10.1007/s00209-020-02507-7, 1709.06006
+  zbl 1406.42033 | Faulhuber, Markus | A short note on the frame set of odd functions | Bull. Aust. Math. Soc. 98, No. 3, 481-493 (2018). | 10.1017/S0004972718000746, 1710.00753
+  zbl 1468.35080 | Faulhuber, Markus | An application of hypergeometric functions to heat kernels on rectangular and hexagonal tori and a ``Weltkonstante''-or-how Ramanujan split temperatures | Ramanujan J. 54, No. 1, 1-27 (2021). | 10.1007/s11139-019-00224-2, 1901.01218
+  zbl 1434.42042 | Faulhuber, Markus | On the parity under metapletic operators and an extension of a result of Lyubarskii and Nes | Result. Math. 75, No. 1, Paper No. 8, 16 p. (2020). | 10.1007/s00025-019-1134-4, 1901.01220
+  zbl arXiv:2609.02610 | Markus Faulhuber; Philipp Petersen | The frame set of the first Hermite function | Preprint, arXiv:2609.02610 [math.FA] (2026) | 2609.02610
+  zbl arXiv:2611.06278 | Markus Faulhuber; Philipp Petersen | Uniqueness of the hexagonal lattice's universal optimality | Preprint, arXiv:2611.06278 [math.MG] (2026) | 2611.06278
+  zbl 1585.42024 | Faulhuber, Markus | Gabor systems with Hermite functions of order \(N\) and oversampling greater than \(N+1\) which are not frames | Sampl. Theory Signal Process. Data Anal. 23, No. 2, Paper No. 22, 19 p. (2025). | 10.1007/s43670-025-00112-5, 2502.09510
+  zbl None | Bétermin, Laurent; Faulhuber, Markus; Steinerberger, Stefan | A variational principle for Gaussian lattice sums | Forum Math. Pi 14, Paper No. e22, 61 p. (2026) | 10.1017/fmp.2026.10040, 2110.06008
+  zbl 1531.11063 | Bétermin, Laurent; Faulhuber, Markus | Maximal theta functions universal optimality of the hexagonal lattice for Madelung-like lattice energies | J. Anal. Math. 149, No. 1, 307-341 (2023). | 10.1007/s11854-022-0254-z, 2007.15977
+  zbl 1569.42054 | Faulhuber, Markus; Shafkulovska, Irina; Zlotnikov, Ilya | On the frame property of Hermite functions and exploration of their frame sets | J. Fourier Anal. Appl. 31, No. 2, Paper No. 21, 30 p. (2025). | 10.1007/s00041-025-10153-y, 2403.10503
+  zbl None | Faulhuber, Markus | The polarization problem for the honeycomb structure | Arch. Math. 127, No. 4, 419-428 (2026) | 10.1007/s00013-026-02300-8, 2509.24687
+  zbl None | Faulhuber, Markus | On a fundamental barrier of the Wirtinger criterion for Gabor systems with odd functions | Results Appl. Math. 30, Article ID 100719, 5 p. (2026) | 10.1016/j.rinam.2026.100719, 2605.26709
+  zbl arXiv:2608.05044 | Markus Faulhuber; Philipp Petersen; Jordy Timo van Velthoven; Felix Voigtlaender | Linear dependence of time-frequency shifts of a Schwartz function | Preprint, arXiv:2608.05044 [math.FA] (2026) | 2608.05044
+  zbl 1480.42041 | Faulhuber, Markus | Some curious results related to a conjecture of Strohmer and Beaver | Anal. Appl., Singap. 19, No. 5, 845-873 (2021). | 10.1142/S0219530520500177, 1901.00356
+  zbl arXiv:2502.08358 | Markus Faulhuber | Operator-isomorphism pairs and Zak transform methods for the study of Gabor systems | Preprint, arXiv:2502.08358 [math.FA] (2025) | 2502.08358
+  zbl 1561.42037 | Faulhuber, Markus; Gumber, Anupam; Shafkulovska, Irina | The AGM of Gauss, Ramanujan's corresponding theory, and spectral bounds of self-adjoint operators | Monatsh. Math. 206, No. 3, 551-582 (2025). | 10.1007/s00605-024-02051-0, 2209.04202, A014549, A064853, A275322, A357318, A357319
+  zbl arXiv:1705.04166 | Monika Dörfler; Markus Faulhuber | Multi-Window Weaving Frames | Preprint, arXiv:1705.04166 [math.FA] (2017) | 10.1109/SAMPTA.2017.8024450, 1705.04166
+  zbl arXiv:2609.01296 | Markus Faulhuber; Irina Shafkulovska; Ilya Zlotnikov | Asymptotic safety regions for Gabor frames generated by Hermite functions | Preprint, arXiv:2609.01296 [math.CA] (2026) | 2609.01296
+  zbl arXiv:2204.01596 | Markus Faulhuber | Time-Frequency Analysis (Lecture Notes) | Preprint, arXiv:2204.01596 [math.FA] (2022) | 2204.01596
+  zbl arXiv:1905.05051 | Markus Faulhuber | The Strohmer and Beaver Conjecture for Gaussian Gabor Systems - A Deep Mathematical Problem (?) | Preprint, arXiv:1905.05051 [math.FA] (2019) | 1905.05051
+  zbl 1558.52029 | Faulhuber, Markus; Shafkulovska, Irina; Zlotnikov, Ilia | A note on energy minimization in dimension 2 | Proc. Am. Math. Soc., Ser. B 11, 664-679 (2024). | 10.1090/bproc/247, 2306.16266
+

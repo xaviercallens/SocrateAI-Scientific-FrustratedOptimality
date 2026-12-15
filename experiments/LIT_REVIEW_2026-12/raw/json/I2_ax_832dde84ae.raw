@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/CDnrUAscgKHrJqFDISLXnj5CnZA</id>
+  <title>arXiv Query: search_query=all:"approximately universally optimal"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:56:56Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22approximately+universally+optimal%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/cs/0512028v1</id>
+    <title>Approximately universal optimality over several dynamic and non-dynamic cooperative diversity schemes for wireless networks</title>
+    <updated>2005-12-07T21:16:51Z</updated>
+    <link href="https://arxiv.org/abs/cs/0512028v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cs/0512028v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In this work we explicitly provide the first ever optimal, with respect to the Zheng-Tse diversity multiplexing gain (D-MG) tradeoff, cooperative diversity schemes for wireless relay networks. The schemes are based on variants of perfect space-time codes and are optimal for any number of users and all statistically symmetric (and in some cases, asymmetric) fading distributions.
+  We deduce that, with respect to the D-MG tradeoff, channel knowledge at the intermediate relays and infinite delay are unnecessary. We also show that the non-dynamic selection decode and forward strategy, the non-dynamic amplify and forward, the non-dynamic receive and forward, the dynamic amplify and forward and the dynamic receive and forward cooperative diversity strategies allow for exactly the same D-MG optimal performance.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-12-07T21:16:51Z</published>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Petros Elia</name>
+    </author>
+    <author>
+      <name>P. Vijay Kumar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.01486v1</id>
+    <title>The Gap Between Greedy Algorithm and Minimum Multiplicative Spanner</title>
+    <updated>2024-11-03T09:00:27Z</updated>
+    <link href="https://arxiv.org/abs/2411.01486v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.01486v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The greedy algorithm adapted from Kruskal's algorithm is an efficient and folklore way to produce a $k$-spanner with girth at least $k+2$. The greedy algorithm has shown to be `existentially optimal', while it's not `universally optimal' for any constant $k$. Here, `universal optimality' means an algorithm can produce the smallest $k$-spanner $H$ given any $n$-vertex input graph $G$.
+  However, how well the greedy algorithm works compared to `universal optimality' is still unclear for superconstant $k:=k(n)$. In this paper, we aim to give a new and fine-grained analysis of this problem in undirected unweighted graph setting. Specifically, we show some bounds on this problem including the following two
+  (1) On the negative side, when $k&lt;\frac{1}{3}n-O(1)$, the greedy algorithm is not `universally optimal'.
+  (2) On the positive side, when $k&gt;\frac{2}{3}n+O(1)$, the greedy algorithm is `universally optimal'.
+  We also introduce an appropriate notion for `approximately universal optimality'. An algorithm is $(α,β)$-universally optimal iff given any $n$-vertex input graph $G$, it can produce a $k$-spanner $H$ of $G$ with size $|H|\leq n+α(|H^*|-n)+β$, where $H^*$ is the smallest $k$-spanner of $G$. We show the following positive bounds.
+  (1) When $k&gt;\frac{4}{7}n+O(1)$, the greedy algorithm is $(2,O(1))$-universally optimal.
+  (2) When $k&gt;\frac{12}{23}n+O(1)$, the greedy algorithm is $(18,O(1))$-universally optimal.
+  (3) When $k&gt;\frac{1}{2}n+O(1)$, the greedy algorithm is $(32,O(1))$-universally optimal.
+  All our proofs are constructive building on new structural analysis on spanners. We give some ideas about how to break small cycles in a spanner to increase the girth. These ideas may help us to understand the relation between girth and spanners.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-03T09:00:27Z</published>
+    <arxiv:comment>33 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Yeyuan Chen</name>
+    </author>
+  </entry>
+</feed>

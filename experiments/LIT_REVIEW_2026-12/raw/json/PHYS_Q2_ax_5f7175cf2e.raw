@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ltyXSfZGr+PUTCxP33KvZAHn+q4</id>
+  <title>arXiv Query: search_query=au:Likos AND ti:cluster AND ti:crystal&amp;id_list=&amp;start=0&amp;max_results=8</title>
+  <updated>2026-12-15T08:01:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Likos+AND+(ti:cluster+AND+ti:crystal)&amp;start=0&amp;max_results=8&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>8</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1008.2303v1</id>
+    <title>Dynamics in binary cluster crystals</title>
+    <updated>2010-08-13T12:19:42Z</updated>
+    <link href="https://arxiv.org/abs/1008.2303v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1008.2303v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a result of the application of coarse-graining procedures to describe complex fluids, the study of systems consisting of particles interacting through bounded, repulsive pair potentials has become of increasing interest in the last years. A well known example is the so-called Generalized Exponential Model (GEM-$m$), for which the interaction between particles is described by the potential $v(r)=ε\exp[-(r/σ)^m]$. Interactions with $m &gt; 2$ lead to the formation of a novel phase of soft matter consisting of cluster crystals. Recent studies on the phase behavior of binary mixtures of GEM-$m$ particles have provided evidence for the formation of novel kinds of alloys, depending on the cross interactions between the two species. This work aims to study the dynamic behavior of such binary mixtures by means of extensive molecular dynamics simulations, and in particular to investigate the effect of the addition of non-clustering particles on the dynamic scenario of one-component cluster crystals. Analogies and differences with the one-component case are revealed and discussed by analyzing self- and collective dynamic correlators.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-08-13T12:19:42Z</published>
+    <arxiv:comment>17 pages, 8 figures, submitted to JSTAT</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Manuel Camargo</name>
+    </author>
+    <author>
+      <name>Angel J. Moreno</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <arxiv:doi>10.1088/1742-5468/2010/10/P10015</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-5468/2010/10/P10015" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1008.1881v1</id>
+    <title>Phonon dispersions of cluster crystals</title>
+    <updated>2010-08-11T10:44:06Z</updated>
+    <link href="https://arxiv.org/abs/1008.1881v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1008.1881v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyze the ground states and the elementary collective excitations (phonons) of a class of systems, which form cluster crystals in the absence of attractions. Whereas the regime of moderate-to-high-temperatures in the phase diagram has been analyzed in detail by means of density functional considerations (Likos C N, Mladek B M, Gottwald D and Kahl G 2007 {\it J.~Chem.~Phys.}\ {\bf 126} 224502), the present approach focuses on the complementary regime of low temperatures. We establish the existence of an infinite cascade of isostructural transitions between crystals with different lattice site occupancy at $T=0$ and we quantitatively demonstrate that the thermodynamic instabilities are bracketed by mechanical instabilities arising from long-wavelength acoustical phonons. We further show that all optical modes are degenerate and flat, giving rise to perfect realizations of Einstein crystals. We calculate analytically the complete phonon spectrum for the whole class of models as well as the Helmholtz free energy of the systems. On the basis of the latter, we demonstrate that the aforementioned isostructural phase transitions must terminate at an infinity of critical points at low temperatures, brought about by the anharmonic contributions in the Hamiltonian and the hopping events in the crystals.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-08-11T10:44:06Z</published>
+    <arxiv:comment>21 pages, 10 figures, submitted to: Journal of Physics: Condensed Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Tim Neuhaus</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <arxiv:doi>10.1088/0953-8984/23/23/234112</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/0953-8984/23/23/234112" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1210.2839v1</id>
+    <title>Microscopically-resolved simulations prove the existence of soft cluster crystals</title>
+    <updated>2012-10-10T09:07:54Z</updated>
+    <link href="https://arxiv.org/abs/1210.2839v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1210.2839v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We perform extensive monomer-resolved computer simulations of suitably-designed amphiphilic dendritic macromolecules over a broad range of densities, proving the existence and stability of cluster crystals formed in these systems, as predicted previously on the basis of effective pair potentials [B. M. Mladek et al., Phys. Rev. Lett. 96, 045701 (2006)]. Key properties of these crystals, such as the adjustment of their site occupancy with density and the possibility to heal defects by dendrimer migration, are confirmed on the monomer-resolved picture. At the same time, important differences from the predictions of the pair potential picture, stemming from steric crowding, arise as well and they place an upper limit in the density for which such crystals can exist.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-10-10T09:07:54Z</published>
+    <arxiv:comment>incl. Supplemental Material</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 109, 228301 (2012)</arxiv:journal_ref>
+    <author>
+      <name>Dominic A. Lenz</name>
+    </author>
+    <author>
+      <name>Ronald Blaak</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <author>
+      <name>Bianca M. Mladek</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.109.228301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.109.228301" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0808.1363v2</id>
+    <title>Cluster Crystals in Confinement</title>
+    <updated>2008-11-25T14:38:25Z</updated>
+    <link href="https://arxiv.org/abs/0808.1363v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0808.1363v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This paper has been withdrawn by the author(s), due to technical copyright problems with the Royal Society of Chemistry.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-08-09T16:28:55Z</published>
+    <arxiv:comment>This paper has been withdrawn</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Sven van Teeffelen</name>
+    </author>
+    <author>
+      <name>Angel J. Moreno</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0706.0659v1</id>
+    <title>Diffusion and Relaxation Dynamics in Cluster Crystals</title>
+    <updated>2007-06-05T14:04:23Z</updated>
+    <link href="https://arxiv.org/abs/0706.0659v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0706.0659v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  For a large class of fluids exhibiting ultrasoft bounded pair potentials, particles form crystals consisting of clusters located in the lattice sites, with a density-independent lattice constant. Here we present an investigation on the dynamic features of a representative example of this class. It is found that particles can diffuse between lattice sites, maintaining the lattice structure, through an activated hopping mechanism. This feature yields finite values for the diffusivity and full relaxation of density correlation functions. Simulations suggest the existence of a localization transition which is avoided by hopping, and a dynamic decoupling between self- and collective correlations.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-06-05T14:04:23Z</published>
+    <arxiv:comment>4 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Angel J. Moreno</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.99.107801</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.99.107801" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0802.2235v1</id>
+    <title>Colloidal crystal growth at externally imposed nucleation clusters</title>
+    <updated>2008-02-15T16:25:49Z</updated>
+    <link href="https://arxiv.org/abs/0802.2235v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0802.2235v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the conditions under which and how an imposed cluster of fixed colloidal particles at prescribed positions triggers crystal nucleation from a metastable colloidal fluid. Dynamical density functional theory of freezing and Brownian dynamics simulations are applied to a two-dimensional colloidal system with dipolar interactions. The externally imposed nucleation clusters involve colloidal particles either on a rhombic lattice or along two linear arrays separated by a gap. Crystal growth occurs after the peaks of the nucleation cluster have first relaxed to a cutout of the stable bulk crystal.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-02-15T16:25:49Z</published>
+    <arxiv:comment>4 pages, accepted for publication in Phys. Rev. Lett</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Sven van Teeffelen</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <author>
+      <name>Hartmut Löwen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.100.108302</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.100.108302" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0702240v2</id>
+    <title>Why do ultrasoft repulsive particles cluster and crystallize? Analytical results from density functional theory</title>
+    <updated>2007-02-22T14:52:04Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0702240v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0702240v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We demonstrate the accuracy of the hypernetted chain closure and of the mean-field approximation for the calculation of the fluid-state properties of systems interacting by means of bounded and positive-definite pair potentials with oscillating Fourier transforms. Subsequently, we prove the validity of a bilinear, random-phase density functional for arbitrary inhomogeneous phases of the same systems. On the basis of this functional, we calculate analytically the freezing parameters of the latter. We demonstrate explicitly that the stable crystals feature a lattice constant that is independent of density and whose value is dictated by the position of the negative minimum of the Fourier transform of the pair potential. This property is equivalent with the existence of clusters, whose population scales proportionally to the density. We establish that regardless of the form of the interaction potential and of the location on the freezing line, all cluster crystals have a universal Lindemann ratio L = 0.189 at freezing. We further make an explicit link between the aforementioned density functional and the harmonic theory of crystals. This allows us to establish an equivalence between the emergence of clusters and the existence of negative Fourier components of the interaction potential. Finally, we make a connection between the class of models at hand and the system of infinite-dimensional hard spheres, when the limits of interaction steepness and space dimension are both taken to infinity in a particularly described fashion.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-02-09T13:51:20Z</published>
+    <arxiv:comment>19 pages, 5 figures, submitted to J. Chem. Phys; new version: minor changes in structure of paper</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. 126, 224502 (2007)</arxiv:journal_ref>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <author>
+      <name>Bianca M. Mladek</name>
+    </author>
+    <author>
+      <name>Dieter Gottwald</name>
+    </author>
+    <author>
+      <name>Gerhard Kahl</name>
+    </author>
+    <arxiv:doi>10.1063/1.2738064</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2738064" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/4PRd60RdVUpDFi/pwV06z0Ex5AY</id>
+  <title>arXiv Query: search_query=all:"completely monotone" AND all:FCC&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:54:06Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22completely+monotone%22+AND+all:FCC&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2103.10286v2</id>
+    <title>On energy ground states among crystal lattice structures with prescribed bonds</title>
+    <updated>2021-09-17T06:16:51Z</updated>
+    <link href="https://arxiv.org/abs/2103.10286v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2103.10286v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider pairwise interaction energies and we investigate their minimizers among lattices with prescribed minimal vectors (length and coordination number), i.e. the one corresponding to the crystal's bonds. In particular, we show the universal minimality -- i.e. the optimality for all completely monotone interaction potentials -- of strongly eutactic lattices among these structures. This gives new optimality results for the square, triangular, simple cubic (SC), face-centred-cubic (FCC) and body-centred-cubic (BCC) lattices in dimensions 2 and 3 when points are interacting through completely monotone potentials. We also show the universal maximality of the triangular and FCC lattices among all lattices with prescribed bonds. Furthermore, we apply our results to Lennard-Jones type potentials, showing the minimality of any universal minimizer (resp. maximizer) for small (resp. large) bond lengths, where the ranges of optimality are easily computable. Finally, a numerical investigation is presented where a phase transition of type "square-rhombic-triangular" (resp. "SC-rhombic-BCC-rhombic-FCC") in dimension $d=2$ (resp. $d=3$) among lattices with more than 4 (resp. 6) bonds is observed.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-03-18T14:37:09Z</published>
+    <arxiv:comment>16 pages. 2 Figures. Version accepted in Journal of Physics A</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Laurent Bétermin</name>
+    </author>
+    <arxiv:doi>10.1088/1751-8121/abfc7e</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1751-8121/abfc7e" title="doi"/>
+  </entry>
+</feed>

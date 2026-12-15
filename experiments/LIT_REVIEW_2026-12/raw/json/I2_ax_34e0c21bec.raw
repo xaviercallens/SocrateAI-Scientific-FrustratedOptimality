@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/U60NkC2oAHjAqW8yWB7Waah5Y6s</id>
+  <title>arXiv Query: search_query=all:"bootstrapping" AND all:"Euclidean lattices"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T07:57:03Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22bootstrapping%22+AND+all:%22Euclidean+lattices%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2606.13771v1</id>
+    <title>Bootstrapping Euclidean Lattices</title>
+    <updated>2026-06-11T18:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2606.13771v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.13771v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We derive spectral identities involving the Laplace spectrum and the integrals of products of eigenfunctions on flat tori and orbifolds. Using semidefinite programming, we derive upper bounds on sums of squares of triple products from these spectral identities, following the approach of the conformal bootstrap. Physically, these upper bounds give constraints on sums of squares of cubic coupling constants in toroidal compactifications of higher-dimensional field theories. For Euclidean lattices, one of the bootstrap bounds leads to an upper bound on the mean square number of minimal vectors that are minimal distance from each minimal vector, divided by the kissing number of the lattice. By finding exact functionals for the semidefinite programming problems, we prove that this bound is saturated in 2, 4, 8, and 24 dimensions by the hexagonal lattice, the $D_4$ lattice, the $E_8$ lattice, and the Leech lattice, respectively.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-11T18:00:00Z</published>
+    <arxiv:comment>46 pages</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Francesco Bertucci</name>
+    </author>
+    <author>
+      <name>James Bonifacio</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0907.0938v2</id>
+    <title>Bootstrap percolation and kinetically constrained models on hyperbolic lattices</title>
+    <updated>2009-12-10T16:01:01Z</updated>
+    <link href="https://arxiv.org/abs/0907.0938v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0907.0938v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study bootstrap percolation (BP) on hyperbolic lattices obtained by regular tilings of the hyperbolic plane. Our work is motivated by the connection between the BP transition and the dynamical transition of kinetically constrained models, which are in turn relevant for the study of glass and jamming transitions. We show that for generic tilings there exists a BP transition at a nontrivial critical density, $0&lt;ρ_c&lt;1$. Thus, despite the presence of loops on all length scales in hyperbolic lattices, the behavior is very different from that on Euclidean lattices where the critical density is either zero or one. Furthermore, we show that the transition has a mixed character since it is discontinuous but characterized by a diverging correlation length, similarly to what happens on Bethe lattices and random graphs of constant connectivity.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-07-06T09:10:21Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>François Sausset</name>
+    </author>
+    <author>
+      <name>Cristina Toninelli</name>
+    </author>
+    <author>
+      <name>Giulio Biroli</name>
+    </author>
+    <author>
+      <name>Gilles Tarjus</name>
+    </author>
+    <arxiv:doi>10.1007/s10955-009-9903-1</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10955-009-9903-1" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.03720v1</id>
+    <title>Extremal Geometry of Narain Lattices</title>
+    <updated>2026-12-02T12:18:03Z</updated>
+    <link href="https://arxiv.org/abs/2612.03720v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.03720v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We bound the scalar gap among current-algebra primaries of a charge-$c$ Narain theory by $2Δ_{\mathrm{sc}}\le(γ'_c)^2$, where $γ'_c$ is the rank-$c$ Bergé--Martinet constant. At charges five through eight the optimal scalar gaps are $1,4/3,3/2,2$, attained uniquely up to compatible isometry by the diagonal $D_5,E_6,E_7,E_8$ gluings, respectively. At charge five the spectral and scalar gaps coincide on every Narain lattice. We prove $γ'_9\le46/25$. By counting short vectors in a lattice and its dual we obtain Fourier upper bounds for $γ'_n$ in ranks $13$--$23$ and $25$--$48$. At charges eight and ten our direct lattice parity bounds improve the converted packing estimates and lie strictly below the optimized radial spinless bootstrap bound with strict vacuum sign. At each fixed charge $c\ge2$, all local maxima of the spectral gap can be enumerated up to compatible isometry by a terminating algorithm. We classify the maxima with integral underlying Euclidean lattice in charges two through twelve. Charge five is the first at which changing the split form on a fixed Euclidean lattice can destroy local maximality. For a random Narain lattice at high charge, the short antipodal pairs, ordered by the volume of the ball reaching each pair, have a Poisson law of intensity $1/2$ on $[0,c/50]$ up to exponentially small error in total variation.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T12:18:03Z</published>
+    <arxiv:comment>75 pages</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Avi Mehra</name>
+    </author>
+  </entry>
+</feed>

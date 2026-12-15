@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/+G5kOKJtFb5OpQawRqHxt/IMmwg</id>
+  <title>arXiv Query: search_query=au:Prestipino AND all:Gaussian&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:57:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Prestipino+AND+all:Gaussian&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1403.0725v1</id>
+    <title>Twofold reentrant melting in a double-Gaussian fluid</title>
+    <updated>2014-03-04T09:35:31Z</updated>
+    <link href="https://arxiv.org/abs/1403.0725v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.0725v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isotropic pair potentials that are bounded at the origin have been proposed from time to time as models of the effective interaction between macromolecules of interest in the chemical physics of soft matter. We present a thorough study of the phase behavior of point particles interacting through a potential which combines a bounded short-range repulsion with a much weaker attraction at moderate distances, both of Gaussian shape. Notwithstanding the fact that the attraction acts as a small perturbation of the Gaussian-core model potential, the phase diagram of the double-Gaussian model (DGM) is far richer, showing two fluid phases and four distinct solid phases in the case that we have studied. Using free-energy calculations, the various regions of confluence of three distinct phases in the DGM system have all been characterized in detail. Moreover, two distinct lines of reentrant melting are found, and for each of them a rationale is provided in terms of the elastic properties of the solid phases.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-04T09:35:31Z</published>
+    <arxiv:comment>16 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. 140, 084906 (2014)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>C. Speranza</name>
+    </author>
+    <author>
+      <name>G. Malescio</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1063/1.4866897</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4866897" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1410.7607v1</id>
+    <title>Phase behavior of a double-Gaussian fluid displaying water-like features</title>
+    <updated>2014-10-28T13:14:13Z</updated>
+    <link href="https://arxiv.org/abs/1410.7607v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1410.7607v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pair potentials that are bounded at the origin provide an accurate description of the effective interaction for many systems of dissolved soft macromolecules (e.g., flexible dendrimers). Using numerical free-energy calculations, we reconstruct the equilibrium phase diagram of a system of particles interacting through a potential that brings together a Gaussian repulsion with a much weaker Gaussian attraction, close to the thermodynamic stability threshold. Compared to the purely-repulsive model, only the reentrant branch of the melting line survives, since for lower densities solidification is overridden by liquid-vapor separation. As a result, the phase diagram of the system recalls that of water up to moderate (i.e., a few tens MPa) pressures. Upon superimposing a suitable hard core on the double-Gaussian potential, a further transition to a more compact solid phase is induced at high pressure, which might be regarded as the analog of the ice I to ice III transition in water.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-10-28T13:14:13Z</published>
+    <arxiv:comment>13 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review E 90, 012305 (2014)</arxiv:journal_ref>
+    <author>
+      <name>C. Speranza</name>
+    </author>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>G. Malescio</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.90.012305</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.90.012305" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0510496v1</id>
+    <title>Phase diagram of softly repulsive systems: The Gaussian and inverse-power-law potentials</title>
+    <updated>2005-10-19T08:47:23Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0510496v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0510496v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We redraw, using state-of-the-art methods for free-energy calculations, the phase diagrams of two reference models for the liquid state: the Gaussian and inverse-power-law repulsive potentials. Notwithstanding the different behavior of the two potentials for vanishing interparticle distances, their thermodynamic properties are similar in a range of densities and temperatures, being ruled by the competition between the body-centered-cubic (BCC) and face-centered-cubic (FCC) crystalline structures and the fluid phase. We confirm the existence of a reentrant BCC phase in the phase diagram of the Gaussian-core model, just above the triple point. We also trace the BCC-FCC coexistence line of the inverse-power-law model as a function of the power exponent $n$ and relate the common features in the phase diagrams of such systems to the softness degree of the interaction.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-10-19T08:47:23Z</published>
+    <arxiv:comment>22 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>The Journal of Chemical Physics 123, 144110 (2005)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>F. Saija</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1063/1.2064639</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2064639" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0704.0056v1</id>
+    <title>Phase diagram of Gaussian-core nematics</title>
+    <updated>2007-03-31T21:51:45Z</updated>
+    <link href="https://arxiv.org/abs/0704.0056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0704.0056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study a simple model of a nematic liquid crystal made of parallel ellipsoidal particles interacting via a repulsive Gaussian law. After identifying the relevant solid phases of the system through a careful zero-temperature scrutiny of as many as eleven candidate crystal structures, we determine the melting temperature for various pressure values, also with the help of exact free energy calculations. Among the prominent features of this model are pressure-driven reentrant melting and the stabilization of a columnar phase for intermediate temperatures.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-03-31T21:51:45Z</published>
+    <arxiv:comment>15 pages, 1 table, 10 figures, submitted on J. Chem. Phys.</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>J. Chem. Phys. 126, 194902 (2007)</arxiv:journal_ref>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <author>
+      <name>Franz Saija</name>
+    </author>
+    <arxiv:doi>10.1063/1.2737041</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2737041" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1107.0828v1</id>
+    <title>Hexatic phase in the two-dimensional Gaussian-core model</title>
+    <updated>2011-07-05T09:21:13Z</updated>
+    <link href="https://arxiv.org/abs/1107.0828v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1107.0828v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a Monte Carlo simulation study of the phase behavior of two-dimensional classical particles repelling each other through an isotropic Gaussian potential. As in the analogous three-dimensional case, a reentrant-melting transition occurs upon compression for not too high temperatures, along with a spectrum of water-like anomalies in the fluid phase. However, in two dimensions melting is a continuous two-stage transition, with an intermediate hexatic phase which becomes increasingly more definite as pressure grows. All available evidence supports the Kosterlitz-Thouless-Halperin-Nelson-Young scenario for this melting transition. We expect that such a phenomenology can be checked in confined monolayers of charge-stabilized colloids with a softened core.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-07-05T09:21:13Z</published>
+    <arxiv:comment>5 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review Letters 106, 235701 (2011)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>F. Saija</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.106.235701</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.106.235701" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1110.6730v2</id>
+    <title>Thermodynamic and structural anomalies of the Gaussian-core model in one dimension</title>
+    <updated>2012-01-10T08:03:14Z</updated>
+    <link href="https://arxiv.org/abs/1110.6730v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1110.6730v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigated the equilibrium properties of a one-dimensional system of classical particles which interact in pairs through a bounded repulsive potential with a Gaussian shape. Notwithstanding the absence of a proper fluid-solid phase transition, we found that the system exhibits a complex behaviour, with "anomalies" in the density and in the thermodynamic response functions which closely recall those observed in bulk and confined liquid water. We also discuss the emergence in the cold fluid under compression of an unusual structural regime, characterized by density correlations reminiscent of the ordered arrangements found in clustered crystals.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-10-31T09:27:45Z</published>
+    <arxiv:comment>This is an electronic preprint version of an article published in Molecular Physics (Special Issue in Honour of Luciano Reatto), that is available online at http://www.tandfonline.com/doi/abs/10.1080/00268976.2011.628342</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Molecular Physics, Vol. 109, No. 23-24, pp. 3001-3013 (2011)</arxiv:journal_ref>
+    <author>
+      <name>Cristina Speranza</name>
+    </author>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <author>
+      <name>Paolo V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1080/00268976.2011.628342</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1080/00268976.2011.628342" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0506012v1</id>
+    <title>Phase diagram of the Gaussian-core model</title>
+    <updated>2005-06-01T08:02:52Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0506012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0506012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We trace with unprecedented numerical accuracy the phase diagram of the Gaussian-core model, a classical system of point particles interacting via a Gaussian-shaped, purely repulsive potential. This model, which provides a reliable qualitative description of the thermal behavior of interpenetrable globular polymers, is known to exhibit a polymorphic FCC-BCC transition at low densities and reentrant melting at high densities. Extensive Monte Carlo simulations, carried out in conjunction with accurate calculations of the solid free energies, lead to a thermodynamic scenario that is partially modified with respect to previous knowledge. In particular, we find that: i) the fluid-BCC-FCC triple-point temperature is about one third of the maximum freezing temperature; ii) upon isothermal compression, the model exhibits a fluid-BCC-FCC-BCC-fluid sequence of phases in a narrow range of temperatures just above the triple point. We discuss these results in relation to the behavior of star-polymer solutions and of other softly repulsive systems.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-06-01T08:02:52Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Physical Review E 71, 050102(R) (2005)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>F. Saija</name>
+    </author>
+    <author>
+      <name>P. V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.71.050102</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.71.050102" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0605492v1</id>
+    <title>Evaluation of phenomenological one-phase criteria for the melting and freezing of softly repulsive particles</title>
+    <updated>2006-05-19T15:34:24Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0605492v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0605492v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We test the validity of some widely used phenomenological criteria for the localization of the fluid-solid transition thresholds against the phase diagrams of particles interacting through the exp-6, inverse-power-law, and Gaussian potentials. We find that one-phase rules give, on the whole, reliable estimates of freezing/melting points. The agreement is ordinarily better for a face-centered-cubic solid than for a body-centered-cubic crystal, even more so in the presence of a pressure-driven re-entrant transition of the solid into a denser fluid phase, as found in the Gaussian-core model.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-05-19T15:34:24Z</published>
+    <arxiv:comment>16 pages, 3 figures, to appear in J. Chem. Phys</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>The Journal of Chemical Physics 124, 244504 (2006)</arxiv:journal_ref>
+    <author>
+      <name>Franz Saija</name>
+    </author>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <author>
+      <name>Paolo V. Giaquinta</name>
+    </author>
+    <arxiv:doi>10.1063/1.2208357</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.2208357" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1812.02562v1</id>
+    <title>Clusterization of weakly-interacting bosons in one dimension: an analytic study at zero temperature</title>
+    <updated>2018-12-06T14:42:34Z</updated>
+    <link href="https://arxiv.org/abs/1812.02562v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1812.02562v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a system of penetrable bosons on a line, focusing on the high-density/weak-interaction regime, where the ground state is, to a good approximation, a condensate. Under compression, the system clusterizes at zero temperature, i.e., particles gather together in separate, equally populated bunches. We compare predictions from the Gross-Pitaevskii (GP) equation with those of two distinct variational approximations of the single-particle state, written as either a sum of Gaussians or the square root of it. Not only the wave functions in the three theories are similar, but also the phase-transition density is the same for all. In particular, clusterization occurs together with the softening of roton excitations in GP theory. Compared to the latter theory, Gaussian variational theory has the advantage that the mean-field energy functional is written in (almost) closed form, which enables us to extract the phase-transition and high-density behaviors in fully analytic terms. We also compute the superfluid fraction of the clustered system, uncovering its exact behavior close, as well as very far away from, the transition.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-12-06T14:42:34Z</published>
+    <arxiv:comment>27 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>J. Phys. A 52, 015002 (2019)</arxiv:journal_ref>
+    <author>
+      <name>S. Prestipino</name>
+    </author>
+    <author>
+      <name>A. Sergi</name>
+    </author>
+    <author>
+      <name>E. Bruno</name>
+    </author>
+    <arxiv:doi>10.1088/1751-8121/aaee94</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1751-8121/aaee94" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1203.0134v1</id>
+    <title>On the accuracy of the melting curves drawn from modelling a solid as an elastic medium</title>
+    <updated>2012-03-01T10:26:08Z</updated>
+    <link href="https://arxiv.org/abs/1203.0134v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1203.0134v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An ongoing problem in the study of a classical many-body system is the characterization of its equilibrium behaviour by theory or numerical simulation. For purely repulsive particles, locating the melting line in the pressure-temperature plane can be especially hard if the interparticle potential has a softened core or contains some adjustable parameters. A method is hereby presented that yields reliable melting-curve topologies with negligible computational effort. It is obtained by combining the Lindemann melting criterion with a description of the solid phase as an elastic continuum. A number of examples are given in order to illustrate the scope of the method and possible shortcomings. For a two-body repulsion of Gaussian shape, the outcome of the present approach compares favourably with the more accurate but also more computationally demanding self-consistent harmonic approximation.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-03-01T10:26:08Z</published>
+    <arxiv:comment>25 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>J. Phys.: Condensed Matter 24 (2012) 035102 (11pp)</arxiv:journal_ref>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <arxiv:doi>10.1088/0953-8984/24/3/035102</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/0953-8984/24/3/035102" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1809.07515v1</id>
+    <title>Freezing of soft-core bosons at zero temperature: A variational theory</title>
+    <updated>2018-09-20T07:55:40Z</updated>
+    <link href="https://arxiv.org/abs/1809.07515v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1809.07515v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The properties of a macroscopic assembly of weakly-repulsive bosons at zero temperature are well described by Gross-Pitaevskii mean-field theory. According to this formalism the system exhibits a quantum transition from superfluid to cluster supersolid as a function of pressure. We develop a thermodynamically rigorous treatment of the different phases of the system by adopting a variational formulation of the condensate wave function --- represented as a sum of Gaussians --- that is amenable to exact manipulations. Not only is this description quantitatively accurate, but it is also capable to predict the order (and sometimes even the location) of the transition. We consider a number of crystal structures in two and three dimensions and determine the phase diagram. Depending on the lattice, the transition from fluid to solid can be first-order or continuous, a lower coordination entailing a milder transition. In two dimensions, crystallization would occur at the same pressure on three distinct lattices (square, honeycomb, and stripes), all providing metastable phases with respect to the triangular crystal. A similar scenario holds in three dimensions, where the simple-cubic and diamond crystals also share a common melting point; however, the stable crystal at low pressure is typically fcc. Upon compression and depending on the shape of the potential, the fcc crystal may transform into hcp. We conclude by sketching a theory of the solid-fluid interface and of quantum nucleation of the solid from the fluid.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-09-20T07:55:40Z</published>
+    <arxiv:comment>39 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Phys. Rev. B 98, 104104 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <author>
+      <name>Alessandro Sergi</name>
+    </author>
+    <author>
+      <name>Ezio Bruno</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.98.104104</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.98.104104" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1511.04924v1</id>
+    <title>Phase behavior near and beyond the thermodynamic stability threshold</title>
+    <updated>2015-11-16T11:42:15Z</updated>
+    <link href="https://arxiv.org/abs/1511.04924v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1511.04924v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The phase behavior of stabilized dispersions of macromolecules is most easily described in terms of the effective interaction between the centers of mass of solute particles. For molecules like polymer chains, dendrimers, etc., the effective pair potential is {\em finite} at the origin, allowing "particles" to freely interpenetrate each other. Using a double-Gaussian model (DGM) for demonstration, we studied the behavior of the system as a function of the attraction strength $η$. Above a critical strength $η_{\rm c}$, the infinite-size system is Ruelle-unstable, in that it collapses to a cluster of finite volume. As $η_{\rm c}$ is approached from below, the liquid-vapor region exhibits an anomalous widening at low temperature, and the liquid density apparently diverges at the stability threshold. Above $η_{\rm c}$, the thermodynamic plane is divided in two regions, differing in the value of the {\em average} waiting time for collapse, being finite and small on one side of the boundary line, while large or even infinite in the other region. Upon adding a small hard core to the DGM potential, stability is fully recovered and the boundary line is converted to the spinodal line of a transition between fluid phases. We argue that the destabilization of a colloidal dispersion, as induced by the addition of salt or other flocculant, finds a suggestive analogy in the process by which a strengthening of the attraction pushes a stabilized-DGM system inside the fluid-fluid spinodal region.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-11-16T11:42:15Z</published>
+    <arxiv:comment>5 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. E 92, 050301(R) (2015)</arxiv:journal_ref>
+    <author>
+      <name>Gianpietro Malescio</name>
+    </author>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.92.050301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.92.050301" title="doi"/>
+  </entry>
+</feed>

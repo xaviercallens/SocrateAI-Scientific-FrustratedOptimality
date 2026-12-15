@@ -1,0 +1,42 @@
+## 2026-12-15 09:03:29 [ax] query: all:Narain AND all:"spectral gap" AND all:"c=2"
+url: http://export.arxiv.org/api/query?search_query=all%3ANarain+AND+all%3A%22spectral+gap%22+AND+all%3A%22c%3D2%22&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2610.22633v1 | 2026-10-15 | Hyeongjoe Chu; Yuchan Jung | Maximizing the spectral gap for free bosonic CFTs
+
+## 2026-12-15 09:03:31 [ax] query: all:Narain AND all:"local minimum"
+url: http://export.arxiv.org/api/query?search_query=all%3ANarain+AND+all%3A%22local+minimum%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:32 [ax] query: all:Narain AND all:"partition function" AND all:minimum AND all:moduli
+url: http://export.arxiv.org/api/query?search_query=all%3ANarain+AND+all%3A%22partition+function%22+AND+all%3Aminimum+AND+all%3Amoduli&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:34 [ax] query: all:Narain AND all:isoduality
+url: http://export.arxiv.org/api/query?search_query=all%3ANarain+AND+all%3Aisoduality&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:35 [ax] query: all:"Narain" AND all:"enhanced symmetry" AND all:"spectral gap"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Narain%22+AND+all%3A%22enhanced+symmetry%22+AND+all%3A%22spectral+gap%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:37 [ax] query: au:Afkhami-Jeddi AND all:Narain
+url: http://export.arxiv.org/api/query?search_query=au%3AAfkhami-Jeddi+AND+all%3ANarain&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2006.04839v2 | 2020-06-08 | Nima Afkhami-Jeddi; Henry Cohn; Thomas Hartman; Amirhossein Tajdini | Free partition functions and an averaged holographic duality
+
+## 2026-12-15 09:03:38 [ax] query: all:"Narain moduli space" AND all:"theta function" AND all:extrem*
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Narain+moduli+space%22+AND+all%3A%22theta+function%22+AND+all%3Aextrem%2A&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:40 [ax] query: all:"Siegel-Weil" AND all:Narain AND all:minimum
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Siegel-Weil%22+AND+all%3ANarain+AND+all%3Aminimum&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:04:08 [ax] query: all:"Narain" AND all:"partition function" AND all:"minimiz*"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Narain%22+AND+all%3A%22partition+function%22+AND+all%3A%22minimiz%2A%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:04:09 [ax] query: all:"Narain" AND all:"theta" AND all:"universally optimal"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Narain%22+AND+all%3A%22theta%22+AND+all%3A%22universally+optimal%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+

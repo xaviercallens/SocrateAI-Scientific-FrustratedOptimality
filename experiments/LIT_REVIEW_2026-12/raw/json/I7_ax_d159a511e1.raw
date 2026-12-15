@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3YICvFuDJiePUecE4RJJddEoyoc</id>
+  <title>arXiv Query: search_query=all:"formalization" AND all:"sphere packing"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-15T08:04:38Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22formalization%22+AND+all:%22sphere+packing%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>15</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1712.03568v1</id>
+    <title>On a Detail in Hales's "Dense Sphere Packings: A Blueprint for Formal Proofs"</title>
+    <updated>2017-12-10T18:04:44Z</updated>
+    <link href="https://arxiv.org/abs/1712.03568v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.03568v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In "Dense Sphere Packings: A Blueprint for Formal Proofs" Hales proves that for every packing of unit spheres, the density in a ball of radius $r$ is at most $π/\sqrt{18}+c/r$ for some constant $c$. When $r$ tends to infinity, this gives a proof to the famous Kepler conjecture. As formulated by Hales, $c$ depends on the packing. We follow the proofs of Hales to calculate a constant $c'$ independent of the sphere packing that exists as mentioned in "A Formal Proof of the Kepler Conjecture" by Hales et al..</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-10T18:04:44Z</published>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Nadja Scharf</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.23468v3</id>
+    <title>Progress in Formalizing Sphere Packing in Dimension 8</title>
+    <updated>2026-05-29T15:32:06Z</updated>
+    <link href="https://arxiv.org/abs/2604.23468v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.23468v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In 2016, Viazovska famously solved the sphere packing problem in dimension $8$, using modular forms to construct a 'magic' function satisfying optimality conditions determined by Cohn and Elkies in 2003. In March 2024, Hariharan and Viazovska launched a project to formalize this solution and related mathematical facts in the Lean Theorem Prover. A significant milestone was achieved in February 2026: the result was formally verified, with the final stages of the verification done by Math, Inc.'s autoformalization model 'Gauss'. We discuss the techniques used to achieve this milestone, reflect on the unique collaboration between humans and Gauss, and discuss project objectives that remain.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-25T23:27:10Z</published>
+    <arxiv:comment>8 pages, title updated</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Sidharth Hariharan</name>
+    </author>
+    <author>
+      <name>Christopher Birkbeck</name>
+    </author>
+    <author>
+      <name>Seewoo Lee</name>
+    </author>
+    <author>
+      <name>Ho Kiu Gareth Ma</name>
+    </author>
+    <author>
+      <name>Bhavik Mehta</name>
+    </author>
+    <author>
+      <name>Auguste Poiroux</name>
+    </author>
+    <author>
+      <name>Maryna Viazovska</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0711.3035v4</id>
+    <title>Statistical Inference for Disordered Sphere Packings</title>
+    <updated>2009-10-30T22:05:34Z</updated>
+    <link href="https://arxiv.org/abs/0711.3035v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0711.3035v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Sphere packings are essential to the development of physical models for powders, composite materials, and the atomic structure of the liquid state. There is a strong scientific need to be able to assess the fit of packing models to data, but this is complicated by the lack of formal probabilistic models for packings. Without formal models, simulation algorithms and collections of physical objects must be used as models. Identification of common aspects of different realizations of the same packing process requires the use of new descriptive statistics, many of which have yet to be developed. Model assessment will require the use of large samples of independent and identically distributed realizations, rather than the large single stationary realizations found in conventional spatial statistics. The development of procedures for model assessment will resemble the development of thermodynamic models, and will be based on much exploration and experimentation rather than on extensions of established statistical methods.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-11-19T22:49:22Z</published>
+    <arxiv:comment>54 pages, no figures; revised</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Jeffrey Picka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.21066v1</id>
+    <title>A Riemannian Variational and Spectral Framework for High-Dimensional Sphere Packing: Barrier-Dynamics Reconciliation, Periodic Rigidity, and Discrete-Time Guarantees</title>
+    <updated>2025-09-25T12:17:47Z</updated>
+    <link href="https://arxiv.org/abs/2509.21066v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.21066v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a unified framework that reconciles a barrier based geometric model of periodic sphere packings with a provably convergent discrete time dynamics. First, we introduce a C2 interior barrier U_nu that is compatible with a strict feasibility safeguard and has a Lipschitz gradient on the iterates domain. Second, we correct and formalize the discrete update and give explicit step size and damping rules. Third, we prove barrier to KKT consistency and state an interior variant clarifying the role of the quadratic term. Fourth, we show that strict prestress stability implies periodic infinitesimal rigidity of the contact framework. Fifth, we establish a Lyapunov energy descent principle, an energy nonexpansive feasibility projection (including a joint x and lattice basis B variant), and local linear convergence for the Spectral Projected Interior Trajectory (Spit) method. We also provide practical Hessian vector formulas to estimate smoothness and curvature, minimal schematic illustrations, and a short reproducibility stub. The emphasis is on rigorous assumptions and proofs; empirical evaluation is deferred.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-25T12:17:47Z</published>
+    <arxiv:comment>9 pages</arxiv:comment>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Faruk Alpay</name>
+    </author>
+    <author>
+      <name>Hamdi Alakkad</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1108.3792v2</id>
+    <title>High-dimensional generalizations of the kagome and diamond crystals and the decorrelation principle for periodic sphere packings</title>
+    <updated>2011-09-13T17:17:33Z</updated>
+    <link href="https://arxiv.org/abs/1108.3792v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1108.3792v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we introduce constructions of the high-dimensional generalizations of the kagome and diamond crystals. The two-dimensional kagome crystal and its three-dimensional counterpart, the pyrochlore crystal, have been extensively studied in the context of geometric frustration in antiferromagnetic materials. Similarly, the polymorphs of elemental carbon include the diamond crystal and the corresponding two-dimensional honeycomb structure, adopted by graphene. The kagome crystal in d Euclidean dimensions consists of vertex-sharing d-dimensional simplices in which all of the points are topologically equivalent. The d-dimensional generalization of the diamond crystal can then be obtained from the centroids of each of the simplices, and we show that this natural construction of the diamond crystal is distinct from the D_d^+ family of crystals for all dimensions d\neq 3. We analyze the structural properties of these high-dimensional crystals, including the packing densities, coordination numbers, void exclusion probability functions, covering radii, and quantizer errors. Our results demonstrate that the so-called decorrelation principle, which formally states that unconstrained correlations vanish in asymptotically high dimensions, remarkably applies to the case of periodic point patterns with inherent long-range order. We show that the decorrelation principle is already exhibited in periodic crystals in low dimensions via a "smoothed" pair correlation function obtained by convolution with a Gaussian kernel. These observations support the universality of the decorrelation principle for any point pattern in high dimensions, whether disordered or not. This universal property in turn suggests that the best conjectural lower bound on the maximal sphere-packing density in high Euclidean dimensions derived by Torquato and Stillinger [Expt. Math. 15, 307 (2006)] is in fact optimal.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-08-18T16:52:52Z</published>
+    <arxiv:comment>33 pages, 7 figures, minor changes during peer review</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Chase E. Zachary</name>
+    </author>
+    <author>
+      <name>Salvatore Torquato</name>
+    </author>
+    <arxiv:doi>10.1088/1742-5468/2011/10/P10017</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-5468/2011/10/P10017" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1501.02155v1</id>
+    <title>A formal proof of the Kepler conjecture</title>
+    <updated>2015-01-09T14:32:24Z</updated>
+    <link href="https://arxiv.org/abs/1501.02155v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1501.02155v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This article describes a formal proof of the Kepler conjecture on dense sphere packings in a combination of the HOL Light and Isabelle proof assistants. This paper constitutes the official published account of the now completed Flyspeck project.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-01-09T14:32:24Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Thomas Hales</name>
+    </author>
+    <author>
+      <name>Mark Adams</name>
+    </author>
+    <author>
+      <name>Gertrud Bauer</name>
+    </author>
+    <author>
+      <name>Dat Tat Dang</name>
+    </author>
+    <author>
+      <name>John Harrison</name>
+    </author>
+    <author>
+      <name>Truong Le Hoang</name>
+    </author>
+    <author>
+      <name>Cezary Kaliszyk</name>
+    </author>
+    <author>
+      <name>Victor Magron</name>
+    </author>
+    <author>
+      <name>Sean McLaughlin</name>
+    </author>
+    <author>
+      <name>Thang Tat Nguyen</name>
+    </author>
+    <author>
+      <name>Truong Quang Nguyen</name>
+    </author>
+    <author>
+      <name>Tobias Nipkow</name>
+    </author>
+    <author>
+      <name>Steven Obua</name>
+    </author>
+    <author>
+      <name>Joseph Pleso</name>
+    </author>
+    <author>
+      <name>Jason Rute</name>
+    </author>
+    <author>
+      <name>Alexey Solovyev</name>
+    </author>
+    <author>
+      <name>An Hoai Thi Ta</name>
+    </author>
+    <author>
+      <name>Trung Nam Tran</name>
+    </author>
+    <author>
+      <name>Diep Thi Trieu</name>
+    </author>
+    <author>
+      <name>Josef Urban</name>
+    </author>
+    <author>
+      <name>Ky Khac Vu</name>
+    </author>
+    <author>
+      <name>Roland Zumkeller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1704.04183v2</id>
+    <title>Formal duality in finite cyclic groups</title>
+    <updated>2018-01-30T13:43:40Z</updated>
+    <link href="https://arxiv.org/abs/1704.04183v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1704.04183v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The notion of formal duality in finite Abelian groups appeared recently in relation to spherical designs, tight sphere packings, and energy minimizing configurations in Euclidean spaces. For finite cyclic groups it is conjectured that there are no primitive formally dual pairs besides the trivial one and the TITO configuration. This conjecture has been verified for cyclic groups of prime power order, as well as of square-free order. In this paper, we will confirm the conjecture for other classes of cyclic groups, namely almost all cyclic groups of order a product of two prime powers, with finitely many exceptions for each pair of primes, or whose order $N$ satisfies $p\mid\!\mid N$, where $p$ a prime satisfying the so-called self-conjugacy property with respect to $N$. For the above proofs, various tools were needed: the field descent method, used chiefly for the circulant Hadamard conjecture, the techniques of Coven &amp; Meyerowitz for sets that tile $\mathbb{Z}$ or $\mathbb{Z}_N$ by translations, dubbed herein as the polynomial method, as well as basic number theory of cyclotomic fields, especially the splitting of primes in a given cyclotomic extension.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-04-13T15:49:27Z</published>
+    <arxiv:comment>31 pages. Incorporated referee's suggestions (minor edits). Accepted for publication in Constructive Approximation</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Constructive Approximation, Volume 49, Issue 3, pp 607-652 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Romanos Diogenes Malikiosis</name>
+    </author>
+    <arxiv:doi>10.1007/s00365-018-9421-y</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00365-018-9421-y" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.03121v1</id>
+    <title>The stealthiest particle configurations in 8 and 24 dimensions</title>
+    <updated>2026-09-02T19:58:18Z</updated>
+    <link href="https://arxiv.org/abs/2609.03121v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.03121v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the $E_8$ and Leech lattices generate the stealthiest isometry-invariant, locally square-integrable point processes of intensity $1$ in $\mathbb{R}^8$ and $\mathbb{R}^{24}$, respectively, and that they are the unique stealthiest processes. We also apply the proof technique to sphere packing and energy minimization, and we construct a $20$-dimensional periodic configuration that is stealthier than any known $20$-dimensional lattice with the same particle density. This periodic configuration is a formal dual of Vardy's $20$-dimensional sphere packing.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-02T19:58:18Z</published>
+    <arxiv:comment>17 pages</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Alex Cohen</name>
+    </author>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Maryna Viazovska</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/quant-ph/9506034v2</id>
+    <title>Approximate and Exact Consistency of Histories</title>
+    <updated>1996-01-19T16:29:20Z</updated>
+    <link href="https://arxiv.org/abs/quant-ph/9506034v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/quant-ph/9506034v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The consistent histories formalism is discussed using path-projected states. These are used to analyse various criteria for approximate consistency. The connection between the Dowker-Halliwell criterion and sphere packing problems is shown and used to prove several new bounds on the violation of probability sum rules. The quantum Zeno effect is also analysed within the consistent histories formalism and used to demonstrate some of the difficulties involved in discussing approximate consistency. The complications associated with null histories and infinite sets are briefly discussed.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1995-06-21T11:11:40Z</published>
+    <arxiv:comment>32 pages, revtex, no figures. Explanations improved, one proof extended. To appear Phys. Rev A 1st March 96</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>J. N. McElwaine</name>
+      <arxiv:affiliation>DAMTP</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.53.2021</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.53.2021" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1309.3218v1</id>
+    <title>Packing hard spheres with short-range attraction in infinite dimension: Phase structure and algorithmic implications</title>
+    <updated>2013-09-12T16:57:44Z</updated>
+    <link href="https://arxiv.org/abs/1309.3218v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1309.3218v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study, via the replica method of disordered systems, the packing problem of hard-spheres with a square-well attractive potential when the space dimensionality, d, becomes infinitely large. The phase diagram of the system exhibits reentrancy of the liquid-glass transition line, two distinct glass states and a glass-to-glass transition, much similar to what has been previously obtained by Mode-Coupling Theory, numerical simulations and experiments. The presence of the phase reentrance implies that for a suitable choice of the intensity and attraction range, high-density sphere packings more compact than the one corresponding to pure hard-spheres can be constructed in polynomial time in the number of particles (at fixed, large d) for packing fractions smaller than 6.5 d 2^{-d}. Although our derivation is not a formal mathematical proof, we believe it meets the standards of rigor of theoretical physics, and at this level of rigor it provides a small improvement of the lower bound on the sphere packing problem.</summary>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-09-12T16:57:44Z</published>
+    <arxiv:comment>18 pages, 7 figures -- Proceedings of the International Meeting on "Inference, Computation, and Spin Glasses", Sapporo, Japan, July 28-30, 2013</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.dis-nn"/>
+    <arxiv:journal_ref>J. Phys.: Conf. Ser. 473, 012020 (2013)</arxiv:journal_ref>
+    <author>
+      <name>Mauro Sellitto</name>
+    </author>
+    <author>
+      <name>Francesco Zamponi</name>
+    </author>
+    <arxiv:doi>10.1088/1742-6596/473/1/012020</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-6596/473/1/012020" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/quant-ph/9707053v1</id>
+    <title>Approximate Consistency and Prediction Algorithms in Quantum Mechanics</title>
+    <updated>1997-07-29T07:05:00Z</updated>
+    <link href="https://arxiv.org/abs/quant-ph/9707053v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/quant-ph/9707053v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This dissertation investigates questions arising in the consistent histories formulation of the quantum mechanics of closed systems. Various criteria for approximate consistency are analysed. The connection between the Dowker-Halliwell criterion and sphere packing problems is shown and used to prove several new bounds on the violation of probability sum rules. The quantum Zeno effect is also analysed within the consistent histories formalism and used to demonstrate some of the difficulties involved in discussing approximate consistency. The complications associated with null histories and infinite sets are briefly discussed.
+  The possibility of using the properties of the Schmidt decomposition to define an algorithm which selects a single, physically natural, consistent set for pure initial density matrices is investigated. The problems that arise are explained, and different possible algorithms discussed. Their properties are analysed with the aid of simple models. A set of computer programs is described which apply the algorithms to more complicated examples.
+  Another algorithm is proposed that selects the consistent set (formed using Schmidt projections) with the highest Shannon information. This is applied to a simple model and shown to produce physically sensible histories. The theory is capable of unconditional probabilistic prediction for closed quantum systems, and is strong enough to be falsifiable. Ideas on applying the theory to more complicated examples are discussed.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1997-07-29T07:05:00Z</published>
+    <arxiv:comment>176 pages, 11 figures, 19 programs</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Ph.D. Thesis, Cambridge (1996)</arxiv:journal_ref>
+    <author>
+      <name>Jim McElwaine</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2003.03840v2</id>
+    <title>On the geometry of nearly orthogonal lattices</title>
+    <updated>2021-07-19T16:54:29Z</updated>
+    <link href="https://arxiv.org/abs/2003.03840v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2003.03840v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nearly orthogonal lattices were formally defined in [4], where their applications to image compression were also discussed. The idea of ``near orthogonality" in $2$-dimensions goes back to the work of Gauss. In this paper, we focus on well-rounded nearly orthogonal lattices in~$\mathbb R^n$ and investigate their geometric and optimization properties. Specifically, we prove that the sphere packing density function on the space of well-rounded lattices in dimension $n\geq 3$ does not have any local maxima on the nearly orthogonal set and has only one local minimum there: at the integer lattice~$\mathbb Z^n$. Further, we show that the nearly orthogonal set cannot contain any perfect lattices for~$n \geq 3$, although it contains multiple eutactic (and even strongly eutactic) lattices in every dimension. This implies that eutactic lattices, while always critical points of the packing density function, are not necessarily local maxima or minima even among the well-rounded lattices. We also prove that a (weakly) nearly orthogonal lattice in~$\mathbb R^n$ contains no more than~$4n-2$ minimal vectors (with any smaller even number possible) and establish some bounds on coherence of these lattices.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-03-08T19:53:21Z</published>
+    <arxiv:comment>21 pages, to appear in Linear Algebra and its Applications</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>Lenny Fukshansky</name>
+    </author>
+    <author>
+      <name>David Kogan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.06220v1</id>
+    <title>Geometric closure of classical nucleation theory for magnetic-field-controlled nanoparticle size across magnetic classes</title>
+    <updated>2026-08-06T16:11:56Z</updated>
+    <link href="https://arxiv.org/abs/2608.06220v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.06220v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Controlling nanoparticle size during synthesis remains a central challenge in nanoscience, particularly in systems where external magnetic fields are used as continuous control parameters. Existing descriptions of magnetic-field-assisted nucleation are typically material-specific or rely on computationally intensive atomistic methods. Here, we reformulate classical nucleation theory as a geometrically closed thermodynamic framework by introducing a sphere-packing representation of atomic assembly. This construction establishes a direct link between discrete atomic structure and continuum free-energy contributions under applied magnetic fields, yielding a field-driven evolution equation for the critical nucleus size. The resulting theory provides a unified description of nanoparticle nucleation across superparamagnetic, paramagnetic, and diamagnetic systems within a single formalism. It quantitatively reproduces previously unresolved experimental observations for magnetite and nickel nanoparticles, namely the systematic reduction of mean particle size and narrowing of size distributions with increasing magnetic field. In the diamagnetic limit, the framework recovers our earlier analytical susceptibility-based description of silver nanoparticles, in which the field-dependent critical radius is governed by the induced-magnetization contribution to the nucleation free energy. Beyond modeling the reduction of mean particle size with increasing magnetic field, the framework reveals that the narrowing of size distributions emerges naturally from the curvature of the field-modified free-energy landscape. These results establish magnetic-field-assisted nucleation as a geometrically constrained thermodynamic process, providing a computationally efficient route for controlling nanoparticle size across distinct magnetic material classes.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-06T16:11:56Z</published>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Yazeed Tawalbeh</name>
+    </author>
+    <author>
+      <name>Mauro Fernandes Pereira</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1309.5272v48</id>
+    <title>On the nature of Mersenne fluctuations</title>
+    <updated>2025-12-05T18:23:49Z</updated>
+    <link href="https://arxiv.org/abs/1309.5272v48" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1309.5272v48" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Part I, crotons are introduced, multifaceted pre-geometric objects that occur both as labels encoded on the boundary of a "volume" and as complementary aspects of geometric fluctuations within that volume. If you think of crotons as linear combinations, then the scalars used are croton base numbers. Croton base numbers can be combined to form the amplitudes and phases of Mersenne fluctuations which, in turn, form qphyla. Volume normally requires space or space-time as a prerequisite; in a pregeometric setting, however, "volume" is represented by a qphyletic assembly. Various stages of pre-geometric refinement, expressed through the aspects crotonic amplitude or phase, combine to eventually form and/or dissolve sphere-packed chunks of Euclidean space. A time-like crotonic refinement is a rough analog of temporal resolution in tenacious time, whereas space-like crotonic refinement is analogous to spatial resolution in sustained space. The analogy suggests a conceptual link between the ever-expanding scope of Mersenne fluctuations and the creation and lifetime patterns of massive elementary particles. A three-stage process of ideation, organization and intraworldly action is introduced to back this up. In Part II, the intrawordly aspect is analyzed first, including our preon model of subnuclear structure, and the organizer aspect thereafter, based on three types of Mersenne numbers, $M_{\textrm{reg}}$, $M_{5/8}$, $M_{9/8}$, and two formal principles: juxtaposition $x$ vs. $\! x\!\pm\!1(2)$ and the interordinal application of functional $1\!\divideontimes(f^{(a)}\!\circ(f^{(b)}\!\divideontimes f^{(c)}))$.</summary>
+    <category term="math.GM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-09-20T14:05:31Z</published>
+    <arxiv:comment>148 pages, LaTeX. : Sect. 7.1. now contains 3 subsections, the last with additions</arxiv:comment>
+    <arxiv:primary_category term="math.GM"/>
+    <author>
+      <name>U. Merkel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.18322v1</id>
+    <title>Polynomial Constructions and Deletion-Ball Geometry for Multiset Deletion Codes</title>
+    <updated>2026-03-18T22:10:50Z</updated>
+    <link href="https://arxiv.org/abs/2603.18322v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.18322v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study error-correcting codes in the space $\mathcal{S}_{n,q}$ of length-$n$ multisets over a $q$-ary alphabet under the deletion metric, motivated by permutation channels in which ordering is completely lost and errors act only on symbol multiplicities. We develop two complementary directions. First, we present polynomial Sidon-type constructions over finite fields, in both projective and affine forms, yielding multiset $t$-deletion-correcting codes in the regime $t&lt;q$ with redundancy $t+O(1)$, independent of the blocklength $n$. Second, we develop a geometric analysis of deletion balls in $\mathcal{S}_{n,q}$. Using difference-vector representations together with a diagonal reduction of the relevant generating functions, we derive exact generating-function expressions for individual deletion-ball sizes, exact formulas for the number of ordered pairs of multisets at a fixed distance $m$, and consequently for the average ball size. We prove that radius-$r$ deletion balls are minimized at extreme multisets and maximized at the most balanced multisets, giving a formal global characterization of extremal centers in $\mathcal{S}_{n,q}$. We further relate the maximal-ball value to the ideal difference set $S_{q-1}(r,r)$ through boundary truncation, obtaining explicit closed forms for $q=2$ and $q=3$. These geometric results lead to volume-based bounds on code size, including sphere-packing upper bounds, a boundary-aware analysis of code--anticode arguments, and Gilbert--Varshamov-type lower bounds governed by exact average ball sizes. For fixed $q$ and $t$, the resulting average-ball lower bound matches the interior-difference-set scale asymptotically.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-18T22:10:50Z</published>
+    <arxiv:comment>41 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Avraham Kreindel</name>
+      <arxiv:affiliation>Yohananov</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Isaac Barouch Essayag</name>
+      <arxiv:affiliation>Yohananov</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Aryeh Lev Zabokritskiy</name>
+      <arxiv:affiliation>Yohananov</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>

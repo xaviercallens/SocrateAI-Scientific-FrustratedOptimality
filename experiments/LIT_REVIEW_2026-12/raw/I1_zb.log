@@ -1,0 +1,137 @@
+## 2026-12-15 08:53:11 [zb] query: Gaussian core model lattice ground state
+url: https://api.zbmath.org/v1/document/_search?search_string=Gaussian+core+model+lattice+ground+state&page=0&results_per_page=20
+total hits: 1; shown: 1
+  zbl 1442.81031 | Carollo, Angelo; Valenti, Davide; Spagnolo, Bernardo | Geometry of quantum phase transitions | Phys. Rep. 838, 1-72 (2020). | 10.1016/j.physrep.2019.11.002, 1911.10196
+
+## 2026-12-15 08:53:19 [zb] query: "Gaussian core"
+url: https://api.zbmath.org/v1/document/_search?search_string=%22Gaussian+core%22&page=0&results_per_page=25
+total hits: 27; shown: 25
+  zbl 1014.82026 | Finken, R.; Hansen, J.-P.; Louis, A. A. | Phase separation of penetrable core mixtures | J. Stat. Phys. 110, No. 3-6, 1015-1037 (2003). | 10.1023/A:1022136624854, cond-mat/0110384
+  zbl 1417.52010 | Cohn, Henry; De Courcy-Ireland, Matthew | The Gaussian core model in high dimensions | Duke Math. J. 167, No. 13, 2417-2455 (2018). | 10.1215/00127094-2018-0018, 1603.09684, dmj/1534233620
+  zbl arXiv:0911.2169 | Henry Cohn; Abhinav Kumar; Achill Schuermann | Ground states and formal duality relations in the Gaussian core model | Preprint, arXiv:0911.2169 [cond-mat.stat-mech] (2009) | 10.1103/PhysRevE.80.061116, 0911.2169
+  zbl arXiv:0811.1236 | Henry Cohn; Abhinav Kumar | Counterintuitive ground states in soft-core models | Preprint, arXiv:0811.1236 [cond-mat.stat-mech] (2008) | 10.1103/PhysRevE.78.061113, 0811.1236
+  zbl 1331.05056 | Cohn, Henry; Kumar, Abhinav; Reiher, Christian; Schürmann, Achill | Formal duality and generalizations of the Poisson summation formula | Barg, Alexander (ed.) et al., Discrete geometry and algebraic combinatorics. AMS special session on discrete geometry and algebraic combinatorics, San Diego, CA, USA, January 11, 2013. Providence, RI: American Mathematical Society (AMS) (ISBN 978-1-4704-0905-0/pbk; 978-1-4704-1949-3/ebook). Contemporary Mathematics 625, 123-140 (2014). | 1306.6796
+  zbl 0988.76075 | Pierrehumbert, Raymond T. | Lattice models of advection-diffusion | Chaos 10, No. 1, 61-74 (2000). | 10.1063/1.166476
+  zbl 1342.82082 | Fantoni, Riccardo | Exact results for one dimensional fluids through functional integration | J. Stat. Phys. 163, No. 5, 1247-1267 (2016); erratum ibid. 163, No. 6, 1504 (2016). | 10.1007/s10955-016-1510-3, 1603.06514
+  zbl 1270.74011 | Le, Jia-Liang; Bažant, Zdeněk P.; Bazant, Martin Z. | Unified nano-mechanics based probabilistic theory of quasibrittle and brittle structures. I: Strength, static crack growth, lifetime and scaling | J. Mech. Phys. Solids 59, No. 7, 1291-1321 (2011). | 10.1016/j.jmps.2011.03.002, www.sciencedirect.com/science/article/pii/S0022509611000470
+  zbl 1143.76527 | Carley, Michael | A triangulated vortex method for the axisymmetric Euler equations | J. Comput. Phys. 180, No. 2, 616-641 (2002). | 10.1006/jcph.2002.7107
+  zbl 1391.76624 | Mausbach, P.; May, H.-O. | Anomalous diffusion in the Gaussian core model (GCM)-liquid | PAMM, Proc. Appl. Math. Mech. 5, 685-686 (2005). | 10.1002/pamm.200510318
+  zbl 1371.82082 | Kuśmierz, Ł.; Ebeling, W.; Sokolov, I. M.; Gudowska-Nowak, E. | Onsagers fluctuation theory and new developments including non-equilibrium Lévy fluctuations | Acta Phys. Pol. B 44, No. 5, 859-887 (2013). | 10.5506/APhysPolB.44.859, ruj.uj.edu.pl/xmlui/handle/item/16465
+  zbl 1472.82004 | Coulangeon, Renaud; Schürmann, Achill | Local energy optimality of periodic sets | Commun. Number Theory Phys. 15, No. 3, 489-516 (2021). | 10.4310/CNTP.2021.v15.n3.a2, 1802.02072
+  zbl 1393.76092 | Mausbach, P.; May, H.-O. | Stokes-Einstein behaviour for liquids with bounded potentials at high densities | PAMM, Proc. Appl. Math. Mech. 8, 10631-10632 (2008). | 10.1002/pamm.200810631
+  zbl 1443.05032 | Li, Shuxing; Pott, Alexander | A direct construction of primitive formally dual pairs having subsets with unequal sizes | Cryptogr. Commun. 12, No. 3, 469-483 (2020). | 10.1007/s12095-019-00389-z, 1907.04208
+  zbl 1451.05027 | Li, Shuxing; Pott, Alexander | Constructions of primitive formally dual pairs having subsets with unequal sizes | J. Comb. Des. 27, No. 12, 703-733 (2019). | 10.1002/jcd.21674, 1810.05433
+  zbl 1251.60077 | Camassa, Roberto; Lin, Zhi; McLaughlin, Richard M. | Evolution of the probability measure for the Majda model: new invariant measures and breathing PDFs | J. Stat. Phys. 130, No. 2, 343-371 (2008). | 10.1007/s10955-007-9427-5
+  zbl 1520.11065 | Heimendahl, Arne; Marafioti, Aurelio; Thiemeyer, Antonia; Vallentin, Frank; Zimmermann, Marc Christian | Critical even unimodular lattices in the Gaussian core model | Int. Math. Res. Not. 2023, No. 6, 5352-5396 (2023). | 10.1093/imrn/rnac164, 2105.07868
+  zbl 1415.20013 | Li, Shuxing; Pott, Alexander; Schüler, Robert | Formal duality in finite abelian groups | J. Comb. Theory, Ser. A 162, 354-405 (2019). | 10.1016/j.jcta.2018.11.005, 1804.06328
+  zbl arXiv:2503.22895 | Arian Joharian; Frank Vallentin; Marc Christian Zimmermannn | Critical modular lattices in the Gaussian core model | Preprint, arXiv:2503.22895 [math.MG] (2026) | 2503.22895
+  zbl 0997.82037 | Mausbach, P.; Weilberg, Chr.; Geiger, A. | Liquid state anomalies in the Gaussian core model liquid | ZAMM, Z. Angew. Math. Mech. 81, Suppl. 4, 993-994 (2001). | 
+  zbl 1006.82518 | Mausbach, P.; Weilberg, Chr.; Geiger, A. | Temperature of maximum density (TMD) line in the Gaussian core model liquid | ZAMM, Z. Angew. Math. Mech. 80, Suppl. 3, S777-S778 (2000). | 
+  zbl 1058.78003 | Kurth, Michael | Optical solitons as ground states of NLS in the regime of strong dispersion management | Physica D 185, No. 3-4, 227-249 (2003). | 10.1016/S0167-2789(03)00229-X
+  zbl 1195.76043 | Nitsche, Ludwig C. | Accurate asymptotic formulas for the transient PDF of a FENE dumbbell in suddenly started uniaxial extension followed by relaxation | J. Non-Newton. Fluid Mech. 135, No. 2-3, 109-116 (2006). | 10.1016/j.jnnfm.2006.01.008
+  zbl 1356.76299 | Doronina, O. A.; Zhdanova, N. S. | Numerical simulation of acoustic waves scattering by isolated vortex structures | Mat. Model. 25, No. 9, 85-94 (2013). | 10.20948/prepr-2016-79, eng/mm3403
+  zbl 1197.82030 | Wensink, H. H.; Löwen, H.; Rex, M.; Likos, C. N.; Van Teeffelen, S. | Long-time self-diffusion for Brownian Gaussian-core particles | Comput. Phys. Commun. 179, No. 1-3, 77-81 (2008). | 10.1016/j.cpc.2008.01.009, 0710.3111
+
+## 2026-12-15 08:53:21 [zb] query: ti:theta function & ti:lattice & ti:minim*
+url: ti:theta function & ti:lattice & ti:minim*
+total hits: None; shown: 1
+  ERROR <HTTPError 404: 'Not Found'>
+
+## 2026-12-15 08:53:23 [zb] query: ab:"body-centred cubic" & ab:"face-centred cubic"
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22body-centred+cubic%22+%26+ab%3A%22face-centred+cubic%22&page=0&results_per_page=25
+total hits: 20; shown: 20
+  zbl 0973.82010 | Glasser, M. L.; Boersma, J. | Exact values for the cubic lattice Green functions | J. Phys. A, Math. Gen. 33, No. 28, 5017-5023 (2000). | 10.1088/0305-4470/33/28/306
+  zbl 0515.76039 | Zick, A. A.; Homsy, G. M. | Stokes flow through periodic arrays of spheres | J. Fluid Mech. 115, 13-26 (1982). | 10.1017/S0022112082000627
+  zbl 1167.82007 | Guttmann, Anthony J. | Lattice Green functions and Calabi-Yau differential equations | J. Phys. A, Math. Theor. 42, No. 23, Article ID 232001, 6 p. (2009). | 10.1088/1751-8113/42/23/232001
+  zbl 1109.68123 | Strand, Robin; Nagy, Benedek | Distances based on neighbourhood sequences in non-standard three-dimensional grids | Discrete Appl. Math. 155, No. 4, 548-557 (2007). | 10.1016/j.dam.2006.09.005, hdl.handle.net/2437/4499
+  zbl 1122.82019 | Chang, Shu-Chiuan; Shrock, Robert | Some exact results for spanning trees on lattices | J. Phys. A, Math. Gen. 39, No. 20, 5653-5658 (2006). | 10.1088/0305-4470/39/20/001, cond-mat/0602574, A245736
+  zbl 0859.76069 | Saeger, R. B.; Scriven, L. E.; Davis, H. T. | Transport processes in periodic porous media | J. Fluid Mech. 299, 1-15 (1995). | 10.1017/S0022112095003399
+  zbl 0949.05041 | Shrock, Robert; Wu, F. Y. | Spanning trees on graphs and lattices in \(d\) dimensions | J. Phys. A, Math. Gen. 33, No. 21, 3881-3902 (2000). | 10.1088/0305-4470/33/21/303, cond-mat/0004341, A091648, A245725, A245737, A245739, A245740, A245741
+  zbl 1180.82079 | Guttmann, Anthony J. | History and introduction to polygon models and polyominoes | Guttmann, Anthony J. (ed.), Polygons, polyominoes and polycubes. Dordrecht: Springer (ISBN 978-1-4020-9926-7/hbk; 978-1-4020-9927-4/ebook). Lecture Notes in Physics 775, 1-21 (2009). | 10.1007/978-1-4020-9927-4_1
+  zbl 1107.82073 | Laing, C.; Sumners, D. W. | Computing the writhe on lattices | J. Phys. A, Math. Gen. 39, No. 14, 3535-3543 (2006). | 10.1088/0305-4470/39/14/003
+  zbl 0995.82033 | Chen, Mall; Lin, Keh Ying | Universal amplitude ratios for three-dimensional self-avoiding walks | J. Phys. A, Math. Gen. 35, No. 7, 1501-1508 (2002). | 10.1088/0305-4470/35/7/302
+  zbl 1191.82099 | Vlachavas, D. S. | Space groups of coincidence-site lattice dichromatic patterns in the cubic system | Acta Crystallogr., Sect. A 41, No. 6, 530-540 (1985). | 10.1107/S0108767385001179
+  zbl 1353.82070 | Beyerlein, I. J.; Hunter, A. | Understanding dislocation mechanics at the mesoscale using phase field dislocation dynamics | Philos. Trans. R. Soc. Lond., A, Math. Phys. Eng. Sci. 374, No. 2066, Article ID 20150166, 27 p. (2016). | 10.1098/rsta.2015.0166
+  zbl 1216.82018 | Janse van Rensburg, E. J.; Rechnitzer, A. | On the universality of knot probability ratios | J. Phys. A, Math. Theor. 44, No. 16, Article ID 162002, 8 p. (2011). | 10.1088/1751-8113/44/16/162002, 1101.4047
+  zbl 1419.82005 | Bétermin, Laurent | Local optimality of cubic lattices for interaction energies | Anal. Math. Phys. 9, No. 1, 403-426 (2019). | 10.1007/s13324-017-0205-5, 1611.07798, hal-01401382
+  zbl 1444.82023 | Koca, Mehmet; Koca, Nazife Ozdes; Al-Siyabi, Abeer; Koc, Ramazan | Explicit construction of the Voronoi and Delaunay cells of \(W(A_n)\) and \(W(D_n)\) lattices and their facets | Acta Crystallogr., Sect. A 74, No. 5, 499-511 (2018). | 1804.05836
+  zbl 1538.52014 | Turgay, Neset. D.; Nagy, Benedek; Kovács, Gergely; Vizvári, Béla | Chamfer distance on the four-dimensional face-centered cubic grid | C. R. Acad. Bulg. Sci. 76, No. 6, 839-848 (2023). | 10.7546/CRABS.2023.06.03
+  zbl 1519.82008 | Bétermin, Laurent | On energy ground states among crystal lattice structures with prescribed bonds | J. Phys. A, Math. Theor. 54, No. 24, Article ID 245202, 18 p. (2021). | 10.1088/1751-8121/abfc7e, 2103.10286
+  zbl 1371.82125 | Koumatos, K.; Muehlemann, A. | Optimality of general lattice transformations with applications to the Bain strain in steel | Proc. R. Soc. Lond., A, Math. Phys. Eng. Sci. 472, No. 2188, Article ID 20150865, 20 p. (2016). | 10.1098/rspa.2015.0865, 1510.04708
+  zbl 1371.74267 | To, Q. D.; Bonnet, G.; To, V. T. | Closed-form solutions for the effective conductivity of two-phase periodic composites with spherical inclusions | Proc. R. Soc. Lond., Ser. A, Math. Phys. Eng. Sci. 469, No. 2151, Article ID 20120339, 19 p. (2013). | 10.1098/rspa.2012.0339
+  zbl 1329.74239 | Fajoui, Jamal; Gloaguen, David; Girault, Baptiste | Modelling of elastoplastic behaviour of metallic materials with a homogenization approach: a self-consistent model based on dislocation densities | Acta Mech. 226, No. 8, 2715-2727 (2015). | 10.1007/s00707-015-1347-x
+
+## 2026-12-15 08:53:26 [zb] query: ab:"body-centered cubic" & ab:lattice & ab:theta
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22body-centered+cubic%22+%26+ab%3Alattice+%26+ab%3Atheta&page=0&results_per_page=25
+total hits: 5; shown: 5
+  zbl 0483.05022 | Sloane, N. J. A. | Tables of sphere packings and spherical codes | IEEE Trans. Inf. Theory 27, 327-338 (1981). | 10.1109/TIT.1981.1056351, A004016, A126195
+  zbl arXiv:2105.08922 | Antony Burrows; Shaun Cooper; Peter Schwerdtfeger | The Cuboidal Lattices and their Lattice Sums | Preprint, arXiv:2105.08922 [math-ph] (2021) | 2105.08922
+  zbl 0552.41011 | Gammel, J. L.; Nuttall, J.; Power, D. C. | Critical exponents for the general spin Ising model using the rational approximation method | Rational approximation and interpolation, Proc. Conf., Tampa/Fla. 1983, Lect. Notes Math. 1105, 295-312 (1984). | 10.1007/bfb0072420
+  zbl 1431.82004 | Bétermin, Laurent | Minimizing lattice structures for Morse potential energy in two and three dimensions | J. Math. Phys. 60, No. 10, 102901, 19 p. (2019). | 10.1063/1.5091568, 1901.08957
+  zbl 1445.74020 | Bétermin, Laurent | Minimal soft lattice theta functions | Constr. Approx. 52, No. 1, 115-138 (2020). | 10.1007/s00365-019-09494-x, 1809.00473
+
+## 2026-12-15 08:53:29 [zb] query: au:Bétermin
+url: https://api.zbmath.org/v1/document/_search?search_string=au%3AB%C3%A9termin&page=0&results_per_page=25
+total hits: 32; shown: 25
+  zbl 1391.82002 | Bétermin, Laurent; Sandier, Etienne | Renormalized energy and asymptotic expansion of optimal logarithmic energy on the sphere | Constr. Approx. 47, No. 1, 39-74 (2018). | 10.1007/s00365-016-9357-z, 1404.4485, hal-00979926
+  zbl 1356.82008 | Bétermin, Laurent | Two-dimensional theta functions and crystallization among Bravais lattices | SIAM J. Math. Anal. 48, No. 5, 3236-3269 (2016). | 10.1137/15M101614X, 1502.03839
+  zbl 1401.82008 | Bétermin, Laurent | Local variational study of 2d lattice energies and application to Lennard-Jones type interactions | Nonlinearity 31, No. 9, 3973-4005 (2018). | 10.1088/1361-6544/aac75a, 1611.07820, researchprofiles.ku.dk/da/publications/5bd58260-ecd4-4f53-8a46-7e802bde5891
+  zbl 1370.82047 | Bétermin, Laurent; Petrache, Mircea | Dimension reduction techniques for the minimization of theta functions on lattices | J. Math. Phys. 58, No. 7, 071902, 40 p. (2017). | 10.1063/1.4995401, 1607.08716, hal-01349805
+  zbl 1329.82019 | Bétermin, Laurent; Zhang, Peng | Minimization of energy per particle among Bravais lattices in \(\mathbb{R}^{2}\): Lennard-Jones and Thomas-Fermi cases | Commun. Contemp. Math. 17, No. 6, Article ID 1450049, 16 p. (2015). | 10.1142/S0219199714500497, 1402.2751
+  zbl 1457.74069 | Bétermin, Laurent; Petrache, Mircea | Optimal and non-optimal lattices for non-completely monotone interaction potentials | Anal. Math. Phys. 9, No. 4, 2033-2073 (2019). | 10.1007/s13324-019-00299-6, 1806.02233, hal-01803651
+  zbl 1431.82004 | Bétermin, Laurent | Minimizing lattice structures for Morse potential energy in two and three dimensions | J. Math. Phys. 60, No. 10, 102901, 19 p. (2019). | 10.1063/1.5091568, 1901.08957
+  zbl 1419.82005 | Bétermin, Laurent | Local optimality of cubic lattices for interaction energies | Anal. Math. Phys. 9, No. 1, 403-426 (2019). | 10.1007/s13324-017-0205-5, 1611.07798, hal-01401382
+  zbl 1465.74008 | Bétermin, Laurent; De Luca, Lucia; Petrache, Mircea | Crystallization to the square lattice for a two-body potential | Arch. Ration. Mech. Anal. 240, No. 2, 987-1053 (2021). | 10.1007/s00205-021-01627-6, 1907.06105
+  zbl None | Bétermin, Laurent; Šamaj, Ladislav; Travěnec, Igor | Three-dimensional lattice ground states for Riesz and Lennard-Jones-type energies | Stud. Appl. Math. 150, No. 1, 69-91 (2023) | 10.1111/sapm.12533, 2107.14020
+  zbl arXiv:2105.07922 | Carlos Beltrán; Laurent Bétermin; Peter Grabner; Stefan Steinerberger | How well-conditioned can the eigenvalue problem be? | Preprint, arXiv:2105.07922 [math.NA] (2021) | 2105.07922
+  zbl 1548.82007 | Bétermin, Laurent | Optimality of the triangular lattice for Lennard-Jones type lattice energies: a computer-assisted method | J. Phys. A, Math. Theor. 56, No. 14, Article ID 145204, 19 p. (2023). | 10.1088/1751-8121/acc21d, 2104.09795, hal-04454224
+  zbl 1497.65068 | Beltrán, Carlos; Bétermin, Laurent; Grabner, Peter; Steinerberger, Stefan | How well-conditioned can the eigenvector problem be? | Math. Comput. 91, No. 335, 1237-1245 (2022). | 10.1090/mcom/3706, hdl.handle.net/10902/28468
+  zbl 1519.82008 | Bétermin, Laurent | On energy ground states among crystal lattice structures with prescribed bonds | J. Phys. A, Math. Theor. 54, No. 24, Article ID 245202, 18 p. (2021). | 10.1088/1751-8121/abfc7e, 2103.10286
+  zbl 1545.74062 | Bétermin, Laurent; Šamaj, Ladislav; Travěnec, Igor | Structural transitions in interacting lattice systems | Anal. Math. Phys. 14, No. 2, Paper No. 27, 21 p. (2024). | 10.1007/s13324-024-00888-0, 2312.01395
+  zbl 1405.82007 | Bétermin, Laurent; Knüpfer, Hans | On Born's conjecture about optimal distribution of charges for an infinite ionic crystal | J. Nonlinear Sci. 28, No. 5, 1629-1656 (2018). | 10.1007/s00332-018-9460-3, 1704.02887, hal-01504938
+  zbl 1490.74033 | Bétermin, Laurent; Faulhuber, Markus; Knüpfer, Hans | On the optimality of the rock-salt structure among lattices with charge distributions | Math. Models Methods Appl. Sci. 31, No. 2, 293-325 (2021). | 10.1142/S021820252150007X, 2004.04553
+  zbl 1584.76013 | Bétermin, Laurent; Šamaj, Ladislav; Travěnec, Igor | Equidistant versus bipartite ground states for 1D classical fluids at fixed particle density | Anal. Math. Phys. 15, No. 4, Paper No. 88, 30 p. (2025). | 10.1007/s13324-025-01076-4, 2502.16639
+  zbl 1485.74004 | Bétermin, Laurent; Friedrich, Manuel; Stefanelli, Ulisse | Lattice ground states for embedded-atom models in 2D and 3D | Lett. Math. Phys. 111, No. 4, Paper No. 107, 28 p. (2021). | 10.1007/s11005-021-01446-6, 2101.05602
+  zbl 1401.74111 | Bétermin, Laurent; Knüpfer, Hans | Optimal lattice configurations for interacting spatially extended particles | Lett. Math. Phys. 108, No. 10, 2213-2228 (2018). | 10.1007/s11005-018-1077-9, 1710.05581
+  zbl arXiv:2307.06002 | Laurent Bétermin; Ladislav Šamaj; Igor Travěnec | On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function | Preprint, arXiv:2307.06002 [math.NT] (2023) | 2307.06002
+  zbl 1482.74025 | Bétermin, Laurent | Effect of periodic arrays of defects on lattice energy minimizers | Ann. Henri Poincaré 22, No. 9, 2995-3023 (2021). | 10.1007/s00023-021-01045-0, 2008.00676
+  zbl 1462.82002 | Bétermin, Laurent; Knüpfer, Hans; Nolte, Florian | Note on crystallization for alternating particle chains | J. Stat. Phys. 181, No. 3, 803-815 (2020). | 10.1007/s10955-020-02603-2, 1804.05743
+  zbl arXiv:2110.09368 | Laurent Bétermin; Ladislav Šamaj; Igor Travěnec | Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions | Preprint, arXiv:2110.09368 [math.NT] (2021) | 2110.09368
+  zbl None | Bétermin, Laurent; Faulhuber, Markus; Steinerberger, Stefan | A variational principle for Gaussian lattice sums | Forum Math. Pi 14, Paper No. e22, 61 p. (2026) | 10.1017/fmp.2026.10040, 2110.06008
+
+## 2026-12-15 08:53:31 [zb] query: ti:"three dimensions" & ti:lattice & ti:energy
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22three+dimensions%22+%26+ti%3Alattice+%26+ti%3Aenergy&page=0&results_per_page=25
+total hits: 1; shown: 1
+  zbl 1431.82004 | Bétermin, Laurent | Minimizing lattice structures for Morse potential energy in two and three dimensions | J. Math. Phys. 60, No. 10, 102901, 19 p. (2019). | 10.1063/1.5091568, 1901.08957
+
+## 2026-12-15 08:53:32 [zb] query: ab:"mean-centred cuboidal"
+url: ab:"mean-centred cuboidal"
+total hits: None; shown: 1
+  ERROR <HTTPError 404: 'Not Found'>
+
+## 2026-12-15 08:53:34 [zb] query: ab:"mean-centered cuboidal"
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22mean-centered+cuboidal%22&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 1210.52009 | Conway, J. H.; Sloane, N. J. A. | The optimal isodual lattice quantizer in three dimensions | Adv. Math. Commun. 1, No. 2, 257-260 (2007). | 10.3934/amc.2007.1.257, math/0701080, A222301, A222302, A222303
+  zbl 0898.30036 | Bernstein, M.; Sloane, N. J. A. | Some lattices obtained from Riemann surfaces | Quine, J. R. (ed.) et al., Extremal Riemann surfaces. From the proceedings of the AMS special session with related papers, January 4--5, 1995, San Francisco, CA, USA. Providence, RI: American Mathematical Society. Contemp. Math. 201, 29-32 (1997). | 
+
+## 2026-12-15 08:53:36 [zb] query: ti:isodual & ti:lattice*
+url: https://api.zbmath.org/v1/document/_search?search_string=ti%3Aisodual+%26+ti%3Alattice%2A&page=0&results_per_page=25
+total hits: 5; shown: 5
+  zbl 1210.52009 | Conway, J. H.; Sloane, N. J. A. | The optimal isodual lattice quantizer in three dimensions | Adv. Math. Commun. 1, No. 2, 257-260 (2007). | 10.3934/amc.2007.1.257, math/0701080, A222301, A222302, A222303
+  zbl 0910.11026 | Martinet, Jacques | Algebraic constructions of lattices; isodual lattices | Győry, Kálmán (ed.) et al., Number theory. Diophantine, computational and algebraic aspects. Proceedings of the international conference, Eger, Hungary, July 29--August 2, 1996. Berlin: de Gruyter. 349-360 (1998). | 
+  zbl 0963.94040 | Bachoc, Christine; Gulliver, T. Aaron; Harada, Masaaki | Isodual codes over \(\mathbb{Z}_{2k}\) and isodual lattices | J. Algebr. Comb. 12, No. 3, 223-240 (2000). | 10.1023/A:1011259823212, 43527
+  zbl 0848.52006 | Bergé, Anne-Marie; Martinet, Jacques | Density in families of lattices. Application to isodual lattices | Enseign. Math., II. Sér. 41, No. 3-4, 335-365 (1995). | 
+  zbl 1543.11056 | Coulangeon, Renaud | On slopes of isodual lattices | Algèbre et théorie des nombres 2023. Besançon: Presses Universitaires de Franche-Comté. Publ. Math. Besançon, Algèbre Théor. Nombres 2023, 29-48 (2023). | 10.5802/pmb.48, 2206.00331
+
+## 2026-12-15 08:53:37 [zb] query: ab:"Bain path"
+url: ab:"Bain path"
+total hits: None; shown: 1
+  ERROR <HTTPError 404: 'Not Found'>
+
+## 2026-12-15 08:53:39 [zb] query: ab:"body-centered tetragonal" & ab:"ground state"
+url: https://api.zbmath.org/v1/document/_search?search_string=ab%3A%22body-centered+tetragonal%22+%26+ab%3A%22ground+state%22&page=0&results_per_page=25
+total hits: 2; shown: 2
+  zbl 0138.23707 | ter Haar, D.; Lines, M. E. | A spin-wave theory of anisotropic antiferromagnetica | Philos. Trans. R. Soc. Lond., Ser. A 255, 1-30 (1962). | 10.1098/rstb.1969.0001
+  zbl 1123.74310 | Huang, J. P.; Yu, K. W. | AC electrokinetics of the microparticles in electrorheological solids | Phys. Lett., A 333, No. 3-4, 347-353 (2004). | 10.1016/j.physleta.2004.10.056
+

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/RXT0Q9m3HwzEBIFaYZ1e+nqy91E</id>
+  <title>arXiv Query: search_query=all:"soft-core" AND all:"ground states" AND all:counterintuitive&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-15T07:54:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22soft-core%22+AND+(all:%22ground+states%22+AND+all:counterintuitive)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0811.1236v2</id>
+    <title>Counterintuitive ground states in soft-core models</title>
+    <updated>2008-12-19T20:23:29Z</updated>
+    <link href="https://arxiv.org/abs/0811.1236v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0811.1236v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  It is well known that statistical mechanics systems exhibit subtle behavior in high dimensions. In this paper, we show that certain natural soft-core models, such as the Gaussian core model, have unexpectedly complex ground states even in relatively low dimensions. Specifically, we disprove a conjecture of Torquato and Stillinger, who predicted that dilute ground states of the Gaussian core model in dimensions 2 through 8 would be Bravais lattices. We show that in dimensions 5 and 7, there are in fact lower-energy non-Bravais lattices. (The nearest three-dimensional analog is the hexagonal close-packing, but it has higher energy than the face-centered cubic lattice.) We believe these phenomena are in fact quite widespread, and we relate them to decorrelation in high dimensions.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-11-07T22:47:12Z</published>
+    <arxiv:comment>7 pages, 4 figures, appeared in Physical Review E (http://pre.aps.org/)</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Physical Review E 78, 061113 (2008)</arxiv:journal_ref>
+    <author>
+      <name>Henry Cohn</name>
+    </author>
+    <author>
+      <name>Abhinav Kumar</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.78.061113</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.78.061113" title="doi"/>
+  </entry>
+</feed>

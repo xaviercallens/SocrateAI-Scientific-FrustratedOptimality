@@ -1,0 +1,34 @@
+## 2026-12-15 09:01:59 [ax] query: ti:"Mueller-Ho"
+url: http://export.arxiv.org/api/query?search_query=ti%3A%22Mueller-Ho%22&start=0&max_results=8&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:2610.12203v1 | 2026-10-08 | Senping Luo; Juncheng Wei | A Complete Proof of Mueller--Ho Conjecture
+  arXiv:2004.13882v1 | 2020-04-28 | Senping Luo; Juncheng Wei | On minima of sum of theta functions and Mueller-Ho Conjecture
+
+## 2026-12-15 09:02:05 [ax] query: au:Mueller AND au:Ho AND ti:vortices AND ti:two-component
+url: http://export.arxiv.org/api/query?search_query=au%3AMueller+AND+au%3AHo+AND+ti%3Avortices+AND+ti%3Atwo-component&start=0&max_results=5&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:cond-mat/0201051v2 | 2002-01-04 | Erich J. Mueller; Tin-Lun Ho | Two-component Bose-Einstein Condensates with Large Number of Vortices
+
+## 2026-12-15 09:03:10 [ax] query: abs:"Torquato-Stillinger conjecture"
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22Torquato-Stillinger+conjecture%22&start=0&max_results=10&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:14 [ax] query: ti:Abrikosov AND ti:lattice AND ti:optimality
+url: http://export.arxiv.org/api/query?search_query=ti%3AAbrikosov+AND+ti%3Alattice+AND+ti%3Aoptimality&start=0&max_results=6&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:03:19 [ax] query: au:Aftalion AND au:Blanc AND au:Nier
+url: http://export.arxiv.org/api/query?search_query=au%3AAftalion+AND+au%3ABlanc+AND+au%3ANier&start=0&max_results=5&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:cond-mat/0508521v1 | 2005-08-22 | Amandine Aftalion; Xavier Blanc; Francis Nier | Vortex distribution in the Lowest Landau Level
+
+## 2026-12-15 09:03:23 [ax] query: ti:dipolar AND ti:supersolid AND ti:honeycomb
+url: http://export.arxiv.org/api/query?search_query=ti%3Adipolar+AND+ti%3Asupersolid+AND+ti%3Ahoneycomb&start=0&max_results=6&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:2209.10450v1 | 2022-09-21 | Albert Gallemí; Luis Santos | Superfluid properties of a honeycomb dipolar supersolid
+  arXiv:2202.13264v2 | 2022-02-27 | Luis E. Young-S.; S. K. Adhikari | Supersolid-like square- and honeycomb-lattice crystallization of droplets in a dipolar condensate
+
+## 2026-12-15 09:03:28 [ax] query: ti:Wigner AND ti:crystal AND ti:bcc AND ti:fcc
+url: http://export.arxiv.org/api/query?search_query=ti%3AWigner+AND+ti%3Acrystal+AND+ti%3Abcc+AND+ti%3Afcc&start=0&max_results=6&sortBy=relevance
+total hits: 0; shown: 0
+

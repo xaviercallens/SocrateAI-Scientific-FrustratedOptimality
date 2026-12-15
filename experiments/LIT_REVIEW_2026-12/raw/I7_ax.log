@@ -1,0 +1,54 @@
+## 2026-12-15 09:04:33 [ax] query: all:"Lean 4" AND all:"Poisson summation"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Lean+4%22+AND+all%3A%22Poisson+summation%22&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2611.13134v1 | 2026-11-09 | Shlomo A. Perles; Omri Weinstein | A Fast Algorithm for Subspace Convolution
+
+## 2026-12-15 09:04:35 [ax] query: all:Lean AND all:"universal optimality"
+url: http://export.arxiv.org/api/query?search_query=all%3ALean+AND+all%3A%22universal+optimality%22&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2612.11460v1 | 2026-12-07 | Arnold Filtser; Goran Zuzic | Trees with Benefits: Stochastic Hop-Constrained Ramsey-Type Embeddings with Logarithmic Expected Distortion
+
+## 2026-12-15 09:04:37 [ax] query: all:Lean AND all:"hexagonal lattice"
+url: http://export.arxiv.org/api/query?search_query=all%3ALean+AND+all%3A%22hexagonal+lattice%22&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2612.01414v1 | 2026-12-01 | Ivan Filkovic | Conway's thrackle conjecture: an upper bound of $5n/4$
+
+## 2026-12-15 09:04:38 [ax] query: all:"formalization" AND all:"sphere packing"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22formalization%22+AND+all%3A%22sphere+packing%22&start=0&max_results=15&sortBy=relevance
+total hits: 15; shown: 15
+  arXiv:1712.03568v1 | 2017-12-10 | Nadja Scharf | On a Detail in Hales's "Dense Sphere Packings: A Blueprint for Formal Proofs"
+  arXiv:2604.23468v3 | 2026-04-25 | Sidharth Hariharan; Christopher Birkbeck; Seewoo Lee; Ho Kiu Gareth Ma; Bhavik Mehta; Auguste Poiroux; Maryna Viazovska | Progress in Formalizing Sphere Packing in Dimension 8
+  arXiv:0711.3035v4 | 2007-11-19 | Jeffrey Picka | Statistical Inference for Disordered Sphere Packings
+  arXiv:2509.21066v1 | 2025-09-25 | Faruk Alpay; Hamdi Alakkad | A Riemannian Variational and Spectral Framework for High-Dimensional Sphere Packing: Barrier-Dynamics Reconciliation, Periodic Rigidity, and Discrete-Time Guarantees
+  arXiv:1108.3792v2 | 2011-08-18 | Chase E. Zachary; Salvatore Torquato | High-dimensional generalizations of the kagome and diamond crystals and the decorrelation principle for periodic sphere packings
+  arXiv:1501.02155v1 | 2015-01-09 | Thomas Hales; Mark Adams; Gertrud Bauer; Dat Tat Dang; John Harrison; Truong Le Hoang; Cezary Kaliszyk; Victor Magron; Sean McLaughlin; Thang Tat Nguyen; Truong Quang Nguyen; Tobias Nipkow; Steven Obua; Joseph Pleso; Jason Rute; Alexey Solovyev; An Hoai Thi Ta; Trung Nam Tran; Diep Thi Trieu; Josef Urban; Ky Khac Vu; Roland Zumkeller | A formal proof of the Kepler conjecture
+  arXiv:1704.04183v2 | 2017-04-13 | Romanos Diogenes Malikiosis | Formal duality in finite cyclic groups
+  arXiv:2609.03121v1 | 2026-09-02 | Alex Cohen; Henry Cohn; Maryna Viazovska | The stealthiest particle configurations in 8 and 24 dimensions
+  arXiv:quant-ph/9506034v2 | 1995-06-21 | J. N. McElwaine | Approximate and Exact Consistency of Histories
+  arXiv:1309.3218v1 | 2013-09-12 | Mauro Sellitto; Francesco Zamponi | Packing hard spheres with short-range attraction in infinite dimension: Phase structure and algorithmic implications
+  arXiv:quant-ph/9707053v1 | 1997-07-29 | Jim McElwaine | Approximate Consistency and Prediction Algorithms in Quantum Mechanics
+  arXiv:2003.03840v2 | 2020-03-08 | Lenny Fukshansky; David Kogan | On the geometry of nearly orthogonal lattices
+  arXiv:2608.06220v1 | 2026-08-06 | Yazeed Tawalbeh; Mauro Fernandes Pereira | Geometric closure of classical nucleation theory for magnetic-field-controlled nanoparticle size across magnetic classes
+  arXiv:1309.5272v48 | 2013-09-20 | U. Merkel | On the nature of Mersenne fluctuations
+  arXiv:2603.18322v1 | 2026-03-18 | Avraham Kreindel; Isaac Barouch Essayag; Aryeh Lev Zabokritskiy | Polynomial Constructions and Deletion-Ball Geometry for Multiset Deletion Codes
+
+## 2026-12-15 09:04:40 [ax] query: all:Mathlib AND all:"theta function"
+url: http://export.arxiv.org/api/query?search_query=all%3AMathlib+AND+all%3A%22theta+function%22&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2607.13159v2 | 2026-07-14 | Claudia Alfes; Ken Ono; Ashvin Swaminathan | Beyond Mock Modularity: Elliptic Corrections for Higher Dyson Ranks
+
+## 2026-12-15 09:04:41 [ax] query: au:Faulhuber AND au:Petersen
+url: http://export.arxiv.org/api/query?search_query=au%3AFaulhuber+AND+au%3APetersen&start=0&max_results=15&sortBy=relevance
+total hits: 3; shown: 3
+  arXiv:2609.02610v2 | 2026-09-02 | Markus Faulhuber; Philipp Petersen | The frame set of the first Hermite function
+  arXiv:2611.06278v1 | 2026-11-04 | Markus Faulhuber; Philipp Petersen | Uniqueness of the hexagonal lattice's universal optimality
+  arXiv:2608.05044v2 | 2026-08-05 | Markus Faulhuber; Philipp Petersen; Jordy Timo van Velthoven; Felix Voigtlaender | Linear dependence of time-frequency shifts of a Schwartz function
+
+## 2026-12-15 09:04:43 [ax] query: all:"formal verification" AND all:lattice AND all:"energy minimization"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22formal+verification%22+AND+all%3Alattice+AND+all%3A%22energy+minimization%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-15 09:04:44 [ax] query: all:"Lean" AND all:"Gaussian" AND all:"lattice sums"
+url: http://export.arxiv.org/api/query?search_query=all%3A%22Lean%22+AND+all%3A%22Gaussian%22+AND+all%3A%22lattice+sums%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
