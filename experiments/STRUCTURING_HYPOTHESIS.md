@@ -105,6 +105,9 @@ Status. F12-H3 Theorems 1-3 [C+B], verified accept_with_notes. The certified rel
 1.5e-26).
 Not shown: competitors that are not lattices (periodic configurations with several points per cell). Any wording
 "counterexample to the Torquato-Stillinger conjecture" needs those competitors.
+Correction (fact-check 2026-12-15): beating FCC, BCC and every coexistence with the mcc lattice alone already
+contradicts the conjecture for this potential (F12/H3/VERIFY.md). We still do not call it a counterexample, because
+the mcc lattice is not shown to be the ground state and configurations that are not lattices were not tested.
 
 ## Order of attack (proposed)
 1. Collect the verifier verdicts of F12-H1 and F12-H4. If both accept, C1 and C3 (a >= 24) enter the paper.
