@@ -23,7 +23,7 @@ those of L* at the same time.
 - The self-dual case is the balanced trade-off.
 
 Status. The pointwise limit is elementary. A form uniform on compact sets of lattices, with explicit error terms
-(kissing numbers and tails), is proved inside F12-H4 (lemmas 1-8, [C]; pending verification). The rate is slow:
+(kissing numbers and tails), is proved inside F12-H4 (lemmas 1-8, [C]; verified). The rate is slow:
 F12-H1 measured a relative correction of Gamma/(pi a) with Gamma = 31.556 (closed form, post hoc).
 
 ## Conjectures, from the core outwards
@@ -32,7 +32,7 @@ F12-H1 measured a relative correction of Gamma/(pi a) with Gamma = 31.556 (close
 Statement. max over L of min(N(L), N(L*)) = (1 + sqrt2)/2, attained only at mcc (the isodual BCT lattice with
 c/a = 2^{1/4}). Near mcc the maximum is a strict cone, not a smooth summit.
 Status. Theorem A of F12-H1 [B]: hand lemmas plus an Arb branch and bound with an exact local lemma in Q(sqrt2).
-The cone is certified in all 5 directions. The verifier report is pending (F12/H1/VERIFY.md). The same statement is
+The cone is certified in all 5 directions. VERIFIED (F12/H1/VERIFY.md, accept_with_notes; a second, independent Arb certificate chain closes as well). The same statement is
 also a corollary of F12-H4.
 Literature to check before any claim. Conway-Sloane 1994 (mcc is the densest isodual lattice, which is a weaker
 statement because it ranges over isodual lattices only); Berge-Martinet (dual-extreme lattices and the invariant
@@ -52,7 +52,7 @@ variable.
 Statement (sharp form). For every a > a_c = 10.7445..., mcc is the unique lattice ground state of f_a (and, by
 duality, for every a < 1/a_c).
 Status.
-- Proved for a >= 24 (F12-H4, [C]+[B]+[B*]; pending verification).
+- Proved for a >= 24 (F12-H4, [C]+[B]+[B*]; VERIFIED accept_with_notes. Notes: the far zone uses float64 intervals in Rust with no unit test, and only 1.9% of its leaves were re-checked in Arb).
 - Proved at the single point a = 16 (F11-C, [B], verified).
 - Below a_c the statement is false: FCC and BCC win there (F9-H2 Theorem B, [B]).
 - Open: (a_c, 24), apart from a = 16.
@@ -113,3 +113,6 @@ Not shown: competitors that are not lattices (periodic configurations with sever
 4. C6: dimensions 4 and 5 (exploration with Rust, then certification where it is feasible).
 5. C5': cone implies first order (a hand proof, supported by the certified Landau coefficients of F12-H2).
 6. In parallel: literature check of C1 against Conway-Sloane 1994 and Berge-Martinet.
+
+## Status update 2026-12-15 (F12 complete, all four verified)
+C1 [B] verified; C3 for a >= 24 [C+B+B*] verified; C5 (no tricritical point) [B] verified; C8 [C+B] verified. Open: C2, C3 on (a_c, 24), C4, C5', C6, C7.
