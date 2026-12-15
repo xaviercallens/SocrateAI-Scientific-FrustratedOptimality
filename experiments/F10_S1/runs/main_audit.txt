@@ -1,0 +1,3 @@
+run complete: False  nominal delta 0.0  fault 0  mcc reps in root box: 3
+contradiction with attained value Phi(p*) = Phi* < claim: False 
+open-box centres checked: 302; with Phi < nominal claim: 0; K1 (Phi < Phi* - 1e-9): 0

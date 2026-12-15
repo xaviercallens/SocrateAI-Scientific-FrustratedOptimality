@@ -114,7 +114,11 @@ def setup(cfg):
     CFG = dict(cfg)
     CFG['beta_f'] = float(cfg['beta'])
     CFG['beta'] = arb(float(cfg['beta']))
-    CFG['t'] = arb(float(cfg['t']))
+    if 't_exact' in cfg:        # fix G2 (VERIFY_global_code.md): exact rational threshold, e.g. "3/10000"
+        num, den = cfg['t_exact'].split('/')
+        CFG['t'] = arb(int(num)) / int(den)
+    else:
+        CFG['t'] = arb(float(cfg['t']))
     R = cfg.get('R', 4)
     pool = []
     for z in itertools.product(range(-R, R + 1), repeat=3):
@@ -310,7 +314,10 @@ def quad_lower(g, Mbox, w):
             else:
                 tot = tot - ga[j] * ga[j] / (2 * mu)
         return tot, mu_f
-    tot = sum((-x for x in ga), arb(0)) + 5 * mu / 2
+    m0 = mu.lower()             # fix G1: this bound needs mu <= 0; any lower bound of mu clipped at 0 is valid
+    if m0 > 0:
+        m0 = arb(0)
+    tot = sum((-x for x in ga), arb(0)) + 5 * m0 / 2
     return tot, mu_f
 
 
@@ -399,6 +406,9 @@ def run_chunk(chunk):
 
 def main(cfgfile, outfile):
     cfg = json.load(open(cfgfile))
+    import hashlib                       # fix G3: record the exact code that runs
+    CODE_SHA = hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+    print('cert2.py sha256', CODE_SHA, flush=True)
     setup(cfg)
     CFG['scale'] = [cfg['root_hi'][j] - cfg['root_lo'][j] for j in range(5)]
     CFG['abcmax'] = arb(cfg.get('abcmax', 3.65))
@@ -482,7 +492,7 @@ def main(cfgfile, outfile):
     out = dict(config=cfg, stats=stats, depth_levels=Dm, coverage_exact=complete,
                covered_numerator=covered, covered_denominator=2 ** Dm, open_boxes=open_remaining,
                open_volume_fraction=open_vol, seconds=time.time() - t0,
-               thFCC_upper=str(CFG['thF']), t=cfg['t'], beta=cfg['beta'])
+               thFCC_upper=str(CFG['thF']), t=cfg['t'], t_exact=cfg.get('t_exact'), t_arb=str(CFG['t']), beta=cfg['beta'], code_sha256=CODE_SHA)
     if open_remaining is not None and cfg.get('dump_open'):
         step = max(1, len(frontier) // cfg['dump_open'])
         out['open_sample'] = [list(map(list, b)) for b in frontier[::step]]

@@ -1,0 +1,3 @@
+run complete: True  nominal delta 0.02  fault 0.04  mcc reps in root box: 1
+contradiction with attained value Phi(p*) = Phi* < claim: True -> FAULT DETECTED
+open-box centres checked: 0; with Phi < nominal claim: 0; K1 (Phi < Phi* - 1e-9): 0

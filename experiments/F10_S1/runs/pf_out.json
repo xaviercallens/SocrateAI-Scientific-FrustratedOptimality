@@ -1,0 +1,51 @@
+{
+ "config": {
+  "a": 16,
+  "prec": 96,
+  "R": 4,
+  "cut": 1e-12,
+  "split": "grad",
+  "nproc": 1,
+  "use_order": true,
+  "minkowski3": true,
+  "root_lo": [
+   1.197265625,
+   1.197265625,
+   0.490234375,
+   0.490234375,
+   -0.216796875
+  ],
+  "root_hi": [
+   1.216796875,
+   1.216796875,
+   0.509765625,
+   0.509765625,
+   -0.197265625
+  ],
+  "abcmax": 3.65,
+  "maxdepth": 140,
+  "maxboxes": 15000,
+  "minwidth": 9.313225746154785e-10,
+  "dump_open": 200,
+  "delta": 0.02,
+  "fault": 0.04,
+  "local_root": true
+ },
+ "stats": {
+  "closed": 2036,
+  "infeasible": 937,
+  "local": 0,
+  "evaluated": 5945,
+  "failed": 0
+ },
+ "depth_levels": 21,
+ "coverage_exact": true,
+ "covered_numerator": 2097152,
+ "covered_denominator": 2097152,
+ "open_boxes": null,
+ "open_volume_fraction": 0.0,
+ "seconds": 94.6527578830719,
+ "phistar": "[-57.90320095187578507356154412 +/- 1.67e-27]",
+ "target": "[-57.92320095187578507397787775 +/- 4.22e-27]",
+ "min_local_mu": null
+}

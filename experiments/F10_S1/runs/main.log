@@ -1,0 +1,31 @@
+Phi* = [-57.90320095187578507356154412 +/- 1.67e-27]  target used = [-57.90320095187578507356154412 +/- 1.67e-27]  delta 0 fault 0
+analytic exclusion g11 < 1.16406 : True
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.000e+00  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.000e+00  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.000e+00  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.000e+00  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.000e+00  0s
+level 5: eval 32 closed 0 infeasible 0 local 0 split 32  total 63  open_vol 1.000e+00  1s
+level 6: eval 64 closed 0 infeasible 4 local 0 split 60  total 127  open_vol 9.375e-01  1s
+level 7: eval 120 closed 0 infeasible 26 local 0 split 94  total 247  open_vol 7.344e-01  2s
+level 8: eval 188 closed 0 infeasible 12 local 0 split 176  total 435  open_vol 6.875e-01  3s
+level 9: eval 352 closed 0 infeasible 29 local 0 split 323  total 787  open_vol 6.309e-01  5s
+level 10: eval 646 closed 0 infeasible 209 local 0 split 437  total 1433  open_vol 4.268e-01  9s
+level 11: eval 874 closed 0 infeasible 87 local 0 split 787  total 2307  open_vol 3.843e-01  14s
+level 12: eval 1574 closed 0 infeasible 419 local 0 split 1155  total 3881  open_vol 2.820e-01  24s
+level 13: eval 2310 closed 0 infeasible 505 local 0 split 1805  total 6191  open_vol 2.203e-01  40s
+level 14: eval 3610 closed 0 infeasible 903 local 0 split 2707  total 9801  open_vol 1.652e-01  61s
+level 15: eval 5414 closed 38 infeasible 2726 local 0 split 2650  total 15215  open_vol 8.087e-02  83s
+level 16: eval 5300 closed 94 infeasible 796 local 0 split 4410  total 20515  open_vol 6.729e-02  117s
+level 17: eval 8820 closed 252 infeasible 2385 local 0 split 6183  total 29335  open_vol 4.717e-02  169s
+level 18: eval 12366 closed 889 infeasible 3266 local 0 split 8211  total 41701  open_vol 3.132e-02  244s
+level 19: eval 16422 closed 1986 infeasible 4690 local 0 split 9746  total 58123  open_vol 1.859e-02  366s
+level 20: eval 19492 closed 2103 infeasible 11573 local 0 split 5816  total 77615  open_vol 5.547e-03  456s
+level 21: eval 11632 closed 1764 infeasible 3612 local 0 split 6256  total 89247  open_vol 2.983e-03  536s
+level 22: eval 12512 closed 2094 infeasible 2622 local 0 split 7796  total 101759  open_vol 1.859e-03  620s
+level 23: eval 15592 closed 2662 infeasible 3014 local 0 split 9916  total 117351  open_vol 1.182e-03  719s
+level 24: eval 19832 closed 3221 infeasible 3770 local 0 split 12841  total 137183  open_vol 7.654e-04  845s
+level 25: eval 25682 closed 4021 infeasible 4883 local 0 split 16778  total 162865  open_vol 5.000e-04  1015s
+level 26: eval 33556 closed 5286 infeasible 5638 local 0 split 22632  total 196421  open_vol 3.372e-04  1190s
+/home/xavkal/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-o329ojzp', '/mp-veywf2kz', '/mp-awplw47a', '/mp-mb8dxzly', '/mp-mvhrkwz0', '/mp-yypvurcz'}
+  warnings.warn(

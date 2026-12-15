@@ -1,0 +1,16 @@
+cert2.py sha256 df5d4de4918ca93db281423101c39be0abda9784e38268d87a6be15be716cb0a
+analytic exclusion a<0.65625 : True
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF used = [0.061042727608393 +/- 5.44e-16] fault 0.0
+level 0: eval 1 closed 0 infeasible 0 split 1  total 1  open_vol 1.000e+00  0s
+level 1: eval 2 closed 0 infeasible 0 split 2  total 3  open_vol 1.000e+00  0s
+level 2: eval 4 closed 0 infeasible 0 split 4  total 7  open_vol 1.000e+00  0s
+level 3: eval 8 closed 0 infeasible 0 split 8  total 15  open_vol 1.000e+00  0s
+level 4: eval 16 closed 0 infeasible 0 split 16  total 31  open_vol 1.000e+00  0s
+level 5: eval 32 closed 0 infeasible 0 split 32  total 63  open_vol 1.000e+00  0s
+level 6: eval 64 closed 0 infeasible 0 split 64  total 127  open_vol 1.000e+00  0s
+level 7: eval 128 closed 0 infeasible 32 split 96  total 255  open_vol 7.500e-01  1s
+level 8: eval 192 closed 0 infeasible 34 split 158  total 447  open_vol 6.172e-01  1s
+level 9: eval 316 closed 0 infeasible 50 split 266  total 763  open_vol 5.195e-01  2s
+level 10: eval 532 closed 0 infeasible 111 split 421  total 1295  open_vol 4.111e-01  3s
+level 11: eval 842 closed 0 infeasible 118 split 724  total 2137  open_vol 3.535e-01  6s
+level 12: eval 1448 closed 10 infeasible 394 split 1044  total 3585  open_vol 2.549e-01  9s

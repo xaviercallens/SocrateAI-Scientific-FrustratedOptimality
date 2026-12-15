@@ -1,0 +1,9 @@
+rep [1.207107, 1.207107, 0.207107, 0.5, -0.5]  Phi*-Phi_trunc(p*) = [+/- 1.63e-25]  |grad Phi_trunc(p*)| <= 2.38e-23  PF(b) shifted |grad| >= 9.17e-01
+   dphi [+/- 1.63e-25] Phi* [-57.90320095187578507356154412 +/- 1.67e-27] lP [-57.903200951875785073561544 +/- 2.77e-25]
+   k=16 s=0 box half-widths ['5.78e-06', '9.42e-06', '1.18e-05', '1.18e-05', '2.72e-05']  p* interior (margin h/4): True  Hess PD on all sub-boxes: True  min mu 12.23
+rep [1.207107, 1.207107, 0.5, 0.207107, -0.5]  Phi*-Phi_trunc(p*) = [+/- 1.04e-25]  |grad Phi_trunc(p*)| <= 2.72e-23  PF(b) shifted |grad| >= 1.53e+00
+   dphi [+/- 1.04e-25] Phi* [-57.90320095187578507356154412 +/- 1.67e-27] lP [-57.903200951875785073561544 +/- 2.17e-25]
+   k=16 s=0 box half-widths ['5.78e-06', '9.42e-06', '1.18e-05', '1.18e-05', '2.72e-05']  p* interior (margin h/4): True  Hess PD on all sub-boxes: True  min mu 6.666
+rep [1.207107, 1.207107, 0.5, 0.5, -0.207107]  Phi*-Phi_trunc(p*) = [+/- 7.31e-26]  |grad Phi_trunc(p*)| <= 1.83e-23  PF(b) shifted |grad| >= 1.24e+00
+   dphi [+/- 7.31e-26] Phi* [-57.90320095187578507356154412 +/- 1.67e-27] lP [-57.9032009518757850735615441 +/- 8.65e-26]
+   k=16 s=0 box half-widths ['5.78e-06', '9.42e-06', '1.18e-05', '1.18e-05', '2.72e-05']  p* interior (margin h/4): True  Hess PD on all sub-boxes: True  min mu 6.523

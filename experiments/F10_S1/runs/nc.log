@@ -1,0 +1,20 @@
+Phi* = [-57.90320095187578507356154412 +/- 1.67e-27]  target used = [-57.88320095187578507314521048 +/- 5.75e-27]  delta 0.02 fault 0
+analytic exclusion g11 < 1.19727 : False
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.000e+00  1s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.000e+00  1s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.000e+00  1s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.000e+00  1s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.000e+00  2s
+level 5: eval 32 closed 0 infeasible 1 local 0 split 31  total 63  open_vol 9.688e-01  3s
+level 6: eval 62 closed 0 infeasible 4 local 0 split 58  total 125  open_vol 9.062e-01  5s
+level 7: eval 116 closed 0 infeasible 11 local 0 split 105  total 241  open_vol 8.203e-01  7s
+level 8: eval 210 closed 0 infeasible 26 local 0 split 184  total 451  open_vol 7.188e-01  11s
+level 9: eval 368 closed 1 infeasible 50 local 0 split 317  total 819  open_vol 6.191e-01  18s
+level 10: eval 634 closed 8 infeasible 73 local 0 split 553  total 1453  open_vol 5.400e-01  33s
+level 11: eval 1106 closed 43 infeasible 152 local 0 split 911  total 2559  open_vol 4.448e-01  54s
+level 12: eval 1822 closed 68 infeasible 263 local 0 split 1491  total 4381  open_vol 3.640e-01  88s
+level 13: eval 2982 closed 195 infeasible 464 local 0 split 2323  total 7363  open_vol 2.836e-01  156s
+level 14: eval 4646 closed 405 infeasible 710 local 0 split 3531  total 12009  open_vol 2.155e-01  269s
+level 15: eval 7062 closed 688 infeasible 968 local 0 split 5406  total 19071  open_vol 1.650e-01  401s
+STOP: cap reached; open boxes 10812
+RESULT complete=False closed=1408 infeasible=2722 local=0 evaluated=19071 failed=0 seconds=401.4 open_vol=1.650e-01
