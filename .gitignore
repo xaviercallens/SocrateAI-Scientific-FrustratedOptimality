@@ -16,3 +16,6 @@ experiments/F12_tropical/H4/rust/target/
 experiments/F13_conjectures/*/scratch/
 experiments/F13_conjectures/T2/lit/
 __pycache__/
+experiments/F15_night/*/scratch/
+experiments/F15_night/**/*.npy
+experiments/F15_night/**/*.bin
