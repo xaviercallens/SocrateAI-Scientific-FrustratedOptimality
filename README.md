@@ -1,5 +1,7 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
+DOI (v3.4.0): [10.5281/zenodo.25205383](https://doi.org/10.5281/zenodo.25205383)
+
 Carnet de recherche de SocrateAI Lab, ouvert et en cours. Ce n'est pas une théorie :
 c'est un ensemble de questions, un premier calcul certifié, et des énoncés à vérifier.
 
