@@ -1,0 +1,8 @@
+a = 12.0
+E_FCC(1) - E_mcc(1) = 9.80438068079041e-21
+E_BCC(1) - E_mcc(1) = 9.80438068079041e-21
+hull(FCC,BCC)(1) - E_mcc(1) = 9.80438068079041e-21 (grid hull, Tier X)
+a = 16.0
+E_FCC(1) - E_mcc(1) = 1.43910839365492e-26
+E_BCC(1) - E_mcc(1) = 1.43910839365492e-26
+hull(FCC,BCC)(1) - E_mcc(1) = 1.43910839365492e-26 (grid hull, Tier X)

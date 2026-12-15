@@ -48,3 +48,14 @@ Q-C: "Minimization of lattice theta and energies in 3D; local optimality; Bain p
   alpha_b = -theta_xx(1;i)/J_xx(i;1/2,1/2), alpha_c = -theta_yy/J_yy (Hessian sign changes of the self-dual point = phase boundaries);
   centered identity E(z;1/2,1/2) = (1-alpha) theta(1;z) + 2 alpha theta(2;(z+1)/2); concavity in alpha of min over shapes (inf of affine)
   gives a single crossing; joint convexity on an affine prism + integration of the Hessian along segments; Sylvester / Schur tests.
+
+## 2026-12-15 (after context compaction)
+answer_pdf_queries math/0701080 (Conway-Sloane, optimal isodual quantizer): READ in full (5 pp). mcc = M3, Gram (1/2)[[1+r2,-1,-1],[-1,1+r2,1-r2],[-1,1-r2,1+r2]];
+  indecomposable isodual 3D lattices = 2-parameter family (alpha,beta) in (0,1)^2, eq. (2); mcc at alpha=beta=2-sqrt2; decomposable family eq.(3).
+  mcc = best packing AND covering among isodual (citing CS 1994), and best quantizer (Thm 1; Maple elimination, degree-? resultant, Hessian PD).
+answer_pdf_queries 1802.02072 (Coulangeon-Schurmann, local energy optimality of periodic sets): READ pp.1-3, 8-14, 17-18, 20-22, 25-26.
+  Thm 4.3: f_c-critical for all c iff shells balanced + weighted 2-designs. Hessian formula p.9. Sec 8: "use self-duality + Poisson to switch big c to small c" (CS12 strategy).
+  p.2: d=3 GCM has a small c-interval with phase transition where "periodic point-configurations seem not to minimize energy at all"; TS08 conjecture contradicted in d=5,6,7 by non-lattice minimisers.
+discover_papers: dipolar supersolid / Wigner / Yukawa -> 2608.20327, 2603.27983, 2610.31456 (already read), 2410.15754, 2209.10450, 2308.16416; none 3D BCT/mcc. LISTING ONLY.
+discover_papers: GEM-4 / Jagla / BCT / Bain path -> 2606.03235, 2610.22855 (Burgers-Bain hcp-fcc, IPL), 2504.07338 (read), 2502.09828, 2107.11380; no mcc minimiser. LISTING ONLY.
+discover_papers: Landau-Brazovskii / Alexander-McTague / Lifshitz-Petrich -> 2510.17080, 2603.03933, 2510.18734, 2612.00441; none relevant to lattice-sum minimisers. LISTING ONLY.

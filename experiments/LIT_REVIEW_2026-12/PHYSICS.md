@@ -1,0 +1,221 @@
+# Physics literature review for the m.c.c. lattice phase (P1-P3) - written incrementally
+
+Started 2026-12-15. Scope: prior art in physics for the F9-H2 result (m.c.c. = BCT c/a = 2^{1/4} beats FCC/BCC for the
+self-dual two-Gaussian potential f_a, a > a_c = 10.7445...) and, above all, mathematical METHODS that could prove P1-P3.
+Reading codes: READ (sec) = text returned by a tool and read at the section given; ABS = abstract/listing only;
+MEM = from memory, NOT verified (flagged, never used as evidence).
+Raw search logs: raw/PHYS_*.log (+ raw/json/), produced with tools/search.py (zbMATH Open API, arXiv export API,
+generic User-Agent, only scientific terms and published authors' names sent) and raw/PHYS_alphaxiv.log (alphaXiv MCP).
+
+(status: complete 2026-12-15)
+
+## 0. Headline findings so far (updated as the review proceeds)
+
+H-1. The name and the lattice are classical. "m.c.c." = Conway-Sloane's "mean centred-cuboidal" lattice, the unique densest
+     ISODUAL lattice in R^3 (J. H. Conway, N. J. A. Sloane, "On lattices equivalent to their duals", J. Number Theory 48 (1994)
+     373-382, Thm 2 as cited by Cooper-Schwerdtfeger; NOT read by me). It sits at A = 1/sqrt2 on the one-parameter Bain/cuboidal
+     path A=1 FCC, A=1/sqrt2 mcc, A=1/2 BCC, A=1/3 acc (Robles-Navarro, Cooper, Buchheit, Busse, Burrows, Smits, Schwerdtfeger,
+     arXiv:2504.07338, READ p.7, 9-10, 43; Cooper-Schwerdtfeger arXiv:2501.05746, READ in full). 2504.07338 p.7: mcc "has not been
+     observed in nature so far". In these papers mcc is a waypoint, never a minimiser (LJ, LJ+ATM, Epstein).
+H-2. A proved non-cubic (body-centred tetragonal) lattice ground state for a physical potential in 3D EXISTS:
+     Luo-Wei, arXiv:2611.19696 (LJ, Thm 1.1, READ p.1-3): FCC -> BCT L_X -> simple hexagonal as covolume grows, with
+     X(V) in (0.23, 0.307) (beyond BCC, towards acc; NOT the mcc point X = 1/sqrt2 = 0.707). LJ is not completely monotone.
+     For COMPLETELY MONOTONE potentials no non-FCC/BCC lattice ground state was found in anything read (Yukawa: BCC/FCC only,
+     Luo-Wei arXiv:2610.31456 Thm 1.1; Coulomb: BCC, Muratov-Novaga arXiv:2610.29732 Thm 1; Gaussian, Epstein: FCC/BCC,
+     Luo-Wei arXiv:2609.17356). Verdict for "m.c.c./BCT phase in a self-dual two-scale Gaussian potential": NOT FOUND.
+H-3. Our result appears to contradict a published physics conjecture. Torquato-Stillinger, "New duality relations for
+     classical ground states", PRL 100 (2008) 020602, arXiv:0710.5315 (READ, p.8-9, "Conjecture"): every admissible potential
+     completely monotone in distance OR SQUARED distance has, in 2<=d<=8 and d=24, the densest-packing Bravais lattice as
+     ground state for rho<=rho1, its reciprocal for rho>=rho2, and coexistence in between; in d=3 this means FCC / BCC /
+     FCC+BCC coexistence. f_a is admissible and CM in r^2. Tier X check (physics_checks/ts_conjecture_check.py, mpmath 90 digits,
+     output ts_conjecture_check.out): at density 1, E_FCC = E_BCC exceeds E_mcc by 9.804e-21 (a=12) and 1.439e-26 (a=16), and
+     no chord of min(E_FCC,E_BCC)(v) over the grid (v in [0.4,2], spacings down to 2^-48 around v=1) goes below E_FCC(1).
+     Analytic sketch: E_L(v) = 1/v - a^{-3/2} + O(e^{-c a}) terms (Poisson on the second Gaussian), so 1/v (curvature 2)
+     dominates; the Maxwell gain at v=1 is at most ~ (dE_FCC/dv - dE_BCC/dv)^2/16 ~ 1e-50 at a=16, far below 1.4e-26.
+     Hence for a > a_c the ground state at density 1 is none of FCC, BCC, FCC+BCC coexistence: the TS conjecture fails in d=3
+     for this CM potential (Tier X numerics + sketch; needs an Arb proof, cheap). The d=5,7 failures (Cohn-Kumar, PRE 78
+     (2008) 061113, arXiv:0811.1236, ABS only; cited as such in Cohn-Kumar-Schurmann arXiv:0911.2169 p.3, READ) are known;
+     a d=3 counterexample was NOT FOUND in what I searched (raw/PHYS_alphaxiv.log, "Torquato-Stillinger" queries).
+     Caveat: TS also speak of "admissible" = bounded, integrable; f_a is both. This is the single most quotable prior-art
+     consequence of H2; wording must stay "contradicts the conjecture as stated", Tier X until certified.
+H-4. Our energy T_a(L) = theta_L(a) + theta_{L*}(a) is EXACTLY a Torquato-Stillinger "self-dual potential" energy
+     (v + v~ with v~ the 3D Fourier transform of v), and it has exactly the "primal + dual positive convex kernels" form that
+     the 2026 computer-assisted proofs exploit (Ewald functional P(L,c) of Luo-Wei Yukawa; H_1(Y) of Muratov-Novaga). Their
+     reduction and certification machinery transfers essentially verbatim (Section 3, ideas I1-I3).
+
+## Q1. Quantum fluids, vortex lattices, Coulomb/Yukawa crystals
+
+### (a) Known results
+- Mueller-Ho, "Two-component Bose-Einstein condensates with a large number of vortices", PRL 88 (2002) 180403, cond-mat/0201051 [ABS]:
+  numerical phase diagram triangular -> square -> rectangular -> ... as the inter-component coupling grows.
+- Kasamatsu-Tsubota-Ueda cond-mat/0303125; Aftalion-Mason-Wei arXiv:1111.6714; Aftalion-Blanc-Nier cond-mat/0508521 [ABS/listing].
+- Luo-Wei-Zou, arXiv:2110.08728 [READ pp.1-9, 13, 22-24, 27, 31]: two-component lattice energies
+  E = sum over the two sublattices of a completely monotone F; the square lattice is optimal for the coupling in [1/3, 2/3]
+  for EVERY CM F. Tools: the involution z -> (z-1)/(z+1) swaps the two sublattice theta sums and fixes the square lattice;
+  the Montgomery-type operator L Y = y^-2 (y^2 Y')' >= 0; AM-GM balancing X e^{-pi a y} + Y e^{-pi a/y} >= 2 sqrt(XY) e^{-pi a (y+1/y)/2}.
+- Luo-Wei, arXiv:2610.12203 [READ]: full proof of the Mueller-Ho phase diagram. Ingredients: the phase boundaries are the points
+  where the Hessian at the symmetric (self-dual) point changes sign (direct analogue of our a_h); concavity in the coupling of
+  min over shapes (an infimum of affine functions) gives a unique crossing; then 1D reductions on the fundamental domain.
+- Luo-Wei, ARMA 243 (2022), arXiv:2004.13882 [ABS]: earlier two-component results.
+- Luo-Wei, arXiv:2610.31456 [READ Thm 1.1, Sec 2-4 in part]: 3D Yukawa, BCC for kappa < kappa* ~ 1.7179, FCC above, at unit covolume.
+  Method: Ewald split into a positive primal + dual functional P(Y); separate matrix convexity of Y and Y^{-1} in each Iwasawa
+  coordinate gives a tangent bound P(Y) >= p + tr{S(Q-Y) + T(Q^{-1}-Y^{-1})} that is maximised at the 32 corners of a box;
+  Bernstein coefficients in kappa; cubic symmetry reduces the 3rd variation to a few scalars + a uniform 4th-variation bound
+  -> FIXED-radius local neighbourhood; convexity in the parameter extends one comparison to a half-line; Laplace-transform
+  monotonicity -> unique crossing.
+- Muratov-Novaga, arXiv:2610.29732 [READ pp.1-9, 11, 13-14]: BCC is the unique Coulomb (jellium) lattice minimiser. Sarnak-
+  Strombergsson H_s primal/dual positive Ewald form; Prop. 5: box lower bound with per-coordinate radii
+  kappa_i = H_ii - sum_j |H_ij| r_j / r_i (anisotropic Gershgorin); the FCC local box has half-width 2e-4; 46,414 boxes,
+  smallest margin 5.1e-12; the checker treats the split record as untrusted input.
+- Dipolar supersolids (2D droplet crystals: triangular, honeycomb, stripe): 2608.20327, 2410.15754, 2209.10450, 2308.16416
+  [listing only]. All 2D or trapped; no 3D BCT. Wigner / Yukawa OCP BCC-FCC: covered by the rigorous papers above.
+
+### (b) Verdict Q1: NOT FOUND
+No m.c.c. or BCT ground state in vortex-lattice, BEC, Wigner, Yukawa or Coulomb literature. The closest structural analogue
+(not prior art for the result) is the two-component BEC: an energy that is a SUM of two theta-type sums exchanged by an
+involution, with the involution's fixed point (square lattice) winning on an interval bounded by Hessian sign changes.
+Our m.c.c. (fixed point of L -> L*) is the 3D analogue of the square lattice there. This analogy appears not to have been noted.
+
+## Q2. Soft matter with two length scales; Bain path; Gaussian core model
+
+### (a) Known results
+- Stillinger, Gaussian core model (1976): FCC at low density, BCC at high density [not read; known through CKS].
+- Cohn-Kumar-Schurmann, "Ground states and formal duality relations in the Gaussian core model", PRE 80 (2009) 061116,
+  arXiv:0911.2169 [READ in full]: 3D GCM FCC -> BCC with coexistence window 0.99899854 < rho < 1.00100312; formal duality;
+  in d = 5, 6, 7 the ground states are anisotropic one-axis-rescaled D+_n(alpha), i.e. NON-symmetric lattices/periodic sets
+  do win in GCM in some dimensions (not in d = 3).
+- Torquato-Stillinger, PRL 100 (2008) 020602, arXiv:0710.5315 [READ]: duality theorem (energy of a lattice with potential v
+  equals energy of the dual lattice with the transformed potential); self-dual potentials; CONJECTURE (see H-3).
+- Cohn-Kumar, "Counterintuitive ground states in soft-core models", PRE 78 (2008) 061113, arXiv:0811.1236 [ABS]: counterexamples
+  in d = 5, 7.
+- Coulangeon-Schurmann, CNTP 15 (2021) 489, arXiv:1802.02072 [READ, see log]: p.2 states that in d = 3 there is a small c-interval
+  where "periodic point-configurations seem not to minimize energy at all" (GCM, single Gaussian).
+- Robles-Navarro et al. arXiv:2504.07338 [READ]; Cooper-Schwerdtfeger arXiv:2501.05746 [READ]; Burrows-Cooper-Schwerdtfeger
+  arXiv:2107.11380 [listing]; 2502.09828, 2610.22855 (Burgers-Bain hcp<->fcc) [listing]: the Bain/cuboidal path FCC-mcc-BCC-acc for
+  LJ, LJ+ATM, inverse-power; mcc named, never a minimiser. Cooper-Schwerdtfeger Thm 3.1: BCC is a critical point and local
+  minimum of Epstein zeta ALONG the Bain path (1D symmetrisation argument).
+- Luo-Wei, arXiv:2611.19696 [READ in part]: LJ FCC -> BCT L_X (X in (0.23, 0.307)) -> simple hexagonal. First proved BCT phase.
+  Methods: tetragonal-basin uniformly convex ball ||S||_F <= 0.019 with the stationary point forced by symmetry to diag(2u,-u,-u);
+  degree-12 polynomial with rational monomial bounds; Euler radial identity s^T grad F > ||S||^2/1000; Legendre support-line J
+  functional; Schur / LDL^T interval tests.
+- Betermin-Samaj-Travenec arXiv:2107.14020 [READ pp.1-3,5,7-11,13,15,17,19]: Riesz/LJ 3D numerics; no BCT/mcc minimiser.
+- Cluster crystals / GEM-n (Likos, Mladek et al.), Lang-Likos-Watzlawek-Lowen cond-mat/0007229, Prestipino et al. cond-mat/0506012,
+  Zachary-Stillinger-Torquato 0803.3974, Torquato-Zachary-Stillinger 1009.1601, two-length-scale Lifshitz-Petrich / Barkan-Diamant-
+  Lifshitz (1505.07300, 1602.05361, 1907.05805, 1912.03486, 2409.11830), Rydberg-dressed 2507.16277, Jagla [listing only]:
+  the two-length-scale literature produces quasicrystals, cluster and stripe phases, and A15/sigma-like phases, but I found no BCT
+  with c/a = 2^{1/4}. Landau-Brazovskii / Alexander-McTague (2510.17080, 2603.03933) [listing]: Landau-level BCC preference, no mcc.
+- Conway-Sloane, J. Number Theory 48 (1994) 373 [NOT READ, cited by math/0701080]: mcc is the densest and the best-covering
+  ISODUAL 3D lattice. Conway-Sloane, Adv. Math. Commun. 1 (2007) 257, math/0701080 [READ in full]: mcc is also the best isodual
+  quantiser; indecomposable isodual 3D lattices form an explicit 2-parameter family (alpha, beta) in (0,1)^2 (eq. 2), mcc at
+  alpha = beta = 2 - sqrt2; decomposable isodual lattices form a second family (eq. 3); proof by Selling parameters + resultant.
+- Berge-Martinet, J. Number Theory 32 (1989) 14 ("dual-extreme" lattices, maximise min(L) * min(L*)); Martinet JTNB 9 (1997) 169;
+  Berge JTNB 12 (2000) 281 (an irrational dual-extreme form); Berge-Martinet Enseign. Math. 41 (1995) 335 (density in families,
+  application to isodual lattices) [zbMATH records only, NOT READ].
+
+### (b) Verdict Q2: PARTIAL (lattice known, phase NOT FOUND)
+The lattice is known (Conway-Sloane mcc; Bain-path waypoint in chemistry/physics), and a BCT ground state is known for LJ at a
+different axial ratio. A ground-state m.c.c./BCT phase for a self-dual two-scale Gaussian (or any completely monotone, or any
+self-dual) potential: NOT FOUND. The new consequence H-3 (failure of the TS 2008 conjecture in d = 3 for a potential that is CM
+in r^2) also NOT FOUND in the literature I searched. "Not found" is not "new": the searches are listed in raw/PHYS_*.log.
+
+## Q3. Methods that could prove P1-P3 (ideas)
+
+Each idea: analogy -> mechanism -> why it helps against the stiff Hessian / soft Bain mode -> cheapest first test.
+
+I1. Separate-convexity tangent bound in (Y, Y^{-1}) [Luo-Wei Yukawa 2610.31456; Muratov-Novaga H_s].
+  Mechanism: T_a(Y) = sum_k e^{-pi a Y[k]} + sum_k e^{-pi a Y^{-1}[k]} is a sum of functions convex in Y and functions convex in
+  Y^{-1} (exponentials of linear forms). On a box, T_a(Y) >= T_a(Q) + <grad_Y, Y-Q> + <grad_{Y^{-1}}, Y^{-1}-Q^{-1}>, and Y^{-1}
+  is itself coordinatewise convex/concave in Iwasawa coordinates, so the bound is a minimum over 32 corners. No Taylor
+  remainder, no tail bound beyond the exponential. Why it helps: the F10 box bound loses a factor tied to the Hessian condition
+  number; a first-order convexity bound is exact at the box centre and its error is second order in the box width only through
+  the convexity GAP, which is small in the soft (Bain) direction because the soft direction is soft in both halves. Cheap test:
+  re-run the F10 a=16 root box using this bound in place of the current one, Python + mpmath interval, on the 3.372e-4 open
+  region only; success = the open volume shrinks by >10x.
+
+I2. Symmetry-forced convex basin of fixed radius [Luo-Wei LJ tetragonal basin 2611.19696; Luo-Wei Yukawa 3rd/4th variation].
+  Mechanism: use Aut(mcc) (order 16, Conway-Sloane) and the involution L -> L* to reduce the 3rd-order tensor at mcc to a few
+  scalars; bound the 4th variation uniformly on a ball; show the ball ||S|| <= r0 (r0 fixed, e.g. 1e-2 after whitening) is
+  uniformly convex, then the Euler radial identity s^T grad T > c ||s||^2 on the ball shell. Why it helps: replaces the 1e-5
+  certified region (F10) by a fixed-radius one, which is what the branch and bound needs to terminate. Soft mode: work in the
+  whitened coordinates H^{-1/2} s, so "radius" is measured in energy units, and treat the Bain direction by the 1D argument (I3).
+  Cheap test: compute exactly the cubic and quartic Taylor coefficients of T_a at mcc in the E1..E5 basis at a=12,16 and the
+  radius r0 where the quadratic dominates; check that r0 >> 1e-5.
+
+I3. One-dimensional Bain-path proof with the involution [two-component BEC: Luo-Wei-Zou 2110.08728; Cooper-Schwerdtfeger Thm 3.1].
+  Mechanism: on BCT(A, C) at fixed covolume, the involution L -> L* maps the family to itself (BCT(A,C)* = M.BCT(2/A,4/C)), so
+  T_a restricted to the family is symmetric about mcc, exactly as the BEC energy is symmetric about the square lattice. Write
+  the restricted energy as X e^{-pi a y} + Y e^{-pi a / y}-type sums and apply AM-GM / Montgomery-operator monotonicity to get
+  "T_a decreases towards mcc along the Bain path" for a >= a_h. Why it helps: the Bain mode is the soft direction; proving
+  monotonicity along it analytically removes it from the numerical search, leaving a 4-dimensional, uniformly stiff problem.
+  Cheap test: numerically check sign(d/dA T_a(BCT(A))) on A in [1/2, 1] for a in {10.7, 12, 16, 30} and the Montgomery-type
+  operator sign on the theta factors t3, t2; one afternoon in mpmath.
+
+I4. Palais symmetric criticality + the isodual 2-parameter family [Conway-Sloane math/0701080 eq. (2)].
+  Mechanism: L -> L* is an isometry of SL(3)/SO(3) (Y -> Y^{-1}, up to the Weyl element), and T_a is invariant under it. The
+  fixed set is the isodual locus, explicitly parametrised by (alpha, beta) (plus the decomposable family). The Hessian at mcc
+  splits into an invariant block (tangent to the isodual locus) and an anti-invariant block. Global strategy: (i) on the 2-D
+  isodual family, minimise T_a by Conway-Sloane style elimination (rational in theta values) or a 2D Arb grid; (ii) off the
+  locus, use T_a(L) - T_a(iso(L)) >= 0 where iso(L) is a geodesic midpoint of L and L*, using geodesic convexity of each theta
+  term along that geodesic (e^{-pi a Y[k]} is log-convex along Y = Q^{1/2} e^{tX} Q^{1/2}). Why it helps: reduces P1 to a 2D
+  problem plus a convexity statement, and the anti-invariant directions are exactly where the primal and dual halves pull in
+  opposite directions (a convexity-friendly structure). Cheap test: check numerically that for random L the midpoint M of the
+  geodesic L -> L* has T_a(M) <= T_a(L) (a=12, 16; 10^4 samples). If true, P1 reduces to isodual lattices.
+
+I5. Large-a limit: dual-extreme / isodual geometry of numbers [Berge-Martinet 1989; Conway-Sloane 1994; Martinet 1997].
+  Mechanism: as a -> infinity, T_a ~ N1 e^{-pi a lambda(L)^2} + N1* e^{-pi a lambda(L*)^2}, so the minimiser must maximise
+  min(lambda(L), lambda(L*)) (then the kissing numbers). For isodual lattices this is the densest isodual problem solved by
+  Conway-Sloane (mcc). Need: max over ALL lattices of min(lambda, lambda*) is attained at mcc. Note lambda*lambda* is the
+  Berge-Martinet invariant whose maximum in d = 3 is 3/2 at FCC/BCC (both), while mcc has lambda = lambda* = 1.207 > FCC's
+  min = 1.19. Why it helps: gives P1 for a >= a_0 with an explicit a_0 by perturbation (the soft mode becomes irrelevant at large
+  a since the problem localises at the max-min point), and gives the endpoint of P3. Cheap test: check whether max min(lambda,
+  lambda*) over 3D lattices is in the Berge-Martinet literature (I could only see zbMATH records, not texts); else prove it with
+  a Selling-parameter (Voronoi reduction) case analysis, 2 days.
+
+I6. Anisotropic Gershgorin / whitened boxes [Muratov-Novaga Prop. 5].
+  Mechanism: box radii r_i chosen per eigen-direction with kappa_i = H_ii - sum_j |H_ij| r_j / r_i > 0; long boxes along the
+  Bain direction, short along stiff ones. Why it helps: the F10 isotropic boxes are limited by the soft direction; aspect
+  ratio sqrt(lambda_max / lambda_min) buys that factor per box. Cheap test: compute the Hessian at mcc for a = 16, pick r_i ~
+  1/sqrt(lambda_i), and report the largest certified box volume vs the current one.
+
+I7. Concavity in the parameter for a_c uniqueness and the phase diagram P2 [Luo-Wei Mueller-Ho proof 2610.12203;
+  Luo-Wei Yukawa Laplace monotonicity].
+  Mechanism: a -> min_L E_a(L) is an infimum of functions of a; with the right normalisation (e.g. in the variable s = log a, or
+  after dividing by the leading exponential) each branch is convex/concave, so FCC vs mcc can cross only once; for the
+  difference E_FCC - E_mcc write it as a Laplace transform of a signed measure on squared norms and use Descartes' rule of signs
+  for exponential sums (number of sign changes of the shell-count difference bounds the number of crossings). Why it helps:
+  turns "a_c is unique and the phase diagram has these regions" into a finite check on shell data. Cheap test: compute the
+  shell-count difference sequence for FCC vs mcc and FCC vs BCC (both primal and dual shells, weighted by a^{-3/2} correctly)
+  and count sign changes.
+
+I8. Torquato-Stillinger counterexample as a free corollary (H-3) and Maxwell construction for P2.
+  Mechanism: the full ground-state problem (not just lattices) at density 1 has, by TS duality, the same structure; mcc beating
+  the FCC/BCC convex hull at a > a_c falsifies the conjecture for d = 3. Cheap test: done at Tier X (ts_conjecture_check.out);
+  next: Arb interval version + the analytic bound on the hull gain (strict convexity of 1/v). Also check against periodic
+  non-lattice competitors (two-point bases: hcp, D+_3-type) before any claim beyond "among lattices and lattice coexistence".
+
+I9. SDP / bootstrap and Cohn-Elkies style lower bound for P3 [Bertucci-Bonifacio 2606.13771 READ; Cohn-Kumar-Schurmann].
+  Mechanism: Phi_3 is a minimax over scales; a lower bound needs a certificate valid for ALL lattices: positive-definite
+  combinations of theta values at several scales (modular constraints of theta_L and theta_{L*} are linked by Poisson) solved
+  as an SDP. Why it helps: gives a non-perturbative lower bound that does not see the Hessian at all. Caveat: these bounds are
+  sharp only in d = 2, 4, 8, 24; in d = 3 they are not expected to be sharp (B-B upper bound 1.3381 vs 4/3). Cheap test: LP with
+  a handful of Gaussian test functions for a two-scale version, see how far below 6.845e-4 it lands.
+
+## Ranked top 3 (for P1 first, then P2/P3)
+
+1. I1 + I6 (separate-convexity tangent bound in Y and Y^{-1}, with whitened anisotropic boxes). Most direct: the energy is
+   literally the primal + dual convex-kernel form the 2026 Yukawa/Coulomb proofs were built for; drop-in replacement for the
+   F10 bound; testable on the existing open region within a day.
+2. I3 + I4 (Bain-path monotonicity via the involution, then Palais reduction to the 2-parameter isodual family of
+   Conway-Sloane). Removes the soft mode analytically and cuts dimension 5 -> 2 + a convexity statement; the two-component BEC
+   proofs are the template; the midpoint test is cheap and decisive.
+3. I2 (symmetry-forced fixed-radius convex basin, Luo-Wei LJ/Yukawa style) as the local end-game, with I5 for large a.
+   Converts the 1e-5 certified neighbourhood into a fixed radius uniformly in a, which is what makes the branch and bound
+   terminate.
+Side result worth stating carefully: H-3 (TS 2008 conjecture fails in d = 3), Tier X, needs Arb + non-lattice competitors.
+
+## Honesty notes
+- READ means pages queried through the alphaXiv PDF tool (page lists in the log); ABS = abstract or listing; zbMATH-only items
+  are marked. Conway-Sloane 1994 and Berge-Martinet were NOT read; their content is as cited by papers I did read.
+- The F9/F10 statements (a_c, a_h, a_s, 1e-5, 3.372e-4) are from the repository files, not re-derived here.
+- The Tier X check is my own script (physics_checks/ts_conjecture_check.py), lattice competitors only, grid hull, 90 digits.
+- Search logs: raw/PHYS_alphaxiv.log, raw/PHYS_Q1_ax.log, raw/PHYS_Q2_ax.log, raw/PHYS_Q3_zb.log, raw/PHYS_Q1_zb.log, raw/json/.
