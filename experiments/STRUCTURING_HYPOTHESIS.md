@@ -77,6 +77,11 @@ F11-E. The window of u in which BCT wins widens with a and tends to all u > 0.
 Status. [X], found after seeing the data (F12-H1 (c), post hoc): it matches the 28 phases to 0.0011 in c/a at a = 40.
 The preregistered form, without Gamma and with the opposite sign, was killed. C4 is a new conjecture, to be
 preregistered before any test.
+UPDATE 2026-12-16 (F16-C4, VERIFIED accept_with_notes): the frozen rule (Gamma unrefit) was tested on 16 NEW
+(a, u) pairs outside the original 28-phase dataset (a in [13, 90], both u > 1 and u < 1). Max relative error in
+c/a was 0.000134, far below the preregistered kill threshold of 0.01. Independently re-derived and re-solved
+with different seeds; confirmed with 0/66 overlap with the original dataset. Tier [X] only: this is a genuine
+out-of-sample pass, not a certification. C4 now stands on stronger footing but is still not proved.
 
 ### C5. Landau picture, corrected by the cone
 Statement. Duality is an exact Ising Z2 symmetry, and h = -tanh(log(u)/2) is its conjugate field (F12-H2 Lemma 1,
@@ -108,12 +113,26 @@ N(L)N(L*) <= 2 in d = 5 [B exact + C + L]; Lemma B (a local maximiser has N = N*
 neighbourhood where Lambda_5 strictly wins, tangent slice) [B+C]; Reduction R (a counterexample lies in a thin polytope
 of the D5 or A5^3 cone) [C+L]; searches find nothing above 7/5 [X].
 
+UPDATE 2026-12-16 (F16-D, VERIFIED accept_with_notes): new exact fact (Lemma E, rational arithmetic): Bavard's
+Lambda_5 saturates the A5^3-cone cap of Theorem 1 with equality (N(P) = 2/5 exactly, N(Q) = 49/10 exactly,
+raw product = 49/25 = (7/5)^2 exactly) [B exact + C + L]. A candidate universal per-cone cap N(Q) <= 49/10, which
+would have given a clean decoupled proof of U5 = 7/5, is REFUTED by an exact-enough counterexample in the D5
+cone (N(Q) = 4.920333, joint product 1.934621, still under 7/5) [X]. So only a genuinely joint (non-separable)
+bound on N(P)*N(Q) can close the gap. Four independent search methods agree nothing above 49/25 exists in the
+D5/A5^3 cones, but this stays [X]. U5 = sqrt2 unchanged; gap 7/5 <= M_5 <= sqrt2 still open.
+
 ### C7. The minimax lattice of Phi_3 is the max-min lattice
 Statement. The lattice that realises Phi_3 (inf over L of the sup over scales of the relative loss) is mcc, the same
 lattice as in C1. In other words, the minimax over all scales is decided by the large scales.
 Status. Tier X: the frustopt minimiser is mcc, with Phi_3 ~ 6.845e-4. Certified so far: Phi_3 > 3e-4 (F8-A2, [B]).
 Strategy: a certified upper bound is a single evaluation at mcc; the lower bound needs the C3 machinery applied to
 the minimax functional.
+UPDATE 2026-12-16 (F16-P, not conclusive): a sound shortcut (reuse the proved local box around mcc, F8-A2,
+F_S >= 6.84e-4, complete, 0 failed) was added to the certifier and smoke-tested, then launched as a real global
+run targeting t = 6.84e-4. Left running (checkpointed, single core): after 38 min it had closed 99.42% of the
+root volume but had not yet reached boxes small enough for the shortcut to fire. No change to the certified
+bound (still Phi_3 > 3e-4). To resume: experiments/F16_followup/P/RESULT.md section on reproduction; or switch
+to the Rust-interval route the PREREG originally suggested, which may be faster.
 
 ### C8. Torquato-Stillinger picture in d = 3, at the lattice level
 Statement. For the completely monotone f_16 at density one, mcc has a lower energy than FCC, BCC and every FCC/BCC
