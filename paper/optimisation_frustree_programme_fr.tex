@@ -26,46 +26,40 @@
 \newcommand{\tier}[1]{\textsf{[#1]}}
 
 \title{\textbf{Optimalité frustrée}\\[0.3em]
-\large Un programme de recherche neuro-symbolique : frustration à double échelle, zéros certifiés\\
-de la fonction zêta de Leech, étapes vérifiées par le noyau vers l'unicité périodique,\\
+\large Un programme de recherche neuro-symbolique : frustration à double échelle, zéros de la\\
+fonction zêta de Leech certifiés et vérifiés par le noyau, une lecture physique\\
 et un solveur Rust}
 \author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.7, 16 décembre 2026 --- non relu par des pairs}
+\date{Version 3.8, 16 décembre 2026 --- non relu par des pairs}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Une configuration peut être optimale en un sens et obstruée en un autre. Nous
-rendons cela précis au moyen de deux indices. La \emph{frustration d'échelle} $\Phi$ d'une
-famille d'objectifs $(E_\alpha)_{\alpha>0}$ est la plus petite perte relative dans le pire
-cas, $\inf_x\sup_\alpha\log(E_\alpha(x)/\inf E_\alpha)$ ; elle s'annule exactement lorsqu'il
-existe un optimum universel. La \emph{frustration arithmétique} $\varphi(L)$ d'un réseau
-mesure à quel point les zéros de sa fonction zêta d'Epstein pénètrent dans le demi-plan de
-convergence absolue. L'\emph{optimalité frustrée}, c'est $\Phi=0$ avec $\varphi>0$, et le
-réseau de Leech en est l'exemple. Cet article (i) développe un cadre purement mathématique
-\emph{à double échelle}, construit uniquement sur l'involution qui échange une échelle
-$\alpha$ et $1/\alpha$. Il démontre un lemme de réflexion, un principe minimax autodual et un
-théorème d'obstruction : un optimum parmi les réseaux pour la gaussienne à toute échelle doit
-être un réseau le plus dense dont le dual est lui aussi le plus dense. Par conséquent,
-l'indice de frustration gaussien parmi les réseaux est strictement positif en dimensions
-$3,5,6,7$. (ii) Il introduit \texttt{frustopt}, un solveur Rust sans dépendance, proposé comme
-premier module d'optimisation de la lignée Numerica issue de \texttt{rusty-SUNDIALS}. Ses cas
-d'usage retrouvent des réponses exactes, trouvent $\Phi_2\approx0$ au réseau hexagonal et
-$\Phi_4\approx0$ en $D_4$, et trouvent $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ sur une
-grille d'échelles raffinée. Numériquement, en dimension trois, le compromis minimax entre FCC
-et BCC est le réseau « mean-centred cuboidal », que Conway et Sloane décrivent comme le
-réseau isodual le plus dense. (iii) Il consigne $51$ zéros de la fonction zêta de Leech
-certifiés par arithmétique d'intervalles (boules) ainsi qu'un demi-plan sans zéro certifié,
-qui donnent $0.686<\varphi(\Lambda_{24})<1.412$. L'existence d'une infinité de tels zéros est un théorème de Nakamura et Pa\'nkowski \cite{NP16}, et Proskurin \cite{Pro12} a calculé $3{,}2\times10^{6}$ zéros (parties réelles entre $11{,}13$ et $12{,}85$, donc seulement certains au-delà de $12$) sans certificat ; nous ajoutons des certificats. (iv) Il présente une formalisation en
-Lean~4, vérifiée par le noyau, de la voie par séparation minimale vers l'unicité périodique du
-réseau hexagonal, les données restantes étant conservées comme hypothèses explicites. (v) Des tours préenregistrés, chacun contrôlé par un vérificateur indépendant, ajoutent : une preuve que la fonction zêta d'Epstein de tout réseau pair unimodulaire de rang au moins $24$ a des zéros au-delà de l'abscisse (pour le rang $24$ ce n'est pas nouveau : c'est un théorème de \cite{NP16} pour le réseau de Leech, et leur argument s'applique à tout réseau de Niemeier, selon notre vérification) ; $\varphi(\Lambda_{24})=0{,}926341700473371443327716103128\ldots$ (encadrement certifié de largeur $4\times10^{-31}$, calculé par une méthode connue \cite{BG11}) ; des valeurs certifiées de $\varphi$ pour tous les réseaux de Niemeier, le réseau de Leech étant l'unique maximiseur dans son genre ; et un potentiel à deux échelles complètement monotone dont l'état fondamental réticulaire, au-delà d'une échelle certifiée $a_c=10{,}7445\ldots$, n'est ni FCC ni BCC ; et une borne inférieure certifiée $\Phi_3>3\times10^{-4}$ (assistée par ordinateur). Tout au
-long de l'article, les modèles de langage proposent et seuls des vérificateurs symboliques
-décident, et chaque affirmation porte un statut explicite. Les sorties du solveur sont en
-virgule flottante ; l'article n'est pas relu par des pairs, et la nouveauté de ses résultats
-n'est pas confirmée.
+\noindent Une configuration peut être optimale en un sens et obstruée en un autre. Nous mesurons cela par
+deux indices. La \emph{frustration d'échelle} $\Phi$ d'une famille d'énergies est la plus petite
+perte relative dans le pire cas, toutes échelles confondues ; un optimum universel l'annule. La
+\emph{frustration arithmétique} $\varphi(L)$ d'un réseau est la profondeur à laquelle les zéros de sa
+fonction zêta d'Epstein pénètrent dans le demi-plan de convergence absolue. L'\emph{optimalité
+frustrée}, c'est $\Phi=0$ avec $\varphi>0$ ; le réseau de Leech en est l'exemple.
+Du côté des échelles, $\Phi>0$ parmi les réseaux en dimensions $3,5,6,7$ (avec
+$\Phi_3>3\cdot10^{-4}$ certifié), et un potentiel à deux échelles complètement monotone a, au-delà
+d'une échelle certifiée, un état fondamental réticulaire qui n'est ni FCC ni BCC.
+Du côté arithmétique, l'existence d'une infinité de zéros de Leech avec $\Re s>12$ est un
+théorème de Nakamura et Pa\'nkowski \cite{NP16}, et Proskurin \cite{Pro12} a calculé des millions
+de zéros sans certificat. Nous ajoutons des certificats : $51$ zéros et
+$\varphi(\Lambda_{24})=0{,}92634170\ldots$, par une méthode connue \cite{BG11}. Le noyau de Lean~4 vérifie
+désormais un demi-plan sans zéro, un zéro explicite, l'existence d'une infinité de zéros et le fait que
+les coefficients comptent les vecteurs de Leech (relecture humaine en attente).
+Cette version ajoute une lecture physique, au moyen d'un dictionnaire connu pour la fonction zêta de
+Riemann et pour les séries de Dirichlet générales \cite{Mack10,FS15} : chaque zéro est un instant où un état
+thermique d'un système jouet d'énergies $\log n$ devient exactement orthogonal à son état initial, et $\varphi$
+mesure jusqu'où, depuis la température limite, cela peut se produire. Le spectre est fabriqué pour l'occasion ; aucun
+matériau n'est revendiqué. Nous terminons par des usages possibles et des pistes classées. Les modèles de langage
+proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
+pairs, et la nouveauté n'est pas confirmée.
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -103,7 +97,8 @@ $\Phi$, et précise la définition : l'optimalité frustrée signifie $\Phi=0$ e
 thèse du programme est que ces deux faces, énergie et arithmétique, doivent être étudiées
 ensemble, avec des énoncés vérifiés par machine partout où c'est possible, et que l'écart entre
 elles est mesurable : pour $A_2$ et $E_8$ l'indice est $\le0$, pour $\Lambda_{24}$ il est
-strictement positif et nous pouvons l'encadrer.
+strictement positif et nous pouvons l'encadrer. La section~\ref{sec:phys} traduit l'indice arithmétique dans le
+langage d'un système quantique jouet ; les sections~\ref{sec:uses} et~\ref{sec:further} donnent des usages possibles et des pistes classées.
 
 \section{Statut de chaque affirmation}\label{sec:status}
 
@@ -112,6 +107,7 @@ Niveaux : \tier{A} énoncé vérifié par le noyau de Lean~4 avec les trois axio
 de l'énoncé formel ; \tier{B} calcul certifié (arithmétique d'intervalles), pas encore
 réexécuté par une partie indépendante ; \tier{L} cité de la littérature, non redémontré ;
 \tier{C} argument humain, heuristique ou conjecture ; \tier{X} expérience en virgule flottante.
+\tier{A proposé} signifie que le noyau et un second agent ont accepté la preuve, et qu'aucun humain n'a encore accepté ce niveau.
 Aucun niveau n'a été attribué par un modèle de langage seul à un résultat qui n'avait pas passé
 le vérificateur correspondant ; l'attribution elle-même attend encore une relecture humaine.
 
@@ -121,21 +117,27 @@ le vérificateur correspondant ; l'attribution elle-même attend encore une rele
 Résultat & Niveau & Dépend de \\ \midrule
 Th.~\ref{thm:zeros} : 51 zéros de $\zeta_{\Lambda_{24}}$, $\Re s>12$ & B & Arb, borne de Deligne \\
 Th.~\ref{thm:dom} : aucun zéro avec $\Re s\ge 13.412$ & B & Arb, borne de Deligne \\
-Cor.~\ref{cor:bracket} : $0.686<\varphi(\Lambda_{24})<1.412$ & B & les deux théorèmes ci-dessus \\
+Th.~\ref{thm:leechlean} : aucun zéro pour $\Re s\ge13{,}412$, un zéro, une infinité & A proposé & fidélité des énoncés \\
+Th.~\ref{thm:leechlean}(7) : $a(m)$ compte les vecteurs de Leech & A proposé & définition dans TauCeti \\
+Cor.~\ref{cor:bracket} : $0.686<\varphi(\Lambda_{24})<1.412$ & B & th.~\ref{thm:zeros}, \ref{thm:dom} \\
+$\varphi(\Lambda_{24})=0{,}92634170\ldots$ (section~\ref{sec:f8}, A3) & B/C & Arb, Deligne, lemmes à la main \\
 Prop.~\ref{prop:euler} : $\varphi(A_2),\varphi(E_8)\le0$ & élémentaire & produits eulériens \\
 Position de Leech dans la loi des réseaux aléatoires & X & \cite{SS13}, simulation \\
 Estimation sur le tore de Kronecker $\sigma_K\in(12.9,13.0)$ & X/C & optimiseur local, ne démontre rien \\
 D5, D6 (zéros des énergies de $A_2$, $E_8$) & A, conditionnel & RH, GRH comme hypothèses \\
-Th.~\ref{thm:lean} : chaîne d'unicité périodique & A, conditionnel & trois hypothèses explicites \\
+Th.~\ref{thm:lean} : chaîne d'unicité périodique & A, conditionnel & deux hypothèses explicites \\
 Lemme~\ref{lem:reflection}, Prop.~\ref{prop:selfdual}, \ref{prop:toy}, Lemme~\ref{lem:attain} & C & preuves dans cet article \\
 Th.~\ref{thm:obstruction}, Cor.~\ref{cor:dims} : $\Phi_d>0$ pour $d=3,5,6,7$ & C & réseaux les plus denses \tier{L} \\
 $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ au réseau m.c.c.\ ; $\Phi_4\approx0$ en $D_4$ & X & \texttt{frustopt} \\
 $\Phi_3>3\cdot10^{-4}$ (section~\ref{sec:f8}, A2) & B & lemmes de domaine \tier{L} \\
-Conjecture de frustration~\ref{conj:hecke} & C & --- \\ \bottomrule
+Conjecture~\ref{conj:hecke}, réglée à la section~\ref{sec:f8}, A1 & C & preuve à la main, outils classiques \\
+Prop.~\ref{prop:dict} : dictionnaire physique & C & preuve ici ; système jouet \\ \bottomrule
 \end{tabularx}
 \end{center}
 
 \section{Le versant arithmétique : zéros de la fonction zêta de Leech}\label{sec:zeros}
+
+\subsection{Zéros certifiés et demi-plan sans zéro}
 
 Écrivons $Z(s)=2^{s}\zeta_{\Lambda_{24}}(s)=\sum_{n\ge2}a(n)n^{-s}$ avec
 $a(n)=\tfrac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr)\ge0$, de sorte que
@@ -187,6 +189,7 @@ Leech est à nous, dans la limite de nos recherches.
 \begin{corollary}[\tier{B}]\label{cor:bracket}
 $0.686<\varphi(\Lambda_{24})<1.412$.
 \end{corollary}
+\noindent Le point~A3 de la section~\ref{sec:f8} précise : $\varphi(\Lambda_{24})=0{,}92634170\ldots$ \tier{B/C}.
 
 \begin{proposition}\label{prop:euler}
 $\zeta_{A_2}$ n'a aucun zéro dans $\Re s>1$ et $\zeta_{E_8}$ aucun dans $\Re s>4$ ; par
@@ -210,14 +213,85 @@ e^{i\sum_p v_p(n)\theta_p}$ sur un tore. Un optimiseur local (400 termes, 78 nom
 200 points de départ par $\sigma$) fait descendre la somme tronquée sous $10^{-14}$ aux quatre
 valeurs testées $\sigma\in[12.696,12.9]$ et ne parvient pas à la faire descendre sous le reste
 (calculé avec mpmath) aux cinq valeurs testées $\sigma\in[13.0,13.4]$. Cela suggère
-$\sup\Re\rho\in(12.9,13.0)$ ; un optimiseur local qui échoue ne démontre rien, et
-l'encadrement certifié reste inchangé.
+$\sup\Re\rho\in(12.9,13.0)$ ; un optimiseur local qui échoue ne démontre rien. La valeur certifiée
+$12{,}92634170\ldots$ du point~A3 de la section~\ref{sec:f8}, obtenue ensuite par une autre méthode, est dans cet intervalle et remplace
+cette estimation.
 
 \begin{conjecture}[\tier{C}]\label{conj:hecke}
 Parmi les réseaux pairs unimodulaires, $\varphi(L)\le0$ si et seulement si la série thêta de
 $L$ est une forme propre de Hecke.
 \end{conjecture}
-\noindent Le sens « si » est élémentaire. Premier test : les $24$ réseaux de Niemeier.
+\noindent Le sens « si » est élémentaire. Le point~A1 de la section~\ref{sec:f8} en donne désormais une preuve à la main \tier{C} ; nous
+gardons la formulation d'origine parce que cette preuve n'est pas relue par des pairs.
+
+\subsection{Ce que le noyau de Lean vérifie désormais}\label{sec:leechlean}
+
+Les énoncés ci-dessus reposent sur Arb. Une partie d'entre eux est maintenant aussi démontrée en Lean~4. L'objet
+formel est la série de Dirichlet $\sum a(n)n^{-s}$, où $a(n)$ est \emph{défini} (\texttt{leechCoeff}) par la formule en
+sommes de diviseurs
+\begin{equation}\label{eq:sigmaformula}
+a(n)=\tfrac{260}{3}\bigl(\sigma_{11}(n)-\sigma_5(n)\bigr)+21840\sum_{0<k<n}\sigma_5(k)\,\sigma_5(n-k),
+\end{equation}
+d'où $a(n)\ge0$ est immédiat ; $\tau(n)$ est le $n$-ième coefficient de la forme discriminant $\Delta$ de Mathlib.
+
+\begin{theorem}[\tier{A proposé}, en attente de relecture humaine]\label{thm:leechlean}
+Les énoncés suivants sont vérifiés par le noyau de Lean~4, avec les trois axiomes standard seulement. Chaque
+énoncé sur un zéro comprend la convergence absolue de la série en ce zéro.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{(Coefficients.)} $691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$ pour $n\ge1$
+(\nolinkurl{leechCoeff_eq_sigma_sub_tau}).
+\item \emph{(Forme zêta.)} $Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr)$ pour
+$\Re s>12$ (\nolinkurl{leech_LSeries_eq_zeta_sub_tau}).
+\item \emph{(Borne de Hecke explicite.)} $\abs{\tau(n)}\le\tfrac65n^6$ pour $n\ge1$ (\nolinkurl{norm_tau_le}).
+\item \emph{(Demi-plan sans zéro.)} $Z(s)\ne0$ pour $\Re s\ge13{,}412$
+(\nolinkurl{leech_LSeries_ne_zero_of_3353_div_250_le_re}).
+\item \emph{(Un zéro.)} $Z$ a un zéro avec $12{,}384<\Re s<12{,}385$ et $23{,}3299<\Im s<23{,}3300$
+(\nolinkurl{leech_LSeries_has_zero_beyond_abscissa}).
+\item \emph{(Une infinité de zéros.)} Pour tout $\delta>0$ et tout $T$, $Z$ a un zéro avec $\Im s>T$ et
+$12{,}384-\delta<\Re s<12{,}385+\delta$ (\nolinkurl{leech_LSeries_zeros_near_M3_unbounded}) ; les zéros
+avec $12{,}383<\Re s<12{,}386$ forment un ensemble infini (\nolinkurl{leech_LSeries_zeros_infinite}).
+\item \emph{(Sens de $a(n)$ ; second paquet Lean.)} Pour $m\ge1$, $a(m)$ est le nombre de vecteurs de
+norme carrée $2m$ du réseau de Leech tel que le définit la bibliothèque TauCeti \cite{TauCeti}
+(\nolinkurl{leechCoeff_eq_representationNumber}) ; le point~5 vaut pour la série de ces décomptes
+(\nolinkurl{leechLattice_LSeries_has_zero_beyond_abscissa}).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Ce qui est nouveau et ce qui ne l'est pas.} Les mathématiques sont connues. En particulier, le point~6 est un
+théorème de Nakamura et Pa\'nkowski \cite{NP16} ; ce que nous ajoutons est une preuve formelle. Nous n'avons pas cherché de
+formalisation antérieure, et ne revendiquons donc aucune priorité sur ce plan non plus.
+
+\paragraph{Idées des preuves.} \emph{Point~1 :} $E_{12}-E_6^2$ est une forme parabolique de poids $12$, donc un multiple de
+$\Delta$ ; on compare les coefficients. \emph{Point~3 :} on borne $y^6\abs{\Delta}$ sur le domaine fondamental par la formule
+du produit, on étend la borne par invariance, puis on intègre à la hauteur $1/n$. Cela remplace la borne de Deligne, absente
+de Mathlib. \emph{Point~4 :} comme $a(n)\ge0$, il suffit que $Z(\sigma_0)<2\,a(2)2^{-\sigma_0}$ au seul point réel
+$\sigma_0=13{,}412$. La valeur de $Z$ vient du point~2, avec une formule d'Euler--Maclaurin explicite pour
+$\zeta$ et $30$ termes de $L(\Delta,\cdot)$ ; l'arithmétique de boules rationnelle est évaluée par le noyau
+(\texttt{decide +kernel}, et non \texttt{native\_decide}). \emph{Point~5 :} la même arithmétique encadre $Z$ en deux
+points voisins. Une valeur minuscule, une pente de module proche de $20$ et une borne sur $Z''$ imposent un zéro à moins de
+$2\cdot10^{-6}$ du centre, par un critère de module minimal. \emph{Le point~6} n'utilise aucun calcul numérique : par le
+principe des tiroirs, les nombres $n^{-i\tau}$, $n\le N$, sont simultanément proches de $1$ pour des $\tau$ arbitrairement
+grands, donc $Z(s+i\tau)$ est uniformément proche de $Z(s)$ (presque-périodicité de Bohr), et le zéro isolé du point~5 est
+transporté à la hauteur $\tau$. \emph{Le point~7} relie le point~1 au théorème de TauCeti sur la série thêta de son réseau de Leech.
+
+\paragraph{Ce qu'il faut croire.} Le noyau de Lean et les trois axiomes ; Mathlib ; et la lecture des énoncés, que le noyau ne
+vérifie pas. Un second agent a recompilé nos fichiers depuis une copie neuve, relu les énoncés, refait les calculs numériques
+avec son propre code et vérifié que des variantes faussées sont rejetées. Les modules compilés ont été rejoués avec
+\texttt{leanchecker}, qui utilise le même noyau. Le point~7 demande en plus que la \emph{définition} de TauCeti (code de Golay,
+construction~B, un vecteur de recollement) soit bien le réseau de Leech. TauCeti est une bibliothèque tierce écrite par une IA, sur une seconde
+version de Lean ($4.36.0$ au lieu de $4.34.0$-rc2). À partir de cette définition, le vérificateur a retrouvé par le calcul un réseau pair de
+déterminant $1$, sans vecteur de norme carrée $2$ et avec $196560$ vecteurs de norme carrée $4$, ce qui caractérise le réseau
+de Leech \cite{SPLAG}, et il a ramené la question à une vingtaine de lignes à relire par un humain.
+
+\paragraph{Limites.} Aucun humain n'a encore accepté ces résultats. Lean ne démontre pas que le zéro du point~5 est unique dans
+sa boîte (Arb le fait), ne compte pas les zéros jusqu'à une hauteur donnée et ne fournit pas de hauteur utilisable pour le point~6 : le
+principe des tiroirs en produit d'astronomiques. Les $50$ autres zéros du théorème~\ref{thm:zeros} et l'encadrement du point~A3
+de la section~\ref{sec:f8} restent de niveau \tier{B} ou \tier{B/C}. Les points~4 et~6 sont énoncés pour $a(n)$ défini par
+\eqref{eq:sigmaformula} ; leur reformulation pour les décomptes du réseau, et le facteur trivial $2^{-s}$ entre $Z$ et
+$\zeta_{\Lambda_{24}}$, ne sont pas formalisés. D'anciens énoncés cibles du dépôt contiennent encore
+\texttt{sorry} ; leur raccord à ces théorèmes est une décision humaine en attente. Les fichiers Leech sont compilés un par un et ne
+sont pas couverts par le \texttt{lake build} par défaut, et le second paquet n'a jamais été construit à partir d'un
+téléchargement neuf de ses dépendances.
 
 \section{Frustration à double échelle : un cadre purement mathématique}\label{sec:dual}
 
@@ -445,7 +519,7 @@ supprimer la périodicité.
 \node[box, right=of bridge] (sep) {rigidité de la\\séparation (4)};
 \node[box, right=of sep] (uniq) {$C\cong A$\\(5)};
 \node[hyp, below=22mm of sep, xshift=16mm] (pack) {\texttt{h\_pack} : l'empilement périodique\\le plus dense est unique \tier{L}};
-\node[hyp, below=of bridge, xshift=8mm] (def) {identité de déficit (Poisson)\\stricte inégalité sur\\la première couche \tier{L}};
+\node[hyp, below=of bridge, xshift=14mm] (def) {stricte inégalité sur la première couche \tier{L}\\(identité de déficit : démontrée pour $f_\alpha$)};
 \node[box, below=of lap, xshift=-6mm] (dens) {densité un,\\finitude locale (1)};
 \draw[->] (lap) -- (bridge); \draw[->] (bridge) -- (sep); \draw[->] (sep) -- (uniq);
 \draw[->] (pack.north -| uniq.south) -- (uniq.south); \draw[->] (def) -- (sep); \draw[->] (dens) -- (bridge);
@@ -455,14 +529,13 @@ supprimer la périodicité.
 \end{center}
 
 \paragraph{Ce qui n'est \emph{pas} démontré.} Le théorème d'unicité n'est pas inconditionnel en
-Lean. Les données qui restent des hypothèses sont : la formule sommatoire de Poisson décalée
-pour un réseau de rang deux qui sous-tend l'identité de déficit, ainsi que le signe de son
-terme de Fourier ($T\ge0$, laissé libre dans l'énoncé formel) et la sommabilité de ses termes (levées pour $f_\alpha$ par F15-L, fusionnée le 16 décembre 2026 (demande de fusion 7), voir section~\ref{sec:f8})
-(Mathlib ne dispose de la formule de Poisson qu'en dimension un ; notre recherche n'en a trouvé
-aucune pour des réseaux généraux), la stricte inégalité sur la première couche, que la source
+Lean. Deux données restent des hypothèses. La première est la stricte inégalité sur la première couche, que la source
 déduit d'estimations numériques de la prépublication d'OpenAI et qui n'a pas d'équivalent
-formel en amont (établi par recherche textuelle, non par une preuve d'absence), et le théorème
-d'empilement plan. La fidélité de nos énoncés formels à la littérature doit être confirmée par un lecteur
+formel en amont (établi par recherche textuelle, non par une preuve d'absence). La seconde est le théorème
+d'empilement plan. Une troisième, la formule de Poisson décalée qui sous-tend l'identité de déficit, avec le signe de son terme de
+Fourier ($T\ge0$) et la sommabilité de ses termes, a été levée pour la fonction auxiliaire $f_\alpha$ (F15-L, fusionné le
+16 décembre 2026, demande de fusion 7 ; voir la section~\ref{sec:f8}, A4). Pour une fonction de Schwartz quelconque sur un réseau
+de rang deux, elle manque encore : Mathlib n'a la formule de Poisson qu'en dimension un. La fidélité de nos énoncés formels à la littérature doit être confirmée par un lecteur
 humain.
 
 \paragraph{Corollaires conditionnels D5, D6 \tier{A}.} En prenant RH et GRH comme
@@ -619,7 +692,8 @@ $Z_{\mathrm{BCC}}(s)$ & $-2.888462$ & $-4.920602$ & $-21.629783$ & $15.971880$ &
 \end{center}
 Aux points échantillonnés, BCC est plus bas pour $s<3/4$ et FCC pour $s>3/4$ ; les deux
 coïncident au point fixe $s=d/4$ (remarque~\ref{rem:mellin}). C'est l'image zêta de la
-frustration d'échelle.
+frustration d'échelle. Deux prépublications de 2026 énoncent les théorèmes correspondants parmi les réseaux : Qiu, Cheng, Hao et Liu
+\cite{QCHL26} pour $0<s<\tfrac32$ (assisté par ordinateur), Luo et Wei \cite{LW26} pour $s>\tfrac32$. Notre tableau n'en est qu'un contrôle numérique.
 
 \section{La méthode neuro-symbolique}\label{sec:method}
 
@@ -678,7 +752,7 @@ Quatre axes ont été préenregistrés (commit 85482d5) et exécutés par des pr
 \begin{itemize}
 \item \textbf{A1, Hecke pour les réseaux unimodulaires pairs} [niveau C, outils classiques cités]. Pour un réseau unimodulaire pair de rang $2k$, $k\equiv 0 \pmod 4$ : $\varphi(L)\le 0$ ssi $\theta_L$ est une forme propre de Hecke ssi $2k\in\{8,16\}$ ; pour $2k\ge 24$, $Z_L$ a une infinité de zéros avec $\operatorname{Re}s>k$. La preuve combine l'argument d'intégralité des nombres de Bernoulli ($-2k/B_k\notin\mathbb Z$ pour $k\ge 12$) et un argument tore de Bohr/Rouch\'e pour Eisenstein plus forme parabolique. Elle applique la méthode du tore de Bohr de Davenport--Heilbronn (formes binaires, 1936 ; Fujii 1996 pour certaines formes quaternaires) ; Steuding (2007) donne la décomposition Eisenstein plus forme parabolique de la zêta de Leech. Pour le rang $24$, les zéros ne sont pas nouveaux : pour le réseau de Leech, leur existence est un théorème de Nakamura et Pa\'nkowski \cite[cor.~1.6]{NP16} ; leur corollaire~1.6 s'applique à tout réseau de Niemeier ($\theta_L=E_{12}+(24h-\tfrac{65520}{691})\Delta$, coefficient parabolique non nul, même $\kappa=1$), bien qu'aucune source lue ne l'énonce pour les réseaux de Niemeier autres que Leech, et le théorème~2 de Pa\'nkowski et Righetti \cite{PR23} s'applique aussi (notre vérification, non publiée). Pour le rang $\ge 32$, nous n'avons trouvé, dans les sources lues, aucun théorème qui couvre le cas, ni de critère par statut de forme propre de Hecke ; plusieurs sources (Cassels, Bombieri--M\"uller, Righetti, Fujii) n'ont pas été lues en entier. Nous ne revendiquons ni priorité ni technique nouvelle ; plusieurs numéros de théorèmes ne sont pas vérifiés. Contrôles : les 24 réseaux de Niemeier ont $c\ne0$ ; $E_8$ a $c=0$.
 \item \textbf{A3, $\sigma^*$ de Leech} [niveau B/C]. \[\sigma^*\in[12{,}926341700473371443327716103128\,;\ 12{,}926341700473371443327716103129]\] (bornes certifiées $\ldots103128143$ et $\ldots103128569$ ; largeur $4{,}3\times10^{-31}$, contre $0{,}7256$). La borne basse a été poussée après qu'un vérificateur a vu que le premier calcul s'arrêtait tôt à cause d'une liste trop grossière de rayons de boîtes ; un vérificateur indépendant a relancé la borne basse et les contrôles (sorties identiques à l'octet près) et recoupé les signes avec une implémentation mpmath séparée ; seul le calcul d'exclusion de 815\,s a été vérifié par lecture, sans relance. La limite est désormais l'enclosure du reste à $N=300000$ termes. L'atteinte du sup reste indécidée. La méthode (réduction au quotient des deux fonctions $L$ et équation extrémale sur le tore de Bohr) est celle de Bombieri et Ghosh \cite[th.~7]{BG11} ; le point extrémal $z_2=-1$, $z_p=+1$ est celui d'Arias de Reyna et van de Lune \cite{AdRvdL12}, et Mantovanelli \cite{Man26} calcule un bord droit exact pour une autre fonction par la même voie. La plus grande partie réelle observée par Proskurin, $12{,}85$ pour $\Im s\le1{,}8\times10^{6}$ \cite{Pro12}, est compatible. Seul l'encadrement certifié est à nous, dans la limite de nos recherches.
-\item \textbf{A4, Poisson de rang 2 en Lean} [Lean, axiomes standard seulement]. Échelons R1--R2 atteints, plus un échelon R3m par mélanges gaussiens (recompilé indépendamment, sans \texttt{sorry}) : sommation de Poisson décalée sur tout translaté d'un réseau de rang 2 pour toute superposition linéaire continue de gaussiennes complexes, avec un contrôle hors forme identité. Le minorant de Schwartz de \texttt{DeficitIdentity} est de ce type, ce qui évite le développement complet par transformées partielles. Un troisième tour a ajouté l'algèbre des réseaux (déterminant de Gram égal au carré du covolume, réseau dual, coordonnées $\mathbb Z^2$), l'algèbre des translatés et un théorème conditionnel \texttt{deficit\_identity\_of\_poisson} : \texttt{DeficitIdentity} découle de la formule de Poisson translatée pour le vrai minorant $f_\alpha$. Les six fichiers ont été recompilés indépendamment (aucune erreur, aucun \texttt{sorry}, axiomes standard seulement). R4 \emph{n'est toujours pas} déchargé : cette hypothèse demeure, et il faut pour la lever la formule de Poisson sur le réseau dual pour la moitié « sortie » du minorant, le cas $\alpha<1$ et les clauses de sommabilité. \emph{Mise à jour (F15-L).} La formule de Poisson décalée est maintenant démontrée en Lean pour le vrai minorant $f_\alpha$, pour tout $\alpha>0$ et sur tout réseau de rang 2. Cela lève trois hypothèses (\texttt{DeficitIdentity}, $T\ge0$ et la sommabilité) [Lean, axiomes standard seulement ; la chaîne Triangular a été reconstruite indépendamment depuis un clone neuf, mais les oleans amont openai/math et Mathlib ne l'ont pas été]. La preuve a été fusionnée dans le dépôt Lean le 16 décembre 2026 (demande de fusion 7). La stricte première couche et le théorème d'empilement restent des hypothèses citées.
+\item \textbf{A4, Poisson de rang 2 en Lean} [Lean, axiomes standard seulement]. Échelons R1--R2 atteints, plus un échelon R3m par mélanges gaussiens (recompilé indépendamment, sans \texttt{sorry}) : sommation de Poisson décalée sur tout translaté d'un réseau de rang 2 pour toute superposition linéaire continue de gaussiennes complexes, avec un contrôle hors forme identité. Le minorant de Schwartz de \texttt{DeficitIdentity} est de ce type, ce qui évite le développement complet par transformées partielles. Un troisième tour a ramené \texttt{DeficitIdentity} à la formule de Poisson décalée pour le vrai minorant $f_\alpha$ (\texttt{deficit\_identity\_of\_poisson}). F15-L a ensuite démontré cette formule pour tout $\alpha>0$ et sur tout réseau de rang 2. Cela lève trois hypothèses du théorème d'unicité (\texttt{DeficitIdentity}, $T\ge0$ et la sommabilité) [Lean, axiomes standard seulement ; la chaîne Triangular a été reconstruite indépendamment depuis un clone neuf, mais les oleans amont openai/math et Mathlib ne l'ont pas été]. La preuve a été fusionnée dans le dépôt Lean le 16 décembre 2026 (demande de fusion 7). La stricte première couche et le théorème d'empilement restent des hypothèses citées.
 \item \textbf{A2, borne inférieure certifiée de $\Phi_3$} [niveau B, assisté par ordinateur ; lemmes de domaine niveau L] : \emph{atteinte}. Pour tout réseau $L$ de dimension trois et de covolume un, $\max\bigl(\log\theta_L(\beta),\log\theta_{L^*}(\beta)\bigr)-\log\theta_{\mathrm{FCC}}(\beta)>3\times10^{-4}$ en $\beta=1{,}327152$ ; comme $m_\beta\le\theta_{\mathrm{FCC}}(\beta)$ et $\theta_L(1/\beta)=\beta^{3/2}\theta_{L^*}(\beta)$, on obtient $\Phi_3>3\times10^{-4}$, pour toute fenêtre d'échelles contenant $\beta$ et $1/\beta$. La preuve est un séparation-évaluation en arithmétique d'intervalles Arb sur un domaine réduit au sens de Minkowski (premier minimum petit exclu analytiquement), avec une borne de Taylor d'ordre deux et une hessienne minorée au sens de Loewner. Le recouvrement est complet : $1\,950\,815$ boîtes, $546\,059$ fermées, $429\,349$ hors du domaine réduit, aucune restée ouverte, au seuil rationnel exact $3/10^4$ ; l'empreinte SHA-256 du script est enregistrée dans la sortie. Deux vérificateurs indépendants (mathématiques et domaine ; code et recalcul indépendant sur $600$ boîtes et $5\,800$ points adverses) n'ont pas pu la réfuter ; leurs remarques ont été corrigées et le calcul refait. Les lemmes de réduction (réduction de Minkowski en dimension trois, second théorème de Minkowski) sont cités, non vérifiés par machine. L'écart avec la valeur de niveau X $6{,}845\times10^{-4}$ au réseau m.c.c.\ demeure : la borne ne dit rien du lieu où $\Phi_3$ est atteint.
 \end{itemize}
 
@@ -706,87 +780,246 @@ Cette section porte sur la gaussienne à deux échelles autoduale $f_a(r^2)=e^{-
 \end{itemize}
 Ces résultats suggèrent une hypothèse structurante. Quand $a$ grandit, $-(\pi a)^{-1}\log$ de la partie $\theta_L(a)+\theta_{L^*}(a)-2$ de l'énergie qui dépend du réseau tend vers $\min(N(L),N(L^*))$ : la physique se réduit à un problème de géométrie à deux objectifs, écarter à la fois les plus proches voisins du réseau et ceux de son dual. FCC maximise le premier objectif, BCC le second, et le réseau m.c.c.\ est le compromis équilibré. La famille tétragonale est le front de Pareto des deux objectifs (F13-T3) [niveau B+C ; théorème de Gauss selon lequel FCC maximise $N$, niveau L]. Tout réseau de covolume un est soit sur l'arc des réseaux tétragonaux centrés allant de BCC à FCC, soit strictement dominé par un réseau de cet arc, et les réseaux de l'arc ne se dominent pas entre eux. La preuve combine un lemme local certifié près de l'arc, un lemme fait à la main pour les directions orthorhombiques à l'extrémité FCC, une réduction par dualité faite à la main et une localisation certifiée de $135\,920$ feuilles. Un vérificateur indépendant a recertifié le lemme local avec un autre code et redémontré un échantillon de $4\,\%$ des feuilles de localisation. La preuve n'est pas formalisée, et le lemme local diffère de celui de la préinscription. Nous conjecturons que le maximum conique impose les transitions du premier ordre (ouvert). Les conjectures qui découlent de cette hypothèse sont dans \texttt{experiments/STRUCTURING\_HYPOTHESIS.md}.
 
+\section{Lecture physique}\label{sec:phys}
+
+\emph{Mise en garde d'abord.} Cette section est une traduction, et non le modèle d'un système réel : les niveaux d'énergie
+$\log n$ sont fabriqués pour que la fonction de partition soit la série de Leech. Elle apporte un sens
+exact, dans le langage de la dynamique quantique, aux zéros de la section~\ref{sec:zeros}.
+
+\paragraph{Antériorité.} Le dictionnaire n'est pas de nous. L'idée de lire $\zeta$ comme la fonction de partition d'un
+gaz d'énergies $\log n$ remonte à Julia \cite{Julia90} et à Spector (\cite{Spector90}, non lu ; \cite{Spector98}) ; voir la synthèse
+\cite{SH11}. Mack et al.\ \cite{Mack10} obtiennent $\zeta(\sigma+i\tau)$ comme autocorrélation d'un état de phase thermique
+d'un oscillateur à spectre logarithmique, et Feiler et Schleich \cite{FS15} le font pour des séries de Dirichlet quelconques.
+La même formule pour les états thermofield-double se trouve chez del Campo, Molina-Vilaplana et Sonner \cite{dCMS17}. Dans les
+recherches effectuées, nous n'avons pas trouvé d'application à la fonction zêta d'un réseau.
+
+\subsection{Le dictionnaire}
+
+Soit $H$ un hamiltonien ayant un état propre $\lvert x\rangle$ pour chaque $x\in\Lambda_{24}$ non nul, d'énergie
+$\log(\abs x^2/2)$ (unités où $\hbar=k_B=1$). Le niveau $E=\log n$ a la dégénérescence $a(n)$, $n\ge2$. De façon équivalente,
+$H=\log(-\Delta_{\mathrm{tore}}/8\pi^2)$ sur les fonctions non constantes du tore plat
+$\R^{24}/\Lambda_{24}$. À la température inverse $\beta$, la fonction de partition est $Z(\beta)$, finie exactement
+pour $\beta>12$. Près de $\beta=12$, elle se comporte comme $\tfrac{65520}{691}\zeta(12)/(\beta-12)$ et l'énergie moyenne comme
+$1/(\beta-12)$ : la température $1/12$ est une température limite de type Hagedorn, dont on ne s'approche qu'avec une énergie infinie. Posons
+\[
+p_n(\beta)=\frac{a(n)\,n^{-\beta}}{Z(\beta)},\qquad
+\psi_\beta=\sum_{x\ne0}\Bigl(\frac{(\abs x^2/2)^{-\beta}}{Z(\beta)}\Bigr)^{1/2}\lvert x\rangle ,\qquad
+A_\beta(t)=\langle\psi_\beta,e^{-iHt}\psi_\beta\rangle .
+\]
+Ici $\psi_\beta$ est l'état de Gibbs cohérent. L'état thermofield-double, évolué par $H\otimes1$, donne la même amplitude $A_\beta$.
+
+\begin{proposition}[\tier{C}, élémentaire]\label{prop:dict}
+Soit $\beta>12$, et soit $\sigma^*=12+\varphi(\Lambda_{24})$ la borne supérieure des parties réelles des zéros de $Z$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item $A_\beta(t)=Z(\beta+it)/Z(\beta)$. Donc $\psi_\beta$ est exactement orthogonal à son état initial à l'instant $t$ si et
+seulement si $\zeta_{\Lambda_{24}}(\beta+it)=0$.
+\item $\abs{A_\beta(t)}\ge2p_2(\beta)-1$ pour tout $t$, et $p_2(\beta)$, la population du niveau le plus bas, croît avec $\beta$.
+\item \emph{(Récurrence.)} Pour tous $\varepsilon,T>0$, il existe $\tau\ge T$ tel que
+$\abs{A_\beta(t+\tau)-A_\beta(t)}\le\varepsilon$ pour tout $t$ réel.
+\item Si $\beta>\sigma^*$, alors $\inf_t\abs{A_\beta(t)}>0$. Pour tout $\delta>0$, l'orthogonalité exacte se produit pour
+un certain $\beta\in\left]\sigma^*-\delta,\sigma^*\right]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A_\beta(t)=\sum_{n}p_n(\beta)n^{-it}$, et $Z=2^{s}\zeta_{\Lambda_{24}}$ avec $2^s\ne0$.
+(2) Les termes $n\ne2$ ont un module total d'au plus $1-p_2(\beta)$ ; et $1/p_2(\beta)=\sum_n\frac{a(n)}{a(2)}(2/n)^{\beta}$
+décroît.
+(3) On choisit $M$ tel que $\sum_{n>M}p_n(\beta)<\varepsilon/4$ puis, par le principe des tiroirs sur le tore, $\tau\ge T$ tel que
+$\abs{n^{-i\tau}-1}<\varepsilon/2$ pour $n\le M$. Alors
+$\abs{A_\beta(t+\tau)-A_\beta(t)}\le\sum_np_n(\beta)\abs{n^{-i\tau}-1}\le\varepsilon$.
+(4) La seconde affirmation est la définition d'une borne supérieure. Pour la première, supposons $A_\beta(t_k)\to0$. Une sous-suite des fonctions
+$w\mapsto Z(w+it_k)$ converge, localement uniformément sur $\Re w>12$, vers une fonction $f(w)=\sum a(n)c_nn^{-w}$ avec $\abs{c_n}=1$ et
+$f(\beta)=0$. Comme $2^wf(w)\to a(2)c_2\ne0$ quand $\Re w\to\infty$, $f$ n'est pas identiquement nulle. Par le théorème de Hurwitz,
+$Z(\cdot+it_k)$ a des zéros arbitrairement proches de $\beta$, donc $Z$ a des zéros de partie réelle supérieure à $\sigma^*$ : contradiction.
+\end{proof}
+
+\noindent Le point~3 est une forme du théorème de récurrence quantique \cite{BL57}. Il entraîne le lemme de presque-période
+utilisé en Lean, mais pas à lui seul l'énoncé sur l'infinité de zéros, qui demande aussi l'analyticité de $Z$.
+Le nombre $\abs{A_\beta(t)}^2$ est un facteur de forme spectral normalisé \cite{dCMS17,Cotler17} ; on n'en tire rien ici sur le
+chaos ni sur les matrices aléatoires.
+
+\subsection{Ce que disent les théorèmes dans ce langage}
+
+D'après la proposition~\ref{prop:dict}, $\varphi(\Lambda_{24})=\sigma^*-12$ est la distance, en température inverse, jusqu'à laquelle l'orthogonalité exacte se
+produit à partir du point limite. Il ne s'ensuit \emph{pas} que tout $\beta$ entre $12$ et $\sigma^*$ possède un tel instant.
+La dernière ligne du tableau donne à l'optimalité frustrée une forme thermodynamique. Par optimalité universelle \cite{CKMRV22}, le réseau de Leech a, parmi les
+réseaux de Niemeier, la plus petite fonction de partition pour tout $\beta>12$ ; et c'est pourtant chez lui que l'orthogonalité descend
+jusqu'à la température la plus basse.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.31\textwidth}Xl@{}}
+\toprule
+Résultat & Lecture, dans le système jouet & Niveau \\ \midrule
+Th.~\ref{thm:leechlean}(5) : un zéro & Pour un certain $\beta$ entre $12{,}384$ et $12{,}385$, l'état est exactement orthogonal à son état
+initial à un instant $t$ compris entre $23{,}3299$ et $23{,}3300$ & A proposé + C \\
+Th.~\ref{thm:leechlean}(6) : une infinité de zéros & Cela se produit à des instants arbitrairement tardifs, avec $\beta$ entre
+$12{,}384-\delta$ et $12{,}385+\delta$. La valeur de $\beta$ peut changer d'un zéro à l'autre & A proposé + C \\
+Prop.~\ref{prop:dict}(3) au $\beta$ du premier zéro & Pour ce $\beta$ \emph{fixé}, $\abs{A_\beta}$ revient arbitrairement
+près de $0$ à des instants arbitrairement tardifs ; un second zéro exact n'est pas affirmé & A proposé + C \\
+Th.~\ref{thm:dom}, \ref{thm:leechlean}(4) : aucun zéro pour $\Re s\ge13{,}412$ & Le niveau le plus bas porte plus de la moitié
+de la population, $p_2(\beta)>\tfrac12$ : l'orthogonalité n'a jamais lieu & B ; A proposé \\
+Sect.~\ref{sec:f8}, A3 : $\sigma^*=12{,}926341\ldots$ & L'orthogonalité n'a jamais lieu à une température inférieure à $1/\sigma^*$ ; elle est
+confinée aux $7{,}2\,\%$ situés juste sous la température limite $1/12$ & B/C \\
+Prop.~\ref{prop:euler} : $\varphi\le0$ pour $A_2$, $E_8$ & Jamais, à aucune température où l'état existe : la série est
+un produit eulérien & élémentaire \\
+Sect.~\ref{sec:f9}, H1 : Leech maximise $\varphi$ dans $\mathrm{II}_{24}$ & Les $24$ spectres de Niemeier ont la même température
+limite $1/12$ ; c'est pour Leech que l'orthogonalité s'en éloigne le plus & C+B \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Une orthogonalité interdite par l'arithmétique \tier{B/C}.} Pour $\sigma^*<\beta\le13{,}411$, aucun niveau ne porte plus de la
+moitié de la population ($p_2(13{,}411)=0{,}49998\ldots$). Si les énergies étaient linéairement indépendantes sur $\mathbb Q$, à populations
+égales, le théorème de Kronecker donnerait $\inf_t\abs{A_\beta(t)}=0$ dans tout cet intervalle. Avec les énergies $\log n$, l'infimum est strictement positif
+(proposition~\ref{prop:dict}(4)). L'obstruction vient uniquement de la commensurabilité des niveaux, $\log4=2\log2$,
+$\log6=\log2+\log3$, etc. : on ne peut pas choisir librement les phases. La configuration extrémale trouvée en A3 est
+$2^{-it}\to-1$, $p^{-it}\to1$ pour $p$ impair ; elle change le signe des niveaux $n$ dont la valuation $2$-adique $v_2(n)$ est impaire. De fait, la population
+de ces niveaux franchit $\tfrac12$ entre $\beta=12{,}9263417004$ et $12{,}9263417005$, là où se trouve $\sigma^*$ (Arb,
+\texttt{experiments/F17\_physical\_reading} ; pas encore contrôlé par un second agent).
+
+\paragraph{Pourquoi cela n'arrive jamais à $E_8$.} Pour $E_8$, les populations se factorisent selon les nombres premiers : l'état est un
+produit de modes indépendants, un par nombre premier, et aucun facteur de l'amplitude ne s'annule. La série de Leech est une \emph{différence} de deux
+produits eulériens, une partie d'Eisenstein et une partie parabolique, et les zéros sont les points où les deux se compensent.
+
+\paragraph{Lien avec des notions connues.} Un zéro d'une fonction de partition à température complexe est un zéro de Fisher \cite{BDL05}. Que de tels
+zéros puissent être des \emph{instants} critiques est établi pour les zéros de Lee--Yang : ce sont les instants où la cohérence d'un spin
+sonde s'annule \cite{WL12}, ce qui a été observé expérimentalement \cite{Peng15}. Nos zéros sont des zéros exacts d'une amplitude de Loschmidt.
+Ce ne sont \emph{pas} des transitions de phase quantiques dynamiques : cette notion \cite{Heyl13,Heyl18} porte sur une fonction de taux dans une
+limite thermodynamique, et il n'y a ici aucune taille de système. Pour $\zeta$ elle-même, un seul système ne suffit pas : les zéros non triviaux
+sont hors du domaine de convergence, et la proposition de \cite{FS13} utilise deux systèmes intriqués. Pour Leech, un seul système
+suffit, car il y a des zéros avec $\beta>12$. Contrôle de cohérence \tier{X} : au zéro du théorème~\ref{thm:leechlean}(5), l'énergie moyenne vaut
+$3{,}035$, et la borne de Margolus--Levitin \cite{ML98} exige seulement $t\ge0{,}67$, très en dessous de $t\approx23{,}33$.
+
+\subsection{Le tore, l'énergie de Casimir et la théorie conforme des champs}
+
+\paragraph{Énergie de Casimir \tier{C}, corollaire immédiat.} À un facteur $(4\pi^2)^{-s}$ près, qui ne s'annule jamais, $\zeta_L$ est la
+fonction zêta spectrale du laplacien sur le tore $\R^d/L^*$. De telles fonctions donnent des énergies de Casimir \cite{Kirsten10}. Pour un champ scalaire sans masse
+sur $\R^d/L$ de volume un (régularisation zêta, $\hbar=c=1$), l'équation fonctionnelle de la remarque~\ref{rem:mellin} en $s=-\tfrac12$ donne
+\[
+\mathcal E(L)=\tfrac12\sum_{y\in L^*\setminus0}2\pi\abs y\;\Big|_{\mathrm{rég}}
+=-\tfrac12\,\pi^{-\frac{d+1}2}\,\Gamma\bigl(\tfrac{d+1}2\bigr)\,\zeta_L\bigl(\tfrac{d+1}2\bigr),
+\]
+soit $-\pi/6$ pour $d=1$, comme attendu. L'énergie est négative pour tout tore plat, fait connu \cite{FR26}, et $\tfrac{d+1}2$ est dans le
+domaine de convergence. L'optimalité universelle de $\Lambda_{24}$ \cite{CKMRV22} dit donc que, parmi les tores plats de dimension $24$ et de volume un,
+$\R^{24}/\Lambda_{24}$ a l'énergie de Casimir la plus proche de zéro, $-1{,}10529976\ldots$ \tier{B}. En dimension trois, il en va de même du tore FCC,
+d'après \cite{LW26} (prépublication). Cela concerne les $s$ réels et $\Phi=0$, sans aucun lien avec les zéros.
+
+\paragraph{Théorie conforme des champs.} Le réseau de Leech définit une théorie holomorphe de charge centrale $24$ \cite{Witten07}, et les bornes
+d'empilement de sphères sont liées au bootstrap modulaire \cite{AJ20}. Les vecteurs du réseau y ont des énergies \emph{linéaires} en $n$, et la fonction de
+partition est $\theta_{\Lambda_{24}}/\eta^{24}$ ; notre $Z$ est, à des facteurs Gamma près, la transformée de Mellin de $\theta_{\Lambda_{24}}-1$. Les zéros de $Z$ ne sont
+pas des zéros de cette fonction de partition. Plus près de notre question, des séries de type Epstein construites sur les opérateurs scalaires
+apparaissent dans le bootstrap des théories $U(1)^c$ \cite{BC22}, les moyennes sur l'espace des modules de Narain sont des séries d'Eisenstein \cite{MW20}, et le
+point~H4 de la section~\ref{sec:f9} étudie la fonction thêta sur ce même espace. Savoir si une théorie conforme possède une série de Dirichlet dont des zéros dépassent
+la convergence absolue est la piste~9 de la section~\ref{sec:further}.
+
+\section{Où cela pourrait servir}\label{sec:uses}
+
+Rien de ce qui suit n'est une application existante de nos résultats. Pour chaque point, nous distinguons ce qu'une source établit et ce qui
+n'est qu'une hypothèse.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Cas d'essai pour les simulateurs quantiques de séries de Dirichlet.} Seules les populations $p_n$ comptent dans
+$A_\beta$ : un système non dégénéré de niveaux $\log n$ suffit donc \cite{FS15}. Il existe des propositions pour coder des séries de Dirichlet tronquées
+dans un hamiltonien \cite{TDL13} et pour des spectres logarithmiques avec des atomes froids \cite{GMVS13} ; les premiers zéros de Riemann ont été localisés avec un ion
+piégé, par un autre mécanisme \cite{He21}. Un zéro de Leech est une cible nette dans le domaine de convergence. Numériquement
+\tier{X}, ne garder que les niveaux $n\le50$ déplace le zéro voisin de $12{,}6964+875{,}0112\,i$ en $12{,}7068+875{,}0150\,i$, et $n\le300$ en
+$12{,}6963+875{,}0111\,i$. La tolérance aux erreurs de population n'est pas étudiée (piste~1).
+\item \textbf{Calcul numérique rigoureux.} L'arithmétique d'intervalles est la pratique habituelle pour certifier des zéros de fonctions zêta \cite{PT21}. De
+grandes preuves d'optimisation ont été contrôlées par des assistants de preuve \cite{Hales17}, l'empilement de sphères en dimension $8$ est vérifié en
+Lean \cite{SPL26}, et des bibliothèques Lean de calcul vérifié apparaissent \cite{FloatLib26,LeanCert}. Trois de nos briques ne sont pas propres à
+Leech : l'encadrement d'Euler--Maclaurin explicite de $\zeta$, le critère d'existence d'un zéro et le passage d'un zéro à une infinité.
+\item \textbf{Codage pour le secret.} Pour les codes sur réseaux dans le canal gaussien à espion (\emph{wiretap}), le succès de l'espion est
+contrôlé par une série thêta, et le gain de secret est un rapport de fonctions thêta \cite{OSB16,EH11}. L'échelle y est fixée par le canal. Lire $\Phi$ comme une
+perte dans le pire cas quand la qualité du canal est inconnue est une hypothèse (piste~8).
+\item \textbf{Échantillonnage sur réseau.} Pour échantillonner un champ aléatoire en dimension trois, FCC est optimal à bas taux et BCC à haut
+taux \cite{KAH05} ; une borne d'erreur générale est exacte aux deux extrêmes \cite{AC18}. C'est le compromis de la section~\ref{sec:usecases}. Que le
+réseau m.c.c.\ soit utile aux taux intermédiaires est une hypothèse, et l'enjeu est faible : l'efficacité relative citée
+dans \cite{KAH05} est de $1{,}09$.
+\item \textbf{Quantification : aucun gain attendu.} BCC est le meilleur quantificateur réticulaire en dimension trois \cite{BS83} ; le réseau m.c.c.\ n'est optimal que
+parmi les réseaux isoduaux \cite{CS07}.
+\item \textbf{Matière molle : une limite, pas une application.} Pour la gaussienne à deux échelles autoduale à densité un, l'énergie
+qui sélectionne le réseau m.c.c.\ est d'au plus $4\cdot10^{-20}$ environ de l'amplitude de la première gaussienne, par particule \tier{X}. Pour une amplitude de
+$1$\,eV, cela fait environ $5\cdot10^{-16}$\,K : aucun système thermique ne pourrait montrer cette sélection à cette densité. Le théorème de la section~\ref{sec:geom} est mathématique ; nous ne prétendons pas qu'un matériau le réalise.
+\end{itemize}
+
 \section{Aller plus loin}\label{sec:further}
 
-\paragraph{S'appuyer sur le développement Lean d'OpenAI \cite{OpenAI26}.} Notre script d'audit
-trouve $227$ modules dans le cône d'importation du théorème d'optimalité universelle plane,
-aucun \texttt{sorry}, aucun axiome ad hoc, et des certificats numériques déchargés dans Lean
-par \texttt{decide} ; ces décomptes proviennent d'un balayage textuel, non d'une recompilation
-\tier{C}. Trois cibles concrètes rendraient le théorème~\ref{thm:lean} inconditionnel :
-\begin{problem}[Formule sommatoire de Poisson pour les réseaux de rang deux]\label{pb:poisson}
-Formaliser, pour $f$ de Schwartz,
-\[\sum_{\lambda\in\Lambda}f(c+\lambda)=\frac1N\sum_{\xi\in\Lambda^*}\hat f(\xi)\,e^{2\pi i\langle\xi,c\rangle},\]
-et en déduire l'identité de déficit périodique.
-\end{problem}
-\begin{problem}[Stricte inégalité sur la première couche]
-Extraire des certificats de l'amont une preuve formelle que la fonction auxiliaire est
-strictement inférieure à la gaussienne sur $0<\abs x<\sqrt{2/\sqrt3}$.
-\end{problem}
-\begin{problem}[Rigidité de l'empilement plan]
-Formaliser l'unicité de l'empilement périodique de disques le plus dense (borne sur l'aire de
-la cellule de Voronoï sur le tore plat).
-\end{problem}
+Les pistes sont classées selon notre estimation de leur intérêt et de leur faisabilité. Chacune a une première étape, un critère de réussite et un
+critère d'arrêt, à préenregistrer avant tout calcul.
 
-\paragraph{L'archive d'Alp\"oge et Claude sur l'hypothèse de Riemann \cite{AC26}.} Si cette
-preuve est acceptée par la communauté, D5 et D6 deviennent inconditionnels ; avec S2 et la
-non-annulation classique sur le bord de la bande, cela donnerait
-$\varphi(A_2)=\varphi(E_8)=-\tfrac12$. Nous ne le supposons pas. L'archive a été critiquée, et
-un audit \cite{Schiller26} ne la certifie pas. La proposition compatible avec nos règles est
-de conserver RH et GRH comme hypothèses de chaque énoncé, et de traiter l'archive comme un
-objet d'audit (fidélité de l'énoncé de son théorème principal, empreinte axiomatique,
-non-vacuité de ses prédicats) plutôt que comme une importation.
+\begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
+\item \textbf{Un petit simulateur certifié d'un instant d'orthogonalité.}
+\emph{Première étape :} encadrer avec Arb les zéros de la série tronquée à $N=20,50,300$ près de $12{,}696+875{,}011\,i$, avec des erreurs
+bornées sur les populations. \emph{Réussite :} un $N$ et un budget d'erreur explicites pour lesquels l'amplitude tronquée a un zéro certifié
+à une distance annoncée du zéro de Leech. \emph{Arrêt :} si l'erreur relative tolérée sur les populations est inférieure à $10^{-4}$.
+\item \textbf{Quels nombres premiers interdisent l'orthogonalité ?} Expliquer l'écart entre $\sigma^*=12{,}926$ et $13{,}411$
+(section~\ref{sec:phys}) relation par relation. \emph{Première étape :} calculer $\sigma^*$ pour les mêmes populations en ne gardant que les relations entre
+puissances de $2$. \emph{Réussite :} la part certifiée de l'écart due à chaque nombre premier. \emph{Arrêt :} s'il faut plus de trois nombres premiers pour en
+expliquer $90\,\%$, s'en tenir à une remarque numérique.
+\item \textbf{Une plus grande part du versant arithmétique en Lean.} \emph{Première étape :} faire du centre et du rayon des paramètres du certificat du
+théorème~\ref{thm:leechlean}(5), et l'appliquer au zéro le plus à droite du théorème~\ref{thm:zeros}. \emph{Réussite :} des zéros vérifiés par le noyau dans
+les $51$ carrés, donc $\sigma^*>12{,}6864$ en Lean. L'encadrement A3 viendrait ensuite, avec la borne de Deligne comme hypothèse explicite.
+\emph{Arrêt :} si un zéro coûte plus d'une heure de noyau.
+\item \textbf{L'unicité périodique inconditionnelle dans le plan.} Deux données restent à fournir (section~\ref{sec:lean}) : la stricte inégalité sur la première couche et
+l'unicité de l'empilement périodique de disques le plus dense. \emph{Première étape :} extraire des certificats de \cite{OpenAI26} une preuve formelle que
+la fonction auxiliaire est strictement inférieure à la gaussienne sur $0<\abs x<\sqrt{2/\sqrt3}$. \emph{Réussite :} le théorème~\ref{thm:lean}(6) sans cette
+hypothèse ; puis la borne sur l'aire de la cellule de Voronoï sur le tore plat. \emph{Arrêt :} si les certificats de l'amont ne contrôlent pas le
+contact à la première couche, le consigner et garder l'hypothèse.
+\item \textbf{Une borne supérieure certifiée de $\Phi_3$.} \emph{Première étape :} combiner une borne inférieure de $m_\alpha$ et une évaluation Arb au réseau
+m.c.c., à toutes les échelles. \emph{Réussite :} $3\cdot10^{-4}<\Phi_3<6{,}9\cdot10^{-4}$, les deux côtés étant certifiés. \emph{Arrêt :} si $m_\alpha$ doit être
+emprunté à la prépublication \cite{LW26}, énoncer le résultat comme conditionnel.
+\item \textbf{$\varphi$ certifié au-delà du niveau un :} $D_4$, $K_{12}$, le réseau de Barnes--Wall. \emph{Première étape :} décomposer chaque série thêta en partie d'Eisenstein et
+partie parabolique, et dresser la liste des facteurs eulériens. \emph{Réussite :} un encadrement certifié de largeur inférieure à $10^{-6}$ pour deux d'entre eux, et un test de
+l'analogue de la conjecture~\ref{conj:hecke}. \emph{Arrêt :} sans décomposition de Hecke utilisable au bout de deux semaines, ne donner que les bornes de dominance.
+\item \textbf{À quelle fréquence l'orthogonalité se produit-elle ?} \emph{Première étape :} compter les zéros de $Z$ avec $12{,}3<\Re s<12{,}5$ et $0<\Im s\le1000$ par un principe de
+l'argument certifié. \emph{Réussite :} un décompte certifié, comparé à la densité que prédit la presque-périodicité. \emph{Arrêt :} au-delà de $48$ heures-cœur, se
+limiter à $\Im s\le200$.
+\item \textbf{$\Phi$ et gain de secret.} \emph{Première étape :} exprimer le gain de secret de \cite{OSB16} pour FCC, BCC, m.c.c.\ et $D_4$ au moyen de $r_L(\alpha)$. \emph{Réussite :} une
+inégalité démontrée entre $\Phi^W$ et une perte de secret dans le pire cas sur une plage de canaux. \emph{Arrêt :} si la normalisation par $\Z^n$ rend les deux
+classements indépendants pour $d=3,4$, le dire.
+\item \textbf{Des zéros au-delà de la convergence en théorie conforme.} \emph{Première étape :} pour la théorie $\Lambda(A_2)$ du point~H4, calculer la série d'Epstein contrainte
+de \cite{BC22} et sa borne de dominance ; comparer aux fonctions $L$ de \cite{Perl25}. \emph{Réussite :} un zéro certifié au-delà de la convergence
+absolue, ou une preuve qu'il n'y en a pas. \emph{Arrêt :} si la série est un produit eulérien, noter « non frustré ».
+\item \textbf{Un lemme de dominance réutilisable en Lean} pour les séries de Dirichlet à coefficients positifs ou nuls munies d'une borne de reste. \emph{Première étape :} isoler
+l'argument du théorème~\ref{thm:leechlean}(4). \emph{Réussite :} il redonne $13{,}412$ et s'applique à une seconde série. \emph{Arrêt :} si le temps de noyau est multiplié par plus de cinq.
+\end{enumerate}
 
-\paragraph{Problèmes à double échelle.}
+\paragraph{Questions ouvertes sans calendrier.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}
 $\Phi_3$ n'est atteint qu'au réseau m.c.c.\ (à isométrie près), avec
 $\Phi_3=F(\mathrm{m.c.c.})\approx6.845\cdot10^{-4}$.
 \end{conjecture}
 \begin{problem} Existe-t-il toujours un minimiseur autodual de $\Phi_d$, comme la
 proposition~\ref{prop:selfdual} en fournit un dans le cas convexe ? Coïncide-t-il toujours
-avec le réseau isodual le plus dense ?
+avec le réseau isodual le plus dense ? Que valent $\Phi_5,\Phi_6,\Phi_7$, et quels sont leurs minimiseurs ?
 \end{problem}
-\begin{problem} Calculer $\Phi_5,\Phi_6,\Phi_7$ et leurs minimiseurs, et resserrer l'écart certifié
-$3\cdot10^{-4}<\Phi_3\lessapprox6{,}845\cdot10^{-4}$ (une borne supérieure certifiée est une seule évaluation au réseau m.c.c.) avec la couche Certify de la section~\ref{sec:solver}.
+\begin{problem} Pour le réseau de Leech, $\sigma^*$ est-il atteint par un zéro, ou seulement approché ?
 \end{problem}
 \begin{problem} Formaliser le lemme~\ref{lem:reflection} et le théorème~\ref{thm:obstruction}
-en Lean~4. Pour $d=2$, l'identité de Poisson du problème~\ref{pb:poisson} est l'outil
-manquant. Pour $d$ général, le travail de l'auteur sur le carré symétrique, vérifié par le
-noyau \cite{Callens26}, fournit un modèle : arithmétique d'intervalles, puis reconnaissance
-exacte, puis un énoncé Lean.
+en Lean~4. Pour $d=2$, la formule de Poisson gaussienne est désormais disponible (section~\ref{sec:f8}, A4) ; pour $d$ général, elle manque à Mathlib.
+Le travail de l'auteur sur le carré symétrique, vérifié par le noyau \cite{Callens26}, fournit un modèle de certificat :
+arithmétique d'intervalles, puis reconnaissance exacte, puis un énoncé Lean.
 \end{problem}
 
-\paragraph{Problèmes ouverts du versant arithmétique.}
-\begin{problem} Déterminer $\sup\Re\rho$ pour $\zeta_{\Lambda_{24}}$ ; en particulier, décider
-s'il se trouve dans $(12.9,13.0)$ comme le suggère l'heuristique. Une preuve requiert un
-argument sur le tore de Kronecker tout entier, et non une recherche.
-\end{problem}
-\begin{problem} Calculer $\varphi$ pour $D_4$, $K_{12}$ et le réseau
-de Barnes--Wall (les réseaux de Niemeier sont traités à la section~\ref{sec:f9}, et la conjecture~\ref{conj:hecke} est réglée pour les réseaux pairs unimodulaires par le point A1 de la section~\ref{sec:f8}), et tester son analogue au-delà du niveau un.
-\end{problem}
-\begin{problem} Transférer les certificats dans Lean : formaliser le lemme de dominance et le
-décompte par le principe de l'argument afin que les théorèmes~\ref{thm:zeros}
-et~\ref{thm:dom} passent du niveau \tier{B} au niveau \tier{A}.
-\emph{Premières étapes (v3.7).} Pour la série de Dirichlet $\sum a(n)n^{-s}$, où $a(n)$ est défini par une formule
-explicite en sommes de diviseurs $\sigma_{11},\sigma_5$, le noyau de Lean vérifie désormais :
-$691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$ ; pour $\Re s>12$ la série vaut
-$\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr)$ ; elle n'a aucun zéro pour $\Re s\ge 27/2$ ; et
-$|\tau(n)|\le\tfrac65 n^6$ pour tout $n\ge1$ (axiomes standard seulement, recompilé par un second agent ; niveau A
-proposé, pas encore accepté ; pas encore couvert par \texttt{lake build}). C'est la formalisation de mathématiques connues. On n'atteint pas $13{,}412$, aucun zéro
-n'est certifié, et Lean ne prouve pas que $a(n)$ compte les vecteurs du réseau de Leech.
-\end{problem}
+\paragraph{L'archive d'Alp\"oge et Claude sur l'hypothèse de Riemann \cite{AC26}.} Si cette
+preuve est acceptée par la communauté, D5 et D6 deviennent inconditionnels ; avec S2 et la
+non-annulation classique sur le bord de la bande, cela donnerait
+$\varphi(A_2)=\varphi(E_8)=-\tfrac12$. Nous ne le supposons pas. L'archive a été critiquée, et
+un audit \cite{Schiller26} ne la certifie pas. Nous gardons donc RH et GRH comme hypothèses de chaque énoncé, et traitons l'archive comme un
+objet d'audit (fidélité des énoncés, empreinte axiomatique, non-vacuité des prédicats) plutôt que comme une importation.
 
 \section{Limites et déclaration}
 
-Les calculs certifiés n'ont pas été réexécutés par une personne indépendante. Une seconde revue de la
-littérature (zbMATH et suivi des citations ; MathSciNet et Google Scholar n'étaient pas
-accessibles) a établi que l'existence d'une infinité de zéros de $\zeta_{\Lambda_{24}}$ dans
-$\Re s>12$ est démontrée dans \cite{NP16} et que $3{,}2\times10^{6}$ zéros ont été calculés,
-sans certificat ni table de valeurs, dans \cite{Pro12} ; une synthèse de 2007 \cite{Steuding07}
-indiquait que rien de définitif n'était connu. Dans la limite de ces recherches, ce qui reste à
-nous sur le versant arithmétique, ce sont des calculs certifiés pour des instances de méthodes
-connues : des certificats Arb de zéros explicites, la borne certifiée $13.412$ du demi-plan
-sans zéro et l'encadrement certifié de $\sup\Re\rho$. Aucun n'est un théorème nouveau. Les résultats Lean sont conditionnés à la fidélité des énoncés et,
-pour la chaîne d'unicité, à trois hypothèses explicites. Les résultats du solveur de la
+Les calculs certifiés n'ont pas été réexécutés par une personne indépendante. Nos recherches bibliographiques ont
+utilisé zbMATH et le suivi des citations ; MathSciNet et Google Scholar n'étaient pas accessibles, et la plupart des sources de
+physique des sections~\ref{sec:phys} et~\ref{sec:uses} n'ont été lues qu'en partie. L'existence des zéros de Leech au-delà de
+l'abscisse est due à \cite{NP16} et leur calcul à grande échelle à \cite{Pro12} ; une synthèse de 2007 \cite{Steuding07}
+indiquait que rien de définitif n'était connu. Dans la limite de ces recherches, ce qui est à nous sur le versant arithmétique, ce sont des
+calculs certifiés et des preuves formelles pour des instances de méthodes connues : des zéros explicites, la borne $13{,}412$ du demi-plan
+sans zéro, l'encadrement de $\sup\Re\rho$ et les preuves Lean du théorème~\ref{thm:leechlean}. Aucun n'est un théorème
+nouveau. Les résultats Lean sont conditionnés à la fidélité des énoncés ; ceux qui portent sur la série de Leech attendent une relecture humaine,
+avec les limites données à la section~\ref{sec:leechlean}, et la chaîne d'unicité garde deux hypothèses explicites. La lecture physique porte sur un système
+jouet au spectre fabriqué et applique un dictionnaire publié ; ses preuves et ses nombres n'ont pas été contrôlés par un second agent. Les résultats du solveur de la
 section~\ref{sec:usecases} sont en virgule flottante. Leurs minima intérieurs sont numériques,
 de sorte qu'un minimum global manqué rendrait $\Phi$ trop petit. L'identification avec le
 réseau m.c.c.\ est numérique. Le théorème d'obstruction est très probablement connu. Les
@@ -811,7 +1044,7 @@ Lean~4 development (2026), \url{https://github.com/openai/math}.
 \bibitem{FP26} M.~Faulhuber, P.~Petersen, \emph{Uniqueness of the hexagonal lattice's universal
 optimality}, arXiv:2611.06278 (2026).
 \bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free
-half-plane of a random Epstein zeta function}, arXiv:1305.1333.
+half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227 ; arXiv:1305.1333.
 \bibitem{Steuding07} J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions},
 Publ.\ Mat.\ (2007), volume extra.
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
@@ -847,7 +1080,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{rustySUNDIALS} X.~Callens, \texttt{rusty-SUNDIALS}, Rust port of SUNDIALS,
 \url{https://github.com/xaviercallens/rusty-SUNDIALS}.
 \bibitem{LW26} S.~Luo, J.~Wei, On Sarnak--Str\"ombergsson conjecture, arXiv:2609.17356 (2026, preprint).
-\bibitem{BM89} Berg\'e, Martinet, paper on dual-extreme lattices (title not verified), J.~Number Theory 32 (1989), 14ff (not read; zbMATH record only).
+\bibitem{BM89} A.-M.~Berg\'e, J.~Martinet, \emph{Sur un probl\`eme de dualit\'e li\'e aux sph\`eres en g\'eom\'etrie des nombres}, J.~Number Theory 32 (1989), 14--42 (notice bibliographique seulement ; non lu).
 \bibitem{TS08} S.~Torquato, F.~H.~Stillinger, New duality relations for classical ground states, Phys.\ Rev.\ Lett.\ 100 (2008), 020602.
 \bibitem{AdRvdL12} J.~Arias de Reyna, J.~van de Lune, Some bounds and limits in the theory of Riemann's zeta function, J.~Math.\ Anal.\ Appl.\ 396 (2012), 199--214.
 \bibitem{NP16} T.~Nakamura, \L.~Pa\'nkowski, \emph{Value distribution for the derivatives of the logarithm of $L$-functions from the Selberg class in the half-plane of absolute convergence}, J.~Math.\ Anal.\ Appl.\ 433 (2016), 566--577; arXiv:1501.02045 (numéros de corollaire et de page cités d'après arXiv v5 ; version de la revue non lue).
@@ -857,5 +1090,44 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{Banks26} W.~D.~Banks, \emph{Zeros of the Dirichlet series of even zeta values}, arXiv:2607.20758 (2026, preprint).
 \bibitem{Nak22} T.~Nakamura, \emph{Zeta distributions generated by Dirichlet series and their (quasi) infinite divisibility}, arXiv:2209.13257 (2022, preprint).
 \bibitem{Man26} M.~Mantovanelli, \emph{The right edge of the zero set of the Fibonacci zeta function}, arXiv:2609.04993 (2026, preprint).
+\bibitem{TauCeti} The Tau Ceti contributors, \emph{TauCeti}, bibliothèque Lean~4 écrite par une IA, commit \texttt{d91980bd} (étiquette v4.36.0), \url{https://github.com/TauCetiProject/TauCeti}.
+\bibitem{Mack10} R.~Mack, J.~P.~Dahl, H.~Moya-Cessa, W.~T.~Strunz, R.~Walser, W.~P.~Schleich, \emph{Riemann zeta function from wave-packet dynamics}, Phys.\ Rev.\ A 82 (2010) 032119.
+\bibitem{FS13} C.~Feiler, W.~P.~Schleich, \emph{Entanglement and analytical continuation: an intimate relation told by the Riemann zeta function}, New J.~Phys.\ 15 (2013) 063009.
+\bibitem{FS15} C.~Feiler, W.~P.~Schleich, \emph{Dirichlet series as interfering probability amplitudes for quantum measurements}, New J.~Phys.\ 17 (2015) 063040.
+\bibitem{GMVS13} F.~Gleisberg, R.~Mack, K.~Vogel, W.~P.~Schleich, \emph{Factorization with a logarithmic energy spectrum}, New J.~Phys.\ 15 (2013) 023037 (résumé lu).
+\bibitem{Julia90} B.~Julia, \emph{Statistical theory of numbers}, in Number Theory and Physics, Springer Proc.\ Phys.\ 47 (1990) 276--293 (résumé et partie de l'introduction lus).
+\bibitem{Spector90} D.~Spector, \emph{Supersymmetry and the M\"obius inversion function}, Commun.\ Math.\ Phys.\ 127 (1990) 239--252 (notice bibliographique seulement ; non lu).
+\bibitem{Spector98} D.~Spector, \emph{Duality, partial supersymmetry, and arithmetic number theory}, J.~Math.\ Phys.\ 39 (1998) 1919--1927; arXiv:hep-th/9710002.
+\bibitem{SH11} D.~Schumayer, D.~A.~W.~Hutchinson, \emph{Colloquium: Physics of the Riemann hypothesis}, Rev.\ Mod.\ Phys.\ 83 (2011) 307--330; arXiv:1101.3116.
+\bibitem{BL57} P.~Bocchieri, A.~Loinger, \emph{Quantum recurrence theorem}, Phys.\ Rev.\ 107 (1957) 337--338 (résumé lu).
+\bibitem{dCMS17} A.~del Campo, J.~Molina-Vilaplana, J.~Sonner, \emph{Scrambling the spectral form factor: unitarity constraints and exact results}, Phys.\ Rev.\ D 95 (2017) 126008; arXiv:1702.04350.
+\bibitem{Cotler17} J.~S.~Cotler et al., \emph{Black holes and random matrices}, JHEP 05 (2017) 118; arXiv:1611.04650.
+\bibitem{Heyl13} M.~Heyl, A.~Polkovnikov, S.~Kehrein, \emph{Dynamical quantum phase transitions in the transverse-field Ising model}, Phys.\ Rev.\ Lett.\ 110 (2013) 135704; arXiv:1206.2505.
+\bibitem{Heyl18} M.~Heyl, \emph{Dynamical quantum phase transitions: a review}, Rep.\ Prog.\ Phys.\ 81 (2018) 054001; arXiv:1709.07461.
+\bibitem{BDL05} I.~Bena, M.~Droz, A.~Lipowski, \emph{Statistical mechanics of equilibrium and nonequilibrium phase transitions: the Yang--Lee formalism}, Int.\ J.~Mod.\ Phys.\ B 19 (2005) 4269--4329; arXiv:cond-mat/0510278.
+\bibitem{WL12} B.-B.~Wei, R.-B.~Liu, \emph{Lee--Yang zeros and critical times in decoherence of a probe spin coupled to a bath}, Phys.\ Rev.\ Lett.\ 109 (2012) 185701; arXiv:1206.2077.
+\bibitem{Peng15} X.~Peng, H.~Zhou, B.-B.~Wei, J.~Cui, J.~Du, R.-B.~Liu, \emph{Experimental observation of Lee--Yang zeros}, Phys.\ Rev.\ Lett.\ 114 (2015) 010601; arXiv:1403.5383.
+\bibitem{TDL13} B.~T.~Torosov, G.~Della Valle, S.~Longhi, \emph{Quantum simulation of the Riemann--Hurwitz zeta function}, Phys.\ Rev.\ A 87 (2013) 032103; arXiv:1306.0692.
+\bibitem{He21} R.~He et al., \emph{Riemann zeros from Floquet engineering a trapped-ion qubit}, npj Quantum Inf.\ 7 (2021) 109 (résumé lu).
+\bibitem{ML98} N.~Margolus, L.~B.~Levitin, \emph{The maximum speed of dynamical evolution}, Physica D 120 (1998) 188--195; arXiv:quant-ph/9710043.
+\bibitem{QCHL26} Z.~Qiu, X.~Cheng, H.~Hao, J.~Liu, \emph{Body-centred cubic and face-centred cubic lattices as minimizers of the three-dimensional Epstein zeta function}, arXiv:2612.01679 (2026, prépublication).
+\bibitem{FR26} F.~Francesconi, J.~Rowlett, \emph{Extrema of spectral determinants on boxes}, arXiv:2606.21442 (2026, prépublication).
+\bibitem{Kirsten10} K.~Kirsten, \emph{Basic zeta functions and some applications in physics}, in A Window into Zeta and Modular Physics, MSRI Publ.\ 57 (2010) 101--143; arXiv:1005.2389.
+\bibitem{Witten07} E.~Witten, \emph{Three-dimensional gravity revisited}, arXiv:0706.3359 (2007).
+\bibitem{AJ20} N.~Afkhami-Jeddi, H.~Cohn, T.~Hartman, D.~de Laat, A.~Tajdini, \emph{High-dimensional sphere packing and the modular bootstrap}, JHEP 12 (2020) 066; arXiv:2006.02560.
+\bibitem{MW20} A.~Maloney, E.~Witten, \emph{Averaging over Narain moduli space}, JHEP 10 (2020) 187; arXiv:2006.04855.
+\bibitem{BC22} N.~Benjamin, C.-H.~Chang, \emph{Scalar modular bootstrap and zeros of the Riemann zeta function}, JHEP 11 (2022) 143; arXiv:2208.02259.
+\bibitem{Perl25} E.~Perlmutter, \emph{An L-function approach to two-dimensional conformal field theory}, arXiv:2509.21672 (2025, prépublication ; résumé lu).
+\bibitem{BS83} E.~S.~Barnes, N.~J.~A.~Sloane, \emph{The optimal lattice quantizer in three dimensions}, SIAM J.~Algebr.\ Discrete Methods 4 (1983) 30--41 (résumé lu).
+\bibitem{CS07} J.~H.~Conway, N.~J.~A.~Sloane, \emph{The optimal isodual lattice quantizer in three dimensions}, Adv.\ Math.\ Commun.\ 1 (2007) 257--260; arXiv:math/0701080.
+\bibitem{KAH05} H.~R.~K\"unsch, E.~Agrell, F.~A.~Hamprecht, \emph{Optimal lattices for sampling}, IEEE Trans.\ Inf.\ Theory 51 (2005) 634--647.
+\bibitem{AC18} E.~Agrell, B.~Csebfalvi, \emph{Multidimensional sampling of isotropically bandlimited signals}, IEEE Signal Process.\ Lett.\ 25 (2018) 383--387; arXiv:1703.00471.
+\bibitem{OSB16} F.~Oggier, P.~Sol\'e, J.-C.~Belfiore, \emph{Lattice codes for the wiretap Gaussian channel: construction and analysis}, IEEE Trans.\ Inf.\ Theory 62 (2016) 5690--5708; arXiv:1103.4086.
+\bibitem{EH11} A.-M.~Ernvall-Hyt\"onen, \emph{On a conjecture by Belfiore and Sol\'e on some lattices}, arXiv:1104.3739 (2011).
+\bibitem{Hales17} T.~Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math.\ Pi 5 (2017) e2; arXiv:1501.02155.
+\bibitem{SPL26} S.~Hariharan, C.~Birkbeck, S.~Lee, H.~K.~G.~Ma, B.~Mehta, A.~Poiroux, M.~Viazovska, \emph{Progress in formalizing sphere packing in dimension 8}, arXiv:2604.23468 (2026).
+\bibitem{FloatLib26} R.~J.~George, W.~Adkisson, A.~Anandkumar, \emph{FloatLib: verified floating-point arithmetic and numerical computation in Lean}, arXiv:2609.19352 (2026, prépublication ; résumé lu).
+\bibitem{LeanCert} \emph{LeanCert}, bibliothèque Lean~4 d'arithmétique d'intervalles certifiée, \url{https://github.com/alerad/leancert} (README lu).
+\bibitem{PT21} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull.\ London Math.\ Soc.\ 53 (2021) 792--797; arXiv:2004.09765.
 \end{thebibliography}
 \end{document}

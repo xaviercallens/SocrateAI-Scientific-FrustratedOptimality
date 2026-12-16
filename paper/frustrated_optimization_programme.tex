@@ -24,41 +24,39 @@
 \newcommand{\tier}[1]{\textsf{[#1]}}
 
 \title{\textbf{Frustrated optimality}\\[0.3em]
-\large A neuro-symbolic research programme: dual-scale frustration, certified zeros of the\\
-Leech zeta function, kernel-checked steps towards periodic uniqueness, and a Rust solver}
+\large A neuro-symbolic research programme: dual-scale frustration, certified and kernel-checked\\
+zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.7, 16 December 2026 --- not peer reviewed}
+\date{Version 3.8, 16 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent A configuration can be optimal in one sense and obstructed in another. We make this
-precise with two indices. The \emph{scale frustration} $\Phi$ of a family of objectives
-$(E_\alpha)_{\alpha>0}$ is the least worst-case relative loss, $\inf_x\sup_\alpha\log(E_\alpha(x)/\inf E_\alpha)$;
-it vanishes exactly when a universal optimum exists. The \emph{arithmetic frustration} $\varphi(L)$
-of a lattice measures how far the zeros of its Epstein zeta function enter the half-plane of
-absolute convergence. \emph{Frustrated optimality} is $\Phi=0$ with $\varphi>0$, and the Leech
-lattice is the example. This paper (i) develops a purely mathematical \emph{dual-scale}
-framework, built only on the involution that exchanges a scale $\alpha$ with $1/\alpha$. It
-proves a reflection lemma, a self-dual minimax principle and an obstruction theorem: an
-optimum among lattices for the Gaussian at every scale must be a densest lattice whose dual is also densest.
-Hence the Gaussian frustration index among lattices is positive in dimensions $3,5,6,7$.
-(ii) It introduces \texttt{frustopt}, a dependency-free Rust solver, proposed as the first
-optimisation module of the Numerica line that grows out of \texttt{rusty-SUNDIALS}. Its use
-cases recover exact answers, find $\Phi_2\approx0$ at the hexagonal lattice and
-$\Phi_4\approx0$ at $D_4$, and find $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ on a refined scale grid. Numerically, in dimension
-three the minimax compromise between FCC and BCC is the mean-centred cuboidal lattice, which
-Conway and Sloane describe as the densest isodual lattice. (iii) It records $51$ zeros of the Leech zeta function
-certified by ball arithmetic and a certified zero-free half-plane, which give
-$0.686<\varphi(\Lambda_{24})<1.412$. The existence of infinitely many such zeros is a theorem of Nakamura and Pa\'nkowski \cite{NP16}, and Proskurin \cite{Pro12} computed $3.2\times10^{6}$ zeros (real parts between $11.13$ and $12.85$, so only some of them beyond $12$) without certificates; what we add are certificates. (iv) It reports a Lean~4 formalisation, checked by the kernel, of
-the minimum-separation route to periodic uniqueness of the hexagonal lattice, with the
-remaining inputs kept as explicit hypotheses. (v) Preregistered rounds, each checked by an independent verifier, add: a proof that the Epstein zeta function of every even unimodular lattice of rank at least $24$ has zeros beyond the abscissa (for rank $24$ this is not new: it is a theorem of \cite{NP16} for the Leech lattice, and their argument applies to every Niemeier lattice, by our check); $\varphi(\Lambda_{24})=0.926341700473371443327716103128\ldots$ (certified bracket of width $4\times10^{-31}$, computed by a known method \cite{BG11}); certified values of $\varphi$ for all Niemeier lattices, with the Leech lattice the unique maximiser in its genus; a certified lower bound $\Phi_3>3\times10^{-4}$ (computer-assisted); and a completely monotone two-scale potential whose lattice ground state, beyond a certified scale $a_c=10.7445\ldots$, is neither FCC nor BCC. Throughout, language models propose and only
-symbolic checkers decide, and every claim carries an explicit status. Solver outputs are
-floating point; the paper is not peer reviewed, and the novelty of its results is not
-confirmed.
+\noindent A configuration can be optimal in one sense and obstructed in another. We measure this
+with two indices. The \emph{scale frustration} $\Phi$ of a family of energies is the least
+worst-case relative loss over all scales; a universal optimum makes it vanish. The
+\emph{arithmetic frustration} $\varphi(L)$ of a lattice is the depth to which the zeros of its
+Epstein zeta function enter the half-plane of absolute convergence. \emph{Frustrated
+optimality} is $\Phi=0$ with $\varphi>0$; the Leech lattice is the example.
+On the scale side, $\Phi>0$ among lattices in dimensions $3,5,6,7$ (with
+$\Phi_3>3\cdot10^{-4}$ certified), and a completely monotone two-scale potential has, beyond a
+certified scale, a lattice ground state that is neither FCC nor BCC.
+On the arithmetic side, the existence of infinitely many Leech zeros with $\Re s>12$ is a
+theorem of Nakamura and Pa\'nkowski \cite{NP16}, and Proskurin \cite{Pro12} computed millions
+of zeros without certificates. We add certificates: $51$ zeros and
+$\varphi(\Lambda_{24})=0.92634170\ldots$, by a known method \cite{BG11}. The Lean~4 kernel now
+checks a zero-free half-plane, one explicit zero, the existence of infinitely many, and that the
+coefficients count Leech vectors (human review pending).
+This version adds a physical reading, through a dictionary known for the Riemann zeta function and
+general Dirichlet series \cite{Mack10,FS15}: each zero is a time at which a thermal state of a
+toy system with energies $\log n$ becomes exactly orthogonal to its initial state, and $\varphi$
+measures how far from the limiting temperature this can happen. The spectrum is engineered; no
+material is claimed. We end with possible uses and ranked directions. Language models propose,
+symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
+novelty is not confirmed.
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -91,7 +89,8 @@ Section~\ref{sec:dual} adds a second, independent index, the scale frustration $
 refines the definition: frustrated optimality means $\Phi=0$ and $\varphi>0$. The thesis of the programme is that these two faces, energy and arithmetic, should be
 studied together, with machine-checked statements wherever possible, and that the gap
 between them is measurable: for $A_2$ and $E_8$ the index is $\le0$, for $\Lambda_{24}$ it is
-positive and we can bracket it.
+positive and we can bracket it. Section~\ref{sec:phys} translates the arithmetic index into the language of a toy
+quantum system; Sections~\ref{sec:uses} and~\ref{sec:further} list possible uses and ranked directions.
 
 \section{Status of every claim}\label{sec:status}
 
@@ -100,6 +99,7 @@ Tiers: \tier{A} statement checked by the Lean~4 kernel with the three standard a
 fidelity of the formal statement; \tier{B} certified computation (ball arithmetic), not yet
 re-run by an independent party; \tier{L} cited from the literature, not re-proved;
 \tier{C} human argument, heuristic or conjecture; \tier{X} floating-point experiment.
+\tier{A proposed} means that the kernel and a second agent accepted the proof, and that no human has yet accepted the tier.
 No tier was assigned by a language model alone to a result that had not passed the
 corresponding checker; the assignment itself still awaits human review.
 
@@ -109,21 +109,27 @@ corresponding checker; the assignment itself still awaits human review.
 Result & Tier & Depends on \\ \midrule
 Thm~\ref{thm:zeros}: 51 zeros of $\zeta_{\Lambda_{24}}$, $\Re s>12$ & B & Arb, Deligne's bound \\
 Thm~\ref{thm:dom}: no zero with $\Re s\ge 13.412$ & B & Arb, Deligne's bound \\
-Cor.~\ref{cor:bracket}: $0.686<\varphi(\Lambda_{24})<1.412$ & B & the two theorems above \\
+Thm~\ref{thm:leechlean}: zero-free $\Re s\ge13.412$, one zero, infinitely many & A proposed & fidelity of statements \\
+Thm~\ref{thm:leechlean}(7): $a(m)$ counts Leech vectors & A proposed & definition in TauCeti \\
+Cor.~\ref{cor:bracket}: $0.686<\varphi(\Lambda_{24})<1.412$ & B & Thms~\ref{thm:zeros}, \ref{thm:dom} \\
+$\varphi(\Lambda_{24})=0.92634170\ldots$ (Section~\ref{sec:f8}, A3) & B/C & Arb, Deligne's bound, hand lemmas \\
 Prop.~\ref{prop:euler}: $\varphi(A_2),\varphi(E_8)\le0$ & elementary & Euler products \\
 Position of Leech in the random-lattice law & X & \cite{SS13}, simulation \\
 Kronecker-torus estimate $\sigma_K\in(12.9,13.0)$ & X/C & local optimiser, proves nothing \\
 D5, D6 (zeros of $A_2$, $E_8$ energies) & A, conditional & RH, GRH as hypotheses \\
-Thm~\ref{thm:lean}: periodic uniqueness chain & A, conditional & three explicit hypotheses \\
+Thm~\ref{thm:lean}: periodic uniqueness chain & A, conditional & two explicit hypotheses \\
 Lemma~\ref{lem:reflection}, Prop.~\ref{prop:selfdual}, \ref{prop:toy}, Lemma~\ref{lem:attain} & C & proofs in this paper \\
 Thm~\ref{thm:obstruction}, Cor.~\ref{cor:dims}: $\Phi_d>0$ for $d=3,5,6,7$ & C & densest lattices \tier{L} \\
 $\Phi_3^{[1/8,8]}\approx6.845\cdot10^{-4}$ at the m.c.c.\ lattice; $\Phi_4\approx0$ at $D_4$ & X & \texttt{frustopt} \\
 $\Phi_3>3\cdot10^{-4}$ (Section~\ref{sec:f8}, A2) & B & domain lemmas \tier{L} \\
-Frustration conjecture~\ref{conj:hecke} & C & --- \\ \bottomrule
+Conjecture~\ref{conj:hecke}, settled in Section~\ref{sec:f8}, A1 & C & proof by hand, classical tools \\
+Prop.~\ref{prop:dict}: physical dictionary & C & proof in this paper; toy system \\ \bottomrule
 \end{tabularx}
 \end{center}
 
 \section{The arithmetic side: zeros of the Leech zeta function}\label{sec:zeros}
+
+\subsection{Certified zeros and a zero-free half-plane}
 
 Write $Z(s)=2^{s}\zeta_{\Lambda_{24}}(s)=\sum_{n\ge2}a(n)n^{-s}$ with
 $a(n)=\tfrac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr)\ge0$, so that
@@ -159,6 +165,7 @@ needs the exponents $\log n$ to be independent over $\mathbb Q$, which fails her
 \begin{corollary}[\tier{B}]\label{cor:bracket}
 $0.686<\varphi(\Lambda_{24})<1.412$.
 \end{corollary}
+\noindent Item~A3 of Section~\ref{sec:f8} sharpens this to $\varphi(\Lambda_{24})=0.92634170\ldots$ \tier{B/C}.
 
 \begin{proposition}\label{prop:euler}
 $\zeta_{A_2}$ has no zero in $\Re s>1$ and $\zeta_{E_8}$ none in $\Re s>4$; hence
@@ -179,13 +186,83 @@ $\{Z(\sigma+it)\}_t$ is the range of $H(\sigma,\theta)=\sum a(n)n^{-\sigma}
 e^{i\sum_p v_p(n)\theta_p}$ on a torus. A local optimiser (400 terms, 78 primes, 200 starts
 per $\sigma$) brings the truncated sum below $10^{-14}$ at the four tested values $\sigma\in[12.696,12.9]$ and
 fails to bring it below the tail (computed with mpmath) at the five tested values $\sigma\in[13.0,13.4]$. This suggests $\sup\Re\rho\in(12.9,13.0)$; a
-failing local optimiser proves nothing, and the certified bracket is unchanged.
+failing local optimiser proves nothing. The certified value $12.92634170\ldots$ of item~A3 in Section~\ref{sec:f8}, obtained later by another
+method, lies in that interval and replaces this estimate.
 
 \begin{conjecture}[\tier{C}]\label{conj:hecke}
 Among even unimodular lattices, $\varphi(L)\le0$ if and only if the theta series of $L$ is a
 Hecke eigenform.
 \end{conjecture}
-\noindent The ``if'' direction is elementary. First test: the $24$ Niemeier lattices.
+\noindent The ``if'' direction is elementary. Item~A1 of Section~\ref{sec:f8} now gives a proof by hand \tier{C}; we keep the
+original formulation because that proof is not peer reviewed.
+
+\subsection{What the Lean kernel now checks}\label{sec:leechlean}
+
+The statements above rest on Arb. Part of them is now also proved in Lean~4. The formal object is the
+Dirichlet series $\sum a(n)n^{-s}$ with $a(n)$ \emph{defined} (\texttt{leechCoeff}) by the
+divisor-sum formula
+\begin{equation}\label{eq:sigmaformula}
+a(n)=\tfrac{260}{3}\bigl(\sigma_{11}(n)-\sigma_5(n)\bigr)+21840\sum_{0<k<n}\sigma_5(k)\,\sigma_5(n-k),
+\end{equation}
+from which $a(n)\ge0$ is immediate; $\tau(n)$ is the $n$-th coefficient of Mathlib's discriminant form $\Delta$.
+
+\begin{theorem}[\tier{A proposed}, awaiting human review]\label{thm:leechlean}
+The following are checked by the Lean~4 kernel, with the three standard axioms only. Each zero
+statement includes the absolute convergence of the series at the zero.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{(Coefficients.)} $691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$ for $n\ge1$
+(\nolinkurl{leechCoeff_eq_sigma_sub_tau}).
+\item \emph{(Zeta form.)} $Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr)$ for
+$\Re s>12$ (\nolinkurl{leech_LSeries_eq_zeta_sub_tau}).
+\item \emph{(Explicit Hecke bound.)} $\abs{\tau(n)}\le\tfrac65n^6$ for $n\ge1$ (\nolinkurl{norm_tau_le}).
+\item \emph{(Zero-free half-plane.)} $Z(s)\ne0$ for $\Re s\ge13.412$
+(\nolinkurl{leech_LSeries_ne_zero_of_3353_div_250_le_re}).
+\item \emph{(One zero.)} $Z$ has a zero with $12.384<\Re s<12.385$ and $23.3299<\Im s<23.3300$
+(\nolinkurl{leech_LSeries_has_zero_beyond_abscissa}).
+\item \emph{(Infinitely many zeros.)} For every $\delta>0$ and every $T$, $Z$ has a zero with $\Im s>T$ and
+$12.384-\delta<\Re s<12.385+\delta$ (\nolinkurl{leech_LSeries_zeros_near_M3_unbounded}); the zeros
+with $12.383<\Re s<12.386$ form an infinite set (\nolinkurl{leech_LSeries_zeros_infinite}).
+\item \emph{(Meaning of $a(n)$; second Lean package.)} For $m\ge1$, $a(m)$ is the number of vectors of
+squared norm $2m$ in the Leech lattice as defined in the library TauCeti \cite{TauCeti}
+(\nolinkurl{leechCoeff_eq_representationNumber}); item~5 holds for the series of these counts
+(\nolinkurl{leechLattice_LSeries_has_zero_beyond_abscissa}).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{What is and is not new.} The mathematics is known. In particular item~6 is a theorem of
+Nakamura and Pa\'nkowski \cite{NP16}; what we add is a formal proof. We made no search for earlier formalisations,
+so we claim no priority there either.
+
+\paragraph{Proof ideas.} \emph{Item~1:} $E_{12}-E_6^2$ is a cusp form of weight $12$, hence a multiple of
+$\Delta$; compare coefficients. \emph{Item~3:} bound $y^6\abs{\Delta}$ on the fundamental domain with the product
+formula, extend it by invariance, and integrate at height $1/n$. This replaces Deligne's bound, which Mathlib
+does not have. \emph{Item~4:} since $a(n)\ge0$, it is enough that $Z(\sigma_0)<2\,a(2)2^{-\sigma_0}$ at the single
+real point $\sigma_0=13.412$. The value of $Z$ comes from item~2, with an explicit Euler--Maclaurin formula for
+$\zeta$ and $30$ terms of $L(\Delta,\cdot)$; the rational ball arithmetic is evaluated by the kernel
+(\texttt{decide +kernel}, not \texttt{native\_decide}). \emph{Item~5:} the same arithmetic encloses $Z$ at two
+neighbouring points. A tiny value, a slope of modulus close to $20$ and a bound on $Z''$ force a zero within $2\cdot10^{-6}$ of
+the centre, by a minimum-modulus criterion. \emph{Item~6} uses no numerics: by the pigeonhole principle the numbers
+$n^{-i\tau}$, $n\le N$, are simultaneously close to $1$ for arbitrarily large $\tau$, so $Z(s+i\tau)$ is uniformly close to $Z(s)$
+(Bohr's almost periodicity), and the isolated zero of item~5 is carried to height $\tau$. \emph{Item~7} joins item~1
+to TauCeti's theorem on the theta series of its Leech lattice.
+
+\paragraph{What must be trusted.} The Lean kernel and the three axioms; Mathlib; and the reading of the statements, which the
+kernel does not check. A second agent rebuilt our files from a fresh copy, read the
+statements, recomputed the numbers with its own code, and checked that falsified variants are rejected. The compiled modules
+were replayed with \texttt{leanchecker}, which uses the same kernel. Item~7 also requires that
+TauCeti's \emph{definition} (Golay code, Construction~B, one glue vector) is the Leech lattice. TauCeti is
+a third-party library written by an AI, on a second Lean version ($4.36.0$ instead of $4.34.0$-rc2). The verifier recomputed
+from that definition an even lattice of determinant $1$ with no vector of squared norm $2$ and $196560$ of squared norm $4$,
+which characterises the Leech lattice \cite{SPLAG}, and reduced the question to about twenty lines for a human reader.
+
+\paragraph{Limits.} No human has accepted these results yet. Lean does not prove that the zero of item~5 is unique in its
+box (Arb does), does not count zeros up to a height, and gives no usable height for item~6: the pigeonhole step
+produces astronomically large ones. The other $50$ zeros of Theorem~\ref{thm:zeros} and the bracket of item~A3 in
+Section~\ref{sec:f8} remain \tier{B} or \tier{B/C}. Items~4 and~6 are stated for $a(n)$ as in
+\eqref{eq:sigmaformula}; their restatement for lattice counts, and the trivial factor $2^{-s}$ between $Z$ and
+$\zeta_{\Lambda_{24}}$, are not formalised. Older target statements in the repository still contain
+\texttt{sorry}; matching them to these theorems is a pending human decision. The Leech files are compiled one by one and are not covered by
+the default \texttt{lake build}, and the second package has never been built from a fresh download of its dependencies.
 
 \section{Dual-scale frustration: a purely mathematical framework}\label{sec:dual}
 
@@ -399,7 +476,7 @@ repository, \texttt{vacancy\_energy}), is the carrier of \emph{no} periodic conf
 \node[box, right=of bridge] (sep) {separation rigidity\\(4)};
 \node[box, right=of sep] (uniq) {$C\cong A$\\(5)};
 \node[hyp, below=16mm of sep, xshift=12mm] (pack) {\texttt{h\_pack}: densest periodic packing is unique \tier{L}};
-\node[hyp, below=of bridge] (def) {deficit identity (Poisson)\\first-shell strictness \tier{L}};
+\node[hyp, below=of bridge, xshift=10mm] (def) {first-shell strictness \tier{L}\\(deficit identity: proved for $f_\alpha$)};
 \node[box, below=of lap] (dens) {density one, local\\finiteness (1)};
 \draw[->] (lap) -- (bridge); \draw[->] (bridge) -- (sep); \draw[->] (sep) -- (uniq);
 \draw[->] (pack.north -| uniq.south) -- (uniq.south); \draw[->] (def) -- (sep); \draw[->] (dens) -- (bridge);
@@ -409,12 +486,13 @@ repository, \texttt{vacancy\_energy}), is the carrier of \emph{no} periodic conf
 \end{center}
 
 \paragraph{What is \emph{not} proved.} The uniqueness theorem is not unconditional in Lean.
-The inputs that remain hypotheses are: the shifted Poisson summation for a rank-two lattice behind
-the deficit identity, together with the sign of its Fourier term ($T\ge0$, left free in the formal
-statement) and the summability of its terms (discharged for $f_\alpha$ by F15-L, merged on 16 December 2026 (pull request 7), see Section~\ref{sec:f8}; Mathlib has Poisson summation in dimension one only;
-our search found none for general lattices), first-shell strictness, which the source derives from numerical
+Two inputs remain hypotheses. The first is first-shell strictness, which the source derives from numerical
 estimates of the OpenAI preprint and which has no formal counterpart upstream (established by
-text search, not by proof of absence), and the planar packing theorem. Whether our formal
+text search, not by proof of absence). The second is the planar packing theorem. A third input, the shifted Poisson summation
+behind the deficit identity, with the sign of its Fourier term ($T\ge0$) and the summability of its terms, has been
+discharged for the auxiliary function $f_\alpha$ (F15-L, merged on 16 December 2026 as pull request 7; see
+Section~\ref{sec:f8}, A4). For general Schwartz functions on a rank-two lattice it is still missing: Mathlib has Poisson
+summation in dimension one only. Whether our formal
 statements faithfully render the literature must be confirmed by a human reader.
 
 \paragraph{Conditional corollaries D5, D6 \tier{A}.} Taking RH and GRH as \emph{hypotheses},
@@ -557,7 +635,9 @@ $Z_{\mathrm{BCC}}(s)$ & $-2.888462$ & $-4.920602$ & $-21.629783$ & $15.971880$ &
 \end{tabular}
 \end{center}
 At the sampled points BCC is lower for $s<3/4$ and FCC for $s>3/4$; the two agree at the fixed point $s=d/4$
-(Remark~\ref{rem:mellin}). This is the zeta image of the scale frustration.
+(Remark~\ref{rem:mellin}). This is the zeta image of the scale frustration. Two 2026 preprints state the
+corresponding theorems among lattices: Qiu, Cheng, Hao and Liu \cite{QCHL26} for $0<s<\tfrac32$ (computer-assisted) and Luo and Wei \cite{LW26} for
+$s>\tfrac32$. Our table is only a numerical check of them.
 
 \section{The neuro-symbolic method}\label{sec:method}
 
@@ -611,7 +691,7 @@ Four axes were preregistered (commit 85482d5) and run by independent producers, 
 \begin{itemize}
 \item \textbf{A1, Hecke for even unimodular lattices} [Tier C, classical tools cited]. For an even unimodular lattice of rank $2k$ with $k\equiv 0 \pmod 4$: $\varphi(L)\le 0$ iff $\theta_L$ is a Hecke eigenform iff $2k\in\{8,16\}$; for $2k\ge 24$ the function $Z_L$ has infinitely many zeros with $\operatorname{Re}s>k$. The proof combines the Bernoulli-number integrality argument ($-2k/B_k\notin\mathbb Z$ for $k\ge 12$) with a Bohr-torus/Rouch\'e argument for Eisenstein plus cusp form. It applies the Davenport--Heilbronn Bohr-torus method (binary forms, 1936; Fujii 1996 for some quaternary forms); Steuding (2007) displays the Eisenstein-plus-cusp decomposition of the Leech zeta function. For rank $24$ the zeros are not new: for the Leech lattice their existence is a theorem of Nakamura and Pa\'nkowski \cite[Cor.~1.6]{NP16}; their Corollary~1.6 applies to every Niemeier lattice ($\theta_L=E_{12}+(24h-\tfrac{65520}{691})\Delta$, nonzero cusp coefficient, same $\kappa=1$), although no source we read states it for the Niemeier lattices other than Leech, and Theorem~2 of Pa\'nkowski and Righetti \cite{PR23} applies as well (our check, not published). For rank $\ge 32$ we found no theorem in the sources we read that covers the case, nor a criterion via Hecke-eigenform status; several sources (Cassels, Bombieri--M\"uller, Righetti, Fujii) were not read in full. We claim no priority and no new technique; several theorem numbers are unchecked. Controls: 24 Niemeier lattices have $c\ne0$; $E_8$ has $c=0$.
 \item \textbf{A3, Leech $\sigma^*$} [Tier B/C]. \[\sigma^*\in[12.926341700473371443327716103128,\ 12.926341700473371443327716103129]\] (certified endpoints $\ldots103128143$ and $\ldots103128569$; width $4.3\times10^{-31}$, from $0.7256$). The lower end was pushed after a verifier found the first run stopped early on a coarse list of box radii; an independent verifier re-ran the lower bound and the controls (byte-identical outputs) and cross-checked the signs with a separate mpmath implementation; only the 815\,s upper-exclusion run was checked by reading rather than re-run. The limit is now the tail enclosure at $N=300000$ terms. Whether the sup is attained is undecided. The method (reduction to the quotient of the two $L$-functions and an extremal equation on the Bohr torus) is that of Bombieri and Ghosh \cite[Th.~7]{BG11}; the extremal point $z_2=-1$, $z_p=+1$ is that of Arias de Reyna and van de Lune \cite{AdRvdL12}, and Mantovanelli \cite{Man26} computes an exact right edge for another function along the same route. Proskurin's largest observed real part, $12.85$ for $\Im s\le1.8\times10^{6}$ \cite{Pro12}, is compatible. Only the certified bracket is ours, as far as our searches went.
-\item \textbf{A4, Lean rank-2 Poisson} [Lean, standard axioms only]. Rungs R1--R2 reached, plus a Gaussian-mixture rung R3m (re-compiled independently, no \texttt{sorry}): shifted Poisson summation on any rank-2 lattice coset for every continuous linear superposition of complex Gaussians, with a non-identity-form control. The Schwartz minorant used in \texttt{DeficitIdentity} is of this type, which avoids the full partial-Fourier development. A third round added the lattice algebra (Gram determinant equals covolume squared, dual lattice, $\mathbb Z^2$ coordinates), the coset algebra, and a conditional theorem \texttt{deficit\_identity\_of\_poisson}: \texttt{DeficitIdentity} follows from shifted Poisson summation for the actual minorant $f_\alpha$. The six files were recompiled independently (no error, no \texttt{sorry}, standard axioms only). R4 is still \emph{not} discharged: that one hypothesis remains, and it needs Poisson summation on the dual lattice for the output half of the minorant, the case $\alpha<1$, and the summability clauses. \emph{Update (F15-L).} Shifted Poisson summation is now proved in Lean for the actual minorant $f_\alpha$, for every $\alpha>0$ on every rank-2 lattice. This removes three hypotheses (\texttt{DeficitIdentity}, $T\ge0$ and the summability) [Lean, standard axioms only; the Triangular chain was rebuilt independently from a fresh clone, but the upstream openai/math oleans and Mathlib were not rebuilt]. The proof was merged into the Lean repository on 16 December 2026 (pull request 7). First-shell strictness and the packing theorem remain cited hypotheses.
+\item \textbf{A4, Lean rank-2 Poisson} [Lean, standard axioms only]. Rungs R1--R2 reached, plus a Gaussian-mixture rung R3m (re-compiled independently, no \texttt{sorry}): shifted Poisson summation on any rank-2 lattice coset for every continuous linear superposition of complex Gaussians, with a non-identity-form control. The Schwartz minorant used in \texttt{DeficitIdentity} is of this type, which avoids the full partial-Fourier development. A third round reduced \texttt{DeficitIdentity} to shifted Poisson summation for the actual minorant $f_\alpha$ (\texttt{deficit\_identity\_of\_poisson}). F15-L then proved that summation for every $\alpha>0$ on every rank-2 lattice. This removes three hypotheses of the uniqueness theorem (\texttt{DeficitIdentity}, $T\ge0$ and the summability) [Lean, standard axioms only; the Triangular chain was rebuilt independently from a fresh clone, but the upstream openai/math oleans and Mathlib were not rebuilt]. The proof was merged into the Lean repository on 16 December 2026 (pull request 7). First-shell strictness and the packing theorem remain cited hypotheses.
 \item \textbf{A2, certified lower bound for $\Phi_3$} [Tier B, computer-assisted; domain lemmas Tier L]: \emph{reached}. For every three-dimensional lattice $L$ of covolume one, $\max\bigl(\log\theta_L(\beta),\log\theta_{L^*}(\beta)\bigr)-\log\theta_{\mathrm{FCC}}(\beta)>3\times10^{-4}$ at $\beta=1.327152$; since $m_\beta\le\theta_{\mathrm{FCC}}(\beta)$ and $\theta_L(1/\beta)=\beta^{3/2}\theta_{L^*}(\beta)$, this gives $\Phi_3>3\times10^{-4}$, for every scale window containing $\beta$ and $1/\beta$. The proof is an Arb branch and bound over a Minkowski-reduced domain (small first minimum excluded analytically) with a second-order Taylor bound and a Loewner-lower Hessian. The cover is complete: $1\,950\,815$ boxes, $546\,059$ closed, $429\,349$ outside the reduced domain, none left open, at the exact rational threshold $3/10^4$; the script's SHA-256 is stored in the output. Two independent verifiers (mathematics and domain; code and independent re-computation on $600$ boxes and $5\,800$ adversarial points) could not refute it; their notes were fixed and the run was repeated. The reduction lemmas (Minkowski reduction in dimension three, Minkowski's second theorem) are cited, not machine-checked. The gap to the Tier X value $6.845\times10^{-4}$ at the m.c.c.\ lattice remains: the bound says nothing about where $\Phi_3$ is attained.
 \end{itemize}
 
@@ -639,84 +719,243 @@ This section concerns the self-dual two-scale Gaussian $f_a(r^2)=e^{-\pi a r^2}+
 \end{itemize}
 These results suggest a structuring hypothesis. As $a$ grows, $-(\pi a)^{-1}\log$ of the lattice-dependent part $\theta_L(a)+\theta_{L^*}(a)-2$ of the energy tends to $\min(N(L),N(L^*))$, so the physics reduces to a two-objective geometry problem: keep apart the nearest neighbours of the lattice and those of its dual. FCC maximises the first objective, BCC the second, and the m.c.c.\ lattice is the balanced trade-off. The tetragonal family is the Pareto front of the two objectives (F13-T3) [Tier B+C; Gauss's theorem that FCC maximises $N$, Tier L]. Every lattice of covolume one either lies on the arc of body-centred tetragonal lattices from BCC to FCC, or is strictly dominated by a lattice of that arc, and arc lattices do not dominate each other. The proof combines a certified local lemma near the arc, a hand lemma for the orthorhombic directions at the FCC end, a hand duality reduction, and a certified localisation with $135\,920$ leaves. An independent verifier re-certified the local lemma with different code and re-proved a $4\%$ sample of the localisation leaves. The proof is not formalised, and the local lemma differs from the one preregistered. We conjecture that the conical maximum forces the first-order transitions (open). The conjectures that follow from this hypothesis are in \texttt{experiments/STRUCTURING\_HYPOTHESIS.md}.
 
+\section{Physical reading}\label{sec:phys}
+
+\emph{Caveat first.} This section is a translation, not a model of a real system: the energy levels
+$\log n$ are engineered so that the partition function is the Leech series. What it offers is an exact
+meaning, in the language of quantum dynamics, for the zeros of Section~\ref{sec:zeros}.
+
+\paragraph{Prior art.} The dictionary is not ours. Reading $\zeta$ as the partition function of a
+gas with energies $\log n$ goes back to Julia \cite{Julia90} and Spector (\cite{Spector90}, not read; \cite{Spector98}); see the review
+\cite{SH11}. Mack et al.\ \cite{Mack10} obtain $\zeta(\sigma+i\tau)$ as the autocorrelation of a thermal phase state of
+an oscillator with logarithmic spectrum, and Feiler and Schleich \cite{FS15} do this for arbitrary Dirichlet series.
+The same formula for thermofield-double states is in del Campo, Molina-Vilaplana and Sonner \cite{dCMS17}. We did not find it
+applied to the zeta function of a lattice in the searches made.
+
+\subsection{The dictionary}
+
+Let $H$ have one eigenstate $\lvert x\rangle$ for each nonzero $x\in\Lambda_{24}$, with energy
+$\log(\abs x^2/2)$ (units with $\hbar=k_B=1$). The level $E=\log n$ has degeneracy $a(n)$, $n\ge2$. Equivalently
+$H=\log(-\Delta_{\mathrm{torus}}/8\pi^2)$ on the non-constant functions of the flat torus
+$\R^{24}/\Lambda_{24}$. For inverse temperature $\beta$ the partition function is $Z(\beta)$, finite exactly
+for $\beta>12$. Near $\beta=12$ it behaves like $\tfrac{65520}{691}\zeta(12)/(\beta-12)$ and the mean energy like $1/(\beta-12)$: the
+temperature $1/12$ is a limiting temperature of Hagedorn type, approached only with infinite energy. Let
+\[
+p_n(\beta)=\frac{a(n)\,n^{-\beta}}{Z(\beta)},\qquad
+\psi_\beta=\sum_{x\ne0}\Bigl(\frac{(\abs x^2/2)^{-\beta}}{Z(\beta)}\Bigr)^{1/2}\lvert x\rangle ,\qquad
+A_\beta(t)=\langle\psi_\beta,e^{-iHt}\psi_\beta\rangle .
+\]
+Here $\psi_\beta$ is the coherent Gibbs state. The thermofield-double state evolved with $H\otimes1$ gives the same amplitude $A_\beta$.
+
+\begin{proposition}[\tier{C}, elementary]\label{prop:dict}
+Let $\beta>12$, and let $\sigma^*=12+\varphi(\Lambda_{24})$ be the supremum of the real parts of the zeros of $Z$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item $A_\beta(t)=Z(\beta+it)/Z(\beta)$. So $\psi_\beta$ is exactly orthogonal to its initial state at time $t$ if and only if
+$\zeta_{\Lambda_{24}}(\beta+it)=0$.
+\item $\abs{A_\beta(t)}\ge2p_2(\beta)-1$ for all $t$, and $p_2(\beta)$, the population of the lowest level, increases with $\beta$.
+\item \emph{(Recurrence.)} For all $\varepsilon,T>0$ there is $\tau\ge T$ with
+$\abs{A_\beta(t+\tau)-A_\beta(t)}\le\varepsilon$ for every real $t$.
+\item If $\beta>\sigma^*$ then $\inf_t\abs{A_\beta(t)}>0$. For every $\delta>0$, exact orthogonality occurs at
+some $\beta\in(\sigma^*-\delta,\sigma^*]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $A_\beta(t)=\sum_{n}p_n(\beta)n^{-it}$, and $Z=2^{s}\zeta_{\Lambda_{24}}$ with $2^s\ne0$.
+(2) The terms with $n\ne2$ have total modulus at most $1-p_2(\beta)$; and $1/p_2(\beta)=\sum_n\frac{a(n)}{a(2)}(2/n)^{\beta}$
+decreases.
+(3) Choose $M$ with $\sum_{n>M}p_n(\beta)<\varepsilon/4$ and, by pigeonhole on the torus, $\tau\ge T$ with
+$\abs{n^{-i\tau}-1}<\varepsilon/2$ for $n\le M$. Then
+$\abs{A_\beta(t+\tau)-A_\beta(t)}\le\sum_np_n(\beta)\abs{n^{-i\tau}-1}\le\varepsilon$.
+(4) The second claim is the definition of a supremum. For the first, suppose $A_\beta(t_k)\to0$. A subsequence of the functions $w\mapsto Z(w+it_k)$ converges,
+locally uniformly on $\Re w>12$, to some $f(w)=\sum a(n)c_nn^{-w}$ with $\abs{c_n}=1$ and $f(\beta)=0$. As $2^wf(w)\to a(2)c_2\ne0$
+for $\Re w\to\infty$, $f$ is not identically zero. By Hurwitz's theorem $Z(\cdot+it_k)$ has zeros arbitrarily close to $\beta$,
+so $Z$ has zeros with real part greater than $\sigma^*$, a contradiction.
+\end{proof}
+
+\noindent Item~3 is a form of the quantum recurrence theorem \cite{BL57}. It implies the almost-period lemma
+used in Lean, but not by itself the statement on infinitely many zeros, which also needs the analyticity of $Z$.
+The number $\abs{A_\beta(t)}^2$ is a normalised spectral form factor \cite{dCMS17,Cotler17}; nothing about
+chaos or random matrices follows here.
+
+\subsection{What the theorems say in this language}
+
+By Proposition~\ref{prop:dict}, $\varphi(\Lambda_{24})=\sigma^*-12$ is the distance, in inverse temperature, from the limiting point up to
+which exact orthogonality occurs. It does \emph{not} follow that every $\beta$ in $(12,\sigma^*)$ has such a time.
+The last line of the table gives frustrated optimality a thermodynamic form. By universal optimality \cite{CKMRV22} the Leech lattice has, among the Niemeier lattices, the
+smallest partition function at every $\beta>12$; yet its orthogonality extends to the lowest temperature.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.31\textwidth}Xl@{}}
+\toprule
+Result & Reading, in the toy system & Tier \\ \midrule
+Thm~\ref{thm:leechlean}(5): one zero & At some $\beta\in(12.384,12.385)$ the state is exactly orthogonal to its initial state
+at some $t\in(23.3299,23.3300)$ & A proposed + C \\
+Thm~\ref{thm:leechlean}(6): infinitely many zeros & This happens at arbitrarily late times, with $\beta$ in $(12.384-\delta,12.385+\delta)$. The value of $\beta$ may change from
+one zero to the next & A proposed + C \\
+Prop.~\ref{prop:dict}(3) at the $\beta$ of the first zero & At that \emph{fixed} $\beta$, $\abs{A_\beta}$ comes arbitrarily
+close to $0$ at arbitrarily late times; a second exact zero is not claimed & A proposed + C \\
+Thms~\ref{thm:dom}, \ref{thm:leechlean}(4): no zero for $\Re s\ge13.412$ & The lowest level holds more than half
+of the population, $p_2(\beta)>\tfrac12$, so orthogonality never occurs & B; A proposed \\
+Sect.~\ref{sec:f8}, A3: $\sigma^*=12.926341\ldots$ & Orthogonality never occurs at temperatures below $1/\sigma^*$; it is confined to the
+top $7.2\%$ below the limiting temperature $1/12$ & B/C \\
+Prop.~\ref{prop:euler}: $\varphi\le0$ for $A_2$, $E_8$ & Never, at any temperature where the state exists: the series is
+an Euler product & elementary \\
+Sect.~\ref{sec:f9}, H1: Leech maximises $\varphi$ in $\mathrm{II}_{24}$ & The $24$ Niemeier spectra share the limiting
+temperature $1/12$; orthogonality reaches furthest from it for Leech & C+B \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Orthogonality forbidden by arithmetic \tier{B/C}.} For $\sigma^*<\beta\le13.411$ no level holds more than half of the
+population ($p_2(13.411)=0.49998\ldots$). If the energies were linearly independent over $\mathbb Q$, with the same populations,
+Kronecker's theorem would give $\inf_t\abs{A_\beta(t)}=0$ on this range. With the energies $\log n$ the infimum is positive
+(Proposition~\ref{prop:dict}(4)). The obstruction is purely the commensurability of the levels, $\log4=2\log2$,
+$\log6=\log2+\log3$, and so on: the phases cannot be chosen freely. The extremal pattern found in A3 is
+$2^{-it}\to-1$, $p^{-it}\to1$ for odd $p$; it flips the levels $n$ with odd $2$-adic valuation $v_2(n)$. Accordingly the population of these levels crosses
+$\tfrac12$ between $\beta=12.9263417004$ and $12.9263417005$, where $\sigma^*$ lies (Arb, \texttt{experiments/F17\_physical\_reading}; not yet checked by a second
+agent).
+
+\paragraph{Why $E_8$ never does this.} For $E_8$ the populations factor over primes: the state is a product of independent
+prime modes, and no factor of the amplitude vanishes. The Leech series is a \emph{difference} of two Euler products, an Eisenstein
+part and a cusp part, and the zeros are the points where the two cancel.
+
+\paragraph{Relation to known notions.} A zero of a partition function at complex temperature is a Fisher zero \cite{BDL05}. That
+such zeros can be critical \emph{times} is established for Lee--Yang zeros: they are times at which the coherence of a probe
+spin vanishes \cite{WL12}, and this was observed experimentally \cite{Peng15}. Our zeros are exact zeros of a Loschmidt amplitude.
+They are \emph{not} dynamical quantum phase transitions: that notion \cite{Heyl13,Heyl18} concerns a rate function in a
+thermodynamic limit, and there is no system size here. For $\zeta$ itself one system is not enough: the non-trivial
+zeros lie outside the region of convergence, and the proposal of \cite{FS13} uses two entangled systems. For Leech one system
+suffices, because zeros exist at $\beta>12$. As a consistency check \tier{X}, at the zero of Theorem~\ref{thm:leechlean}(5) the mean energy is
+$3.035$, and the Margolus--Levitin bound \cite{ML98} requires only $t\ge0.67$, far below $t\approx23.33$.
+
+\subsection{The torus, Casimir energy and conformal field theory}
+
+\paragraph{Casimir energy \tier{C}, an immediate corollary.} Up to the factor $(4\pi^2)^{-s}$, which never vanishes, $\zeta_L$ is the
+spectral zeta function of the Laplacian on the torus $\R^d/L^*$. Such functions give Casimir energies \cite{Kirsten10}. For a massless scalar field on
+$\R^d/L$ of volume one (zeta regularisation, $\hbar=c=1$) the functional equation of Remark~\ref{rem:mellin} at $s=-\tfrac12$ gives
+\[
+\mathcal E(L)=\tfrac12\sum_{y\in L^*\setminus0}2\pi\abs y\;\Big|_{\mathrm{reg}}
+=-\tfrac12\,\pi^{-\frac{d+1}2}\,\Gamma\bigl(\tfrac{d+1}2\bigr)\,\zeta_L\bigl(\tfrac{d+1}2\bigr),
+\]
+which is $-\pi/6$ for $d=1$, as it should be. The energy is negative for every flat torus, a known fact \cite{FR26}, and $\tfrac{d+1}2$ lies in the region of convergence. So the
+universal optimality of $\Lambda_{24}$ \cite{CKMRV22} says that, among flat $24$-tori of volume one, $\R^{24}/\Lambda_{24}$ has the Casimir energy closest
+to zero, $-1.10529976\ldots$ \tier{B}. In dimension three the same holds for the FCC torus, by \cite{LW26} (preprint). This concerns real $s$ and
+$\Phi=0$; it has no link with the zeros.
+
+\paragraph{Conformal field theory.} The Leech lattice defines a holomorphic theory of central charge $24$ \cite{Witten07}, and
+sphere-packing bounds are linked to the modular bootstrap \cite{AJ20}. There the lattice vectors have energies \emph{linear} in $n$ and the partition function is
+$\theta_{\Lambda_{24}}/\eta^{24}$; our $Z$ is, up to Gamma factors, the Mellin transform of $\theta_{\Lambda_{24}}-1$. The zeros of $Z$ are not zeros of that partition
+function. Closer to our question, Epstein-type series built from scalar operators appear in the bootstrap of $U(1)^c$ theories \cite{BC22}, averages over
+Narain moduli space are Eisenstein series \cite{MW20}, and item H4 of Section~\ref{sec:f9} studies the theta function on the same space.
+Whether a conformal field theory has a Dirichlet series with zeros beyond absolute convergence is direction~9 of
+Section~\ref{sec:further}.
+
+\section{Where this could be used}\label{sec:uses}
+
+None of the items below is an existing application of our results. For each we say what a source supports and what is only a hypothesis.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Test case for quantum simulators of Dirichlet series.} Only the populations $p_n$ matter in
+$A_\beta$, so a non-degenerate system with levels $\log n$ suffices \cite{FS15}. Proposals exist for encoding truncated
+Dirichlet series in a Hamiltonian \cite{TDL13} and for logarithmic spectra with cold atoms \cite{GMVS13}; low Riemann zeros were located with a trapped
+ion, by a different mechanism \cite{He21}. A Leech zero is a sharp target in the convergent region. Numerically
+\tier{X}, keeping the levels $n\le50$ moves the zero near $12.6964+875.0112\,i$ to $12.7068+875.0150\,i$, and $n\le300$ to
+$12.6963+875.0111\,i$. Tolerance to errors in the populations is not studied (direction~1).
+\item \textbf{Rigorous numerics.} Interval arithmetic is standard practice for certified zeros of zeta functions \cite{PT21}. Large
+optimisation proofs have been checked by proof assistants \cite{Hales17}, sphere packing in dimension $8$ is verified in
+Lean \cite{SPL26}, and Lean libraries for verified numerics are appearing \cite{FloatLib26,LeanCert}. Three of our pieces are not specific to
+Leech: the explicit Euler--Maclaurin enclosure of $\zeta$, the zero-existence criterion and the transport of
+one zero to infinitely many.
+\item \textbf{Secrecy coding.} For lattice codes on the Gaussian wiretap channel, the eavesdropper's success is controlled by a
+theta series, and the secrecy gain is a ratio of theta functions \cite{OSB16,EH11}. The scale there is set by the channel. Reading $\Phi$ as a worst-case loss
+over unknown channel quality is a hypothesis (direction~8).
+\item \textbf{Sampling on lattices.} For sampling random fields in three dimensions, FCC is optimal at low rate and BCC at high
+rate \cite{KAH05}; a general error bound is exact at both ends \cite{AC18}. This is the trade-off of Section~\ref{sec:usecases}. That the
+m.c.c.\ lattice helps at intermediate rates is a hypothesis, and the stakes are small: the relative efficiency quoted
+in \cite{KAH05} is $1.09$.
+\item \textbf{Quantisation: no gain expected.} BCC is the best lattice quantiser in dimension three \cite{BS83}; the m.c.c.\ lattice is optimal only among
+isodual lattices \cite{CS07}.
+\item \textbf{Soft matter: a limit, not an application.} For the self-dual two-scale Gaussian at density one, the
+energy that selects the m.c.c.\ lattice is at most about $4\cdot10^{-20}$ of the amplitude of the first Gaussian, per particle \tier{X}. For an amplitude of
+$1$\,eV this is about $5\cdot10^{-16}$\,K, so no thermal system could show the selection at that density. The theorem of Section~\ref{sec:geom} is mathematical; we claim no material that realises it.
+\end{itemize}
+
 \section{Going further}\label{sec:further}
 
-\paragraph{Building on the OpenAI Lean development \cite{OpenAI26}.} Our audit script finds
-$227$ modules in the import cone of the planar universal optimality theorem, no
-\texttt{sorry}, no custom axiom, and numerical certificates discharged inside Lean by
-\texttt{decide}; these counts come from a text scan, not from a rebuild \tier{C}. Three
-concrete targets would make Theorem~\ref{thm:lean} unconditional:
-\begin{problem}[Poisson summation for rank-two lattices]\label{pb:poisson}
-Formalise, for Schwartz $f$,
-\[\sum_{\lambda\in\Lambda}f(c+\lambda)=\frac1N\sum_{\xi\in\Lambda^*}\hat f(\xi)\,e^{2\pi i\langle\xi,c\rangle},\]
-and deduce the periodic deficit identity.
-\end{problem}
-\begin{problem}[First-shell strictness]
-Extract from the upstream certificates a formal proof that the auxiliary function lies
-strictly below the Gaussian on $0<\abs x<\sqrt{2/\sqrt3}$.
-\end{problem}
-\begin{problem}[Planar packing rigidity]
-Formalise the uniqueness of the densest periodic circle packing (Voronoi cell area bound on
-the flat torus).
-\end{problem}
+The directions are ranked by our estimate of value and feasibility. Each has a first step, a success criterion and a
+stopping criterion, to be preregistered before any computation.
 
-\paragraph{The Riemann hypothesis archive of Alp\"oge and Claude \cite{AC26}.} If that proof
-is accepted by the community, D5 and D6 become unconditional; with S2 and the classical
-non-vanishing on the edge of the strip, this would give $\varphi(A_2)=\varphi(E_8)=-\tfrac12$. We do not assume this. The archive has been criticised,
-and an audit \cite{Schiller26} does not certify it. The proposal compatible with our rules is
-to keep RH and GRH as hypotheses of every statement, and to treat the archive as an object
-of audit (statement fidelity of its top-level theorem, axiom footprint, non-vacuity of its
-predicates) rather than as an import.
+\begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
+\item \textbf{A certified small simulator of one orthogonality time.}
+\emph{First step:} enclose in Arb the zeros of the series truncated at $N=20,50,300$ near $12.696+875.011\,i$, with bounded
+errors on the populations. \emph{Success:} an explicit $N$ and error budget for which the truncated amplitude has a certified zero
+within a stated distance of the Leech zero. \emph{Stop:} if the tolerated relative error on the populations is below $10^{-4}$.
+\item \textbf{Which primes forbid orthogonality?} Explain the gap between $\sigma^*=12.926$ and $13.411$ (Section~\ref{sec:phys}) relation by relation.
+\emph{First step:} compute $\sigma^*$ for the same populations when only the relations among powers of $2$ are kept. \emph{Success:} a certified share of the
+shift for each prime. \emph{Stop:} if more than three primes are needed for $90\%$ of it, record a numerical remark.
+\item \textbf{More of the arithmetic side in Lean.} \emph{First step:} make centre and radius parameters of the certificate of
+Theorem~\ref{thm:leechlean}(5) and run it on the rightmost zero of Theorem~\ref{thm:zeros}. \emph{Success:} kernel-checked zeros in
+all $51$ squares, hence $\sigma^*>12.6864$ in Lean. The bracket A3 would come next, with Deligne's bound as an explicit hypothesis.
+\emph{Stop:} if one zero costs more than an hour of kernel time.
+\item \textbf{Unconditional periodic uniqueness in the plane.} Two inputs remain (Section~\ref{sec:lean}): first-shell strictness and
+the uniqueness of the densest periodic circle packing. \emph{First step:} extract from the certificates of \cite{OpenAI26} a formal proof that
+the auxiliary function lies strictly below the Gaussian on $0<\abs x<\sqrt{2/\sqrt3}$. \emph{Success:} Theorem~\ref{thm:lean}(6) without that
+hypothesis; then the Voronoi-cell area bound on the flat torus. \emph{Stop:} if the upstream certificates do not control the
+contact at the first shell, document it and keep the hypothesis.
+\item \textbf{A certified upper bound for $\Phi_3$.} \emph{First step:} combine a lower bound of $m_\alpha$ with an Arb evaluation at the
+m.c.c.\ lattice, over all scales. \emph{Success:} $3\cdot10^{-4}<\Phi_3<6.9\cdot10^{-4}$ with both sides certified. \emph{Stop:} if $m_\alpha$ must be
+taken from the preprint \cite{LW26}, state the result as conditional.
+\item \textbf{Certified $\varphi$ beyond level one:} $D_4$, $K_{12}$, the Barnes--Wall lattice. \emph{First step:} split each theta series into Eisenstein and cusp
+parts and list the Euler factors. \emph{Success:} a certified bracket narrower than $10^{-6}$ for two of them, and a test of the analogue of
+Conjecture~\ref{conj:hecke}. \emph{Stop:} without a usable Hecke decomposition after two weeks, give only dominance bounds.
+\item \textbf{How often does orthogonality occur?} \emph{First step:} count the zeros of $Z$ with $12.3<\Re s<12.5$ and $0<\Im s\le1000$ by a certified argument
+principle. \emph{Success:} a certified count, compared with the density predicted by almost periodicity. \emph{Stop:} beyond $48$ core-hours, restrict to
+$\Im s\le200$.
+\item \textbf{$\Phi$ and secrecy gain.} \emph{First step:} express the secrecy gain of \cite{OSB16} for FCC, BCC, m.c.c.\ and $D_4$ in terms of $r_L(\alpha)$. \emph{Success:} a proved
+inequality between $\Phi^W$ and a worst-case secrecy loss over a range of channels. \emph{Stop:} if the normalisation by $\Z^n$ makes the two
+orderings unrelated for $d=3,4$, say so.
+\item \textbf{Zeros beyond convergence in conformal field theory.} \emph{First step:} for the theory $\Lambda(A_2)$ of item H4, compute the constrained Epstein
+series of \cite{BC22} and its dominance bound; compare with the $L$-functions of \cite{Perl25}. \emph{Success:} a certified zero beyond absolute
+convergence, or a proof that there is none. \emph{Stop:} if the series is an Euler product, record ``unfrustrated''.
+\item \textbf{A reusable dominance lemma in Lean} for Dirichlet series with non-negative coefficients and a tail bound. \emph{First step:} isolate the argument
+of Theorem~\ref{thm:leechlean}(4). \emph{Success:} it reproduces $13.412$ and applies to a second series. \emph{Stop:} if kernel time grows more than fivefold.
+\end{enumerate}
 
-\paragraph{Dual-scale problems.}
+\paragraph{Open questions without a schedule.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}
 $\Phi_3$ is attained only at the m.c.c.\ lattice (up to isometry), with
 $\Phi_3=F(\mathrm{m.c.c.})\approx6.845\cdot10^{-4}$.
 \end{conjecture}
 \begin{problem} Is there always a self-dual minimiser of $\Phi_d$, as
 Proposition~\ref{prop:selfdual} gives in the convex case? Does it always coincide with the
-densest isodual lattice?
+densest isodual lattice? What are $\Phi_5,\Phi_6,\Phi_7$ and their minimisers?
 \end{problem}
-\begin{problem} Compute $\Phi_5,\Phi_6,\Phi_7$ and their minimisers, and close the certified gap
-$3\cdot10^{-4}<\Phi_3\lessapprox6.845\cdot10^{-4}$ (a certified upper bound is a single evaluation at the m.c.c.\ lattice) with the Certify layer of Section~\ref{sec:solver}.
+\begin{problem} Is $\sigma^*$ for the Leech lattice attained by a zero, or only approached?
 \end{problem}
 \begin{problem} Formalise Lemma~\ref{lem:reflection} and Theorem~\ref{thm:obstruction} in Lean~4. For
-$d=2$ the Poisson identity of Problem~\ref{pb:poisson} is the missing tool. For general $d$,
-the kernel-checked symmetric-square work of the author \cite{Callens26} gives a template:
+$d=2$ the Gaussian Poisson identity is now available (Section~\ref{sec:f8}, A4); for general $d$ it is missing from Mathlib.
+The kernel-checked symmetric-square work of the author \cite{Callens26} gives a template for certificates:
 ball arithmetic, then exact recognition, then a Lean statement.
 \end{problem}
 
-\paragraph{Open problems on the arithmetic side.}
-\begin{problem} Determine $\sup\Re\rho$ for $\zeta_{\Lambda_{24}}$; in particular decide
-whether it lies in $(12.9,13.0)$ as the heuristic suggests. A proof needs an argument on the
-whole Kronecker torus, not a search.
-\end{problem}
-\begin{problem} Compute $\varphi$ for $D_4$, $K_{12}$ and the
-Barnes--Wall lattice (the Niemeier lattices are done in Section~\ref{sec:f9}, and Conjecture~\ref{conj:hecke} is settled for even unimodular lattices by item A1 of Section~\ref{sec:f8}), and test its analogue beyond level one.
-\end{problem}
-\begin{problem} Move the certificates into Lean: formalise the dominance lemma and the
-argument-principle count so that Theorems~\ref{thm:zeros} and~\ref{thm:dom} rise from
-\tier{B} to \tier{A}.
-\emph{First steps (v3.7).} For the Dirichlet series $\sum a(n)n^{-s}$, with $a(n)$ defined by an explicit formula in the
-divisor sums $\sigma_{11},\sigma_5$, the Lean kernel now checks: $691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$; for
-$\Re s>12$ the series equals $\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr)$; it has no zero for
-$\Re s\ge 27/2$; and $|\tau(n)|\le\tfrac65 n^6$ for all $n\ge1$ (standard axioms only, rebuilt by a second agent; tier A
-proposed, not yet accepted; not yet covered by \texttt{lake build}). This is formalisation of known mathematics. It does not reach $13.412$, certifies no zero,
-and does not prove in Lean that $a(n)$ counts vectors of the Leech lattice.
-\end{problem}
+\paragraph{The Riemann hypothesis archive of Alp\"oge and Claude \cite{AC26}.} If that proof
+is accepted by the community, D5 and D6 become unconditional; with S2 and the classical
+non-vanishing on the edge of the strip, this would give $\varphi(A_2)=\varphi(E_8)=-\tfrac12$. We do not assume this. The archive has been criticised,
+and an audit \cite{Schiller26} does not certify it. We therefore keep RH and GRH as hypotheses of every statement, and treat the archive as an object
+of audit (statement fidelity, axiom footprint, non-vacuity of its predicates) rather than as an import.
 
 \section{Limitations and disclosure}
 
-The certified computations have not been re-run by an independent person. A second literature review (zbMATH and citation trails; MathSciNet and Google Scholar
-were not available) found that the existence of infinitely many zeros of
-$\zeta_{\Lambda_{24}}$ in $\Re s>12$ is proved in \cite{NP16} and that $3.2\times10^{6}$ zeros
-were computed, without certificates and without a table of values, in \cite{Pro12}; a 2007
-survey \cite{Steuding07} had stated that nothing definite was known. As far as these searches
-went, what remains ours on the arithmetic side is certified computation for instances of
-known methods: Arb certificates of explicit zeros, the certified zero-free bound $13.412$ and
-the certified bracket for $\sup\Re\rho$. None of these is a new theorem. The Lean results are
-conditional on statement fidelity and, for the uniqueness chain, on three explicit
-hypotheses. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
+The certified computations have not been re-run by an independent person. Our literature searches used
+zbMATH and citation trails; MathSciNet and Google Scholar were not available, and most physics sources of
+Sections~\ref{sec:phys} and~\ref{sec:uses} were read in part only. The existence of the Leech zeros beyond
+the abscissa is due to \cite{NP16} and their large-scale computation to \cite{Pro12}; a 2007
+survey \cite{Steuding07} had stated that nothing definite was known. What remains ours on the arithmetic side, as far as these searches
+went, is certified computation and formal proof for instances of
+known methods: explicit zeros, the zero-free bound $13.412$, the bracket for $\sup\Re\rho$, and the Lean proofs of Theorem~\ref{thm:leechlean}. None of these is a
+new theorem. The Lean results are
+conditional on statement fidelity; those on the Leech series await human review, with the limits listed in Section~\ref{sec:leechlean}, and the uniqueness chain keeps two explicit
+hypotheses. The physical reading concerns a toy system with an engineered spectrum, and applies a published dictionary; its proofs and numbers have not been checked by a second agent. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
 minima are numerical, so a missed global minimum would make $\Phi$ too small. The identification
 with the m.c.c.\ lattice is numerical. The obstruction theorem is very probably known. The observations of Section~\ref{sec:method} are anecdotes. This document, the
 code and the proofs were prepared with Claude (Anthropic) under the direction of the
@@ -738,7 +977,7 @@ Lean~4 development (2026), \url{https://github.com/openai/math}.
 \bibitem{FP26} M.~Faulhuber, P.~Petersen, \emph{Uniqueness of the hexagonal lattice's universal
 optimality}, arXiv:2611.06278 (2026).
 \bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free
-half-plane of a random Epstein zeta function}, arXiv:1305.1333.
+half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227; arXiv:1305.1333.
 \bibitem{Steuding07} J.~Steuding, \emph{On the value-distribution of Epstein zeta-functions},
 Publ.\ Mat.\ (2007), volume extra.
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
@@ -774,7 +1013,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{rustySUNDIALS} X.~Callens, \texttt{rusty-SUNDIALS}, Rust port of SUNDIALS,
 \url{https://github.com/xaviercallens/rusty-SUNDIALS}.
 \bibitem{LW26} S.~Luo, J.~Wei, On Sarnak--Str\"ombergsson conjecture, arXiv:2609.17356 (2026, preprint).
-\bibitem{BM89} Berg\'e, Martinet, paper on dual-extreme lattices (title not verified), J.~Number Theory 32 (1989), 14ff (not read; zbMATH record only).
+\bibitem{BM89} A.-M.~Berg\'e, J.~Martinet, \emph{Sur un probl\`eme de dualit\'e li\'e aux sph\`eres en g\'eom\'etrie des nombres}, J.~Number Theory 32 (1989), 14--42 (bibliographic record only; not read).
 \bibitem{TS08} S.~Torquato, F.~H.~Stillinger, New duality relations for classical ground states, Phys.\ Rev.\ Lett.\ 100 (2008), 020602.
 \bibitem{AdRvdL12} J.~Arias de Reyna, J.~van de Lune, Some bounds and limits in the theory of Riemann's zeta function, J.~Math.\ Anal.\ Appl.\ 396 (2012), 199--214.
 \bibitem{NP16} T.~Nakamura, \L.~Pa\'nkowski, \emph{Value distribution for the derivatives of the logarithm of $L$-functions from the Selberg class in the half-plane of absolute convergence}, J.~Math.\ Anal.\ Appl.\ 433 (2016), 566--577; arXiv:1501.02045 (corollary and page numbers cited here are those of arXiv v5; the journal version was not read).
@@ -784,5 +1023,44 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{Banks26} W.~D.~Banks, \emph{Zeros of the Dirichlet series of even zeta values}, arXiv:2607.20758 (2026, preprint).
 \bibitem{Nak22} T.~Nakamura, \emph{Zeta distributions generated by Dirichlet series and their (quasi) infinite divisibility}, arXiv:2209.13257 (2022, preprint).
 \bibitem{Man26} M.~Mantovanelli, \emph{The right edge of the zero set of the Fibonacci zeta function}, arXiv:2609.04993 (2026, preprint).
+\bibitem{TauCeti} The Tau Ceti contributors, \emph{TauCeti}, AI-written Lean~4 library, commit \texttt{d91980bd} (tag v4.36.0), \url{https://github.com/TauCetiProject/TauCeti}.
+\bibitem{Mack10} R.~Mack, J.~P.~Dahl, H.~Moya-Cessa, W.~T.~Strunz, R.~Walser, W.~P.~Schleich, \emph{Riemann zeta function from wave-packet dynamics}, Phys.\ Rev.\ A 82 (2010) 032119.
+\bibitem{FS13} C.~Feiler, W.~P.~Schleich, \emph{Entanglement and analytical continuation: an intimate relation told by the Riemann zeta function}, New J.~Phys.\ 15 (2013) 063009.
+\bibitem{FS15} C.~Feiler, W.~P.~Schleich, \emph{Dirichlet series as interfering probability amplitudes for quantum measurements}, New J.~Phys.\ 17 (2015) 063040.
+\bibitem{GMVS13} F.~Gleisberg, R.~Mack, K.~Vogel, W.~P.~Schleich, \emph{Factorization with a logarithmic energy spectrum}, New J.~Phys.\ 15 (2013) 023037 (abstract read).
+\bibitem{Julia90} B.~Julia, \emph{Statistical theory of numbers}, in Number Theory and Physics, Springer Proc.\ Phys.\ 47 (1990) 276--293 (abstract and part of the introduction read).
+\bibitem{Spector90} D.~Spector, \emph{Supersymmetry and the M\"obius inversion function}, Commun.\ Math.\ Phys.\ 127 (1990) 239--252 (bibliographic record only; not read).
+\bibitem{Spector98} D.~Spector, \emph{Duality, partial supersymmetry, and arithmetic number theory}, J.~Math.\ Phys.\ 39 (1998) 1919--1927; arXiv:hep-th/9710002.
+\bibitem{SH11} D.~Schumayer, D.~A.~W.~Hutchinson, \emph{Colloquium: Physics of the Riemann hypothesis}, Rev.\ Mod.\ Phys.\ 83 (2011) 307--330; arXiv:1101.3116.
+\bibitem{BL57} P.~Bocchieri, A.~Loinger, \emph{Quantum recurrence theorem}, Phys.\ Rev.\ 107 (1957) 337--338 (abstract read).
+\bibitem{dCMS17} A.~del Campo, J.~Molina-Vilaplana, J.~Sonner, \emph{Scrambling the spectral form factor: unitarity constraints and exact results}, Phys.\ Rev.\ D 95 (2017) 126008; arXiv:1702.04350.
+\bibitem{Cotler17} J.~S.~Cotler et al., \emph{Black holes and random matrices}, JHEP 05 (2017) 118; arXiv:1611.04650.
+\bibitem{Heyl13} M.~Heyl, A.~Polkovnikov, S.~Kehrein, \emph{Dynamical quantum phase transitions in the transverse-field Ising model}, Phys.\ Rev.\ Lett.\ 110 (2013) 135704; arXiv:1206.2505.
+\bibitem{Heyl18} M.~Heyl, \emph{Dynamical quantum phase transitions: a review}, Rep.\ Prog.\ Phys.\ 81 (2018) 054001; arXiv:1709.07461.
+\bibitem{BDL05} I.~Bena, M.~Droz, A.~Lipowski, \emph{Statistical mechanics of equilibrium and nonequilibrium phase transitions: the Yang--Lee formalism}, Int.\ J.~Mod.\ Phys.\ B 19 (2005) 4269--4329; arXiv:cond-mat/0510278.
+\bibitem{WL12} B.-B.~Wei, R.-B.~Liu, \emph{Lee--Yang zeros and critical times in decoherence of a probe spin coupled to a bath}, Phys.\ Rev.\ Lett.\ 109 (2012) 185701; arXiv:1206.2077.
+\bibitem{Peng15} X.~Peng, H.~Zhou, B.-B.~Wei, J.~Cui, J.~Du, R.-B.~Liu, \emph{Experimental observation of Lee--Yang zeros}, Phys.\ Rev.\ Lett.\ 114 (2015) 010601; arXiv:1403.5383.
+\bibitem{TDL13} B.~T.~Torosov, G.~Della Valle, S.~Longhi, \emph{Quantum simulation of the Riemann--Hurwitz zeta function}, Phys.\ Rev.\ A 87 (2013) 032103; arXiv:1306.0692.
+\bibitem{He21} R.~He et al., \emph{Riemann zeros from Floquet engineering a trapped-ion qubit}, npj Quantum Inf.\ 7 (2021) 109 (abstract read).
+\bibitem{ML98} N.~Margolus, L.~B.~Levitin, \emph{The maximum speed of dynamical evolution}, Physica D 120 (1998) 188--195; arXiv:quant-ph/9710043.
+\bibitem{QCHL26} Z.~Qiu, X.~Cheng, H.~Hao, J.~Liu, \emph{Body-centred cubic and face-centred cubic lattices as minimizers of the three-dimensional Epstein zeta function}, arXiv:2612.01679 (2026, preprint).
+\bibitem{FR26} F.~Francesconi, J.~Rowlett, \emph{Extrema of spectral determinants on boxes}, arXiv:2606.21442 (2026, preprint).
+\bibitem{Kirsten10} K.~Kirsten, \emph{Basic zeta functions and some applications in physics}, in A Window into Zeta and Modular Physics, MSRI Publ.\ 57 (2010) 101--143; arXiv:1005.2389.
+\bibitem{Witten07} E.~Witten, \emph{Three-dimensional gravity revisited}, arXiv:0706.3359 (2007).
+\bibitem{AJ20} N.~Afkhami-Jeddi, H.~Cohn, T.~Hartman, D.~de Laat, A.~Tajdini, \emph{High-dimensional sphere packing and the modular bootstrap}, JHEP 12 (2020) 066; arXiv:2006.02560.
+\bibitem{MW20} A.~Maloney, E.~Witten, \emph{Averaging over Narain moduli space}, JHEP 10 (2020) 187; arXiv:2006.04855.
+\bibitem{BC22} N.~Benjamin, C.-H.~Chang, \emph{Scalar modular bootstrap and zeros of the Riemann zeta function}, JHEP 11 (2022) 143; arXiv:2208.02259.
+\bibitem{Perl25} E.~Perlmutter, \emph{An L-function approach to two-dimensional conformal field theory}, arXiv:2509.21672 (2025, preprint; abstract read).
+\bibitem{BS83} E.~S.~Barnes, N.~J.~A.~Sloane, \emph{The optimal lattice quantizer in three dimensions}, SIAM J.~Algebr.\ Discrete Methods 4 (1983) 30--41 (abstract read).
+\bibitem{CS07} J.~H.~Conway, N.~J.~A.~Sloane, \emph{The optimal isodual lattice quantizer in three dimensions}, Adv.\ Math.\ Commun.\ 1 (2007) 257--260; arXiv:math/0701080.
+\bibitem{KAH05} H.~R.~K\"unsch, E.~Agrell, F.~A.~Hamprecht, \emph{Optimal lattices for sampling}, IEEE Trans.\ Inf.\ Theory 51 (2005) 634--647.
+\bibitem{AC18} E.~Agrell, B.~Csebfalvi, \emph{Multidimensional sampling of isotropically bandlimited signals}, IEEE Signal Process.\ Lett.\ 25 (2018) 383--387; arXiv:1703.00471.
+\bibitem{OSB16} F.~Oggier, P.~Sol\'e, J.-C.~Belfiore, \emph{Lattice codes for the wiretap Gaussian channel: construction and analysis}, IEEE Trans.\ Inf.\ Theory 62 (2016) 5690--5708; arXiv:1103.4086.
+\bibitem{EH11} A.-M.~Ernvall-Hyt\"onen, \emph{On a conjecture by Belfiore and Sol\'e on some lattices}, arXiv:1104.3739 (2011).
+\bibitem{Hales17} T.~Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math.\ Pi 5 (2017) e2; arXiv:1501.02155.
+\bibitem{SPL26} S.~Hariharan, C.~Birkbeck, S.~Lee, H.~K.~G.~Ma, B.~Mehta, A.~Poiroux, M.~Viazovska, \emph{Progress in formalizing sphere packing in dimension 8}, arXiv:2604.23468 (2026).
+\bibitem{FloatLib26} R.~J.~George, W.~Adkisson, A.~Anandkumar, \emph{FloatLib: verified floating-point arithmetic and numerical computation in Lean}, arXiv:2609.19352 (2026, preprint; abstract read).
+\bibitem{LeanCert} \emph{LeanCert}, Lean~4 library for certified interval arithmetic, \url{https://github.com/alerad/leancert} (README read).
+\bibitem{PT21} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull.\ London Math.\ Soc.\ 53 (2021) 792--797; arXiv:2004.09765.
 \end{thebibliography}
 \end{document}
