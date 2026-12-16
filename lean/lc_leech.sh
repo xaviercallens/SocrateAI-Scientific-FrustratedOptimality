@@ -1,6 +1,7 @@
 #!/bin/bash
 # lean/lc_leech.sh <file.lean> [Module.Name]
 # Build recipe of lean/ROADMAP_LEECH.md section 1 (repo pin: Lean v4.34.0-rc2, Mathlib 85e3a25e00).
+# ROOT=<dir>/lean overrides the --root directory (default: this repo), e.g. to build from a fresh clone.
 # No lake (root fs full). One build at a time (~7 GB RAM). Oleans and logs go to /mnt/data.
 set -u
 ulimit -v 16000000              # address-space cap: lean mmaps 6 GB of oleans
@@ -13,7 +14,8 @@ LP=$LP:$P/LeanSearchClient/.lake/build/lib/lean:$P/plausible/.lake/build/lib/lea
 OUT=/mnt/data/xdev-cache/leech-olean          # our own oleans, outside the repo and outside /
 mkdir -p $OUT/FrustratedOptimality $OUT/logs
 export LEAN_PATH=$LP:$OUT
-ARGS=(-DautoImplicit=false --root=/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/lean -j1)
+ROOT=${ROOT:-/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/lean}   # override for a fresh clone: ROOT=<clone>/lean
+ARGS=(-DautoImplicit=false --root=$ROOT -j1)
 if [ $# -ge 2 ]; then f=$(echo $2 | tr . /); ARGS+=(-o $OUT/$f.olean -i $OUT/$f.ilean); fi
 s=$(date +%s)
 taskset -c 2,3 nice -n 19 $LEAN "${ARGS[@]}" "$1"; rc=$?
