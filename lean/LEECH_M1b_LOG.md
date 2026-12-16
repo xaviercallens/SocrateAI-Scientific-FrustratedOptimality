@@ -87,3 +87,59 @@ lean/lc_leech.sh $A
 - `tau` is defined through Mathlib's Δ = η²⁴; the identity with q∏(1−qⁿ)²⁴ is Mathlib's `discriminant_eq_q_prod`
   (not re-proved here). M5 (lattice meaning of a(n)) stays open. `LeechZeros.lean` untouched (human gate).
 - `LeechTau` is not added to the root `FrustratedOptimality.lean` (same as `LeechCoeff`).
+
+### Producer's mutation check (M1b; outside the repo, `/mnt/data/xdev-cache/leech-olean/mutants/M1b_mut.lean`)
+
+`tau 2 = -23` and `691·a(n) = 65521·(σ₁₁ − τ)`: both fail (`ring failed`, lines 142 and 154), rc=1.
+
+## M2b — `lean/FrustratedOptimality/LeechM2b.lean` (no zero in Re s ≥ 27/2)
+
+New file importing only `FrustratedOptimality.LeechCoeff` (so `LeechCoeff.lean`, under review, is unchanged).
+Compile: `rc=0 seconds=56`, no warnings. No `sorry`, `native_decide`, `axiom`, `set_option` (`grep`).
+
+Main theorem (elaborated):
+`@leech_LSeries_ne_zero_of_twentyseven_halves_le_re : ∀ {s : ℂ}, 27 / 2 ≤ s.re → LSeries leechCoeff s ≠ 0`.
+Summability on the region: `leechCoeff_LSeriesSummable` (12 < s.re), used in the proof.
+
+Argument (same skeleton as M2a). For σ ≥ 27/2 and n ≥ 3: (2/n)^σ ≤ (2/n)^{27/2} = (2/n)^{13}·√(2/n) ≤ (2/n)^{13}·rr n,
+with rr n = rtNum n / 10⁵, rtNum n = ⌈10⁵√(2/n)⌉ for n = 3..40 (table, checked by `interval_cases` + `norm_num`:
+2/n ≤ rr n²) and rtNum n = 22087 ≥ 10⁵√(2/41) for n > 40.
+**Deviation from the roadmap row** (N = 20, margin 0.6 %): I took N = 40 and a cruder tail
+Σ_{n>40} 1/n² ≤ 1/40 (telescoping) with √(2/n) ≤ √(2/41), because a sharper n^{-5/2} tail would need
+irrational telescoping. Numbers (Python `Fraction`, scratch script, not archived): finite part
+Σ_{n=3..40} a(n)(2/n)^{13} rr(n) = 178037.41 ≤ 178038; tail 259·2¹³·0.22087/40 = 11715.65; total 189753.65 < 196560,
+margin ≈ 6806 (3.5 %). Exact a3(11..40) by `decide +kernel` (`a3_eleven_to_forty`; a3 40 alone takes < 6 s).
+
+Theorems: `a3_eleven_to_forty rtNum(def) rr(def) rr_nonneg sqrt_le_rr bw2(def) bw2_nonneg bw2_finite bw2_tail_le
+sq_tail bw2_partial norm_term_le_bw2 leech_LSeries_ne_zero_of_twentyseven_halves_le_re`.
+
+```bash
+lean/lc_leech.sh lean/FrustratedOptimality/LeechCoeff.lean FrustratedOptimality.LeechCoeff
+lean/lc_leech.sh lean/FrustratedOptimality/LeechM2b.lean FrustratedOptimality.LeechM2b
+A=/mnt/data/xdev-cache/leech-olean/AuditM2b.lean
+{ echo "import FrustratedOptimality.LeechM2b"; echo "open FrustratedOptimality.Leech"
+  for t in a3_eleven_to_forty rr_nonneg sqrt_le_rr bw2_nonneg bw2_finite bw2_tail_le sq_tail bw2_partial \
+    norm_term_le_bw2 leech_LSeries_ne_zero_of_twentyseven_halves_le_re; do echo "#print axioms $t"; done; } > $A
+lean/lc_leech.sh $A
+```
+
+`#print axioms` (log `/mnt/data/xdev-cache/leech-olean/logs/m2b_axioms.log`):
+
+```
+'FrustratedOptimality.Leech.a3_eleven_to_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.rr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.sqrt_le_rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw2_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw2_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.sq_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw2_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.norm_term_le_bw2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.leech_LSeries_ne_zero_of_twentyseven_halves_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+Producer's mutant: `bw2_finite … ≤ 178037` (true value 178037.41) fails (rc=1, unsolved goals at `bw2_finite`).
+
+Left open: M2c/M2d (13.42 / 13.412, need R1), M2e (explicit Hecke bound), M5, the gate on `LeechZeros.a`.
