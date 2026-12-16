@@ -60,7 +60,11 @@ Status.
 - Below a_c the statement is false: FCC and BCC win there (F9-H2 Theorem B, [B]).
 - UPDATE 2026-12-15 (F13-T1, VERIFIED accept_with_notes): proved for every a >= 10.79296875 [C+B+B*]; the a-interval
   certificates are float64 intervals in Rust, Arb-audited on samples only.
-- Open: only the window (a_c, 10.79296875), width 0.048.
+- UPDATE 2026-12-16 (F15-W, VERIFIED accept_with_notes): the window (a_c, 10.79296875] is closed. C3-sharp now holds
+  for every a > a_c (and a < 1/a_c), among lattices; nothing at a = a_c. Tiers: [C] lemmas (new Lemma W2s, checked by the
+  verifier), [B] near zones and basins, [B*] for the window branch and bound W3 (float64, Arb-sampled only).
+  F15-H re-certified every leaf of the F13-T1 a-interval runs and of the F12-H4 far zone in Arb: those parts are now [B].
+- Open: Arb re-certification of W3; a statement at a = a_c (coexistence); Lean.
 Proof strategy. Close the window (a_c + eps, 24) with the F11 Rust certifier, with the scale a as a sixth interval
 variable (the energy is monotone in each Gaussian scale term, which gives easy enclosures in a). Near a_c the gap
 vanishes, so the realistic target is [a_c + 0.05, 24], together with a separate local argument at a_c. A full proof
@@ -99,6 +103,10 @@ d = 5: max min(N, N*) >= 7/5 > 4^{1/5}, so D5 and D5* are excluded exactly [B+C]
 certified strict local maximum; global maximality [X] only; known bound gives max <= sqrt2 (Berge-Martinet constant,
 secondary source only). Physics: lattice ground state at a = 40 and 80 is D4 / Lambda_5 [X]. The d = 5 prediction
 (neither the densest lattice nor its dual) holds.
+UPDATE 2026-12-16 (F15-D, VERIFIED accept_with_notes): gap 7/5 <= M_5 <= sqrt2 still open. New: own exact proof of
+N(L)N(L*) <= 2 in d = 5 [B exact + C + L]; Lemma B (a local maximiser has N = N*) [C+L+B]; Lemma L (certified
+neighbourhood where Lambda_5 strictly wins, tangent slice) [B+C]; Reduction R (a counterexample lies in a thin polytope
+of the D5 or A5^3 cone) [C+L]; searches find nothing above 7/5 [X].
 
 ### C7. The minimax lattice of Phi_3 is the max-min lattice
 Statement. The lattice that realises Phi_3 (inf over L of the sup over scales of the relative loss) is mcc, the same
@@ -129,3 +137,7 @@ the mcc lattice is not shown to be the ground state and configurations that are 
 
 ## Status update 2026-12-15 (F12 complete, all four verified)
 C1 [B] verified; C3 for a >= 24 [C+B+B*] verified; C5 (no tricritical point) [B] verified; C8 [C+B] verified. Open: C2, C3 on (a_c, 24), C4, C5', C6, C7.
+UPDATE 2026-12-16 (F15-N, VERIFIED accept_with_notes): non-lattice periodic configurations with k = 2..8 points per
+cell at a = 16, 24, 40: nothing below mcc [X] (200 starts per k; weak for k >= 5; the refined end points are NOT
+local minima, they descend to lattices). mcc dynamical matrix positive at all sampled wave vectors [B]. Still open.
+

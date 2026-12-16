@@ -58,3 +58,10 @@ Kill: D_N > 1e-12 for E8, or D_N = 0 for a Niemeier lattice.
 The physics bridge with the note's other dual-scale model, the compression coefficient
 outside the Niemeier test, the pruning and trajectory toys. These belong to other projects and are not in this
 public repository.
+
+## Outcome (F15-M, 2026-12-16, VERIFIED accept_with_notes; files in experiments/F15_night/M)
+B2: Leech exponent from the last decade [1e4, 1e5]: 12.928 against 12.926342 (error 0.0015 < 0.05) [X]; kill not fired.
+A hand proof [C] gives B2 for every even unimodular lattice of rank 8, 16 and 24 (it uses phi > 0 from F8/F9 [B] and
+cited theorems [L]); the verifier found no gap and notes it is probably classical in substance (Wiener, Hewitt-Williamson,
+Bohr); no literature search was done. A3^8 and D24 fits stay below 12: phi is not resolved numerically there.
+B3: D_1000(E8) = 0 exactly and D_N > 0 for all 23 Niemeier lattices with roots (N >= 6) [C].
