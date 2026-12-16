@@ -1,0 +1,5 @@
+tau equal to producer up to 200000 : True
+sigma_11 equal to producer up to 200000 : True
+Leech a(1..5): [0, 196560, 16773120, 398034000, 4629381120]
+Niemeier h = 2, 3, 4, 46: a(1) = 24h and equal to producer up to 200000
+E8 equal; E8 a(1..3) = [240, 2160, 6720]

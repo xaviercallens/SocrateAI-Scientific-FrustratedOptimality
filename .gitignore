@@ -19,3 +19,5 @@ __pycache__/
 experiments/F15_night/*/scratch/
 experiments/F15_night/**/*.npy
 experiments/F15_night/**/*.bin
+experiments/F15_night/**/*.pkl
+experiments/F15_night/night_queue.pid

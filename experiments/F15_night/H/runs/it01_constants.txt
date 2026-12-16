@@ -1,0 +1,8 @@
+ln2 - LN2_HI - LN2_LO = [1.1612227e-26 +/- 2.30e-34]  in (0, 2e-26): True
+LN2_HI = 0x1.62e42fee00000p-1 significant bits: 32 -> k * LN2_HI exact for |k| < 2^21
+f64 PI < pi < next_up(PI): True True
+3.65 > 36/pi^2 = [3.647562611 +/- 1.25e-10] True
+1.54296875^3 > 36/pi^2: True
+17! < 2^53: True  0.35^17/17! * 1.42 < 1e-22: True
+e^0.36 <= 1.44: True  e^0.35 <= 1.42: True  e^709 > 8e307: True  e^-720 < 2.2250738585072014e-308: True
+ln-series tail factor: 1 - 0.1716^2 >= 0.97: True ; max |s| = (sqrt2-1)/(sqrt2+1) = [0.17157288 +/- 4.75e-9]

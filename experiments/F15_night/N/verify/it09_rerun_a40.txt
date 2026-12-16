@@ -1,0 +1,4 @@
+{"a": 40.0, "eps": 0.1, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[3.13242e+6 +/- 1.83]"}
+{"a": 40.0, "eps": 0.01, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.97116e+5 +/- 0.127]"}
+{"a": 40.0, "eps": 0.001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.47797e+5 +/- 0.411]"}
+{"a": 40.0, "eps": 0.0001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.47354e+5 +/- 0.440]"}

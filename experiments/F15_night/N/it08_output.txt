@@ -1,0 +1,6 @@
+scratch/dec/k2.jsonl: 131 sets enumerated, 49 lattices, 82 non-lattice
+  a=16.0: best gap 2.79451 (g=4, T=[3]), dmin2=1.17128, qmin2=1.17128; max tau=min(dmin2,qmin2) over sets = 1.17128
+  a=40.0: best gap 42.6125 (g=4, T=[2]), dmin2=1.17334, qmin2=1.17334; max tau=min(dmin2,qmin2) over sets = 1.17334
+scratch/dec/k3.jsonl: 1201 sets enumerated, 91 lattices, 1110 non-lattice
+  a=16.0: best gap 6.39312 (g=6, T=[1, 5]), dmin2=1.15194, qmin2=1.11063; max tau=min(dmin2,qmin2) over sets = 1.11063
+  a=40.0: best gap 898.587 (g=6, T=[4, 5]), dmin2=1.14576, qmin2=1.12909; max tau=min(dmin2,qmin2) over sets = 1.12909

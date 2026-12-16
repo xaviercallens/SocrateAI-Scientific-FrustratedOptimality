@@ -1,0 +1,5 @@
+audit ../runs/w3.json: A = [10.744520942758754, 10.79296875], claim Phi >= Phi* + 0.0: 1500 boxes, 6000 points, violations 0, smallest margin 1.382e-04
+
+real	4m24.537s
+user	2m11.948s
+sys	0m0.025s

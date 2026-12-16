@@ -1,0 +1,1 @@
+6 accepted boxes, 240 points: max ||S||_F = 0.020581 (sigma0 0.0078125), outside: 240; energy checks 0: below BCC 0, min log V(G) - log V(BCC) = nan

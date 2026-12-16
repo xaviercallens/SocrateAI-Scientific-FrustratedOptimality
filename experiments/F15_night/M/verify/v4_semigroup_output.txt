@@ -1,0 +1,3 @@
+X = 60 | BFS closure size: 311 | free-basis set size: 311 | equal sets: True | distinct exponent vectors: 311 (= set size means no two vectors give the same value)
+X = 300 | BFS closure size: 2006 | free-basis set size: 2006 | equal sets: True | distinct exponent vectors: 2006 (= set size means no two vectors give the same value)
+X = 2000 | BFS closure size: 16708 | free-basis set size: 16708 | equal sets: True | distinct exponent vectors: 16708 (= set size means no two vectors give the same value)

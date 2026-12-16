@@ -1,0 +1,9 @@
+10.79296875_11.79296875 {"closures": 173, "points": 519, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 254s
+11.79296875_13.79296875 {"closures": 332, "points": 996, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 543s
+13.79296875_16 {"closures": 495, "points": 1485, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 796s
+16_16.25 {"closures": 660, "points": 1980, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 1057s
+16.25_17.25 {"closures": 815, "points": 2445, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 1302s
+17.25_19.25 {"closures": 975, "points": 2925, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 1544s
+19.25_23.25 {"closures": 1153, "points": 3459, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 1729s
+23.25_24 {"closures": 1317, "points": 3951, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604} 1898s
+FINAL {"closures": 1317, "points": 3951, "viol_bound": 0, "viol_chord": 0, "viol_claim": 0, "viol_phistar": 0, "min_bound_slack": 0.0011312602252011336, "min_claim_margin": 0.0017599499416424604}

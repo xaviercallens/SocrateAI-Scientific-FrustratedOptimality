@@ -1,0 +1,4 @@
+{"idx": 23215, "kind": 1, "ok": true, "maxdepth": 20, "seconds": 0.6, "nodes": 217, "minmargin": 0.0005587505478328823, "T2": 108, "T4": 1}
+{"idx": 23226, "kind": 1, "ok": true, "maxdepth": 20, "seconds": 0.5, "nodes": 215, "minmargin": 0.009829982600801554, "T2": 108}
+{"idx": 23227, "kind": 1, "ok": true, "maxdepth": 20, "seconds": 0.4, "nodes": 173, "minmargin": 9.405936821713724e-05, "T4": 2, "T2": 85}
+{"idx": 31017, "kind": 1, "ok": true, "maxdepth": 20, "seconds": 0.9, "nodes": 361, "minmargin": 5.460391428478524e-05, "T2": 181}

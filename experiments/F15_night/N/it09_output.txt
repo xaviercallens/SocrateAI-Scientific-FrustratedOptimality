@@ -1,0 +1,13 @@
+# a = 16, 24: PHONON_PREC=400 (from it09_output_prec400.txt); a = 40: PHONON_PREC=1100 (it09_output_a40_prec1100.txt)
+{"a": 16.0, "eps": 0.1, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[1.83147e+5 +/- 0.480]"}
+{"a": 16.0, "eps": 0.01, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[1.05439e+5 +/- 0.471]"}
+{"a": 16.0, "eps": 0.001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[1.04351e+5 +/- 0.129]"}
+{"a": 16.0, "eps": 0.0001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[1.04340e+5 +/- 0.402]"}
+{"a": 24.0, "eps": 0.1, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[5.41596e+5 +/- 0.153]"}
+{"a": 24.0, "eps": 0.01, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[2.59637e+5 +/- 0.333]"}
+{"a": 24.0, "eps": 0.001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[2.53850e+5 +/- 0.225]"}
+{"a": 24.0, "eps": 0.0001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[2.53794e+5 +/- 0.363]"}
+{"a": 40.0, "eps": 0.1, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[3.13242e+6 +/- 1.83]"}
+{"a": 40.0, "eps": 0.01, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.97116e+5 +/- 0.127]"}
+{"a": 40.0, "eps": 0.001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.47797e+5 +/- 0.411]"}
+{"a": 40.0, "eps": 0.0001, "positive": 60, "negative": 0, "undecided": 0, "min_schur_over_eps2_scale": "[7.47354e+5 +/- 0.440]"}

@@ -1,0 +1,38 @@
+wbasin: 7 boxes from w2/boxes_it06.txt
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.0000e0  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.0000e0  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.0000e0  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.0000e0  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.0000e0  0s
+level 5: eval 32 closed 0 infeasible 4 local 0 split 28  total 63  open_vol 8.7500e-1  0s
+level 6: eval 56 closed 0 infeasible 6 local 0 split 50  total 119  open_vol 7.8125e-1  0s
+level 7: eval 100 closed 0 infeasible 4 local 0 split 96  total 219  open_vol 7.5000e-1  0s
+level 8: eval 192 closed 4 infeasible 22 local 0 split 166  total 411  open_vol 6.4844e-1  0s
+level 9: eval 332 closed 30 infeasible 39 local 0 split 263  total 743  open_vol 5.1367e-1  0s
+level 10: eval 526 closed 61 infeasible 78 local 0 split 387  total 1269  open_vol 3.7793e-1  1s
+level 11: eval 774 closed 64 infeasible 125 local 0 split 585  total 2043  open_vol 2.8564e-1  1s
+level 12: eval 1170 closed 93 infeasible 170 local 0 split 907  total 3213  open_vol 2.2144e-1  2s
+level 13: eval 1814 closed 257 infeasible 308 local 0 split 1249  total 5027  open_vol 1.5247e-1  2s
+level 14: eval 2498 closed 457 infeasible 511 local 0 split 1530  total 7525  open_vol 9.3384e-2  5s
+level 15: eval 3060 closed 430 infeasible 521 local 0 split 2109  total 10585  open_vol 6.4362e-2  10s
+level 16: eval 4218 closed 581 infeasible 747 local 0 split 2890  total 14803  open_vol 4.4098e-2  17s
+level 17: eval 5780 closed 967 infeasible 891 local 0 split 3922  total 20583  open_vol 2.9922e-2  27s
+level 18: eval 7844 closed 1851 infeasible 1443 local 0 split 4550  total 28427  open_vol 1.7357e-2  42s
+level 19: eval 9100 closed 1782 infeasible 1823 local 0 split 5495  total 37527  open_vol 1.0481e-2  56s
+level 20: eval 10990 closed 1496 infeasible 2318 local 0 split 7176  total 48517  open_vol 6.8436e-3  76s
+level 21: eval 14352 closed 2908 infeasible 2805 local 0 split 8639  total 62869  open_vol 4.1194e-3  100s
+level 22: eval 17278 closed 4090 infeasible 3254 local 0 split 9934  total 80147  open_vol 2.3685e-3  127s
+level 23: eval 19868 closed 4512 infeasible 4037 local 0 split 11319  total 100015  open_vol 1.3493e-3  156s
+level 24: eval 22638 closed 4888 infeasible 4647 local 0 split 13103  total 122653  open_vol 7.8100e-4  184s
+level 25: eval 26206 closed 4549 infeasible 4177 local 1152 split 16328  total 148859  open_vol 4.8661e-4  212s
+level 26: eval 32656 closed 4673 infeasible 3619 local 576 split 23788  total 181515  open_vol 3.5447e-4  243s
+level 27: eval 47576 closed 5545 infeasible 10058 local 0 split 31973  total 229091  open_vol 2.3822e-4  274s
+level 28: eval 63946 closed 5374 infeasible 9448 local 0 split 49124  total 293037  open_vol 1.8300e-4  305s
+level 29: eval 98248 closed 6422 infeasible 12227 local 0 split 79599  total 391285  open_vol 1.4826e-4  341s
+level 30: eval 159198 closed 6997 infeasible 48123 local 0 split 104078  total 550483  open_vol 9.6930e-5  380s
+STOP: cap reached; open boxes 208156
+{"alo": 10.744520942758754, "ahi": 10.79296875, "probe": true, "complete": false, "shift": 0, "k": 10, "g11lo": 1.14453125, "root": [[1.1875507889761499, 1.1875507889761499, 0.3938502629920499, 0.3938502629920499, -0.3998502629920499],[1.1935507889761496, 1.1935507889761496, 0.3998502629920499, 0.3998502629920499, -0.3938502629920499]], "phistar_lo_hi": -3.797272967865355e1, "phistar_hi_hi": -3.815646955585474e1, "local_min_mu": NaN, "closed": 58031, "infeasible": 111405, "local": 1728, "evaluated": 550483, "failed": 0, "open": 208156, "open_vol": 9.693019092082977e-5, "covered": "1073637746/2^30", "seconds": 380.1, "basin_leaves": 1728, "asplit_closed": 8600, "asplit": 6, "azr": 0.01}
+
+real	6m20.149s
+user	1m42.972s
+sys	0m0.094s

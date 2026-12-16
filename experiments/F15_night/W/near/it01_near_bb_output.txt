@@ -1,0 +1,13 @@
+round 5: leaves 0, open 32, min width 5.00e-01, 0s
+round 10: leaves 248, open 198, min width 2.50e-01, 0s
+round 15: leaves 768, open 256, min width 1.25e-01, 0s
+round 20: leaves 1455, open 424, min width 6.25e-02, 1s
+round 25: leaves 2455, open 570, min width 3.12e-02, 1s
+round 30: leaves 3505, open 412, min width 1.56e-02, 1s
+round 35: leaves 4348, open 396, min width 7.81e-03, 1s
+round 40: leaves 5079, open 98, min width 3.91e-03, 1s
+a0=10.744140625 Ztau=0.4 Zperp=1.0 xi=0.04: leaves=5179 (centre 99, tangent 5080, zeroth 0), open=0, time 1s
+
+real	0m2.747s
+user	0m0.774s
+sys	0m0.074s

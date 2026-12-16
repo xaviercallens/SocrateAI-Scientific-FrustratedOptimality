@@ -1,0 +1,1 @@
+{"X": 10000, "plant": true, "elements": 97325, "S_X": 2.51505602542834e+50, "fit_last_decade": 12.866825190488631, "fit_prev_decade": 12.861604768054555, "fit_half1": 12.8735172812361, "fit_half2": 12.860136885551658, "secant_last_decade": 12.872290174557275, "secant_prev_decade": 12.821493857338508, "target": 12.92634170047337, "error_last_decade": 0.05951650998473923}

@@ -1,0 +1,2 @@
+../scratch/it11_lam_1.390907.npy: start m = 1.390906574 -> free ascent m = 1.400000000000, active 20+20
+../scratch/it11_lam_1.390388.npy: start m = 1.390388203 -> free ascent m = 1.400000000000, active 20+20

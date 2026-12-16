@@ -1,0 +1,11 @@
+53a L shells [(Fraction(7, 5), 10), (Fraction(8, 5), 5), (Fraction(2, 1), 10), (Fraction(13, 5), 5)] 
+   L* shells [(Fraction(7, 5), 10), (Fraction(8, 5), 5), (Fraction(2, 1), 10), (Fraction(13, 5), 5)]
+c L shells [(Fraction(7, 5), 10), (Fraction(8, 5), 5), (Fraction(2, 1), 10), (Fraction(13, 5), 5)] 
+   L* shells [(Fraction(7, 5), 10), (Fraction(8, 5), 5), (Fraction(2, 1), 10), (Fraction(13, 5), 5)]
+sigma_min (float SVD, correct coords) = 0.2133546340612994  rank 15
+[planted] coords without the 1/sqrt2 normalisation: sigma_min = 0.3007049045589187 (would be a different, invalid c)
+c=0.0079402 ||P0||=2.6180340 lmin(Q0)=0.3819660 rho=3.000000 radius=1.008298e-03
+|H|_F = 1.007e-03: max m over 60 random tangent directions = 1.399590423  (< 1.4: True)
+|H|_F = 3.025e-03: max m over 60 random tangent directions = 1.398850026  (< 1.4: True)
+|H|_F = 1.008e-02: max m over 60 random tangent directions = 1.395919400  (< 1.4: True)
+|H|_F = 3.025e-02: max m over 60 random tangent directions = 1.388064250  (< 1.4: True)

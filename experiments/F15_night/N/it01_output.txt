@@ -1,0 +1,8 @@
+k=1 mcc: m=7.1278629712259292e-26 ref=7.1278629712259142e-26 rel=2.09e-15
+k=1 FCC: m=8.5669713648807002e-26 ref=8.5669713648808334e-26 rel=-1.55e-14
+a=16.0: m_mcc=7.127863e-26  supercell max rel dev=3.87e+06
+a=24.0: m_mcc=4.757395e-39  supercell max rel dev=2.07e+19
+a=40.0: m_mcc=2.119347e-65  supercell max rel dev=5.98e+44
+grad B rel err 7.192231239710537e-10  grad s rel err 8.36196684832901e-10
+time per eval+grad (k=4, incl enum) ms 14.330463409423828
+time per eval+grad (k=8, fixed enum) ms 2.3173904418945312 nterms 106 92

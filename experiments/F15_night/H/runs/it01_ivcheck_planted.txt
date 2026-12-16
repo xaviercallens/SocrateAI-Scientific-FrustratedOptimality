@@ -1,0 +1,39 @@
+evaluations 379587, violations 12, ENTIRE outputs 8912
+  abs            n=  20000 violations=0 entire=0
+  add            n=  20000 violations=0 entire=7
+  addf           n=  20000 violations=0 entire=3
+  ball           n=  20000 violations=2 entire=393
+  div            n=  20000 violations=0 entire=3885
+  exp            n=  20000 violations=0 entire=0
+  exp_fast_pt    n=  20000 violations=1 entire=0
+  exp_point_pt   n=  20000 violations=0 entire=0
+  exp_slow       n=  20000 violations=1 entire=0
+  ln             n=  20000 violations=0 entire=115
+  ln2            n=      1 violations=0 entire=0
+  ln_pt          n=  19583 violations=0 entire=0
+  mul            n=  20000 violations=0 entire=61
+  neg            n=  20000 violations=2 entire=0
+  pi             n=      1 violations=0 entire=0
+  pi_series      n=      1 violations=0 entire=0
+  powi3          n=  20000 violations=2 entire=503
+  recip          n=  20000 violations=1 entire=3913
+  scale          n=  20000 violations=3 entire=26
+  sqr            n=  20000 violations=0 entire=0
+  sqrt           n=  20000 violations=0 entire=0
+  sqrt2          n=      1 violations=0 entire=0
+  sub            n=  20000 violations=0 entire=6
+  widest relative width of point exp_fast_pt: 1.727e-14
+  widest relative width of point exp_point_pt: 2.512e-15
+  widest relative width of point ln_pt: 9.973e-15
+  VIOLATION ('powi3', [3.493530440883149e+27, 3.493530440883149e+27, 4.263768291122032e+82, 4.263768291122033e+82], '')
+  VIOLATION ('powi3', [-2.2232680746597753, -2.1061462556267134, -10.989438303241572, -10.165995744526798], '')
+  VIOLATION ('recip', [1.4548337360379949e-56, 1.454833736037995e-56, 6.873637689509036e+55, 6.873637689509036e+55], '')
+  VIOLATION ('exp_slow', [1.764511630646173e-55, 1.764511630646173e-55, 0.9999999999999996, 1.0], '')
+  VIOLATION ('scale', [6.13103618593662e-309, 1.4601624710297727e-11, -474.9570539090096, -3.467572327344002e-09, -2.911978884281986e-306], '')
+  VIOLATION ('exp_fast_pt', [0.6274801028607897, 1.8728851500353827, 1.8728851500353942], '')
+  VIOLATION ('neg', [-771.6117550761749, 1.7976931348623157e+308, -8.988465674311578e+307, 771.6117550761749], '')
+  VIOLATION ('neg', [1.666872316943861e-308, 1.6668723169438615e-308, -1.6668723169438615e-308, -1.6668723169438615e-308], '')
+  VIOLATION ('ball', [-3.75, 1.3143419901305514e+79, 5e-324, 1.3143419901305516e+79], '')
+  VIOLATION ('scale', [4.25, 4.250000000000001, -6.213949863659696e-68, -2.6409286920553718e-67, -2.6409286920553714e-67], '')
+  VIOLATION ('ball', [0.125, 320.66686173652937, 0.12500000000000003, 320.7918617365294], '')
+  VIOLATION ('scale', [0.00029719616810480954, 0.0002971961681048096, 0.0009811180872477635, 2.915845359883555e-07, 2.915845359883555e-07], '')

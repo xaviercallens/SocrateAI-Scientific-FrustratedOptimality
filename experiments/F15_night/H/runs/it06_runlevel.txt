@@ -1,0 +1,10 @@
+[10.79296875, 11.79296875] g11lo=1.14453125 R1 True R2 True R4 True R5 True (closed 269051, infeasible 194274, near 9114, boxes 944877)
+[11.79296875, 13.79296875] g11lo=1.1484375 R1 True R2 True R4 True R5 True (closed 124081, infeasible 90767, near 8026, boxes 445747)
+[13.79296875, 16] g11lo=1.15625 R1 True R2 True R4 True R5 True (closed 76528, infeasible 57887, near 6613, boxes 282055)
+[16, 16.25] g11lo=1.1640625 R1 True R2 True R4 True R5 True (closed 54748, infeasible 42236, near 4661, boxes 203289)
+[16.25, 17.25] g11lo=1.1640625 R1 True R2 True R4 True R5 True (closed 55755, infeasible 43111, near 4846, boxes 207423)
+[17.25, 19.25] g11lo=1.16796875 R1 True R2 True R4 True R5 True (closed 53647, infeasible 42014, near 4828, boxes 200977)
+[19.25, 23.25] g11lo=1.171875 R1 True R2 True R4 True R5 True (closed 51146, infeasible 39307, near 5033, boxes 190971)
+[23.25, 24] g11lo=1.17578125 R1 True R2 True R4 True R5 True (closed 38572, infeasible 29447, near 3587, boxes 143211)
+R3 contiguous cover of [10.79296875, 24]: True | 10.79296875 = 2763/256
+ALL RUN-LEVEL CHECKS: True

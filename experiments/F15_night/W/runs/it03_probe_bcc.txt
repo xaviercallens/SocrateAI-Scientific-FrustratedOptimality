@@ -1,0 +1,36 @@
+basin BCC p*~[1.1905507889761497, 1.1905507889761497, 0.3968502629920499, 0.3968502629920499, -0.3968502629920499] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.6299605249474366, 0.6299605249474366, 0.6299605249474366] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.6299605249474366, 0.6299605249474366, 0.0] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.6299605249474366, 0.0, 0.6299605249474366] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.6299605249474366, 0.0, -0.6299605249474366] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.0, 0.6299605249474366, 0.6299605249474366] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+basin FCC p*~[1.2599210498948732, 1.2599210498948732, 0.0, 0.6299605249474366, -0.6299605249474366] box half-widths [9.72747802734375e-5, 0.00015926361083984375, 0.0001888275146484375, 0.0001888275146484375, 0.000438690185546875]
+level 0: eval 1 closed 0 infeasible 0 local 0 split 1  total 1  open_vol 1.0000e0  0s
+level 1: eval 2 closed 0 infeasible 0 local 0 split 2  total 3  open_vol 1.0000e0  0s
+level 2: eval 4 closed 0 infeasible 0 local 0 split 4  total 7  open_vol 1.0000e0  0s
+level 3: eval 8 closed 0 infeasible 0 local 0 split 8  total 15  open_vol 1.0000e0  0s
+level 4: eval 16 closed 0 infeasible 0 local 0 split 16  total 31  open_vol 1.0000e0  0s
+level 5: eval 32 closed 0 infeasible 4 local 0 split 28  total 63  open_vol 8.7500e-1  0s
+level 6: eval 56 closed 0 infeasible 6 local 0 split 50  total 119  open_vol 7.8125e-1  0s
+level 7: eval 100 closed 0 infeasible 4 local 0 split 96  total 219  open_vol 7.5000e-1  0s
+level 8: eval 192 closed 4 infeasible 22 local 0 split 166  total 411  open_vol 6.4844e-1  1s
+level 9: eval 332 closed 30 infeasible 39 local 0 split 263  total 743  open_vol 5.1367e-1  2s
+level 10: eval 526 closed 61 infeasible 78 local 0 split 387  total 1269  open_vol 3.7793e-1  3s
+level 11: eval 774 closed 64 infeasible 125 local 0 split 585  total 2043  open_vol 2.8564e-1  4s
+level 12: eval 1170 closed 93 infeasible 170 local 0 split 907  total 3213  open_vol 2.2144e-1  7s
+level 13: eval 1814 closed 257 infeasible 308 local 0 split 1249  total 5027  open_vol 1.5247e-1  11s
+level 14: eval 2498 closed 457 infeasible 521 local 0 split 1520  total 7525  open_vol 9.2773e-2  18s
+level 15: eval 3040 closed 430 infeasible 511 local 0 split 2099  total 10565  open_vol 6.4056e-2  25s
+level 16: eval 4198 closed 581 infeasible 763 local 0 split 2854  total 14763  open_vol 4.3549e-2  37s
+level 17: eval 5708 closed 967 infeasible 908 local 0 split 3833  total 20471  open_vol 2.9243e-2  53s
+level 18: eval 7666 closed 1860 infeasible 1483 local 0 split 4323  total 28137  open_vol 1.6491e-2  72s
+level 19: eval 8646 closed 1830 infeasible 1759 local 0 split 5057  total 36783  open_vol 9.6455e-3  93s
+level 20: eval 10114 closed 1507 infeasible 1911 local 0 split 6696  total 46897  open_vol 6.3858e-3  123s
+level 21: eval 13392 closed 2894 infeasible 2575 local 0 split 7923  total 60289  open_vol 3.7780e-3  319s
+level 22: eval 15846 closed 4052 infeasible 2840 local 0 split 8954  total 76135  open_vol 2.1348e-3  595s
+STOP: cap reached; open boxes 17908
+{"alo": 10.744520942758754, "ahi": 10.79296875, "probe": true, "complete": false, "shift": 0, "k": 10, "g11lo": 1.14453125, "root": [[1.1875507889761499, 1.1875507889761499, 0.3938502629920499, 0.3938502629920499, -0.3998502629920499],[1.1935507889761496, 1.1935507889761496, 0.3998502629920499, 0.3998502629920499, -0.3938502629920499]], "phistar_lo_hi": -3.797272967865355e1, "phistar_hi_hi": -3.815646955585474e1, "local_min_mu": NaN, "closed": 15087, "infeasible": 14027, "local": 0, "evaluated": 76135, "failed": 0, "open": 17908, "open_vol": 2.1347999572753906e-3, "covered": "4185350/2^22", "seconds": 594.7, "basin_leaves": 0, "asplit_closed": 706, "asplit": 8, "azr": 0.05}
+
+real	9m54.725s
+user	0m44.981s
+sys	0m0.067s

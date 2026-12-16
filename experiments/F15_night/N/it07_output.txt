@@ -1,0 +1,30 @@
+hcp (k=2)                                            a=  16 gap=1.33227e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=7.0e-12
+hcp (k=2)                                            a=  24 gap=595.765 lattice=False dmin2=1.21625 qmin2=1.09627 dmax=0.0e+00
+hcp (k=2)                                            a=  40 gap=125895 lattice=False dmin2=1.21430 qmin2=1.09803 dmax=6.0e-11
+diamond (k=2)                                        a=  16 gap=4.76008e+09 lattice=False dmin2=0.75000 qmin2=0.75000 dmax=0.0e+00
+diamond (k=2)                                        a=  24 gap=4.64458e+14 lattice=False dmin2=0.75000 qmin2=0.75000 dmax=0.0e+00
+diamond (k=2)                                        a=  40 gap=4.42178e+24 lattice=False dmin2=0.75000 qmin2=0.75000 dmax=0.0e+00
+simple hexagonal x2 / AA (k=2)                       a=  16 gap=8309.47 lattice=True dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+simple hexagonal x2 / AA (k=2)                       a=  24 gap=1.51241e+06 lattice=True dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+simple hexagonal x2 / AA (k=2)                       a=  40 gap=5.02116e+10 lattice=True dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+dhcp ABAC (k=4)                                      a=  16 gap=17.1012 lattice=False dmin2=1.22806 qmin2=1.08572 dmax=0.0e+00
+dhcp ABAC (k=4)                                      a=  24 gap=218.384 lattice=False dmin2=1.20658 qmin2=1.09144 dmax=0.0e+00
+dhcp ABAC (k=4)                                      a=  40 gap=31862 lattice=False dmin2=1.18812 qmin2=1.09792 dmax=0.0e+00
+wurtzite (k=4)                                       a=  16 gap=0.0134867 lattice=False dmin2=1.20048 qmin2=1.21121 dmax=1.2e-07
+wurtzite (k=4)                                       a=  24 gap=1.09583e+16 lattice=False dmin2=0.73220 qmin2=0.69177 dmax=0.0e+00
+wurtzite (k=4)                                       a=  40 gap=1.63389e+27 lattice=False dmin2=0.70752 qmin2=0.69290 dmax=0.0e+00
+beta-tin (k=4, conventional)                         a=  16 gap=3084.2 lattice=False dmin2=1.03079 qmin2=1.03792 dmax=0.0e+00
+beta-tin (k=4, conventional)                         a=  24 gap=235316 lattice=False dmin2=1.03231 qmin2=1.03603 dmax=5.3e-31
+beta-tin (k=4, conventional)                         a=  40 gap=1.40145e+09 lattice=False dmin2=1.03315 qmin2=1.03498 dmax=0.0e+00
+A15 (k=8)                                            a=  16 gap=6224.1 lattice=False dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+A15 (k=8)                                            a=  24 gap=1.13428e+06 lattice=False dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+A15 (k=8)                                            a=  40 gap=3.76587e+10 lattice=False dmin2=1.00000 qmin2=1.00000 dmax=0.0e+00
+sc with vacancy-free 2x1x1 shift (k=2)               a=  16 gap=1.33227e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00
+sc with vacancy-free 2x1x1 shift (k=2)               a=  24 gap=-9.76996e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00
+sc with vacancy-free 2x1x1 shift (k=2)               a=  40 gap=-9.32587e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00
+hcp-like stacking of mcc square layers AB' (k=4)     a=  16 gap=284.588 lattice=False dmin2=1.06944 qmin2=1.06548 dmax=0.0e+00
+hcp-like stacking of mcc square layers AB' (k=4)     a=  24 gap=9192.57 lattice=False dmin2=1.06927 qmin2=1.06667 dmax=0.0e+00
+hcp-like stacking of mcc square layers AB' (k=4)     a=  40 gap=9.43421e+06 lattice=False dmin2=1.06925 qmin2=1.06772 dmax=0.0e+00
+ABC stacking of square layers, centred (k=3)         a=  16 gap=1.33227e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00
+ABC stacking of square layers, centred (k=3)         a=  24 gap=-9.76996e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00
+ABC stacking of square layers, centred (k=3)         a=  40 gap=-9.32587e-15 lattice=True dmin2=1.20711 qmin2=1.20711 dmax=0.0e+00

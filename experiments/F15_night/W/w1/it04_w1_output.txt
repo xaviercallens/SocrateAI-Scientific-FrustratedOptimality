@@ -1,0 +1,11 @@
+D(lo) = [-2.7006e-59 +/- 4.24e-64]  D(hi) = [3.1797e-59 +/- 5.95e-66]  signs ok: True
+D' > 0 on [lo, 10.79296875]: 40 pieces, min lower bound of D' = 1.0155e-22
+a = 10.744520942758754: g(a) = log V(BCC) - log V(mcc) = [-9.64323e-15 +/- 1.86e-21]
+a = 10.76: g(a) = log V(BCC) - log V(mcc) = [0.000385016 +/- 2.45e-10]
+a = 10.7744: g(a) = log V(BCC) - log V(mcc) = [0.000744275 +/- 4.48e-10]
+a = 10.79296875: g(a) = log V(BCC) - log V(mcc) = [0.00120907 +/- 2.59e-9]
+W1 CHECK PASSED
+
+real	0m1.385s
+user	0m0.251s
+sys	0m0.031s

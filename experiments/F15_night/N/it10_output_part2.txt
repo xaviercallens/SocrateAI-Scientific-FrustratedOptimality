@@ -1,0 +1,15 @@
+k=8 a=16.0 start=20 gap 59.9468 -> 1.33227e-15 lattice_after=True q=2 dmax=0.0e+00 dmin2=1.20711 qmin2=1.20711
+k=8 a=16.0 start=150 gap 121.727 -> -5.77316e-15 lattice_after=True q=2 dmax=0.0e+00 dmin2=1.20711 qmin2=1.20711
+k=8 a=16.0 start=92 gap 146.007 -> 345.225 lattice_after=False q=20 dmax=7.1e-01 dmin2=1.06435 qmin2=0.95149
+k=8 a=16.0 start=140 gap 249.85 -> -5.77316e-15 lattice_after=True q=2 dmax=0.0e+00 dmin2=1.20711 qmin2=1.20711
+k=8 a=16.0 start=46 gap 275.724 -> 14848.3 lattice_after=False q=2 dmax=5.2e-01 dmin2=0.99849 qmin2=0.99873
+k=8 a=24.0 start=65 gap 41402.9 -> 41402.9 lattice_after=False q=4 dmax=5.0e-25 dmin2=1.05315 qmin2=1.04586
+k=8 a=24.0 start=91 gap 1.13428e+06 -> 41402.9 lattice_after=False q=4 dmax=6.9e-25 dmin2=1.04586 qmin2=1.05315
+k=8 a=24.0 start=118 gap 2.35151e+10 -> 8.00342e+10 lattice_after=False q=132 dmax=3.1e-01 dmin2=0.84663 qmin2=0.96367
+k=8 a=24.0 start=12 gap 4.71188e+10 -> 1.39732e+12 lattice_after=False q=2 dmax=4.3e-04 dmin2=0.81143 qmin2=0.83935
+k=8 a=24.0 start=138 gap 1.57746e+11 -> 1.109e+14 lattice_after=False q=11 dmax=9.9e-01 dmin2=0.76737 qmin2=0.59716
+k=8 a=40.0 start=65 gap 9.36177e+07 -> 9.36177e+07 lattice_after=False q=4 dmax=0.0e+00 dmin2=1.05531 qmin2=1.04758
+k=8 a=40.0 start=91 gap 3.76587e+10 -> 9.36177e+07 lattice_after=False q=4 dmax=5.6e-42 dmin2=1.04758 qmin2=1.05531
+k=8 a=40.0 start=110 gap 7.56061e+27 -> 2.46646e+32 lattice_after=False q=1260 dmax=8.9e-01 dmin2=0.58706 qmin2=0.55957
+k=8 a=40.0 start=140 gap 1.01221e+28 -> 1.72852e+29 lattice_after=False q=6930 dmax=9.9e-01 dmin2=0.85939 qmin2=0.61638
+k=8 a=40.0 start=92 gap 1.77913e+28 -> 3.35833e+28 lattice_after=False q=5544 dmax=9.7e-01 dmin2=0.93870 qmin2=0.62125

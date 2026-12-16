@@ -1,0 +1,5 @@
+jet / inverse / determinant checks: failures 0
+mcc rep boxes: called infeasible 0 (must be 0); near 6 of 6
+FCC p = [1.259921, 1.259921, 0.629961, 0.629961, 0.629961] infeasible: None
+BCC p = [1.190551, 1.190551, 0.39685, 0.39685, -0.39685] infeasible: None
+TOTAL failures 0

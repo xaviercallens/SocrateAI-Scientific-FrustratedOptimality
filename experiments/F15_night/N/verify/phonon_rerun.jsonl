@@ -1,0 +1,2 @@
+{"a": 16.0, "n": 16, "points": 4095, "positive": 4095, "negative": 0, "undecided": 0, "tail": "[6.72e-123 +/- 3.27e-126]", "min_schur_over_scale": "[810.94609 +/- 1.97e-6]", "at": [1, 0, 0]}
+{"a": 40.0, "n": 16, "points": 4095, "positive": 4095, "negative": 0, "undecided": 0, "tail": "[1.42e-318 +/- 1.12e-321]", "min_schur_over_scale": "[1.488e+4 +/- 4.66]", "at": [15, 1, 15]}

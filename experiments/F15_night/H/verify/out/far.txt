@@ -1,0 +1,5 @@
+code 1: 500 leaves, 1000 points, 0 failures, 0s
+code 2: 500 leaves, 1000 points, 0 failures, 18s
+code 3: 500 leaves, 1000 points, 0 failures, 673s
+control mcc: code3 True code2 (must be False) False
+control mcc + 0.2 in g33: code3 (must be False) False

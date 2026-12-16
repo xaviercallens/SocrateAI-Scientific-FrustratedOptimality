@@ -1,0 +1,1 @@
+TILING OK: 472439 leaves tile the root box [1.14453125, 1.14453125, 0.0, 0.0, -0.8984375] x [1.54296875, 1.796875, 0.7734375, 0.7734375, 0.8984375] exactly; kinds {1: 269051, 2: 194274, 3: 9114}; counts equal to the run line: True

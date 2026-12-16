@@ -1,0 +1,19 @@
+(b) volume sum == root volume: True
+leaves_10.79296875_11.79296875.bin: 472439 leaves, 944877 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 269051, 2: 194274, 3: 9114}
+(b) volume sum == root volume: True
+leaves_11.79296875_13.79296875.bin: 222874 leaves, 445747 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 124081, 2: 90767, 3: 8026}
+(b) volume sum == root volume: True
+leaves_13.79296875_16.bin: 141028 leaves, 282055 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 76528, 2: 57887, 3: 6613}
+(b) volume sum == root volume: True
+leaves_16_16.25.bin: 101645 leaves, 203289 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 54748, 2: 42236, 3: 4661}
+(b) volume sum == root volume: True
+leaves_16.25_17.25.bin: 103712 leaves, 207423 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 55755, 2: 43111, 3: 4846}
+(b) volume sum == root volume: True
+leaves_17.25_19.25.bin: 100489 leaves, 200977 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 53647, 2: 42014, 3: 4828}
+(b) volume sum == root volume: True
+leaves_19.25_23.25.bin: 95486 leaves, 190971 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 51146, 2: 39307, 3: 5033}
+(b) volume sum == root volume: True
+far_a24_all.bin: 2402956 leaves, 4805911 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 412683, 2: 1854765, 3: 135508}
+DONE
+(b) volume sum == root volume: True
+leaves_23.25_24.bin: 71606 leaves, 143211 tree nodes, (c) EXACT PARTITION OF THE ROOT BOX: True; kinds {1: 38572, 2: 29447, 3: 3587}

@@ -1,0 +1,27 @@
+evaluations 1897904, violations 0, ENTIRE outputs 44589
+  abs            n= 100000 violations=0 entire=0
+  add            n= 100000 violations=0 entire=16
+  addf           n= 100000 violations=0 entire=3
+  ball           n= 100000 violations=0 entire=1938
+  div            n= 100000 violations=0 entire=19557
+  exp            n= 100000 violations=0 entire=0
+  exp_fast_pt    n= 100000 violations=0 entire=0
+  exp_point_pt   n= 100000 violations=0 entire=0
+  exp_slow       n= 100000 violations=0 entire=0
+  ln             n= 100000 violations=0 entire=597
+  ln2            n=      1 violations=0 entire=0
+  ln_pt          n=  97900 violations=0 entire=0
+  mul            n= 100000 violations=0 entire=287
+  neg            n= 100000 violations=0 entire=0
+  pi             n=      1 violations=0 entire=0
+  pi_series      n=      1 violations=0 entire=0
+  powi3          n= 100000 violations=0 entire=2490
+  recip          n= 100000 violations=0 entire=19578
+  scale          n= 100000 violations=0 entire=113
+  sqr            n= 100000 violations=0 entire=0
+  sqrt           n= 100000 violations=0 entire=0
+  sqrt2          n=      1 violations=0 entire=0
+  sub            n= 100000 violations=0 entire=10
+  widest relative width of point exp_fast_pt: 1.727e-14
+  widest relative width of point exp_point_pt: 2.512e-15
+  widest relative width of point ln_pt: 9.973e-15

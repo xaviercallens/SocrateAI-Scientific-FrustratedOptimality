@@ -1,0 +1,5 @@
+a=16.0: 95 mcc supercells, max |m/m_mcc - 1| = 9.55e-15
+a=24.0: 95 mcc supercells, max |m/m_mcc - 1| = 1.42e-14
+a=40.0: 95 mcc supercells, max |m/m_mcc - 1| = 2.71e-14
+snap q 420 plain vs precise rel -5.551115123125783e-16
+grad d rel err 4.71037461889721e-14

@@ -1,0 +1,12 @@
+D5: min 2, pairs 20, rank(vv^T) 15 (perfect iff 15), det 4.000000, hermite 1.515717
+   LP value 0.4000000000; exact certified c = 2/5 (=0.4000000000); 5c = 2; support 5 (IPM solver, interior point, different support than it05 likely)
+   [F1 planted] drop 1 min vector: LP 0.400000 (should be <= 0.400000)
+   [F2 planted] uniform weights on LP support: max a_i = 2/5
+A5: min 2, pairs 15, rank(vv^T) 15 (perfect iff 15), det 6.000000, hermite 1.397654
+   LP value 0.3333333333; exact certified c = 1/3 (=0.3333333333); 5c = 5/3; support 6 (IPM solver, interior point, different support than it05 likely)
+   [F1 planted] drop 1 min vector: LP 0.333333 (should be <= 0.333333)
+   [F2 planted] uniform weights on LP support: max a_i = 1/3
+A5^3: min 4/3, pairs 15, rank(vv^T) 15 (perfect iff 15), det 0.666667, hermite 1.445962
+   LP value 0.4000000000; exact certified c = 2/5 (=0.4000000000); 5c = 2; support 10 (IPM solver, interior point, different support than it05 likely)
+   [F1 planted] drop 1 min vector: LP 0.400000 (should be <= 0.400000)
+   [F2 planted] uniform weights on LP support: max a_i = 2/5

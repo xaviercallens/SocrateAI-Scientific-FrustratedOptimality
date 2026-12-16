@@ -1,0 +1,9 @@
+t0 = [33.753713256635649619 +/- 2.84e-19]  eps(a0) <= [0.00046023649 +/- 3.20e-12]  Ttilde(a0) <= [0.010413963 +/- 5.50e-11]
+leaves re-checked with Arb: 5179, failures: 0, 33s
+coverage: root box ((-0.4, 0.0, -1.0, 0.0, 0.0), (0.4, 1.0, 1.0, 1.0, 1.0)) is exactly the union of 5179 leaves (all leaves used: True )
+centre lemma: sigma <= [0.0140947 +/- 2.95e-8]  phi <= [0.50235741 +/- 2.63e-9]  psi_max <= [0.00308522 +/- 5.92e-10]  margin = [0.003421262533 +/- 4.84e-13]  positive: True
+NEAR CERTIFICATE PASSED for a0 = 10.744140625, zone |tau| <= 0.4, |d|,|alpha|,|beta|,|gamma| <= 1.0
+
+real	0m35.591s
+user	0m7.793s
+sys	0m0.071s

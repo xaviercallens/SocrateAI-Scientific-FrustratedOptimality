@@ -1,0 +1,4 @@
+D5: N=2 N*=1 det=4.000000  normalised N=1.515717 N*=1.319508 pairs 20/5
+A5: N=2 N*=5/6 det=6.000000  normalised N=1.397654 N*=1.192474 pairs 15/6
+A5^3: N=4/3 N*=3/2 det=0.666667  normalised N=1.445962 N*=1.383162 pairs 15/10
+max over unit tangent H of min_k l_k(H) = -0.053936  => true slope c_true ~ 0.053936 (certified c = 0.0079402)

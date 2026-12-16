@@ -1,0 +1,11 @@
+10.79296875_11.79296875: n=472439 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [190715] all retried ok: True; closed 269051/269051 infeasible 194274/194274 near 9114/9114; minmargin 6.585e-09
+11.79296875_13.79296875: n=222874 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 124081/124081 infeasible 90767/90767 near 8026/8026; minmargin 2.355e-07
+13.79296875_16: n=141028 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 76528/76528 infeasible 57887/57887 near 6613/6613; minmargin 1.867e-06
+16.25_17.25: n=103712 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 55755/55755 infeasible 43111/43111 near 4846/4846; minmargin 1.505e-06
+16_16.25: n=101645 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 54748/54748 infeasible 42236/42236 near 4661/4661; minmargin 1.270e-06
+17.25_19.25: n=100489 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 53647/53647 infeasible 42014/42014 near 4828/4828; minmargin 2.565e-06
+19.25_23.25: n=95486 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [23215, 23226, 23227, 31017] all retried ok: True; closed 51146/51146 infeasible 39307/39307 near 5033/5033; minmargin 4.422e-07
+23.25_24: n=71606 chunks cover 0..n exactly once: True; chunk kind-count mismatches: []; failed at depth 10: [] all retried ok: True; closed 38572/38572 infeasible 29447/29447 near 3587/3587; minmargin 6.131e-06
+TOTAL {'closed': 723528, 'closedN': 723528, 'inf': 539043, 'infN': 539043, 'near': 46708, 'nearN': 46708}
+far: n = 2402956 chunks cover exactly once: True sum n: 2402956 bad listed: 170 bad count by res: 170
+far bad codes: Counter({2: 170})

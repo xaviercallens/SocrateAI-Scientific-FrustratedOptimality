@@ -1,0 +1,22 @@
+10.79296875_11.79296875 {'near_pts': 600, 'near_fail': 0, 'inf_pts': 4500, 'inf_fail': 0} 249s
+11.79296875_13.79296875 {'near_pts': 1200, 'near_fail': 0, 'inf_pts': 9000, 'inf_fail': 0} 500s
+13.79296875_16 {'near_pts': 1800, 'near_fail': 0, 'inf_pts': 13500, 'inf_fail': 0} 699s
+16_16.25 {'near_pts': 2400, 'near_fail': 0, 'inf_pts': 18000, 'inf_fail': 0} 931s
+16.25_17.25 {'near_pts': 3000, 'near_fail': 0, 'inf_pts': 22500, 'inf_fail': 0} 1152s
+17.25_19.25 {'near_pts': 3600, 'near_fail': 0, 'inf_pts': 27000, 'inf_fail': 0} 1343s
+19.25_23.25 {'near_pts': 4200, 'near_fail': 0, 'inf_pts': 31500, 'inf_fail': 0} 1530s
+23.25_24 {'near_pts': 4800, 'near_fail': 0, 'inf_pts': 36000, 'inf_fail': 0} 1676s
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control mcc chart form in zone: True
+control mcc form + 0.05 in g12 in zone (must be False): False
+control closed-leaf points: infeasible 93 /100, in zone 12 /100
+FINAL {'near_pts': 4800, 'near_fail': 0, 'inf_pts': 36000, 'inf_fail': 0} charts 192
