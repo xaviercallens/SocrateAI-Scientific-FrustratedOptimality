@@ -145,7 +145,15 @@ Niemeier + Epstein (0)), raw/I3I5_zb_reviews.log (zbMATH reviews), raw/I3I5_cita
 Steuding 2005, Steuding 2007, Bombieri-Mueller 2008, Booker-Thorne 2014, Arias de Reyna-van de Lune 2012 via the
 Semantic Scholar API), alphaXiv discover (raw/alphaxiv.log).
 
-**Verdict: PARTIAL.** The exact statement (for an even unimodular lattice of rank 2k >= 24, Z_L has zeros with
+**Correction (F4, 2026-12-16; `literature/F4_revue.md`, verified in `literature/F4_VERIFY.md`, LL-13).** For rank 24
+this item is KNOWN: Nakamura-Pankowski, J. Math. Anal. Appl. 433 (2016) 566-577, Cor. 1.6, prove that zeta(s; L24)
+has infinitely many zeros in sigma > 12, and their Cor. 1.6 applies to every Niemeier lattice (inference, not
+published for Niemeier lattices other than Leech); Pankowski-Righetti 2023 Th. 2 also applies. Proskurin,
+Zap. Nauchn. Semin. POMI 404 (2012) 214-221, computed 3.2e6 zeros (Im s <= 1 845 107, real parts in [11.13, 12.85]),
+not certified, no table. Both were missed below. The rank >= 32 part remains NOT FOUND. For I4, the method behind
+sup Re rho is Bombieri-Ghosh 2011 Th. 7; the certified values remain NOT FOUND.
+
+**Verdict (original, superseded for rank 24): PARTIAL.** The exact statement (for an even unimodular lattice of rank 2k >= 24, Z_L has zeros with
 Re s > k if and only if theta_L is not a Hecke eigenform, i.e. has a nonzero cusp component) was NOT FOUND. Its
 mechanism and its analogues are classical:
 - d = 2 analogue, KNOWN: Davenport-Heilbronn (1936) proved that the Epstein zeta of a binary form of class number

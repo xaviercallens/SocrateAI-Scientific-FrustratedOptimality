@@ -47,7 +47,7 @@ ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 - l'encadrement certifié de sup Re ρ (voir l'article) applique la méthode de Bombieri–Ghosh (2011, th. 7) ; seul le calcul certifié est à nous.
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
-Brouillon de l'article : `paper/frustrated_optimality.pdf`.
+Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
 ## Ce qui n'est pas établi
 

@@ -51,6 +51,8 @@
 
 ### Verdict F1-rev (partiel, 14 déc. 2026 ; détails : `literature/F1_revue.md`)
 **Partiel.** Existence de zéros dans Re s > 12 : attendue (Davenport–Heilbronn, Bohr ; Strömbergsson–Södergren pour presque tout réseau, arXiv:1305.1333). Aucun article trouvé sur le Leech ; Steuding 2007 écrit que rien de précis n'est connu. Valeurs explicites et certificat : non trouvés. Sans zbMATH/MathSciNet : à confirmer.
+
+**Corrigé par F4 (16 déc. 2026 ; `literature/F4_revue.md`, `literature/F4_VERIFY.md`, LL-13).** « Aucun article trouvé sur le Leech » était faux : l'existence d'une infinité de zéros dans Re s > 12 est démontrée par Nakamura–Pańkowski (*J. Math. Anal. Appl.* 433 (2016), cor. 1.6) ; Proskurin (*Zap. Nauchn. Semin. POMI* 404 (2012)) a calculé 3,2·10⁶ zéros (Im s ≤ 1 845 107, parties réelles dans [11,13 ; 12,85]), non certifiés, sans table. Restent à nous, dans la limite des recherches : les certificats Arb de zéros explicites, la borne certifiée 13,412, l'encadrement certifié de sup Re ρ. Verdict recommandé : « partiellement connu ».
 - Formaliser en Lean le corollaire de Bohr (infinité de zéros) à partir d'un zéro.
 - Lien avec Strömbergsson–Södergren (sup des parties réelles pour un réseau aléatoire) :
   Leech se comporte-t-il comme un réseau générique ? **F3 (Tier C) : non.** En unités σ/24 il est entre 0,529 et 0,559, soit
