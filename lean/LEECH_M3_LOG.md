@@ -75,3 +75,78 @@ lean/lc_leech.sh /mnt/data/xdev-cache/leech-olean/AuditZeroExist.lean   # `#prin
 - Counting zeros in a square (Rouché / argument principle) is not formalised; not needed for M3.
 - `LeechZeros.lean` not touched. `LeechZeroExist` not added to the root `FrustratedOptimality.lean`.
 - Independent verification (fresh clone, axioms, mutants) is requested.
+
+## R2 — Euler–Maclaurin for ζ (`lean/FrustratedOptimality/LeechEM.lean`), 16 Dec 2026
+
+Producer agent (Claude Code). Nothing here is accepted: every theorem is **proposed tier A (awaiting review)**.
+
+The row closed. Namespace `FrustratedOptimality.EM`. Definitions: `poch w k = w(w+1)…(w+k−1)`,
+`emMain w N K = Σ_{1≤n<N} n^(−w) + N^(1−w)/(w−1) + N^(−w)/2 + Σ_{1≤j<K} poch w j · B_{j+1}/(j+1)! · N^(−w−j)`.
+
+Main theorem `norm_riemannZeta_sub_emMain_le`: for N ≥ 1, m ≥ 1, Re w > 1 − 2m, w ≠ 1,
+
+    ‖ζ w − emMain w N (2m)‖ ≤ ‖poch w (2m)‖ · |B_{2m}| / (2m)! · N^(1 − Re w − 2m) / (Re w + 2m − 1).
+
+The domain covers every Re w > 0 (more than the Re w > 1 that M3 needs). Error order N^{−Re w − 2m + 1}.
+
+| Theorem | Statement |
+|---|---|
+| `abs_bernoulliFun_two_mul_le` | \|B_{2m}(t)\| ≤ \|B_{2m}\| on [0,1] (cosine series) |
+| `integral_bernoulli_parts`, `integral_cpow_eq_trapezoid`, `emPiece_step` | integration by parts on [n, n+1] |
+| `riemannZeta_eq_emMain_sub_of_one_lt_re` | exact formula ζ w = emMain w N K − Σ_i emPiece w K (N+i), Re w > 1, K ≥ 1 |
+| `riemannZeta_eq_emMain_sub` | the same for Re w > 1 − K, w ≠ 1 (identity theorem on `riemannZeta₁`) |
+| `norm_riemannZeta_sub_emMain_le_of_bound` | remainder bound for any order K, given \|B_K(t)\| ≤ C on [0,1] |
+| **`norm_riemannZeta_sub_emMain_le`** | the bound above, even order 2m |
+| `norm_riemannZeta_sub_two_le` | order 2 written out: error ≤ \|w(w+1)\|/12 · N^{−Re w − 1}/(Re w + 1), Re w > −1 |
+| `sanity_zeta_zero`, `sanity_zeta_two` | non-vacuity: ζ(0) = −1/2 from the formula; ‖ζ(2) − 5/3‖ ≤ 1/6 |
+
+Size of the bound at w = 1.384 + 23.33i (floating point in Python, indicative only, not part of any proof):
+m = 3, N = 20: 4.6e-6; m = 5, N = 20: 4.3e-9; m = 6, N = 30: 1.0e-12.
+
+Build: `rc=0 seconds=35`, no warnings; one informational `Try this: ring_nf` message without a location
+(log `/mnt/data/xdev-cache/leech-olean/logs/em_build.log`). Grep for
+`sorry|native_decide|axiom|opaque|implemented_by|set_option|admit`: no match. Producer's mutants
+(`/mnt/data/xdev-cache/leech-olean/mutants/EM_mut{1,2}.lean`): constant 1/12 replaced by 1/13 in the order-2 bound,
+and correction term w N^{−w−1}/12 replaced by /11; both fail (rc=1). This only shows the statements are tied to the
+proofs.
+
+```bash
+cd /home/xavkal/SocrateAI-Scientific-FrustratedOptimality   # or a fresh clone with ROOT=<clone>/lean
+lean/lc_leech.sh lean/FrustratedOptimality/LeechEM.lean FrustratedOptimality.LeechEM
+lean/lc_leech.sh /mnt/data/xdev-cache/leech-olean/AuditEM.lean   # `#print axioms` of the 17 theorems
+```
+
+`#print axioms` (log `/mnt/data/xdev-cache/leech-olean/logs/em_axioms.log`, verbatim):
+
+```
+'FrustratedOptimality.EM.abs_bernoulliFun_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.integral_bernoulli_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.integral_cpow_eq_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.emPiece_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.summable_emPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.norm_tsum_emPiece_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.tsum_emPiece_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.tsum_natAdd_cpow_eq_of_one_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.riemannZeta_eq_emMain_sub_of_one_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrustratedOptimality.EM.differentiable_emPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.differentiableOn_tsum_emPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.riemannZeta_eq_emMain_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.norm_riemannZeta_sub_emMain_le_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrustratedOptimality.EM.norm_riemannZeta_sub_emMain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.norm_riemannZeta_sub_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.sanity_zeta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.EM.sanity_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Left open (after R2)
+
+- R2 is analytic only: M3 still needs R1 (rational enclosures of n^{−w}, N^{1−w}, hence of exp, log, cos, sin) to
+  evaluate `emMain`, then the tail of L(Δ,s) (from M2e) and the certificate (bound on ‖f c‖ and derivative) for R3.
+- ζ(s) and ζ(s−11) are both covered; no bound on ζ′ is given here (R3 can use Cauchy estimates or the circle
+  criterion).
+- `LeechZeros.lean` not touched. `LeechEM` not added to the root `FrustratedOptimality.lean`.
+- Independent verification (fresh clone, axioms, mutants) is requested.
