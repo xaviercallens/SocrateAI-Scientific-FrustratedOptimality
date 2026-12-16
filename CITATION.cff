@@ -15,5 +15,5 @@ keywords:
   - certified numerics
   - ball arithmetic
   - universal optimality
-abstract: "Zéros de la zêta d'Epstein du réseau de Leech dans Re s > 12, certifiés par arithmétique de boules (Arb) et principe de l'argument. L'existence d'une infinité de tels zéros est démontrée par Nakamura et Pańkowski (J. Math. Anal. Appl. 433, 2016, cor. 1.6) et Proskurin (Zap. Nauchn. Semin. POMI 404, 2012) en a calculé 3,2 millions sans certificat ; nous ajoutons des certificats. Résultat de calcul, non relu par des pairs."
+abstract: "Zéros de la zêta d'Epstein du réseau de Leech dans Re s > 12, certifiés par arithmétique de boules (Arb) et principe de l'argument. L'existence d'une infinité de tels zéros est démontrée par Nakamura et Pańkowski (J. Math. Anal. Appl. 433, 2016, cor. 1.6) et Proskurin (Zap. Nauchn. Semin. POMI 404, 2012) a calculé 3,2 millions de zéros, de parties réelles entre 11,13 et 12,85 (donc certains seulement dans Re s > 12), sans certificat ; nous ajoutons des certificats. Résultat de calcul, non relu par des pairs."
 doi: 10.5281/zenodo.25276092
