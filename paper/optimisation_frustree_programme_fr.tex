@@ -55,7 +55,7 @@ désormais un demi-plan sans zéro, un zéro explicite, l'existence d'une infini
 les coefficients comptent les vecteurs de Leech (relecture humaine en attente).
 Cette version ajoute une lecture physique, au moyen d'un dictionnaire connu pour la fonction zêta de
 Riemann et pour les séries de Dirichlet générales \cite{Mack10,FS15} : chaque zéro est un instant où un état
-thermique d'un système jouet d'énergies $\log n$ devient exactement orthogonal à son état initial, et $\varphi$
+thermique cohérent d'un système jouet d'énergies $\log n$ devient exactement orthogonal à son état initial, et $\varphi$
 mesure jusqu'où, depuis la température limite, cela peut se produire. Le spectre est fabriqué pour l'occasion ; aucun
 matériau n'est revendiqué. Nous terminons par des usages possibles et des pistes classées. Les modèles de langage
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
@@ -287,7 +287,7 @@ de Leech \cite{SPLAG}, et il a ramené la question à une vingtaine de lignes à
 sa boîte (Arb le fait), ne compte pas les zéros jusqu'à une hauteur donnée et ne fournit pas de hauteur utilisable pour le point~6 : le
 principe des tiroirs en produit d'astronomiques. Les $50$ autres zéros du théorème~\ref{thm:zeros} et l'encadrement du point~A3
 de la section~\ref{sec:f8} restent de niveau \tier{B} ou \tier{B/C}. Les points~4 et~6 sont énoncés pour $a(n)$ défini par
-\eqref{eq:sigmaformula} ; leur reformulation pour les décomptes du réseau, et le facteur trivial $2^{-s}$ entre $Z$ et
+\eqref{eq:sigmaformula} ; leur reformulation pour les décomptes du réseau (faite seulement pour le demi-plan plus petit $\Re s\ge14$), et le facteur trivial $2^{-s}$ entre $Z$ et
 $\zeta_{\Lambda_{24}}$, ne sont pas formalisés. D'anciens énoncés cibles du dépôt contiennent encore
 \texttt{sorry} ; leur raccord à ces théorèmes est une décision humaine en attente. Les fichiers Leech sont compilés un par un et ne
 sont pas couverts par le \texttt{lake build} par défaut, et le second paquet n'a jamais été construit à partir d'un
@@ -871,13 +871,13 @@ limite $1/12$ ; c'est pour Leech que l'orthogonalité s'en éloigne le plus & C+
 \paragraph{Une orthogonalité interdite par l'arithmétique \tier{B/C}.} Pour $\sigma^*<\beta\le13{,}411$, aucun niveau ne porte plus de la
 moitié de la population ($p_2(13{,}411)=0{,}49998\ldots$). Si les énergies étaient linéairement indépendantes sur $\mathbb Q$, à populations
 égales, le théorème de Kronecker donnerait $\inf_t\abs{A_\beta(t)}=0$ dans tout cet intervalle. Avec les énergies $\log n$, l'infimum est strictement positif
-(proposition~\ref{prop:dict}(4)). L'obstruction vient uniquement de la commensurabilité des niveaux, $\log4=2\log2$,
-$\log6=\log2+\log3$, etc. : on ne peut pas choisir librement les phases. La configuration extrémale trouvée en A3 est
+(proposition~\ref{prop:dict}(4)). L'obstruction vient uniquement des relations linéaires rationnelles entre les niveaux, $\log4=2\log2$,
+$\log6=\log2+\log3$, etc. : on ne peut pas choisir librement les phases. La multiplication par $2$ fait l'essentiel du travail (piste~2 de la section~\ref{sec:further}). La configuration extrémale trouvée en A3 est
 $2^{-it}\to-1$, $p^{-it}\to1$ pour $p$ impair ; elle change le signe des niveaux $n$ dont la valuation $2$-adique $v_2(n)$ est impaire. De fait, la population
 de ces niveaux franchit $\tfrac12$ entre $\beta=12{,}9263417004$ et $12{,}9263417005$, là où se trouve $\sigma^*$ (Arb,
-\texttt{experiments/F17\_physical\_reading} ; pas encore contrôlé par un second agent).
+\texttt{experiments/F17\_physical\_reading} ; recalculé en virgule flottante par un second agent). Cet accord est numérique ; nous n'affirmons ici aucune identité exacte.
 
-\paragraph{Pourquoi cela n'arrive jamais à $E_8$.} Pour $E_8$, les populations se factorisent selon les nombres premiers : l'état est un
+\paragraph{Pourquoi cela n'arrive jamais à $E_8$.} Pour $E_8$, les populations se factorisent selon les nombres premiers : écrit sur des niveaux $\log n$ non dégénérés de mêmes populations, l'état est un
 produit de modes indépendants, un par nombre premier, et aucun facteur de l'amplitude ne s'annule. La série de Leech est une \emph{différence} de deux
 produits eulériens, une partie d'Eisenstein et une partie parabolique, et les zéros sont les points où les deux se compensent.
 
@@ -906,7 +906,7 @@ d'après \cite{LW26} (prépublication). Cela concerne les $s$ réels et $\Phi=0$
 
 \paragraph{Théorie conforme des champs.} Le réseau de Leech définit une théorie holomorphe de charge centrale $24$ \cite{Witten07}, et les bornes
 d'empilement de sphères sont liées au bootstrap modulaire \cite{AJ20}. Les vecteurs du réseau y ont des énergies \emph{linéaires} en $n$, et la fonction de
-partition est $\theta_{\Lambda_{24}}/\eta^{24}$ ; notre $Z$ est, à des facteurs Gamma près, la transformée de Mellin de $\theta_{\Lambda_{24}}-1$. Les zéros de $Z$ ne sont
+partition est $\theta_{\Lambda_{24}}/\eta^{24}$ ; notre $Z$ est, à des facteurs exponentiels et Gamma près, la transformée de Mellin de $\theta_{\Lambda_{24}}-1$. Les zéros de $Z$ ne sont
 pas des zéros de cette fonction de partition. Plus près de notre question, des séries de type Epstein construites sur les opérateurs scalaires
 apparaissent dans le bootstrap des théories $U(1)^c$ \cite{BC22}, les moyennes sur l'espace des modules de Narain sont des séries d'Eisenstein \cite{MW20}, et le
 point~H4 de la section~\ref{sec:f9} étudie la fonction thêta sur ce même espace. Savoir si une théorie conforme possède une série de Dirichlet dont des zéros dépassent
@@ -923,7 +923,9 @@ $A_\beta$ : un système non dégénéré de niveaux $\log n$ suffit donc \cite{F
 dans un hamiltonien \cite{TDL13} et pour des spectres logarithmiques avec des atomes froids \cite{GMVS13} ; les premiers zéros de Riemann ont été localisés avec un ion
 piégé, par un autre mécanisme \cite{He21}. Un zéro de Leech est une cible nette dans le domaine de convergence. Numériquement
 \tier{X}, ne garder que les niveaux $n\le50$ déplace le zéro voisin de $12{,}6964+875{,}0112\,i$ en $12{,}7068+875{,}0150\,i$, et $n\le300$ en
-$12{,}6963+875{,}0111\,i$. La tolérance aux erreurs de population n'est pas étudiée (piste~1).
+$12{,}6963+875{,}0111\,i$. Ce zéro est un cas favorable : pour celui du théorème~\ref{thm:leechlean}(5), $n\le50$ donne $12{,}3899+23{,}2850\,i$, et même $n\le3000$
+ne donne que $12{,}3755+23{,}3246\,i$, au lieu de $12{,}3840+23{,}3300\,i$. Un zéro tardif a aussi son coût : une erreur $\delta E$ sur un niveau décale sa phase de $t\,\delta E$ ; à $t\approx875$, les
+niveaux doivent donc être exacts à bien mieux que $10^{-3}$. La tolérance aux erreurs de population et de niveau n'est pas étudiée (piste~1).
 \item \textbf{Calcul numérique rigoureux.} L'arithmétique d'intervalles est la pratique habituelle pour certifier des zéros de fonctions zêta \cite{PT21}. De
 grandes preuves d'optimisation ont été contrôlées par des assistants de preuve \cite{Hales17}, l'empilement de sphères en dimension $8$ est vérifié en
 Lean \cite{SPL26}, et des bibliothèques Lean de calcul vérifié apparaissent \cite{FloatLib26,LeanCert}. Trois de nos briques ne sont pas propres à
@@ -950,12 +952,13 @@ critère d'arrêt, à préenregistrer avant tout calcul.
 \begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
 \item \textbf{Un petit simulateur certifié d'un instant d'orthogonalité.}
 \emph{Première étape :} encadrer avec Arb les zéros de la série tronquée à $N=20,50,300$ près de $12{,}696+875{,}011\,i$, avec des erreurs
-bornées sur les populations. \emph{Réussite :} un $N$ et un budget d'erreur explicites pour lesquels l'amplitude tronquée a un zéro certifié
+bornées sur les populations et sur les niveaux. \emph{Réussite :} un $N$ et un budget d'erreur explicites pour lesquels l'amplitude tronquée a un zéro certifié
 à une distance annoncée du zéro de Leech. \emph{Arrêt :} si l'erreur relative tolérée sur les populations est inférieure à $10^{-4}$.
 \item \textbf{Quels nombres premiers interdisent l'orthogonalité ?} Expliquer l'écart entre $\sigma^*=12{,}926$ et $13{,}411$
-(section~\ref{sec:phys}) relation par relation. \emph{Première étape :} calculer $\sigma^*$ pour les mêmes populations en ne gardant que les relations entre
-puissances de $2$. \emph{Réussite :} la part certifiée de l'écart due à chaque nombre premier. \emph{Arrêt :} s'il faut plus de trois nombres premiers pour en
-expliquer $90\,\%$, s'en tenir à une remarque numérique.
+(section~\ref{sec:phys}) relation par relation. En virgule flottante \tier{X}, à populations égales, ne garder que $\log2^k=k\log2$ abaisse le seuil de
+$13{,}411$ à $13{,}331$ ; garder $E(2n)=E(n)+\log2$ pour tout $n$, avec des parties impaires indépendantes, l'abaisse à $12{,}932$. Le nombre premier $2$ semble donc expliquer
+environ $99\,\%$ de l'écart. \emph{Première étape :} certifier ces deux seuils avec Arb, y compris le minimum sur la phase commune. \emph{Réussite :} une part certifiée pour le
+nombre premier $2$, et une explication des $0{,}006$ restants. \emph{Arrêt :} si le reste ne se répartit pas nombre premier par nombre premier, ne garder que le résultat pour $2$.
 \item \textbf{Une plus grande part du versant arithmétique en Lean.} \emph{Première étape :} faire du centre et du rayon des paramètres du certificat du
 théorème~\ref{thm:leechlean}(5), et l'appliquer au zéro le plus à droite du théorème~\ref{thm:zeros}. \emph{Réussite :} des zéros vérifiés par le noyau dans
 les $51$ carrés, donc $\sigma^*>12{,}6864$ en Lean. L'encadrement A3 viendrait ensuite, avec la borne de Deligne comme hypothèse explicite.
@@ -968,8 +971,8 @@ contact à la première couche, le consigner et garder l'hypothèse.
 \item \textbf{Une borne supérieure certifiée de $\Phi_3$.} \emph{Première étape :} combiner une borne inférieure de $m_\alpha$ et une évaluation Arb au réseau
 m.c.c., à toutes les échelles. \emph{Réussite :} $3\cdot10^{-4}<\Phi_3<6{,}9\cdot10^{-4}$, les deux côtés étant certifiés. \emph{Arrêt :} si $m_\alpha$ doit être
 emprunté à la prépublication \cite{LW26}, énoncer le résultat comme conditionnel.
-\item \textbf{$\varphi$ certifié au-delà du niveau un :} $D_4$, $K_{12}$, le réseau de Barnes--Wall. \emph{Première étape :} décomposer chaque série thêta en partie d'Eisenstein et
-partie parabolique, et dresser la liste des facteurs eulériens. \emph{Réussite :} un encadrement certifié de largeur inférieure à $10^{-6}$ pour deux d'entre eux, et un test de
+\item \textbf{$\varphi$ certifié au-delà du niveau un :} $K_{12}$, le réseau de Barnes--Wall, et $D_4$ comme témoin (sa série thêta, de poids $2$ et de niveau $2$, n'a pas de partie parabolique). \emph{Première étape :} décomposer chaque série thêta en partie d'Eisenstein et
+partie parabolique, et dresser la liste des facteurs eulériens. \emph{Réussite :} un encadrement certifié de largeur inférieure à $10^{-6}$ pour $K_{12}$ et le réseau de Barnes--Wall, et un test de
 l'analogue de la conjecture~\ref{conj:hecke}. \emph{Arrêt :} sans décomposition de Hecke utilisable au bout de deux semaines, ne donner que les bornes de dominance.
 \item \textbf{À quelle fréquence l'orthogonalité se produit-elle ?} \emph{Première étape :} compter les zéros de $Z$ avec $12{,}3<\Re s<12{,}5$ et $0<\Im s\le1000$ par un principe de
 l'argument certifié. \emph{Réussite :} un décompte certifié, comparé à la densité que prédit la presque-périodicité. \emph{Arrêt :} au-delà de $48$ heures-cœur, se
@@ -1019,7 +1022,7 @@ calculs certifiés et des preuves formelles pour des instances de méthodes conn
 sans zéro, l'encadrement de $\sup\Re\rho$ et les preuves Lean du théorème~\ref{thm:leechlean}. Aucun n'est un théorème
 nouveau. Les résultats Lean sont conditionnés à la fidélité des énoncés ; ceux qui portent sur la série de Leech attendent une relecture humaine,
 avec les limites données à la section~\ref{sec:leechlean}, et la chaîne d'unicité garde deux hypothèses explicites. La lecture physique porte sur un système
-jouet au spectre fabriqué et applique un dictionnaire publié ; ses preuves et ses nombres n'ont pas été contrôlés par un second agent. Les résultats du solveur de la
+jouet au spectre fabriqué et applique un dictionnaire publié ; un second agent a refait ses preuves et recalculé ses nombres en virgule flottante (\texttt{paper/REFEREE\_2026-12-17.md}) ; aucun humain ne les a contrôlés. Les résultats du solveur de la
 section~\ref{sec:usecases} sont en virgule flottante. Leurs minima intérieurs sont numériques,
 de sorte qu'un minimum global manqué rendrait $\Phi$ trop petit. L'identification avec le
 réseau m.c.c.\ est numérique. Le théorème d'obstruction est très probablement connu. Les

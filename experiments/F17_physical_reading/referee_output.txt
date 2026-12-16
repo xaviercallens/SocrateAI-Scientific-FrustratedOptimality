@@ -1,0 +1,27 @@
+beta=12.384: p2,p3,p4 = ['0.1752171125', '0.098623651374', '0.066381349983']
+beta=12.385: p2,p3,p4 = ['0.17562729074', '0.098814452582', '0.066490643045']
+beta=12.926: p2,p3,p4 = ['0.36824416725', '0.16637917737', '0.095818017341']
+beta=13.411: p2,p3,p4 = ['0.49998334223', '0.18557282142', '0.092953830476']
+beta=13.412: p2,p3,p4 = ['0.50022225813', '0.18558623297', '0.092933809113']
+p2 = 1/2 at beta = 13.4110697057
+population of odd v_2 equals 1/2 at beta = 12.926341700473371443 ; 1 - 12/beta = 0.0716631
+first zero (12.38401494645 + 23.329959574806j) |Z'| = 19.80182 mean energy 3.03465 Margolus-Levitin 0.67085
+rightmost listed zero (12.6963507536 + 875.011242136j)
+Casimir, Leech torus -1.10529976653428
+rightmost zero, levels n <= 50: (12.706758864100093+875.0150333939787j)
+rightmost zero, levels n <= 300: (12.696333862947702+875.0111107821709j)
+rightmost zero, levels n <= 3000: (12.696347851892428+875.0112601747629j)
+first zero, levels n <= 50: (12.38994461402901+23.285043205732592j)
+first zero, levels n <= 300: (12.399785224210236+23.344251404028746j)
+first zero, levels n <= 3000: (12.375491633007144+23.324588076301573j)
+threshold (a) 13.33101415 share of the gap 0.16516
+threshold (b), value at common phase z = 1 12.93190633 share of the gap 0.98852
+(b) block ratio on 25 phases: minimum at index 0 ; increasing: True
+gain of m.c.c. over FCC = BCC per particle, a = 10.9 : 3.5144933e-20
+gain of m.c.c. over FCC = BCC per particle, a = 11.0 : 3.99608e-20
+gain of m.c.c. over FCC = BCC per particle, a = 11.015 : 4.0033137e-20
+gain of m.c.c. over FCC = BCC per particle, a = 11.03 : 3.9982115e-20
+gain of m.c.c. over FCC = BCC per particle, a = 11.2 : 3.4096876e-20
+gain of m.c.c. over FCC = BCC per particle, a = 12 : 4.9021903e-21
+gain of m.c.c. over FCC = BCC per particle, a = 16 : 7.195542e-27
+4.0033e-20 eV in kelvin: 4.645636880923599e-16

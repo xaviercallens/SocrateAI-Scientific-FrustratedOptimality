@@ -51,7 +51,7 @@ $\varphi(\Lambda_{24})=0.92634170\ldots$, by a known method \cite{BG11}. The Lea
 checks a zero-free half-plane, one explicit zero, the existence of infinitely many, and that the
 coefficients count Leech vectors (human review pending).
 This version adds a physical reading, through a dictionary known for the Riemann zeta function and
-general Dirichlet series \cite{Mack10,FS15}: each zero is a time at which a thermal state of a
+general Dirichlet series \cite{Mack10,FS15}: each zero is a time at which a coherent thermal state of a
 toy system with energies $\log n$ becomes exactly orthogonal to its initial state, and $\varphi$
 measures how far from the limiting temperature this can happen. The spectrum is engineered; no
 material is claimed. We end with possible uses and ranked directions. Language models propose,
@@ -259,7 +259,7 @@ which characterises the Leech lattice \cite{SPLAG}, and reduced the question to 
 box (Arb does), does not count zeros up to a height, and gives no usable height for item~6: the pigeonhole step
 produces astronomically large ones. The other $50$ zeros of Theorem~\ref{thm:zeros} and the bracket of item~A3 in
 Section~\ref{sec:f8} remain \tier{B} or \tier{B/C}. Items~4 and~6 are stated for $a(n)$ as in
-\eqref{eq:sigmaformula}; their restatement for lattice counts, and the trivial factor $2^{-s}$ between $Z$ and
+\eqref{eq:sigmaformula}; their restatement for lattice counts (done only for the smaller half-plane $\Re s\ge14$), and the trivial factor $2^{-s}$ between $Z$ and
 $\zeta_{\Lambda_{24}}$, are not formalised. Older target statements in the repository still contain
 \texttt{sorry}; matching them to these theorems is a pending human decision. The Leech files are compiled one by one and are not covered by
 the default \texttt{lake build}, and the second package has never been built from a fresh download of its dependencies.
@@ -809,13 +809,13 @@ temperature $1/12$; orthogonality reaches furthest from it for Leech & C+B \\
 \paragraph{Orthogonality forbidden by arithmetic \tier{B/C}.} For $\sigma^*<\beta\le13.411$ no level holds more than half of the
 population ($p_2(13.411)=0.49998\ldots$). If the energies were linearly independent over $\mathbb Q$, with the same populations,
 Kronecker's theorem would give $\inf_t\abs{A_\beta(t)}=0$ on this range. With the energies $\log n$ the infimum is positive
-(Proposition~\ref{prop:dict}(4)). The obstruction is purely the commensurability of the levels, $\log4=2\log2$,
-$\log6=\log2+\log3$, and so on: the phases cannot be chosen freely. The extremal pattern found in A3 is
+(Proposition~\ref{prop:dict}(4)). The obstruction is purely the set of rational linear relations between the levels, $\log4=2\log2$,
+$\log6=\log2+\log3$, and so on: the phases cannot be chosen freely. Multiplication by $2$ does most of the work (direction~2 of Section~\ref{sec:further}). The extremal pattern found in A3 is
 $2^{-it}\to-1$, $p^{-it}\to1$ for odd $p$; it flips the levels $n$ with odd $2$-adic valuation $v_2(n)$. Accordingly the population of these levels crosses
-$\tfrac12$ between $\beta=12.9263417004$ and $12.9263417005$, where $\sigma^*$ lies (Arb, \texttt{experiments/F17\_physical\_reading}; not yet checked by a second
-agent).
+$\tfrac12$ between $\beta=12.9263417004$ and $12.9263417005$, where $\sigma^*$ lies (Arb, \texttt{experiments/F17\_physical\_reading}; recomputed in floating point by a second
+agent). This agreement is numerical; no exact identity is claimed here.
 
-\paragraph{Why $E_8$ never does this.} For $E_8$ the populations factor over primes: the state is a product of independent
+\paragraph{Why $E_8$ never does this.} For $E_8$ the populations factor over primes: written on non-degenerate levels $\log n$ with the same populations, the state is a product of independent
 prime modes, and no factor of the amplitude vanishes. The Leech series is a \emph{difference} of two Euler products, an Eisenstein
 part and a cusp part, and the zeros are the points where the two cancel.
 
@@ -844,7 +844,7 @@ $\Phi=0$; it has no link with the zeros.
 
 \paragraph{Conformal field theory.} The Leech lattice defines a holomorphic theory of central charge $24$ \cite{Witten07}, and
 sphere-packing bounds are linked to the modular bootstrap \cite{AJ20}. There the lattice vectors have energies \emph{linear} in $n$ and the partition function is
-$\theta_{\Lambda_{24}}/\eta^{24}$; our $Z$ is, up to Gamma factors, the Mellin transform of $\theta_{\Lambda_{24}}-1$. The zeros of $Z$ are not zeros of that partition
+$\theta_{\Lambda_{24}}/\eta^{24}$; our $Z$ is, up to exponential and Gamma factors, the Mellin transform of $\theta_{\Lambda_{24}}-1$. The zeros of $Z$ are not zeros of that partition
 function. Closer to our question, Epstein-type series built from scalar operators appear in the bootstrap of $U(1)^c$ theories \cite{BC22}, averages over
 Narain moduli space are Eisenstein series \cite{MW20}, and item H4 of Section~\ref{sec:f9} studies the theta function on the same space.
 Whether a conformal field theory has a Dirichlet series with zeros beyond absolute convergence is direction~9 of
@@ -860,7 +860,9 @@ $A_\beta$, so a non-degenerate system with levels $\log n$ suffices \cite{FS15}.
 Dirichlet series in a Hamiltonian \cite{TDL13} and for logarithmic spectra with cold atoms \cite{GMVS13}; low Riemann zeros were located with a trapped
 ion, by a different mechanism \cite{He21}. A Leech zero is a sharp target in the convergent region. Numerically
 \tier{X}, keeping the levels $n\le50$ moves the zero near $12.6964+875.0112\,i$ to $12.7068+875.0150\,i$, and $n\le300$ to
-$12.6963+875.0111\,i$. Tolerance to errors in the populations is not studied (direction~1).
+$12.6963+875.0111\,i$. This zero is a favourable case: for the zero of Theorem~\ref{thm:leechlean}(5), $n\le50$ gives $12.3899+23.2850\,i$ and even $n\le3000$
+only $12.3755+23.3246\,i$, against $12.3840+23.3300\,i$. A late zero has its own cost: an error $\delta E$ on a level shifts its phase by $t\,\delta E$, so at $t\approx875$ the levels
+must be accurate to much better than $10^{-3}$. Tolerance to errors in the populations and levels is not studied (direction~1).
 \item \textbf{Rigorous numerics.} Interval arithmetic is standard practice for certified zeros of zeta functions \cite{PT21}. Large
 optimisation proofs have been checked by proof assistants \cite{Hales17}, sphere packing in dimension $8$ is verified in
 Lean \cite{SPL26}, and Lean libraries for verified numerics are appearing \cite{FloatLib26,LeanCert}. Three of our pieces are not specific to
@@ -888,11 +890,13 @@ stopping criterion, to be preregistered before any computation.
 \begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
 \item \textbf{A certified small simulator of one orthogonality time.}
 \emph{First step:} enclose in Arb the zeros of the series truncated at $N=20,50,300$ near $12.696+875.011\,i$, with bounded
-errors on the populations. \emph{Success:} an explicit $N$ and error budget for which the truncated amplitude has a certified zero
+errors on the populations and on the levels. \emph{Success:} an explicit $N$ and error budget for which the truncated amplitude has a certified zero
 within a stated distance of the Leech zero. \emph{Stop:} if the tolerated relative error on the populations is below $10^{-4}$.
 \item \textbf{Which primes forbid orthogonality?} Explain the gap between $\sigma^*=12.926$ and $13.411$ (Section~\ref{sec:phys}) relation by relation.
-\emph{First step:} compute $\sigma^*$ for the same populations when only the relations among powers of $2$ are kept. \emph{Success:} a certified share of the
-shift for each prime. \emph{Stop:} if more than three primes are needed for $90\%$ of it, record a numerical remark.
+In floating point \tier{X}, with the same populations, keeping only $\log2^k=k\log2$ lowers the threshold from $13.411$ to $13.331$; keeping $E(2n)=E(n)+\log2$ for all $n$,
+with the odd parts independent, lowers it to $12.932$. So the prime $2$ seems to account for about $99\%$ of the gap.
+\emph{First step:} certify these two thresholds in Arb, including the minimum over the common phase. \emph{Success:} a certified share for the prime $2$, and an
+explanation of the remaining $0.006$. \emph{Stop:} if the rest cannot be split prime by prime, keep the result for $2$ only.
 \item \textbf{More of the arithmetic side in Lean.} \emph{First step:} make centre and radius parameters of the certificate of
 Theorem~\ref{thm:leechlean}(5) and run it on the rightmost zero of Theorem~\ref{thm:zeros}. \emph{Success:} kernel-checked zeros in
 all $51$ squares, hence $\sigma^*>12.6864$ in Lean. The bracket A3 would come next, with Deligne's bound as an explicit hypothesis.
@@ -905,8 +909,8 @@ contact at the first shell, document it and keep the hypothesis.
 \item \textbf{A certified upper bound for $\Phi_3$.} \emph{First step:} combine a lower bound of $m_\alpha$ with an Arb evaluation at the
 m.c.c.\ lattice, over all scales. \emph{Success:} $3\cdot10^{-4}<\Phi_3<6.9\cdot10^{-4}$ with both sides certified. \emph{Stop:} if $m_\alpha$ must be
 taken from the preprint \cite{LW26}, state the result as conditional.
-\item \textbf{Certified $\varphi$ beyond level one:} $D_4$, $K_{12}$, the Barnes--Wall lattice. \emph{First step:} split each theta series into Eisenstein and cusp
-parts and list the Euler factors. \emph{Success:} a certified bracket narrower than $10^{-6}$ for two of them, and a test of the analogue of
+\item \textbf{Certified $\varphi$ beyond level one:} $K_{12}$, the Barnes--Wall lattice, and $D_4$ as a control (its theta series, of weight $2$ and level $2$, has no cusp part). \emph{First step:} split each theta series into Eisenstein and cusp
+parts and list the Euler factors. \emph{Success:} a certified bracket narrower than $10^{-6}$ for $K_{12}$ and the Barnes--Wall lattice, and a test of the analogue of
 Conjecture~\ref{conj:hecke}. \emph{Stop:} without a usable Hecke decomposition after two weeks, give only dominance bounds.
 \item \textbf{How often does orthogonality occur?} \emph{First step:} count the zeros of $Z$ with $12.3<\Re s<12.5$ and $0<\Im s\le1000$ by a certified argument
 principle. \emph{Success:} a certified count, compared with the density predicted by almost periodicity. \emph{Stop:} beyond $48$ core-hours, restrict to
@@ -955,7 +959,7 @@ went, is certified computation and formal proof for instances of
 known methods: explicit zeros, the zero-free bound $13.412$, the bracket for $\sup\Re\rho$, and the Lean proofs of Theorem~\ref{thm:leechlean}. None of these is a
 new theorem. The Lean results are
 conditional on statement fidelity; those on the Leech series await human review, with the limits listed in Section~\ref{sec:leechlean}, and the uniqueness chain keeps two explicit
-hypotheses. The physical reading concerns a toy system with an engineered spectrum, and applies a published dictionary; its proofs and numbers have not been checked by a second agent. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
+hypotheses. The physical reading concerns a toy system with an engineered spectrum, and applies a published dictionary; a second agent re-derived its proofs and recomputed its numbers in floating point (\texttt{paper/REFEREE\_2026-12-17.md}); no human has checked them. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
 minima are numerical, so a missed global minimum would make $\Phi$ too small. The identification
 with the m.c.c.\ lattice is numerical. The obstruction theorem is very probably known. The observations of Section~\ref{sec:method} are anecdotes. This document, the
 code and the proofs were prepared with Claude (Anthropic) under the direction of the
