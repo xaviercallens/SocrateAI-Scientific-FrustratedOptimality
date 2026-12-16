@@ -48,29 +48,114 @@ ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
 
-### Ce qui est formalisé en Lean 4 (v3.7.0)
+### Ce qui est formalisé en Lean 4
 
-Énoncés vérifiés par le noyau, sans `sorry`, avec les seuls axiomes `propext`, `Classical.choice`, `Quot.sound`, et
-recompilés depuis un clone neuf par un second agent (`lean/LEECH_M1_VERIFY.md`, `lean/LEECH_M1b_VERIFY.md`,
-`lean/LEECH_M2e_VERIFY.md`). Tier A **proposé**, pas encore accepté. Tous concernent des mathématiques connues.
-La série est Σ a(n) n^{-s}, où a(n) est défini par une formule en sommes de diviseurs σ₁₁, σ₅ :
+État au 16 décembre 2026 (après v3.7.0 : ces résultats ne sont pas encore dans une version à DOI). Tout ce qui suit
+est **tier A proposé, en attente de revue** : vérifié par le noyau Lean et par un second agent indépendant, mais
+aucun tier n'est encore accepté par un humain. Tous ces résultats concernent des mathématiques connues (voir plus
+haut) ; ce qui est à nous, ce sont les preuves formelles et les certificats.
 
-- a(1), a(2), a(3) = 0, 196560, 16773120 ; a(n) ≥ 0 ; a(n) ≤ 259·n¹¹ ;
-- 691·a(n) = 65520·(σ₁₁(n) − τ(n)), où τ(n) est le coefficient de la forme Δ de Mathlib ;
-- pour Re s > 12, la série vaut (65520/691)(ζ(s)ζ(s−11) − L(Δ,s)) ;
-- elle n'a aucun zéro pour Re s ≥ 27/2 (plus faible que la borne 13,412 certifiée par Arb) ;
-- |τ(n)| ≤ (6/5)·n⁶ pour tout n ≥ 1 (borne de type Hecke, explicite).
+La série est Z(s) = Σ a(n) n^{-s}, où `leechCoeff n` = a(n) est défini par une formule en sommes de diviseurs σ₁₁, σ₅.
 
-Limites : que a(n) compte les vecteurs du réseau de Leech est classique mais **n'est pas prouvé ici** ; aucun zéro
-n'est encore certifié en Lean ; ces fichiers ne sont pas importés par la racine et `lake build` ne les couvre pas
-(compilation : `lean/lc_leech.sh`, chemins propres à la machine du projet, voir `lean/ROADMAP_LEECH.md`).
+| Jalon | Énoncé Lean (fichier, théorème principal) | Vérification |
+|---|---|---|
+| M1 | a(1), a(2), a(3) = 0, 196560, 16773120 ; a(n) ≥ 0 ; ‖a(n)‖ ≤ 259·n¹¹ ; Z converge pour Re s > 12 ; Z(s) ≠ 0 pour Re s ≥ 14 (`LeechCoeff.lean`) | `lean/LEECH_M1_VERIFY.md` |
+| M1b | 691·a(n) = 65520·(σ₁₁(n) − τ(n)), τ(n) coefficient de Δ dans Mathlib (`LeechTau.lean`, `leechCoeff_eq_sigma_sub_tau`) | `lean/LEECH_M1b_VERIFY.md` |
+| M1c | Z(s) = (65520/691)(ζ(s)ζ(s−11) − L(Δ,s)) pour Re s > 12 (`LeechZeta.lean`, `leech_LSeries_eq_zeta_sub_tau`) | `lean/LEECH_M2e_VERIFY.md` |
+| M2e | ‖τ(n)‖ ≤ (6/5)·n⁶, borne explicite de type Hecke (`LeechHecke.lean`, `norm_tau_le`) | `lean/LEECH_M2e_VERIFY.md` |
+| M2b | Z(s) ≠ 0 pour Re s ≥ 27/2 (`LeechM2b.lean`) | `lean/LEECH_M1b_VERIFY.md` |
+| **M2d** | Z(s) ≠ 0 pour Re s ≥ 13,412 = 3353/250 (`LeechM2d.lean`, `leech_LSeries_ne_zero_of_3353_div_250_le_re`) ; certificat en un point réel, vérifié par `decide +kernel` | `lean/LEECH_M2D_VERIFY.md` |
+| R1–R3 | encadrements rationnels de exp, log, n^{-s} ; Euler–Maclaurin explicite pour ζ ; existence d'un zéro dans un disque (`LeechEncl.lean`, `LeechEM.lean`, `LeechZeroExist.lean`) | `lean/LEECH_M3_VERIFY.md` |
+| **M3** | un zéro avec 12,384 < Re s < 12,385 et 23,3299 < Im s < 23,3300, la série convergeant en ce point (`LeechZero1.lean`, `leech_LSeries_has_zero_beyond_abscissa`) | `lean/LEECH_M3_ZERO_VERIFY.md` |
+| **M4** | une infinité de zéros : pour tout T et tout δ > 0, un zéro avec Im s > T et 12,384 − δ < Re s < 12,385 + δ ; l'ensemble des zéros de la bande 12,383 < Re s < 12,386 est infini (`LeechM4.lean`, `leech_LSeries_zeros_near_M3_unbounded`, `leech_LSeries_zeros_infinite`). Preuve par presque-périodicité de Bohr (1922) et zéros isolés, sans calcul numérique | `lean/LEECH_M4_VERIFY.md` |
+| **M5** | a(m) = nombre de vecteurs de norme 2m du réseau de Leech (m ≥ 1), et M3 reformulé pour ces comptages (`lean-m5/LeechM5/Bridge.lean`, `BridgeZero.lean`), via la bibliothèque TauCeti | `lean-m5/BRIDGE_VERIFY.md` |
+
+Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` des 10 modules Leech et du pont M5 :
+12/12 réussis ; empreintes sha256 des `.olean` ; union des axiomes de toutes les constantes = `propext`,
+`Classical.choice`, `Quot.sound`).
+
+**Ce qu'il faut croire** (base de confiance) :
+
+- le noyau de Lean 4 et les trois axiomes standard ; Mathlib (épinglée, voir plus bas) ;
+- les **énoncés** : le noyau vérifie les preuves, pas que les énoncés disent ce qu'on croit. Chaque fichier
+  `*_VERIFY.md` contient la relecture des énoncés par le vérificateur, avec leur forme `pp.all` quand c'est utile ;
+- pour M5 seulement : que la **définition** `TauCeti.leechLattice` (code de Golay, construction B) soit bien le
+  réseau de Leech. TauCeti est une bibliothèque tierce **écrite par une IA**. Le vérificateur l'a recalculée
+  (poids du code de Golay 1, 759, 2576, 759, 1 ; déterminant 1 ; 196560 vecteurs de norme 4) et a réduit la
+  question à une vingtaine de lignes à relire par un humain, en tête de `lean-m5/verify/Ground.lean`.
+
+**Limites.**
+
+- M3 et M4 portent sur la série `leechCoeff`. Les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean`
+  portent sur une fonction `a` encore définie par `sorry` ; les relier change le sens d'un énoncé figé, c'est une
+  décision humaine en attente.
+- M4 ne compte pas les zéros jusqu'à la hauteur T et ne donne pas leurs hauteurs (elles sont astronomiques).
+- Les modules Leech ne sont pas importés par `FrustratedOptimality.lean` : `lake build` ne les couvre pas.
+- Le paquet `lean-m5/` n'a jamais été construit à partir d'un téléchargement neuf de ses dépendances.
+- Les prouveurs automatiques hébergés que nous avons testés (DeepSeek-Prover, Goedel-Prover, JEPA-LeanLM)
+  n'ont fourni aucune preuve utilisée ici (`lean/LEECH_M4_SCOUT.md`). Toutes les preuves ont été écrites par des
+  agents Claude et vérifiées par le noyau.
+
+### Protocole de rigueur
+
+Règles complètes dans `AGENTS.md`. Pour chaque jalon :
+
+1. **Essai numérique d'abord** (Arb, python-flint) : marge et budget d'erreur écrits avant toute preuve
+   (`lean/LEECH_M2D_BUDGET.md`, `lean/LEECH_M4_BUDGET.md`, `lean/leech_m3_zero_dryrun.py`), avec un critère d'arrêt.
+2. **Producteur ≠ vérificateur.** Le producteur écrit la preuve et un journal (`*_LOG.md`) ; un second agent, qui
+   n'a rien écrit, refait tout depuis un **clone neuf** avec des `.olean` neufs et rédige `*_VERIFY.md`.
+3. Le vérificateur contrôle : compilation sans erreur ; `#print axioms` limité à `propext`, `Classical.choice`,
+   `Quot.sound` ; absence de `sorry`, `native_decide`, `axiom`, `opaque`, `unsafe`, `implemented_by` ; relecture
+   des énoncés ; **recalcul numérique indépendant** avec son propre code ; **mutants** (énoncés faussés qui doivent
+   échouer, par exemple un seuil déplacé ou une constante modifiée) et un témoin qui doit passer.
+4. **Tiers** : [A] Lean, [B] Arb, [C] preuve à la main, [L] cité, [X] calcul flottant. Un agent ne promeut jamais
+   lui-même un tier ; il écrit « proposé ». Les promotions, les changements de sens d'un énoncé figé, les versions
+   et les DOI sont des décisions humaines.
+5. Commits petits, un jalon par commit, message `E<id>: <énoncé> — <tier>`, sortie de `#print axioms` collée
+   dans le message.
+
+### Reproduire
+
+**Versions épinglées.** Dépôt principal `lean/` : Lean `v4.34.0-rc2` (`lean/lean-toolchain`), Mathlib
+`85e3a25e006c35636f0e53b0e9296caca2685bc0` (`lean/lakefile.lean`). Paquet `lean-m5/` : Lean `v4.36.0`,
+TauCeti `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+**Route utilisée** (testée, chemins propres à la machine du projet, à adapter en tête du script) :
+`lean/lc_leech.sh` compile un fichier avec le `lean` de la version épinglée et les `.olean` de Mathlib déjà
+construits, un fichier à la fois, dans l'ordre des imports :
+
+    cd lean
+    for M in LeechCoeff LeechTau LeechM2b LeechZeta LeechHecke LeechZeroExist LeechEM LeechEncl LeechZero1 LeechM2d LeechM4; do
+      ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
+    done
+
+Pour compiler un clone neuf : `ROOT=<clone>/lean ./lc_leech.sh …`. Durée totale : environ 7 minutes sur deux
+cœurs ; LeechZero1 est le plus long (environ 2 minutes). Mémoire : environ 7 Go par compilation.
+
+**Route standard** (non testée telle quelle) : dans `lean/`, `lake exe cache get` puis
+`lake env lean FrustratedOptimality/LeechM4.lean` (et de même pour chaque module, dans l'ordre ci-dessus).
+
+**Contrôles à refaire.** Dans un fichier qui importe le module : `#print axioms <théorème>` doit afficher
+seulement `[propext, Classical.choice, Quot.sound]`. Relecture par le noyau : `leanchecker -v
+FrustratedOptimality.<Module>` avec le `leanchecker` de la même version (mettre son `bin/` en tête du `PATH`,
+voir `lean/LEECH_KERNEL_REPLAY.md`). Comparer les empreintes sha256 n'a de sens qu'avec la même version de Lean et
+de Mathlib.
+
+**Contrôles numériques.** `lean/leech_m2d_budget.py` et `lean/leech_m4_budget.py` (python-flint) redonnent les
+marges citées dans les budgets ; les vérificateurs ont aussi leurs propres scripts, cités dans chaque `*_VERIFY.md`.
+
+**Paquet M5.** Voir `lean-m5/README.md` : la construction utilisée se fait sans réseau à partir d'une copie déjà
+compilée de TauCeti, dans un bac à sable sans réseau ni accès au répertoire personnel (TauCeti est du code tiers).
+Compter environ 45 minutes pour compiler les 255 modules TauCeti nécessaires sur deux cœurs, après le
+téléchargement du cache Mathlib (7,4 Go).
 
 Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
 ## Ce qui n'est pas établi
 
-- **Lean** : les énoncés de `lean/FrustratedOptimality/LeechZeros.lean` (existence de zéros au-delà de 12) restent des
-  cibles avec `sorry` ; seuls les résultats listés ci-dessus et dans l'article sont prouvés.
+- **Lean** : les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean` restent des cibles avec `sorry` (la
+  fonction `a` y est elle-même un `sorry`). Les mêmes affirmations sont prouvées pour `leechCoeff` (M3, M4 ci-dessus),
+  mais le raccord est une décision humaine en attente. Aucun résultat Lean n'est encore accepté en tier A.
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
   Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
   discutée : une critique de Nielsen la conteste, un audit indépendant
