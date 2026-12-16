@@ -9,3 +9,6 @@ Fichiers :
 - `LeechZeros.lean` — F1 (énoncés ; preuve Lean d'un certificat Arb = chantier long).
 - `D5D6Uniqueness.lean` — D5, D6 (conditionnels RH/GRH), S1–S2, U1 (Montgomery).
 - `LadderE1.lean` — Stepanov–Bombieri sur F_q[X] et spécification `MultiplicityEngine`.
+
+Mise à jour (16 déc., v3.7.0) : `LeechCoeff`, `LeechTau`, `LeechM2b`, `LeechZeta`, `LeechHecke` compilent sans `sorry`
+(tier A proposé, non accepté), hors `lake build` ; voir `LEECH_*_VERIFY.md`.

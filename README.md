@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (v3.6.0): [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092) — toutes versions : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -47,11 +47,30 @@ ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 - l'encadrement certifié de sup Re ρ (voir l'article) applique la méthode de Bombieri–Ghosh (2011, th. 7) ; seul le calcul certifié est à nous.
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
+
+### Ce qui est formalisé en Lean 4 (v3.7.0)
+
+Énoncés vérifiés par le noyau, sans `sorry`, avec les seuls axiomes `propext`, `Classical.choice`, `Quot.sound`, et
+recompilés depuis un clone neuf par un second agent (`lean/LEECH_M1_VERIFY.md`, `lean/LEECH_M1b_VERIFY.md`,
+`lean/LEECH_M2e_VERIFY.md`). Tier A **proposé**, pas encore accepté. Tous concernent des mathématiques connues.
+La série est Σ a(n) n^{-s}, où a(n) est défini par une formule en sommes de diviseurs σ₁₁, σ₅ :
+
+- a(1), a(2), a(3) = 0, 196560, 16773120 ; a(n) ≥ 0 ; a(n) ≤ 259·n¹¹ ;
+- 691·a(n) = 65520·(σ₁₁(n) − τ(n)), où τ(n) est le coefficient de la forme Δ de Mathlib ;
+- pour Re s > 12, la série vaut (65520/691)(ζ(s)ζ(s−11) − L(Δ,s)) ;
+- elle n'a aucun zéro pour Re s ≥ 27/2 (plus faible que la borne 13,412 certifiée par Arb) ;
+- |τ(n)| ≤ (6/5)·n⁶ pour tout n ≥ 1 (borne de type Hecke, explicite).
+
+Limites : que a(n) compte les vecteurs du réseau de Leech est classique mais **n'est pas prouvé ici** ; aucun zéro
+n'est encore certifié en Lean ; ces fichiers ne sont pas importés par la racine et `lake build` ne les couvre pas
+(compilation : `lean/lc_leech.sh`, chemins propres à la machine du projet, voir `lean/ROADMAP_LEECH.md`).
+
 Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
 ## Ce qui n'est pas établi
 
-- **Lean** : aucun fichier n'est encore compilé. Les énoncés de `lean/` sont des cibles.
+- **Lean** : les énoncés de `lean/FrustratedOptimality/LeechZeros.lean` (existence de zéros au-delà de 12) restent des
+  cibles avec `sorry` ; seuls les résultats listés ci-dessus et dans l'article sont prouvés.
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
   Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
   discutée : une critique de Nielsen la conteste, un audit indépendant
@@ -75,7 +94,7 @@ bienvenues (issues).
 | `RESEARCH_DIRECTIONS.md` | pistes et statut |
 | `LL.md` | journal des erreurs et corrections |
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
-| `lean/` | énoncés Lean (non compilés) |
+| `lean/` | preuves Lean 4 et énoncés cibles |
 | `paper/` | brouillon d'article (XeLaTeX) |
 
 Travail mené avec l'aide de Claude (Anthropic). Les vérifications indépendantes par

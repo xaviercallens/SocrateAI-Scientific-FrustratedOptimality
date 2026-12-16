@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce dépôt, citez-le ainsi. Travail en cours, non relu par des pairs."
 title: "Frustrated optimality: a neuro-symbolic research programme"
-version: 3.6.0
+version: 3.7.0
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality"
@@ -16,4 +16,4 @@ keywords:
   - ball arithmetic
   - universal optimality
 abstract: "Zéros de la zêta d'Epstein du réseau de Leech dans Re s > 12, certifiés par arithmétique de boules (Arb) et principe de l'argument. L'existence d'une infinité de tels zéros est démontrée par Nakamura et Pańkowski (J. Math. Anal. Appl. 433, 2016, cor. 1.6) et Proskurin (Zap. Nauchn. Semin. POMI 404, 2012) a calculé 3,2 millions de zéros, de parties réelles entre 11,13 et 12,85 (donc certains seulement dans Re s > 12), sans certificat ; nous ajoutons des certificats. Résultat de calcul, non relu par des pairs."
-doi: 10.5281/zenodo.25276092
+doi: 10.5281/zenodo.25205382
