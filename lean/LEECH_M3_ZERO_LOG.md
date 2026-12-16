@@ -1,5 +1,10 @@
 # LEECH_M3_ZERO_LOG — first Leech zero in Lean (`lean/FrustratedOptimality/LeechZero1.lean`), 16 Dec 2026
 
+Attribution: that the Leech zeta function has infinitely many zeros in Re s > 12 is a theorem of Nakamura and
+Pankowski (J. Math. Anal. Appl. 433, 2016, Cor. 1.6); Proskurin (Zap. Nauchn. Sem. POMI 404, 2012) computed such
+zeros numerically without certificates. What this file adds is only a kernel-checked certificate for one zero of the
+sigma-formula series. "First" means first in this repository; no search for earlier formalisations of it was made.
+
 Producer agent (Claude Code). Nothing here is accepted: every theorem is **proposed tier A (awaiting review)**.
 
 ## Result

@@ -15,6 +15,11 @@
   The lattice meaning of a(n) (M5) is NOT proved here.
 
   STATUS: producer's proofs, proposed tier A (awaiting review).
+
+Attribution: that the Leech zeta function has infinitely many zeros in Re s > 12 is a theorem of Nakamura and
+Pankowski (J. Math. Anal. Appl. 433, 2016, Cor. 1.6); Proskurin (Zap. Nauchn. Sem. POMI 404, 2012) computed such
+zeros numerically without certificates. What this file adds is only a kernel-checked certificate for one zero of the
+sigma-formula series. "First" means first in this repository; no search for earlier formalisations of it was made.
 -/
 import FrustratedOptimality.LeechZeroExist
 import FrustratedOptimality.LeechEM
