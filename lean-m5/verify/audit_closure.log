@@ -1,0 +1,5 @@
+audit-driver: phase audit-import
+audit-driver: phase audit-duplicates
+duplicate-declarations: checked 255 TauCeti modules and 5780 dependency modules; no duplicate declarations.
+audit-driver: phase audit-axioms
+axioms: audited 8151 TauCeti declaration(s); all within the allowlist [propext, Classical.choice, Quot.sound].

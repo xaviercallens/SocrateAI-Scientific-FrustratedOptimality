@@ -1,0 +1,13 @@
+codewords 4096 weights [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
+self-orthogonal: yes (dim 12, so self-dual)
+rank 24 Gram integral True even diagonal True
+det 1 positive definite True
+norm 2: integral-coset 0, half-integral coset 0, total 0
+norm 4: integral-coset 98256, half-integral coset 98304, total 196560
+m 1 direct count 0 formula 0 tau 1 True
+m 2 direct count 196560 formula 196560 tau -24 True
+m 3 direct count 16773120 formula 16773120 tau 252 True
+m 4 direct count 398034000 formula 398034000 tau -1472 True
+m 5 direct count 4629381120 formula 4629381120 tau 4830 True
+m 6 direct count 34417656000 formula 34417656000 tau -6048 True
+r(0) 1
