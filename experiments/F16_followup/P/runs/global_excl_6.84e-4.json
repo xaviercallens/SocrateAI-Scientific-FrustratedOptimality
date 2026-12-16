@@ -1,0 +1,9 @@
+{"beta": 1.327152, "t": 0.000684, "prec": 80, "R": 4, "cut": 1e-08, "nlam": 16, "split": "width", "nproc": 1,
+ "use_order": true, "minkowski3": true,
+ "root_lo": [0.65625, 0.65625, 0, 0, -1.1875], "root_hi": [1.54296875, 2.375, 0.7734375, 0.7734375, 1.1875],
+ "abcmax": 3.65, "maxdepth": 60, "maxboxes": 20000000, "minwidth": 9.313225746154785e-10, "dump_open": 4000,
+ "checkpoint": "scratch/ckpt/global_excl_6.84e-4.ckpt.json",
+ "exclude_lo": [1.1836700439453125, 1.1836700439453125, 0.4765625, 0.4765625, -0.2305450439453125],
+ "exclude_hi": [1.2305450439453125, 1.2305450439453125, 0.5234375, 0.5234375, -0.1836700439453125],
+ "exclude_t": 0.000684,
+ "exclude_note": "F8-A2/A2_phi3 runs/fix_local_6.84e-4_out.json: complete=True, 0 failed, 46371 boxes, same beta"}

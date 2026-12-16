@@ -1,0 +1,10 @@
+[package]
+name = "c4run"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+frustopt = { path = "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/rust/frustopt" }
+
+[profile.release]
+opt-level = 3

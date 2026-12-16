@@ -21,3 +21,5 @@ experiments/F15_night/**/*.npy
 experiments/F15_night/**/*.bin
 experiments/F15_night/**/*.pkl
 experiments/F15_night/night_queue.pid
+experiments/F16_followup/*/scratch/
+experiments/F16_followup/*/scratch/

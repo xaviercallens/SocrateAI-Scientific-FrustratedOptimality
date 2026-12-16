@@ -1,0 +1,8 @@
+name=A5^3 kappa=0.39200  |V cuts|=131  pts=630  max_true_m=1.382360052  [26.4s]
+name=A5^3 kappa=0.39400  |V cuts|=73  pts=630  max_true_m=1.383645841  [21.7s]
+name=A5^3 kappa=0.39600  |V cuts|=65  pts=630  max_true_m=1.383547463  [18.5s]
+name=A5^3 kappa=0.39700  |V cuts|=84  pts=630  max_true_m=1.384502120  [21.5s]
+name=A5^3 kappa=0.39800  |V cuts|=75  pts=630  max_true_m=1.384953605  [19.2s]
+name=A5^3 kappa=0.39900  |V cuts|=73  pts=630  max_true_m=1.385868997  [21.8s]
+name=A5^3 kappa=0.39950  |V cuts|=64  pts=630  max_true_m=1.386453396  [19.9s]
+name=A5^3 kappa=0.40000  |V cuts|=62  pts=630  max_true_m=1.386397775  [21.3s]

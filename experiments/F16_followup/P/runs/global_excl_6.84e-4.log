@@ -1,0 +1,28 @@
+cert2.py sha256 a56f4f434ce56fc2ea41a8ab11061ae05c6fbe3a5bf6e700b3b4fb97785e3c06
+analytic exclusion a<0.65625 : True
+theta_FCC upper = [1.062944330286015 +/- 3.20e-16]  logF used = [0.061042727608393 +/- 5.44e-16] fault 0.0
+level 0: eval 1 closed 0 (excl 0) infeasible 0 split 1  total 1  open_vol 1.000e+00  0s
+level 1: eval 2 closed 0 (excl 0) infeasible 0 split 2  total 3  open_vol 1.000e+00  0s
+level 2: eval 4 closed 0 (excl 0) infeasible 0 split 4  total 7  open_vol 1.000e+00  0s
+level 3: eval 8 closed 0 (excl 0) infeasible 0 split 8  total 15  open_vol 1.000e+00  0s
+level 4: eval 16 closed 0 (excl 0) infeasible 0 split 16  total 31  open_vol 1.000e+00  0s
+level 5: eval 32 closed 0 (excl 0) infeasible 0 split 32  total 63  open_vol 1.000e+00  0s
+level 6: eval 64 closed 0 (excl 0) infeasible 0 split 64  total 127  open_vol 1.000e+00  1s
+level 7: eval 128 closed 0 (excl 0) infeasible 32 split 96  total 255  open_vol 7.500e-01  2s
+level 8: eval 192 closed 0 (excl 0) infeasible 34 split 158  total 447  open_vol 6.172e-01  3s
+level 9: eval 316 closed 0 (excl 0) infeasible 50 split 266  total 763  open_vol 5.195e-01  5s
+level 10: eval 532 closed 0 (excl 0) infeasible 111 split 421  total 1295  open_vol 4.111e-01  8s
+level 11: eval 842 closed 0 (excl 0) infeasible 118 split 724  total 2137  open_vol 3.535e-01  14s
+level 12: eval 1448 closed 10 (excl 0) infeasible 394 split 1044  total 3585  open_vol 2.549e-01  22s
+level 13: eval 2088 closed 4 (excl 0) infeasible 248 split 1836  total 5673  open_vol 2.241e-01  35s
+level 14: eval 3672 closed 0 (excl 0) infeasible 455 split 3217  total 9345  open_vol 1.964e-01  61s
+level 15: eval 6434 closed 0 (excl 0) infeasible 2722 split 3712  total 15779  open_vol 1.133e-01  91s
+level 16: eval 7424 closed 43 (excl 0) infeasible 1042 split 6339  total 23203  open_vol 9.673e-02  147s
+level 17: eval 12678 closed 601 (excl 0) infeasible 3469 split 8608  total 35881  open_vol 6.567e-02  208s
+level 18: eval 17216 closed 677 (excl 0) infeasible 1841 split 14698  total 53097  open_vol 5.607e-02  314s
+level 19: eval 29396 closed 676 (excl 0) infeasible 3386 split 25334  total 82493  open_vol 4.832e-02  470s
+level 20: eval 50668 closed 10817 (excl 0) infeasible 17561 split 22290  total 133161  open_vol 2.126e-02  674s
+level 21: eval 44580 closed 5617 (excl 0) infeasible 4797 split 34166  total 177741  open_vol 1.629e-02  916s
+level 22: eval 68332 closed 10929 (excl 0) infeasible 22110 split 35293  total 246073  open_vol 8.415e-03  1229s
+level 23: eval 70586 closed 6091 (excl 0) infeasible 6863 split 57632  total 316659  open_vol 6.870e-03  1647s
+level 24: eval 115264 closed 6831 (excl 0) infeasible 11539 split 96894  total 431923  open_vol 5.775e-03  2309s

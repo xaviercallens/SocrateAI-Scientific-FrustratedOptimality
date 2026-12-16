@@ -1,0 +1,8 @@
+name=D5 kappa=0.39200  |V cuts|=72  pts=640  max_true_m=1.338018952  [23.3s]
+name=D5 kappa=0.39400  |V cuts|=104  pts=640  max_true_m=1.348577794  [27.9s]
+name=D5 kappa=0.39600  |V cuts|=155  pts=640  max_true_m=1.359608482  [27.2s]
+name=D5 kappa=0.39700  |V cuts|=91  pts=640  max_true_m=1.365306556  [17.5s]
+name=D5 kappa=0.39800  |V cuts|=96  pts=640  max_true_m=1.371129734  [18.1s]
+name=D5 kappa=0.39900  |V cuts|=141  pts=640  max_true_m=1.377080605  [25.8s]
+name=D5 kappa=0.39950  |V cuts|=134  pts=640  max_true_m=1.380104764  [34.1s]
+name=D5 kappa=0.40000  |V cuts|=105  pts=640  max_true_m=1.383161867  [25.6s]
