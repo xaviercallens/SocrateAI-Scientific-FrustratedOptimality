@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -50,7 +50,7 @@ Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur
 
 ### Ce qui est formalisé en Lean 4
 
-État au 16 décembre 2026 (après v3.7.0 : ces résultats ne sont pas encore dans une version à DOI). Tout ce qui suit
+État au 17 décembre 2026 (v3.8.0). Tout ce qui suit
 est **tier A proposé, en attente de revue** : vérifié par le noyau Lean et par un second agent indépendant, mais
 aucun tier n'est encore accepté par un humain. Tous ces résultats concernent des mathématiques connues (voir plus
 haut) ; ce qui est à nous, ce sont les preuves formelles et les certificats.
