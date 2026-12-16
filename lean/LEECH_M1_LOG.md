@@ -1,4 +1,4 @@
-# LEECH_M1_LOG — milestones M0, M1 (and M2a, see below) of `lean/ROADMAP_LEECH.md` §4
+# LEECH_M1_LOG — milestones M0, M1 and M2a of `lean/ROADMAP_LEECH.md` §4
 
 Session of 16 Dec 2026, producer agent (Claude Code). Nothing here is accepted: every theorem is
 **proposed tier A (awaiting review)**. A second agent or Xav must rerun the build and the axiom audit.
@@ -71,3 +71,35 @@ lean/lc_leech.sh $A
 - These are statements about Σ a(n) n^{-s} with a(n) given by the σ-formula. The identity with
   (65520/691)(σ₁₁ − τ) (M1b) and with the Leech theta series (M5) is not proved here.
 - `LeechZeros.lean` is untouched (replacing its `a` is a human gate).
+
+## M2a — no zero in Re s ≥ 14 (same file, second commit)
+
+Main theorem: `leech_LSeries_ne_zero_of_fourteen_le_re {s : ℂ} (hs : 14 ≤ s.re) : LSeries leechCoeff s ≠ 0`.
+Summability on that region is `leechCoeff_LSeriesSummable` (12 < s.re), so the statement is not a junk value.
+
+Argument (rational only, as in the roadmap, with one simplification):
+‖Z(s)‖ ≥ 2^{−σ}(196560 − Σ_{n≥3} a(n)(2/n)^σ) and (2/n)^σ ≤ (2/n)^{14} for σ ≥ 14 (`norm_term_le_bw`).
+Weights `bw n = a(n)(2/n)^14` (n ≥ 3). Finite part n = 3..10 ≤ 112624 (`bw_finite`, exact values of
+`a3_four_to_ten`, `norm_num`; Python gives 112623.18). Tail: `bw n ≤ 259·2^14/n^3` (`bw_tail_le`), and
+Σ_{k<N} 1/(k+11)^3 ≤ 1/110 − 1/(11(N+10)) by induction (`cube_tail`).
+**Deviation from the roadmap:** the tail uses the cruder telescoping 1/n³ ≤ (1/11)·1/((n−1)n) (sum 1/110) instead
+of 1/((n−1)n(n+1)) (sum 1/220). Total bound 112624 + 259·2^14/110 ≈ 151201.2 < 196560 (margin ≈ 45359), so the
+coarser tail is enough. Partial sums are bounded for every N (`bw_partial`), and `Real.tsum_le_of_sum_range_le` /
+`summable_of_sum_range_le` give the tail bound without a separate summability proof of `bw`.
+
+Additional audit theorems: `bw_finite bw_tail_le cube_tail bw_partial norm_term_le_bw
+leech_LSeries_ne_zero_of_fourteen_le_re` (add them to the `for t in …` list above).
+
+```
+'FrustratedOptimality.Leech.bw_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.cube_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.bw_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.norm_term_le_bw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedOptimality.Leech.leech_LSeries_ne_zero_of_fourteen_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+Full file compile: 17 s (`rc=0`, no warnings). The M1 theorems keep the same axiom output with the full file.
+Left open: M1b, M2b–M2e (see ROADMAP §3); the gate on `LeechZeros.a` (§5).

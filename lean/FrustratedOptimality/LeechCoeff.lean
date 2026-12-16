@@ -167,4 +167,150 @@ theorem leechCoeff_LSeriesSummable {s : ℂ} (hs : 12 < s.re) :
   rw [show (12 : ℝ) - 1 = ((11 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   exact norm_leechCoeff_le n
 
+/-! ### M2a: no zero in Re s ≥ 14 -/
+
+/-- The comparison weights: b(n) = a(n) (2/n)¹⁴ for n ≥ 3, and 0 for n ≤ 2. -/
+noncomputable def bw (n : ℕ) : ℝ := if n ≤ 2 then 0 else (a3 n : ℝ) / 3 * (2 / (n : ℝ)) ^ 14
+
+theorem bw_nonneg (n : ℕ) : 0 ≤ bw n := by
+  unfold bw
+  split_ifs
+  · exact le_rfl
+  · positivity
+
+theorem bw_finite : ∑ n ∈ range 11, bw n ≤ 112624 := by
+  obtain ⟨h4, h5, h6, h7, h8, h9, h10⟩ := a3_four_to_ten
+  have h3 := a3_small.2.2
+  simp only [sum_range_succ, range_zero, sum_empty, bw]
+  norm_num [h3, h4, h5, h6, h7, h8, h9, h10]
+
+theorem bw_tail_le (n : ℕ) (hn : 3 ≤ n) : bw n ≤ 259 * 2 ^ 14 / (n : ℝ) ^ 3 := by
+  have hn' : ¬ n ≤ 2 := by omega
+  have hpos : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  unfold bw
+  simp only [hn', ↓reduceIte]
+  have ha : (a3 n : ℝ) / 3 ≤ 259 * (n : ℝ) ^ 11 := by
+    have := a3_le n
+    linarith
+  calc (a3 n : ℝ) / 3 * (2 / (n : ℝ)) ^ 14 ≤ 259 * (n : ℝ) ^ 11 * (2 / (n : ℝ)) ^ 14 := by
+        gcongr
+    _ = 259 * 2 ^ 14 / (n : ℝ) ^ 3 := by
+        field_simp
+
+/-- Telescoping: Σ_{k<N} 1/(k+11)³ ≤ 1/110 − 1/(11(N+10)). -/
+theorem cube_tail (N : ℕ) :
+    ∑ k ∈ range N, 1 / ((k : ℝ) + 11) ^ 3 ≤ 1 / 110 - 1 / (11 * ((N : ℝ) + 10)) := by
+  induction N with
+  | zero => norm_num
+  | succ N ih =>
+    rw [sum_range_succ]
+    have hN : (0 : ℝ) ≤ N := by positivity
+    have step : 1 / ((N : ℝ) + 11) ^ 3 ≤
+        1 / (11 * ((N : ℝ) + 10)) - 1 / (11 * (((N + 1 : ℕ) : ℝ) + 10)) := by
+      push_cast
+      rw [div_sub_div _ _ (by positivity) (by positivity), div_le_div_iff₀ (by positivity)
+        (by positivity)]
+      nlinarith [mul_nonneg hN hN, mul_nonneg (mul_nonneg hN hN) hN,
+        mul_nonneg (mul_nonneg hN hN) (mul_nonneg hN hN)]
+    linarith
+
+theorem bw_partial (N : ℕ) : ∑ n ∈ range N, bw n ≤ 112624 + 259 * 2 ^ 14 / 110 := by
+  calc ∑ n ∈ range N, bw n ≤ ∑ n ∈ range (11 + N), bw n := by
+        apply sum_le_sum_of_subset_of_nonneg
+        · exact range_subset_range.mpr (by omega)
+        · intros
+          exact bw_nonneg _
+    _ = ∑ n ∈ range 11, bw n + ∑ k ∈ range N, bw (11 + k) := sum_range_add _ _ _
+    _ ≤ 112624 + ∑ k ∈ range N, 259 * 2 ^ 14 * (1 / ((k : ℝ) + 11) ^ 3) := by
+        gcongr with k hk
+        · exact bw_finite
+        · calc bw (11 + k) ≤ 259 * 2 ^ 14 / ((11 + k : ℕ) : ℝ) ^ 3 := bw_tail_le _ (by omega)
+            _ = 259 * 2 ^ 14 * (1 / ((k : ℝ) + 11) ^ 3) := by
+                push_cast
+                ring
+    _ = 112624 + 259 * 2 ^ 14 * ∑ k ∈ range N, 1 / ((k : ℝ) + 11) ^ 3 := by rw [mul_sum]
+    _ ≤ 112624 + 259 * 2 ^ 14 * (1 / 110) := by
+        gcongr
+        have := cube_tail N
+        have : (0 : ℝ) ≤ 1 / (11 * ((N : ℝ) + 10)) := by positivity
+        linarith
+    _ = 112624 + 259 * 2 ^ 14 / 110 := by ring
+
+/-- Each term with n ≠ 2, weighted by 2^σ, is bounded by bw n when σ ≥ 14. -/
+theorem norm_term_le_bw {s : ℂ} (hs : 14 ≤ s.re) (n : ℕ) (hn2 : n ≠ 2) :
+    ‖term leechCoeff s n‖ ≤ bw n / (2 : ℝ) ^ s.re := by
+  have h2pos : (0 : ℝ) < (2 : ℝ) ^ s.re := by positivity
+  rw [norm_term_eq]
+  split_ifs with hn0
+  · exact div_nonneg (bw_nonneg n) h2pos.le
+  · rw [norm_leechCoeff]
+    rcases (by omega : n = 1 ∨ 3 ≤ n) with rfl | hn3
+    · rw [a3_small.1]
+      simp only [Nat.cast_zero, zero_div]
+      exact div_nonneg (bw_nonneg 1) h2pos.le
+    · have hbw : bw n = (a3 n : ℝ) / 3 * (2 / (n : ℝ)) ^ 14 := by
+        unfold bw
+        simp only [show ¬ n ≤ 2 by omega, ↓reduceIte]
+      rw [hbw]
+      have hnpos : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+      have hx0 : (0 : ℝ) < 2 / (n : ℝ) := by positivity
+      have hx1 : 2 / (n : ℝ) ≤ 1 := by
+        rw [div_le_one hnpos]
+        exact_mod_cast (by omega : 2 ≤ n)
+      have hmono : (2 / (n : ℝ)) ^ s.re ≤ (2 / (n : ℝ)) ^ (14 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_ge hx0 hx1 hs
+      rw [show (14 : ℝ) = ((14 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
+        Real.div_rpow (by norm_num) hnpos.le] at hmono
+      have hnσ : (0 : ℝ) < (n : ℝ) ^ s.re := by positivity
+      have ha : (0 : ℝ) ≤ (a3 n : ℝ) / 3 := by positivity
+      rw [div_le_div_iff₀ hnσ h2pos]
+      rw [div_le_iff₀ hnσ] at hmono
+      calc (a3 n : ℝ) / 3 * (2 : ℝ) ^ s.re
+          ≤ (a3 n : ℝ) / 3 * ((2 / (n : ℝ)) ^ 14 * (n : ℝ) ^ s.re) := by gcongr
+        _ = (a3 n : ℝ) / 3 * (2 / (n : ℝ)) ^ 14 * (n : ℝ) ^ s.re := by ring
+
+/-- **M2a.** The Dirichlet series Σ a(n) n^{-s} (σ-formula coefficients) has no zero in
+Re s ≥ 14. It converges absolutely there (`leechCoeff_LSeriesSummable`), so the statement is
+not a junk-value artefact. -/
+theorem leech_LSeries_ne_zero_of_fourteen_le_re {s : ℂ} (hs : 14 ≤ s.re) :
+    LSeries leechCoeff s ≠ 0 := by
+  have hsum : LSeriesSummable leechCoeff s := leechCoeff_LSeriesSummable (by linarith)
+  set r : ℕ → ℂ := fun n => if n = 2 then 0 else term leechCoeff s n with hr
+  have hsplit : LSeries leechCoeff s = term leechCoeff s 2 + ∑' n, r n :=
+    hsum.tsum_eq_add_tsum_ite 2
+  have h2pos : (0 : ℝ) < (2 : ℝ) ^ s.re := by positivity
+  set C : ℝ := 112624 + 259 * 2 ^ 14 / 110 with hC
+  have hr_le : ∀ n, ‖r n‖ ≤ bw n / (2 : ℝ) ^ s.re := by
+    intro n
+    by_cases h : n = 2
+    · simp only [hr, h, ↓reduceIte, norm_zero]
+      exact div_nonneg (bw_nonneg _) h2pos.le
+    · simp only [hr, h, ↓reduceIte]
+      exact norm_term_le_bw hs n h
+  have hpart : ∀ N, ∑ n ∈ range N, ‖r n‖ ≤ C / (2 : ℝ) ^ s.re := by
+    intro N
+    calc ∑ n ∈ range N, ‖r n‖ ≤ ∑ n ∈ range N, bw n / (2 : ℝ) ^ s.re :=
+          sum_le_sum fun n _ => hr_le n
+      _ = (∑ n ∈ range N, bw n) / (2 : ℝ) ^ s.re := by simp_rw [div_eq_mul_inv, ← Finset.sum_mul]
+      _ ≤ C / (2 : ℝ) ^ s.re := by
+          gcongr
+          exact bw_partial N
+  have hnorm_sum : Summable fun n => ‖r n‖ :=
+    summable_of_sum_range_le (fun n => norm_nonneg _) hpart
+  have htail : ‖∑' n, r n‖ ≤ C / (2 : ℝ) ^ s.re :=
+    (norm_tsum_le_tsum_norm hnorm_sum).trans
+      (Real.tsum_le_of_sum_range_le (fun n => norm_nonneg _) hpart)
+  have hterm2 : ‖term leechCoeff s 2‖ = 196560 / (2 : ℝ) ^ s.re := by
+    rw [norm_term_eq, leechCoeff_small.2.1]
+    norm_num
+  intro hzero
+  rw [hzero] at hsplit
+  have heq : term leechCoeff s 2 = -∑' n, r n := by
+    linear_combination hsplit.symm
+  have : 196560 / (2 : ℝ) ^ s.re ≤ C / (2 : ℝ) ^ s.re := by
+    rw [← hterm2, heq, norm_neg]
+    exact htail
+  rw [div_le_div_iff_of_pos_right h2pos, hC] at this
+  norm_num at this
+
 end FrustratedOptimality.Leech
