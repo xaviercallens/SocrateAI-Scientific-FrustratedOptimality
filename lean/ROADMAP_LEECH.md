@@ -150,6 +150,33 @@ Rough total for "F1, F2, F5 in Lean, conditional only on the classical M5 identi
 ≈ 20–30 sessions. The first 3 sessions (M1, M2a, M1b) already give a Tier-A-proposed F2-weak (Re s ≥ 14) and the
 normalisation lemma.
 
+### 3a. Status (updated 16 Dec 2026, night; statements in the table above unchanged)
+
+Every "done" row below is at **proposed tier A (awaiting review)**; nothing is promoted here (AGENTS.md rule 3).
+"Verified" means an independent agent rebuilt from a fresh clone, audited axioms and ran mutants (verdict file
+named). External kernel replay of all built Leech oleans with `leanchecker`: `lean/LEECH_KERNEL_REPLAY.md` (`7d0faf8`):
+10/10 main-pin modules and lean-m5 `Bridge`, `BridgeZero` rc=0, axioms within [propext, Classical.choice, Quot.sound].
+
+| id | Status | Where (commit, file, verdict) |
+|---|---|---|
+| M0 | done | `lean/lc_leech.sh` |
+| M1, M2a | done, verified | `5879e50`, `7fe503f`; `LeechCoeff.lean`; `a3b9cce` accept_with_notes |
+| M1b, M2b | done, verified | `dbc4fb5`, `aa4f9cc`; `LeechTau.lean`, `LeechM2b.lean`; `b1e9cc9` accept_with_notes |
+| M1c (normalisation Z = (65520/691)(ζ(s)ζ(s−11) − L(τ,s)), Re s > 12) | done, verified | `5b0cdec`; `LeechZeta.lean`; `LEECH_M2e_VERIFY.md` accept_with_notes |
+| M2e (‖τ n‖ ≤ (6/5) n⁶) | done, verified | `343e96f`; `LeechHecke.lean`; `561e1bc` accept_with_notes |
+| R1 (rational enclosures) | done, verified | `91d8550`; `LeechEncl.lean`; `LEECH_M3_VERIFY.md` (`ec32367`) accept_with_notes |
+| R2 (Euler–Maclaurin) | done, verified | `ae29c85`; `LeechEM.lean`; `LEECH_M3_VERIFY.md` accept_with_notes |
+| R3 (zero existence in a disk) | done, verified | `2e4574d`; `LeechZeroExist.lean`; `LEECH_M3_VERIFY.md` accept_with_notes |
+| M2c | superseded by M2d | — |
+| **M2d** (no zero for Re s ≥ 13.412 = 3353/250) | done, verified | `77fb60a`; `LeechM2d.lean` (one-point certificate at σ₀ = 13.412, 30 terms); `8c703fa` accept |
+| **M3** (F1.1: one zero with 12.384 < Re s < 12.385, 23.3299 < Im s < 23.3300, `LSeriesSummable` there) | done, verified | `0da5c8b` (+ `6bf8429` comments); `LeechZero1.lean`; `cd9dfb2` accept_with_notes |
+| **M5** (`leechCoeff m` = number of Leech vectors of norm 2m, m ≥ 1) | done in the second package `lean-m5/` (Lean 4.36.0, TauCeti `d91980bd`), verified with notes | `60fcc94`; `lean-m5/LeechM5/Bridge.lean`, `BridgeZero.lean`; `905ba34` accept_with_notes (`lean-m5/BRIDGE_VERIFY.md`) |
+| M3′ (51 zeros, F6 lower bound) | **open** | statement choice (disks vs squares) is Xav's |
+| M4 (F1.2, infinitely many zeros beyond the abscissa) | **open** | route of `LEECH_TOOLS.md` §2 not yet checked by anyone; scout candidate (Bohr almost periodicity, compiled in scratch, not in the library, no tier) in `LEECH_M4_SCOUT.md` (`d4341e5`) |
+| M6 (F8 bracket of sup Re ρ) | **open** | — |
+| L1 = S1, L2 = S2, U1 | **open** | — |
+| Human gates | **open** | §5 below: replacing `LeechZeros.a` (`LeechZeros.lean` untouched, its `sorry` stays); pin policy (M5 lives on a second pin); Xav's reading of the definitions at the top of `lean-m5/verify/Ground.lean`; every tier promotion |
+
 ## 4. First milestone (one sequential session): M0 + M1 + M2a
 
 New file `lean/FrustratedOptimality/LeechCoeff.lean` (namespace `FrustratedOptimality.Leech`). Do **not** edit

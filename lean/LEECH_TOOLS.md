@@ -106,6 +106,24 @@ product absent", "Deligne out of reach", "Theta series of a lattice, Leech latti
 true **for Mathlib**, no longer true for third-party libraries; the "To check" note on Sphere-Packing-Lean is
 answered (section 1c); the LeanCert note is answered (Lean v4.36.0, `native_decide` by default).
 
+### 2a. Status of the rows above (updated 16 Dec 2026, night; routes and estimates above left as written)
+
+All "done" items are **proposed tier A (awaiting review)**; no tier is promoted here. Details and commits in
+`ROADMAP_LEECH.md` §3a; external `leanchecker` replay of the built oleans in `LEECH_KERNEL_REPLAY.md` (`7d0faf8`: 12/12 rc=0).
+
+| id | Status |
+|---|---|
+| R1 | done (`91d8550`, `LeechEncl.lean`), verified accept_with_notes (`ec32367`) |
+| R2 | done (`ae29c85`, `LeechEM.lean`), verified accept_with_notes (`ec32367`) |
+| R3 | done (`2e4574d`, `LeechZeroExist.lean`), verified accept_with_notes (`ec32367`) |
+| M2c / M2d | M2d done at **13.412** by the one-point route of this table (`77fb60a`, `LeechM2d.lean`, 30 terms), verified accept (`8c703fa`); M2c not needed |
+| M3 | done (`0da5c8b`, `LeechZero1.lean`), verified accept_with_notes (`cd9dfb2`) |
+| M5 | done by option B of section 4 (`60fcc94`, package `lean-m5/`, Lean 4.36.0, TauCeti `d91980bd`), verified accept_with_notes (`905ba34`, `lean-m5/BRIDGE_VERIFY.md`) |
+| M3′ | **open** (disk vs square statement: Xav) |
+| M4 | **open**; the Dirichlet-approximation route above is still unchecked; scout candidate in `LEECH_M4_SCOUT.md` (`d4341e5`, not in the library, no tier) |
+| M6, L1, L2, U1 | **open** |
+| Gates | **open**: `LeechZeros.a` replacement, pin policy, human reading of `lean-m5/verify/Ground.lean` definitions, tier promotions |
+
 ## 3. Next five steps
 
 One Lean build at a time (another workflow is compiling now). Each step ends with a request for independent
