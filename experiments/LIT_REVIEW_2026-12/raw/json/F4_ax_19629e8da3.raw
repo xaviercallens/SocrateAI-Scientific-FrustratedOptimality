@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/BLMkZPZafTO/mFVhGEHNdHF/nSw</id>
+  <title>arXiv Query: search_query=abs:"Niemeier" AND abs:zeta&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-16T06:17:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Niemeier%22+AND+abs:zeta&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.08356v1</id>
+    <title>Pointless K3 surfaces over finite fields</title>
+    <updated>2026-11-05T17:36:46Z</updated>
+    <link href="https://arxiv.org/abs/2611.08356v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.08356v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that K3 surfaces with no rational points over the finite field with $q$ elements exist if and only if $q \leq 11$. Our approach applies linear programming techniques to improve on generic sphere packing bounds for the discriminants of even rootless definite lattices. These bounds are applied to constrain the possible zeta functions of K3 surfaces with no rational points via the Artin--Tate formula. The remaining cases are ruled out by direct analysis of primitive embeddings of particular lattices into Niemeier lattices.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-05T17:36:46Z</published>
+    <arxiv:comment>20 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Asher Auel</name>
+    </author>
+    <author>
+      <name>Philip Engel</name>
+    </author>
+    <author>
+      <name>Kiran S. Kedlaya</name>
+    </author>
+    <author>
+      <name>Sair Shaikh</name>
+    </author>
+  </entry>
+</feed>

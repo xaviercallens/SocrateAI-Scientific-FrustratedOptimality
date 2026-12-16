@@ -1,0 +1,454 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fpMuESPjbHvwWFJe6fih/hjIjy0</id>
+  <title>arXiv Query: search_query=au:Proskurin&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-16T06:17:52Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Proskurin&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>62</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2102.11007v2</id>
+    <title>Linear stability of flow in a 90-degree bend</title>
+    <updated>2021-08-16T06:07:07Z</updated>
+    <link href="https://arxiv.org/abs/2102.11007v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.11007v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The paper considers a two-dimensional flow in a channel, which consists of straight inlet and outlet branches and a circularly 90-degree curved bend. An incompressible viscous fluid flows through the elbow under the action of a constant pressure gradient between the inlet and outlet. Navier-Stokes equations were solved numerically using a high-fidelity spectral/hp element method. In a range of Reynolds numbers, an adaptive selective frequency dumping method was used to get a steady-state flow. It was found that three separation bubbles and vortex shedding can exist in the bend. The modal stability of two- and three-dimensional perturbations was investigated. Critical Reynolds number of the two-dimensional disturbances was found as extrapolation by lower Reynolds number results. It is much greater than three-dimensional one, but the two-dimensional flow could subcritically unstable with respect to the imposed small-amplitude white noise. For three-dimensional perturbations, the dependence of the critical Reynolds numbers on the bending radius is obtained. For a case of a moderate bending radius the neutral curve is provided and eigenfunctions are studied in detail: three-dimensional instability can be caused by periodic or monotonically growing mode, these unstable modes regard to the recirculation bubbles that occur after the bend.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-22T14:04:44Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Alexander Proskurin</name>
+    </author>
+    <arxiv:doi>10.1063/5.0083116</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/5.0083116" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2207.09371v2</id>
+    <title>Polynomial Threshold Functions for Decision Lists</title>
+    <updated>2022-12-20T19:49:37Z</updated>
+    <link href="https://arxiv.org/abs/2207.09371v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2207.09371v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For $S \subseteq \{0,1\}^n$ a Boolean function $f \colon S \to \{-1,1\}$ is a polynomial threshold function (PTF) of degree $d$ and weight $W$ if there is a polynomial $p$ with integer coefficients of degree $d$ and with sum of absolute coefficients $W$ such that $f(x) = \text{sign}(p(x))$ for all $x \in S$. We study a representation of decision lists as PTFs over Boolean cubes $\{0,1\}^n$ and over Hamming balls $\{0,1\}^{n}_{\leq k}$.
+  As our first result, we show that for all $d = O\left( \left( \frac{n}{\log n}\right)^{1/3}\right)$ any decision list over $\{0,1\}^n$ can be represented by a PTF of degree $d$ and weight $2^{O(n/d^2)}$. This improves the result by Klivans and Servedio [Klivans, Servedio, 2006] by a $\log^2 d$ factor in the exponent of the weight. Our bound is tight for all $d = O\left( \left( \frac{n}{\log n}\right)^{1/3}\right)$ due to the matching lower bound by Beigel [Beigel, 1994].
+  For decision lists over a Hamming ball $\{0,1\}^n_{\leq k}$ we show that the upper bound on weight above can be drastically improved to $n^{O(\sqrt{k})}$ for $d = Θ(\sqrt{k})$. We also show that similar improvement is not possible for smaller degrees by proving the lower bound $W = 2^{Ω(n/d^2)}$ for all $d = O(\sqrt{k})$. \end{abstract}</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-07-19T16:15:14Z</published>
+    <arxiv:comment>14 pages in total (11 for article + 3 for references and appendix)</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Vladimir Podolskii</name>
+    </author>
+    <author>
+      <name>Nikolay V. Proskurin</name>
+    </author>
+    <arxiv:doi>10.4230/LIPIcs.ISAAC.2022.52</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4230/LIPIcs.ISAAC.2022.52" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.08600v2</id>
+    <title>On Separation between the Degree of a Boolean Function and the Block Sensitivity</title>
+    <updated>2021-06-19T06:43:17Z</updated>
+    <link href="https://arxiv.org/abs/2101.08600v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.08600v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we study the separation between two complexity measures: the degree of a Boolean function as a polynomial over the reals and its block sensitivity. We show that separation between these two measures can be improved from $ d^2(f) \geq bs(f) $, established by Tal, to $ d^2(f) \geq (\sqrt{10} - 2)bs(f) $. As a corollary, we show that separations between some other complexity measures are not tight as well, for instance, we can improve recent sensitivity conjecture result by Huang to $s^4(f) \geq (\sqrt{10} - 2)bs(f)$. Our techniques are based on paper by Nisan and Szegedy and include more detailed analysis of a symmetrization polynomial.
+  In our next result we show the same type of improvement in the separation between the approximate degree of a Boolean function and its block sensitivity: we show that $deg_{1/3}^2(f) \geq \sqrt{6/101} bs(f)$ and improve the previous result by Nisan and Szegedy $ deg_{1/3}(f) \geq \sqrt{bs(f)/6} $. In addition, we construct an example which shows that gap between constants in the lower bound and in the known upper bound is less than $0.2$.
+  In our last result we study the properties of conjectured fully sensitive function on 10 variables of degree 4, existence of which would lead to improvement of the biggest known gap between these two measures. We prove that there is the only univariate polynomial that can be achieved by symmetrization of this function by using the combination of interpolation and linear programming techniques.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-21T13:41:40Z</published>
+    <arxiv:comment>16 pages in total (12 for article + 4 for references and appendix)</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Nikolay V. Proskurin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.06690v1</id>
+    <title>On $q$-tensor products of Cuntz algebras</title>
+    <updated>2021-12-13T14:18:52Z</updated>
+    <link href="https://arxiv.org/abs/2112.06690v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.06690v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the $C^*$-algebra $\mathcal{E}_{n,m}^q$, which is a $q$-twist of two Cuntz-Toeplitz algebras. For the case $|q|&lt;1$, we give an explicit formula which untwists the $q$-deformation showing that the isomorphism class of $\mathcal{E}_{n,m}^q$ does not depend on $q$. For the case $|q|=1$, we give an explicit description of all ideals in $\mathcal{E}_{n,m}^q$. In particular, we show that $\mathcal{E}_{n,m}^q$ contains a unique largest ideal $\mathcal{M}_q$. We identify $\mathcal{E}_{n,m}^q / \mathcal{M}_q$ with the Rieffel deformation of $\mathcal{O}_n \otimes \mathcal{O}_m$ and use a K-theoretical argument to show that the isomorphism class does not depend on $q$. The latter result holds true in a more general setting of multiparameter deformations.</summary>
+    <category term="math.OA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.KT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.QA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-13T14:18:52Z</published>
+    <arxiv:comment>Accepted to publication in International Journal of Mathematics. arXiv admin note: substantial text overlap with arXiv:1812.08530</arxiv:comment>
+    <arxiv:primary_category term="math.OA"/>
+    <author>
+      <name>Alexey Kuzmin</name>
+    </author>
+    <author>
+      <name>Vasyl Ostrovskyi</name>
+    </author>
+    <author>
+      <name>Danylo Proskurin</name>
+    </author>
+    <author>
+      <name>Moritz Weber</name>
+    </author>
+    <author>
+      <name>Roman Yakymiv</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.07399v1</id>
+    <title>Symmetry Approach to Chiral Optomagnonics in Antiferromagnetic Insulators</title>
+    <updated>2020-06-12T18:16:09Z</updated>
+    <link href="https://arxiv.org/abs/2006.07399v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.07399v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss several aspects of chiral optomagnonics in antiferromagnetic insulators by considering common symmetries between the electromagnetic field and spin excitations. This approach allows us to look at optical and magnetic materials from similar perspectives, and discuss useful analogies between them. We show that spin waves in collinear antiferromagnets and the electromagnetic field in vacuum are both invariant under the same eight-dimensional algebra of symmetry transformations. By such analogy, we can extend the concept of optical chirality to antiferromagnetic insulators, and demonstrate that the spin-wave dynamics in these materials in the presence of a spin current is similar to that of the light inside chiral metamaterials. Photo-excitation of magnonic spin currents is also discussed from the symmetry point of view. It is demonstrated that a direct magnonic spin photocurrent can be exited by circularly polarized light, which can be considered as a magnonic analogue of the photogalvanic effect. We also note that the Zitterbewegung process should appear and may play a role in photo-excitation processes.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-12T18:16:09Z</published>
+    <arxiv:comment>Book chapter for "Chirality, Magnetism and Magnetoelectricity", 33 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/gr-qc/0106006v1</id>
+    <title>Conformal General Relativity</title>
+    <updated>2001-06-03T15:51:37Z</updated>
+    <link href="https://arxiv.org/abs/gr-qc/0106006v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/gr-qc/0106006v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The inflation-free solution of problems of the modern cosmology (horizon, cosmic initial data, Planck era, arrow of time, singularity,homogeneity, and so on) is considered in the conformal-invariant unified theory given in the space with geometry of similarity where we can measure only the conformal-invariant ratio of all quantities. Conformal General Relativity is defined as the $SU_c(3)\times SU(2)\times U(1)$-Standard Model where the dimensional parameter in the Higgs potential is replaced by a dilaton scalar field described by the negative Penrose-Chernikov-Tagirov action. Spontaneous SU(2) symmetry breaking is made on the level of the conformal-invariant angle of the dilaton-Higgs mixing, and it allows us to keep the structure of Einstein's theory with the equivalence principle. We show that the lowest order of the linearized equations of motion solves the problems mentioned above and describes the Cold Universe Scenario with the constant temperature T and z-history of all masses with respect to an observable conformal time. A new fact is the intensive cosmic creation of $W,Z$-vector bosons due to their mass singularity. In the rigid state, this effect is determined by the integral of motion $(m_w^2H_{\rm hubble})^{1/3}=2.7 K k_B$ that coincides with the CMB temperature and has the meaning of the primordial Hubble parameter. The created bosons are enough to consider their decay as an origin of the CMB radiation and all observational matter with the observational element abundances and the baryon asymmetry. Recent Supernova data on the relation between the luminosity distance and redshift (including the point $z=1.7$) do not contradict the dominance of the rigid state of the dark matter in the Conformal Cosmology.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2001-06-03T15:51:37Z</published>
+    <arxiv:comment>8 pages, Latex file, 2 figures, Invited talk given at the V International Conference on Cosmoparticle Physics (Cosmion-2001) dedicated to 80-th Anniversary of Andrei D. Sakharov (21-30 May 2001, Moscow-St.Peterburg, Russia)</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <arxiv:journal_ref>Grav.Cosmol.Suppl.8N1:161-167,2002</arxiv:journal_ref>
+    <author>
+      <name>V. Pervushin</name>
+    </author>
+    <author>
+      <name>D. Proskurin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2011.02520v1</id>
+    <title>Level attraction and exceptional points in a resonant spin-orbit torque system</title>
+    <updated>2020-11-04T20:05:22Z</updated>
+    <link href="https://arxiv.org/abs/2011.02520v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.02520v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Level attraction can appear in driven systems where instead of repulsion two modes coalesce in a region separated by two exceptional points. This behavior was proposed for optomechanical and optomagnonic systems, and recently observed for dissipative cavity magnon-polaritons. We demonstrate that such a regime exists in a spin-orbit torque system where a magnetic oscillator is resonantly coupled to an electron reservoir. An instability mechanism necessary for mode attraction can be provided by applying an electric field. The field excites interband transitions between spin-orbit split bands leading to an instability of the magnetic oscillator. Two exceptional points then appear in the oscillator energy spectrum and the region of instability. We discuss conditions under which this can occur and estimate the electric field strength necessary for reaching the attraction region for a spin-orbit torque oscillator with Rashba coupling. A proposal for experimental detection is made using magnetic susceptibility measurements.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-04T20:05:22Z</published>
+    <arxiv:comment>10 pages, 4 figures, REVTeX4.2 style</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 103, 195409 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.103.195409</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.103.195409" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1305.3343v2</id>
+    <title>Thermoelectric Transport Coefficients for Massless Dirac Electrons in Quantum Limit</title>
+    <updated>2013-08-12T00:48:02Z</updated>
+    <link href="https://arxiv.org/abs/1305.3343v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1305.3343v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We perform an analytic calculation of thermoelectric transport coefficients for massless Dirac electrons using the approach based on the Kubo--Středa formula and generalized Mott's relation. The main focus of the letter is made on the properties of the Nernst coefficient in the vicinity of the Dirac point in quantum limit. We calculate magnetic field and temperature dependencies of the Nernst coefficient and compare our results with recent experiments in $α$-(BEDT-TTF)$_{2}$I$_{3}$ organic conductor. We argue that the Zeeman splitting is important to understand the experimental data at high magnetic fields.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-05-15T02:33:35Z</published>
+    <arxiv:comment>11 pages, 4 figures, published version with minor misprints corrections</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>J. Phys. Soc. Jpn., Vol.82, No.6, p.063712 (2013)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Masao Ogata</name>
+    </author>
+    <arxiv:doi>10.7566/JPSJ.82.063712</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7566/JPSJ.82.063712" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1904.11570v2</id>
+    <title>Microscopic origin of level attraction for a coupled magnon-photon system in a microwave cavity</title>
+    <updated>2019-09-16T17:49:12Z</updated>
+    <link href="https://arxiv.org/abs/1904.11570v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.11570v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss various microscopic mechanisms for level attraction in a hybridized magnon-photon system of a ferromagnet in a microwave cavity. The discussion is based upon the electromagnetic theory of continuous media where the effects of the internal magnetization dynamics of the ferromagnet are described using dynamical response functions. This approach is in agreement with quantized multi-oscillator models of coupled photon-magnon dynamics. We demonstrate that to provide the attractive interaction between the modes, the effective response functions should be diamagnetic. Magneto-optical coupling is found to be one mechanism for the effective diamagnetic response, which is proportional to photon number. A dual mechanism based on the Aharonov-Casher effect is also highlighted, which is instead dependent on magnon number.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-25T20:17:16Z</published>
+    <arxiv:comment>New Journal of Physics, Focus on Cavity Optomagnonics Issue</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>New J. Phys. 21, 095003 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Rair Macêdo</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <arxiv:doi>10.1088/1367-2630/ab3cb7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1367-2630/ab3cb7" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2201.06547v2</id>
+    <title>Mode attraction in Floquet systems with memory: application to magnonics</title>
+    <updated>2022-06-24T15:13:36Z</updated>
+    <link href="https://arxiv.org/abs/2201.06547v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.06547v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Level attraction is a type of mode hybridization in open systems where instead of forming a hybridization gap, the energy spectrum of two modes coalesce in a region bounded by exceptional points. We demonstrate that this phenomenon can be realized in a Floquet system with memory, which appears in describing linear excitations in a nonlinear driven system with a limit cycle. Linear response of the system in this state is different from its response near thermodynamic equilibrium. We develop a general formalism and provide an example in the context of cavity magnonics, where we show that magnetic excitations in systems driven far from the equilibrium may show level attraction with cavity photons. Our approach works equally well for quantum and semiclassical magnetic dynamics. The theory is formulated so that it can be used in combination with micromagnetic simulations to explore a wide range of experimentally interesting systems.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-17T17:53:25Z</published>
+    <arxiv:comment>Published version: 10 pages, 2 figures, PRB style</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 105, 224420 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Jephthah Iyaro</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.105.224420</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.105.224420" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1809.10091v2</id>
+    <title>Cavity Optomechanics of Topological Spin Textures in Magnetic Insulators</title>
+    <updated>2019-01-01T16:57:47Z</updated>
+    <link href="https://arxiv.org/abs/1809.10091v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1809.10091v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collective dynamics of topological magnetic textures can be thought of as a massive particle moving in a magnetic pinning potential. We demonstrate that inside a cavity resonator this effective mechanical system can feel the electromagnetic radiation pressure from cavity photons through the magneto-optical inverse Faraday and Cotton-Mouton effects. We estimate values for the effective parameters of the optomechanical coupling for two spin textures -- a Bloch domain wall and a chiral magnetic soliton lattice. The soliton lattice has magnetic chirality, so that in circularly polarized light it behaves like a chiral particle with the sign of the optomechanical coupling determined by the helicity of the light and chirality of the lattice. Most interestingly, we find a level attraction regime for the soliton lattice, which is tunable through an applied magnetic field.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-09-26T16:02:55Z</published>
+    <arxiv:comment>7 pages, 3 figures, published version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 98, 220411 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Alexander S. Ovchinnikov</name>
+    </author>
+    <author>
+      <name>Jun-ichiro Kishine</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.98.220411</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.98.220411" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1504.04978v2</id>
+    <title>Longitudinal conductivity of massless fermions with tilted Dirac cone in magnetic field</title>
+    <updated>2015-05-08T09:08:10Z</updated>
+    <link href="https://arxiv.org/abs/1504.04978v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1504.04978v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate a longitudinal conductivity of a two-dimensional relativistic electron gas with a tilted Dirac cone in magnetic field. It is demonstrated that the conductivity behaves differently in the directions parallel and perpendicular to the tilting of the cone. At high magnetic fields the conductivity at non-zero Landau levels in the direction perpendicular to the tilting modifies non-trivially, in contrast to the parallel case. At zero temperature the crossover of the conductivity at the Dirac point from high to low magnetic field is studied numerically. It is found that that the tilting produces anisotropy of the conductivity which changes with the magnetic field which is different from the anisotropy coming from the Fermi velocity. We also discuss the conductivity at finite temperatures and finite magnetic fields which can be directly compared with the experiments in $α$-(BEDT-TTF)$_2$I$_3$ organic conductor. We find that the tilting does not affect so much the magnetic-filed dependence of the conductivity except for the prefactor. We discuss the interpretation of recent experimental data and make some proposals to detect the effect of the tilting in future experiments.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-04-20T09:02:12Z</published>
+    <arxiv:comment>15 pages, 10 figures, accepted in Phys. Rev. B</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 91, 195413 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Masao Ogata</name>
+    </author>
+    <author>
+      <name>Yoshikazu Suzumura</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.91.195413</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.91.195413" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1608.02722v2</id>
+    <title>Optical chirality in gyrotropic media: symmetry approach</title>
+    <updated>2017-06-21T01:15:22Z</updated>
+    <link href="https://arxiv.org/abs/1608.02722v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1608.02722v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss optical chirality in different types of gyrotropic media. Our analysis is based on the formalism of nongeometric symmetries of Maxwell's equations in vacuum generalized to material media with given constituent relations. This approach enables us to derive directly conservation laws related to the nongeometric symmetries. For isotropic chiral media, we demonstrate that likewise free electromagnetic field, both duality and helicity generators belong to the basis set of nongeometric symmetries that guarantees the conservation of optical chirality. In gyrotropic crystals, which exhibit natural optical activity, the situation is quite different from the case of isotropic media. For light propagating along certain crystallographic direction, there arise two distinct cases, i.~e., (1) the duality is broken but the helicity is preserved, or (2) only the duality symmetry survives. We show that the existence of one of these symmetries (duality or helicity) is enough to define optical chirality. In addition, we present examples of low-symmetry media, where optical chirality can not be defined.</summary>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-08-09T08:40:46Z</published>
+    <arxiv:comment>13 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.other"/>
+    <arxiv:journal_ref>New J. Phys. 19 (2017) 063021</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Alexander S. Ovchinnikov</name>
+    </author>
+    <author>
+      <name>Pavel Nosov</name>
+    </author>
+    <author>
+      <name>Jun-ichiro Kishine</name>
+    </author>
+    <arxiv:doi>10.1088/1367-2630/aa6acd</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1367-2630/aa6acd" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0112284v1</id>
+    <title>Stability of C^*-algebra associated with the twisted CCR</title>
+    <updated>2001-12-27T11:53:49Z</updated>
+    <link href="https://arxiv.org/abs/math/0112284v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0112284v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The $C^*$-algebra associated with the twisted CCR constructed by W. Pusz and S.L. Woronowicz is considered. It is proved that the $C^*$-algebras corresponding to different values of parameter $0&lt;=μ&lt;1$ are isomorphic. It is proved that Fock representation is faithful on both *-algebra and $C^*$-algebra levels.</summary>
+    <category term="math.OA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2001-12-27T11:53:49Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="math.OA"/>
+    <author>
+      <name>Daniil Proskurin</name>
+    </author>
+    <author>
+      <name>Yurii Samoilenko</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0409222v4</id>
+    <title>On $C^*$-algebras generated by some deformations of CAR relations</title>
+    <updated>2004-11-01T09:13:21Z</updated>
+    <link href="https://arxiv.org/abs/math/0409222v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0409222v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the representation theory and enveloping $C^*$-algebras for Wick analogues of CAR and twisted CAR algebras. The realization of the $C^*$-algebras under consideration as algebras of continuous matrix-functions satisfying certain boundary conditions is given.</summary>
+    <category term="math.OA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2004-09-14T10:54:18Z</published>
+    <arxiv:comment>In V.4 we give the description of the enveloping $C^*$-algebra for Wick analogue of CAR with 2 generators, see Section 4</arxiv:comment>
+    <arxiv:primary_category term="math.OA"/>
+    <author>
+      <name>Daniil Proskurin</name>
+    </author>
+    <author>
+      <name>Yurii Savchuk</name>
+    </author>
+    <author>
+      <name>Lyudmila Turowska</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.29552v1</id>
+    <title>Competing instabilities in wide-gap viscoelastic Taylor-Couette flow: Taylor vs. helical vortices</title>
+    <updated>2026-08-30T04:41:12Z</updated>
+    <link href="https://arxiv.org/abs/2608.29552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.29552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a numerical study of the stability of a polymer solution flow between concentric cylinders with a rotating inner cylinder. The case of a small-radius inner cylinder is considered. The fluid motion is described using a specific case of the Kelvin-Voigt model, often referred to as the Oskolkov model. This model is applicable to very dilute polymer solutions, where the retardation time is much smaller than the characteristic time of the problem and elastic forces are much smaller than viscous forces. The stability of the steady-state motion is investigated using a fully nonlinear approach by means of direct numerical simulation of a perturbation introduced as finite-duration white noise. Depending on the Reynolds number, the perturbation either decays or grows. The critical Reynolds numbers obtained for both Newtonian and non-Newtonian fluids are found to be in agreement with the predictions of the linear theory. It is also shown that an increase in the elastic forces makes helical perturbations more dangerous than their axisymmetric counterparts.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T04:41:12Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Alexander Proskurin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1710.01023v2</id>
+    <title>Spin-wave chirality and its manifestations in antiferromagnets</title>
+    <updated>2017-10-30T02:55:19Z</updated>
+    <link href="https://arxiv.org/abs/1710.01023v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1710.01023v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As first demonstrated by Tang and Cohen in chiral optics, the asymmetry in the rate of electromagnetic energy absorption between left and right enantiomers is determined by an optical chirality density [1]. Here, we demonstrate that this effect can exist in magnetic spin systems. By constructing a formal analogy with electrodynamics, we show that in antiferromagnets with broken chiral symmetry the asymmetry in local spin-wave energy absorption is proportional to a spin-wave chirality density, which is a direct counterpart of optical zilch. We propose that injection of a pure spin current into an antiferromagnet may serve as a chiral symmetry breaking mechanism, since its effect in the spin-wave approximation can be expressed in terms of additional Lifshitz invariants. We use linear response theory to show that the spin current induces a nonequilibrium spin-wave chirality density.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-10-03T08:11:09Z</published>
+    <arxiv:comment>6 pages (plus Supplemental Material, 6 pages), 1 figure, published version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. Lett., 119, 177202 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <author>
+      <name>Alexander S. Ovchinnikov</name>
+    </author>
+    <author>
+      <name>Jun-ichiro Kishine</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.119.177202</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.119.177202" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.02442v2</id>
+    <title>Excitation of magnon spin photocurrents in antiferromagnetic insulators</title>
+    <updated>2018-10-15T16:09:20Z</updated>
+    <link href="https://arxiv.org/abs/1806.02442v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.02442v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the circular photogalvanic effect, circularly polarized light can produce a direct electron photocurrent in metals and the direction of the current depends on the polarization. We suggest that an analogous nonlinear effect exists for antiferromagnetic insulators wherein the total spin of light and spin waves is conserved. In consequence, a spin angular momentum is expected to be transfered from photons to magnons so that a circularly polarized electromagnetic field will generate a direct magnon spin current. The direction of the current is determined by the helicity of the light. We show that this resonant effect appears as a second order light-matter interaction. We find also a geometric contribution to the spin photocurrent, which appears for materials with complex lattice structures and Dzyaloshinskii-Moriya interactions.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-06-06T22:20:32Z</published>
+    <arxiv:comment>10 pages, 2 figures, published version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 98, 134422 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Igor Proskurin</name>
+    </author>
+    <author>
+      <name>Alexander S. Ovchinnikov</name>
+    </author>
+    <author>
+      <name>Jun-ichiro Kishine</name>
+    </author>
+    <author>
+      <name>Robert L. Stamps</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.98.134422</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.98.134422" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1902.07960v1</id>
+    <title>The evolution of non-linear disturbances in magnetohydrodynamic flows</title>
+    <updated>2019-02-21T11:00:17Z</updated>
+    <link href="https://arxiv.org/abs/1902.07960v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1902.07960v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this article the stability loss of the Hartmann flow are investigated by applying the equations for disturbances. The velocity and electric potential quasi-static MHD model is used. The equations allow us to calculate time-dependent disturbance fields using a base flow and an initial disturbance. Two type of initial perturbations are considered: the eigenfunction of the linearized MHD equations and a fluid injection into the flow. These two approaches lead to identical stability results. However, we found a significant difference in the practical implementation of the two approaches. Dealing with the eigenproblem of the linearized MHD system is a laborious task. In terms of calculation costs it is equal to a series of nonlinear perturbation simulations, and if the Hartmann number is increased, the proportion becomes worse. The non-linear stability analysis produced by these two methods shows that the injection technique can also be used in numerical analysis, and that this method is less expensive in terms of calculation costs.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-21T11:00:17Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <arxiv:journal_ref>Journal of Physics: Conference Series 2019; 1268: 012062</arxiv:journal_ref>
+    <author>
+      <name>Alexander Proskurin</name>
+    </author>
+    <author>
+      <name>Anatoly Sagalakov</name>
+    </author>
+    <arxiv:doi>10.1088/1742-6596/1268/1/012062</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-6596/1268/1/012062" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/gr-qc/0009100v3</id>
+    <title>The Field Nature of Time in General Relativity</title>
+    <updated>2001-01-06T19:02:58Z</updated>
+    <link href="https://arxiv.org/abs/gr-qc/0009100v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/gr-qc/0009100v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The paper is devoted to the description of the reparametrization - invariant dynamics of general relativity obtained by resolving constraints and constructing equivalent unconstrained systems. The constraint-shell action reveals the "field nature" of the geometric time in general relativity. The time measured by the watch of an observer coincides with one of field variables, but not with the reparametrization-noninvariant coordinate evolution parameter.
+  We give new solution of such problem, as the derivation of the path integral representation of the causal Green functions in the Hamiltonian scheme of general relativity.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2000-09-28T20:01:16Z</published>
+    <arxiv:comment>12 pages, Latex file, no figures, talk presented at the XXIII International Colloquium on Group Theoretical Methods in Physics, Dubna, Russia, 30 July - 5 August 2000</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Marek Pawlowski</name>
+    </author>
+    <author>
+      <name>Victor Pervushin</name>
+    </author>
+    <author>
+      <name>Denis Proskurin</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6y224gDeMSwB9ZNsofNz5Gs7ZMU</id>
+  <title>arXiv Query: search_query=abs:Epstein AND abs:zeros AND abs:"absolute convergence"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-16T06:17:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:Epstein+AND+(abs:zeros+AND+abs:%22absolute+convergence%22)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1402.6682v1</id>
+    <title>Discrepancy bounds for the distribution of the Riemann zeta-function and applications</title>
+    <updated>2014-02-26T20:48:00Z</updated>
+    <link href="https://arxiv.org/abs/1402.6682v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1402.6682v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the distribution of the Riemann zeta-function on the line $\Re(s)=σ$. For $\tfrac 12 &lt; σ\le 1$ we obtain an upper bound on the discrepancy between the distribution of $ζ(s)$ and that of its random model, improving results of Harman and Matsumoto. Additionally, we examine the distribution of the extreme values of $ζ(s)$ inside of the critical strip, strengthening a previous result of the first author.
+  As an application of these results we obtain the first effective error term for the number of solutions to $ζ(s) = a$ in a strip $\tfrac12 &lt; σ_1 &lt; σ_2 &lt; 1$. Previously in the strip $\tfrac 12 &lt; σ&lt; 1$ only an asymptotic estimate was available due to a result of Borchsenius and Jessen from 1948 and effective estimates were known only slightly to the left of the half-line, under the Riemann hypothesis (due to Selberg) and to the right of the abscissa of absolute convergence (due to Matsumoto). In general our results are an improvement of the classical Bohr-Jessen framework and are also applicable to counting the zeros of the Epstein zeta-function.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-02-26T20:48:00Z</published>
+    <arxiv:comment>36 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Youness Lamzouri</name>
+    </author>
+    <author>
+      <name>Stephen Lester</name>
+    </author>
+    <author>
+      <name>Maksym Radziwill</name>
+    </author>
+  </entry>
+</feed>

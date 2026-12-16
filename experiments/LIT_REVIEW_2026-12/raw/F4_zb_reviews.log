@@ -1,0 +1,90 @@
+### zbl 1293.11094: On the zeros of the zeta function of the Leech lattice
+zbMATH Open Web Interface contents unavailable due to conflicting licenses.
+(references listed: 6)
+
+### zbl 1331.11079: Quadratic forms, associated zeta-functions, and aspects of their value-distribution
+Summary: We investigate the distribution of zeros of Epstein zeta-functions \(\zeta(s;{\mathcal Q})\), where \({\mathcal Q}\) is a positive definite quadratic form in \(n\) variables. In particular, we study under which circumstances the zero sets of \(\zeta(s;{\mathcal Q})\) and \(\zeta(s;{\mathcal Q}^{-1})\) coincide. This complements previous results of the author on the value-distribution [Math. Ann. 333, No. 3, 689--697 (2005; Zbl 1155.11322); Publ. Mat., Barc. 51, Spec. Iss., 221--244 (2007; Zbl 1183.11057)].
+
+For the entire collection see [Zbl 1300.00033].
+(references listed: 0)
+
+### zbl 1207.11094: The distribution of zeros of Epstein zeta functions over \(\mathrm{GL}_n\)
+From the introduction: The study of the distribution of the zeros of Epstein zeta functions has a long and
+interesting history. In this paper we study the distribution of the nontrivial zeros of ideal class zeta functions associated to elements in the symmetric space of \(\mathrm{GL}_n\) over a number field \(K\). These zeta functions have been studied extensively by A. A. Terras. They generalize the classical Epstein zeta function of a positive definite quadratic form. Furthermore, when \(n=2\) they play an important role in the study of the spectral theory of the Laplacian through
+their relationship with \(\mathrm{SL}_2\)-Eisenstein series. Here we use a method of \textit{N. Levinson} and \textit{H. L. Montgomery} [Acta Math. 133, 49--65 (1974; Zbl 0287.10025)] to establish asymptotics for the number of nontrivial zeros up to height \(T\), and asymptotics for the distribution of the nontrivial zeros with respect to the critical line. We then combine these results to study the mean value of the real parts of the nontrivial zeros. Our results generalize those of \textit{J. Steuding} [Math. Ann. 333, No. 3, 689--697 (2005; Zbl 1155.11322)] for \(K=\mathbb Q\).
+(references listed: 0)
+
+### zbl 1506.11116: Zeros of \(L(s)+L(2s)+\cdots + L(Ns)\) in the region of absolute convergence
+This paper studies zeros of particular linear combinations of \(L\)-functions in the region of absolute convergence. Although the abstract would suggest that most of the paper focuses on Dirichlet \(L\)-functions, this is not the case. The authors consider \(L\)-functions in a broad class similar to the standard Selberg class.
+
+Their primary result is Theorem 1, which states that for one such \(L\)-function \(L(s)\), the linear combination
+\[
+L(s) + L(2s) + \cdots + L(Ns)
+\]
+has infinitely many zeros with \(\mathrm{Re}(s) > 1\) if \(N\) is sufficiently large, or if \(N = 2\). If further the coefficients of the \(L\)-function satisfy \(\lvert a(n) \rvert \leq n^{1/4}\), then they show that this linear combination has infinitely many zeros with \(\mathrm{Re}(s) > 1\) for every \(N \geq 2\).
+
+More generally, we should expect that a general linear combination of \(L\)-functions won't have an Euler product and will have zeros in the region of absolute convergence. But proving that this actually occurs is nontrivial.
+
+To prove this result, the authors prove the following (Theorem 2): If \(f(s)\) is an absolutely convergent Dirichlet series for \(\mathrm{Re}(s) \geq 1\) with uniformly bounded logarithm in this region and \(L(s)\) as before, then \(L(s) + f(s)\) has infinitely many zeros in the half-plane \(\mathrm{Re}(s) > 1\).
+
+The majority of the work in the paper is to prove Theorem 2. As in the typical theory of almost periodic functions, finding a single zero in the region of absolute convergence guarantees that there are infinitely many zeros in the region of absolute convergence. Thus it suffices to find a single zero. To do this, the authors adapt an argument due to \textit{E. Saias} and \textit{A. Weingartner} [Acta Arith. 140, No. 4, 335--344 (2009; Zbl 1205.11101)].
+
+Finally, the authors also show that for any \(k \geq 9\), the function
+\[
+\zeta^k(2s) + \zeta^k(3s)
+\]
+also has infinitely many zeros in the half-plane \(\mathrm{Re}(s) > 1\), using totally different methods.
+(references listed: 21)
+
+### zbl 1477.11164: On the density of zeros of linear combinations of Euler products for \(\sigma>1\)
+Let \(F_1, \dotsc, F_N\) be distinct Dirichlet series, not identically zero, and let \(c=(c_1,\dotsc,c_N)\) be a vector of complex numbers. The author considers the linear combination \[ L_c = c_1 F_1 + \dotsc + c_N F_N, \] in particular the set of real parts of zeros of \(L_c\), that we denote here as \(B\): \[ B = \{\beta\in{\mathbb R}: \text{ there exists } \gamma\in{\mathbb R} \text{ such that } L_c (\beta+i\gamma)=0\}. \] Let \(\sigma^* = \sup B\) and let \(\sigma_u\) denote the abscissa of uniform convergence of \(L_c\). The paper contains a number of results, that we sketch below.
+
+\textit{E. Bombieri} and \textit{A. Ghosh} [Russ. Math. Surv. 66, No. 2, 221--270 (2011; Zbl 1247.11116)] conjectured that if \(N\geq 2\) and \(F_1, \dotsc, F_N\) are Dirichlet \(L\)-functions, then the set \(B\cap [1,\sigma^*]\) is dense in \([1,\sigma^*]\). The present paper disproves this conjecture by showing (Theorem 1.1) that for a large family of linear combinations \(L_c\) (that includes appropriate linear combinations of distinct Dirichlet \(L\) functions) there is a zero-free vertical strip \(\sigma_1 <\sigma<\sigma_2\) contained in \(1 <\sigma<\sigma^*\).
+
+If \(F_1, \dotsc, F_N\) are Dirichlet series with non-zero initial terms, absolutely convergent for \(\sigma>1\), and vectors of initial \(N\) coefficients linearly independent, the author shows (Theorem 1.2) the existence of \(L_c\) with at least \(N-1\) such zero-free vertical strips (with at least one zero between distinct strips).
+
+Theorems 1.3, 1.4 and 1.5 go in the other direction. Theorem 1.3 implies that if \(\sigma_u <\sigma^*\), then, for every \(\alpha>\sigma_u\), the set \(B\) is dense between \(\alpha\) and \(\sigma^*\) apart from a finite number of gaps and isolated points. Theorems 1.4 and 1.5 show, for a class of axiomatically defined linear combinations (all satisfying \(\sigma_u \leq 1\)) that there are no isolated points of \(B\) in \((1,\sigma^*]\). This implies that, for every \(\alpha>\sigma_u\), \(B\cap [\alpha,\sigma^*]\) is contained in a finite union of intervals and is dense in each of them. In particular, any zero \(\rho=\beta +i\gamma\) of \(L_c\) satisfying \(1 < \beta\) belongs to a family of zeros whose projection on the real line is a dense subset of a non-zero interval. Moreover, there is an \(\eta>0\) such that \(B\cap [\sigma^*-\eta,\sigma^*]\) is dense in \([\sigma^*-\eta,\sigma^*]\) (Corollary 1.6).
+
+These results do not violate the Riemann Hypothesis and its generalizations, e.g., the Grand Riemann Hypothesis (for the Selberg class), because, as the author notes, the functions \(L_c\) do not generally possess an Euler product, a suitable meromorphic continuation, and a functional equation. Theorem 1.8 shows the existence of linear combinations \(L_c\) of functions from the Selberg class such that \(L_c\) satisfies ``most'' conditions of the Selberg class (missing the Euler product), and still has \(\sigma^*>1\) and a zero-free strip between \(1\) and \(\sigma^*\).
+(references listed: 34)
+
+### zbl 1334.11026: On zeros and \(c\)-values of Epstein zeta-functions
+Summary: Let \(Q\) be a positive definite \(n\times n\) matrix and \(\zeta(s,Q)\) be the
+Epstein zeta-function associated with \(Q\). In the present paper, we prove
+that, for arbitrary given complex number \(c\), the equation \(\zeta(s,Q) = c\) has at
+least \(CT\), for some positive constant \(C\), solutions in the region \(\text{Re}\, s > (n-1)/2\) when \(n > 4\) is even and \(Q\) satisfies certain conditions. As a corollary, we show that \(\zeta(s, I_{2k})\), where \(\mathbb N\ni k\neq 1, 2, 4\) and \(I_n\) is the \(n\)-dimensional unit matrix, have complex zeros in the strip \(k-\frac 12 < \text{Re}\, s < k\).
+(references listed: 0)
+
+### zbl 1247.11116: Around the Davenport-Heilbronn function
+This paper deals with analytic properties of certain Dirichlet series. The authors start with an overview of results concerning the distribution of zeros of certain Dirichlet series. Firstly, they recall some results on zeros in the region of absolute convergence implied by the idea of Davenport and Heilbronn based on the Bohr almost periodicity of Dirichlet series. Secondly, they discuss the distribution of zeros on the critical line for certain linear combinations of \(L\)-functions. They recall results due to \textit{S. M. Voronin} [Izv. Akad. Nauk SSSR, Ser. Mat. 44, 63--91 (1980; Zbl 0441.10038)], \textit{A. A. Karatsuba} [Proceedings of the Amalfi conference on analytic number theory, held at Maiori, Amalfi, Italy, 1989. Salerno: Università di Salerno, 271--293 (1992; Zbl 0796.11035)], \textit{E. Bombieri} and \textit{D. A. Hejhal} [Duke Math. J. 80, 821--862 (1985; Zbl 0853.11074)], A. Selberg (unpublished) concerning the conjecture of Montgomery that the asymptotic order of magnitude for the number of zeros on the critical line up to height \(T\) is \(n(2\pi)^{-1}T\log T\) in case of linear combinations of `independent' \(L\)-functions of class \(\text{GL}(n)\) with the same functional equation. The overview is concluded by the results on the zeros off the critical line due to \textit{S. M. Gonek} [Analytic number theory, Proc. Conf., Temple Univ./Phila. 1980, Lect. Notes Math. 899, 129--140 (1981; Zbl 0477.10033)], \textit{E. Bombieri} and \textit{J. Mueller} [Forum Math. 20, No. 2, 359--385 (2008; Zbl 1217.11040)], \textit{Yoonbok Lee} [``On the zeros of Epstein zeta functions'', accepted in Forum Math.], and by presenting the approach based on the universality property of \(L\)-series and Rouché's theorem.
+
+
+In Section 3 the authors investigate the behavior of the coefficients \(b_n\) of the reciprocal Dirichlet series 
+\[
+ \frac{1}{f(s)} = \sum_{n=1}^\infty\frac{b_n}{n^s}. 
+\]
+ Their results are mainly based on Landau's theorem which states that \(b_n=O(n^{1+\varepsilon})\) provided \(f(s)\neq 0\) for \(\text{Re}\,s>1\). One of them is the following refinement of Landau's result: assuming that a given Dirichlet series \(f(s)\) with \(a_1\neq 0\) is absolutely convergent for \(\text{Re}\, s>\sigma_0\) and has a zero for \(\text{Re}\,s>\sigma_0\), we have 
+\[
+ \frac{\log|b_n|}{\log n} = \alpha(f), 
+\]
+ where \(b_n\) are the coefficients of \(f(s)^{-1}\) and \(\alpha(f) = \sup_{f(\rho)=0}\text{Re}\, \rho\).
+
+In Section 4 the authors prove a mean-value result for the coefficients of the reciprocal series of a Dirichlet series \(f(s)=\sum_{n=1}^\infty a_n n^{-s}\). They show that 
+\[
+ \sum_{n\leq x}\frac{|b_n|^2}{n}\gg x^{2\beta-1+o(1)}\qquad \text{as \(x\to \infty\)}, 
+\]
+ provided \(a_1=1\), \(a_n\ll n^\varepsilon\) and \(f(\rho)=0\) for \(\text{Re}\,\rho =:\beta>1\).
+
+Section 5 is directly related to the Davenport-Heilbronn type series (and their twists with a completely multiplicative function) defined for a complex number \(\xi\) by a generating Dirichlet series associated to the coefficients \(a(n,\xi)\) with period \(5\). The main goal of this section is to evaluate the supremum \(\sigma(\xi,q)\) of the numbers \(\sigma>1\), for which 
+\[
+ \sum_{\substack{ n=1\\ (n,q)=1}}^\infty a(n,\xi) 
+\]
+ vanishes at \(s=\sigma+it\), \(t\in\mathbb{R}\), as a solution of a certain equation. Moreover Section 6 contains some numerical calculations for \(\sigma(\xi,q)\).
+
+The remainder of the paper deals with the computations for the supremum \(\sigma(\xi,\mathcal{P})\) of the real parts of the zeros of 
+\[
+ f(s) = \sum_{\substack{ n=1\\ n\in\langle\mathcal{P}\rangle}}^\infty \frac{a(n,\xi)}{n^s}, 
+\]
+ where \(\langle\mathcal{P}\rangle\) denotes the semigroup generated by a finite set of primes \(\mathcal{P}\). The investigation on this matter require to locate a large coefficient of \(f(s)^{-1}\) by Landau's theorem, and is done with all details for \(\mathcal{P}=\{p\}\) and \(\mathcal{P}=\{p,q\}\) including numerical calculations and an interesting discussion.
+(references listed: 0)
+
