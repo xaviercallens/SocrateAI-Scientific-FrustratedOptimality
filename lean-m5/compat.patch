@@ -1,0 +1,90 @@
+--- a/lean/FrustratedOptimality/LeechTau.lean
++++ b/lean-m5/compat/FrustratedOptimality/LeechTau.lean
+@@ -105,7 +105,8 @@
+   obtain ⟨g, hg⟩ := E₁₂SubE₆SqForm_isCuspForm
+   obtain ⟨c, hc⟩ := CuspForm.exists_smul_discriminant_of_weight_eq_twelve g
+   have hgE : (g : ℍ → ℂ) = E₁₂SubE₆SqForm := congrArg DFunLike.coe hg
+-  have hcΔ : (c • CuspForm.discriminant : ℍ → ℂ) = g := congrArg DFunLike.coe hc
++  have hcΔ : (c • CuspForm.discriminant : ℍ → ℂ) = g := by
++    rw [← hc, FunLike.coe_smul]
+   have hgΔ := ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL c
+     CuspForm.discriminant
+   rw [hcΔ, hgE] at hgΔ
+--- a/lean/FrustratedOptimality/LeechEM.lean
++++ b/lean-m5/compat/FrustratedOptimality/LeechEM.lean
+@@ -209,7 +209,7 @@
+     rw [sum_integral_rpow_add hN, ← integral_Ioi_rpow_of_lt hp hN0,
+       intervalIntegral.integral_of_le hle]
+     refine setIntegral_mono_set (integrableOn_Ioi_rpow_of_lt hp hN0) ?_
+-      Ioc_subset_Ioi_self.eventuallyLE
++      (ae_of_all _ fun _ hx => Ioc_subset_Ioi_self hx)
+     exact (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun x hx =>
+       Real.rpow_nonneg (hN0.trans hx).le _)
+   exact ⟨summable_of_sum_range_le h0 hb, Real.tsum_le_of_sum_range_le h0 hb⟩
+@@ -494,7 +494,7 @@
+     have hpoch : ‖poch w K‖ ≤ ∏ i ∈ Finset.range K, (R + i) := by
+       unfold poch
+       rw [norm_prod]
+-      refine Finset.prod_le_prod (fun j _ => norm_nonneg _) fun j _ => ?_
++      refine Finset.prod_le_prod₀ (fun j _ => norm_nonneg _) fun j _ => ?_
+       refine (norm_add_le _ _).trans ?_
+       rw [norm_natCast]
+       have := mem_ball_zero_iff.mp hw.2
+--- a/lean/FrustratedOptimality/LeechHecke.lean
++++ b/lean-m5/compat/FrustratedOptimality/LeechHecke.lean
+@@ -45,7 +45,7 @@
+   have heta : ∀ n : ℕ, ‖eta_q n (z : ℂ)‖ = r ^ (n + 1) := by
+     intro n
+     rw [eta_q_eq_pow, norm_pow]
+-    congr 1
++    refine congrArg (· ^ (n + 1)) ?_
+     rw [hr, Complex.norm_exp]
+     congr 1
+     simp [Complex.mul_re, Complex.mul_im]
+@@ -56,7 +56,7 @@
+     rw [norm_prod]
+     calc ∏ n ∈ t, ‖(1 - eta_q n (z : ℂ)) ^ 24‖
+         ≤ ∏ n ∈ t, Real.exp (24 * r ^ (n + 1)) := by
+-          refine prod_le_prod (fun _ _ => norm_nonneg _) fun n _ => ?_
++          refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun n _ => ?_
+           rw [norm_pow, show (24 : ℝ) * r ^ (n + 1) = ((24 : ℕ) : ℝ) * r ^ (n + 1) by norm_num,
+             Real.exp_nat_mul]
+           refine pow_le_pow_left₀ (norm_nonneg _) ?_ 24
+--- a/lean/FrustratedOptimality/LeechZeroExist.lean
++++ b/lean-m5/compat/FrustratedOptimality/LeechZeroExist.lean
+@@ -121,12 +121,12 @@
+   have hcl : closure (ball c r ×ˢ ball c r) = closedBall c r ×ˢ closedBall c r := by
+     rw [closure_prod_eq, closure_ball c hr.ne']
+   have h1 : ‖e z - e w‖ ≤ K * ‖z - w‖ := by
+-    refine le_on_closure (s := ball c r ×ˢ ball c r) (f := fun p => ‖e p.1 - e p.2‖)
+-      (g := fun p => K * ‖p.1 - p.2‖) hball ?_ (by fun_prop) (x := (z, w)) ?_
++    refine le_on_closure (s := ball c r ×ˢ ball c r) (f := fun p : ℂ × ℂ => ‖e p.1 - e p.2‖)
++      (g := fun p : ℂ × ℂ => K * ‖p.1 - p.2‖) hball ?_ (by fun_prop) (x := (z, w)) ?_
+     · rw [hcl]
+       exact continuous_norm.comp_continuousOn
+-        ((hec.comp continuousOn_fst fun p hp => hp.1).sub
+-          (hec.comp continuousOn_snd fun p hp => hp.2))
++        ((hec.comp continuousOn_fst Set.mapsTo_fst_prod).sub
++          (hec.comp continuousOn_snd Set.mapsTo_snd_prod))
+     · rw [hcl]; exact ⟨hz, hw⟩
+   have h2 : e z - e w = (f z - f w) - a * (z - w) := by simp only [he]; ring
+   rwa [h2] at h1
+--- a/lean/FrustratedOptimality/LeechZero1.lean
++++ b/lean-m5/compat/FrustratedOptimality/LeechZero1.lean
+@@ -213,7 +213,7 @@
+     ‖poch w k‖ ≤ ∏ i ∈ range k, (M + i) := by
+   unfold poch
+   rw [norm_prod]
+-  refine prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => ?_
++  refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
+   refine (norm_add_le _ _).trans ?_
+   rw [Complex.norm_natCast]
+   linarith
+@@ -782,6 +782,7 @@
+   have h4 : ‖z‖ * 2 ^ 100 ≤ 1 / 500000 * 2 ^ 100 := by linarith
+   exact le_of_mul_le_mul_right h4 (by positivity)
+ 
++set_option maxRecDepth 20000 in
+ theorem slope_data {D : Ball} {z : ℂ} (h : Mem 100 D z) (hv : slopeOK D = true) :
+     ∃ a : ℂ, ‖z - a‖ ≤ 7 / 10 ∧ 19 ≤ ‖a‖ := by
+   obtain ⟨hr, hm⟩ := of_decide_eq_true hv

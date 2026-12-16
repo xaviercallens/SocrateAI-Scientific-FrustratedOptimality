@@ -1,0 +1,31 @@
+# Bridge between the Leech series of ../lean and the Leech lattice of TauCeti (see README.md).
+name = "leech_m5"
+defaultTargets = ["LeechUnchanged", "LeechCompat", "LeechM5"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# The Mathlib commit locked in TauCeti's manifest at that revision.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Files of ../lean compiled as they are.
+[[lean_lib]]
+name = "LeechUnchanged"
+srcDir = "../lean"
+roots = ["FrustratedOptimality.LeechCoeff", "FrustratedOptimality.LeechEncl", "FrustratedOptimality.LeechZeta"]
+
+# Copies with proof-only repairs for the newer Mathlib (compat.patch).
+[[lean_lib]]
+name = "LeechCompat"
+srcDir = "compat"
+roots = ["FrustratedOptimality.LeechTau", "FrustratedOptimality.LeechEM", "FrustratedOptimality.LeechHecke",
+  "FrustratedOptimality.LeechZeroExist", "FrustratedOptimality.LeechZero1"]
+
+[[lean_lib]]
+name = "LeechM5"
+roots = ["LeechM5.Bridge", "LeechM5.BridgeZero"]
