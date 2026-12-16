@@ -1,11 +1,11 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (v3.5.0): [10.5281/zenodo.25251979](https://doi.org/10.5281/zenodo.25251979) — toutes versions : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382)
+DOI (v3.6.0): [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092) — toutes versions : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
 Carnet de recherche de SocrateAI Lab, ouvert et en cours. Ce n'est pas une théorie :
-c'est un ensemble de questions, un premier calcul certifié, et des énoncés à vérifier.
+c'est un ensemble de questions, des calculs certifiés, et des énoncés à vérifier.
 
 **Question de départ.** Les réseaux E8 et Leech sont optimaux pour tous les potentiels
 complètement monotones à la fois (on dit « universellement optimaux » ; Cohn, Kumar, Miller,
@@ -15,11 +15,22 @@ Bernstein, c'est être optimal à toutes les échelles en même temps. Nous appe
 *frustration* le cas contraire, où l'optimum dépend du critère. Ce dépôt étudie si cette
 absence de frustration géométrique se retrouve dans l'arithmétique de ces réseaux.
 
-## Premier résultat (calcul certifié, non relu par des pairs)
+## Zéros de Leech dans Re s > 12 : ce qui est connu, ce que nous ajoutons
 
 La fonction zêta d'Epstein du réseau de Leech, ζ_Λ(s) = Σ |x|^{-2s}, a des zéros dans son
-demi-plan de convergence absolue Re s > 12. Trois d'entre eux sont certifiés par
-arithmétique d'intervalles (bibliothèque Arb, principe de l'argument) :
+demi-plan de convergence absolue Re s > 12. **Ce n'est pas un résultat à nous** :
+
+- **connu (théorème)** : Nakamura et Pańkowski démontrent qu'elle a une infinité de zéros dans
+  Re s > 12 (*J. Math. Anal. Appl.* 433 (2016) 566–577, corollaire 1.6 ; ils nomment ζ(s; L24) et
+  le demi-plan σ > 12) ;
+- **connu (calcul)** : Proskurin (*Zap. Nauchn. Semin. POMI* 404 (2012) 214–221 ; *J. Math. Sci.*
+  193 (2013) 124–128) a calculé 3,2 millions de zéros jusqu'à Im s ≤ 1 845 107, de parties réelles
+  comprises entre 11,13 et 12,85, sans certificat et sans table de valeurs.
+
+Ce que nous ajoutons, dans la limite de nos recherches (`literature/F4_revue.md`,
+`literature/F4_VERIFY.md`) : des **certificats** pour des zéros explicites, par arithmétique
+d'intervalles (bibliothèque Arb, principe de l'argument). Ce sont des calculs certifiés pour des
+instances de méthodes connues, pas un théorème nouveau. Trois exemples :
 
 | centre du carré (demi-côté 0,01) | nombre de zéros certifié |
 |---|---|
@@ -28,11 +39,12 @@ arithmétique d'intervalles (bibliothèque Arb, principe de l'argument) :
 | 12.22245643537 + 52.45043044130 i | 1 |
 
 Par contraste, les zêtas de A2 et E8 sont des produits eulériens et n'ont pas de zéro dans
-ce demi-plan (fait élémentaire). Ce contraste nous paraît intéressant ; il reste modeste :
+ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 
-- une revue de littérature partielle n'a trouvé aucun article sur ces zéros (un survey de 2007 dit n'en rien savoir), mais elle n'a pas utilisé zbMATH ni MathSciNet : voir `literature/F1_revue.md`. La nouveauté reste à confirmer ;
+- la revue F4 (zbMATH et suivi des citations, vérifiée par un second agent) a trouvé les deux sources ci-dessus, que la revue F1 (`literature/F1_revue.md`, arXiv seulement) avait manquées (voir `LL.md`, LL-13). Verdict de nouveauté recommandé : « partiellement connu » ; les corrections ont été décidées par le propriétaire du dépôt ;
 - le phénomène est attendu pour une série de Dirichlet qui n'est pas un produit eulérien ;
-- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (borne certifiée pour le plus à droite : Re ρ > 12,6864) (`certificate_1000.json`). Un argument élémentaire de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (certifié par Arb, relecture en attente : `certify_dominance.py`).
+- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (borne certifiée pour le plus à droite : Re ρ > 12,6864) (`certificate_1000.json`). Un argument classique de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (valeur certifiée par Arb, relecture en attente : `certify_dominance.py`) ; la méthode est connue (par exemple Banks 2026, prop. 4.1 ; Nakamura 2022, lemme 2.9), seule la valeur certifiée pour Leech est à nous ;
+- l'encadrement certifié de sup Re ρ (voir l'article) applique la méthode de Bombieri–Ghosh (2011, th. 7) ; seul le calcul certifié est à nous.
 
 Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
 Brouillon de l'article : `paper/frustrated_optimality.pdf`.

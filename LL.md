@@ -75,3 +75,18 @@ Procédure : un `tee` vers fichier, pas `| tail` (tampon), pour lire les lignes 
 Nous avons écrit « plus grand Re ρ certifié : 12,696 » (LL-8, LL-10, LL-11, README, brouillon Zenodo). Le certificat dit :
 exactement un zéro dans le carré de centre 12,69635 et de demi-côté 0,01, donc **Re ρ > 12,6864**. La borne correcte est
 sup Re ρ ∈ ]12,6864 ; 13,412[. Règle : citer la ligne du certificat (`certify_1000_output.txt`), jamais le centre arrondi.
+
+## LL-13 (16 déc. 2026) — une revue de nouveauté limitée à arXiv et au mot « Epstein » manque les Zapiski POMI
+La revue F1 (et les § I3/I4 de `experiments/LIT_REVIEW_2026-12/REPORT.md`) concluait qu'aucun article ne traitait des
+zéros de Leech dans Re s > 12. La revue F4 (`literature/F4_revue.md`, vérifiée : `literature/F4_VERIFY.md`) a trouvé
+deux sources manquées : **Proskurin 2012** (*Zap. Nauchn. Semin. POMI* 404, 214–221 ; *J. Math. Sci.* 193 (2013)
+124–128), 3,2·10⁶ zéros calculés jusqu'à Im s ≤ 1 845 107, parties réelles dans [11,13 ; 12,85], non certifiés, sans
+table ; et **Nakamura–Pańkowski 2016** (*J. Math. Anal. Appl.* 433, 566–577, cor. 1.6), qui **démontrent** l'existence
+d'une infinité de zéros de ζ(s; L24) dans σ > 12. Proskurin n'a pas de version arXiv et son titre ne contient pas
+« Epstein » : la requête zbMATH `Leech & Epstein` ne le trouve pas, `Leech & zeta` le trouve. NP16 ne cite pas
+Steuding 2007 : les citations avant de Steuding n'y mènent pas ; celles de Proskurin (OpenAlex) y mènent.
+Conséquence : le README (« Premier résultat ») et l'article (§ sec:zeros, item A1) revendiquaient à tort l'existence ;
+corrigés le 16 déc. 2026. Ce qui reste à nous : des certificats (zéros explicites, σ₀ = 13,412, encadrement de sup Re ρ).
+Règle : toute vérification de nouveauté passe par **zbMATH** (requête avec le nom de l'objet, sans le mot « Epstein »,
+et variantes) **et par le suivi des citations** (avant et arrière, OpenAlex/Crossref) de chaque source trouvée, pas
+seulement des surveys ; une recherche arXiv seule ne suffit pas.
