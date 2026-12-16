@@ -1,6 +1,6 @@
 # F15-W LOG (the window (a_c, 10.79296875] of C3-sharp)
 
-PREREG: ../PREREG.md section W (binding). Metric: measure of the certified part of the window (target 0.0484790572,
+PREREG: ../PREREG.md section W (binding). Metric: measure of the certified part of the window (target 0.0484478072,
 all of it). Fallback: smallest a_1 with [a_1, 10.79296875] certified. Kill: a lattice with V_a(L) < V_a(mcc) for some
 a in the window, certified [B].
 Cores 2,3 only: `taskset -c 2,3 nice -n 10`, `ulimit -v 4000000`, single-threaded.

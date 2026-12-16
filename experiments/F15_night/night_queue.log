@@ -1,3 +1,0 @@
-2026-12-15 22:06:22 short jobs finished
-2026-12-15 22:06:22 start W_fb1
-2026-12-15 22:07:47 queue STOPPED by me: the earlier Claude session (bg pid 3224766) is still alive and relaunched W fb1 itself; two fb1 on one checkpoint. Waiting for owner decision.
