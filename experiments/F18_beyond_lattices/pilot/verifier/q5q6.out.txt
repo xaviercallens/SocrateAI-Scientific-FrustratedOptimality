@@ -1,0 +1,4 @@
+review q=5 formula matches: False first mismatch (n,actual,review): (5, Fraction(2, 1), Fraction(1, 1))
+corrected 1/2(1+3*5^-s)zeta+1/2L matches: True
+q=6 sigma range [0.54222, 0.70553] count 16332 expected 16332
+q=4 sigma= [0.49999999999999994, 0.49999999999999994]

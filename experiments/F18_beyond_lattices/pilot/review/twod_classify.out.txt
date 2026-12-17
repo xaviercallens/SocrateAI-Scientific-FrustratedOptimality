@@ -1,0 +1,14 @@
+A2 N=2: |(O/N)^x|=  3  #characters in support=1  -> Euler-product type (P*L)
+A2 N=3: |(O/N)^x|=  6  #characters in support=1  -> Euler-product type (P*L)
+A2 N=4: |(O/N)^x|= 12  #characters in support=2  -> combination
+A2 N=5: |(O/N)^x|= 24  #characters in support=4  -> combination
+A2 N=6: |(O/N)^x|= 18  #characters in support=3  -> combination
+A2 N=7: |(O/N)^x|= 36  #characters in support=6  -> combination
+A2 N=8: |(O/N)^x|= 48  #characters in support=8  -> combination
+Z2 N=2: |(O/N)^x|=  2  #characters in support=1  -> Euler-product type (P*L)
+Z2 N=3: |(O/N)^x|=  8  #characters in support=2  -> combination
+Z2 N=4: |(O/N)^x|=  8  #characters in support=2  -> combination
+Z2 N=5: |(O/N)^x|= 16  #characters in support=4  -> combination
+Z2 N=6: |(O/N)^x|= 16  #characters in support=4  -> combination
+Z2 N=7: |(O/N)^x|= 48  #characters in support=12  -> combination
+Z2 N=8: |(O/N)^x|= 32  #characters in support=8  -> combination

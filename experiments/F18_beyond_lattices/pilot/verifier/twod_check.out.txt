@@ -1,0 +1,2 @@
+honeycomb True kagome True lieb True
+honeycomb min nonzero norm 1
