@@ -4,7 +4,7 @@
 # ROOT=<dir>/lean overrides the --root directory (default: this repo), e.g. to build from a fresh clone.
 # No lake (root fs full). One build at a time (~7 GB RAM). Oleans and logs go to /mnt/data.
 set -u
-ulimit -v 16000000              # address-space cap: lean mmaps 6 GB of oleans
+ulimit -v ${VMEM_KB:-16000000} # address-space cap (lean mmaps 6 GB of oleans); the M3' files were built with VMEM_KB=40000000
 export ELAN_HOME=/mnt/data/home/xavkal/.elan
 LEAN=$ELAN_HOME/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean
 P=/mnt/data/home/xavkal/lake_packages

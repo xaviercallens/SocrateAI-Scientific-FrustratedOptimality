@@ -137,11 +137,11 @@ Pour compiler un clone neuf : `ROOT=<clone>/lean ./lc_leech.sh …`. Durée tota
 cœurs ; LeechZero1 est le plus long (environ 2 minutes). Mémoire : environ 7 Go par compilation.
 
 Pour M3′, ensuite, dans cet ordre (environ 1 h 30 sur cette machine, 6 minutes au plus par fichier, jusqu'à environ
-10,5 Go de mémoire ; un seul fichier à la fois) :
+10,5 Go de mémoire ; un seul fichier à la fois ; `VMEM_KB` relève la limite de mémoire virtuelle du script) :
 
     for M in LeechZeroGen LeechZeroGen2 LeechTau170 LeechZeroGen3 \
              LeechZeros51_{A,B,C,D,E,F,G,H,I,J,M} LeechZeros51_Z{17,30,41,42,43,44,46,47,48,49,50} LeechZeros51; do
-      ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
+      VMEM_KB=40000000 ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
     done
 
 **Route standard** (non testée telle quelle) : dans `lean/`, `lake exe cache get` puis
