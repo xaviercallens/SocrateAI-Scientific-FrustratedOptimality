@@ -19,7 +19,7 @@ chacun relu par un second agent ou par le propriétaire (règles 2 et 3 de `AGEN
 | F6 | resserrer l'intervalle de sup Re ρ : ]12,6864 ; 13,412[ (borne basse = bord gauche du carré certifié le plus à droite, centre 12,6964 ; borne haute certifiée) | seulement avec un argument couvrant toute la bande | intervalle dépassé par l'encadrement certifié A3 (F8) : sup Re ρ ∈ [12,926341700473371443327716103128143 ; …128569], largeur 4·10⁻³¹ (article v3.6 ; notes du vérificateur dans `experiments/F8_decisive/RESULTS.md`) ; méthode de Bombieri–Ghosh 2011 (th. 7), compatible avec le max. observé 12,85 de Proskurin ; clôture à décider par le propriétaire |
 | L1 | S1 : r_{A2}(n) = 6 Σ χ₋₃(d) | `lake build` vert, `#print axioms` | ouvert ; estimation 14 déc. : plusieurs semaines (Mathlib 85e3a25e n'a ni la formule de Jacobi pour r₂, ni le comptage d'idéaux par norme ; il a `three_pid` et `NumberField.dedekindZeta`) |
 | L2 | S2 : série de l'énergie de A2 | idem, dépend de L1 | ouvert |
-| L3 | zéros de Leech vérifiés par Lean | arithmétique d'intervalles vérifiée | long terme |
+| L3 | zéros de Leech vérifiés par Lean | arithmétique d'intervalles vérifiée | **fait** (17 déc. 2026) : F1.0–F1.2 de `LeechZeros.lean`, 51 zéros (M3′), une infinité (M4) ; tier A par décision de Xav (`LL.md`, LL-14) |
 | Z1 | brouillon Zenodo | F1, F2, F4 relus ; décision humaine | **bloqué : porte humaine** |
 
 ## Portes humaines (jamais franchies par un agent seul)

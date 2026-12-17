@@ -43,7 +43,7 @@ theorem leech_zeta_has_zero_beyond_abscissa :
   · norm_num at h4 ⊢; linarith
   · rw [a_eq_leechCoeff]; exact h0
 
-/-- F1.2 (corollaire, Bohr). Une infinité de zéros avec Re s > 12.37 :
+/-- F1.2 (corollaire, Bohr). Une infinité de zéros avec Re s > 12.36 (la preuve via M4 donne Re s > 12.383) :
 presque-périodicité uniforme de t ↦ Z(σ + it) dans le demi-plan de convergence
 absolue, plus Rouché. Énoncé : pour tout T, un zéro de hauteur > T. -/
 theorem leech_zeta_infinitely_many_zeros_beyond_abscissa :

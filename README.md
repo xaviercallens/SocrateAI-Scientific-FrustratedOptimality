@@ -69,6 +69,7 @@ La série est Z(s) = Σ a(n) n^{-s}, où `leechCoeff n` = a(n) est défini par u
 | **M3** | un zéro avec 12,384 < Re s < 12,385 et 23,3299 < Im s < 23,3300, la série convergeant en ce point (`LeechZero1.lean`, `leech_LSeries_has_zero_beyond_abscissa`) | `lean/LEECH_M3_ZERO_VERIFY.md` |
 | **M3′** | les 51 zéros de la liste calculée, forme « disques » : 51 disques fermés deux à deux disjoints, chacun contenant exactement un zéro, la série convergeant en ce point, tous avec Re s > 12 (`LeechZeros51.lean`, `boxes_zero`, `leech_LSeries_zeros_M3p`) ; l'un d'eux vérifie 12,6961 < Re s < 12,6966 et 875,0110 < Im s < 875,0115, donc Re s > 12,6864 (`leech_LSeries_zero_F6`) | `lean/LEECH_M3P_VERIFY.md` |
 | **M4** | une infinité de zéros : pour tout T et tout δ > 0, un zéro avec Im s > T et 12,384 − δ < Re s < 12,385 + δ ; l'ensemble des zéros de la bande 12,383 < Re s < 12,386 est infini (`LeechM4.lean`, `leech_LSeries_zeros_near_M3_unbounded`, `leech_LSeries_zeros_infinite`). Preuve par presque-périodicité de Bohr (1922) et zéros isolés, sans calcul numérique | `lean/LEECH_M4_VERIFY.md` |
+| **F1** | les énoncés figés de `LeechZeros.lean` (F1.0, F1.1, F1.2), avec `a := leechCoeff` (décision de Xav du 17 décembre 2026) : corollaires de M1, M3 et M4 | `lean/LEECH_F1_VERIFY.md` |
 | **M5** | a(m) = nombre de vecteurs de norme 2m du réseau de Leech (m ≥ 1), et M3 reformulé pour ces comptages (`lean-m5/LeechM5/Bridge.lean`, `BridgeZero.lean`), via la bibliothèque TauCeti | `lean-m5/BRIDGE_VERIFY.md` |
 
 Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` des 10 modules Leech et du pont M5 :
@@ -92,13 +93,13 @@ la vérification indépendante citée (`LL.md`, LL-14).
 
 **Limites.**
 
-- M3, M3′ et M4 portent sur la série `leechCoeff`. Les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean`
-  portent sur une fonction `a` encore définie par `sorry` ; les relier change le sens d'un énoncé figé, c'est une
-  décision humaine en attente.
+- Les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean` sont prouvés depuis le 17 décembre 2026, avec
+  `a := leechCoeff` (ligne F1 du tableau), par décision de Xav : ils portent désormais sur cette série explicite.
 - M3′ ne dit pas que la liste est complète (d'autres zéros peuvent exister sous la hauteur 985), ne prouve pas la
   forme « un zéro exactement par carré » des certificats Arb, et ne donne pas de borne supérieure sur Re s.
 - M4 ne compte pas les zéros jusqu'à la hauteur T et ne donne pas leurs hauteurs (elles sont astronomiques).
-- Les modules Leech ne sont pas importés par `FrustratedOptimality.lean` : `lake build` ne les couvre pas.
+- `FrustratedOptimality.lean` importe `LeechZeros`, donc `lake build` compile maintenant aussi les modules Leech jusqu'à
+  M4 (environ 7 minutes, environ 7 Go). M3′ (`LeechZeros51`) n'est pas importé par la racine.
 - Le paquet `lean-m5/` n'a jamais été construit à partir d'un téléchargement neuf de ses dépendances.
 - Les prouveurs automatiques hébergés que nous avons testés (DeepSeek-Prover, Goedel-Prover, JEPA-LeanLM)
   n'ont fourni aucune preuve utilisée ici (`lean/LEECH_M4_SCOUT.md`). Toutes les preuves ont été écrites par des
@@ -169,10 +170,9 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
 
 ## Ce qui n'est pas établi
 
-- **Lean** : les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean` restent des cibles avec `sorry` (la
-  fonction `a` y est elle-même un `sorry`). Les mêmes affirmations sont prouvées pour `leechCoeff` (M3, M3′, M4 ci-dessus),
-  mais le raccord est en cours de vérification (décision de Xav du 17 décembre 2026). Les jalons Lean du tableau sont en
-  tier A depuis le 17 décembre 2026.
+- **Lean** : les jalons Leech du tableau, y compris les énoncés figés F1 de `LeechZeros.lean`, sont en tier A depuis le
+  17 décembre 2026 (`LL.md`, LL-14). Restent hors de Lean : la complétude de la liste des 51 zéros, la forme « un zéro
+  par carré », et l'encadrement fin de sup Re ρ (F8, tier B).
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
   Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
   discutée : une critique de Nielsen la conteste, un audit indépendant

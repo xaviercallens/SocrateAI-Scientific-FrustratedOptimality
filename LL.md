@@ -102,7 +102,8 @@ Décisions de Xav, données dans la session du 17 déc. 2026 (réponses « Oui �
    TauCeti (`d91980bd`, écrite par une IA, épinglée sur une seconde version de Lean, 4.36.0).
 3. **Raccord de F1** : la fonction `a` de `lean/FrustratedOptimality/LeechZeros.lean` (jusqu'ici `sorry`) devient
    `leechCoeff`. Les trois énoncés figés restent mot pour mot ; ils deviennent des corollaires de M1, M3 et M4.
-   Tier A seulement après la vérification indépendante de ce raccord (`lean/LEECH_F1_VERIFY.md`).
+   Tier A seulement après la vérification indépendante de ce raccord (`lean/LEECH_F1_VERIFY.md`) : faite le même jour,
+   accept_with_notes, sans défaut ; F1.0–F1.2 sont donc en tier A.
 Ce que le tier A ne couvre pas : la complétude de la liste des 51 zéros sous la hauteur 985, la forme « un zéro par
 carré » des certificats Arb, toute borne supérieure sur sup Re ρ autre que M2d (13,412), et l'encadrement F8 de
 sup Re ρ (toujours tier B). Les articles Zenodo v3.8.0 et v1.0 ont été publiés avant ces décisions : ils écrivent
