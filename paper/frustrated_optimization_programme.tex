@@ -48,8 +48,9 @@ On the arithmetic side, the existence of infinitely many Leech zeros with $\Re s
 theorem of Nakamura and Pa\'nkowski \cite{NP16}, and Proskurin \cite{Pro12} computed millions
 of zeros without certificates. We add certificates: $51$ zeros and
 $\varphi(\Lambda_{24})=0.92634170\ldots$, by a known method \cite{BG11}. The Lean~4 kernel now
-checks a zero-free half-plane, one explicit zero, the existence of infinitely many, and that the
-coefficients count Leech vectors (human review pending).
+checks a zero-free half-plane, the $51$ zeros (each alone in a small disk, one of them with $\Re s>12.6864$),
+the existence of infinitely many, and that the coefficients count Leech vectors; the repository owner
+accepted these Lean results as tier~A on 17 December 2026.
 This version adds a physical reading, through a dictionary known for the Riemann zeta function and
 general Dirichlet series \cite{Mack10,FS15}: each zero is a time at which a coherent thermal state of a
 toy system with energies $\log n$ becomes exactly orthogonal to its initial state, and $\varphi$
@@ -99,9 +100,19 @@ Tiers: \tier{A} statement checked by the Lean~4 kernel with the three standard a
 fidelity of the formal statement; \tier{B} certified computation (ball arithmetic), not yet
 re-run by an independent party; \tier{L} cited from the literature, not re-proved;
 \tier{C} human argument, heuristic or conjecture; \tier{X} floating-point experiment.
-\tier{A proposed} means that the kernel and a second agent accepted the proof, and that no human has yet accepted the tier.
-No tier was assigned by a language model alone to a result that had not passed the
-corresponding checker; the assignment itself still awaits human review.
+
+\emph{Change of the tier rule on 17 December 2026.} Earlier versions used an intermediate label,
+``A proposed'': the kernel and a second agent had accepted the proof, but no human had accepted the tier.
+The repository rule (\texttt{AGENTS.md}, rule~3) requires that verdict by a human, the repository owner,
+recorded in \texttt{LL.md}, for any promotion to tier~A; a language model never promotes a tier. On 17 December 2026 the owner gave it (\texttt{LL.md}, LL-14) for the
+Leech Lean milestones M1, M1b, M1c, M2b, M2d, M2e, R1--R3, M3, M3$'$ and M4, each checked by a second agent;
+for the frozen F1 statements, after an independent check of their link to these proofs; and for M5, with the
+third-party library TauCeti as a named trust base. The label ``A proposed'' is no longer used for them. The
+tiers of all other items are unchanged; in particular D5, D6 and Theorem~\ref{thm:lean} keep the label ``A,
+conditional'' of earlier versions, and \texttt{LL.md} records no human verdict on them. Tier~A does not cover: the completeness of the list of $51$ zeros
+(they are not claimed to be all the zeros up to their height), the ``one zero per square'' form of the Arb
+certificates (Theorem~\ref{thm:zeros}), any upper bound on $\sup\Re\rho$ other than $13.412$, and the
+bracket of item~A3 (Section~\ref{sec:f8}).
 
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}Xll@{}}
@@ -109,8 +120,10 @@ corresponding checker; the assignment itself still awaits human review.
 Result & Tier & Depends on \\ \midrule
 Thm~\ref{thm:zeros}: 51 zeros of $\zeta_{\Lambda_{24}}$, $\Re s>12$ & B & Arb, Deligne's bound \\
 Thm~\ref{thm:dom}: no zero with $\Re s\ge 13.412$ & B & Arb, Deligne's bound \\
-Thm~\ref{thm:leechlean}: zero-free $\Re s\ge13.412$, one zero, infinitely many & A proposed & fidelity of statements \\
-Thm~\ref{thm:leechlean}(7): $a(m)$ counts Leech vectors & A proposed & definition in TauCeti \\
+Thm~\ref{thm:leechlean}: zero-free $\Re s\ge13.412$, one zero, infinitely many & A & fidelity of statements \\
+Thm~\ref{thm:leech51}: $51$ zeros in disjoint disks; a zero with $\Re s>12.6864$ & A & fidelity of statements \\
+Frozen F1 statements (\texttt{LeechZeros.lean}), $a:=\texttt{leechCoeff}$ & A & Thm~\ref{thm:leechlean} \\
+Thm~\ref{thm:leechlean}(7): $a(m)$ counts Leech vectors & A & TauCeti, named trust base \\
 Cor.~\ref{cor:bracket}: $0.686<\varphi(\Lambda_{24})<1.412$ & B & Thms~\ref{thm:zeros}, \ref{thm:dom} \\
 $\varphi(\Lambda_{24})=0.92634170\ldots$ (Section~\ref{sec:f8}, A3) & B/C & Arb, Deligne's bound, hand lemmas \\
 Prop.~\ref{prop:euler}: $\varphi(A_2),\varphi(E_8)\le0$ & elementary & Euler products \\
@@ -160,7 +173,7 @@ $\sigma=13.412$ Arb gives $a(2)2^{-\sigma}-\sum_{n\ge3}a(n)n^{-\sigma}=0.016025\
 The floating-point crossing is $13.4110697$. This is the dominance equation of
 Str\"ombergsson and S\"odergren \cite[Lemma~1]{SS13}; their equality with $\sup\Re\rho$
 needs the exponents $\log n$ to be independent over $\mathbb Q$, which fails here
-($\log4=2\log2$), so for Leech the value is an upper bound only. The dominance argument itself is classical; Banks \cite[Prop.~4.1]{Banks26} and Nakamura \cite[Lemma~2.9]{Nak22} are published instances of it. Only the certified value $13.412$ for Leech is ours, as far as our searches went.
+($\log4=2\log2$), so for Leech the value is an upper bound only. The dominance argument itself is classical; Banks \cite[Prop.~4.1]{Banks26} is a published instance of it. Only the certified value $13.412$ for Leech is ours, as far as our searches went.
 
 \begin{corollary}[\tier{B}]\label{cor:bracket}
 $0.686<\varphi(\Lambda_{24})<1.412$.
@@ -206,32 +219,84 @@ a(n)=\tfrac{260}{3}\bigl(\sigma_{11}(n)-\sigma_5(n)\bigr)+21840\sum_{0<k<n}\sigm
 \end{equation}
 from which $a(n)\ge0$ is immediate; $\tau(n)$ is the $n$-th coefficient of Mathlib's discriminant form $\Delta$.
 
-\begin{theorem}[\tier{A proposed}, awaiting human review]\label{thm:leechlean}
+\begin{theorem}[\tier{A}, accepted by the repository owner on 17 December 2026]\label{thm:leechlean}
 The following are checked by the Lean~4 kernel, with the three standard axioms only. Each zero
 statement includes the absolute convergence of the series at the zero.
 \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
-\item \emph{(Coefficients.)} $691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$ for $n\ge1$
+\item \emph{(Coefficients; M1b.)} $691\,a(n)=65520\,(\sigma_{11}(n)-\tau(n))$ for $n\ge1$
 (\nolinkurl{leechCoeff_eq_sigma_sub_tau}).
 \item \emph{(Zeta form.)} $Z(s)=\tfrac{65520}{691}\bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\bigr)$ for
 $\Re s>12$ (\nolinkurl{leech_LSeries_eq_zeta_sub_tau}).
 \item \emph{(Explicit Hecke bound.)} $\abs{\tau(n)}\le\tfrac65n^6$ for $n\ge1$ (\nolinkurl{norm_tau_le}).
-\item \emph{(Zero-free half-plane.)} $Z(s)\ne0$ for $\Re s\ge13.412$
+\item \emph{(Zero-free half-plane; M2d.)} $Z(s)\ne0$ for $\Re s\ge13.412$
 (\nolinkurl{leech_LSeries_ne_zero_of_3353_div_250_le_re}).
-\item \emph{(One zero.)} $Z$ has a zero with $12.384<\Re s<12.385$ and $23.3299<\Im s<23.3300$
+\item \emph{(One zero; M3.)} $Z$ has a zero with $12.384<\Re s<12.385$ and $23.3299<\Im s<23.3300$
 (\nolinkurl{leech_LSeries_has_zero_beyond_abscissa}).
-\item \emph{(Infinitely many zeros.)} For every $\delta>0$ and every $T$, $Z$ has a zero with $\Im s>T$ and
+\item \emph{(Infinitely many zeros; M4.)} For every $\delta>0$ and every $T$, $Z$ has a zero with $\Im s>T$ and
 $12.384-\delta<\Re s<12.385+\delta$ (\nolinkurl{leech_LSeries_zeros_near_M3_unbounded}); the zeros
 with $12.383<\Re s<12.386$ form an infinite set (\nolinkurl{leech_LSeries_zeros_infinite}).
-\item \emph{(Meaning of $a(n)$; second Lean package.)} For $m\ge1$, $a(m)$ is the number of vectors of
+\item \emph{(Meaning of $a(n)$; second Lean package; M5.)} For $m\ge1$, $a(m)$ is the number of vectors of
 squared norm $2m$ in the Leech lattice as defined in the library TauCeti \cite{TauCeti}
 (\nolinkurl{leechCoeff_eq_representationNumber}); item~5 holds for the series of these counts
 (\nolinkurl{leechLattice_LSeries_has_zero_beyond_abscissa}).
 \end{enumerate}
 \end{theorem}
 
-\paragraph{What is and is not new.} The mathematics is known. In particular item~6 is a theorem of
-Nakamura and Pa\'nkowski \cite{NP16}; what we add is a formal proof. We made no search for earlier formalisations,
-so we claim no priority there either.
+\begin{theorem}[\tier{A}, accepted on 17 December 2026; milestone M3$'$]\label{thm:leech51}
+The following are checked by the Lean~4 kernel with the three standard axioms only
+(\nolinkurl{lean/FrustratedOptimality/LeechZeros51.lean} and the files it imports).
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{(Fifty-one zeros.)} For each of $51$ explicit closed disks (the list \texttt{boxes}: rational
+centres, radii at most $2\cdot10^{-4}$), $Z$ has exactly one zero in the closed disk; it lies in the open disk,
+and the series converges absolutely there (\nolinkurl{boxes_zero}). The disks lie in $\Re s>12$
+(\nolinkurl{boxes_reQ}) and are pairwise disjoint (\nolinkurl{boxes_sepQ}, checked on the imaginary parts by
+\texttt{decide +kernel}). Hence $Z$ has at least $51$ distinct zeros with $\Re s>12$
+(\nolinkurl{leech_LSeries_zeros_M3p}).
+\item \emph{(F6, a lower bound for $\sup\Re\rho$.)} One of these zeros has $12.6961<\Re s<12.6966$ and
+$875.0110<\Im s<875.0115$ (\nolinkurl{leech_LSeries_zero_F6}); so $Z$ has a zero with $\Re s>12.6864$
+(\nolinkurl{leech_LSeries_zero_re_gt_F6}).
+\end{enumerate}
+\end{theorem}
+\noindent The disks were built from the $51$ zeros of Theorem~\ref{thm:zeros}. Lean uses disks, not the Arb
+squares; the square form is not claimed in Lean. Each certificate encloses $Z$ near the centre with the same
+kernel-evaluated ball arithmetic as item~5 (Euler--Maclaurin for $\zeta$, a truncated $\tau$ series with an
+explicit tail; $\tau(n)$ up to $n=170$ for the zero closest to the abscissa) and applies a quantitative
+derivative criterion (simplified Newton: a small value at the centre and a derivative close to a fixed nonzero
+number on the disk give exactly one zero). With item~4 of Theorem~\ref{thm:leechlean}, the kernel thus checks
+$12.6864<\sup\Re\rho\le13.412$ for the series $Z$.
+
+\paragraph{The frozen F1 statements.} Three target statements in
+\nolinkurl{lean/FrustratedOptimality/LeechZeros.lean} were written before the proofs, with the coefficient
+function \texttt{a} left as \texttt{sorry}. On 17 December 2026 the owner decided \texttt{a := leechCoeff}
+(LL-14). The statements are unchanged word for word and are now proved as corollaries:
+\nolinkurl{a_small} ($a(1)=0$, $a(2)=196560$, $a(3)=16773120$);
+\nolinkurl{leech_zeta_has_zero_beyond_abscissa} (a zero with $12.37<\Re s<12.40$ and $23.31<\Im s<23.35$,
+from item~5); and \nolinkurl{leech_zeta_infinitely_many_zeros_beyond_abscissa} (for every $T$, a zero with
+$\Re s>12.36$ and $\Im s>T$, from item~6). An independent agent checked that the three statements are
+byte-identical to the frozen ones and rebuilt the file (\texttt{lean/LEECH\_F1\_VERIFY.md}, accept with
+notes). They are tier~A since that check.
+
+\paragraph{What is and is not new.} The mathematics is known. Item~6 is a theorem of Nakamura and
+Pa\'nkowski \cite{NP16}; what we add is a formal proof. Item~7 is not new either. The Lean sphere-packing
+development for dimension~$24$ \cite{Dim24} proves that the theta series of the Leech lattice is a modular form
+of weight $12$ and level one, and shows inside one proof that it equals
+$E_4^3-720\Delta=E_{12}-\frac{65520}{691}\Delta$; the count of every shell is a short corollary. That
+development was audited independently \cite{HBL26}. What item~7 adds is the bridge from these counts to the
+Dirichlet series whose zeros we locate. A review of formal work, checked by a second agent
+(\texttt{literature/FORMAL\_revue\_2026-12.md}), found no formal proof of zeros of a lattice zeta function and
+no kernel-checked location of zeros of a Dirichlet series beyond its abscissa of absolute convergence,
+\emph{in the searches listed there}. This is not a priority claim. Close neighbours were read only at the level
+of their abstracts: certified zeros of Weng zeta functions with Lean \cite{Dekel26}; zero counts for the
+Davenport--Heilbronn function whose Arb enclosures are stated not to be kernel-checked \cite{Murphy26}; Rouch\'e
+with numerical witnesses checked in Lean for linear combinations of $L$-functions \cite{Kim26}. Other recent
+Lean work on zeros of $\zeta$ takes the analytic inputs as hypotheses or leaves a search result outside the kernel
+\cite{Kap26,Kna26a,Kna26b}. Kernel-only checking by itself is not distinctive: LeanCert has a kernel-only mode
+\cite{LeanCert}. The narrower point is complex ball arithmetic, evaluated by the kernel, that certifies zeros of
+a Dirichlet series. Our two zero lemmas are a minimum-modulus criterion and a quantitative derivative criterion
+(simplified Newton). Neither is Rouch\'e's theorem, which Mathlib does not have. Item~6 uses the isolated-zeros
+theorem and the minimum-modulus criterion, not Hurwitz's theorem. Its pigeonhole lemma is close to the
+simultaneous Dirichlet approximation theorem now in the master branch of Mathlib
+(\nolinkurl{Real.exists_pi_nat_abs_mul_sub_lt}), which the August 2026 version we use does not have.
 
 \paragraph{Proof ideas.} \emph{Item~1:} $E_{12}-E_6^2$ is a cusp form of weight $12$, hence a multiple of
 $\Delta$; compare coefficients. \emph{Item~3:} bound $y^6\abs{\Delta}$ on the fundamental domain with the product
@@ -243,26 +308,35 @@ $\zeta$ and $30$ terms of $L(\Delta,\cdot)$; the rational ball arithmetic is eva
 neighbouring points. A tiny value, a slope of modulus close to $20$ and a bound on $Z''$ force a zero within $2\cdot10^{-6}$ of
 the centre, by a minimum-modulus criterion. \emph{Item~6} uses no numerics: by the pigeonhole principle the numbers
 $n^{-i\tau}$, $n\le N$, are simultaneously close to $1$ for arbitrarily large $\tau$, so $Z(s+i\tau)$ is uniformly close to $Z(s)$
-(Bohr's almost periodicity), and the isolated zero of item~5 is carried to height $\tau$. \emph{Item~7} joins item~1
+(Bohr's almost periodicity), and the isolated zero of item~5 is carried to height $\tau$ by the minimum-modulus criterion on a small circle around it. \emph{Item~7} joins item~1
 to TauCeti's theorem on the theta series of its Leech lattice.
 
 \paragraph{What must be trusted.} The Lean kernel and the three axioms; Mathlib; and the reading of the statements, which the
 kernel does not check. A second agent rebuilt our files from a fresh copy, read the
 statements, recomputed the numbers with its own code, and checked that falsified variants are rejected. The compiled modules
-were replayed with \texttt{leanchecker}, which uses the same kernel. Item~7 also requires that
+were replayed with \texttt{leanchecker}, which uses the same kernel; the compilation route was plain \texttt{lean}, one module
+at a time, at the pinned versions. Item~7 also requires that
 TauCeti's \emph{definition} (Golay code, Construction~B, one glue vector) is the Leech lattice. TauCeti is
 a third-party library written by an AI, on a second Lean version ($4.36.0$ instead of $4.34.0$-rc2). The verifier recomputed
 from that definition an even lattice of determinant $1$ with no vector of squared norm $2$ and $196560$ of squared norm $4$,
 which characterises the Leech lattice \cite{SPLAG}, and reduced the question to about twenty lines for a human reader.
+The repository owner read these lines (\nolinkurl{lean-m5/verify/Ground.lean}) and accepted them as the classical
+construction (LL-14); TauCeti remains a named trust base of item~7. Deriving item~7 from \cite{Dim24} instead would
+remove that trust item; this has not been done. A Lean proof of the kissing number $196560$ without
+\texttt{native\_decide} has also appeared \cite{Nyam26}.
 
-\paragraph{Limits.} No human has accepted these results yet. Lean does not prove that the zero of item~5 is unique in its
-box (Arb does), does not count zeros up to a height, and gives no usable height for item~6: the pigeonhole step
-produces astronomically large ones. The other $50$ zeros of Theorem~\ref{thm:zeros} and the bracket of item~A3 in
-Section~\ref{sec:f8} remain \tier{B} or \tier{B/C}. Items~4 and~6 are stated for $a(n)$ as in
-\eqref{eq:sigmaformula}; their restatement for lattice counts (done only for the smaller half-plane $\Re s\ge14$), and the trivial factor $2^{-s}$ between $Z$ and
-$\zeta_{\Lambda_{24}}$, are not formalised. Older target statements in the repository still contain
-\texttt{sorry}; matching them to these theorems is a pending human decision. The Leech files are compiled one by one and are not covered by
-the default \texttt{lake build}, and the second package has never been built from a fresh download of its dependencies.
+\paragraph{Limits.} Lean counts no zeros up to a height: it does not prove that the $51$ zeros of
+Theorem~\ref{thm:leech51} are all the zeros below their height, and the square form of Theorem~\ref{thm:zeros} is
+not claimed in Lean. It gives no usable height for item~6: the pigeonhole step produces astronomically large ones.
+The bracket of item~A3 in Section~\ref{sec:f8} remains \tier{B/C}. Items~4 and~6 and Theorem~\ref{thm:leech51} are
+stated for $a(n)$ as in \eqref{eq:sigmaformula}. Named restatements for lattice counts exist only for item~5 and for
+the smaller half-plane $\Re s\ge14$; since the two series are equal for every $s$
+(\nolinkurl{LSeries_leechCoeff_eq_representationNumber}), the other restatements are one rewrite away, but they are
+not written out. The trivial factor $2^{-s}$ between $Z$ and $\zeta_{\Lambda_{24}}$ is not formalised. The default
+\texttt{lake build} of \texttt{lean/} now covers the modules up to M4 and the F1 statements; the $51$ zeros are built
+by \texttt{repro/lean.sh m3p}. The frozen statements are no longer pending. Scripts for a reproduction from a fresh
+clone exist (see \emph{Reproducibility} at the end). The M5 package, on a second Lean version, has never been built
+from a fresh download of its dependencies.
 
 \section{Dual-scale frustration: a purely mathematical framework}\label{sec:dual}
 
@@ -690,7 +764,7 @@ certificate, not the summary, is the source.
 Four axes were preregistered (commit 85482d5) and run by independent producers, each followed by an adversarial verifier. Nothing below is peer reviewed; verifier notes are listed in \texttt{experiments/F8\_decisive/RESULTS.md}.
 \begin{itemize}
 \item \textbf{A1, Hecke for even unimodular lattices} [Tier C, classical tools cited]. For an even unimodular lattice of rank $2k$ with $k\equiv 0 \pmod 4$: $\varphi(L)\le 0$ iff $\theta_L$ is a Hecke eigenform iff $2k\in\{8,16\}$; for $2k\ge 24$ the function $Z_L$ has infinitely many zeros with $\operatorname{Re}s>k$. The proof combines the Bernoulli-number integrality argument ($-2k/B_k\notin\mathbb Z$ for $k\ge 12$) with a Bohr-torus/Rouch\'e argument for Eisenstein plus cusp form. It applies the Davenport--Heilbronn Bohr-torus method (binary forms, 1936; Fujii 1996 for some quaternary forms); Steuding (2007) displays the Eisenstein-plus-cusp decomposition of the Leech zeta function. For rank $24$ the zeros are not new: for the Leech lattice their existence is a theorem of Nakamura and Pa\'nkowski \cite[Cor.~1.6]{NP16}; their Corollary~1.6 applies to every Niemeier lattice ($\theta_L=E_{12}+(24h-\tfrac{65520}{691})\Delta$, nonzero cusp coefficient, same $\kappa=1$), although no source we read states it for the Niemeier lattices other than Leech, and Theorem~2 of Pa\'nkowski and Righetti \cite{PR23} applies as well (our check, not published). For rank $\ge 32$ we found no theorem in the sources we read that covers the case, nor a criterion via Hecke-eigenform status; several sources (Cassels, Bombieri--M\"uller, Righetti, Fujii) were not read in full. We claim no priority and no new technique; several theorem numbers are unchecked. Controls: 24 Niemeier lattices have $c\ne0$; $E_8$ has $c=0$.
-\item \textbf{A3, Leech $\sigma^*$} [Tier B/C]. \[\sigma^*\in[12.926341700473371443327716103128,\ 12.926341700473371443327716103129]\] (certified endpoints $\ldots103128143$ and $\ldots103128569$; width $4.3\times10^{-31}$, from $0.7256$). The lower end was pushed after a verifier found the first run stopped early on a coarse list of box radii; an independent verifier re-ran the lower bound and the controls (byte-identical outputs) and cross-checked the signs with a separate mpmath implementation; only the 815\,s upper-exclusion run was checked by reading rather than re-run. The limit is now the tail enclosure at $N=300000$ terms. Whether the sup is attained is undecided. The method (reduction to the quotient of the two $L$-functions and an extremal equation on the Bohr torus) is that of Bombieri and Ghosh \cite[Th.~7]{BG11}; the extremal point $z_2=-1$, $z_p=+1$ is that of Arias de Reyna and van de Lune \cite{AdRvdL12}, and Mantovanelli \cite{Man26} computes an exact right edge for another function along the same route. Proskurin's largest observed real part, $12.85$ for $\Im s\le1.8\times10^{6}$ \cite{Pro12}, is compatible. Only the certified bracket is ours, as far as our searches went.
+\item \textbf{A3, Leech $\sigma^*$} [Tier B/C]. \[\sigma^*\in[12.926341700473371443327716103128,\ 12.926341700473371443327716103129]\] (certified endpoints $\ldots103128143$ and $\ldots103128569$; width $4.3\times10^{-31}$, from $0.7256$). The lower end was pushed after a verifier found the first run stopped early on a coarse list of box radii; an independent verifier re-ran the lower bound and the controls (byte-identical outputs) and cross-checked the signs with a separate mpmath implementation; only the 815\,s upper-exclusion run was checked by reading rather than re-run. The limit is now the tail enclosure at $N=300000$ terms. Whether the sup is attained is undecided. \emph{What is known.} The method (reduction to the quotient of the two $L$-functions and an extremal equation on the Bohr torus) is that of Bombieri and Ghosh \cite[\S5, Th.~7]{BG11}, who also compute such suprema in floating point, for instance $2.3822861089\ldots$ for a function of Davenport--Heilbronn type \cite[\S6, p.~41]{BG11}; Bombieri and Mueller \cite{BM08} treat binary Epstein zeta functions. The extremal point $z_2=-1$, $z_p=+1$ ($p\ge3$) is an instance of the device of Arias de Reyna and van de Lune \cite[Lemma~2.1, Th.~4.1, \S7]{AdRvdL12}: one prime factor pointing opposite to all others ($p=2$ for $\zeta(s)=1$, $p=3$ for $L(s,\chi)=1$). Mantovanelli \cite{Man26} computes an exact right edge for the Fibonacci zeta function along the same route; it is the closest recent twin of A3. Str\"ombergsson and S\"odergren \cite[arXiv version, pp.~2--3]{SS13} note that for rational lattices the computation of $\sup\Re\rho$ is in general not easy, and cite only rank-two examples \cite{BM08} and \cite{BG11}. The existence of zeros beyond the abscissa is due to Nakamura and Pa\'nkowski \cite[Cor.~1.6]{NP16}. Proskurin's largest observed real part, $12.85$ for $\Im s\le1.8\times10^{6}$ \cite{Pro12}, is compatible. \emph{What is new, as far as our searches went.} A review checked by a second agent (\texttt{literature/F8\_revue\_2026-12.md}) found no earlier value, sharp bound or certificate of $\sup\Re\rho$ for the Leech lattice, a Niemeier lattice or any Epstein zeta function of rank above two, in the searches listed there (zbMATH, citation trails in OpenAlex, arXiv). What we add is the instance (the extremal point for the Leech quotient and its supporting lemmas), the value, and its certificate. This is not a priority claim: de Camargo \cite{deC25} and the full text of \cite{BM08} are still unread.
 \item \textbf{A4, Lean rank-2 Poisson} [Lean, standard axioms only]. Rungs R1--R2 reached, plus a Gaussian-mixture rung R3m (re-compiled independently, no \texttt{sorry}): shifted Poisson summation on any rank-2 lattice coset for every continuous linear superposition of complex Gaussians, with a non-identity-form control. The Schwartz minorant used in \texttt{DeficitIdentity} is of this type, which avoids the full partial-Fourier development. A third round reduced \texttt{DeficitIdentity} to shifted Poisson summation for the actual minorant $f_\alpha$ (\texttt{deficit\_identity\_of\_poisson}). F15-L then proved that summation for every $\alpha>0$ on every rank-2 lattice. This removes three hypotheses of the uniqueness theorem (\texttt{DeficitIdentity}, $T\ge0$ and the summability) [Lean, standard axioms only; the Triangular chain was rebuilt independently from a fresh clone, but the upstream openai/math oleans and Mathlib were not rebuilt]. The proof was merged into the Lean repository on 16 December 2026 (pull request 7). First-shell strictness and the packing theorem remain cited hypotheses.
 \item \textbf{A2, certified lower bound for $\Phi_3$} [Tier B, computer-assisted; domain lemmas Tier L]: \emph{reached}. For every three-dimensional lattice $L$ of covolume one, $\max\bigl(\log\theta_L(\beta),\log\theta_{L^*}(\beta)\bigr)-\log\theta_{\mathrm{FCC}}(\beta)>3\times10^{-4}$ at $\beta=1.327152$; since $m_\beta\le\theta_{\mathrm{FCC}}(\beta)$ and $\theta_L(1/\beta)=\beta^{3/2}\theta_{L^*}(\beta)$, this gives $\Phi_3>3\times10^{-4}$, for every scale window containing $\beta$ and $1/\beta$. The proof is an Arb branch and bound over a Minkowski-reduced domain (small first minimum excluded analytically) with a second-order Taylor bound and a Loewner-lower Hessian. The cover is complete: $1\,950\,815$ boxes, $546\,059$ closed, $429\,349$ outside the reduced domain, none left open, at the exact rational threshold $3/10^4$; the script's SHA-256 is stored in the output. Two independent verifiers (mathematics and domain; code and independent re-computation on $600$ boxes and $5\,800$ adversarial points) could not refute it; their notes were fixed and the run was repeated. The reduction lemmas (Minkowski reduction in dimension three, Minkowski's second theorem) are cited, not machine-checked. The gap to the Tier X value $6.845\times10^{-4}$ at the m.c.c.\ lattice remains: the bound says nothing about where $\Phi_3$ is attained.
 \end{itemize}
@@ -789,13 +863,13 @@ smallest partition function at every $\beta>12$; yet its orthogonality extends t
 \toprule
 Result & Reading, in the toy system & Tier \\ \midrule
 Thm~\ref{thm:leechlean}(5): one zero & At some $\beta\in(12.384,12.385)$ the state is exactly orthogonal to its initial state
-at some $t\in(23.3299,23.3300)$ & A proposed + C \\
+at some $t\in(23.3299,23.3300)$ & A + C \\
 Thm~\ref{thm:leechlean}(6): infinitely many zeros & This happens at arbitrarily late times, with $\beta$ in $(12.384-\delta,12.385+\delta)$. The value of $\beta$ may change from
-one zero to the next & A proposed + C \\
+one zero to the next & A + C \\
 Prop.~\ref{prop:dict}(3) at the $\beta$ of the first zero & At that \emph{fixed} $\beta$, $\abs{A_\beta}$ comes arbitrarily
-close to $0$ at arbitrarily late times; a second exact zero is not claimed & A proposed + C \\
+close to $0$ at arbitrarily late times; a second exact zero is not claimed & A + C \\
 Thms~\ref{thm:dom}, \ref{thm:leechlean}(4): no zero for $\Re s\ge13.412$ & The lowest level holds more than half
-of the population, $p_2(\beta)>\tfrac12$, so orthogonality never occurs & B; A proposed \\
+of the population, $p_2(\beta)>\tfrac12$, so orthogonality never occurs & B; A \\
 Sect.~\ref{sec:f8}, A3: $\sigma^*=12.926341\ldots$ & Orthogonality never occurs at temperatures below $1/\sigma^*$; it is confined to the
 top $7.2\%$ below the limiting temperature $1/12$ & B/C \\
 Prop.~\ref{prop:euler}: $\varphi\le0$ for $A_2$, $E_8$ & Never, at any temperature where the state exists: the series is
@@ -897,10 +971,10 @@ In floating point \tier{X}, with the same populations, keeping only $\log2^k=k\l
 with the odd parts independent, lowers it to $12.932$. So the prime $2$ seems to account for about $99\%$ of the gap.
 \emph{First step:} certify these two thresholds in Arb, including the minimum over the common phase. \emph{Success:} a certified share for the prime $2$, and an
 explanation of the remaining $0.006$. \emph{Stop:} if the rest cannot be split prime by prime, keep the result for $2$ only.
-\item \textbf{More of the arithmetic side in Lean.} \emph{First step:} make centre and radius parameters of the certificate of
-Theorem~\ref{thm:leechlean}(5) and run it on the rightmost zero of Theorem~\ref{thm:zeros}. \emph{Success:} kernel-checked zeros in
-all $51$ squares, hence $\sigma^*>12.6864$ in Lean. The bracket A3 would come next, with Deligne's bound as an explicit hypothesis.
-\emph{Stop:} if one zero costs more than an hour of kernel time.
+\item \textbf{More of the arithmetic side in Lean.} The first step of the previous version is done: kernel-checked zeros in all
+$51$ disks, hence $\sigma^*>12.6864$ in Lean (Theorem~\ref{thm:leech51}). \emph{Next step:} the bracket A3, with Deligne's bound as
+an explicit hypothesis. \emph{Success:} its lower end, $\sigma^*>12.9263417$, in Lean. \emph{Stop:} if one evaluation costs more than an
+hour of kernel time.
 \item \textbf{Unconditional periodic uniqueness in the plane.} Two inputs remain (Section~\ref{sec:lean}): first-shell strictness and
 the uniqueness of the densest periodic circle packing. \emph{First step:} extract from the certificates of \cite{OpenAI26} a formal proof that
 the auxiliary function lies strictly below the Gaussian on $0<\abs x<\sqrt{2/\sqrt3}$. \emph{Success:} Theorem~\ref{thm:lean}(6) without that
@@ -924,6 +998,26 @@ convergence, or a proof that there is none. \emph{Stop:} if the series is an Eul
 \item \textbf{A reusable dominance lemma in Lean} for Dirichlet series with non-negative coefficients and a tail bound. \emph{First step:} isolate the argument
 of Theorem~\ref{thm:leechlean}(4). \emph{Success:} it reproduces $13.412$ and applies to a second series. \emph{Stop:} if kernel time grows more than fivefold.
 \end{enumerate}
+
+\paragraph{Beyond lattices \tier{X/C}.} For a periodic configuration $P=\bigcup_{j=1}^k(\Lambda+v_j)$ the natural
+zeta function is the average pair sum $Z_P(s)=\frac1k\sum_{i,j}\sum_{x\in\Lambda,\,x+v_j-v_i\ne0}\abs{x+v_j-v_i}^{-2s}$, the
+term of Cohn, Kumar and Sch\"urmann \cite{CKS09}. A pilot computation, checked by a second agent, gives these
+observations. In dimension one (here with $\abs x^{-s}$ summed over both signs, so that $Z_{\Z}=2\zeta$), take
+$P=q\Z\cup(q\Z+r)$ with $\gcd(r,q)=1$. Then $Z_P$ is a Dirichlet polynomial times $\zeta(s)$ exactly when
+Euler's totient of $q$ is at most $2$, that is $q\in\{2,3,4,6\}$; for instance $Z_P=(1+3^{-s})\zeta(s)$ for $q=3$. This was checked for
+$q\le30$ by two independent computations; for general $q$ there is only a proof sketch. For the other $q\le30$ the
+series is not of that form, and Saias and Weingartner \cite[Th.~4]{SW09} then give infinitely many zeros in
+$1<\Re s<1+\eta$; for $q=5$ and $r=1$, $Z_P=\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,(\cdot/5))$. In dimension two, with
+$\abs x^{2}=N(x)$ and nearest-neighbour distance $1$ for the honeycomb, exact checks up to norm $400$ give
+$Z_{\mathrm{honeycomb}}=\tfrac12(1+3^{-s})\zeta_{A_2}(s)$, $Z_{\mathrm{kagome}}=\tfrac13(2+4^{-s})\zeta_{A_2}(s)$ and
+$Z_{\mathrm{Lieb}}=\tfrac13(2+4^{-s})\zeta_{\Z^2}(s)$, where $\zeta_{A_2}$ is summed over $\Z[\omega]\setminus0$; the
+polynomial factors vanish only on $\Re s=0$ or $\Re s=-\tfrac12$. \emph{Warning.} So the index $\varphi$ does not
+separate optimal from non-optimal crystals: like $\Z$ and $A_2$, the configurations $3\Z\cup(3\Z+1)$, honeycomb and
+kagome have no zero in the half-plane of absolute convergence, yet they are not optimal (in dimension one because $\Z$
+is universally optimal \cite{CK07}, not re-read here; in the plane by the uniqueness theorem of \cite{FP26}, which
+rests on the unrefereed preprint \cite{OpenAI26}). Nakamura \cite{NakRMJ23} studies the zeros of
+$\zeta(s,a)+\zeta(s,1-a)$, which is exactly the one-dimensional shifted lattice sum; we have read only its abstract,
+and the factorisations above are elementary and very likely classical. Novelty is not established.
 
 \paragraph{Open questions without a schedule.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}
@@ -950,7 +1044,7 @@ of audit (statement fidelity, axiom footprint, non-vacuity of its predicates) ra
 
 \section{Limitations and disclosure}
 
-The certified computations have not been re-run by an independent person. Our literature searches used
+The certified computations have not been re-run by a person outside the project. Our literature searches used
 zbMATH and citation trails; MathSciNet and Google Scholar were not available, and most physics sources of
 Sections~\ref{sec:phys} and~\ref{sec:uses} were read in part only. The existence of the Leech zeros beyond
 the abscissa is due to \cite{NP16} and their large-scale computation to \cite{Pro12}; a 2007
@@ -958,7 +1052,8 @@ survey \cite{Steuding07} had stated that nothing definite was known. What remain
 went, is certified computation and formal proof for instances of
 known methods: explicit zeros, the zero-free bound $13.412$, the bracket for $\sup\Re\rho$, and the Lean proofs of Theorem~\ref{thm:leechlean}. None of these is a
 new theorem. The Lean results are
-conditional on statement fidelity; those on the Leech series await human review, with the limits listed in Section~\ref{sec:leechlean}, and the uniqueness chain keeps two explicit
+conditional on statement fidelity; those on the Leech series were accepted as tier~A by the repository owner on
+17 December 2026, with the limits listed in Section~\ref{sec:leechlean}, and the uniqueness chain keeps two explicit
 hypotheses. The physical reading concerns a toy system with an engineered spectrum, and applies a published dictionary; a second agent re-derived its proofs and recomputed its numbers in floating point (\texttt{paper/REFEREE\_2026-12-17.md}); no human has checked them. The solver results of Section~\ref{sec:usecases} are floating point. Their inner
 minima are numerical, so a missed global minimum would make $\Phi$ too small. The identification
 with the m.c.c.\ lattice is numerical. The obstruction theorem is very probably known. The observations of Section~\ref{sec:method} are anecdotes. This document, the
@@ -966,7 +1061,14 @@ code and the proofs were prepared with Claude (Anthropic) under the direction of
 repository owner; errors are possible and corrections are welcome through the repositories'
 issue trackers.
 
-\paragraph{Reproducibility.} Scripts, certificates and logs:
+\paragraph{Reproducibility.} \texttt{REPRODUCE.md} describes four levels. Each is run by one command that prints
+PASS or FAIL step by step. Level~0 checks the files against \texttt{SHA256SUMS}. Level~1 (\texttt{repro/numeric.py})
+recomputes the Arb certificates in a fresh Python environment with pinned packages and compares them with the archived
+ones; on 17 December 2026 its six steps gave certificates identical to the archives (run by the agent that wrote the
+script, on the project's machine). Level~2 (\texttt{repro/lean.sh}) builds M1--M4 and the F1 statements, checks the
+axioms and replays the modules with \texttt{leanchecker}; level~3 (\texttt{repro/lean.sh m3p}) adds the $51$ zeros.
+For measured times, see \texttt{REPRODUCE.md}. No one outside the project has reproduced these results yet.
+Scripts, certificates and logs:
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}
 (\texttt{experiments/}, \texttt{lean/}) and
 \url{https://github.com/xaviercallens/triangular-universal-optimality-lean}
@@ -1025,7 +1127,6 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{PR23} \L.~Pa\'nkowski, M.~Righetti, \emph{Zeros of $L(s)+L(2s)+\dots+L(Ns)$ in the region of absolute convergence}, J.~Number Theory 242 (2023), 647--659.
 \bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Uspekhi Mat.\ Nauk 66:2 (2011), 15--66; Russian Math.\ Surveys 66 (2011), 221--270.
 \bibitem{Banks26} W.~D.~Banks, \emph{Zeros of the Dirichlet series of even zeta values}, arXiv:2607.20758 (2026, preprint).
-\bibitem{Nak22} T.~Nakamura, \emph{Zeta distributions generated by Dirichlet series and their (quasi) infinite divisibility}, arXiv:2209.13257 (2022, preprint).
 \bibitem{Man26} M.~Mantovanelli, \emph{The right edge of the zero set of the Fibonacci zeta function}, arXiv:2609.04993 (2026, preprint).
 \bibitem{TauCeti} The Tau Ceti contributors, \emph{TauCeti}, AI-written Lean~4 library, commit \texttt{d91980bd} (tag v4.36.0), \url{https://github.com/TauCetiProject/TauCeti}.
 \bibitem{Mack10} R.~Mack, J.~P.~Dahl, H.~Moya-Cessa, W.~T.~Strunz, R.~Walser, W.~P.~Schleich, \emph{Riemann zeta function from wave-packet dynamics}, Phys.\ Rev.\ A 82 (2010) 032119.
@@ -1064,7 +1165,21 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{Hales17} T.~Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math.\ Pi 5 (2017) e2; arXiv:1501.02155.
 \bibitem{SPL26} S.~Hariharan, C.~Birkbeck, S.~Lee, H.~K.~G.~Ma, B.~Mehta, A.~Poiroux, M.~Viazovska, \emph{Progress in formalizing sphere packing in dimension 8}, arXiv:2604.23468 (2026).
 \bibitem{FloatLib26} R.~J.~George, W.~Adkisson, A.~Anandkumar, \emph{FloatLib: verified floating-point arithmetic and numerical computation in Lean}, arXiv:2609.19352 (2026, preprint; abstract read).
-\bibitem{LeanCert} \emph{LeanCert}, Lean~4 library for certified interval arithmetic, \url{https://github.com/alerad/leancert} (README read).
+\bibitem{LeanCert} \emph{LeanCert}, Lean~4 library for certified interval arithmetic, \url{https://github.com/alerad/leancert} (README read; trust modes \texttt{native}, \texttt{kernel} and \texttt{auto}).
+\bibitem{Dim24} Math Inc, \emph{Sphere-Packing-Lean}, directory \texttt{SpherePacking/Dim24}, \url{https://github.com/math-inc/Sphere-Packing-Lean}, branch \texttt{main}, commit \texttt{1e98fb4} (2026) (source read by a verifier).
+\bibitem{HBL26} S.~Hariharan, C.~Birkbeck, S.~Lee, \emph{Sphere packing in dimensions 8, 24 and 3: an independent check of the formal proofs}, Zenodo, doi:10.5281/zenodo.23289868 (2026) (abstract read).
+\bibitem{Dekel26} Dekel, \emph{Disproving the Riemann Hypothesis for Weng's Zeta Functions: Certified Off-Line Zeros for $E_7$ and $E_8$}, Zenodo, doi:10.5281/zenodo.25041548 (2026) (abstract read; title abbreviated).
+\bibitem{Murphy26} Murphy, \emph{Kernel-checked results on the Riemann Hypothesis}, Zenodo, doi:10.5281/zenodo.23352050 (2026) (abstract read; title abbreviated).
+\bibitem{Kim26} Kim, \emph{Selected Pair Energy and Simple Critical-Line Zeros of Finite Linear Combinations of Dirichlet $L$-Functions}, Zenodo, doi:10.5281/zenodo.24772211 (2026) (abstract read).
+\bibitem{Nyam26} Nyam-Osor, \emph{The kissing number in dimension 24 is 196560: a Lean 4 proof}, Zenodo, doi:10.5281/zenodo.24726085 (2026) (abstract read).
+\bibitem{Kap26} K.~Kapitonets, \emph{On the zeros of the Riemann zeta function on special anchor Gram intervals}, arXiv:2612.00547 (2026, preprint).
+\bibitem{Kna26a} K.~M.~Knausg\aa rd, \emph{More than 83.69\% of the zeros of the Riemann zeta function are distinct}, arXiv:2609.33043 (2026, preprint; abstract read).
+\bibitem{Kna26b} K.~M.~Knausg\aa rd, \emph{More than 83.9\% of the zeros of the Riemann zeta function are distinct and more than 67.35\% are simple and on the critical line}, arXiv:2610.08965 (2026, preprint; abstract read).
+\bibitem{BM08} Bombieri, Mueller, paper on zeros of binary Epstein zeta functions, Forum Math.\ 20 (2008) 359--385 (zbMATH summary read; full text not read).
+\bibitem{deC25} A.~P.~de Camargo, \emph{On the maximal zero-free half-planes of the Hurwitz zeta function}, Res.\ Number Theory 11 (2025), no.~3, Paper No.~80 (not read).
+\bibitem{SW09} Saias, Weingartner, Acta Arith.\ 140 (2009) 335--344; arXiv:0807.0783 (abstract and Th.~4 read).
+\bibitem{CKS09} Cohn, Kumar, Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116; arXiv:0911.2169.
+\bibitem{NakRMJ23} T.~Nakamura, \emph{On zeros of bilateral Hurwitz and periodic zeta and zeta star functions}, Rocky Mountain J.\ Math.\ 53 (2023) 157--176 (abstract read).
 \bibitem{PT21} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull.\ London Math.\ Soc.\ 53 (2021) 792--797; arXiv:2004.09765.
 \end{thebibliography}
 \end{document}
