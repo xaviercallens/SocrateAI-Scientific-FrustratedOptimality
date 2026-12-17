@@ -87,6 +87,7 @@ couvert par ces scripts. Voir `lean-m5/README.md`. Sa construction à partir d'u
 | 16–17 déc. 2026 | preuves Lean M1 à M4, M3′, F1 | un second agent Claude, clones neufs, même machine (`lean/LEECH_*_VERIFY.md`) | accepté |
 | 17 déc. 2026 | 1 | agent Claude auteur des scripts, environnement neuf, même machine | 6/6, certificats identiques |
 | 17 déc. 2026 | 3 | agent Claude auteur des scripts, clone neuf, même machine | 39/39 modules compilés, axiomes 17/17, `leanchecker` 39/39, 3 h 27 |
+| 17 déc. 2026 | 0 et 1 | machine GitHub Actions (ubuntu-24.04, Python 3.14.10), run 50058014004, commit `5bdf074` | 6/6, certificats identiques |
 
 Par la route `lean/lc_leech.sh`, les constructions indépendantes des vérificateurs sur cette machine ont donné des `.olean`
 identiques au bit près. Par `lake` (ce script), les `.olean` diffèrent de ceux de `lc_leech.sh` : les deux routes ne
