@@ -5,9 +5,9 @@
   « gratuitement », puis énoncer ce qu'un objet sur ℤ devrait fournir
   pour jouer le même rôle (spécification E2).
 
-  STATUT : squelette NON COMPILÉ (pas de Mathlib dans l'environnement
-  où il a été écrit). Première tâche de l'agent : faire typer les
-  énoncés sans en changer le sens, puis clore les `sorry` dans l'ordre.
+  STATUT (17 déc. 2026) : les énoncés typent ; aucun n'est démontré (8 `sorry`).
+  Seul changement pour typer : `: ℕ` ajouté dans `MultiplicityEngine.divisible`
+  (LL-15). Reste à faire : clore les `sorry` dans l'ordre.
 
   Règles autoresearch :
   * ce fichier est FIGÉ côté énoncés ; seules les preuves changent ;
@@ -109,7 +109,7 @@ structure MultiplicityEngine where
   /-- l'objet auxiliaire, pour la taille `x` et la multiplicité `m` -/
   aux : ℕ → ℕ → ℤ
   nonzero : ∀ x m, aux x m ≠ 0
-  divisible : ∀ x m p, p.Prime → p ≤ x → (p : ℤ) ^ m ∣ aux x m
+  divisible : ∀ x m p : ℕ, p.Prime → p ≤ x → (p : ℤ) ^ m ∣ aux x m
   small : ∃ C : ℝ, ∀ x m : ℕ, 0 < m → m ^ 2 ≤ x →
     Real.log |(aux x m : ℝ)| ≤ (m : ℝ) * ((x : ℝ) + C * ((x : ℝ) / m + m))
 

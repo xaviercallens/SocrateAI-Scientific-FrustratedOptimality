@@ -108,3 +108,12 @@ Ce que le tier A ne couvre pas : la complétude de la liste des 51 zéros sous l
 carré » des certificats Arb, toute borne supérieure sur sup Re ρ autre que M2d (13,412), et l'encadrement F8 de
 sup Re ρ (toujours tier B). Les articles Zenodo v3.8.0 et v1.0 ont été publiés avant ces décisions : ils écrivent
 « tier A proposé » ; les corriger demande une nouvelle version, sur demande de Xav.
+
+## LL-15 (17 déc. 2026) — une route de compilation non testée était cassée
+Le README disait que `lake build` compilait les modules Leech. Premier essai réel depuis un clone neuf : les modules Leech
+passent, mais `lake build` finit en **erreur**, car `LadderE1.lean`, importé par la racine et marqué « non compilé » depuis
+le premier commit, ne typait pas : dans `MultiplicityEngine.divisible`, `∀ x m p` laissait Lean choisir `p : ℤ`.
+Correction : `∀ x m p : ℕ` (sens inchangé : `p` est un nombre premier, converti en entier relatif dans la même ligne). De
+plus `lake-manifest.json` n'était pas dans le dépôt ; il y est maintenant. Les preuves Leech elles-mêmes n'étaient pas touchées.
+Règle : une commande écrite dans un README a été lancée telle quelle depuis un clone neuf, ou bien elle est marquée
+« non testée ». `repro/lean.sh` et `repro/numeric.py` servent à cela.
