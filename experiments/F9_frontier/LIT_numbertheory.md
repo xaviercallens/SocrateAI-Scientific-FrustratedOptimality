@@ -22,7 +22,7 @@ arXiv versions I read (journal numbering not verified).
 - Thm 1.4 / 1.5: for orthogonal Euler products (N = 2; N >= 3 with Ramanujan-type bound) there are no isolated vertical
   lines of zeros in sigma > 1. Cor 1.1: if sigma* > 1 the real parts are dense in [sigma* - eta, sigma*].
 - Explicit value: for f(s, tau) = (1/2)[(1 - i tau)L(s, chi_1) + (1 + i tau)L(s, conj chi_1)], chi_1 mod 5, at the
-  Davenport-Heilbronn tau, "the real parts of the zeros are dense up to sigma* = 2.3822861089..." (proved in the
+  Davenport-Heilbronn tau, "the real parts of the zeros are dense up to sigma* = 2.3822861089..." [correction 17 Dec 2026: the value itself is printed in Bombieri-Ghosh 2011, sec. 6, p. 41; the density is the thesis result] (proved in the
   author's PhD thesis, p. 66 - thesis NOT READ). Computations by truncation to 70 000 terms, "eight decimal places"
   (floating point, not certified).
 - Thm 1.6: density in the whole [1, sigma*(xi, q)] iff |xi| <= xi_max(q); proof continues Bombieri-Ghosh Thm 7 with
@@ -125,7 +125,7 @@ the bibliography; the identification phi = sigma_L - n/2 should be stated explic
 
 T-2 (high, on method of A3). "Reduce to the Bohr torus, find the extremal point, solve one real equation" is the
 Bombieri-Mueller / Bombieri-Ghosh / Righetti method (two Euler products: zero iff F_1/F_2 = -c_2/c_1; sigma* is where
-the sup over the torus of the ratio meets the target). Righetti's thesis gives sigma* = 2.3822861089... for a
+the sup over the torus of the ratio meets the target). Bombieri-Ghosh 2011 (sec. 6, p. 41; not Righetti's thesis, corrected 17 Dec 2026) give sigma* = 2.3822861089... for a
 Davenport-Heilbronn function this way. What may remain ours for the Leech lattice: (a) the case with two different
 abscissae (Eisenstein 12 vs cusp 6.5) in rank 24, (b) interval-certified enclosure (the cited values are 8-10 digit
 floats), (c) the specific value. None of the three was found in the literature; (c) is a number, not a theorem.
