@@ -76,6 +76,9 @@ Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` de
 `Classical.choice`, `Quot.sound`). Les 27 fichiers de M3′ sont venus après : `leanchecker` 27/27 réussis, axiomes
 contrôlés théorème par théorème (`lean/LEECH_M3P_VERIFY.md`).
 
+**Tier.** Le 17 décembre 2026, Xav a accepté en tier A tous les jalons du tableau (M1 à M5, R1–R3, M3′), chacun après
+la vérification indépendante citée (`LL.md`, LL-14).
+
 **Ce qu'il faut croire** (base de confiance) :
 
 - le noyau de Lean 4 et les trois axiomes standard ; Mathlib (épinglée, voir plus bas) ;
@@ -84,7 +87,8 @@ contrôlés théorème par théorème (`lean/LEECH_M3P_VERIFY.md`).
 - pour M5 seulement : que la **définition** `TauCeti.leechLattice` (code de Golay, construction B) soit bien le
   réseau de Leech. TauCeti est une bibliothèque tierce **écrite par une IA**. Le vérificateur l'a recalculée
   (poids du code de Golay 1, 759, 2576, 759, 1 ; déterminant 1 ; 196560 vecteurs de norme 4) et a réduit la
-  question à une vingtaine de lignes à relire par un humain, en tête de `lean-m5/verify/Ground.lean`.
+  question à une vingtaine de lignes, en tête de `lean-m5/verify/Ground.lean`, que Xav a relues et acceptées le
+  17 décembre 2026.
 
 **Limites.**
 
@@ -167,7 +171,8 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
 
 - **Lean** : les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean` restent des cibles avec `sorry` (la
   fonction `a` y est elle-même un `sorry`). Les mêmes affirmations sont prouvées pour `leechCoeff` (M3, M3′, M4 ci-dessus),
-  mais le raccord est une décision humaine en attente. Aucun résultat Lean n'est encore accepté en tier A.
+  mais le raccord est en cours de vérification (décision de Xav du 17 décembre 2026). Les jalons Lean du tableau sont en
+  tier A depuis le 17 décembre 2026.
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
   Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
   discutée : une critique de Nielsen la conteste, un audit indépendant

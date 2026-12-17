@@ -125,3 +125,5 @@ Files read in `TauCeti/` (commit `d91980bd`): `InformationTheory/Coding/Binary/G
 5. The five compat copies can drift from `lean/`; the check for this commit is the diff in section 1.
 6. `LeechZeros.lean` untouched; `LEECH_TOOLS.md` and `ROADMAP_LEECH.md` not updated by the producer (not in scope here either).
 7. Human step still required: Xav's reading of the definitions at the top of `Ground.lean` and of the verdict (AGENTS.md rules 2 and 3).
+   **Done 2026-12-17:** Xav read the definitions `P`, `InB`, `s`, `Lam` and accepted them as the classical Leech lattice; M5 is
+   tier A by his decision, with TauCeti `d91980bd` as a named trust base (`LL.md`, LL-14).

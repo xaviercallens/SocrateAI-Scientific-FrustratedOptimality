@@ -175,7 +175,7 @@ named). External kernel replay of all built Leech oleans with `leanchecker`: `le
 | M4 (F1.2, infinitely many zeros beyond the abscissa) | **open** | route of `LEECH_TOOLS.md` §2 not yet checked by anyone; scout candidate (Bohr almost periodicity, compiled in scratch, not in the library, no tier) in `LEECH_M4_SCOUT.md` (`d4341e5`) |
 | M6 (F8 bracket of sup Re ρ) | **open** | — |
 | L1 = S1, L2 = S2, U1 | **open** | — |
-| Human gates | **open** | §5 below: replacing `LeechZeros.a` (`LeechZeros.lean` untouched, its `sorry` stays); pin policy (M5 lives on a second pin); Xav's reading of the definitions at the top of `lean-m5/verify/Ground.lean`; every tier promotion |
+| Human gates | **partly closed 2026-12-17** (`LL.md`, LL-14) | tier A granted by Xav for M1–M5, R1–R3, M3′; Xav read the definitions at the top of `lean-m5/verify/Ground.lean`; `LeechZeros.a := leechCoeff` decided (link under independent verification). Still open: pin policy (M5 lives on a second pin) |
 
 ## 4. First milestone (one sequential session): M0 + M1 + M2a
 

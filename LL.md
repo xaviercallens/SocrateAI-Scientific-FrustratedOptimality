@@ -90,3 +90,20 @@ corrigés le 16 déc. 2026. Ce qui reste à nous : des certificats (zéros expli
 Règle : toute vérification de nouveauté passe par **zbMATH** (requête avec le nom de l'objet, sans le mot « Epstein »,
 et variantes) **et par le suivi des citations** (avant et arrière, OpenAlex/Crossref) de chaque source trouvée, pas
 seulement des surveys ; une recherche arXiv seule ne suffit pas.
+
+## LL-14 (17 déc. 2026) — verdicts humains : tier A pour les jalons Lean de Leech, relecture de M5, raccord de F1
+Décisions de Xav, données dans la session du 17 déc. 2026 (réponses « Oui » puis « Oui pour 1 et 2 aussi ») :
+1. **Tier A** pour les jalons Lean vérifiés chacun par un second agent : M1, M1b, M1c, M2e, M2b, M2d, R1–R3, M3, M3′
+   (forme disques, 51 zéros, et F6 : un zéro avec Re s > 12,6864) et M4. Route de compilation : `lean` simple à la
+   version épinglée, un module à la fois, plus `leanchecker` (pas `lake build`, le disque racine est plein).
+2. **M5** : Xav a relu les définitions `P`, `InB`, `s`, `Lam` en tête de `lean-m5/verify/Ground.lean` et les accepte
+   comme la construction classique du réseau de Leech (code de Golay, construction B, translaté par
+   (−3/2, 1/2, …, 1/2), norme Σxᵢ²/2). M5 passe en tier A, avec une base de confiance nommée : la bibliothèque tierce
+   TauCeti (`d91980bd`, écrite par une IA, épinglée sur une seconde version de Lean, 4.36.0).
+3. **Raccord de F1** : la fonction `a` de `lean/FrustratedOptimality/LeechZeros.lean` (jusqu'ici `sorry`) devient
+   `leechCoeff`. Les trois énoncés figés restent mot pour mot ; ils deviennent des corollaires de M1, M3 et M4.
+   Tier A seulement après la vérification indépendante de ce raccord (`lean/LEECH_F1_VERIFY.md`).
+Ce que le tier A ne couvre pas : la complétude de la liste des 51 zéros sous la hauteur 985, la forme « un zéro par
+carré » des certificats Arb, toute borne supérieure sur sup Re ρ autre que M2d (13,412), et l'encadrement F8 de
+sup Re ρ (toujours tier B). Les articles Zenodo v3.8.0 et v1.0 ont été publiés avant ces décisions : ils écrivent
+« tier A proposé » ; les corriger demande une nouvelle version, sur demande de Xav.
