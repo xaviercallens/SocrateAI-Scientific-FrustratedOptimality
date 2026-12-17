@@ -119,7 +119,7 @@ All "done" items are **proposed tier A (awaiting review)**; no tier is promoted 
 | M2c / M2d | M2d done at **13.412** by the one-point route of this table (`77fb60a`, `LeechM2d.lean`, 30 terms), verified accept (`8c703fa`); M2c not needed |
 | M3 | done (`0da5c8b`, `LeechZero1.lean`), verified accept_with_notes (`cd9dfb2`) |
 | M5 | done by option B of section 4 (`60fcc94`, package `lean-m5/`, Lean 4.36.0, TauCeti `d91980bd`), verified accept_with_notes (`905ba34`, `lean-m5/BRIDGE_VERIFY.md`) |
-| M3′ | **open** (disk vs square statement: Xav) |
+| M3′ | done in disk form (51/51, plus F6), verified (`3f73b0e`, `e3b1bd1`); squares form not claimed (Xav's choice) |
 | M4 | **open**; the Dirichlet-approximation route above is still unchecked; scout candidate in `LEECH_M4_SCOUT.md` (`d4341e5`, not in the library, no tier) |
 | M6, L1, L2, U1 | **open** |
 | Gates | **open**: `LeechZeros.a` replacement, pin policy, human reading of `lean-m5/verify/Ground.lean` definitions, tier promotions |

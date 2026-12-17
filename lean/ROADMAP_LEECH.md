@@ -171,7 +171,7 @@ named). External kernel replay of all built Leech oleans with `leanchecker`: `le
 | **M2d** (no zero for Re s ≥ 13.412 = 3353/250) | done, verified | `77fb60a`; `LeechM2d.lean` (one-point certificate at σ₀ = 13.412, 30 terms); `8c703fa` accept |
 | **M3** (F1.1: one zero with 12.384 < Re s < 12.385, 23.3299 < Im s < 23.3300, `LSeriesSummable` there) | done, verified | `0da5c8b` (+ `6bf8429` comments); `LeechZero1.lean`; `cd9dfb2` accept_with_notes |
 | **M5** (`leechCoeff m` = number of Leech vectors of norm 2m, m ≥ 1) | done in the second package `lean-m5/` (Lean 4.36.0, TauCeti `d91980bd`), verified with notes | `60fcc94`; `lean-m5/LeechM5/Bridge.lean`, `BridgeZero.lean`; `905ba34` accept_with_notes (`lean-m5/BRIDGE_VERIFY.md`) |
-| M3′ (51 zeros, F6 lower bound) | **open** | statement choice (disks vs squares) is Xav's |
+| M3′ (51 zeros, F6 lower bound) | done in disk form (51/51, plus F6), verified | `25cfc35`, `3f73b0e`; `LeechZeros51.lean`; `LEECH_M3P_VERIFY.md` (`e3b1bd1`) confirmed; squares form not claimed (Xav's choice) |
 | M4 (F1.2, infinitely many zeros beyond the abscissa) | **open** | route of `LEECH_TOOLS.md` §2 not yet checked by anyone; scout candidate (Bohr almost periodicity, compiled in scratch, not in the library, no tier) in `LEECH_M4_SCOUT.md` (`d4341e5`) |
 | M6 (F8 bracket of sup Re ρ) | **open** | — |
 | L1 = S1, L2 = S2, U1 | **open** | — |

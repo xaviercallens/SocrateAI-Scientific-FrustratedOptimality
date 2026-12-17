@@ -67,12 +67,14 @@ La série est Z(s) = Σ a(n) n^{-s}, où `leechCoeff n` = a(n) est défini par u
 | **M2d** | Z(s) ≠ 0 pour Re s ≥ 13,412 = 3353/250 (`LeechM2d.lean`, `leech_LSeries_ne_zero_of_3353_div_250_le_re`) ; certificat en un point réel, vérifié par `decide +kernel` | `lean/LEECH_M2D_VERIFY.md` |
 | R1–R3 | encadrements rationnels de exp, log, n^{-s} ; Euler–Maclaurin explicite pour ζ ; existence d'un zéro dans un disque (`LeechEncl.lean`, `LeechEM.lean`, `LeechZeroExist.lean`) | `lean/LEECH_M3_VERIFY.md` |
 | **M3** | un zéro avec 12,384 < Re s < 12,385 et 23,3299 < Im s < 23,3300, la série convergeant en ce point (`LeechZero1.lean`, `leech_LSeries_has_zero_beyond_abscissa`) | `lean/LEECH_M3_ZERO_VERIFY.md` |
+| **M3′** | les 51 zéros de la liste calculée, forme « disques » : 51 disques fermés deux à deux disjoints, chacun contenant exactement un zéro, la série convergeant en ce point, tous avec Re s > 12 (`LeechZeros51.lean`, `boxes_zero`, `leech_LSeries_zeros_M3p`) ; l'un d'eux vérifie 12,6961 < Re s < 12,6966 et 875,0110 < Im s < 875,0115, donc Re s > 12,6864 (`leech_LSeries_zero_F6`) | `lean/LEECH_M3P_VERIFY.md` |
 | **M4** | une infinité de zéros : pour tout T et tout δ > 0, un zéro avec Im s > T et 12,384 − δ < Re s < 12,385 + δ ; l'ensemble des zéros de la bande 12,383 < Re s < 12,386 est infini (`LeechM4.lean`, `leech_LSeries_zeros_near_M3_unbounded`, `leech_LSeries_zeros_infinite`). Preuve par presque-périodicité de Bohr (1922) et zéros isolés, sans calcul numérique | `lean/LEECH_M4_VERIFY.md` |
 | **M5** | a(m) = nombre de vecteurs de norme 2m du réseau de Leech (m ≥ 1), et M3 reformulé pour ces comptages (`lean-m5/LeechM5/Bridge.lean`, `BridgeZero.lean`), via la bibliothèque TauCeti | `lean-m5/BRIDGE_VERIFY.md` |
 
 Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` des 10 modules Leech et du pont M5 :
 12/12 réussis ; empreintes sha256 des `.olean` ; union des axiomes de toutes les constantes = `propext`,
-`Classical.choice`, `Quot.sound`).
+`Classical.choice`, `Quot.sound`). Les 27 fichiers de M3′ sont venus après : `leanchecker` 27/27 réussis, axiomes
+contrôlés théorème par théorème (`lean/LEECH_M3P_VERIFY.md`).
 
 **Ce qu'il faut croire** (base de confiance) :
 
@@ -86,9 +88,11 @@ Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` de
 
 **Limites.**
 
-- M3 et M4 portent sur la série `leechCoeff`. Les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean`
+- M3, M3′ et M4 portent sur la série `leechCoeff`. Les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean`
   portent sur une fonction `a` encore définie par `sorry` ; les relier change le sens d'un énoncé figé, c'est une
   décision humaine en attente.
+- M3′ ne dit pas que la liste est complète (d'autres zéros peuvent exister sous la hauteur 985), ne prouve pas la
+  forme « un zéro exactement par carré » des certificats Arb, et ne donne pas de borne supérieure sur Re s.
 - M4 ne compte pas les zéros jusqu'à la hauteur T et ne donne pas leurs hauteurs (elles sont astronomiques).
 - Les modules Leech ne sont pas importés par `FrustratedOptimality.lean` : `lake build` ne les couvre pas.
 - Le paquet `lean-m5/` n'a jamais été construit à partir d'un téléchargement neuf de ses dépendances.
@@ -132,6 +136,14 @@ construits, un fichier à la fois, dans l'ordre des imports :
 Pour compiler un clone neuf : `ROOT=<clone>/lean ./lc_leech.sh …`. Durée totale : environ 7 minutes sur deux
 cœurs ; LeechZero1 est le plus long (environ 2 minutes). Mémoire : environ 7 Go par compilation.
 
+Pour M3′, ensuite, dans cet ordre (environ 1 h 30 sur cette machine, 6 minutes au plus par fichier, jusqu'à environ
+10,5 Go de mémoire ; un seul fichier à la fois) :
+
+    for M in LeechZeroGen LeechZeroGen2 LeechTau170 LeechZeroGen3 \
+             LeechZeros51_{A,B,C,D,E,F,G,H,I,J,M} LeechZeros51_Z{17,30,41,42,43,44,46,47,48,49,50} LeechZeros51; do
+      ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
+    done
+
 **Route standard** (non testée telle quelle) : dans `lean/`, `lake exe cache get` puis
 `lake env lean FrustratedOptimality/LeechM4.lean` (et de même pour chaque module, dans l'ordre ci-dessus).
 
@@ -154,7 +166,7 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
 ## Ce qui n'est pas établi
 
 - **Lean** : les énoncés figés de `lean/FrustratedOptimality/LeechZeros.lean` restent des cibles avec `sorry` (la
-  fonction `a` y est elle-même un `sorry`). Les mêmes affirmations sont prouvées pour `leechCoeff` (M3, M4 ci-dessus),
+  fonction `a` y est elle-même un `sorry`). Les mêmes affirmations sont prouvées pour `leechCoeff` (M3, M3′, M4 ci-dessus),
   mais le raccord est une décision humaine en attente. Aucun résultat Lean n'est encore accepté en tier A.
 - **D5, D6** (zéros des énergies de A2 et E8) dépendent de RH/GRH, importées de l'archive
   Lean d'Alpöge–Claude (20 novembre 2026). Elle n'est pas relue par des pairs et elle est
