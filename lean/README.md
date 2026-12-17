@@ -1,14 +1,14 @@
 # Lean
 
-Statut (14 déc. 2026) : `D5D6Uniqueness.lean` **type** et D5, D6 sont démontrés (Tier A *proposé*, relecture en
-attente). S1, S2, U1 restent `sorry`. `LeechZeros.lean` et `LadderE1.lean` n'ont pas été compilés.
-Mathlib épinglé au commit `85e3a25e00` (toolchain `v4.34.0-rc2`).
-Compilation faite sans `lake` (disque plein) : `LEAN_PATH` pointant vers un build Mathlib existant du même commit, puis `lean <fichier>`.
+Statut (17 déc. 2026). Compiler et contrôler : `repro/lean.sh` depuis la racine du dépôt (voir `REPRODUCE.md`).
+Toolchain `v4.34.0-rc2`, Mathlib `85e3a25e00`, autres dépendances dans `lake-manifest.json`.
+
+- `Leech*.lean` : sans `sorry`, tier A (LL-14) ; tableau des jalons dans le `README.md` de la racine, vérifications dans
+  `LEECH_*_VERIFY.md`.
+- `D5D6Uniqueness.lean` : D5, D6 démontrés (tier A *proposé*) ; S1, S2, U1 restent `sorry`.
+- `LadderE1.lean` : les énoncés typent depuis le 17 déc. 2026 (LL-15) ; aucun n'est démontré.
 
 Fichiers :
-- `LeechZeros.lean` — F1 (énoncés ; preuve Lean d'un certificat Arb = chantier long).
+- `LeechZeros.lean` — F1 (énoncés figés, démontrés à partir de M1, M3 et M4).
 - `D5D6Uniqueness.lean` — D5, D6 (conditionnels RH/GRH), S1–S2, U1 (Montgomery).
 - `LadderE1.lean` — Stepanov–Bombieri sur F_q[X] et spécification `MultiplicityEngine`.
-
-Mise à jour (16 déc., v3.7.0) : `LeechCoeff`, `LeechTau`, `LeechM2b`, `LeechZeta`, `LeechHecke` compilent sans `sorry`
-(tier A proposé, non accepté), hors `lake build` ; voir `LEECH_*_VERIFY.md`.

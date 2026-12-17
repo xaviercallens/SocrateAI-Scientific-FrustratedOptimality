@@ -3,7 +3,7 @@
 Second Lake package, separate from `../lean` (Lean v4.34.0-rc2): it uses Lean v4.36.0 because
 TauCeti needs it. The pin of `../lean` does not move.
 
-**Status: proposed tier A (awaiting review).** Producer: an AI (Claude Code). Checked by a second, independent agent (accept with notes, `BRIDGE_VERIFY.md`); kernel replay in `../lean/LEECH_KERNEL_REPLAY.md`. Not yet checked by a human.
+**Status: tier A since 17 Dec 2026, with TauCeti as a named trust base (`../LL.md`, LL-14).** Producer: an AI (Claude Code). Checked by a second, independent agent (accept with notes, `BRIDGE_VERIFY.md`); kernel replay in `../lean/LEECH_KERNEL_REPLAY.md`. Xav read and accepted the lattice definitions at the top of `verify/Ground.lean`.
 
 ## Main statements (`LeechM5/Bridge.lean`, `LeechM5/BridgeZero.lean`)
 

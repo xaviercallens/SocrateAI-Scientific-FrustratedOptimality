@@ -15,6 +15,16 @@ Bernstein, c'est être optimal à toutes les échelles en même temps. Nous appe
 *frustration* le cas contraire, où l'optimum dépend du critère. Ce dépôt étudie si cette
 absence de frustration géométrique se retrouve dans l'arithmétique de ces réseaux.
 
+**Par où commencer**
+
+| Vous voulez | Allez à |
+|---|---|
+| comprendre l'idée, avec un cahier et un crayon | [`paper/leech_a_la_main_fr.pdf`](paper/leech_a_la_main_fr.pdf) |
+| vérifier nos résultats vous-même | [`REPRODUCE.md`](REPRODUCE.md), ou la section [Reproduire](#reproduire) |
+| savoir ce qui est prouvé en Lean | [le tableau des jalons](#ce-qui-est-formalisé-en-lean-4) |
+| savoir ce qui n'est **pas** établi | [la liste](#ce-qui-nest-pas-établi) |
+| lire l'article | [anglais](paper/frustrated_optimization_programme.pdf), [français](paper/optimisation_frustree_programme_fr.pdf) |
+
 ## Zéros de Leech dans Re s > 12 : ce qui est connu, ce que nous ajoutons
 
 La fonction zêta d'Epstein du réseau de Leech, ζ_Λ(s) = Σ |x|^{-2s}, a des zéros dans son
@@ -43,17 +53,18 @@ ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 
 - la revue F4 (zbMATH et suivi des citations, vérifiée par un second agent) a trouvé les deux sources ci-dessus, que la revue F1 (`literature/F1_revue.md`, arXiv seulement) avait manquées (voir `LL.md`, LL-13). Verdict de nouveauté recommandé : « partiellement connu » ; les corrections ont été décidées par le propriétaire du dépôt ;
 - le phénomène est attendu pour une série de Dirichlet qui n'est pas un produit eulérien ;
-- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (borne certifiée pour le plus à droite : Re ρ > 12,6864) (`certificate_1000.json`). Un argument classique de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (valeur certifiée par Arb, relecture en attente : `certify_dominance.py`) ; la méthode est connue (par exemple Banks 2026, prop. 4.1 ; Nakamura 2022, lemme 2.9), seule la valeur certifiée pour Leech est à nous ;
+- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (borne certifiée pour le plus à droite : Re ρ > 12,6864) (`certificate_1000.json`). Un argument classique de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (valeur certifiée par Arb, relecture en attente : `certify_dominance.py`) ; la méthode est connue (par exemple Banks 2026, prop. 4.1), seule la valeur certifiée pour Leech est à nous ;
 - l'encadrement certifié de sup Re ρ (voir l'article) applique la méthode de Bombieri–Ghosh (2011, th. 7) ; seul le calcul certifié est à nous.
 
-Reproduire : voir `experiments/F1_leech_zeros/README.md` (environ 10 minutes sur deux cœurs).
+Reproduire ces certificats : `python3 -I repro/numeric.py` (voir `REPRODUCE.md`) ; détail des scripts dans
+`experiments/F1_leech_zeros/README.md`.
 
 ### Ce qui est formalisé en Lean 4
 
-État au 17 décembre 2026 (v3.8.0). Tout ce qui suit
-est **tier A proposé, en attente de revue** : vérifié par le noyau Lean et par un second agent indépendant, mais
-aucun tier n'est encore accepté par un humain. Tous ces résultats concernent des mathématiques connues (voir plus
-haut) ; ce qui est à nous, ce sont les preuves formelles et les certificats.
+État au 17 décembre 2026. Tout ce qui suit est vérifié par le noyau Lean et par un second agent indépendant, puis
+accepté en **tier A** par Xav (`LL.md`, LL-14). Les articles et la version Zenodo v3.8.0, publiés avant cette décision,
+disent encore « tier A proposé » et ne contiennent ni M3′ ni F1. Tous ces résultats concernent des mathématiques connues
+(voir plus haut) ; ce qui est à nous, ce sont les preuves formelles et les certificats.
 
 La série est Z(s) = Σ a(n) n^{-s}, où `leechCoeff n` = a(n) est défini par une formule en sommes de diviseurs σ₁₁, σ₅.
 
@@ -77,9 +88,6 @@ Contrôle global : `lean/LEECH_KERNEL_REPLAY.md` (relecture par `leanchecker` de
 `Classical.choice`, `Quot.sound`). Les 27 fichiers de M3′ sont venus après : `leanchecker` 27/27 réussis, axiomes
 contrôlés théorème par théorème (`lean/LEECH_M3P_VERIFY.md`).
 
-**Tier.** Le 17 décembre 2026, Xav a accepté en tier A tous les jalons du tableau (M1 à M5, R1–R3, M3′), chacun après
-la vérification indépendante citée (`LL.md`, LL-14).
-
 **Ce qu'il faut croire** (base de confiance) :
 
 - le noyau de Lean 4 et les trois axiomes standard ; Mathlib (épinglée, voir plus bas) ;
@@ -98,8 +106,9 @@ la vérification indépendante citée (`LL.md`, LL-14).
 - M3′ ne dit pas que la liste est complète (d'autres zéros peuvent exister sous la hauteur 985), ne prouve pas la
   forme « un zéro exactement par carré » des certificats Arb, et ne donne pas de borne supérieure sur Re s.
 - M4 ne compte pas les zéros jusqu'à la hauteur T et ne donne pas leurs hauteurs (elles sont astronomiques).
-- `FrustratedOptimality.lean` importe `LeechZeros`, donc `lake build` compile maintenant aussi les modules Leech jusqu'à
-  M4 (environ 7 minutes, environ 7 Go). M3′ (`LeechZeros51`) n'est pas importé par la racine.
+- `lake build` compile les modules Leech jusqu'à M4, mais pas M2b ni M3′, que la racine n'importe pas ; `repro/lean.sh m3p`
+  compile tout. La racine contient aussi des énoncés **non démontrés** (`sorry`) sans rapport avec le tableau, dans
+  `LadderE1.lean` et `D5D6Uniqueness.lean`.
 - Le paquet `lean-m5/` n'a jamais été construit à partir d'un téléchargement neuf de ses dépendances.
 - Les prouveurs automatiques hébergés que nous avons testés (DeepSeek-Prover, Goedel-Prover, JEPA-LeanLM)
   n'ont fourni aucune preuve utilisée ici (`lean/LEECH_M4_SCOUT.md`). Toutes les preuves ont été écrites par des
@@ -125,46 +134,35 @@ Règles complètes dans `AGENTS.md`. Pour chaque jalon :
 
 ### Reproduire
 
-**Versions épinglées.** Dépôt principal `lean/` : Lean `v4.34.0-rc2` (`lean/lean-toolchain`), Mathlib
-`85e3a25e006c35636f0e53b0e9296caca2685bc0` (`lean/lakefile.lean`). Paquet `lean-m5/` : Lean `v4.36.0`,
-TauCeti `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+Guide complet, avec ce que chaque contrôle prouve et ne prouve pas : [`REPRODUCE.md`](REPRODUCE.md).
 
-**Route utilisée** (testée, chemins propres à la machine du projet, à adapter en tête du script) :
-`lean/lc_leech.sh` compile un fichier avec le `lean` de la version épinglée et les `.olean` de Mathlib déjà
-construits, un fichier à la fois, dans l'ordre des imports :
+| Niveau | Ce qui est contrôlé | Commande | Durée (2 cœurs) |
+|---|---|---|---|
+| 0 | fichiers intacts | `sha256sum -c --quiet SHA256SUMS` | secondes |
+| 1 | certificats numériques (Arb) | `python3 -I repro/numeric.py` | 5 min |
+| 2 | preuves Lean M1 à M4 et F1 | `repro/lean.sh` | 15 min + téléchargement |
+| 3 | les mêmes, plus les 51 zéros (M3′) | `repro/lean.sh m3p` | 3 h 30 |
 
-    cd lean
-    for M in LeechCoeff LeechTau LeechM2b LeechZeta LeechHecke LeechZeroExist LeechEM LeechEncl LeechZero1 LeechM2d LeechM4; do
-      ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
-    done
+`SHA256SUMS` décrit le commit qui l'a modifié en dernier : `git checkout $(git log -1 --format=%H -- SHA256SUMS)` avant de
+vérifier. Une empreinte montre qu'un fichier est intact, pas qu'il est juste ; ce sont les niveaux 1 à 3 qui testent
+le contenu.
 
-Pour compiler un clone neuf : `ROOT=<clone>/lean ./lc_leech.sh …`. Durée totale : environ 7 minutes sur deux
-cœurs ; LeechZero1 est le plus long (environ 2 minutes). Mémoire : environ 7 Go par compilation.
+**Versions épinglées.** `lean/` : Lean `v4.34.0-rc2`, Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`, autres
+dépendances dans `lean/lake-manifest.json`. `lean-m5/` : Lean `v4.36.0`, TauCeti
+`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Python :
+`repro/requirements.lock`, avec empreintes.
 
-Pour M3′, ensuite, dans cet ordre (environ 1 h 30 sur cette machine, 6 minutes au plus par fichier, jusqu'à environ
-10,5 Go de mémoire ; un seul fichier à la fois ; `VMEM_KB` relève la limite de mémoire virtuelle du script) :
-
-    for M in LeechZeroGen LeechZeroGen2 LeechTau170 LeechZeroGen3 \
-             LeechZeros51_{A,B,C,D,E,F,G,H,I,J,M} LeechZeros51_Z{17,30,41,42,43,44,46,47,48,49,50} LeechZeros51; do
-      VMEM_KB=40000000 ./lc_leech.sh FrustratedOptimality/$M.lean FrustratedOptimality.$M || break
-    done
-
-**Route standard** (non testée telle quelle) : dans `lean/`, `lake exe cache get` puis
-`lake env lean FrustratedOptimality/LeechM4.lean` (et de même pour chaque module, dans l'ordre ci-dessus).
-
-**Contrôles à refaire.** Dans un fichier qui importe le module : `#print axioms <théorème>` doit afficher
-seulement `[propext, Classical.choice, Quot.sound]`. Relecture par le noyau : `leanchecker -v
-FrustratedOptimality.<Module>` avec le `leanchecker` de la même version (mettre son `bin/` en tête du `PATH`,
-voir `lean/LEECH_KERNEL_REPLAY.md`). Comparer les empreintes sha256 n'a de sens qu'avec la même version de Lean et
-de Mathlib.
-
-**Contrôles numériques.** `lean/leech_m2d_budget.py` et `lean/leech_m4_budget.py` (python-flint) redonnent les
-marges citées dans les budgets ; les vérificateurs ont aussi leurs propres scripts, cités dans chaque `*_VERIFY.md`.
-
-**Paquet M5.** Voir `lean-m5/README.md` : la construction utilisée se fait sans réseau à partir d'une copie déjà
+**Paquet M5.** Non couvert par ces scripts, voir `lean-m5/README.md` : la construction utilisée part d'une copie déjà
 compilée de TauCeti, dans un bac à sable sans réseau ni accès au répertoire personnel (TauCeti est du code tiers).
-Compter environ 45 minutes pour compiler les 255 modules TauCeti nécessaires sur deux cœurs, après le
-téléchargement du cache Mathlib (7,4 Go).
+Compter environ 45 minutes pour compiler les 255 modules TauCeti nécessaires sur deux cœurs, après le téléchargement du
+cache Mathlib (7,4 Go).
+
+**Autres contrôles.** `lean/leech_m2d_budget.py` et `lean/leech_m4_budget.py` redonnent les marges citées dans les
+budgets. `lean/lc_leech.sh` est la route de compilation des producteurs, sans `lake`, avec des chemins propres à la
+machine du projet.
+
+**Pas encore reproduit par quelqu'un d'extérieur au projet.** Si vous essayez, dites-nous le résultat, réussite ou
+échec (issue ; la fin de `REPRODUCE.md` dit quoi joindre).
 
 Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
@@ -195,9 +193,10 @@ bienvenues (issues).
 | `program.md` | boucle autoresearch, échelons, budget |
 | `RESEARCH_DIRECTIONS.md` | pistes et statut |
 | `LL.md` | journal des erreurs et corrections |
+| `REPRODUCE.md`, `repro/`, `SHA256SUMS` | guide, scripts et empreintes pour tout revérifier |
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
-| `lean/` | preuves Lean 4 et énoncés cibles |
-| `paper/` | brouillon d'article (XeLaTeX) |
+| `lean/`, `lean-m5/` | preuves Lean 4 et énoncés cibles ; pont vers le réseau de Leech (M5) |
+| `paper/` | articles (XeLaTeX) et démonstration à la main |
 
 Travail mené avec l'aide de Claude (Anthropic). Les vérifications indépendantes par
 d'autres personnes ou d'autres modèles restent à faire.

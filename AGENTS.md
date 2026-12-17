@@ -54,8 +54,9 @@ on garde ou on jette, tout est commité. Le fichier d'échelons est figé.
 ```bash
 # Lean
 cd lean && lake exe cache get && lake build
+# Tout revérifier et mettre à jour les empreintes : REPRODUCE.md
 # F1 (zéros de Leech) — reproduire le certificat
-pip install mpmath python-flint
+pip install --require-hashes -r repro/requirements.lock
 python3 -I experiments/F1_leech_zeros/scan.py        # recherche (~9 min, 2 cœurs)
 python3 -I experiments/F1_leech_zeros/verify.py      # double calcul indépendant
 python3 -I experiments/F1_leech_zeros/certify_Z.py   # certificat Arb (Tier B)

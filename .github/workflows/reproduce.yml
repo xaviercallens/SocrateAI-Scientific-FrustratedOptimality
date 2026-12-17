@@ -1,0 +1,28 @@
+# Levels 0 and 1 of REPRODUCE.md on a machine that is not ours. Lean (levels 2 and 3) is not run here: too large.
+name: reproduce
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [SHA256SUMS]
+permissions:
+  contents: read
+jobs:
+  integrity-and-numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: level 0, file hashes
+        run: |
+          sha256sum -c --quiet SHA256SUMS
+          python3 -I repro/sha256.py check
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: level 1, certified computations
+        run: |
+          python -m pip install --require-hashes -r repro/requirements.lock
+          python -I repro/numeric.py
