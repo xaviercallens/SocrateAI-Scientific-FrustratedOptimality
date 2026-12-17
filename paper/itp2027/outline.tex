@@ -1,0 +1,101 @@
+% outline.tex -- STRUCTURE ONLY for an ITP 2027 regular paper (LIPIcs, <= 16 pp. excl. references, no appendix).
+%
+% WARNING. This file was written by an AI agent. The ITP 2027 call for papers says: "ITP papers may not include
+% substantial passages of AI generated text." The notes below are NOT draft prose. The submitted text must be
+% written by the human author(s). Use this file only for the section plan, the page budget and the list of facts.
+% See PLAN.md in this folder for sources.
+%
+% Class: the official class is lipics-v2021 (v2021.1.3). It is not installed on this machine, so this skeleton uses
+% `article`. To switch, replace the \documentclass line with
+%   \documentclass[a4paper,UKenglish,cleveref,autoref,thm-restate,anonymous]{lipics-v2021}
+% and add \author, \Copyright, \ccsdesc, \keywords, \relatedversion, \supplement as the class requires.
+%
+% Build: latexmk -pdf outline.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\note}[1]{\par\noindent\textcolor{gray}{\small\textit{Plan: #1}}\par\medskip}
+\newcommand{\budget}[1]{\hfill\textcolor{gray}{\small[#1 pp.]}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Kernel-Checked Zeros of the Leech Zeta Function in Lean~4\\
+  \large(working title; outline only, not submission text)}
+\author{Anonymous (lightweight double-blind)}
+\date{Outline of 17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\note{Human-written abstract, about 150 words. Must state: what is formalised (zeros of the Leech theta Dirichlet
+series in its half-plane of absolute convergence); how (exact rational complex balls decided by the kernel with
+\lean{decide +kernel}, no \lean{native\_decide}); the numerics-free infinitude step (Bohr almost periodicity); that the
+mathematics is known (Nakamura--Pa\'nkowski 2016); and that the proofs were written by AI agents and checked as
+described in Section~6.}
+\end{abstract}
+
+\section{Introduction}\budget{2}
+\note{The object $Z(s)=\sum_{n\ge 1} a(n)n^{-s}$ with $a(n)$ the number of Leech vectors of norm $2n$. It converges
+absolutely for $\Re s>12$ and has no Euler product, so it can vanish there. Known: infinitely many zeros there
+(Nakamura--Pa\'nkowski 2016, Cor.~1.6); uncertified numerics (Proskurin 2012, second-hand). What the paper adds:
+a formal, kernel-only certification route and reusable lemmas.}
+\note{Contribution list C1--C12 of PLAN.md~\S3, shortened to 4--5 bullets, each with a file and theorem name.
+No ``first''. No ``Rouch\'e''.}
+
+\section{The Series and Its Identities}\budget{2}
+\note{Definition \lean{leechCoeff} via $\sigma_{11}$ and $\sigma_5$; \lean{leechCoeff\_eq\_sigma\_sub\_tau}
+($691\,a(n)=65520(\sigma_{11}(n)-\tau(n))$, with $\tau$ from Mathlib's $\Delta$); \lean{leech\_LSeries\_eq\_zeta\_sub\_tau};
+the explicit bound \lean{norm\_tau\_le}.}
+\note{Design point to discuss: why a divisor-sum definition and not the lattice; the M5 bridge
+\lean{leechCoeff\_eq\_representationNumber} and its TauCeti trust item, and its relation to Math Inc's Dim24, which
+already proves $\theta=E_4^3-720\Delta$ inside one proof (claim distinctness only for the Dirichlet-series bridge).}
+
+\section{Kernel-Only Complex Ball Arithmetic}\budget{2.5}
+\note{\lean{LeechEncl.lean}: the \lean{Ball} type (integer centre, radius, scale $2^{-p}$), soundness lemmas
+\lean{Mem.add}, \lean{Mem.mul}, \lean{mem\_expBall}, \lean{mem\_logBall}, \lean{mem\_cpowOfLog}; how evaluation runs
+in the kernel with \lean{decide +kernel}. Explicit Euler--Maclaurin for $\zeta$ (\lean{norm\_riemannZeta\_sub\_emMain\_le})
+to evaluate $\zeta(s)\zeta(s-11)$.}
+\note{Comparison: LeanCert also has a kernel-only mode (\lean{decide +kernel}); our difference is narrower (complex balls
+for zeros of a Dirichlet series). Mention CoqInterval line of work and Br\'ehard--Mahboubi--Pous. One table of
+per-module build times.}
+
+\section{From Certificates to Zeros}\budget{2.5}
+\note{Zero criteria without Rouch\'e: \lean{exists\_zero\_of\_norm\_lt\_on\_sphere},
+\lean{exists\_unique\_zero\_of\_deriv\_approx} (\lean{LeechZeroExist.lean}). The certificate record
+\lean{ZeroGen.ZeroCert} and the generic theorem \lean{ZeroGen.zero\_of\_cert}. Results: one zero
+(\lean{leech\_LSeries\_has\_zero\_beyond\_abscissa}); 51 zeros in disjoint discs (\lean{leech\_LSeries\_zeros\_M3p});
+one with $\Re s>12.6864$ (\lean{leech\_LSeries\_zero\_F6}); zero-free for $\Re s\ge 13.412$
+(\lean{leech\_LSeries\_ne\_zero\_of\_3353\_div\_250\_le\_re}).}
+\note{State the limits: the list is not proved complete; no zero counting.}
+
+\section{Infinitely Many Zeros without Numerics}\budget{2}
+\note{\lean{LeechM4.lean}: simultaneous recurrence on the torus \lean{exists\_pow\_near\_one} (now a light corollary of
+Mathlib master's simultaneous Dirichlet theorem, not in our pinned Mathlib); \lean{LSeries\_almost\_period};
+\lean{LSeries\_zeros\_unbounded}; the Leech instance \lean{leech\_LSeries\_zeros\_infinite}. Note that the instance
+starts from the certified zero of Section~4.}
+
+\section{Methodology, Trust Base and AI Use}\budget{2}
+\note{Mandatory AI disclosure (counts toward the page limit): models, roles (producer, verifier), what humans did
+(statement decisions, tier verdicts, reading of ground definitions), what failed, costs. Producer $\ne$ verifier,
+fresh-clone rebuilds, mutants that must fail, \lean{leanchecker} replay (not an external verifier), axiom audit.
+Trust base: kernel (with its GMP arithmetic), three standard axioms, pinned Mathlib, the statements; TauCeti for M5 only.}
+
+\section{Reproduction and Cost}\budget{1}
+\note{One command, \lean{repro/lean.sh} (and \lean{m3p} for the 51 zeros). Measured wall time and peak memory on a
+fresh unpack of the anonymised artifact (to be measured; not yet available). Toolchain pins.}
+
+\section{Related Work}\budget{1.5}
+\note{Lean/Mathlib (Loeffler--Stoll; Mathlib $L$-series and modular forms), Dim24, LeanCert, Colbrook; Isabelle
+(Rouch\'e and argument principle, Kronecker, Euler--MacLaurin, Modular Forms); Coq interval work. Close neighbours to be
+read first: Dekel, Murphy, Kim, Nyam-Osor. Only claims marked confirmed in the verified reviews.}
+
+\section{Conclusion and Upstreaming}\budget{0.5}
+\note{Which lemmas are candidates for Mathlib (zero criteria, almost period, Euler--Maclaurin, explicit $\tau$ bound)
+and what is Leech-specific.}
+
+\end{document}
