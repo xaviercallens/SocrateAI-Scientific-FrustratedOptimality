@@ -7,7 +7,7 @@ MEM = from memory, NOT verified (flagged, never used as evidence).
 Raw search logs: raw/PHYS_*.log (+ raw/json/), produced with tools/search.py (zbMATH Open API, arXiv export API,
 generic User-Agent, only scientific terms and published authors' names sent) and raw/PHYS_alphaxiv.log (alphaXiv MCP).
 
-(status: complete 2026-12-15)
+(status: complete 2026-12-15; Q4 added 2026-12-17, same reading codes and raw/ convention, searches tagged `Q4_*`)
 
 ## 0. Headline findings so far (updated as the review proceeds)
 
@@ -199,6 +199,98 @@ I9. SDP / bootstrap and Cohn-Elkies style lower bound for P3 [Bertucci-Bonifacio
   as an SDP. Why it helps: gives a non-perturbative lower bound that does not see the Hessian at all. Caveat: these bounds are
   sharp only in d = 2, 4, 8, 24; in d = 3 they are not expected to be sharp (B-B upper bound 1.3381 vs 4/3). Cheap test: LP with
   a handful of Gaussian test functions for a two-scale version, see how far below 6.845e-4 it lands.
+
+## Q4. Diamond lattice, rock-salt (charged) structures, soft-matter diamond-forming potentials
+
+Started 2026-12-17, requested by Xav ("diamant, sel et matière molle"). Scope: (i) is there a rigorous ground-state
+optimality proof for the diamond lattice/network, analogous to the FCC/BCC proofs in H-2; (ii) is there one for the
+rock-salt (two-charge alternating cubic) structure, which F18 PREREG explicitly puts out of scope for 3D; (iii) what
+does the soft-matter literature say about potentials that favour a diamond or rock-salt ground state, as a possible
+bridge between F18's charged periodic sets (1D/2D, out-of-scope 3D) and the m.c.c./BCT programme (P1-P3). Searches:
+`raw/Q4_zb.log`, `raw/Q4_ax.log` (zbMATH Open API + arXiv export API, `tools/search.py`); full texts via alphaXiv MCP.
+
+### (a) Rock-salt / charged lattices: PROVEN (Born's conjecture)
+- Bétermin-Knüpfer, "On Born's conjecture about optimal distribution of charges for an infinite ionic crystal",
+  arXiv:1704.02887 [READ: abstract, intro, Thm/Cor statements] — **proves Born's 1921 conjecture**: among periodic
+  ±1 charge distributions on a FIXED d-dimensional orthorhombic (in particular cubic) lattice, the rock-salt
+  alternation is the energy minimiser, for a class of completely monotone interaction potentials that includes
+  Coulomb for d ≥ 3; also proves optimality of a two-component honeycomb charge distribution on the 2D triangular
+  lattice. Method: reduces the charge-optimisation problem to a minimisation of a *translated* lattice theta
+  function (direct structural analogue of the theta-function tools already used in the F9/F10 m.c.c. programme
+  and in F18's Dirichlet-series/Euler-product machinery).
+- Bétermin-Faulhuber-Knüpfer, "On the optimality of the rock-salt structure among lattices with charge
+  distributions", arXiv:2004.04553 [READ: abstract, intro, theorem statements (2.1-2.7), Conjecture 2.7] — extends
+  (a) to let the LATTICE SHAPE also vary (not just the charge pattern on a fixed lattice): proves the d-dimensional
+  rock-salt structure (cubic lattice, alternating ±1 charges) is always a *critical point* among periodic
+  charge/lattice structures of fixed density, for a large class of potentials (Thm 2.1); proves high-density
+  minimality and low-density non-optimality for inverse-power-law and Gaussian potentials among orthorhombic
+  lattices (Thms 2.2-2.6); states as **Conjecture 2.7** (open) that rock-salt is the GLOBAL minimiser among *all*
+  lattices and periodic charges (not just orthorhombic), supported numerically in d = 2, 3, 8; in d = 2 they find a
+  phase transition "triangular → rhombic → square → rectangular" in the minimiser's shape as density decreases —
+  structurally the direct 2-charge analogue of the Bain/cuboidal path (FCC-mcc-BCC) already in H-1/H-3/I3.
+- These two papers jointly answer the "salt" half of the request: optimality of rock-salt on a fixed lattice is a
+  THEOREM (Born's conjecture, proved 2018); optimality of rock-salt over ALL lattices is a stated open CONJECTURE
+  (2020), not yet proved even at a single density, and apparently never numerically contradicted.
+
+### (b) Diamond lattice: NOT a proven ground state of any natural pair potential
+- No analogue of Born's theorem was found for the diamond lattice. Targeted queries (`Q4_zb`, `Q4_ax`:
+  "diamond lattice ground state", "diamond cubic periodic minimize", zbMATH "diamond lattice optimality") return
+  no rigorous optimality proof for the diamond network under a radially symmetric pair potential; the only proved
+  3D non-FCC/BCC lattice ground state found anywhere in this review (H-2, Luo-Wei LJ, arXiv:2611.19696) is BCT, not
+  diamond.
+- Jain-Errington-Truskett, arXiv:1309.1132 [READ in full] (companion: Jain-Errington-Truskett, Soft Matter 9, 3866
+  (2013), not on arXiv, ABS only via citation) — **soft matter**, not a proof: an *inverse-designed* isotropic,
+  convex, short-range repulsive pair potential φ_dia, obtained by numerical optimisation (not derived from a
+  physical model), has diamond as its T = 0 ground state over "a wide range of densities" (claimed, not proved for
+  all densities — a finite candidate-lattice comparison at T=0, then free-energy MC at T>0). At finite T the
+  diamond phase survives as a stable region of the phase diagram alongside FCC, BCC, hexagonal, A7, A20, βSn. A
+  companion potential φ_sc favours simple cubic instead; the two potentials differ only "subtly" (shoulder height),
+  which the authors note is itself worth explaining. Marcotte-Stillinger-Torquato (cited as refs. 28-29, 35 in
+  1309.1132; NOT read, MEM-level only via citation) independently found a similar diamond-forming potential by a
+  different inverse-design method ⇒ the qualitative shape of "a diamond-favouring potential" is robust across
+  methods, but in every case the potential is FOUND BY SEARCH, not derived, and the optimality is checked against a
+  finite candidate list, not proved.
+- Grason-Thomas, "How does your gyroid grow?: A mesoatomic perspective on supramolecular, soft matter network
+  crystals", arXiv:2212.00938 [ABS/listing only] and related triply-periodic-minimal-surface hits (Hao Chen
+  2608.02120, 1610.07926; Duque et al. 2309.04632) [ABS/listing]: diamond (and gyroid) networks appear throughout
+  self-assembling soft matter (block copolymers, DNA/protein assemblies) as triply-periodic *minimal-surface*
+  network phases, a different (continuum, surface-energy) optimality criterion from the discrete pair-potential
+  lattice-energy criterion used everywhere else in this review (F9/F10/F18); not cross-checked against the
+  discrete criterion and NOT used as evidence for anything here.
+
+### (c) Verdict Q4
+- **Rock-salt / salt**: fixed-lattice optimality is a theorem (Bétermin-Knüpfer 2018, Born's conjecture); all-lattice
+  optimality is an explicit, numerically-supported open conjecture (Bétermin-Faulhuber-Knüpfer 2020, Conjecture
+  2.7), not contradicted by anything found here. This is the strongest, most citable prior-art result among the
+  three topics, and it directly abuts F18's own stated scope boundary (F18 PREREG §0: "3D (diamond, hcp…) … out of
+  scope, each needs its own preregistration" — rock-salt in 3D is the charged/2-colour case of exactly that
+  boundary, 1D/2D versions of which F18 E1-E4 already test).
+- **Diamond**: NOT FOUND as a proven ground state of any completely-monotone or other "natural" (non-inverse-
+  designed) pair potential, in 3D or otherwise; it appears only as (i) a numerically inverse-designed soft-matter
+  target (Jain-Errington-Truskett and others; empirical, finite-candidate-list optimality, not a proof) and (ii) a
+  continuum minimal-surface network phase (different optimality notion, not reconciled with the lattice-energy
+  one). No contradiction of anything in the repository was found; this is a genuine gap, not a new result.
+- **Soft matter** (as a general topic, beyond Q2's GCM/cluster-crystal coverage): the diamond/simple-cubic inverse-
+  design literature (b) is the main new thread; it does not touch P1-P3 (BCT/mcc) directly, but it is a second,
+  independent illustration — alongside the Bain-path soft matter already in Q2 — that THREE-dimensional,
+  low-symmetry (non-FCC/BCC/cubic) lattice and network ground states do occur for engineered isotropic potentials,
+  reinforcing that an mcc/BCT ground state for a *natural* (not inverse-designed) potential, as in F9/F10, would
+  still be the first instance among potentials not specifically built to produce it.
+- Nothing here changes any tier in this repository; Q4 is Tier X (own synthesis of READ/ABS sources), same honesty
+  rules as Q1-Q3 apply (see Honesty notes below).
+
+### (d) Possible next steps (not started; no PREREG written, no compute run)
+- A genuine extension would be: F18-style, exact/finite tests of Conjecture 2.7 (rock-salt among ALL 3D lattices,
+  not just orthorhombic) restricted to a finite, preregistered family (e.g. the Bravais lattices already enumerated
+  for F9/F10, or a rational/CM-potential slice), independent of Bétermin-Faulhuber-Knüpfer's own numerics — this
+  reuses F18's Euler-product/charge-function machinery (E1-E4) directly, just in 3D and with charges instead of a
+  0/1 indicator.
+- Diamond has no analogous theorem to try to reproduce; any F-series work here would be exploratory (does OUR
+  m.c.c./BCT energy T_a, or F18's Euler-product energy, ever prefer a diamond-type periodic set for some parameter
+  range?), not a verification of a known result, and would need its own hypotheses and success criteria before any
+  run, per the project's preregistration rule.
+- Per Xav's instruction this session: write up this literature section tonight; a PREREG for either extension is
+  separate work, to be drafted next and shown to Xav before any computation (no tier claimed, nothing run).
 
 ## Ranked top 3 (for P1 first, then P2/P3)
 

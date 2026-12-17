@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/HexBSBbvjCYNpb+f2F41wWqOQBE</id>
+  <title>arXiv Query: search_query=abs:"rock-salt" AND abs:lattice AND abs:optimal&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-17T22:50:02Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22rock-salt%22+AND+(abs:lattice+AND+abs:optimal)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2004.04553v2</id>
+    <title>On the optimality of the rock-salt structure among lattices with charge distributions</title>
+    <updated>2020-11-25T12:55:17Z</updated>
+    <link href="https://arxiv.org/abs/2004.04553v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2004.04553v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The goal of this work is to investigate the optimality of the $d$-dimensional rock-salt structure, i.e., the cubic lattice $V^{1/d}\mathbb{Z}^d$ of volume $V$ with an alternation of charges $\pm 1$ at lattice points, among periodic distribution of charges and lattice structures. We assume that the charges are interacting through two types of radially symmetric interaction potentials, according to their signs. We first restrict our study to the class of orthorhombic lattices. We prove that, for our energy model, the $d$-dimensional rock-salt structure is always a critical point among periodic structures of fixed density. This holds for a large class of potentials. We then investigate the minimization problem among orthorhombic lattices with an alternation of charges for inverse power laws and Gaussian interaction potentials. High density minimality results and low-density non-optimality results are derived for both types of potentials. Numerically, we investigate several particular cases in dimensions $2$, $3$ and $8$. The numerics support the conjecture that the rock-salt structure is the global optimum among all lattices and periodic charges, satisfying some natural constraints. For $d=2$, we observe a phase transition of the type 'triangular-rhombic-square-rectangular' for the minimizer's shape as the density decreases.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-04-09T14:24:48Z</published>
+    <arxiv:comment>29 pages, 17 Figures. To appear in Mathematical Models and Methods in Applied Sciences</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Laurent Bétermin</name>
+      <arxiv:affiliation>University of Vienna</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Markus Faulhuber</name>
+      <arxiv:affiliation>University of Vienna, RWTH Aachen University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hans Knüpfer</name>
+      <arxiv:affiliation>University of Heidelberg</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.09684v1</id>
+    <title>Tailoring defects and nanocrystal transformation for optimal heating power in bimagnetic $Co_yFe_{1-y}O@Co_xFe_{3-x}O_4$ particles</title>
+    <updated>2023-06-16T08:27:56Z</updated>
+    <link href="https://arxiv.org/abs/2306.09684v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.09684v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The effects of cobalt incorporation in spherical heterostructured iron oxide nanocrystals (NCs) of sub-critical size have been explored by colloidal chemistry methods. Synchrotron X-ray total scattering methods suggest that cobalt (Co) substitution in rock salt iron oxide NCs tends to remedy its vacant iron sites, offering a higher degree of resistance to oxidative conversion. Self-passivation still creates a spinel-like shell, but with higher volume fraction of the rock salt Co-containing phase in the core. The higher divalent metal stoichiometry in the rock salt phase, with increasing Co content, results in a population of unoccupied tetrahedral metal sites in the spinel part, likely through oxidative shell creation, involving an ordered defect-clustering mechanism, directly correlated to the core stabilization. To shed light on the effects of Co-substitution and atomic-scale defects (vacant sites), Monte Carlo simulations suggest that designed NCs, with desirable, enhanced magnetic properties (cf. exchange bias and coercivity), are developed with magnetocrystalline anisotropy raised at relatively low content of Co ions in the lattice. Growth of optimally performing candidates combines also a strongly exchange-coupled system, secured through a high volumetric ratio rock salt phase, interfaced by a not so defective spinel shell. In view of these requirements, Specific Absorption Rate (SAR) calculations demonstrate that the sufficiently protected from oxidation rock salt core and preserved over time heterostructure, play a key role in magnetically-mediated heating efficacies, for potential use of such NCs in magnetic hyperthermia applications.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-16T08:27:56Z</published>
+    <arxiv:comment>Main text of 23 pages, 12 Figures. Supplementary Information of 17 pages, 9 Figures, 4 Tables</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Nanoscale 14 (2022) 382-401</arxiv:journal_ref>
+    <author>
+      <name>George Antonaropoulos</name>
+    </author>
+    <author>
+      <name>Marianna Vasilakaki</name>
+    </author>
+    <author>
+      <name>Kalliopi N. Trohidou</name>
+    </author>
+    <author>
+      <name>Vincenzo Iannotti</name>
+    </author>
+    <author>
+      <name>Giovanni Ausanio</name>
+    </author>
+    <author>
+      <name>Milinda Abeykoon</name>
+    </author>
+    <author>
+      <name>Emil S. Bozin</name>
+    </author>
+    <author>
+      <name>Alexandros Lappas</name>
+    </author>
+    <arxiv:doi>10.1039/D1NR05172E</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/D1NR05172E" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1704.02887v2</id>
+    <title>On Born's conjecture about optimal distribution of charges for an infinite ionic crystal</title>
+    <updated>2018-04-18T07:17:46Z</updated>
+    <link href="https://arxiv.org/abs/1704.02887v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1704.02887v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem for the optimal charge distribution on the sites of a fixed Bravais lattice. In particular, we prove Born's conjecture about the optimality of the rock-salt alternate distribution of charges on a cubic lattice (and more generally on a d-dimensional orthorhombic lattice). Furthermore, we study this problem on the two-dimensional triangular lattice and we prove the optimality of a two-component honeycomb distribution of charges. The results holds for a class of completely monotone interaction potentials which includes Coulomb type interactions. In a more general setting, we derive a connection between the optimal charge problem and a minimization problem for the translated lattice theta function.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-04-10T14:49:24Z</published>
+    <arxiv:comment>32 pages. 3 Figures. To appear in Journal of Nonlinear Science. DOI :10.1007/s00332-018-9460-3</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Laurent Bétermin</name>
+      <arxiv:affiliation>University of Copenhagen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hans Knüpfer</name>
+    </author>
+    <arxiv:doi>10.1007/s00332-018-9460-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00332-018-9460-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/9810383v1</id>
+    <title>Interplay of Chemical Bonding and Magnetism in Fe_4N, Fe_3N, Fe_2N</title>
+    <updated>1998-10-28T15:48:34Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/9810383v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/9810383v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Using spin density functional theory we have carried out a comparative study of chemical bonding and magnetism in Fe_4N, Fe_3N and Fe_2N. All of these compounds form close packed Fe lattices, while N occupies octahedral interstitial positions. High spin fcc Fe and hypothetical FeN with rock salt structure have been included in our study as reference systems. We find strong, covalent Fe-N bonds as a result of a substantial σ-type p-d hybridisation, with some charge transfer to N. Those Fe d orbitals which contribute to the p-d bonds, do no longer participate in the exchange splitting of the Fe d bands. Because of the large exchange fields, the majority spin d bands are always fully occupied, while the minority spin d bands are close to half-filling, thus optimizing the Fe d-d covalent bonding. As a consequence, in good approximation the individual Fe moments decrease in steps of 0.5 μ_B from fcc iron (2.7 μ_B) via Fe_4N (2.7 and 1.97 mu_B}), \chem{Fe_3N} (1.99 μ_B) to ζ- Fe_2N (1.43 μ_B).</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1998-10-28T15:48:34Z</published>
+    <arxiv:comment>16 pages, 15 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>M. Sifkovits</name>
+    </author>
+    <author>
+      <name>H. Smolinski</name>
+    </author>
+    <author>
+      <name>S. Hellwig</name>
+    </author>
+    <author>
+      <name>W. Weber</name>
+    </author>
+    <arxiv:doi>10.1016/S0304-8853(99)00296-6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/S0304-8853(99)00296-6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.00362v2</id>
+    <title>Cooperative Ion Conduction Enabled by Site Percolation in Random Substitutional Crystals</title>
+    <updated>2025-11-05T02:45:39Z</updated>
+    <link href="https://arxiv.org/abs/2505.00362v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.00362v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Efficient and safe energy storage technologies are essential for realizing a sustainable and electrified society. Among the key challenges, the design of superionic conductors for all-solid-state batteries often faces a fundamental trade-off between stability and ionic conductivity. Random substitutional crystals, where atomic species are randomly distributed throughout a crystal lattice, present a promising route to overcome this trade-off. Although the importance of cooperative motion in ion conduction has been pointed out, there is a lack of understanding of the relationship between mesoscale structural organization and macroscopic conductivity, limiting the rational design of optimal compositions. Here, we systematically investigate the ionic conductivity of rock salt random substitutional ionic crystals Li$_x$Pb$_{1-2x}$Bi$_x$Te as a function of Li concentration $x$ using molecular dynamics simulations. We find that ionic conductivity increases sharply once the $x$ exceeds a critical threshold, without disrupting the underlying crystal structure. Strikingly, this threshold aligns with the site-percolation threshold predicted by percolation theory. Our findings establish ion percolation as a universal design principle that reconciles the trade-off between conductivity and stability, offering a simple and broadly applicable strategy for the development of robust, high-performance solid electrolytes.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-01T07:22:14Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Phys. Rev. Materials 9, 115401 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Rikuya Ishikawa</name>
+    </author>
+    <author>
+      <name>Kyohei Takae</name>
+    </author>
+    <author>
+      <name>Rei Kurita</name>
+    </author>
+    <arxiv:doi>10.1103/9dxs-35z7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/9dxs-35z7" title="doi"/>
+  </entry>
+</feed>
