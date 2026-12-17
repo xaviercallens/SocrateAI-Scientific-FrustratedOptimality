@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{exercice}[theorem]{Exercice}
+\newtheorem{admis}[theorem]{Fait admis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+
+\title{\textbf{Les zéros de la série de Leech, à la main}\\[0.3em]
+\large Une démonstration simple des idées clés, à refaire sur un cahier}
+\author{SocrateAI Lab --- document pédagogique, préparé avec Claude (Anthropic)}
+\date{17 décembre 2026 --- non relu par des pairs}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ce document reprend, avec un crayon et une calculatrice, les idées qui sont derrière les preuves Lean du dépôt :
+compter les vecteurs les plus courts du réseau de Leech, retrouver le même nombre par une formule
+arithmétique, montrer que la série de Leech converge pour $\operatorname{Re} s>12$ et ne s'annule pas pour
+$\operatorname{Re} s\ge 14$, comprendre pourquoi elle a quand même des zéros, et voir comment on
+\emph{certifie} un zéro. Chaque étape est soit un calcul que l'on peut refaire, soit un fait classique
+\emph{admis}, signalé comme tel. Aucun résultat nouveau n'est annoncé ici : les énoncés précis et leurs
+preuves vérifiées sont dans les fichiers Lean cités.
+\end{abstract}
+
+\section*{Mode d'emploi}
+
+\begin{itemize}[leftmargin=*]
+\item Les encadrés \textbf{Exercice} se font sur le cahier. Les réponses sont dans le texte ou en annexe.
+\item Les encadrés \textbf{Fait admis} sont des théorèmes classiques \tier{L} : on ne les redémontre pas, on les cite.
+\item Le reste se vérifie à la main \tier{C}, avec une calculatrice pour les puissances.
+\item À la fin, un tableau relie chaque section au fichier Lean qui contient la preuve complète \tier{A}.
+\end{itemize}
+
+\section{Le réseau de Leech et ses vecteurs les plus courts}
+
+\subsection{Les règles}
+
+\begin{admis}[Code de Golay étendu ; Conway--Sloane, chap.~3 et 4]
+Il existe un ensemble $\mathcal{C}$ de $2^{12}=4096$ parties de $\{1,\dots,24\}$ (les « mots du code ») tel que :
+\begin{itemize}
+\item la taille d'un mot est toujours $0$, $8$, $12$, $16$ ou $24$ ;
+\item il y a $759$ mots de taille $8$, appelés \emph{octades} ;
+\item toute partie de $5$ éléments est contenue dans exactement une octade.
+\end{itemize}
+\end{admis}
+
+\begin{exercice}
+Vérifier que les deux derniers points sont cohérents : chaque octade contient $\binom85$ parties de taille 5, et
+il y a $\binom{24}{5}$ parties de taille 5 en tout. Montrer que $\binom{24}{5}/\binom{8}{5}=42504/56=759$.
+\end{exercice}
+
+\begin{admis}[Réseau de Leech, coordonnées de Conway ; Conway--Sloane, chap.~4, §11]
+On écrit les vecteurs sous la forme $x=\frac{1}{\sqrt8}(y_1,\dots,y_{24})$ avec des entiers $y_i$, de sorte que
+$\abs{x}^2=\frac18\sum y_i^2$. Le vecteur $x$ est dans le réseau de Leech $\Lambda_{24}$ si et seulement si :
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{type pair} : tous les $y_i$ sont pairs, $\sum y_i\equiv 0 \pmod 8$, et les positions où
+$y_i\equiv 2\pmod 4$ forment un mot du code ;
+\item \textbf{ou type impair} : tous les $y_i$ sont impairs, $\sum y_i\equiv 4\pmod 8$, et les positions où
+$y_i\equiv 1\pmod 4$ forment un mot du code.
+\end{enumerate}
+\end{admis}
+
+On note $a(n)$ le nombre de vecteurs $x\in\Lambda_{24}$ avec $\abs{x}^2=2n$, c'est-à-dire $\sum y_i^2=16n$.
+
+\subsection{Il n'y a pas de vecteur de norme 2 : $a(1)=0$}
+
+On cherche $\sum y_i^2=16$.
+\begin{itemize}
+\item Type impair : les 24 coordonnées sont impaires, donc $\sum y_i^2\ge 24>16$. Impossible.
+\item Type pair, une coordonnée $\pm4$ et les autres nulles : la somme vaut $\pm4\not\equiv0\pmod 8$. Impossible.
+\item Type pair, quatre coordonnées $\pm2$ : les positions $\equiv2\pmod4$ forment une partie de taille 4, qui
+n'est pas une taille de mot. Impossible.
+\end{itemize}
+Il n'y a pas d'autre façon d'écrire 16 comme somme de carrés pairs. Donc $a(1)=0$.
+
+\subsection{Les vecteurs les plus courts : $a(2)=196560$}
+
+On cherche $\sum y_i^2=32$. Trois formes sont possibles, et seulement trois (exercice : le vérifier).
+
+\begin{enumerate}
+\item $(\pm4,\pm4,0,\dots,0)$ : aucune position $\equiv2\pmod 4$ (le mot vide est un mot du code) et la
+somme vaut $8$, $0$ ou $-8$. Les quatre choix de signes sont permis :
+$\;4\times\binom{24}{2}=4\times276=\mathbf{1\,104}$.
+\item $(\pm2)^8$ sur 8 positions, zéros ailleurs : les 8 positions doivent former une octade, soit 759 choix. Avec
+$k$ signes moins, la somme vaut $2(8-2k)=16-4k$, qui est divisible par 8 seulement si $k$ est pair. Cela
+donne $2^7=128$ choix de signes : $\;759\times128=\mathbf{97\,152}$.
+\item $(\mp3,\pm1,\dots,\pm1)$ : une coordonnée vaut $\pm3$ et les 23 autres $\pm1$. On choisit la position du $3$
+(24 choix) et le mot $C$ des positions $\equiv 1\pmod 4$ (4096 choix). Tout le reste est alors imposé :
+$+1$ ou $-3$ sur $C$, $-1$ ou $+3$ hors de $C$. La règle de la somme est automatique, puisque
+$\sum y_i = 2\abs{C}-24\mp4\equiv4\pmod 8$. Cela donne $\;24\times4096=\mathbf{98\,304}$.
+\end{enumerate}
+
+\[
+a(2)=1\,104+97\,152+98\,304=\boxed{196\,560}.
+\]
+
+\section{Le même nombre par une formule}
+
+\subsection{Deux suites de nombres}
+
+\begin{itemize}
+\item $\sigma_{11}(n)=\sum_{d\mid n}d^{11}$, la somme des puissances onzièmes des diviseurs.
+\item $\tau(n)$, la fonction de Ramanujan : ce sont les coefficients du produit
+\[
+\Delta(q)=q\prod_{k\ge1}(1-q^k)^{24}=\sum_{n\ge1}\tau(n)\,q^n .
+\]
+\end{itemize}
+
+\begin{exercice}[Calculer $\tau$ à la main]
+Développer jusqu'à $q^2$ :
+$(1-q)^{24}=1-24q+276q^2-\cdots$ et $(1-q^2)^{24}=1-24q^2+\cdots$. Les autres facteurs ne
+changent rien avant $q^3$. Le produit vaut $1-24q+(276-24)q^2+\cdots$, donc
+\[
+\tau(1)=1,\qquad \tau(2)=-24,\qquad \tau(3)=252 .
+\]
+Pour aller plus loin : le coefficient de $q^3$ est $-\binom{24}{3}+24\cdot24-24=-2024+576-24=-1472$, donc $\tau(4)=-1472$.
+\end{exercice}
+
+\begin{admis}[Formule de la série thêta de Leech ; Conway--Sloane, chap.~2 et 4]
+Pour tout $n\ge1$ :
+\[
+a(n)=\frac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr).
+\]
+\end{admis}
+
+\subsection{Vérification à la main}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $\sigma_{11}(n)$ & $\tau(n)$ & $\sigma_{11}(n)-\tau(n)$ & $a(n)$\\
+\midrule
+1 & 1 & 1 & $0$ & $0$\\
+2 & 2\,049 & $-24$ & $2\,073=3\times691$ & $65520\times3=196\,560$\\
+3 & 177\,148 & 252 & $176\,896=256\times691$ & $65520\times256=16\,773\,120$\\
+4 & 4\,196\,353 & $-1472$ & $4\,197\,825=6075\times691$ & $398\,034\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La division par 691 tombe juste, ce qui est déjà un petit miracle. Pour $n=1$ et $n=2$, on retrouve
+\emph{exactement} les comptages géométriques de la section 1. Les deux chemins sont indépendants : l'un compte
+des vecteurs, l'autre développe un produit. C'est le contenu du jalon M5, que Lean démontre pour tout $n$.
+
+\section{La série de Leech et sa zone de convergence}
+
+On pose, pour un nombre complexe $s=\sigma+it$ :
+\[
+Z(s)=\sum_{n\ge1}\frac{a(n)}{n^{s}}=\frac{196560}{2^s}+\frac{16773120}{3^s}+\frac{398034000}{4^s}+\cdots
+\]
+C'est la zêta d'Epstein du réseau de Leech : $Z(s)=\sum_{x\ne0}(\abs{x}^2/2)^{-s}$.
+
+\begin{itemize}
+\item \textbf{Module d'une puissance complexe.} $n^{-s}=n^{-\sigma}e^{-it\ln n}$, donc
+$\abs{n^{-s}}=n^{-\sigma}$. Seule la partie réelle $\sigma$ compte pour la taille.
+\item \textbf{Taille des coefficients.} D'une part
+$\sigma_{11}(n)=n^{11}\sum_{d\mid n}d^{-11}\le n^{11}\bigl(1+2^{-11}+\int_2^\infty x^{-11}dx\bigr)\le1{,}0006\,n^{11}$.
+D'autre part, la borne de Deligne (admise) donne $\abs{\tau(n)}\le d(n)\,n^{11/2}$, où $d(n)$ est le nombre de diviseurs. En groupant chaque diviseur $d$ avec $n/d$, on a $d^{11}+(n/d)^{11}\ge2n^{11/2}$, donc $d(n)\,n^{11/2}\le\sigma_{11}(n)$ et $\abs{\tau(n)}\le\sigma_{11}(n)$. On obtient
+\[
+0\le a(n)\le\frac{65520}{691}\cdot2\cdot1{,}0006\,n^{11}\le 190\,n^{11}.
+\]
+\item \textbf{Convergence.} $\sum a(n)n^{-\sigma}\le190\sum n^{11-\sigma}$, qui converge dès que
+$11-\sigma<-1$, c'est-à-dire $\sigma>12$.
+\end{itemize}
+
+Comme $a(n)$ est de l'ordre de $95\,n^{11}$, la série diverge pour $\sigma\le12$ : la droite
+$\operatorname{Re}s=12$ est le bord. Tout ce qui suit se passe à droite de ce bord, là où la série converge
+\emph{absolument}.
+
+\begin{remark}
+Lean utilise une borne plus faible mais élémentaire, $\abs{a(n)}\le259\,n^{11}$ (jalon M1). Elle évite Deligne :
+on n'a besoin d'aucun théorème profond pour la convergence.
+\end{remark}
+
+\section{Pas de zéro trop à droite}
+
+\begin{proposition}
+Si $\operatorname{Re}s\ge14$, alors $Z(s)\ne0$.
+\end{proposition}
+
+\begin{proof}[Démonstration à la main]
+Multiplions par $2^s$ :
+\[
+2^sZ(s)=196560+\sum_{n\ge3}a(n)\Bigl(\frac2n\Bigr)^{s}.
+\]
+Pour $n\ge3$, on a $\abs{(2/n)^s}=(2/n)^\sigma\le(2/n)^{14}$, car $2/n<1$ et $\sigma\ge14$. Le premier
+terme ne bouge pas, et tous les autres sont au plus égaux à leur valeur en $\sigma=14$. Donc
+\[
+\abs{2^sZ(s)}\ \ge\ 196560-\sum_{n=3}^{10}a(n)\Bigl(\frac2n\Bigr)^{14}-\sum_{n\ge11}190\,n^{11}\Bigl(\frac2n\Bigr)^{14}.
+\]
+\begin{center}
+\begin{tabular}{@{}r*{8}{r}@{}}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$a(n)(2/n)^{14}$ & 57\,456 & 24\,294 & 12\,427 & 7\,196 & 4\,529 & 3\,036 & 2\,131 & 1\,554\\
+\bottomrule
+\end{tabular}
+\end{center}
+La somme de la ligne vaut environ $112\,623$. La queue vaut
+$190\cdot2^{14}\sum_{n\ge11}n^{-3}\le190\cdot16384\int_{10}^\infty x^{-3}dx=190\cdot16384/200\approx15\,565$. Donc
+\[
+\abs{2^sZ(s)}\ \ge\ 196560-112623-15565\ =\ 68\,372\ >\ 0 .
+\]
+\end{proof}
+
+\begin{exercice}
+Recalculer deux cases du tableau, par exemple $n=3$ :
+$16773120\times(2/3)^{14}=16773120\times16384/4782969\approx57\,456$. Les valeurs $a(5)$ à $a(10)$
+sont en annexe.
+\end{exercice}
+
+\begin{remark}
+C'est l'idée du \emph{premier terme dominant}. Avec plus de termes et des bornes plus fines, l'ordinateur pousse
+la frontière jusqu'à $\operatorname{Re}s\ge13{,}412$ : c'est le jalon M2d, vérifié par Lean.
+\end{remark}
+
+\section{Pourquoi il y a quand même des zéros}
+
+\begin{admis}[Produits eulériens]
+Une série de Dirichlet dont les coefficients sont multiplicatifs s'écrit comme un produit sur les nombres
+premiers. Dans sa zone de convergence absolue, elle ne s'annule pas, parce qu'un produit convergent de
+facteurs non nuls n'est pas nul. C'est le cas de $\zeta(s)\zeta(s-11)$ et de $L(\Delta,s)=\sum\tau(n)n^{-s}$.
+\end{admis}
+
+La formule de la section 2 donne
+\[
+Z(s)=\frac{65520}{691}\Bigl(\zeta(s)\zeta(s-11)-L(\Delta,s)\Bigr).
+\]
+$Z$ est une \emph{différence} de deux produits eulériens. Chacun est non nul, mais leur différence peut
+s'annuler. Pour $E_8$ ou pour le réseau hexagonal $A_2$, la série est elle-même un produit eulérien : elle n'a pas de
+zéro dans sa zone de convergence absolue. Leech est différent, et c'est ce contraste qui rend la question intéressante.
+
+\subsection{Un modèle jouet qui se calcule exactement}
+
+Gardons seulement les deux premiers termes :
+\[
+f(s)=\frac{196560}{2^s}+\frac{16773120}{3^s}.
+\]
+$f(s)=0$ équivaut à $(3/2)^s=-16773120/196560=-256/3$. On écrit $s=\sigma+it$ :
+\begin{itemize}
+\item module : $(3/2)^\sigma=256/3$, donc $\sigma=\ln(256/3)/\ln(3/2)\approx\mathbf{10{,}97}$ ;
+\item argument : $t\ln(3/2)=\pi\,(2k+1)$, donc $t\approx7{,}75,\ 23{,}25,\ 38{,}74,\dots$
+\end{itemize}
+
+\begin{exercice}
+Refaire ce calcul, puis vérifier qu'en $s=10{,}97+7{,}75\,i$ chacun des deux termes a un module d'environ 98, alors que leur somme a un module d'environ $0{,}15$.
+\end{exercice}
+
+\emph{Morale.} Deux termes qui se compensent donnent une rangée de zéros sur une droite verticale. Pour
+la vraie série, les termes suivants déplacent les zéros vers la droite et brisent leur régularité : les 51
+zéros certifiés jusqu'à la hauteur 1000 ont une partie réelle entre $12{,}00$ et $12{,}70$. Le modèle
+jouet n'est \emph{qu'une image}. Il ne prouve rien sur $Z$ : son zéro $10{,}97$ est hors de la zone de
+convergence de la vraie série.
+
+\section{Certifier un zéro : le critère de Rouché}
+
+\begin{admis}[Théorème de Rouché]
+Soient $f$ et $g$ holomorphes sur un disque fermé. Si $\abs{f-g}<\abs{g}$ en tout point du cercle qui le borde,
+alors $f$ et $g$ ont le même nombre de zéros dans le disque.
+\end{admis}
+
+\begin{proposition}[Critère pratique]
+Soit $c$ un point, $r>0$ et $K$ un majorant de $\abs{f''}$ sur le disque $\abs{z-c}\le r$. Si
+\[
+\abs{f(c)}+\frac{K r^2}{2}\ <\ \abs{f'(c)}\,r,
+\]
+alors $f$ a \textbf{exactement un} zéro dans le disque $\abs{z-c}<r$.
+\end{proposition}
+
+\begin{proof}
+On prend $g(z)=f'(c)(z-c)$, qui a un seul zéro (en $c$). La formule de Taylor donne
+$\abs{f(z)-f(c)-f'(c)(z-c)}\le K\abs{z-c}^2/2$. Sur le cercle, on a donc
+$\abs{f-g}\le\abs{f(c)}+Kr^2/2<\abs{f'(c)}r=\abs{g}$. On conclut par Rouché.
+\end{proof}
+
+\begin{exercice}[Le critère sur un exemple]
+$f(z)=z^2+1$, $c=0{,}01+i$, $r=0{,}02$. Calculer $f(c)=0{,}0001+0{,}02\,i$, donc
+$\abs{f(c)}\approx0{,}0200$. Ensuite $f'(c)=2c$, donc $\abs{f'(c)}\approx2{,}0001$, et $f''=2$, donc $K=2$.
+\[
+0{,}0200+\frac{2\times0{,}0004}{2}=0{,}0204\ <\ 2{,}0001\times0{,}02=0{,}0400 .
+\]
+Il y a donc exactement un zéro dans le disque. C'est $i$, qui est bien à la distance $0{,}01$ de $c$.
+\end{exercice}
+
+\textbf{Pour Leech}, c'est exactement le même critère, avec $f=Z$ et un centre proche d'un zéro, par exemple
+$c\approx12{,}38401+23{,}32996\,i$. La difficulté n'est pas l'idée mais les bornes :
+\begin{itemize}
+\item calculer $Z(c)$ et $Z'(c)$ avec une erreur garantie ;
+\item majorer le reste de la série et $\abs{Z''}$ sur tout le disque.
+\end{itemize}
+C'est un calcul de quelques centaines de termes en arithmétique d'intervalles : impossible à la main, mais
+facile à contrôler pour une machine. Lean refait chaque inégalité en fractions exactes. Cela donne :
+\begin{itemize}
+\item M3 : un zéro avec $12{,}384<\operatorname{Re}s<12{,}385$ et $23{,}3299<\operatorname{Im}s<23{,}3300$ ;
+\item M3$'$ : 51 disques disjoints, chacun contenant exactement un zéro, dont un avec
+$\operatorname{Re}s>12{,}6864$.
+\end{itemize}
+
+\section{Une infinité de zéros : l'idée de Bohr}
+
+Le facteur $n^{-it}=e^{-it\ln n}$ tourne quand $t$ augmente. Si l'on trouve un décalage $T$ tel que
+$T\ln p/(2\pi)$ soit presque entier pour les petits nombres premiers $p$, alors $n^{-iT}\approx1$ pour tous les
+petits $n$. On a alors $Z(s+iT)\approx Z(s)$, et un zéro près de $s$ se « recopie » près de $s+iT$.
+Rouché transforme ce « presque » en un vrai zéro.
+
+\begin{exercice}[La comma pythagoricienne]
+On sait que $2^{19}=524288$ et $3^{12}=531441$ sont proches : c'est la gamme de Pythagore. Donc
+$\ln3/\ln2\approx19/12$. On prend $T=2\pi\cdot12/\ln2\approx108{,}78$.
+\begin{itemize}
+\item $T\ln2/(2\pi)=12$, un entier exact, donc $2^{-iT}=1$.
+\item $T\ln3/(2\pi)=12\ln3/\ln2\approx19{,}0196$, donc $3^{-iT}$ ne tourne que d'environ $7^\circ$.
+\end{itemize}
+Avec deux nombres premiers, la musique suffit. Pour en contrôler beaucoup à la fois, on utilise le
+principe des tiroirs (Dirichlet) : parmi $Q^k+1$ multiples d'un pas, deux tombent dans la même case d'une
+grille de $Q^k$ cases, ce qui donne $k$ approximations simultanées à $1/Q$ près.
+\end{exercice}
+
+On obtient des zéros arbitrairement hauts près de $\operatorname{Re}s\approx12{,}38$, donc une infinité.
+L'existence d'une infinité de zéros dans $\operatorname{Re}s>12$ était déjà connue
+(Nakamura--Pańkowski 2016). Notre apport est la version entièrement vérifiée par Lean (jalon M4). Elle part du zéro certifié de M3 et
+n'ajoute aucun autre calcul numérique.
+
+\section{Ce que la machine a ajouté}
+
+\begin{center}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.18\textwidth}p{0.4\textwidth}@{}}
+\toprule
+Idée à la main & Jalon & Fichier Lean (dossier \texttt{lean/})\\
+\midrule
+$a(1)=0$, $a(2)$, $a(3)$ par la formule & M1 & \texttt{LeechCoeff.lean}\\
+formule $\sigma_{11}-\tau$ & M1b, M1c & \texttt{LeechTau.lean}, \texttt{LeechZeta.lean}\\
+$a(n)$ = nombre de vecteurs de Leech & M5 & \texttt{lean-m5/LeechM5/Bridge.lean}\\
+convergence, $\operatorname{Re}s>12$ & M1, M2e & \texttt{LeechCoeff.lean}, \texttt{LeechHecke.lean}\\
+pas de zéro à droite & M2b, M2d & \texttt{LeechM2b.lean}, \texttt{LeechM2d.lean} (13,412)\\
+certifier un zéro (Rouché) & R3, M3, M3$'$ & \texttt{LeechZeroExist.lean}, \texttt{LeechZero1.lean}, \texttt{LeechZeros51.lean}\\
+une infinité de zéros (Bohr) & M4 & \texttt{LeechM4.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Ce qui reste ouvert.} Personne ne sait encore :
+\begin{itemize}
+\item si la liste des 51 zéros sous la hauteur 1000 est complète ;
+\item démontrer en Lean une borne supérieure fine de $\sup\operatorname{Re}\rho$, au-delà de 13,412.
+\end{itemize}
+L'encadrement $\sup\operatorname{Re}\rho\approx12{,}9263$ est certifié par Arb \tier{B}, mais pas par Lean.
+
+\appendix
+\section{Valeurs utiles}
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $\tau(n)$ & $a(n)$\\
+\midrule
+5 & 4\,830 & 4\,629\,381\,120\\
+6 & $-6\,048$ & 34\,417\,656\,000\\
+7 & $-16\,744$ & 187\,489\,935\,360\\
+8 & 84\,480 & 814\,879\,774\,800\\
+9 & $-113\,643$ & 2\,975\,551\,488\,000\\
+10 & $-115\,920$ & 9\,486\,551\,299\,680\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ces valeurs sont recalculées par \texttt{paper/leech\_a\_la\_main\_check.py}, qui contrôle aussi tous les nombres du texte. Chaque $a(n)$ est un multiple
+entier de 65520, et chaque $\sigma_{11}(n)-\tau(n)$ est divisible par 691.
+
+\section*{Références}
+\begin{itemize}[leftmargin=*]
+\item J.~H.~Conway, N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3\textsuperscript{e} éd., Springer, 1999 (chap.~2, 3, 4).
+\item P.~Deligne, La conjecture de Weil~I, \emph{Publ. Math. IHÉS} 43 (1974).
+\item H.~Bohr, travaux sur la presque-périodicité des séries de Dirichlet (années 1920), cités comme « Bohr 1922 » dans \texttt{README.md}.
+\item T.~Nakamura, Ł.~Pańkowski, \emph{Value distribution for the derivatives of the logarithm of $L$-functions from the Selberg class in the half-plane of absolute convergence}, J.~Math.\ Anal.\ Appl.\ 433 (2016), 566--577 (cor.~1.6).
+\item Dépôt : \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality} (dossier \texttt{lean/}, \texttt{README.md}).
+\end{itemize}
+
+\end{document}
