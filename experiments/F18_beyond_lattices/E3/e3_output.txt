@@ -1,0 +1,39 @@
+Z[i] H0: [('Lieb', True)]
+Z[omega] H0: [('honeycomb', True), ('kagome', True)]
+Z[i] mu=(-1, -1) N=2: 1 sets, 1 criterion(ii) true, 1 Pi2 true, Pi2'=True, 0.0s, total 0.0s
+Z[i] mu=(-2, 0) N=4: 7 sets, 7 criterion(ii) true, 7 Pi2 true, Pi2'=True, 0.0s, total 0.1s
+Z[i] mu=(-2, -1) N=5: 14 sets, 14 criterion(ii) true, 14 Pi2 true, Pi2'=True, 0.1s, total 0.2s
+Z[i] mu=(-2, 1) N=5: 14 sets, 14 criterion(ii) true, 14 Pi2 true, Pi2'=True, 0.1s, total 0.3s
+Z[i] mu=(-2, -2) N=8: 63 sets, 63 criterion(ii) true, 63 Pi2 true, Pi2'=True, 0.4s, total 0.7s
+Z[i] mu=(-3, 0) N=9: 92 sets, 16 criterion(ii) true, 16 Pi2 true, Pi2'=False, 0.7s, total 1.4s
+Z[i] mu=(-3, -1) N=10: 129 sets, 129 criterion(ii) true, 129 Pi2 true, Pi2'=True, 1.2s, total 2.6s
+Z[i] mu=(-3, 1) N=10: 129 sets, 129 criterion(ii) true, 129 Pi2 true, Pi2'=True, 1.0s, total 3.6s
+Z[i] mu=(-3, -2) N=13: 298 sets, 28 criterion(ii) true, 28 Pi2 true, Pi2'=False, 2.7s, total 6.3s
+Z[i] mu=(-3, 2) N=13: 298 sets, 28 criterion(ii) true, 28 Pi2 true, Pi2'=False, 2.8s, total 9.0s
+Z[i] mu=(-4, 0) N=16: 120 sets, 76 criterion(ii) true, 76 Pi2 true, Pi2'=False, 0.7s, total 9.7s
+Z[i] mu=(-4, -1) N=17: 136 sets, 0 criterion(ii) true, 0 Pi2 true, Pi2'=False, 0.9s, total 10.6s
+Z[i] mu=(-4, 1) N=17: 136 sets, 0 criterion(ii) true, 0 Pi2 true, Pi2'=False, 0.9s, total 11.5s
+Z[i] mu=(-3, -3) N=18: 153 sets, 1 criterion(ii) true, 1 Pi2 true, Pi2'=False, 0.9s, total 12.4s
+Z[i] mu=(-4, -2) N=20: 190 sets, 98 criterion(ii) true, 98 Pi2 true, Pi2'=False, 1.3s, total 13.7s
+Z[i] mu=(-4, 2) N=20: 190 sets, 98 criterion(ii) true, 98 Pi2 true, Pi2'=False, 1.2s, total 14.9s
+Z[i] mu=(-5, 0) N=25: 300 sets, 20 criterion(ii) true, 20 Pi2 true, Pi2'=False, 2.3s, total 17.2s
+Z[i] mu=(-4, -3) N=25: 300 sets, 10 criterion(ii) true, 10 Pi2 true, Pi2'=False, 2.3s, total 19.5s
+Z[i] mu=(-4, 3) N=25: 300 sets, 10 criterion(ii) true, 10 Pi2 true, Pi2'=False, 2.3s, total 21.8s
+Z[omega] mu=(-2, -1) N=3: 3 sets, 3 criterion(ii) true, 3 Pi2 true, Pi2'=True, 0.0s, total 21.9s
+Z[omega] mu=(-2, -2) N=4: 7 sets, 7 criterion(ii) true, 7 Pi2 true, Pi2'=True, 0.0s, total 21.9s
+Z[omega] mu=(-3, -2) N=7: 41 sets, 41 criterion(ii) true, 41 Pi2 true, Pi2'=True, 0.3s, total 22.2s
+Z[omega] mu=(-3, -1) N=7: 41 sets, 41 criterion(ii) true, 41 Pi2 true, Pi2'=True, 0.4s, total 22.6s
+Z[omega] mu=(-3, -3) N=9: 92 sets, 92 criterion(ii) true, 92 Pi2 true, Pi2'=True, 0.6s, total 23.2s
+Z[omega] mu=(-4, -2) N=12: 231 sets, 231 criterion(ii) true, 231 Pi2 true, Pi2'=True, 1.8s, total 25.0s
+Z[omega] mu=(-4, -3) N=13: 298 sets, 76 criterion(ii) true, 76 Pi2 true, Pi2'=False, 2.6s, total 27.6s
+Z[omega] mu=(-4, -1) N=13: 298 sets, 76 criterion(ii) true, 76 Pi2 true, Pi2'=False, 2.6s, total 30.1s
+Z[omega] mu=(-4, -4) N=16: 120 sets, 42 criterion(ii) true, 42 Pi2 true, Pi2'=False, 0.7s, total 30.8s
+Z[omega] mu=(-5, -3) N=19: 171 sets, 54 criterion(ii) true, 54 Pi2 true, Pi2'=False, 1.4s, total 32.2s
+Z[omega] mu=(-5, -2) N=19: 171 sets, 54 criterion(ii) true, 54 Pi2 true, Pi2'=False, 1.2s, total 33.4s
+Z[omega] mu=(-5, -4) N=21: 210 sets, 96 criterion(ii) true, 96 Pi2 true, Pi2'=False, 1.5s, total 34.9s
+Z[omega] mu=(-5, -1) N=21: 210 sets, 96 criterion(ii) true, 96 Pi2 true, Pi2'=False, 1.4s, total 36.3s
+Z[omega] mu=(-5, -5) N=25: 300 sets, 0 criterion(ii) true, 0 Pi2 true, Pi2'=False, 2.0s, total 38.3s
+Z[i] Pi2' holds for norms [2, 4, 5, 8, 10] (norms with mixed ideals: [] ) predicted [2, 4, 5, 8, 10]
+Z[omega] Pi2' holds for norms [3, 4, 7, 9, 12] (norms with mixed ideals: [] ) predicted [3, 4, 7, 9, 12]
+disagreements: 0 []
+total elapsed 38.6s
