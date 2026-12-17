@@ -88,14 +88,22 @@ couvert par ces scripts. Voir `lean-m5/README.md`. Sa construction à partir d'u
 | 17 déc. 2026 | 1 | agent Claude auteur des scripts, environnement neuf, même machine | 6/6, certificats identiques |
 | 17 déc. 2026 | 3 | agent Claude auteur des scripts, clone neuf, même machine | 39/39 modules compilés, axiomes 17/17, `leanchecker` 39/39, 3 h 27 |
 | 17 déc. 2026 | 0 et 1 | machine GitHub Actions (ubuntu-24.04, Python 3.14.10), run 50058014004, commit `5bdf074` | 6/6, certificats identiques |
+| 17 déc. 2026 | 0, 1, 2 + sonde 3 (M3′ F6) | Google Antigravity (Gemini), red team indépendant, clone neuf, autre machine (Ubuntu 24.04.5, Linux 6.18.65, 4× Intel Xeon 2,30 GHz, Python 3.12.16), commit `1da4783` | 0 : 1505/1505 ; 1 : 6/6 identiques (147 s) ; 2 : 12/12 compilés, axiomes 13/13, `leanchecker` 12/12, 12/12 `.olean` identiques au bit près ; sonde 3 : `LeechZeroGen` + `LeechZeros51_M` (zéro #45) compilés, `leanchecker` OK, 2/2 `.olean` identiques au bit près ; niveau 3 complet (39 modules) non lancé (`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`) |
+| 17 déc. 2026 | optimisation frustrée + audit red team | Google Antigravity (Gemini), même seconde machine (Rust 1.100.0, Python 3.12.16), commit `1da4783` | `rust/frustopt` 24/24 tests ; `cert_c phi3` (Φ₃ > 3×10⁻⁴, 1 784 073 boîtes, 183,7 s) et `cert_c s1` (f₁₆ m.c.c., 280 743 boîtes, 27,9 s) reproduits à la boîte près + audit Arb 100–300 bits (0 violation sur 400 boîtes et 100 000 intervalles) ; contrôles `cert2.py` OK ; 4 défauts de harnais/docs relevés (`LL.md`, LL-16) |
 
 Par la route `lean/lc_leech.sh`, les constructions indépendantes des vérificateurs sur cette machine ont donné des `.olean`
 identiques au bit près. Par `lake` (ce script), les `.olean` diffèrent de ceux de `lc_leech.sh` : les deux routes ne
-produisent pas le même fichier, et une seule construction par `lake` a été faite.
-**Aucune personne extérieure au projet n'a encore reproduit ces résultats**, à notre connaissance.
+produisent pas le même fichier ; deux constructions indépendantes par `lake` sur deux machines distinctes (Intel i7-4930MX
+et 4× Intel Xeon, Linux 6.18.65) ont donné des `.olean` identiques au bit près sur les 14 modules comparés (les 12 du
+niveau 2 plus `LeechZeroGen` et `LeechZeros51_M`).
+**Aucune personne extérieure au projet n'a encore reproduit ces résultats**, à notre connaissance (l'audit
+Antigravity/Gemini ci-dessus constitue une seconde certification sur une autre machine et avec un autre modèle, lancée par
+le propriétaire du dépôt ; voir aussi les 4 défauts de harnais et de documentation consignés dans `LL.md`, LL-16).
 
 Contrôles négatifs, faits le 17 déc. 2026 sur une copie : un disque de M3′ déplacé, le seuil 13,412 abaissé à 13,410 et une
-sortie contenant `sorryAx` sont tous les trois refusés.
+sortie contenant `sorryAx` sont tous les trois refusés. Des contrôles adversariaux complémentaires menés par l'audit red
+team (Antigravity/Gemini) ont cependant mis en évidence 4 contournements ou défauts dans les scripts de contrôle et la
+documentation (`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`, `LL.md`, LL-16).
 
 ## Nous envoyer un résultat
 

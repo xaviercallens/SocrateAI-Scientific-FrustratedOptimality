@@ -117,3 +117,31 @@ Correction : `∀ x m p : ℕ` (sens inchangé : `p` est un nombre premier, conv
 plus `lake-manifest.json` n'était pas dans le dépôt ; il y est maintenant. Les preuves Leech elles-mêmes n'étaient pas touchées.
 Règle : une commande écrite dans un README a été lancée telle quelle depuis un clone neuf, ou bien elle est marquée
 « non testée ». `repro/lean.sh` et `repro/numeric.py` servent à cela.
+
+## LL-16 (17 déc. 2026) — audit red team indépendant (Antigravity / Gemini, seconde machine) : 4 défauts de harnais et de documentation
+Une seconde certification indépendante menée sur une autre machine (Ubuntu 24.04.5, Linux 6.18.65, 4× Intel Xeon 2,30 GHz)
+et un autre modèle (Google Antigravity / Gemini, commit `1da4783`, rapport complet dans
+`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`) a reproduit sans contre-exemple mathématique les niveaux 0–2 Lean
+(12/12 `leanchecker`, 14/14 `.olean` identiques au bit près avec la sonde M3′ F6 `LeechZeros51_M`) ainsi que les
+certificats globaux d'optimisation frustrée (`rust/frustopt` `cert_c phi3` et `cert_c s1`, contrôles `cert2.py`), et a
+relevé **4 défauts** dans les scripts de contrôle et la documentation (correctifs laissés pour une PR dédiée après revue
+humaine ; aucun tier promu) :
+1. **D1 — arrondi vers le haut sur une borne inférieure (`certify_1000.py:53`, `certify_Z.py:52`) :**
+   `format(s0.real - h, '.4f')` arrondit vers le haut sur 24/51 carrés de `certificate_1000.json` (et 1/3 de
+   `certificate.json`). Pour le carré #45, le bord gauche réel vaut `12,696350753612059 − 0,01 = 12,686350753612059 < 12,6864`,
+   rendant fausse la ligne affichée `Re s > 12.6864` pour le carré Arb (reprise dans LL-12, `README.md:56` et les articles).
+   Le théorème Lean `leech_LSeries_zero_re_gt_F6` reste valide (disque #45 de rayon `1/6150`, d'où `Re s > 12,6961 > 12,6864`).
+2. **D2 — contournements de `repro/numeric.py` et `lean/leech_m3p_verify_krawczyk.py` :**
+   4 falsifications simultanées passent `repro/numeric.py` avec `RESULT: ALL PASS` (`rc=0`) : `verdicts()` ignore
+   `re_lower_bound`, `winding` et `margin` ; `prints("OK")` accepte `"NOT OK"` ; `leech_m3p_verify_krawczyk.py` ne vérifie ni
+   la disjonction deux à deux, ni `Re s > 12` (seulement `> 7`), ni `d_list < r` (51 copies identiques du disque #0 renvoient
+   `ALL OK 51 / 51`).
+3. **D3 — contournements de `repro/lean.sh` et `repro/check_axioms.py` :**
+   Un `axiom` et un théorème à `sorry` non référencés ajoutés à `LeechZeros.lean` passent toutes les étapes de `repro/lean.sh`
+   avec `rc=0` (`Axioms.lean` ne vérifie que 13 théorèmes nommés) ; dans `check_axioms.py:9`, une compréhension de dictionnaire
+   écrase une ligne `sorryAx` si une seconde ligne propre suit pour le même nom.
+4. **D4 — workflow CI absent :**
+   `REPRODUCE.md:117-121` documente `.github/workflows/lean.yml`, qui n'existe pas dans le dépôt (seul `reproduce.yml` existe).
+Règle : toute borne inférieure imprimée doit être tronquée/arrondie par défaut (`floor`), et chaque script de contrôle doit
+être testé contre des mutants de falsification couvrant tous les champs cités dans les articles.
+

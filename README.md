@@ -161,8 +161,13 @@ cache Mathlib (7,4 Go).
 budgets. `lean/lc_leech.sh` est la route de compilation des producteurs, sans `lake`, avec des chemins propres à la
 machine du projet.
 
-**Pas encore reproduit par quelqu'un d'extérieur au projet.** Si vous essayez, dites-nous le résultat, réussite ou
-échec (issue ; la fin de `REPRODUCE.md` dit quoi joindre).
+**Seconde certification sur une autre machine et un autre outil** (17 déc. 2026, commit `1da4783`) : Google Antigravity
+(Gemini, red team indépendant, clone neuf sur Linux 6.18.65 / 4× Intel Xeon) a reproduit les niveaux 0, 1 et 2 (12/12
+modules Lean, 12/12 `leanchecker`, 14/14 `.olean` identiques au bit près avec la sonde M3′ F6 `LeechZeros51_M`), ainsi que
+les certificats d'optimisation frustrée (`rust/frustopt` `phi3` et `s1`, contrôles `cert2.py`), et a consigné 4 défauts de
+harnais/documentation (`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`, `LL.md`, LL-16). **Pas encore reproduit par une
+personne extérieure au projet.** Si vous essayez, dites-nous le résultat, réussite ou échec (issue ; la fin de
+`REPRODUCE.md` dit quoi joindre).
 
 Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
@@ -198,5 +203,7 @@ bienvenues (issues).
 | `lean/`, `lean-m5/` | preuves Lean 4 et énoncés cibles ; pont vers le réseau de Leech (M5) |
 | `paper/` | articles (XeLaTeX) et démonstration à la main |
 
-Travail mené avec l'aide de Claude (Anthropic). Les vérifications indépendantes par
-d'autres personnes ou d'autres modèles restent à faire.
+Travail mené avec l'aide de Claude (Anthropic), avec une seconde certification et un audit red team indépendants par
+Google Antigravity (Gemini) sur une autre machine au commit `1da4783`
+(`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`). Les vérifications indépendantes par des personnes extérieures au
+projet restent à faire.
