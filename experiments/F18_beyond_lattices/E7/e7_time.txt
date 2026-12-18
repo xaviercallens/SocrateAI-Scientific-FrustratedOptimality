@@ -1,0 +1,3 @@
+Command exited with non-zero status 2
+elapsed 74.38 s, cpu 74.32 s, maxrss 30388 KB
+rc=2

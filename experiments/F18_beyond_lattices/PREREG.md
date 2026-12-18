@@ -333,3 +333,16 @@ A′(3) of round c; **C7, non-vacuity:** at σ = 1.10 the criterion fails for φ
 lower bounds of R. Grid labels are derived from the grid integers. Dry run (all controls except C7, no value in the
 metric range) archived in `E7/dry_output.txt`: all pass.
 Budget 90 min, usual command line, output `/mnt/data/xdev-cache/f18d/e7_results.json`.
+
+### d.5 Addendum (2026-12-18, written after run 1 and before run 2; tag `prereg/F18-d2`)
+Run 1 (`E7/e7_output.txt`, `E7/e7_time.txt`, rc 2, 74 s) stopped at the controls with "NO VERDICT": control C7
+failed. No value in the metric range was computed. Cause, in the control and not in the criterion: C7 bounded D from
+above by dropping the tail over p > 2000, which is valid but far too weak at σ = 1.10 (the tail is 0.334, the
+control found +0.037). C7 had been left out of the dry run although σ = 1.10 is outside the metric range: the fault
+of LL-18 repeated by the producer.
+Change, and nothing else (`E7/f18_e7b.py`, diff with `f18_e7.py` limited to the docstring, a function `tail_lower`
+and the C7 block): C7 subtracts a rigorous lower bound of the tail,
+Σ_{p>N} h_p ≥ Σ_{p>N} (2ρ − (2/3)ρ³/(1 − ρ²)), ρ = p^{−σ} (choose θ with −2z e^{−iφ} = 2ρ), and is executed in the
+dry run. Dry run 2 archived in `E7/dry2_output.txt`: all controls pass, C7 with max upper bound of D = −0.297.
+Hypotheses HG1, HG2, grid, tolerances and budget are unchanged. Output of run 2: `E7/e7b_output.txt`,
+`E7/e7b_results.json`.
