@@ -1,0 +1,4 @@
+corner gaps |p + (q-p) - q| over all certified squares: max = 0.0  number non-zero: 0 of 80
+overlap of each segment ball beyond its endpoints: 0.001 * half segment length >= 3.90625e-09
+C1, Kseg = 16: |Z(mid)| = 0.02717; enclosure radius of Z over the segment ball: re 0.0209, im 0.0209; ball contains 0: False
+C1, Kseg = 64: |Z(mid)| = 0.02781; enclosure radius of Z over the segment ball: re 0.005226, im 0.005226; ball contains 0: False

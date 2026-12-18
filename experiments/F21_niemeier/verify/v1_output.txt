@@ -1,0 +1,10 @@
+tau table ok (recursion; tau(2..7), multiplicativity samples, Deligne at all primes <= 3000 , |tau(n)| <= 2n^6)
+24 Niemeier lattices, 19 distinct Coxeter numbers, #roots = 24h for each root system: ok
+h=30 (E8^3 = E4^3: 1 + 720q + 179280q^2 + ...): a_30(n) matches for n <= 12
+h=0 (Leech: 0, 196560, 16773120, 398034000): ok
+h=46 (D24+ from theta constants, 1104 roots): a_46(n) matches for n <= 12
+h=22 (Niemeier D12^2 from its glue code, 528 roots): a_22(n) matches for n <= 12
+h=2 (A1^24 + Golay glue, 48 roots): a_2(n) matches for n <= 12
+a_h(n) integer >= 0 for all 19 h and n <= 3000 : True
+min over 2<=n<200 of K sigma11(n) / (|24*46-K| d(n) n^5.5) = (2.127030937778489, 2) (>1 means the Eisenstein part dominates for h=46 already at that n)
+ALL THETA CHECKS PASS
