@@ -6,7 +6,7 @@
 - **Commit audited:** `1da478399dc33b1307443dff2da72a55cb8c8344` (`git log -1 --format=%H -- SHA256SUMS` = `1da478399dc33b1307443dff2da72a55cb8c8344`, executed in a fresh clone outside the repository)
 - **Machine:** Ubuntu 24.04.5 LTS, Linux `6.18.65` x86_64, 4× Intel Xeon @ 2.30 GHz, 15 GiB RAM + 8 GiB swap
 - **Toolchains:** Python `3.12.16` (`python-flint 0.9.0`, `mpmath 1.4.1` via `repro/requirements.lock --require-hashes`), `rustc 1.100.0 (0ef1bc386 2026-11-09)`, `cargo 1.100.0 (3acc79c0c 2026-11-05)`, `elan 4.5.0 (36ddaff58 2026-11-30)`, `Lean 4.34.0-rc2 (commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)`
-- **Scope:** Full protocol of `repro/RED_TEAM.md` (Levels 0–2 + Level 3 F6 spot-check + Attacks 1–6) **and** independent reproduction/audit of the frustrated optimization proofs (`rust/frustopt`, `experiments/F8_decisive/A2_phi3/cert2.py`, Section 4 hand proofs).
+- **Scope:** Full protocol of `repro/RED_TEAM.md` (**all Levels 0, 1, 2, and full Level 3 — 39/39 Lean modules** + Attacks 1–6) **and** independent reproduction/audit of the frustrated optimization proofs (`rust/frustopt`, `experiments/F8_decisive/A2_phi3/cert2.py`, Section 4 hand proofs).
 - **Epistemic note:** No tier is promoted by this report (`AGENTS.md` Rule 3). This is a second independent verification on a second machine and second model family (invoked by the repository owner), not yet an independent external human reproduction.
 
 ---
@@ -15,7 +15,7 @@
 
 | Core Claim | Verdict | Summary |
 |---|---|---|
-| **Lean 4 certification of Leech (M1–M4, frozen F1, M3′ F6 spot-check)** | **REPRODUCED & SOUND** (minor prose nit on `boxes_sepQ`) | All 12 Level 2 modules + `LeechZeroGen` + `LeechZeros51_M` (zero #45, $\Re s > 12.6864$) compiled from scratch on a second machine, 13/13 audited theorems use only `[Classical.choice, Quot.sound, propext]`, 13/13 replayed by `leanchecker`, **14/14 `.olean` hashes match `repro/OLEAN_SHA256SUMS` bit-for-bit**. Zero `sorry`/`axiom`/`native_decide`/`unsafe` in any Leech file. |
+| **Lean 4 certification of Leech (Full Level 3: M1–M4, frozen F1, and all 51 zeros M3′)** | **REPRODUCED & SOUND** (minor prose nit on `boxes_sepQ`) | **All 39/39 modules** (12 Level 2 + 27 M3′) recompiled cleanly from scratch on a second machine (`4,806 s` build, `4,726 s` `leanchecker`, `2h 38m 52s` combined), **17/17 audited theorems** (`Axioms.lean` 13/13 + `AxiomsM3p.lean` 4/4) use only `[Classical.choice, Quot.sound, propext]`, **39/39 replayed by `leanchecker`**, and **39/39 `.olean` hashes match `repro/OLEAN_SHA256SUMS` bit-for-bit**. Zero `sorry`/`axiom`/`native_decide`/`unsafe` in any Leech file. |
 | **First proof of frustrated optimization ($\Phi_3 > 3\times 10^{-4}$ + hand theory + $f_{16}$ m.c.c. ground state)** | **REPRODUCED & SOUND** (conditional on cited Tier L domain lemmas) | Section 4 hand proofs (`lem:reflection`, `lem:attain`, `thm:obstruction`, `cor:dims`) and Loewner covariance lemma verified. Global Rust certificate $\Phi_3 > 3\times 10^{-4}$ reproduced in 183.7 s with **exact box counts** (`1,784,073` evaluated, `495,115` closed, `396,922` infeasible, `2^35/2^35` exact cover); $f_{16}$ m.c.c. unique ground state reproduced in 27.9 s (`280,743` evaluated, `2^80/2^80` exact cover). Independent Arb audits of 200 closed boxes each + 100,000 interval enclosures + negative/fault controls: **0 violations**. |
 | **Verification harness & published documentation (`repro/`, `certify_1000.py`, `REPRODUCE.md`, `README.md`, `paper/`)** | **4 CONCRETE DEFECTS + 5 WEAKNESSES FOUND** | Round-up bug makes the Arb square claim `Re s > 12.6864` **false** (`12.68635075... < 12.6864`); `repro/numeric.py` passes **4 simultaneous planted falsifications**; `repro/lean.sh` passes an unreferenced `axiom` + `sorry` planted in `LeechZeros.lean`; `.github/workflows/lean.yml` documented in `REPRODUCE.md` **does not exist**. |
 
@@ -58,17 +58,19 @@
   - Final: `RESULT: ALL PASS`.
 - **Default `lake build`:** `Build completed successfully (8778 jobs)` (confirms `LL-15` fix; `LadderE1.lean` has 8 documented `sorry`, `D5D6Uniqueness.lean` has 3 documented `sorry`).
 
-### Level 3 Spot-Check — M3′ Generic Certifier + F6 Zero #45 ($\Re s > 12.6864$)
-- **Commands:**
-  ```bash
-  lake build FrustratedOptimality.LeechZeroGen
-  lake build FrustratedOptimality.LeechZeros51_M
-  lake env leanchecker FrustratedOptimality.LeechZeros51_M
-  ```
-- **Output:**
-  - `PASS LeechZeroGen [91 s]` — `BIT-IDENTICAL LeechZeroGen.olean`
-  - `PASS LeechZeros51_M [111 s]` — `PASS leanchecker LeechZeros51_M [116 s]` — `BIT-IDENTICAL LeechZeros51_M.olean`
-- Full 39-module Level 3 (`repro/lean.sh m3p`, ~3.5 h) was **not** run in full due to time budget; all 51 disks were cross-checked by Krawczyk in Level 1 and rational bounds in Python, and zero #45 (`LeechZeros51_M`, $N=428$, $M_s=888$, one of the heaviest single-zero `decide +kernel` modules) was built and replayed end-to-end.
+### Level 3 — Full 39-Module Clean Recompilation (`repro/lean.sh m3p` protocol)
+- **Protocol:** Wiped `lean/.lake/build` completely in the fresh clone at commit `1da478399dc33b1307443dff2da72a55cb8c8344` (`0 dirty files`, keeping the pinned Mathlib cache), then executed every step of `repro/lean.sh m3p` sequentially with `LEAN_NUM_THREADS=1` (batched to stay under the runner's 10-minute per-command timeout):
+  1. `lake build FrustratedOptimality.<m>` for all 39 modules (`LeechCoeff`..`LeechZeros`, `LeechZeroGen`, `LeechZeroGen2`, `LeechTau170`, `LeechZeroGen3`, `LeechZeros51_{A..J,M,Z17,Z30,Z41..Z44,Z46..Z50}`, `LeechZeros51`).
+  2. `lake env lean ../repro/Axioms.lean` + `repro/check_axioms.py` (13 theorems) and `lake env lean ../repro/AxiomsM3p.lean` + `repro/check_axioms.py` (4 theorems).
+  3. `lake env "$BIN/leanchecker" FrustratedOptimality.<m>` for all 39 modules.
+  4. SHA-256 comparison of all 39 `.olean` files against `repro/OLEAN_SHA256SUMS`.
+- **Totals measured:**
+  - **Build (39/39 PASS):** `4,806 s` (`80.1 min`) — Level 2 (`437 s`: `LeechCoeff` 73s, `LeechTau` 54s, `LeechM2b` 19s, `LeechZeta` 11s, `LeechHecke` 14s, `LeechZeroExist` 11s, `LeechEM` 14s, `LeechEncl` 16s, `LeechZero1` 45s, `LeechM2d` 15s, `LeechM4` 140s, `LeechZeros` 25s); M3′ infra (`388 s`: `LeechZeroGen` 94s, `LeechZeroGen2` 22s, `LeechTau170` 124s, `LeechZeroGen3` 148s); M3′ zeros + `LeechZeros51` (`3,981 s`: `A` 99s, `B` 137s, `C` 126s, `D` 138s, `E` 261s, `F` 108s, `G` 218s, `H` 295s, `I` 235s, `J` 280s, `M` 122s, `Z17` 185s, `Z30` 190s, `Z41` 157s, `Z42` 194s, `Z43` 195s, `Z44` 131s, `Z46` 213s, `Z47` 136s, `Z48` 250s, `Z49` 141s, `Z50` 148s, `LeechZeros51` 22s).
+  - **Axioms (17/17 PASS):** `13/13 theorems use only the three standard axioms` (`Axioms.lean`) + `4/4 theorems use only the three standard axioms` (`AxiomsM3p.lean`: `boxes_zero`, `leech_LSeries_zeros_M3p`, `leech_LSeries_zero_F6`, `leech_LSeries_zero_re_gt_F6`).
+  - **Kernel replay `leanchecker` (39/39 PASS):** `4,726 s` (`78.8 min`) — Level 2 (`233 s`: 14s–38s each); M3′ infra (`380 s`: `LeechZeroGen` 82s, `LeechZeroGen2` 15s, `LeechTau170` 127s, `LeechZeroGen3` 156s); M3′ zeros + `LeechZeros51` (`4,113 s`: `A` 102s, `B` 139s, `C` 130s, `D` 143s, `E` 263s, `F` 122s, `G` 224s, `H` 301s, `I` 245s, `J` 280s, `M` 135s, `Z17` 184s, `Z30` 204s, `Z41` 164s, `Z42` 193s, `Z43` 207s, `Z44` 139s, `Z46` 228s, `Z47` 141s, `Z48` 259s, `Z49` 142s, `Z50` 146s, `LeechZeros51` 22s).
+  - **Combined build + `leanchecker`:** `9,532 s` (`2h 38m 52s`).
+  - **`.olean` SHA-256 comparison:** `INFO  39/39 oleans identical bit for bit to the published ones`.
+  - **Final:** `RESULT: ALL PASS`.
 
 ### Frustrated Optimization Proofs ($\Phi_3 > 3\times 10^{-4}$, $f_{16}$ m.c.c. Ground State, Theory & Controls)
 - **Rust crate (`rust/frustopt`):** Builds with zero external dependencies (`cargo build --release` in 7.72 s); `cargo test`: **24/24 passed**.

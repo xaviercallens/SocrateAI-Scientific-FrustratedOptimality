@@ -161,13 +161,14 @@ cache Mathlib (7,4 Go).
 budgets. `lean/lc_leech.sh` est la route de compilation des producteurs, sans `lake`, avec des chemins propres à la
 machine du projet.
 
-**Seconde certification sur une autre machine et un autre outil** (17 déc. 2026, commit `1da4783`) : Google Antigravity
-(Gemini, red team indépendant, clone neuf sur Linux 6.18.65 / 4× Intel Xeon) a reproduit les niveaux 0, 1 et 2 (12/12
-modules Lean, 12/12 `leanchecker`, 14/14 `.olean` identiques au bit près avec la sonde M3′ F6 `LeechZeros51_M`), ainsi que
-les certificats d'optimisation frustrée (`rust/frustopt` `phi3` et `s1`, contrôles `cert2.py`), et a consigné 4 défauts de
-harnais/documentation (`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`, `LL.md`, LL-16). **Pas encore reproduit par une
-personne extérieure au projet.** Si vous essayez, dites-nous le résultat, réussite ou échec (issue ; la fin de
-`REPRODUCE.md` dit quoi joindre).
+**Seconde certification sur une autre machine et un autre outil** (17–18 déc. 2026, commit `1da4783`) : Google Antigravity
+(Gemini, red team indépendant, clone neuf sur Linux 6.18.65 / 4× Intel Xeon) a reproduit les niveaux 0, 1, 2 et **3
+complet** (**39/39 modules Lean** recompilés de zéro, axiomes **17/17**, **`leanchecker` 39/39**, **39/39 `.olean`
+identiques au bit près**, 2 h 39), ainsi que les certificats d'optimisation frustrée (`rust/frustopt` `phi3` et `s1`,
+contrôles `cert2.py`), et a consigné 4 défauts de harnais/documentation
+(`repro/RED_TEAM_REPORT_2026-12-17_ANTIGRAVITY.md`, `LL.md`, LL-16). **Pas encore reproduit par une personne extérieure
+au projet.** Si vous essayez, dites-nous le résultat, réussite ou échec (issue ; la fin de `REPRODUCE.md` dit quoi
+joindre).
 
 Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisation_frustree_programme_fr.pdf` (FR). Le premier brouillon `paper/frustrated_optimality.pdf` est périmé : sa remarque sur la nouveauté précède la revue F4.
 
