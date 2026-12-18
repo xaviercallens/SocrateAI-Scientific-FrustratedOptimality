@@ -518,7 +518,7 @@ assert [int(a_sc[n]) for n in range(1, 8)] == [6, 12, 8, 6, 24, 24, 0]
 results["controls"]["C0d"] = {"pass": True}
 print("  C0d (r_3(1..7) = [6,12,8,6,24,24,0]) -> PASS", flush=True)
 
-# C0c: diamond exact identity Z_diamond = 4^-s Z_FCC + Z_BCC - 4^-s Z_SC
+# C0c: diamond exact identity Z_diamond = 4^-s Z_FCC + (1/2)*(Z_BCC - 4^-s Z_SC) (see ADDENDUM.md)
 def shift_series(a, d: int, M: int):
     out = [Fraction(0)] * (M + 1)
     for n in range(1, M // d + 1):
@@ -530,9 +530,9 @@ a_bcc = a_map["BCC"]
 fcc_s4 = shift_series(a_fcc, 4, M_3D)
 sc_s4 = shift_series(a_sc, 4, M_3D)
 for n in range(1, M_3D + 1):
-    assert a_map["diamond"][n] == fcc_s4[n] + a_bcc[n] - sc_s4[n], f"C0c fail at n={n}"
+    assert a_map["diamond"][n] == fcc_s4[n] + Fraction(1, 2) * (a_bcc[n] - sc_s4[n]), f"C0c fail at n={n}"
 results["controls"]["C0c"] = {"pass": True}
-print("  C0c (Z_diamond = 4^-s Z_FCC + Z_BCC - 4^-s Z_SC for all n <= 1200) -> PASS", flush=True)
+print("  C0c (Z_diamond = 4^-s Z_FCC + (1/2)*(Z_BCC - 4^-s Z_SC) for all n <= 1200) -> PASS", flush=True)
 
 # H3: Exact Dirichlet decomposition of all cubic 3D crystals in terms of Z_SC and {Z_SC, Z_FCC, Z_BCC} (and mod-8 Gauss r_3 basis)
 print("\n=== H3: 3D CUBIC EXACT DECOMPOSITIONS (M=1200) ===", flush=True)

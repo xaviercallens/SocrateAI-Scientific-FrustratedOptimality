@@ -1,0 +1,35 @@
+=== PART 1: 2D CRYSTALS (M=2000, exact Fraction) ===
+  honeycomb                (Z[w], k=2, N(mu)= 3, d_min^2= 1, z=[3], bip_NN=True ) | Euler=True  | D=(1/2) + (1/2)*3^(-s)
+  kagome                   (Z[w], k=3, N(mu)= 4, d_min^2= 1, z=[4], bip_NN=False) | Euler=True  | D=(2/3) + (1/3)*4^(-s)
+  Lieb                     (Z[i], k=3, N(mu)= 4, d_min^2= 1, z=[2, 4], bip_NN=True ) | Euler=True  | D=(2/3) + (1/3)*4^(-s)
+  maple-leaf               (Z[w], k=6, N(mu)= 7, d_min^2= 1, z=[5], bip_NN=False) | Euler=True  | D=(5/6) + (1/6)*7^(-s)
+  CaV4O9_1_5_depl_sq       (Z[i], k=4, N(mu)= 5, d_min^2= 1, z=[3], bip_NN=True ) | Euler=True  | D=(3/4) + (1/4)*5^(-s)
+  Shastry_Sutherland_x1_6  (Z[i], k=4, N(mu)=36, d_min^2= 8, z=[1], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=8, count=172)
+  Shastry_Sutherland_x1_8  (Z[i], k=4, N(mu)=64, d_min^2= 8, z=[1], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=20, count=55)
+  square_octagon_4_8_2     (Z[i], k=4, N(mu)=25, d_min^2= 2, z=[2], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=2, count=397)
+  C0a (honeycomb, kagome, Lieb exact F18 formulas) -> PASS
+  Shastry-Sutherland x=1/6 first shells: [(8, '1'), (10, '4'), (20, '2'), (32, '1')]
+  square-octagon first shells: [(2, '2'), (4, '1'), (9, '1'), (17, '4')]
+  H1 (maple-leaf, CaV4O9 Euler; SS, sq-oct non-Euler) -> True
+  H2 (2D Euler-type orthogonal to magnetic frustration) -> True
+
+=== PART 2: 3D CRYSTALS (M=1200, exact Fraction) ===
+  SC             : k= 1, d_min^2= 1, z=[6], tri/site=[0], bip=True 
+  BCC            : k= 2, d_min^2= 3, z=[8], tri/site=[0], bip=True 
+  FCC            : k= 4, d_min^2= 2, z=[12], tri/site=[24], bip=False
+  diamond        : k= 8, d_min^2= 3, z=[4], tri/site=[0], bip=True 
+  pyrochlore     : k=16, d_min^2= 2, z=[6], tri/site=[6], bip=False
+  Laves_K4       : k= 8, d_min^2= 2, z=[3], tri/site=[0], bip=True , cos(ang)=['-1/2']
+  hyperkagome    : k=12, d_min^2= 2, z=[4], tri/site=[2], bip=False
+  trillium       : k= 4, d_min^2= 6, z=[6], tri/site=[3], bip=False
+  ReO3_O         : k= 3, d_min^2= 2, z=[8], tri/site=[8], bip=False
+  Lieb_3D        : k= 4, d_min^2= 1, z=[2, 6], tri/site=[0], bip=True 
+  HCP            : k= 2, d_min^2= 9, z=[12], tri/site=[24], bip=False
+  hyperhoneycomb : k=16, d_min^2=16, z=[3], tri/site=[0], bip=True , cos(ang)=['-1/2']
+  C0b (all 3D geometric assertions + trillium U hyperkagome == pyrochlore) -> PASS
+  C0d (r_3(1..7) = [6,12,8,6,24,24,0]) -> PASS
+Traceback (most recent call last):
+  File "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F24_spin_liquid_zeta/E1/f24_spin_liquid.py", line 533, in <module>
+    assert a_map["diamond"][n] == fcc_s4[n] + a_bcc[n] - sc_s4[n], f"C0c fail at n={n}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: C0c fail at n=3
