@@ -191,3 +191,39 @@ or values between grid points (no interval in a or b in round 1).
 22:00, output and timing into `E1/`. **Budget 30 min wall time.** If it runs out: report the completed points only;
 any extension needs a dated addendum first. Records: `LOG.md`, `RESULT.md`; then an independent verifier writes
 `VERIFY.md`. No tier is promoted by the producer.
+
+## 7. Round-2 protocol, fixed before any run (2026-12-18, after round 1 and its verification)
+
+Motivation: round 1 holds at all 120 points (a ≤ 30), but the verifier (`VERIFY.md` §4b, mpmath floating point, Tier X)
+found that H-meta fails for a ≳ 48.33 at b = 1, because BCC (inside T(FCC)) has a shorter minimal vector than m.c.c.
+Round 2 certifies that failure in Arb and locates the crossover. Script: `E2/f20_e2.py`, committed with this section.
+Before the tag, the only execution was a compile check and one timing call of the building block (one interval-a
+Hessian + D evaluation at a = 150: 0.012 s), logged in `LOG.md`; no metric was computed.
+
+**Object.** As in §6. R(a, b) = δ_FB/δ_loc = D(a)·h_b/(D(b)·h_a), h = Bain diagonal entry of the Hessian at m.c.c.
+(valid where h_b < 0 is the only negative diagonal entry of H_b, checked at each b, and h_a > 0). H-meta ⇔ R < 1.
+
+**H-fail (Part A).** Certified R ≥ 1 (i.e. lower(δ_FB) ≥ upper(δ_loc)) at (a, b) = (50, 1), (60, 1), (60, 3),
+(100, 9), each with H_a certified PD and D(a) > 0. Reference points (40, 1), (100, 9.8): expected R < 1 (verifier
+0.897, 0.256). Falsified by any of the four with certified R < 1.
+
+**H-cross (Part B).** For b ∈ {1, 2, 3, 6, 9, 9.5, 9.8}: rational bisection on [30, 200] yields [a_lo, a_hi] with
+a_hi − a_lo ≤ 1e-4, certified R(a_lo) < 1 < R(a_hi); interval-a covers (pieces ≥ 1e-9 wide) certify R < 1 on
+[10.8, a_lo], R > 1 on [a_hi, 200], and H_a PD with D(a) > 0 on all of [10.8, 200]. Then R is continuous on
+[10.8, 200] and every crossing of R = 1 there lies in [a_lo, a_hi]: H-meta holds for all a ∈ [10.8, a_lo] and fails
+for all a ∈ [a_hi, 200], at that b. Falsified at a b where R is certified ≥ 1 somewhere left of the bracket or ≤ 1
+right of it; a stalled cover is UNDECIDED. Prediction (verifier, Tier X): a*(1) ∈ [48.3295, 48.3296]; a*(b)
+increasing in b (round-1 columns), a*(9.8) roughly 120-130 (producer's extrapolation, low confidence).
+Side product, if Part B succeeds: the diagonal Hessian of T_a at m.c.c. is PD on [10.8, 200] (extends Theorem C's
+[a_h + 1e-6, 30]; with Lemma H this is PD of the full Hessian). Reported, not claimed beyond that interval.
+
+**Controls.** C1: R(30, 1) reproduces round 1 (0.8273390290222981) to 1e-12. C3 (independent of `hess.py`): at
+(60, 1), δ = (δ_loc + δ_FB)/2, the Bain second derivative of T_60 + δT_1 at m.c.c. by finite differences of the
+certified theta is < 0 and T(FCC) − T(mcc) of the total energy is > 0 (m.c.c. a Bain saddle that still beats FCC/BCC).
+Any control failure: code wrong, no verdict.
+
+**Scope.** Lattices only; δ_FB compares with FCC/BCC only; only the direction f_a + δf_b with b in the list; the
+whole-family statement is for a ∈ [10.8, 200] at those seven b only, nothing between b values.
+
+**Run.** As §6 with `E2/f20_e2.py` and output `/mnt/data/xdev-cache/f20/e2_results.json`, budget 30 min; if it runs
+out, the b values completed are reported and the rest are not run without a dated addendum.

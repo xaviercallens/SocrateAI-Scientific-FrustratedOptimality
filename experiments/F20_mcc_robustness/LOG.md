@@ -15,3 +15,8 @@ SHA-256 after the run:
 c8377dc30436e05598d10a6ac2d154ceac701cd63bd0db9242d714e703db7109  E1/e1_output.txt
 0ac53d2552b100ee655975ae58e148ebac01f8e09dcbd72971c9aa91340484fd  E1/e1_results.json
 ```
+
+## Round 2
+| When (CET) | What | Result |
+|---|---|---|
+| 2026-12-18 (before tag) | `E2/f20_e2.py` written; `py_compile`; one timing call of the building block (interval-a Bain Hessian + D at a = 150, width 0.02) in the scratchpad | 0.012 s; no metric computed |
