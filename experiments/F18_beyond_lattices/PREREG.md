@@ -346,3 +346,16 @@ and the C7 block): C7 subtracts a rigorous lower bound of the tail,
 dry run. Dry run 2 archived in `E7/dry2_output.txt`: all controls pass, C7 with max upper bound of D = −0.297.
 Hypotheses HG1, HG2, grid, tolerances and budget are unchanged. Output of run 2: `E7/e7b_output.txt`,
 `E7/e7b_results.json`.
+
+## Round F18e (2026-12-18, frozen at tag `prereg/F18-e` before the run): support function, directions φ > π/2
+Origin: round F18d (grid on the wrong side, RESULT "Round F18d") and the float exploration `E7/delta.py`, done after
+that run. **Not a blind test**: the prediction below comes from that exploration.
+Statement d.1 unchanged. Script `E8/f18_e8.py` = `E7/f18_e7b.py` with only: φ = π/2 + j/1000, j = 0, 5, …, 80
+(justification: the extreme point of the set of values of Λ has Re Λ ≈ +0.12 > 0 (`VERIFY_c.md`), so the separating
+direction must tilt to Re < 0, i.e. φ > π/2); grid σ = 1.1320, …, 1.1326; C7 over φ = π/2 + j/100,
+j = −40, −32, …, 40; second-hand values read from `E7/`.
+- **HH1.** σ = 1.1323 is certified (predicted D ≈ +0.0005 near φ = π/2 + 0.035).
+- **HH2.** σ = 1.1322 is not certified (predicted D ≈ −0.0003). Falsified if it is.
+- Reported: for each σ, the best φ, D, and D(π/2); U (smallest grid σ with it and all larger certified).
+- Controls as in d.4 and d.5. Dry run, including C7, archived in `E8/dry_output.txt`: all pass.
+Budget 45 min, usual command line, output `/mnt/data/xdev-cache/f18d/e8_results.json`.
