@@ -1,0 +1,17 @@
+# F20 LOG
+
+| When (CET) | What | Result |
+|---|---|---|
+| 2026-12-18 06:30-07:10 | literature (Q5, Q6), PREREG draft and revision §0b, prior-work check (grep) | no computation; Tier X arithmetic on committed F9-H2 outputs only |
+| 2026-12-18 ~07:14 | PREREG §6 + `E1/f20_e1.py` committed (`4aba922`), tag `prereg/F20` | frozen before any run; no smoke test was run |
+| 2026-12-18 07:15:42 | E1 run, command in `E1/CMD.txt` (flock lock, `taskset -c 2,3`, `nice -n 19`, `timeout 1800`, python-flint 0.9.0, `-I`) | rc = 0, elapsed 0.80 s, cpu 0.75 s, maxrss 29 MB (`E1/e1_time.txt`); budget 30 min, so no coverage limit |
+
+The run took 0.8 s, not minutes: the code evaluates D, the gradient and the Hessian at 25 scales (8 values of a, 15 of b, 2 duals for C2), as point values, not the
+interval covers of F9-H2 it05. Nothing was re-run.
+
+SHA-256 after the run:
+```
+9d5f9e641c0b81f6049f5223127512788555465cfec3fc0f8615208c51713f19  E1/f20_e1.py
+c8377dc30436e05598d10a6ac2d154ceac701cd63bd0db9242d714e703db7109  E1/e1_output.txt
+0ac53d2552b100ee655975ae58e148ebac01f8e09dcbd72971c9aa91340484fd  E1/e1_results.json
+```

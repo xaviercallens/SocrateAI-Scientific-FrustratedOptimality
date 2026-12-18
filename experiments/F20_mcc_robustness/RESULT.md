@@ -1,0 +1,75 @@
+# F20 RESULT, round 1 (2026-12-18, producer report)
+
+Producer: Claude. **Not independently verified** (producer ≠ verifier). No tier is promoted here; the reachable tier
+after verification is B (Arb point values) for the 120 listed points only. Protocol: `PREREG.md` §6, frozen at tag
+`prereg/F20` before the run. Run: `LOG.md`. Raw output: `E1/e1_output.txt`, `E1/e1_results.json`.
+
+**Question.** Add a third scale to the self-dual two-Gaussian potential: T = T_a + δ·T_b (a > a_c, 1 < b < a_c, δ ≥ 0).
+How large can δ get before m.c.c. (i) stops beating FCC/BCC (δ_FB), (ii) stops being a strict local minimiser (δ_loc)?
+
+## Controls: all pass
+
+| Control | Result |
+|---|---|
+| C1, δ = 0 reproduces F9-H2 at a = 12 (D = 9.804381e-21; Hessian/(T−2) = 13.6193, 657.719, 1945.15) | pass |
+| C2, b ↔ 1/b identity for D and the five diagonal Hessian entries, b = 2, 5 (Arb balls) | pass |
+| C3, off-diagonal Hessian entries and gradient at m.c.c. below 1e-60 relative, at all 25 scales | pass |
+| C4, Bain second derivative of T_12 + δT_3 by finite differences of the certified theta (independent of `hess.py`) | +3.758e-20 at 0.99·δ_loc, −3.758e-20 at 1.01·δ_loc: pass |
+
+## H-meta (main): holds at all 120 points
+
+M1 (falsified) = 0, M2 (undecided) = 0. At every grid point, upper(δ_FB) < lower(δ_loc): for every δ in the window
+(δ_FB, δ_loc), m.c.c. is a certified strict local minimiser among covolume-one lattices but FCC and BCC have lower
+energy, i.e. m.c.c. is **metastable before it is destabilised**. When finite, δ_loc is always reached in the Bain
+direction; for b ∈ {10, 10.5, 10.7} (b > a_h = 9.861…) the Hessian of T_b at m.c.c. is positive definite, so δ_loc = +∞.
+
+Ratio δ_FB/δ_loc (window margin; < 1 means H-meta holds):
+
+| a \ b | 1 | 1.5 | 2 | 3 | 4 | 6 | 8 | 9 | 9.5 | 9.8 | ≥10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10.8 | 0.053 | 0.053 | 0.052 | 0.052 | 0.051 | 0.048 | 0.040 | 0.029 | 0.017 | 0.004 | 0 (δ_loc = ∞) |
+| 11 | 0.202 | 0.200 | 0.199 | 0.197 | 0.195 | 0.184 | 0.152 | 0.111 | 0.065 | 0.014 | 0 |
+| 12 | 0.526 | 0.523 | 0.519 | 0.515 | 0.510 | 0.479 | 0.398 | 0.289 | 0.170 | 0.038 | 0 |
+| 13 | 0.643 | 0.639 | 0.634 | 0.629 | 0.623 | 0.585 | 0.486 | 0.353 | 0.207 | 0.046 | 0 |
+| 16 | 0.757 | 0.753 | 0.746 | 0.741 | 0.734 | 0.689 | 0.572 | 0.416 | 0.244 | 0.054 | 0 |
+| 20 | 0.794 | 0.789 | 0.783 | 0.777 | 0.769 | 0.723 | 0.600 | 0.436 | 0.256 | 0.057 | 0 |
+| 24 | 0.807 | 0.803 | 0.796 | 0.790 | 0.782 | 0.735 | 0.610 | 0.443 | 0.260 | 0.058 | 0 |
+| 30 | 0.827 | 0.823 | 0.816 | 0.810 | 0.802 | 0.754 | 0.625 | 0.454 | 0.267 | 0.059 | 0 |
+
+(Columns 1.25 and 5 are in `E1/e1_output.txt`.) M3 = max ratio = 0.827, at (a, b) = (30, 1): the margin is smallest
+at large a and at b = 1.
+
+## H-scale (secondary): FALSIFIED as stated
+
+The absolute spread of δ_FB over the grid is 1.7e45 (> 1e10, as predicted), but the spread of the normalised
+threshold δ_FB·(T_b(mcc) − 2)/(T_a(mcc) − 2) is 4.5e4 (from 0.028 at (10.8, 6) to 1259 at (30, 10.7)), **not below
+1e3**. The prediction was extrapolated from a = 12 only (it02 column); the normalisation removes about 41 of the 45 orders
+of magnitude, but the remaining spread comes from a (D(a)/(T_a − 2) grows from about 1e-3 at a = 10.8 to order 1 at
+a = 30) and from b → a_c (D(b) → 0). So "the fragility is a scale mismatch" is supported only qualitatively; the
+preregistered quantitative form fails, and is reported as failed.
+
+## Observation made after the run (not preregistered, exact algebra, Tier C until checked)
+
+When δ_loc is reached in the Bain direction (all finite cases here), the ratio factorises:
+δ_FB/δ_loc = g(a)/g(b), with g(c) = D(c)/h_Bain(c) (h_Bain = Bain entry of the Hessian of T_c at m.c.c.; for b < a_h
+both D(b) and h_Bain(b) are < 0, so g(b) > 0). The table is indeed a product of a row factor and a column factor. Hence
+H-meta for ALL a > a_c and ALL b ∈ (1/a_h, a_h) is equivalent to **sup_{a > a_c} g(a) < inf_{1/a_h < b < a_h} g(b)**, two
+one-variable statements. Since T_{1/b} = b^{3/2}T_b, g(1/b) = g(b), so b = 1 is a critical point of g in log b; the grid
+says inf g(b) is near b = 1 and that g(a) increases with a (ratio 0.053 → 0.827). Whether lim_{a→∞} g(a) < g(1)
+(i.e. the ratio stays below 1 as a → ∞) is the open point; the large-a limit should be computable from the first
+shells of m.c.c., FCC and BCC. This is the natural round 2: certify g on intervals (interval Arb in a and b, as in
+it05's `diag_cover`) plus an analytic large-a tail. Not started; needs a dated addendum or a new preregistration.
+
+## What this says and does not say
+
+- Says (Tier B after verification): at the 120 listed points, for the perturbation f_a + δ·f_b among lattices, there
+  is a non-empty window of δ where m.c.c. is a strict local minimiser that loses to FCC/BCC.
+- Does not say: anything between grid points; anything for b ≥ a_c, non-self-dual or alternating-sign perturbations
+  (round 2 of the PREREG), non-lattice periodic sets; that δ_FB is the true global flip threshold (it is an upper
+  bound: another lattice could win earlier).
+- No novelty claim. Related, cited: Bétermin-Petrache arXiv:1806.02233 (Question 1.6, 2D); F11-E3 (f_{a,u}); F15-N
+  (configuration-side stability).
+
+**Verification request.** An independent verifier should re-run `E1/f20_e1.py` from a fresh clone at tag
+`prereg/F20`, recompute δ_FB and δ_loc at a sample of points with independent code (e.g. mpmath theta sums and finite
+differences, not `hess.py`), check the factorisation algebra, and write `VERIFY.md`. Tier decisions are Xav's.

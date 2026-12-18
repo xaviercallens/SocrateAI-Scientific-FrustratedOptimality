@@ -1,0 +1,151 @@
+  computed c=12: D=[9.80438e-21 +/- 6.82e-28] scale=[2.75952e-19 +/- 4.27e-25] diag/scale=Bain:13.6193, x2-y2:657.719, xy:657.719, xz:1945.15, yz:1945.15 |offdiag|<=3.3e-104 |grad|<=1.5e-105  [0s]
+C1 (reproduce F9-H2 at a = 12): True
+  computed c=0.5: D=[-0.000237606 +/- 4.89e-10] scale=[3.68303 +/- 3.29e-6] diag/scale=Bain:-0.0128386, x2-y2:0.119822, xy:0.119822, xz:0.273879, yz:0.273879 |offdiag|<=6.1e-88 |grad|<=2.9e-88  [0s]
+  computed c=2: D=[-8.40062e-5 +/- 3.44e-11] scale=[0.00925336 +/- 4.25e-9] diag/scale=Bain:-1.80667, x2-y2:16.8616, xy:16.8616, xz:38.5407, yz:38.5407 |offdiag|<=1.3e-89 |grad|<=2.5e-90  [0s]
+  computed c=0.2: D=[-4.44905e-8 +/- 3.08e-14] scale=[20.3607 +/- 1.92e-5] diag/scale=Bain:-4.17758e-07, x2-y2:5.62053e-06, xy:5.62053e-06, xz:1.64624e-05, yz:1.64624e-05 |offdiag|<=3.0e-87 |grad|<=1.5e-87  [0s]
+  computed c=5: D=[-3.97935e-9 +/- 4.05e-15] scale=[9.49933e-8 +/- 4.67e-14] diag/scale=Bain:-8.00882, x2-y2:107.751, xy:107.751, xz:315.6, yz:315.6 |offdiag|<=1.0e-93 |grad|<=1.1e-94  [0s]
+C2 (duality b <-> 1/b): [{'b': '2', '1/b': '0.5', 'D_identity': True, 'H_identity': True}, {'b': '5', '1/b': '0.2', 'D_identity': True, 'H_identity': True}]
+  computed c=10.8: D=[3.62401e-20 +/- 2.96e-26] scale=[2.61381e-17 +/- 4.95e-23] diag/scale=Bain:5.26906, x2-y2:528.357, xy:528.357, xz:1569.39, yz:1569.39 |offdiag|<=2.6e-102 |grad|<=1.3e-103  [0s]
+  computed c=1: D=[-0.000778142 +/- 2.43e-10] scale=[0.463851 +/- 3.26e-7] diag/scale=Bain:-0.338517, x2-y2:2.76088, xy:2.76088, xz:5.64469, yz:5.64469 |offdiag|<=1.8e-88 |grad|<=5.7e-89  [0s]
+a= 10.8 b=    1: delta_FB=[4.6573e-17 +/- 3.43e-22]  delta_loc in [8.77101e-16, 8.77101e-16] (Bain)  FB/loc=0.0531  normalised delta_FB=0.8265  -> H-meta holds
+  computed c=1.25: D=[-0.000554709 +/- 3.25e-10] scale=[0.172466 +/- 2.16e-7] diag/scale=Bain:-0.647878, x2-y2:5.37135, xy:5.37135, xz:11.1189, yz:11.1189 |offdiag|<=9.4e-89 |grad|<=2.7e-89  [0s]
+a= 10.8 b= 1.25: delta_FB=[6.5332e-17 +/- 1.77e-22]  delta_loc in [1.23257e-15, 1.23257e-15] (Bain)  FB/loc=0.053  normalised delta_FB=0.4311  -> H-meta holds
+  computed c=1.5: D=[-0.000324550 +/- 2.41e-10] scale=[0.0647050 +/- 6.43e-9] diag/scale=Bain:-1.00648, x2-y2:8.65006, xy:8.65006, xz:18.4125, yz:18.4125 |offdiag|<=5.4e-89 |grad|<=1.3e-89  [0s]
+a= 10.8 b=  1.5: delta_FB=[1.1166e-16 +/- 2.62e-21]  delta_loc in [2.11479e-15, 2.11479e-15] (Bain)  FB/loc=0.0528  normalised delta_FB=0.2764  -> H-meta holds
+a= 10.8 b=    2: delta_FB=[4.3140e-16 +/- 1.91e-21]  delta_loc in [8.23816e-15, 8.23816e-15] (Bain)  FB/loc=0.05237  normalised delta_FB=0.1527  -> H-meta holds
+  computed c=3: D=[-3.73646e-6 +/- 4.10e-12] scale=[0.000196392 +/- 3.34e-10] diag/scale=Bain:-3.75646, x2-y2:39.0287, xy:39.0287, xz:101.367, yz:101.367 |offdiag|<=7.8e-91 |grad|<=1.2e-91  [0s]
+a= 10.8 b=    3: delta_FB=[9.6990e-15 +/- 4.40e-20]  delta_loc in [1.86684e-13, 1.86684e-13] (Bain)  FB/loc=0.05195  normalised delta_FB=0.07287  -> H-meta holds
+  computed c=4: D=[-1.32486e-7 +/- 4.97e-13] scale=[4.28676e-6 +/- 9.27e-13] diag/scale=Bain:-6.04456, x2-y2:69.0103, xy:69.0103, xz:194.024, yz:194.024 |offdiag|<=2.7e-92 |grad|<=3.1e-93  [0s]
+a= 10.8 b=    4: delta_FB=[2.7354e-13 +/- 1.72e-18]  delta_loc in [5.31513e-12, 5.31513e-12] (Bain)  FB/loc=0.05146  normalised delta_FB=0.04486  -> H-meta holds
+a= 10.8 b=    5: delta_FB=[9.1070e-12 +/- 3.83e-17]  delta_loc in [1.81028e-10, 1.81028e-10] (Bain)  FB/loc=0.05031  normalised delta_FB=0.0331  -> H-meta holds
+  computed c=6: D=[-1.04040e-10 +/- 4.68e-16] scale=[2.12221e-9 +/- 2.63e-15] diag/scale=Bain:-9.01008, x2-y2:156.049, xy:156.049, xz:465.34, yz:465.34 |offdiag|<=4.2e-95 |grad|<=3.6e-96  [0s]
+a= 10.8 b=    6: delta_FB=[3.4833e-10 +/- 2.76e-15]  delta_loc in [7.20262e-09, 7.20262e-09] (Bain)  FB/loc=0.04836  normalised delta_FB=0.02828  -> H-meta holds
+  computed c=8: D=[-4.89318e-14 +/- 3.52e-20] scale=[1.07084e-12 +/- 4.73e-18] diag/scale=Bain:-6.96789, x2-y2:282.78, xy:282.78, xz:847.966, yz:847.966 |offdiag|<=3.9e-98 |grad|<=2.5e-99  [0s]
+a= 10.8 b=    8: delta_FB=[7.4063e-7 +/- 4.16e-12]  delta_loc in [1.84578e-05, 1.84578e-05] (Bain)  FB/loc=0.04013  normalised delta_FB=0.03034  -> H-meta holds
+  computed c=9: D=[-8.29733e-16 +/- 8.44e-24] scale=[2.41107e-14 +/- 4.39e-21] diag/scale=Bain:-3.81386, x2-y2:361.39, xy:361.39, xz:1080.7, yz:1080.7 |offdiag|<=1.4e-99 |grad|<=8.5e-101  [0s]
+a= 10.8 b=    9: delta_FB=[4.3677e-5 +/- 1.44e-10]  delta_loc in [0.00149773, 0.00149773] (Bain)  FB/loc=0.02916  normalised delta_FB=0.04029  -> H-meta holds
+  computed c=9.5: D=[-9.55949e-17 +/- 3.25e-23] scale=[3.61879e-15 +/- 5.35e-22] diag/scale=Bain:-1.72007, x2-y2:404.495, xy:404.495, xz:1207.44, yz:1207.44 |offdiag|<=2.4e-100 |grad|<=1.4e-101  [0s]
+a= 10.8 b=  9.5: delta_FB=[0.00037910 +/- 9.49e-10]  delta_loc in [0.0221258, 0.0221258] (Bain)  FB/loc=0.01713  normalised delta_FB=0.05249  -> H-meta holds
+  computed c=9.8: D=[-2.42238e-17 +/- 2.10e-23] scale=[1.15984e-15 +/- 3.46e-21] diag/scale=Bain:-0.302888, x2-y2:431.57, xy:431.57, xz:1286.81, yz:1286.81 |offdiag|<=8.9e-101 |grad|<=4.9e-102  [0s]
+a= 10.8 b=  9.8: delta_FB=[0.0014961 +/- 4.41e-8]  delta_loc in [0.392036, 0.392036] (Bain)  FB/loc=0.003816  normalised delta_FB=0.06639  -> H-meta holds
+  computed c=10: D=[-9.17936e-18 +/- 3.08e-24] scale=[5.43206e-16 +/- 2.30e-22] diag/scale=Bain:0.707913, x2-y2:450.123, xy:450.123, xz:1341.11, yz:1341.11 |offdiag|<=3.6e-101 |grad|<=2.0e-102  [0s]
+a= 10.8 b=   10: delta_FB=[0.0039480 +/- 4.56e-10]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=0.08205  -> H-meta holds
+  computed c=10.5: D=[-4.81331e-19 +/- 6.89e-26] scale=[8.15456e-17 +/- 4.02e-23] diag/scale=Bain:3.4625, x2-y2:498.267, xy:498.267, xz:1481.7, yz:1481.7 |offdiag|<=7.7e-102 |grad|<=4.0e-103  [0s]
+a= 10.8 b= 10.5: delta_FB=[0.075291 +/- 4.83e-7]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=0.2349  -> H-meta holds
+  computed c=10.7: D=[-4.20137e-20 +/- 9.62e-27] scale=[3.81929e-17 +/- 4.60e-24] diag/scale=Bain:4.65418, x2-y2:518.227, xy:518.227, xz:1539.88, yz:1539.88 |offdiag|<=3.7e-102 |grad|<=1.9e-103  [0s]
+a= 10.8 b= 10.7: delta_FB=[0.86258 +/- 9.40e-7]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=1.26  -> H-meta holds
+  computed c=11: D=[7.99216e-20 +/- 6.1e-28] scale=[1.22423e-17 +/- 3.61e-23] diag/scale=Bain:6.53665, x2-y2:548.918, xy:548.918, xz:1629.24, yz:1629.24 |offdiag|<=1.3e-102 |grad|<=6.2e-104  [0s]
+a=   11 b=    1: delta_FB=[1.0271e-16 +/- 1.73e-21]  delta_loc in [5.09634e-16, 5.09634e-16] (Bain)  FB/loc=0.2015  normalised delta_FB=3.892  -> H-meta holds
+a=   11 b= 1.25: delta_FB=[1.4408e-16 +/- 1.49e-21]  delta_loc in [7.16178e-16, 7.16178e-16] (Bain)  FB/loc=0.2012  normalised delta_FB=2.03  -> H-meta holds
+a=   11 b=  1.5: delta_FB=[2.4625e-16 +/- 3.41e-21]  delta_loc in [1.22878e-15, 1.22878e-15] (Bain)  FB/loc=0.2004  normalised delta_FB=1.302  -> H-meta holds
+a=   11 b=    2: delta_FB=[9.5138e-16 +/- 2.99e-21]  delta_loc in [4.78674e-15, 4.78674e-15] (Bain)  FB/loc=0.1988  normalised delta_FB=0.7191  -> H-meta holds
+a=   11 b=    3: delta_FB=[2.1390e-14 +/- 3.66e-19]  delta_loc in [1.08471e-13, 1.08471e-13] (Bain)  FB/loc=0.1972  normalised delta_FB=0.3431  -> H-meta holds
+a=   11 b=    4: delta_FB=[6.0324e-13 +/- 3.37e-18]  delta_loc in [3.08833e-12, 3.08833e-12] (Bain)  FB/loc=0.1953  normalised delta_FB=0.2112  -> H-meta holds
+a=   11 b=    5: delta_FB=[2.0084e-11 +/- 6.39e-17]  delta_loc in [1.05185e-10, 1.05185e-10] (Bain)  FB/loc=0.1909  normalised delta_FB=0.1558  -> H-meta holds
+a=   11 b=    6: delta_FB=[7.6818e-10 +/- 1.98e-15]  delta_loc in [4.18504e-09, 4.18504e-09] (Bain)  FB/loc=0.1836  normalised delta_FB=0.1332  -> H-meta holds
+a=   11 b=    8: delta_FB=[1.6333e-6 +/- 2.76e-11]  delta_loc in [1.07248e-05, 1.07248e-05] (Bain)  FB/loc=0.1523  normalised delta_FB=0.1429  -> H-meta holds
+a=   11 b=    9: delta_FB=[9.6322e-5 +/- 6.98e-11]  delta_loc in [0.000870247, 0.000870247] (Bain)  FB/loc=0.1107  normalised delta_FB=0.1897  -> H-meta holds
+a=   11 b=  9.5: delta_FB=[0.00083604 +/- 4.33e-9]  delta_loc in [0.012856, 0.012856] (Bain)  FB/loc=0.06503  normalised delta_FB=0.2471  -> H-meta holds
+a=   11 b=  9.8: delta_FB=[0.0032993 +/- 3.57e-9]  delta_loc in [0.22779, 0.22779] (Bain)  FB/loc=0.01448  normalised delta_FB=0.3126  -> H-meta holds
+a=   11 b=   10: delta_FB=[0.0087067 +/- 3.93e-8]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=0.3863  -> H-meta holds
+a=   11 b= 10.5: delta_FB=[0.16604 +/- 2.89e-6]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=1.106  -> H-meta holds
+a=   11 b= 10.7: delta_FB=[1.9023 +/- 2.49e-5]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=5.935  -> H-meta holds
+a=   12 b=    1: delta_FB=[1.2600e-17 +/- 2.65e-22]  delta_loc in [2.39348e-17, 2.39348e-17] (Bain)  FB/loc=0.5264  normalised delta_FB=21.18  -> H-meta holds
+a=   12 b= 1.25: delta_FB=[1.7675e-17 +/- 1.72e-22]  delta_loc in [3.36351e-17, 3.36351e-17] (Bain)  FB/loc=0.5255  normalised delta_FB=11.05  -> H-meta holds
+a=   12 b=  1.5: delta_FB=[3.0209e-17 +/- 1.31e-22]  delta_loc in [5.77095e-17, 5.77095e-17] (Bain)  FB/loc=0.5235  normalised delta_FB=7.083  -> H-meta holds
+a=   12 b=    2: delta_FB=[1.1671e-16 +/- 1.56e-22]  delta_loc in [2.24807e-16, 2.24807e-16] (Bain)  FB/loc=0.5192  normalised delta_FB=3.914  -> H-meta holds
+a=   12 b=    3: delta_FB=[2.6240e-15 +/- 2.71e-20]  delta_loc in [5.09433e-15, 5.09433e-15] (Bain)  FB/loc=0.5151  normalised delta_FB=1.867  -> H-meta holds
+a=   12 b=    4: delta_FB=[7.4003e-14 +/- 1.33e-19]  delta_loc in [1.45042e-13, 1.45042e-13] (Bain)  FB/loc=0.5102  normalised delta_FB=1.15  -> H-meta holds
+a=   12 b=    5: delta_FB=[2.4638e-12 +/- 1.22e-17]  delta_loc in [4.93999e-12, 4.93999e-12] (Bain)  FB/loc=0.4987  normalised delta_FB=0.8481  -> H-meta holds
+a=   12 b=    6: delta_FB=[9.4236e-11 +/- 2.23e-16]  delta_loc in [1.96549e-10, 1.96549e-10] (Bain)  FB/loc=0.4795  normalised delta_FB=0.7247  -> H-meta holds
+a=   12 b=    8: delta_FB=[2.0037e-7 +/- 1.58e-12]  delta_loc in [5.03687e-07, 5.03687e-07] (Bain)  FB/loc=0.3978  normalised delta_FB=0.7775  -> H-meta holds
+a=   12 b=    9: delta_FB=[1.1816e-5 +/- 3.08e-10]  delta_loc in [4.08709e-05, 4.08709e-05] (Bain)  FB/loc=0.2891  normalised delta_FB=1.032  -> H-meta holds
+a=   12 b=  9.5: delta_FB=[0.00010256 +/- 1.72e-9]  delta_loc in [0.00060378, 0.00060378] (Bain)  FB/loc=0.1699  normalised delta_FB=1.345  -> H-meta holds
+a=   12 b=  9.8: delta_FB=[0.00040474 +/- 2.00e-9]  delta_loc in [0.0106981, 0.0106981] (Bain)  FB/loc=0.03783  normalised delta_FB=1.701  -> H-meta holds
+a=   12 b=   10: delta_FB=[0.0010681 +/- 1.06e-8]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=2.103  -> H-meta holds
+a=   12 b= 10.5: delta_FB=[0.020369 +/- 3.08e-7]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=6.019  -> H-meta holds
+a=   12 b= 10.7: delta_FB=[0.23336 +/- 1.57e-6]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=32.3  -> H-meta holds
+  computed c=13: D=[4.34192e-22 +/- 4.75e-28] scale=[6.22075e-21 +/- 6.11e-28] diag/scale=Bain:21.9151, x2-y2:776.483, xy:776.483, xz:2288.89, yz:2288.89 |offdiag|<=1.1e-105 |grad|<=4.5e-107  [1s]
+a=   13 b=    1: delta_FB=[5.5799e-19 +/- 3.66e-24]  delta_loc in [8.68216e-19, 8.68216e-19] (Bain)  FB/loc=0.6427  normalised delta_FB=41.61  -> H-meta holds
+a=   13 b= 1.25: delta_FB=[7.8274e-19 +/- 3.50e-25]  delta_loc in [1.22009e-18, 1.22009e-18] (Bain)  FB/loc=0.6415  normalised delta_FB=21.7  -> H-meta holds
+a=   13 b=  1.5: delta_FB=[1.3378e-18 +/- 2.83e-23]  delta_loc in [2.09336e-18, 2.09336e-18] (Bain)  FB/loc=0.6391  normalised delta_FB=13.92  -> H-meta holds
+a=   13 b=    2: delta_FB=[5.1686e-18 +/- 2.56e-23]  delta_loc in [8.15471e-18, 8.15471e-18] (Bain)  FB/loc=0.6338  normalised delta_FB=7.688  -> H-meta holds
+a=   13 b=    3: delta_FB=[1.1620e-16 +/- 4.11e-21]  delta_loc in [1.84793e-16, 1.84793e-16] (Bain)  FB/loc=0.6288  normalised delta_FB=3.669  -> H-meta holds
+a=   13 b=    4: delta_FB=[3.2773e-15 +/- 4.17e-20]  delta_loc in [5.26129e-15, 5.26129e-15] (Bain)  FB/loc=0.6229  normalised delta_FB=2.258  -> H-meta holds
+a=   13 b=    5: delta_FB=[1.0911e-13 +/- 1.30e-18]  delta_loc in [1.79194e-13, 1.79194e-13] (Bain)  FB/loc=0.6089  normalised delta_FB=1.666  -> H-meta holds
+a=   13 b=    6: delta_FB=[4.1733e-12 +/- 3.76e-18]  delta_loc in [7.12966e-12, 7.12966e-12] (Bain)  FB/loc=0.5853  normalised delta_FB=1.424  -> H-meta holds
+a=   13 b=    8: delta_FB=[8.8734e-9 +/- 2.77e-14]  delta_loc in [1.82708e-08, 1.82708e-08] (Bain)  FB/loc=0.4857  normalised delta_FB=1.527  -> H-meta holds
+a=   13 b=    9: delta_FB=[5.2329e-7 +/- 1.80e-12]  delta_loc in [1.48256e-06, 1.48256e-06] (Bain)  FB/loc=0.353  normalised delta_FB=2.028  -> H-meta holds
+a=   13 b=  9.5: delta_FB=[4.5420e-6 +/- 3.05e-12]  delta_loc in [2.19016e-05, 2.19016e-05] (Bain)  FB/loc=0.2074  normalised delta_FB=2.642  -> H-meta holds
+a=   13 b=  9.8: delta_FB=[1.7924e-5 +/- 2.26e-10]  delta_loc in [0.000388065, 0.000388065] (Bain)  FB/loc=0.04619  normalised delta_FB=3.342  -> H-meta holds
+a=   13 b=   10: delta_FB=[4.7301e-5 +/- 6.31e-11]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=4.13  -> H-meta holds
+a=   13 b= 10.5: delta_FB=[0.00090207 +/- 3.83e-9]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=11.82  -> H-meta holds
+a=   13 b= 10.7: delta_FB=[0.010335 +/- 4.53e-7]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=63.45  -> H-meta holds
+  computed c=16: D=[1.43911e-26 +/- 1.61e-32] scale=[7.12786e-26 +/- 2.98e-32] diag/scale=Bain:53.8329, x2-y2:1192.28, xy:1192.28, xz:3487.32, yz:3487.32 |offdiag|<=1.6e-110 |grad|<=5.5e-112  [1s]
+a=   16 b=    1: delta_FB=[1.8494e-23 +/- 1.68e-28]  delta_loc in [2.44371e-23, 2.44371e-23] (Bain)  FB/loc=0.7568  normalised delta_FB=120.4  -> H-meta holds
+a=   16 b= 1.25: delta_FB=[2.5943e-23 +/- 4.99e-28]  delta_loc in [3.43409e-23, 3.43409e-23] (Bain)  FB/loc=0.7555  normalised delta_FB=62.77  -> H-meta holds
+a=   16 b=  1.5: delta_FB=[4.4342e-23 +/- 3.79e-28]  delta_loc in [5.89204e-23, 5.89204e-23] (Bain)  FB/loc=0.7526  normalised delta_FB=40.25  -> H-meta holds
+a=   16 b=    2: delta_FB=[1.7131e-22 +/- 2.87e-28]  delta_loc in [2.29525e-22, 2.29525e-22] (Bain)  FB/loc=0.7464  normalised delta_FB=22.24  -> H-meta holds
+a=   16 b=    3: delta_FB=[3.8515e-21 +/- 2.48e-26]  delta_loc in [5.20123e-21, 5.20123e-21] (Bain)  FB/loc=0.7405  normalised delta_FB=10.61  -> H-meta holds
+a=   16 b=    4: delta_FB=[1.0862e-19 +/- 3.03e-24]  delta_loc in [1.48086e-19, 1.48086e-19] (Bain)  FB/loc=0.7335  normalised delta_FB=6.533  -> H-meta holds
+a=   16 b=    5: delta_FB=[3.6164e-18 +/- 3.72e-23]  delta_loc in [5.04366e-18, 5.04366e-18] (Bain)  FB/loc=0.717  normalised delta_FB=4.82  -> H-meta holds
+a=   16 b=    6: delta_FB=[1.3832e-16 +/- 1.99e-21]  delta_loc in [2.00674e-16, 2.00674e-16] (Bain)  FB/loc=0.6893  normalised delta_FB=4.118  -> H-meta holds
+a=   16 b=    8: delta_FB=[2.9411e-13 +/- 4.86e-18]  delta_loc in [5.14257e-13, 5.14257e-13] (Bain)  FB/loc=0.5719  normalised delta_FB=4.418  -> H-meta holds
+a=   16 b=    9: delta_FB=[1.7344e-11 +/- 2.35e-16]  delta_loc in [4.17285e-11, 4.17285e-11] (Bain)  FB/loc=0.4156  normalised delta_FB=5.867  -> H-meta holds
+a=   16 b=  9.5: delta_FB=[1.5054e-10 +/- 2.34e-15]  delta_loc in [6.1645e-10, 6.1645e-10] (Bain)  FB/loc=0.2442  normalised delta_FB=7.643  -> H-meta holds
+a=   16 b=  9.8: delta_FB=[5.9409e-10 +/- 8.66e-16]  delta_loc in [1.09226e-08, 1.09226e-08] (Bain)  FB/loc=0.05439  normalised delta_FB=9.667  -> H-meta holds
+a=   16 b=   10: delta_FB=[1.5678e-9 +/- 3.51e-14]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=11.95  -> H-meta holds
+a=   16 b= 10.5: delta_FB=[2.9899e-8 +/- 4.86e-13]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=34.21  -> H-meta holds
+a=   16 b= 10.7: delta_FB=[3.4253e-7 +/- 3.21e-12]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=183.5  -> H-meta holds
+  computed c=20: D=[8.14125e-33 +/- 1.26e-39] scale=[1.84146e-32 +/- 3.39e-38] diag/scale=Bain:112.392, x2-y2:1885.07, xy:1885.07, xz:5475.82, yz:5475.82 |offdiag|<=8.2e-117 |grad|<=2.5e-118  [1s]
+a=   20 b=    1: delta_FB=[1.0462e-29 +/- 4.24e-34]  delta_loc in [1.31806e-29, 1.31806e-29] (Bain)  FB/loc=0.7938  normalised delta_FB=263.5  -> H-meta holds
+a=   20 b= 1.25: delta_FB=[1.4677e-29 +/- 3.80e-34]  delta_loc in [1.85225e-29, 1.85225e-29] (Bain)  FB/loc=0.7924  normalised delta_FB=137.5  -> H-meta holds
+a=   20 b=  1.5: delta_FB=[2.5085e-29 +/- 2.90e-34]  delta_loc in [3.178e-29, 3.178e-29] (Bain)  FB/loc=0.7893  normalised delta_FB=88.14  -> H-meta holds
+a=   20 b=    2: delta_FB=[9.6912e-29 +/- 4.36e-34]  delta_loc in [1.23799e-28, 1.23799e-28] (Bain)  FB/loc=0.7828  normalised delta_FB=48.7  -> H-meta holds
+a=   20 b=    3: delta_FB=[2.1789e-27 +/- 3.56e-32]  delta_loc in [2.80539e-27, 2.80539e-27] (Bain)  FB/loc=0.7767  normalised delta_FB=23.24  -> H-meta holds
+a=   20 b=    4: delta_FB=[6.1450e-26 +/- 3.52e-31]  delta_loc in [7.98732e-26, 7.98732e-26] (Bain)  FB/loc=0.7693  normalised delta_FB=14.3  -> H-meta holds
+a=   20 b=    5: delta_FB=[2.0459e-24 +/- 2.81e-29]  delta_loc in [2.7204e-24, 2.7204e-24] (Bain)  FB/loc=0.752  normalised delta_FB=10.55  -> H-meta holds
+a=   20 b=    6: delta_FB=[7.8251e-23 +/- 2.11e-28]  delta_loc in [1.08237e-22, 1.08237e-22] (Bain)  FB/loc=0.723  normalised delta_FB=9.018  -> H-meta holds
+a=   20 b=    8: delta_FB=[1.6638e-19 +/- 3.74e-25]  delta_loc in [2.77375e-19, 2.77375e-19] (Bain)  FB/loc=0.5998  normalised delta_FB=9.675  -> H-meta holds
+a=   20 b=    9: delta_FB=[9.8119e-18 +/- 1.04e-23]  delta_loc in [2.25072e-17, 2.25072e-17] (Bain)  FB/loc=0.4359  normalised delta_FB=12.85  -> H-meta holds
+a=   20 b=  9.5: delta_FB=[8.5164e-17 +/- 2.03e-23]  delta_loc in [3.32495e-16, 3.32495e-16] (Bain)  FB/loc=0.2561  normalised delta_FB=16.74  -> H-meta holds
+a=   20 b=  9.8: delta_FB=[3.3608e-16 +/- 5.00e-21]  delta_loc in [5.89133e-15, 5.89133e-15] (Bain)  FB/loc=0.05705  normalised delta_FB=21.17  -> H-meta holds
+a=   20 b=   10: delta_FB=[8.8691e-16 +/- 2.20e-21]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=26.16  -> H-meta holds
+a=   20 b= 10.5: delta_FB=[1.6914e-14 +/- 3.13e-20]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=74.9  -> H-meta holds
+a=   20 b= 10.7: delta_FB=[1.9378e-13 +/- 3.91e-18]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=401.9  -> H-meta holds
+  computed c=24: D=[3.59744e-39 +/- 7.29e-46] scale=[4.75740e-39 +/- 4.62e-45] diag/scale=Bain:189.051, x2-y2:2735.82, xy:2735.82, xz:7910.94, yz:7910.94 |offdiag|<=3.9e-123 |grad|<=9.7e-125  [1s]
+a=   24 b=    1: delta_FB=[4.6231e-36 +/- 1.75e-41]  delta_loc in [5.72782e-36, 5.72782e-36] (Bain)  FB/loc=0.8071  normalised delta_FB=450.8  -> H-meta holds
+a=   24 b= 1.25: delta_FB=[6.4853e-36 +/- 2.07e-41]  delta_loc in [8.04919e-36, 8.04919e-36] (Bain)  FB/loc=0.8057  normalised delta_FB=235.1  -> H-meta holds
+a=   24 b=  1.5: delta_FB=[1.1084e-35 +/- 3.88e-40]  delta_loc in [1.38104e-35, 1.38104e-35] (Bain)  FB/loc=0.8026  normalised delta_FB=150.8  -> H-meta holds
+a=   24 b=    2: delta_FB=[4.2823e-35 +/- 4.98e-40]  delta_loc in [5.37985e-35, 5.37985e-35] (Bain)  FB/loc=0.796  normalised delta_FB=83.29  -> H-meta holds
+a=   24 b=    3: delta_FB=[9.6279e-34 +/- 2.81e-39]  delta_loc in [1.21912e-33, 1.21912e-33] (Bain)  FB/loc=0.7897  normalised delta_FB=39.75  -> H-meta holds
+a=   24 b=    4: delta_FB=[2.7153e-32 +/- 2.64e-37]  delta_loc in [3.471e-32, 3.471e-32] (Bain)  FB/loc=0.7823  normalised delta_FB=24.47  -> H-meta holds
+a=   24 b=    5: delta_FB=[9.0403e-31 +/- 3.70e-36]  delta_loc in [1.18219e-30, 1.18219e-30] (Bain)  FB/loc=0.7647  normalised delta_FB=18.05  -> H-meta holds
+a=   24 b=    6: delta_FB=[3.4577e-29 +/- 3.22e-34]  delta_loc in [4.70361e-29, 4.70361e-29] (Bain)  FB/loc=0.7351  normalised delta_FB=15.42  -> H-meta holds
+a=   24 b=    8: delta_FB=[7.3520e-26 +/- 4.63e-31]  delta_loc in [1.20537e-25, 1.20537e-25] (Bain)  FB/loc=0.6099  normalised delta_FB=16.55  -> H-meta holds
+a=   24 b=    9: delta_FB=[4.3357e-24 +/- 3.94e-29]  delta_loc in [9.78079e-24, 9.78079e-24] (Bain)  FB/loc=0.4433  normalised delta_FB=21.97  -> H-meta holds
+a=   24 b=  9.5: delta_FB=[3.7632e-23 +/- 1.28e-28]  delta_loc in [1.4449e-22, 1.4449e-22] (Bain)  FB/loc=0.2604  normalised delta_FB=28.63  -> H-meta holds
+a=   24 b=  9.8: delta_FB=[1.4851e-22 +/- 1.36e-27]  delta_loc in [2.56015e-21, 2.56015e-21] (Bain)  FB/loc=0.05801  normalised delta_FB=36.21  -> H-meta holds
+a=   24 b=   10: delta_FB=[3.9191e-22 +/- 4.74e-27]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=44.75  -> H-meta holds
+a=   24 b= 10.5: delta_FB=[7.4739e-21 +/- 4.26e-26]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=128.1  -> H-meta holds
+a=   24 b= 10.7: delta_FB=[8.5625e-20 +/- 4.41e-25]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=687.4  -> H-meta holds
+  computed c=30: D=[8.65509e-49 +/- 4.81e-55] scale=[6.24714e-49 +/- 4.04e-55] diag/scale=Bain:337.914, x2-y2:4308.04, xy:4308.04, xz:12401.1, yz:12401.1 |offdiag|<=1.2e-132 |grad|<=2.2e-134  [1s]
+a=   30 b=    1: delta_FB=[1.1123e-45 +/- 2.27e-50]  delta_loc in [1.3444e-45, 1.3444e-45] (Bain)  FB/loc=0.8273  normalised delta_FB=825.9  -> H-meta holds
+a=   30 b= 1.25: delta_FB=[1.5603e-45 +/- 4.45e-51]  delta_loc in [1.88926e-45, 1.88926e-45] (Bain)  FB/loc=0.8259  normalised delta_FB=430.8  -> H-meta holds
+a=   30 b=  1.5: delta_FB=[2.6668e-45 +/- 3.40e-51]  delta_loc in [3.24151e-45, 3.24151e-45] (Bain)  FB/loc=0.8227  normalised delta_FB=276.2  -> H-meta holds
+a=   30 b=    2: delta_FB=[1.0303e-44 +/- 8.04e-50]  delta_loc in [1.26273e-44, 1.26273e-44] (Bain)  FB/loc=0.8159  normalised delta_FB=152.6  -> H-meta holds
+a=   30 b=    3: delta_FB=[2.3164e-43 +/- 1.36e-48]  delta_loc in [2.86145e-43, 2.86145e-43] (Bain)  FB/loc=0.8095  normalised delta_FB=72.82  -> H-meta holds
+a=   30 b=    4: delta_FB=[6.5328e-42 +/- 1.28e-47]  delta_loc in [8.14694e-42, 8.14694e-42] (Bain)  FB/loc=0.8019  normalised delta_FB=44.83  -> H-meta holds
+a=   30 b=    5: delta_FB=[2.1750e-40 +/- 6.0e-48]  delta_loc in [2.77477e-40, 2.77477e-40] (Bain)  FB/loc=0.7838  normalised delta_FB=33.07  -> H-meta holds
+a=   30 b=    6: delta_FB=[8.3190e-39 +/- 3.05e-44]  delta_loc in [1.104e-38, 1.104e-38] (Bain)  FB/loc=0.7535  normalised delta_FB=28.26  -> H-meta holds
+a=   30 b=    8: delta_FB=[1.7688e-35 +/- 9.05e-41]  delta_loc in [2.82918e-35, 2.82918e-35] (Bain)  FB/loc=0.6252  normalised delta_FB=30.32  -> H-meta holds
+a=   30 b=    9: delta_FB=[1.0431e-33 +/- 1.81e-38]  delta_loc in [2.29569e-33, 2.29569e-33] (Bain)  FB/loc=0.4544  normalised delta_FB=40.26  -> H-meta holds
+a=   30 b=  9.5: delta_FB=[9.0539e-33 +/- 2.64e-38]  delta_loc in [3.39139e-32, 3.39139e-32] (Bain)  FB/loc=0.267  normalised delta_FB=52.45  -> H-meta holds
+a=   30 b=  9.8: delta_FB=[3.5730e-32 +/- 2.54e-37]  delta_loc in [6.00906e-31, 6.00906e-31] (Bain)  FB/loc=0.05946  normalised delta_FB=66.34  -> H-meta holds
+a=   30 b=   10: delta_FB=[9.4289e-32 +/- 3.80e-37]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=81.99  -> H-meta holds
+a=   30 b= 10.5: delta_FB=[1.7982e-30 +/- 4.17e-35]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=234.7  -> H-meta holds
+a=   30 b= 10.7: delta_FB=[2.0601e-29 +/- 3.47e-34]  delta_loc in [inf, inf] (None)  FB/loc=0  normalised delta_FB=1259  -> H-meta holds
+C3 (Lemma H and criticality, relative off-diagonal and gradient < 1e-60 at every scale): True
+C4 (finite differences across delta_loc(12,3)): {'available': True, 'at_0.99': '[3.7582733e-20 +/- 2.50e-28]', 'at_1.01': '[-3.7582733e-20 +/- 2.50e-28]', 'ok': True}
+METRICS: {"points": 120, "decided": 120, "held": 120, "falsified": 0, "undecided": 0, "max_ratio_FB_over_loc": 0.8273390290222981, "abs_spread": 1.71025250129982e+45, "normalised_spread": 44532.85716793768, "controls_ok": true}
+total elapsed 0.6s
