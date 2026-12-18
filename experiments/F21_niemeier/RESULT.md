@@ -1,0 +1,82 @@
+# F21 RESULT (2026-12-18, producer report, not independently verified)
+
+Producer: Claude (Fable 5.2). No tier promoted; reachable after verification: B for the Arb statements, C for the
+hand proofs of the three criteria (PREREG §3). Protocol: `PREREG.md` (tag `prereg/F21`) and addendum §7 (tag
+`prereg/F21-b`). Run 1 is void for verdicts (control C1 failed because of the producer's certification ladder, see
+`LOG.md` and §7); everything below is run 2 (`E1/e1b_output.txt`, `E1/e1b_results.json`, 346 s). Part B is identical
+in both runs.
+
+**Object.** Z_h(s) = K ζ(s)ζ(s−11) + (24h − K) L(Δ, s), the Epstein zeta of a Niemeier lattice with Coxeter number h
+(K = 65520/691); zeros with Re s > 12 ("rebel zeros") are the solutions of ζ(s)ζ(s−11)/L(Δ, s) = w_h = 1 − 24h/K.
+
+## Controls: pass (run 2)
+C1 Leech zero 12.3840149465 + 23.3299595748 i re-certified (winding 1); C2 coefficients (integers ≥ 0, a_h(1) = 24h,
+a_30(2) = 179280); C3 shifted square has winding 0.
+
+## Part A — zeros
+- **HA1 holds.** The three h = 2 centres of the Drive document each lie in a square of half-side 1e-3 containing
+  exactly one zero (Arb, argument principle): 12.366224 + 14.008193 i, 12.048773 + 49.441283 i, 12.192355 + 95.014245 i.
+  The other session's claim is reproduced with independent code (its script is not in the repo and was not used).
+- **HA2 not met (negative within the box).** No candidate for h = 3 in the search box (4 lines, t ≤ 1500).
+- Search results (floating search, non-exhaustive; the three right-most candidates certified):
+
+| h | candidates with Re s > 12.003, t ≤ 1500 | right-most certified zero | Lo(h) (certified left edge) |
+|---|---|---|---|
+| 0 (Leech) | 75 | 12.726345 + 1401.9757 i | 12.7253 |
+| 2 (A1^24) | 82 | 12.436035 + 1083.4179 i | 12.4350 |
+| 3, 4, 5, …, 46 (17 values) | 0 | none | none |
+
+  By-product for Leech: the zero near 12.7263 + 1401.98 i is to the right of every zero certified so far in the repo
+  (largest left edge so far 12.68635, t ≤ 1000), so sup Re ρ ≥ 12.7253 once verified. The second one,
+  12.696351 + 875.0112 i, is the repo's known right-most zero.
+
+## Part B — zero-free half-planes (no zero of Z_h with Re s ≥ U(h))
+
+| h | w_h | U(h) | criterion | Lo(h) | Drive estimate σ* (Bohr, Tier X) |
+|---|---|---|---|---|---|
+| 0 | +1.0000 | 13.412 | i0 | 12.7253 | 12.912 |
+| 2 | +0.4938 | 12.582 | ii | 12.4350 | 12.539 |
+| 3 | +0.2407 | 12.199 | ii | none | 12.270 — **above U** |
+| 4 | −0.0125 | 12.008 | ii | none | 12.116 — **above U** |
+| 5 | −0.2656 | 12.226 | ii | none | 12.167 |
+| 6 | −0.5187 | 12.525 | i | none | 12.174 |
+| 7 | −0.7718 | 12.462 | i | none | 12.176 |
+| 8 | −1.0249 | 12.413 | i | none | 12.177 |
+| 9 | −1.2780 | 12.374 | i | none | — |
+| 10 | −1.5311 | 12.341 | i | none | — |
+| 12 | −2.0374 | 12.291 | i | none | 12.176 |
+| 13 | −2.2905 | 12.271 | i | none | — |
+| 14 | −2.5436 | 12.253 | i | none | — |
+| 16 | −3.0498 | 12.224 | i | none | — |
+| 18 | −3.5560 | 12.201 | i | none | — |
+| 22 | −4.5685 | 12.167 | i | none | — |
+| 25 | −5.3278 | 12.148 | i | none | — |
+| 30 | −6.5934 | 12.125 | i | none | — |
+| 46 | −10.6432 | 12.083 | i | none | 12.159 — **above U** |
+
+- **HB1 holds (3/3):** U(4) = 12.008 ≤ 12.02, U(3) = 12.199 ≤ 12.25, U(46) = 12.083 ≤ 12.12. The producer's hand
+  predictions (12.008, ≈12.2, ≈12.08, U(2) ≈ 12.6, U(8) ≈ 12.4, U(0) = 13.412) were close; U(5) = 12.226 (predicted ≈12.2).
+- **Three values of the Drive table are refuted as sup Re ρ:** for h = 3, 4, 46 the heuristic estimate lies in a
+  certified zero-free half-plane. The other listed values are inside [Lo, U] or below U and are not tested.
+- **HB-min ("frustration minimal at h = 4"):** certified against h = 0 and h = 2 (U(4) = 12.008 < 12.4350 < 12.7253);
+  **undecided for the 16 other values of h** (no certified zero). What IS certified: A3^8 has the smallest U of the
+  family, and its rebel zeros, if any are ever exhibited, satisfy 12 < Re s < 12.008.
+
+## Reading (producer's, Tier C, for the verifier to attack)
+- The qualitative picture of the Drive note survives for what could be tested (h = 4 is extreme; h = 0 and 2 are
+  ordered 12.73 > 12.44 by certified zeros), but its numbers for h = 3, 4, 46 do not.
+- Why nothing is found for h ≥ 3 at accessible heights: for w_h < 0 a zero needs arg G(s) = π, and
+  |arg ζ(1+ε+it)| ≤ Σ_p arcsin(p^{-1-ε}), which grows like log log of the primes involved; for h = 3 a zero needs
+  |G| = 0.24, i.e. |ζ(1+ε+it)| ≈ 0.24, below what occurs for t ≤ 1500. So "the sign of w matters" has a concrete
+  form: positive w not too small (h = 0, 2) is reached at low height; the rest needs astronomical height. Existence of
+  rebel zeros for those h is not addressed here (it would follow from Bohr-type arguments, as in the Lean proof M4 for
+  Leech, not from a search).
+
+## What this does not say
+No value of sup Re ρ; no exhaustivity of the zero lists; criteria (ii)/(iii) are not sharp; nothing on novelty.
+The monotonicity proofs of PREREG §3 are the producer's and unchecked.
+
+**Verification request.** Re-run `E1/f21_e1b.py` from a fresh clone at `prereg/F21-b`; recompute with independent
+code (mpmath) the six certified zeros, the Part B table (at least h = 0, 2, 3, 4, 8, 46, with the three criteria),
+and check the proofs of criteria (i)-(iii); check that run 1 is reported honestly; attack the "reading" section.
+Write `VERIFY.md`.
