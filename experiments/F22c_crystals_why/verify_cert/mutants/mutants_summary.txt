@@ -1,0 +1,59 @@
+=== m1
+rc=2
+FAIL [1.63794189816727 +/- 4.71e-15]
+FAIL [0.13289 +/- 7.49e-8]
+FAIL [2.3115 +/- 2.72e-6]
+FAIL 
+NO VERDICT: control failure in C2_Madelung_ZnS, C3_transform_zns_2.3, C3_transform_zns_7.1, C4_direct_s4_zns
+=== m2
+rc=2
+FAIL [-38.8933162764582 +/- 6.51e-15]
+FAIL [0.84190 +/- 3.62e-6]
+FAIL [2.0227 +/- 8.60e-6]
+FAIL 
+NO VERDICT: control failure in C1_Madelung_CsCl, C3_transform_cscl_2.3, C3_transform_cscl_7.1, C4_direct_s4_cscl
+=== m3
+rc=0
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '[135.305 +/- 2.10e-4]', 'abs_f_c': '[4.08877e-51 +/- 1.56e-57]', '
+HZ: {'kind': 'cscl', 'claimed': ['1.8548841229', '45.3097119727'], 'centre': ['[1.8548841407490118574 +/- 2.53e-21]', '[45.309711963844337548 +/- 2.19e-19]'], 'M': '[70.3568 +/- 4.98e-5]', 'abs_f_c': '[+/- 2.17e-36]', 'abs_fprime'
+control C5_negative_not_certified: pass {'kind': 'zns', 'claimed': ['1.9', '12.3'], 'centre': ['[1.7617095782921695036 +/- 9.74e-21]', '[12.304452664062209110 +/- 2.95e-19]'], 'M': '[135.342 +/- 1.19e-4]', 'abs_f_c': '[2.00350e-5 
+VERDICTS: {"HZ1_both_certified": true}
+=== m4
+rc=0
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '[0.499122 +/- 2.10e-7]', 'abs_f_c': '[+/- 4.20e-50]', 'abs_fprime'
+HZ: {'kind': 'cscl', 'claimed': ['1.8548841229', '45.3097119727'], 'centre': ['[1.8548841407490118574 +/- 2.53e-21]', '[45.309711963844337548 +/- 2.19e-19]'], 'M': '[0.578977 +/- 1.30e-7]', 'abs_f_c': '[+/- 2.47e-28]', 'abs_fprime
+control C5_negative_not_certified: pass {'kind': 'zns', 'claimed': ['1.9', '12.3'], 'centre': ['[1.7617095782921695036 +/- 9.74e-21]', '[12.304452664062209110 +/- 2.95e-19]'], 'M': '[0.499131 +/- 4.96e-7]', 'abs_f_c': '[2.00350e-5
+VERDICTS: {"HZ1_both_certified": true}
+=== m5
+rc=2
+FAIL [1.76267477307099 +/- 1.61e-15]
+NO VERDICT: control failure in C1_Madelung_CsCl
+=== m6
+rc=2
+FAIL [3.58872411560724 +/- 3.29e-17]
+FAIL [0.97479 +/- 3.70e-6]
+FAIL [0.28879 +/- 1.31e-6]
+FAIL 
+NO VERDICT: control failure in C2_Madelung_ZnS, C3_transform_zns_2.3, C3_transform_zns_7.1, C4_direct_s4_zns
+=== m7
+rc=2
+FAIL [1.76244846262796 +/- 1.05e-15]
+FAIL [0.26578 +/- 1.50e-7]
+FAIL [4.6230 +/- 5.44e-6]
+FAIL 
+NO VERDICT: control failure in C1_Madelung_CsCl, C3_transform_cscl_2.3, C3_transform_cscl_7.1, C4_direct_s4_cscl
+=== m8
+rc=0
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '1.00000', 'abs_f_c': '[+/- 4.20e-50]', 'abs_fprime': '[0.78001414 
+HZ: {'kind': 'cscl', 'claimed': ['1.8548841229', '45.3097119727'], 'centre': ['[1.8548841407490118574 +/- 2.53e-21]', '[45.309711963844337548 +/- 2.19e-19]'], 'M': '1.00000', 'abs_f_c': '[+/- 2.47e-28]', 'abs_fprime': '[1.0294145 
+control C5_negative_not_certified: pass {'kind': 'zns', 'claimed': ['1.9', '12.3'], 'centre': ['[1.7617095782921695036 +/- 9.74e-21]', '[12.304452664062209110 +/- 2.95e-19]'], 'M': '1.00000', 'abs_f_c': '[2.00350e-5 +/- 5.69e-12]'
+VERDICTS: {"HZ1_both_certified": true}
+=== f1
+rc=1
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '[135.305 +/- 2.10e-4]', 'abs_f_c': '[+/- 5.48e-31]', 'abs_fprime':
+=== f2
+rc=0
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '200.000', 'abs_f_c': '[+/- 4.20e-50]', 'abs_fprime': '[0.78001414 
+HZ: {'kind': 'cscl', 'claimed': ['1.8548841229', '45.3097119727'], 'centre': ['[1.8548841407490118574 +/- 2.53e-21]', '[45.309711963844337548 +/- 2.19e-19]'], 'M': '200.000', 'abs_f_c': '[+/- 2.47e-28]', 'abs_fprime': '[1.0294145 
+control C5_negative_not_certified: pass {'kind': 'zns', 'claimed': ['1.9', '12.3'], 'centre': ['[1.7617095782921695036 +/- 9.74e-21]', '[12.304452664062209110 +/- 2.95e-19]'], 'M': '200.000', 'abs_f_c': '[2.00350e-5 +/- 5.69e-12]'
+VERDICTS: {"HZ1_both_certified": true}

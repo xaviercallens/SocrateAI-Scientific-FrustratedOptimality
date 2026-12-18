@@ -1,0 +1,11 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_Madelung_CsCl: pass [1.76267477307099 +/- 1.61e-15]
+control C2_Madelung_ZnS: FAIL [1.63794189816727 +/- 4.71e-15]
+control C3_transform_cscl_2.3: pass [+/- 2.71e-89]
+control C3_transform_cscl_7.1: pass [+/- 6.07e-89]
+control C3_transform_zns_2.3: FAIL [0.13289 +/- 7.49e-8]
+control C3_transform_zns_7.1: FAIL [2.3115 +/- 2.72e-6]
+control C4_direct_s4_cscl: pass {'direct': -0.07357782504048722, 'theta': '[-0.0735778250549948 +/- 1.37e-17]'}
+control C4_direct_s4_zns: FAIL {'direct': -0.047229470671218805, 'theta': '[-0.0456803089966829 +/- 1.27e-18]'}
+controls done [7s]
+NO VERDICT: control failure in C2_Madelung_ZnS, C3_transform_zns_2.3, C3_transform_zns_7.1, C4_direct_s4_zns

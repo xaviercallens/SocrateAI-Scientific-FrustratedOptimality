@@ -1,0 +1,15 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_Madelung_CsCl: pass [1.76267477307099 +/- 1.61e-15]
+control C2_Madelung_ZnS: pass [1.63805505338879 +/- 5.77e-16]
+control C3_transform_cscl_2.3: pass [+/- 2.71e-89]
+control C3_transform_cscl_7.1: pass [+/- 6.07e-89]
+control C3_transform_zns_2.3: pass [+/- 2.45e-89]
+control C3_transform_zns_7.1: pass [+/- 4.11e-89]
+control C4_direct_s4_cscl: pass {'direct': -0.07357782504048722, 'theta': '[-0.0735778250549948 +/- 1.37e-17]'}
+control C4_direct_s4_zns: pass {'direct': -0.047229470671218805, 'theta': '[-0.0472294706784820 +/- 3.06e-17]'}
+controls done [7s]
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '1.00000', 'abs_f_c': '[+/- 4.20e-50]', 'abs_fprime': '[0.78001414 +/- 2.83e-9]', 'lhs': '[2.50000e-15 +/- 1.26e-22]', 'rhs': '[7.80014e-9 +/- 1.43e-15]', 'certified_one_zero_in_disc_1e-8': True} [8s]
+HZ: {'kind': 'cscl', 'claimed': ['1.8548841229', '45.3097119727'], 'centre': ['[1.8548841407490118574 +/- 2.53e-21]', '[45.309711963844337548 +/- 2.19e-19]'], 'M': '1.00000', 'abs_f_c': '[+/- 2.47e-28]', 'abs_fprime': '[1.0294145 +/- 2.60e-8]', 'lhs': '[2.50000e-15 +/- 1.26e-22]', 'rhs': '[1.02941e-8 +/- 4.48e-14]', 'certified_one_zero_in_disc_1e-8': True} [9s]
+control C5_negative_not_certified: pass {'kind': 'zns', 'claimed': ['1.9', '12.3'], 'centre': ['[1.7617095782921695036 +/- 9.74e-21]', '[12.304452664062209110 +/- 2.95e-19]'], 'M': '1.00000', 'abs_f_c': '[2.00350e-5 +/- 5.69e-12]', 'abs_fprime': '[0.78007681 +/- 1.65e-9]', 'lhs': '[2.00350e-5 +/- 5.68e-12]', 'rhs': '[7.80077e-9 +/- 1.89e-15]', 'certified_one_zero_in_disc_1e-8': False}
+VERDICTS: {"HZ1_both_certified": true}
+total elapsed 9.5s

@@ -1,0 +1,5 @@
+t=200 ZnS |Theta(1/t)| 9.6917e-49 CsCl 0.0 claimed integrand bound 40 t^4 e^{-pi t/4} 3.8669e-58
+ th2(t/4)^3 ~ 5.4825e-51  8e^{-3 pi t/16}= 5.4825e-51
+ (th3^3-th4^3) / (15 q) = 0.0
+ |Theta_zns(t)-1| = 0.0  claimed 10 t^3.5 e^{-4 pi t}= 3.5688e-1083
+true |tail| bound for ZnS at worst sigma=-0.9: 9.8016e-49  claimed TAIL=80T^4e^{-pi T/4}= 7.7338e-58

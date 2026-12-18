@@ -1,0 +1,26 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_Madelung_CsCl: pass [1.76267477307099 +/- 1.61e-15]
+control C2_Madelung_ZnS: pass [1.63805505338879 +/- 5.77e-16]
+control C3_transform_cscl_2.3: pass [+/- 2.71e-89]
+control C3_transform_cscl_7.1: pass [+/- 6.07e-89]
+control C3_transform_zns_2.3: pass [+/- 2.45e-89]
+control C3_transform_zns_7.1: pass [+/- 4.11e-89]
+control C4_direct_s4_cscl: pass {'direct': -0.07357782504048722, 'theta': '[-0.0735778250549948 +/- 1.37e-17]'}
+control C4_direct_s4_zns: pass {'direct': -0.047229470671218805, 'theta': '[-0.0472294706784820 +/- 3.06e-17]'}
+controls done [7s]
+HZ: {'kind': 'zns', 'claimed': ['1.7617316271', '12.3044394712'], 'centre': ['[1.7617316131617681290 +/- 2.33e-20]', '[12.304439467375193626 +/- 1.85e-19]'], 'M': '[135.305 +/- 2.10e-4]', 'abs_f_c': '[+/- 5.48e-31]', 'abs_fprime': '[0.78001414 +/- 2.83e-9]', 'lhs': '[3.38262e-13 +/- 6.85e-21]', 'rhs': '[7.80014e-9 +/- 1.43e-15]', 'certified_one_zero_in_disc_1e-8': True} [9s]
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/f22cverify/mutroot/experiments/F22c_crystals_why/E1/mut_f1.py", line 118, in <module>
+    z = certify(kind, re, im); res["zeros"].append(z); print("HZ:", z, f"[{time.time()-t0:.0f}s]", flush=True)
+  File "/mnt/data/xdev-cache/f22cverify/mutroot/experiments/F22c_crystals_why/E1/mut_f1.py", line 106, in certify
+    c = newton(kind, acb(arb(re), arb(im)))
+  File "/mnt/data/xdev-cache/f22cverify/mutroot/experiments/F22c_crystals_why/E1/mut_f1.py", line 101, in newton
+    d = (F(kind, c + e) - F(kind, c - e)) / (2 * e)
+         ~^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/f22cverify/mutroot/experiments/F22c_crystals_why/E1/mut_f1.py", line 60, in F
+    s = acb(s); return Lam(kind, s) * (PI ** s) * s.rgamma()
+                       ~~~^^^^^^^^^
+  File "/mnt/data/xdev-cache/f22cverify/mutroot/experiments/F22c_crystals_why/E1/mut_f1.py", line 49, in Lam
+    assert s.real > arb("-0.9") and s.real < arb("4.5")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

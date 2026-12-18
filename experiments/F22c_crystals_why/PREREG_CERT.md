@@ -23,3 +23,11 @@ transformation equals the definition at t = 2.3 and 7.1 (to 1e-50); C4: direct l
 the theta formula (3e-8); C5 (negative): the same Rouché test at 1.9 + 12.3 i (ZnS) must NOT certify.
 The dry run (all controls except C5, no zero evaluated) is archived in `E1/dry_output.txt`: all pass.
 Budget 30 min. Command: `flock … taskset -c 2,3 nice -n 19 … python3 -I E1/f22c_e1.py /mnt/data/xdev-cache/f22c/e1_results.json`.
+
+## Addendum 1 (2026-12-18, before re-run; after first-filter verification VERIFY_cert.md)
+Two lemma errors found by the verifier; the first run's certificates are NOT claimed. Corrections (no change of claim or thresholds):
+(a) Tail: for ZnS, Θ(1/t) contains ½θ2(t/4)³ ≈ 4e^(−3πt/16), slower than e^(−πt/4). New tail, both crystals: for t ≥ 200, Re s ∈ [−0.9, 4.5],
+|integrand| ≤ 20 t² e^(−3πt/16), so TAIL = 100·T³·e^(−3πT/16) (generous; ≈ 1e-43).
+(b) Majorant "z3": must be the true Z³ zeta (X∈Z³, nome e^(−πt|X|²)): Θ = θ3(t)³ and the F22b formula Λ = −1/s − 1/(3/2−s) + ∫₁^∞ (t^(s−1) + t^(1/2−s))(Θ−1)dt.
+New control C6: Z³ at s = 4 against the direct lattice sum (cube 60, 3e-8) and ≥ the |ZnS|, |CsCl| values there. C5 negative control: start 1.9+12.3i is replaced by
+the claimed-centre test at c + 1e-6 (no Newton step), which must fail.

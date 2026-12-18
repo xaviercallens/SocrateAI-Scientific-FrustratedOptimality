@@ -1,0 +1,20 @@
+cscl {3: -8, 4: 6, 8: 12, 11: -24, 12: 8, 16: 6, 19: -24, 20: 24}
+zns {3: -4, 8: 12, 11: -12, 16: 6, 19: -12}
+cscl t0 1 Madelung 1.7626747730709883979 1.76267477307
+cscl t0 0.6 Madelung 1.7626747730709883979 1.76267477307
+cscl t0 1.7 Madelung 1.7626747730709883979 1.76267477307
+zns t0 1 Madelung 1.6380550533887894238 1.63805505338
+zns t0 0.6 Madelung 1.6380550533887894238 1.63805505338
+zns t0 1.7 Madelung 1.6380550533887894238 1.63805505338
+cscl direct s=3 (N<=3000, cube 6 limited) -0.191544906272 theta -0.191279426427
+zns direct s=3 (N<=3000, cube 6 limited) -0.133281437109 theta -0.133049429728
+zns t0 1 zero 1.761731613161768128977 12.30443946737519362582 |Z(c0)| 5.1817e-15
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F22c_crystals_why/verify_cert/v_mp.py", line 51, in <module>
+    z=mp.findroot(lambda s: Z(k,s,t0), c0, tol=1e-30, maxsteps=10)
+  File "/mnt/data/xdev-cache/venv-arb/lib/python3.14/site-packages/mpmath/calculus/optimization.py", line 986, in findroot
+    raise ValueError('Could not find root within given tolerance. '
+    ...<2 lines>...
+                     % (norm(f(*xl))**2, tol))
+ValueError: Could not find root within given tolerance. (0.04456933895254389422167163032660471647992205738 > 1e-30)
+Try another starting point or tweak arguments.

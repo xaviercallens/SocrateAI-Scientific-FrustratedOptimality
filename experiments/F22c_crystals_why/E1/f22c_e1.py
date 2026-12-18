@@ -22,7 +22,7 @@ from flint import arb, acb, ctx
 ctx.prec = 300
 t0 = time.time(); OUT = sys.argv[1]; DRY = "--dry" in sys.argv
 PI = arb.pi(); T = 200
-TAIL = 80 * arb(T) ** 4 * (-PI * T / 4).exp()
+TAIL = 100 * arb(T) ** 3 * (-3 * PI * T / 16).exp()   # addendum 1(a)
 HALF = acb(1) / 2; H32 = acb(3) / 2
 
 def th(tau_t):
@@ -33,13 +33,13 @@ def Theta(kind, t):
     th2, th3, th4 = th(4 * t)
     if kind == "cscl": return th3 ** 3 - th2 ** 3
     if kind == "zns": return (th3 ** 3 + th4 ** 3 - th2 ** 3) / 2
-    return th3 ** 3                                   # z3 (majorant)
+    return th(t)[1] ** 3                              # z3: true Z^3 (addendum 1(b))
 
 def ThetaInv(kind, t):                                # Theta(1/t), by the transformation
     th2, th3, th4 = th(t / 4); f = (t / 4) ** acb(H32)
     if kind == "cscl": return f * (th3 ** 3 - th4 ** 3)
     if kind == "zns": return f * (th3 ** 3 + th2 ** 3 - th4 ** 3) / 2
-    return t ** H32 * th(t)[1] ** 3
+    return None
 
 def ThetaInv_direct(kind, t):                         # Theta(1/t) from the definition (assembly control)
     return Theta(kind, 1 / t)
@@ -49,6 +49,8 @@ def Lam(kind, s):
     assert s.real > arb("-0.9") and s.real < arb("4.5")
     def f(t, analytic):
         lt = t.log(analytic=analytic)
+        if kind == "z3":
+            return (((s - 1) * lt).exp() + ((HALF - s) * lt).exp()) * (Theta(kind, t) - 1)
         return ((s - 1) * lt).exp() * (Theta(kind, t) - 1) + ((-s - 1) * lt).exp() * ThetaInv(kind, t)
     I = acb.integral(f, 1, T, rel_tol=arb(2) ** -200, abs_tol=arb(2) ** -260)
     I += acb(arb(0, TAIL.upper()), arb(0, TAIL.upper()))
@@ -86,6 +88,12 @@ def direct(kind, R=60):
             else: c = 0
         tot += c * n ** -4.0
     return tot
+def direct_z3(R=60):
+    return sum((a*a+b*b+c*c) ** -4.0 for a in range(-R,R+1) for b in range(-R,R+1) for c in range(-R,R+1) if a or b or c)
+z3v = F("z3", acb(4)).real
+G.control("C6_Z3_direct_s4", abs(z3v - arb(direct_z3())) < arb("3e-8"), z3v.str(15))
+for kind in ("cscl", "zns"):
+    G.control(f"C6_Z3_majorates_{kind}_s4", z3v > abs(F(kind, acb(4)).real), None)
 for kind in ("cscl", "zns"):
     d = direct(kind); v = F(kind, acb(4)).real
     G.control(f"C4_direct_s4_{kind}", abs(v - arb(d)) < arb("3e-8"), {"direct": d, "theta": v.str(15)})
@@ -102,8 +110,9 @@ def newton(kind, c, steps=3):
         c = c - F(kind, c) / d
         c = acb(arb(c.real.mid()), arb(c.imag.mid()))
     return c
-def certify(kind, re, im):
+def certify(kind, re, im, shift=None):
     c = newton(kind, acb(arb(re), arb(im)))
+    if shift is not None: c = c + shift
     sig = c.real - Rb
     assert sig > arb("1.5")
     M = arb(F("z3", acb(sig)).real.upper())
@@ -116,7 +125,7 @@ def certify(kind, re, im):
 res["zeros"] = []
 for kind, re, im in (("zns", "1.7617316271", "12.3044394712"), ("cscl", "1.8548841229", "45.3097119727")):
     z = certify(kind, re, im); res["zeros"].append(z); print("HZ:", z, f"[{time.time()-t0:.0f}s]", flush=True)
-neg = certify("zns", "1.9", "12.3")
+neg = certify("zns", "1.7617316131617681", "12.3044394673752", shift=arb("1e-6"))
 G.control("C5_negative_not_certified", not neg["certified_one_zero_in_disc_1e-8"], neg)
 G.require()
 res["controls"] = G.results
