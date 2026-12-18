@@ -234,3 +234,37 @@ citations of every hit. Until then the wording stays "novelty not established".
 4. Paper, README, Zenodo: not touched by this track. Lean statements: frozen by Xav only.
 5. The tier A of the Leech Lean milestones (M1–M5, R1–R3, M3′, F1) was granted by Xav on 2026-12-17 (LL-14). F18
    does not depend on it and does not change it.
+
+## Round F18b (2026-12-18, frozen at tag `prereg/F18-b` before the run): certified zero-free half-plane for q = 5
+Origin: note N4 of `VERIFY.md` (the verifier's own result, floating point, Tier C: no zero with Re s ≥ 1.1733).
+Producer of this round: Claude (Fable 5.2). It needs a verifier other than the producer and other than the author of N4.
+
+### b.1 Statement
+F(s) = ½(1 + 3·5^{−s})ζ(s) + ½L(s, χ), χ = (·/5). For Re s = σ > 1, with w = 5^{−s}:
+L/ζ = (1 − w)·Π_{p ≡ ±2 (5)} (1 − p^{−s})/(1 + p^{−s}) (split primes cancel; ζ has the factor (1 − w)^{−1}, L has none),
+so F(s) = 0 ⇔ [Π_inert (1 − p^{−s})/(1 + p^{−s})]·(1 − w)/(1 + 3w) = −1. Each factor has positive real part
+(|p^{−s}| < 1, 3|w| < 1), so the logarithm of the left side is the absolutely convergent sum of principal logarithms,
+with |Im Log((1 − z)/(1 + z))| ≤ 2 arctan|z|, |Im Log(1 − w)| ≤ arcsin|w|, |Im Log(1 + 3w)| ≤ arcsin(3|w|). A zero
+needs imaginary part ≡ π (mod 2π). With
+A(σ) := 2Σ_{p inert} arctan(p^{−σ}) + arcsin(5^{−σ}) + arcsin(3·5^{−σ}) (decreasing in σ):
+**if A(σ0) < π, F has no zero with Re s ≥ σ0.**
+
+### b.2 Computation (`E5/f18_e5.py`, Arb 160 bits)
+Σ_inert 2arctan(p^{−a}) = 2P_in(a) + Σ_inert r(p^{−a}), r(x) = 2arctan x − 2x ∈ [−(2/3)x³, 0];
+P_in(a) = Σ_inert p^{−a} = ½(P(a) − 5^{−a} − P_χ(a)); P(a) = Σ_{k≤200} μ(k)/k·log ζ(ka) + E;
+P_χ(a) = Σ_{k odd ≤ 200} μ(k)/k·log L(ka, χ) + Σ_{k even ≤ 200} μ(k)/k·log(ζ(ka)(1 − 5^{−ka})) + E′ (χ^k = χ for odd k,
+principal for even k); |E|, |E′| ≤ 6·2^{−201} (0 ≤ log of each term ≤ log ζ(x) ≤ 3·2^{−x} for x ≥ 2, in absolute value
+for L). Remainder exact for inert p ≤ 10^5, the rest in [−(2/3)N^{1−3a}/(3a−1), 0].
+Grid σ = 1.100, 1.101, …, 1.180, plus σ = 1.1733.
+
+### b.3 Hypotheses and controls
+- **HE1.** A(1.1733) < π is certified (confirms N4). Falsified if not.
+- **HE2.** A(1.15) < π is certified (N4 called this "very probable", heuristically). Falsified if A(1.15) ≥ π or undecided.
+- Reported whatever it is: U_arg = the smallest grid σ with A < π certified. Nothing is claimed about sharpness, nor
+  about where the zeros of SW Th. 4 actually are.
+- C1: L(1, χ) = 2 log((1+√5)/2)/√5 to 1e-30 (the character is the right one). C2: P_in(3) against the direct sum over
+  inert p ≤ 10^5 (1e-9). C3 (non-vacuity): A(1.05) > π certified. C4: the factorisation of b.1 at s = 3 + 2i, product
+  truncated at 10^5, agrees with the definition of F to 1e-8. Any control failure: no verdict.
+- Dry run before the freeze (LL-18): `--dry` executed C1, C2, C4 and A(3); all passed; no value in the metric range was
+  computed.
+Budget 10 min, usual command line, output `/mnt/data/xdev-cache/f18b/e5_results.json`.
