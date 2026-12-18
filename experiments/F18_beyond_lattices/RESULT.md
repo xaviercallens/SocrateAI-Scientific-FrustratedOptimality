@@ -170,3 +170,33 @@ rc 2, NO VERDICT, control C7 failed (control too weak, and not run in the dry ru
   prediction is tested in round F18e.
 - **Lessons (see LL-20).** The dry run must execute every control, including those outside the metric range. The
   direction or sign of a search grid must be justified in the preregistration by a stated property of the object.
+
+## Round F18e (2026-12-18, producer report, not independently verified): support function, φ > π/2
+Protocol: PREREG "Round F18e", tag `prereg/F18-e`; `E8/e8_output.txt`, `E8/e8_results.json` (637 s, rc 0, single run,
+no addendum); dry run with every control, including C7, archived in `E8/dry_output.txt`. All controls pass,
+including C5 (second-hand values) and C7 (non-vacuity at σ = 1.10 over φ = π/2 ± 0.4).
+
+| σ | best φ | D(best φ) (Arb) | D(π/2) (Arb, = argument criterion) |
+|---|---|---|---|
+| 1.1320 | π/2 + 0.035 | −0.00194055915194 | −0.00395800020227 |
+| 1.1321 | π/2 + 0.035 | −0.00113736973327 | −0.00315332246687 |
+| 1.1322 | π/2 + 0.035 | −0.000334759923363 | −0.00234922497204 |
+| **1.1323** | π/2 + 0.035 | **+0.000467271152860** | −0.00154570686920 |
+| 1.1324 | π/2 + 0.035 | +0.00126872433797 | −0.000742767287398 |
+| 1.1325 | π/2 + 0.035 | +0.00206960052546 | +0.0000595946353514 |
+| 1.1326 | π/2 + 0.035 | +0.00286990054111 | +0.000861379764966 |
+
+- **HH1 holds.** σ = 1.1323 is certified (margin 4.7e-4). **HH2 holds.** σ = 1.1322 is not certified with this grid.
+- **U_support = 1.1323.** Consequence, if the hand proof d.1 is accepted (Tier C): the q = 5 function has no zero
+  with Re s ≥ 1.1323.
+  Chain: 1.1733 (float) → 1.136 (F18b) → 1.133 (F18c) → 1.1323 (this round).
+- **Distance to the truth (Tier C/X).** The verifier of round c estimated in float that the value set of Λ stops
+  containing iπ near σ ≈ 1.13224. If zeros accumulate there, as a Bohr-type argument would suggest, this bound is
+  within about 1e-4 of sup Re ρ. That is not shown here: no zero has been found, and the lower side is open.
+- The prediction was made from a float exploration done after round d (not a blind test). It was falsifiable in both
+  directions and held in both.
+
+**Verification request.** Proof d.1, including the monotonicity in σ by the maximum principle; the branch and bound
+(the bound B on f″ for both kinds of factor); the lower bound of the tail used in C7; a re-run at `prereg/F18-e`; and
+an independent recomputation of D(1.1323, π/2 + 0.035) and D(1.1322, φ) for φ near π/2 + 0.035 (to check that a
+finer φ grid would not certify 1.1322).
