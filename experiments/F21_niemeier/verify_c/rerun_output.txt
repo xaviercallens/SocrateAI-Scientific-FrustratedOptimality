@@ -1,0 +1,47 @@
+C1 prime zeta P(2): {'value': '[0.452247420041065498506543364832 +/- 2.48e-31]', 'ok': True}
+C2 S(3): {'formula': '[0.1750990327969602760653360 +/- 1.17e-27]', 'direct': '[0.1750990327928020624839757 +/- 3.30e-26]', 'ok': True} [0s]
+C3: {'A(12.010)': '[4.35785935674 +/- 7.03e-12]', 'ok': True}
+sigma = 12.020  A = [3.67665734243 +/- 6.20e-12]  A<pi: False  A>pi: True
+sigma = 12.021  A = [3.62905005393 +/- 3.43e-12]  A<pi: False  A>pi: True
+sigma = 12.022  A = [3.58371083044 +/- 3.61e-12]  A<pi: False  A>pi: True
+sigma = 12.023  A = [3.54043778460 +/- 6.03e-12]  A<pi: False  A>pi: True
+sigma = 12.024  A = [3.49905481955 +/- 5.64e-12]  A<pi: False  A>pi: True
+sigma = 12.025  A = [3.45940741505 +/- 4.31e-12]  A<pi: False  A>pi: True
+sigma = 12.026  A = [3.42135924053 +/- 6.17e-12]  A<pi: False  A>pi: True
+sigma = 12.027  A = [3.38478940773 +/- 4.33e-12]  A<pi: False  A>pi: True
+sigma = 12.028  A = [3.34959022316 +/- 2.38e-12]  A<pi: False  A>pi: True
+sigma = 12.029  A = [3.31566533520 +/- 1.81e-12]  A<pi: False  A>pi: True
+sigma = 12.030  A = [3.28292819541 +/- 5.93e-12]  A<pi: False  A>pi: True
+sigma = 12.031  A = [3.25130077227 +/- 2.95e-12]  A<pi: False  A>pi: True
+sigma = 12.032  A = [3.22071246912 +/- 1.46e-12]  A<pi: False  A>pi: True
+sigma = 12.033  A = [3.19109920877 +/- 3.12e-12]  A<pi: False  A>pi: True
+sigma = 12.034  A = [3.16240265470 +/- 1.29e-12]  A<pi: False  A>pi: True
+sigma = 12.035  A = [3.13456954525 +/- 1.43e-12]  A<pi: True  A>pi: False
+sigma = 12.036  A = [3.10755112158 +/- 2.16e-12]  A<pi: True  A>pi: False
+sigma = 12.037  A = [3.08130263406 +/- 3.69e-12]  A<pi: True  A>pi: False
+sigma = 12.038  A = [3.05578291446 +/- 4.37e-12]  A<pi: True  A>pi: False
+sigma = 12.039  A = [3.03095400376 +/- 2.22e-12]  A<pi: True  A>pi: False
+sigma = 12.040  A = [3.00678082708 +/- 1.34e-12]  A<pi: True  A>pi: False
+sigma = 12.041  A = [2.98323090872 +/- 5.65e-12]  A<pi: True  A>pi: False
+sigma = 12.042  A = [2.96027412157 +/- 4.61e-12]  A<pi: True  A>pi: False
+sigma = 12.043  A = [2.93788246606 +/- 1.58e-12]  A<pi: True  A>pi: False
+sigma = 12.044  A = [2.91602987440 +/- 2.58e-12]  A<pi: True  A>pi: False
+sigma = 12.045  A = [2.89469203695 +/- 4.28e-12]  A<pi: True  A>pi: False
+sigma = 12.046  A = [2.873846247607 +/- 8.73e-13]  A<pi: True  A>pi: False
+sigma = 12.047  A = [2.853471265819 +/- 7.88e-13]  A<pi: True  A>pi: False
+sigma = 12.048  A = [2.833547193168 +/- 8.34e-13]  A<pi: True  A>pi: False
+sigma = 12.049  A = [2.814055362641 +/- 8.17e-13]  A<pi: True  A>pi: False
+sigma = 12.050  A = [2.794978239106 +/- 7.76e-13]  A<pi: True  A>pi: False
+sigma = 12.051  A = [2.776299329639 +/- 8.91e-13]  A<pi: True  A>pi: False
+sigma = 12.052  A = [2.75800310256 +/- 1.29e-12]  A<pi: True  A>pi: False
+sigma = 12.053  A = [2.74007491418 +/- 1.14e-12]  A<pi: True  A>pi: False
+sigma = 12.054  A = [2.722500942403 +/- 6.43e-13]  A<pi: True  A>pi: False
+sigma = 12.055  A = [2.705268126404 +/- 6.47e-13]  A<pi: True  A>pi: False
+sigma = 12.056  A = [2.688364111761 +/- 6.76e-13]  A<pi: True  A>pi: False
+sigma = 12.057  A = [2.67177720043 +/- 2.04e-12]  A<pi: True  A>pi: False
+sigma = 12.058  A = [2.655496305083 +/- 8.45e-13]  A<pi: True  A>pi: False
+sigma = 12.059  A = [2.639510907330 +/- 5.65e-13]  A<pi: True  A>pi: False
+sigma = 12.060  A = [2.623811019475 +/- 7.98e-13]  A<pi: True  A>pi: False
+U_arg = 12.035
+VERDICTS: {"controls_ok": true, "HD1_A(12.035)_lt_pi": true, "HD2_U_arg_le_12.035": true, "monotone_on_grid": true}
+total elapsed 9.9s

@@ -1,0 +1,34 @@
+evaluated 8 lines x 150001 points [50s]
+sigma=12.035 A=3.134570 max|Im log G|=1.298086 at t=1379.39 ; for t>1: 1.298086 at t=1379.39 ; max(+)=1.265714 at t=1267.90 ; max step=0.2726 wraps=0 ; min Re G=0.25200 ; |G| in [0.3120,29.314] ; violation of A: False ; reaches pi: False
+sigma=12.040 A=3.006781 max|Im log G|=1.289074 at t=1379.39 ; for t>1: 1.289074 at t=1379.39 ; max(+)=1.256723 at t=651.02 ; max step=0.2393 wraps=0 ; min Re G=0.25812 ; |G| in [0.3146,25.723] ; violation of A: False ; reaches pi: False
+sigma=12.050 A=2.794978 max|Im log G|=1.271306 at t=1379.39 ; for t>1: 1.271306 at t=1379.39 ; max(+)=1.239657 at t=651.02 ; max step=0.1918 wraps=0 ; min Re G=0.27002 ; |G| in [0.3197,20.695] ; violation of A: False ; reaches pi: False
+sigma=12.060 A=2.623811 max|Im log G|=1.253871 at t=1379.39 ; for t>1: 1.253871 at t=1379.39 ; max(+)=1.222902 at t=651.02 ; max step=0.1595 wraps=0 ; min Re G=0.28153 ; |G| in [0.3248,17.343] ; violation of A: False ; reaches pi: False
+sigma=12.080 A=2.357904 max|Im log G|=1.219965 at t=1379.39 ; for t>1: 1.219965 at t=1379.39 ; max(+)=1.190315 at t=651.03 ; max step=0.1188 wraps=0 ; min Re G=0.30342 ; |G| in [0.3349,13.154] ; violation of A: False ; reaches pi: False
+sigma=12.100 A=2.155866 max|Im log G|=1.187292 at t=1379.39 ; for t>1: 1.187292 at t=1379.39 ; max(+)=1.158895 at t=651.03 ; max step=0.0941 wraps=0 ; min Re G=0.32390 ; |G| in [0.3449,10.641] ; violation of A: False ; reaches pi: False
+sigma=12.150 A=1.800518 max|Im log G|=1.110603 at t=1379.39 ; for t>1: 1.110603 at t=1379.39 ; max(+)=1.085028 at t=651.03 ; max step=0.0611 wraps=0 ; min Re G=0.36030 ; |G| in [0.3693,7.292] ; violation of A: False ; reaches pi: False
+sigma=12.200 A=1.559632 max|Im log G|=1.040385 at t=1379.39 ; for t>1: 1.040385 at t=1379.39 ; max(+)=1.017270 at t=651.03 ; max step=0.0446 wraps=0 ; min Re G=0.38651 ; |G| in [0.3927,5.620] ; violation of A: False ; reaches pi: False
+continuation in sigma: sigma=12.035 t=1379.39  Im log G = -1.298085832  along-the-line value -1.298085832  diff 0.0e+00
+continuation in sigma: sigma=12.035 t=1379.39  Im log G = -1.298085832  along-the-line value -1.298085832  diff 0.0e+00
+continuation in sigma: sigma=12.035 t=1267.90  Im log G = +1.265713703  along-the-line value +1.265713703  diff 0.0e+00
+continuation in sigma: sigma=12.040 t=1379.39  Im log G = -1.289073975  along-the-line value -1.289073975  diff 0.0e+00
+continuation in sigma: sigma=12.040 t=1379.39  Im log G = -1.289073975  along-the-line value -1.289073975  diff 0.0e+00
+continuation in sigma: sigma=12.040 t=651.02  Im log G = +1.256722976  along-the-line value +1.256722976  diff 0.0e+00
+continuation in sigma: sigma=12.050 t=1379.39  Im log G = -1.271305714  along-the-line value -1.271305714  diff 0.0e+00
+continuation in sigma: sigma=12.050 t=1379.39  Im log G = -1.271305714  along-the-line value -1.271305714  diff 0.0e+00
+continuation in sigma: sigma=12.050 t=651.02  Im log G = +1.239656825  along-the-line value +1.239656825  diff 0.0e+00
+continuation in sigma: sigma=12.060 t=1379.39  Im log G = -1.253870574  along-the-line value -1.253870574  diff 0.0e+00
+continuation in sigma: sigma=12.060 t=1379.39  Im log G = -1.253870574  along-the-line value -1.253870574  diff 0.0e+00
+continuation in sigma: sigma=12.060 t=651.02  Im log G = +1.222901562  along-the-line value +1.222901562  diff 0.0e+00
+continuation in sigma: sigma=12.080 t=1379.39  Im log G = -1.219965137  along-the-line value -1.219965137  diff 0.0e+00
+continuation in sigma: sigma=12.080 t=1379.39  Im log G = -1.219965137  along-the-line value -1.219965137  diff 0.0e+00
+continuation in sigma: sigma=12.080 t=651.03  Im log G = +1.190314612  along-the-line value +1.190314612  diff 0.0e+00
+continuation in sigma: sigma=12.100 t=1379.39  Im log G = -1.187291602  along-the-line value -1.187291602  diff 0.0e+00
+continuation in sigma: sigma=12.100 t=1379.39  Im log G = -1.187291602  along-the-line value -1.187291602  diff 0.0e+00
+continuation in sigma: sigma=12.100 t=651.03  Im log G = +1.158894953  along-the-line value +1.158894953  diff 0.0e+00
+continuation in sigma: sigma=12.150 t=1379.39  Im log G = -1.110603368  along-the-line value -1.110603368  diff 0.0e+00
+continuation in sigma: sigma=12.150 t=1379.39  Im log G = -1.110603368  along-the-line value -1.110603368  diff 0.0e+00
+continuation in sigma: sigma=12.150 t=651.03  Im log G = +1.085028025  along-the-line value +1.085028025  diff 0.0e+00
+continuation in sigma: sigma=12.200 t=1379.39  Im log G = -1.040385090  along-the-line value -1.040385090  diff 0.0e+00
+continuation in sigma: sigma=12.200 t=1379.39  Im log G = -1.040385090  along-the-line value -1.040385090  diff 0.0e+00
+continuation in sigma: sigma=12.200 t=651.03  Im log G = +1.017269607  along-the-line value +1.017269607  diff 0.0e+00
+total 115s

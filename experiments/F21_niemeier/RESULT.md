@@ -117,3 +117,17 @@ Controls pass: prime zeta P(2) to 2.5e-31; S(3) formula against the direct sum (
 **Verification request.** Check the proof of §8.1 (principal logarithms, arcsin bound, monotonicity, the step
 "G = w < 0 ⇒ |Im log G| ≥ π"), the enclosures of §8.2 (prime zeta truncation, tail of the remainder), re-run
 `E2/f21_e2.py` at `prereg/F21-c`, and recompute A(12.034), A(12.035) independently.
+
+## F21c after verification (2026-12-18, `VERIFY_c.md`: accept_with_notes)
+Fresh-clone re-run byte-identical; proof of §8.1 and enclosures of §8.2 found correct (w_3 = 219/910 > 0,
+w_4 = −17/1365 < 0, so "h ≥ 4" is exact); A(12.010), A(12.034), A(12.035) recomputed to 12 digits by a different
+organisation; 1.2 million sampled points, max |Im log G| = 1.298 at σ = 12.035, no violation; 5/7 mutants caught by
+the controls. Notes applied:
+- **Wording.** "Certified" in the ordering bullet above and in the commit title of this round means: the numbers are
+  certified in Arb; the implications rest on hand proofs (criterion (ii) of Part B and §8.1) that are still Tier C.
+- **Weak controls.** Two mutants (S(σ − 11/2) counted once; tail interval dropped) pass C1-C3 without changing HD1,
+  HD2 or U_arg; only the verifier's recomputation sees them. A future round should add a control on the middle term.
+- **Timestamps.** The prereg commit and `E2/start.txt` carry the same second (12:39:55); their order rests on the
+  script's mtime (12:39:31) and the output time (12:40:05).
+- A = π at σ ≈ 12.03474 (verifier, float): U_arg = 12.035 is the grid rounding of that value.
+- The Drive estimates for h ≥ 5 were re-read by this verifier (12.159 to 12.177): all above 12.035.
