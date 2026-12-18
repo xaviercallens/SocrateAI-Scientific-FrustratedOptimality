@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/venv/bin/python3 -I -B experiments/F24_spin_liquid_zeta/E1/f24_spin_liquid.py > experiments/F24_spin_liquid_zeta/E1/f24_output.txt 2>&1

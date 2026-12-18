@@ -1,0 +1,27 @@
+=== 1. E8 (exact int, X=1e6; recurrence control X=1e5) ===
+  C0a E8 multiplicative == recurrence for all n <= 100000: True (1.55s)
+  E8: S(1e6)=1.638220024917e+23 (rel err vs F15=3.22e-14), M(1e6)=254617581301887334837, R(1e6)=1.5542e-03
+  E8: sign_changes=3114, zeros_m=168090, S_slope=3.9999, env_M_slope=3.5022 -> H1=True
+
+=== 2. Rooted Niemeier lattices (X=200000, 256-bit Arb) ===
+  Shared sigma_11 and tau up to 200000 built in 1.11s
+  A1^24 : 3.8s | S(1e5) err=5.93e-15 | max_arb_rr=3.06e-72 | sign_chg=   130 | S_slope=12.5686 | env_M_slope=12.3666 | R[1e4,1e5]=[1.07e-02, 2.54e-01]
+  A2^12 : 3.9s | S(1e5) err=5.99e-15 | max_arb_rr=3.10e-72 | sign_chg=   386 | S_slope=12.1935 | env_M_slope=11.8254 | R[1e4,1e5]=[5.20e-04, 9.92e-02]
+  A3^8  : 4.0s | S(1e5) err=1.51e-15 | max_arb_rr=3.41e-72 | sign_chg=  1831 | S_slope=11.9950 | env_M_slope=11.4896 | R[1e4,1e5]=[9.93e-05, 4.17e-02]
+  D24   : 3.9s | S(1e5) err=1.24e-15 | max_arb_rr=1.94e-73 | sign_chg=     1 | S_slope=11.9765 | env_M_slope=11.9095 | R[1e4,1e5]=[7.15e-01, 8.43e-01]
+
+=== 3. Leech lattice (X=30000, 256-bit Arb) ===
+  Leech: 11.1s | elems=319838 | S(1e4) err=1.19e-15 (cnt@1e4=97325) | max_arb_rr=3.19e-71 | sign_chg=1320 -> H2=True
+  Leech: S_slope[100,3e4]=12.9255 | env_M_slope[100,3e4]=12.5375 | M(3e4)=[6.11534488453e+54 +/- 1.63e+42] | R(3e4)=9.8648e-03
+
+=== 4. H3: 51-zero Perron explicit-formula comparison for Leech ===
+  C0e zero #1 (12.38401495+23.32995957i): |Z'| fd rel err = 1.55e-34
+  C0e zero #46 (12.69635075+875.0112421i): |Z'| fd rel err = 9.55e-35
+  Perron [100, 3e4] (200 pts): r(M, M_51)=0.9870 (sign agree 185/200), r(M, M_1)=0.8038 -> H3=True
+
+=== SUMMARY (elapsed 32.65s) ===
+  H0 controls: 5/5 passed (max Arb rel rad = 3.19e-71)
+  H1 (E8 env slope in [3.3,3.7] & R(1e6)<0.01): True
+  H2 (Leech sign_changes >= 10): True (1320)
+  H3 (Perron 51-zero r > 0.5): True (r_51=0.9870, r_1=0.8038)
+  H4 (max R A1^24 > E8 on [1e4,1e5]): True (2.5408e-01 vs 1.6202e-02)

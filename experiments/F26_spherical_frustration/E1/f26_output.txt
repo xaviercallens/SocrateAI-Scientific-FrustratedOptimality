@@ -1,0 +1,62 @@
+=== H0: CONTROLS ===
+  C0a-ico Thomson E_0(12) = 49.165253057629 (exact 49.165253057629, diff 3.55e-14): PASS
+  C0b N=5 Riesz crossover s_5* = 15.0480773928 (Schwartz ~15.048077, diff 3.93e-7): PASS
+  C0c CK32 first 3 dist^2 shells (val, mult): [(0.41069105541646767, 60), (0.5092880150001401, 30), (1.105572809000084, 30)] (deg5=12, deg6=0); CK42 len=42
+
+=== 1. N=5 & N=8 GAUSSIAN DEEP DIVE (alpha in [0.1, 30.0]) ===
+  N=5 Gauss E(TBP)-min E(SP): alpha=0.5 -> -6.8966e-3, alpha=30 -> +1.0807e-26
+  N=5 Gaussian crossover alpha_5* = 3.4430804053
+  N=5 SP optimal height at alpha_5*: h* = 0.1509558696
+  N=8 alpha= 0.1000: SA z*=0.577212, E=2.2374459672e1, unconst-SA rel=-1.59e-16
+  N=8 alpha= 0.4162: SA z*=0.575221, E=1.1596615771e1, unconst-SA rel=-7.66e-16
+  N=8 alpha= 1.7321: SA z*=0.556345, E=1.2459815945e0, unconst-SA rel=-1.07e-15
+  N=8 alpha= 7.2084: SA z*=0.524315, E=3.6593997053e-4, unconst-SA rel=-3.41e-15
+  N=8 alpha=30.0000: SA z*=0.514292, E=8.6661562073e-19, unconst-SA rel=+0.00e0
+  N=8 SA z*(alpha) range: [0.514292, 0.577212] | scales where unconstrained beat SA: 0/25
+
+=== 2. GAUSSIAN SWEEP N = 2..20 (alpha in [0.25, 16.0], 21 scales) ===
+  N= 2: Phi_Gauss = 1.7763568394e-15  [sharp]
+  N= 3: Phi_Gauss = 1.7763568394e-15  [sharp]
+  N= 4: Phi_Gauss = 8.8817841970e-16  [sharp]
+  N= 5: Phi_Gauss = 6.3999004749e-2
+  N= 6: Phi_Gauss = 1.7763568394e-15  [sharp]
+  N= 7: Phi_Gauss = 2.6835198813e-2
+  N= 8: Phi_Gauss = 1.6064093281e-2
+  N= 9: Phi_Gauss = 1.3781977346e-2
+  N=10: Phi_Gauss = 1.7342049184e-2
+  N=11: Phi_Gauss = 4.0972872892e-2
+  N=12: Phi_Gauss = 8.8817841970e-16  [sharp]
+  N=13: Phi_Gauss = 2.3632630318e-2
+  N=14: Phi_Gauss = 2.9141761120e-2
+  N=15: Phi_Gauss = 9.6379721611e-3
+  N=16: Phi_Gauss = 1.2621668308e-2
+  N=17: Phi_Gauss = 3.4690965899e-3
+  N=18: Phi_Gauss = 5.5892617485e-3
+  N=19: Phi_Gauss = 7.1360774822e-3
+  N=20: Phi_Gauss = 2.4298359070e-3
+  C0a sharp N in {2,3,4,6,12} all < 1e-12: true | H3 all others > 1e-7: true
+  N=5 breakdown: F(TBP)=1.6771264351e-1, min_h F(SP(h))=4.8624532503e-1 (h=0.150000), unconstrained Phi_5=6.3999004749e-2
+
+=== 3. CASPAR-KLUG YUKAWA FRUSTRATION (kappa in [0.1, 10.0], 15 scales) ===
+  N=11: Phi_Yuk = 8.4147382437e-3
+  N=12: Phi_Yuk = 0.0000000000e0 | F_Yuk(I_h) = 0.0000000000e0 [CK T=1]
+  N=13: Phi_Yuk = 1.3078516473e-3
+  N=30: Phi_Yuk = 2.0205862294e-4
+  N=31: Phi_Yuk = 8.1393164852e-5
+  N=32: Phi_Yuk = 1.3100631691e-14 | F_Yuk(I_h) = 7.7715611724e-15 [CK T=3]
+  N=33: Phi_Yuk = 1.3493425833e-4
+  N=34: Phi_Yuk = 1.3695700109e-4
+  N=40: Phi_Yuk = 5.8920907126e-5
+  N=41: Phi_Yuk = 6.4240100553e-5
+  N=42: Phi_Yuk = 4.6910197416e-5 | F_Yuk(I_h) = 1.7318050314e-2 [CK T=4]
+  N=43: Phi_Yuk = 4.5300781308e-5
+  N=44: Phi_Yuk = 1.9601250171e-5
+  CK N=32 at kappa=20.0: E(I_h)=2.8074597658e-4, best_unconst=2.8074597658e-4, diff=-2.277e-18
+  CK N=42 at kappa=20.0: E(I_h)=2.3814479010e-3, best_unconst=2.2557979273e-3, diff=-1.256e-4
+
+=== SUMMARY (elapsed 55.50s) ===
+  H0 controls: C0a=true, C0b=True (s5*=15.048077), C0c=True, C0d=True
+  H1 (N=5 frustrated, alpha_5* in (1,15)): true (Phi_5=6.3999e-2, alpha_5*=3.4431)
+  H2 (N=8 Phi > 1e-5): true (Phi_8=1.6064e-2, SA beaten=0/25)
+  H3 (all non-sharp N<=20 have Phi > 1e-7): true
+  H4 (CK local minima): N=12->true, N=32->true, N=42->false
