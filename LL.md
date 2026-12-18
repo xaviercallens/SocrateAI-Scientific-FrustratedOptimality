@@ -211,3 +211,5 @@ help. A float exploration after the run found the gain on the other side.
    the object (here: the sign of Re Λ at the extreme point, known from the previous verification).
 3. A negative result caused by a design error is reported as such, and the corrected round is a new preregistered
    round with its own falsifiable prediction, not a re-run.
+4. Before opening a round, search the paper and the earlier rounds for the same quantity. F21, F21c and the draft
+   F21d bounded sup Re ρ of the Niemeier zetas while item H1 of the paper already certified it to 2e-5.

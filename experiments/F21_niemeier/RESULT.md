@@ -131,3 +131,20 @@ the controls. Notes applied:
   script's mtime (12:39:31) and the output time (12:40:05).
 - A = π at σ ≈ 12.03474 (verifier, float): U_arg = 12.035 is the grid rounding of that value.
 - The Drive estimates for h ≥ 5 were re-read by this verifier (12.159 to 12.177): all above 12.035.
+
+## Note of 2026-12-18 (evening): F21 and F21c against result H1 of the paper; round F21d abandoned
+The paper (section F9, item H1, Tier C+B) already certifies sup Re ρ for every Niemeier class: σ*(h = 2) =
+12.569074758974…, σ*(h = 3) = 12.194126786027… (widths 2e-30, 2e-29), and brackets of width about 2e-5 for the 16
+classes with h ≥ 4, all below 12.035, in the strict order h = 0 > 2 > 3 > 9 > 10 > 8 > 12 > 7 > 13 > 14 > 16 > 6 > 18 >
+22 > 25 > 5 > 30 > 46 > 4. The producer of F21 and F21c did not take this into account. Consequences:
+- F21 and F21c are weaker than H1. They are consistent with it, and so they are independent cross-checks:
+  - h = 2: Lo = 12.4350 ≤ 12.5691 ≤ U = 12.582;
+  - h = 3: 12.1941 ≤ U = 12.199;
+  - h ≥ 4: all σ* < 12.035 = U_arg.
+  They are not new bounds, and the ordering stated in the F21c result is superseded by H1.
+- A support-function round F21d (per-class thresholds, the method of F18e) was explored in float
+  (`E3_explore/explore.py`, `explore_out.txt`; actual Satake angles from τ(p), p ≤ 5000). The float thresholds
+  (h = 4: 12.004; 46: 12.018; 5 and 30: 12.024; 8–10: about 12.034–12.036) reproduce the order of H1 at the ends.
+  But they can only be upper bounds and cannot beat the H1 brackets, so the round was abandoned before any
+  preregistration. Its draft script is not in the repo.
+- Lesson (to LL-20 §4): before opening a round, search the paper and the earlier rounds for the same quantity.
