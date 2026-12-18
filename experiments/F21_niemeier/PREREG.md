@@ -88,3 +88,34 @@ the change. The search is NOT modified, although it found nothing for h ≥ 3: a
 Expected reason, to be checked by the verifier (Tier C): for w_h < 0 a zero needs arg ζ(s−11)ζ(s)/L(Δ,s) = π, and
 |arg ζ(1+ε+it)| ≤ Σ_p arcsin(p^{-1-ε}) grows only like log log of the primes involved, so such zeros sit at
 astronomical heights; for h = 3 a zero needs |ζ(1+ε+it)| ≈ 0.24, not reached for t ≤ 1500.
+
+## 8. Round F21c (2026-12-18, frozen at tag `prereg/F21-c` before the run): the argument criterion
+Origin: note N1 of `VERIFY.md` (the verifier's own finding, floating point, Tier C). The producer of this round is
+Claude (Fable 5.2); it needs a verifier other than both.
+
+### 8.1 Statement to certify
+Let w_h = 1 − 24h/K < 0 (that is h ≥ 4) and Re s = σ > 12. With the Euler products and Deligne's bound
+(L(Δ,s) = Π(1 − α_p p^{−s})^{−1}(1 − β_p p^{−s})^{−1}, |α_p| = |β_p| = p^{11/2}),
+log G(s) := Σ_p [−Log(1 − p^{−s}) − Log(1 − p^{11−s}) + Log(1 − α_p p^{−s}) + Log(1 − β_p p^{−s})] (principal
+logarithms; the series converges absolutely and exp of it is G). For |z| < 1, |Im Log(1 − z)| ≤ arcsin|z|. Hence
+|Im log G(s)| ≤ A(σ) := S(σ) + S(σ − 11) + 2S(σ − 11/2), S(a) = Σ_p arcsin(p^{−a}), and A is decreasing.
+A zero of Z_h is a solution of G(s) = w_h < 0, which forces Im log G(s) ≡ π (mod 2π), so |Im log G(s)| ≥ π.
+**Therefore: if A(σ0) < π, then Z_h has no zero with Re s ≥ σ0, for every h ≥ 4.**
+
+### 8.2 Computation (script `E2/f21_e2.py`, Arb 160 bits)
+S(a) = P(a) + Σ_p r(p^{−a}), r(x) = arcsin x − x ≥ 0, P the prime zeta function.
+P(a) = Σ_{k≤200} μ(k)/k · log ζ(ka) + E with |E| ≤ Σ_{k>200} log ζ(ka)/k ≤ 3Σ_{k>200} 2^{−ka} ≤ 6·2^{−201} (a ≥ 1; uses
+log ζ(x) ≤ ζ(x) − 1 ≤ 3·2^{−x} for x ≥ 2). Σ_p r(p^{−a}): exact for p ≤ 10^5; the rest lies in
+[0, C·N^{1−3a}/(3a−1)], C = r(x0)/x0³ at x0 = N^{−a} (r(x)/x³ increases on (0,1); Σ_{n>N} n^{−3a} ≤ N^{1−3a}/(3a−1)).
+Grid: σ = 12.020, 12.021, …, 12.060.
+
+### 8.3 Hypotheses and controls
+- **HD1.** A(12.035) < π is certified (the verifier's float value: 3.1346). Falsified if the ball is not below π.
+- **HD2.** U_arg := the smallest grid σ with A(σ) < π certified satisfies U_arg ≤ 12.035. Reported whatever it is.
+  Consequence if the controls pass: U(h) can be replaced by min(U(h), U_arg) for h ≥ 4. Nothing is claimed for
+  h = 0, 2, 3 (w_h > 0), nor that U_arg is sharp.
+- C1: P(2) = 0.452247420041065498506543364832… (published) to 1e-28. C2: S(3) by the formula against the direct
+  sum over p ≤ 10^5, agreement 1e-9. C3 (non-vacuity): A(12.010) > π certified, so the criterion does not hold
+  trivially everywhere. Any control failure: no verdict.
+- Before the freeze the script was exercised with `--dry` (controls C1, C2 and A(20), no value in the metric range).
+Budget 10 min, usual command line, output `/mnt/data/xdev-cache/f21c/e2_results.json`.
