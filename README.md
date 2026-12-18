@@ -208,6 +208,7 @@ bienvenues (issues).
 | `CLAUDE.md`, `GEMINI.md`, `.agent/rules/` | points d'entrée Claude Code, Gemini CLI, Antigravity |
 | `program.md` | boucle autoresearch, échelons, budget |
 | `RESEARCH_DIRECTIONS.md` | pistes et statut |
+| `program/FRONTIER_DIRECTIONS_2026-12.md` | 32 nouvelles pistes Tier C (Leech, optimalité frustrée, Möbius, ponts physique : cosmologie, quantique, liquides quantiques, biologie) |
 | `LL.md` | journal des erreurs et corrections |
 | `REPRODUCE.md`, `repro/`, `SHA256SUMS` | guide, scripts et empreintes pour tout revérifier |
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
