@@ -1,0 +1,21 @@
+sigma=12.05: non-convex curves among p<100: []
+sigma=12.5: non-convex curves among p<100: []
+h= 0 w=+1.0000 sigma_conv=None
+h= 2 w=+0.4938 sigma_conv=12.569074762648832
+h= 3 w=+0.2407 sigma_conv=12.194127157737746
+h= 4 w=-0.0125 sigma_conv=12.002884328796146
+h= 5 w=-0.2656 sigma_conv=12.023476841138777
+h= 6 w=-0.5187 sigma_conv=12.030056572730626
+h= 8 w=-1.0249 sigma_conv=12.033846856888442
+h=12 w=-2.0374 sigma_conv=12.032834071699106
+h=25 w=-5.3278 sigma_conv=12.024784788891058
+h=46 w=-10.6432 sigma_conv=12.01760610466847
+h=2: min-modulus root sigma_m = 12.56907
+h=3: min-modulus root sigma_m = 12.19413
+argument range A(sigma)=pi at sigma = 12.03408
+
+real	17m43.256s
+user	17m35.282s
+sys	0m0.514s
+
+[exited with code 0]

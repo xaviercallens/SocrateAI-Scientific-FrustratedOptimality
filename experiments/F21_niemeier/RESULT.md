@@ -148,3 +148,6 @@ classes with h ≥ 4, all below 12.035, in the strict order h = 0 > 2 > 3 > 9 > 
   But they can only be upper bounds and cannot beat the H1 brackets, so the round was abandoned before any
   preregistration. Its draft script is not in the repo.
 - Lesson (to LL-20 §4): before opening a round, search the paper and the earlier rounds for the same quantity.
+
+## Cross-check note (2026-12-18, night)
+An independent float computation of the convex-hull (Bohr) threshold gives sigma_conv(2) = 12.5691 and sigma_conv(3) = 12.1941, reproducing result H1 of the paper; files in `crosscheck_h2/`. Not a new result.
