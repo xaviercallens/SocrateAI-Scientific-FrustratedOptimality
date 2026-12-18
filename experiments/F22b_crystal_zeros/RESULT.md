@@ -43,3 +43,21 @@ are the producer's and need checking.
 Cauchy/Rouché constants); recompute the three zeros with a third method if possible (e.g. mpmath with the other
 session's formula, read from `~/Downloads/LatticeSolver.zip`, or direct Dirichlet sums with Euler-Maclaurin); write
 `VERIFY.md`.
+
+## After verification (2026-12-18, `VERIFY.md`: accept_with_notes)
+Fresh-clone re-run byte-identical; PREREG §2-§3 re-derived; the three zeros relocated by a third method (mpmath,
+shells + incomplete gamma, free split parameter) within 2.4e-14 of the centres, same |F′|; Madelung constant agrees
+with OEIS A085469 to 42 digits; diamond functional equation checked to 1e-46; 7/7 mutants caught. Notes applied:
+- **N1 (gap in PREREG §3, closed by the verifier).** For diamond, |F| ≤ F_abs(Re c − R) on the disc is not
+  immediate: the four nearest neighbours have |x|² = 3/4 < 1, so their term grows with σ. It holds because F_abs is
+  convex in σ and its value at the right end of the disc is far smaller than at the left end (19.9 against 175.6;
+  18.8 against 88.3). M and the conclusion are unchanged.
+- **N2.** The centres used have 13 decimals for diamond (the other session's script), while CLAIMS.psv prints 11; the
+  verifier certified the 11-decimal centres as well.
+- **N3-N4 (errata to addendum §7).** The new C1 test is weaker than "encloses" as §4 words it (it is the sensible
+  reading, not the same statement). The addendum's "~12:40" is wrong: its commit is at 12:31:27.
+- **N7.** Reference for the formal self-duality of the diamond packing: Cohn, Kumar, Schürmann, arXiv:0911.2169,
+  Proposition 1 (D_n^+ for odd n). "No Euler product" in the side remark is the producer's assertion, not shown.
+  "Shares no code with the other session" is the producer's statement; the verifier did not read that archive's code.
+  Zeros inside the half-plane of absolute convergence for Dirichlet series without Euler product are classical
+  (Davenport-Heilbronn): no novelty is claimed.

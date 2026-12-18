@@ -92,3 +92,28 @@ independent code; wording corrected above (notes N2-N5). Two things to keep in m
 - **N6 (erratum).** The times written "~12:25" (PREREG §7) and "~12:20"/"~11:55" (LOG) were the producer's guesses and
   are wrong by about 25 minutes; git and the `E1/start*.txt` files give the true order: tag `prereg/F21` 11:53:5x →
   run 1 → tag `prereg/F21-b` 12:00:51 → run 2 12:00:5x. The order of events is as stated.
+
+## Round F21c (2026-12-18, producer report, not independently verified): the argument criterion
+Protocol: PREREG §8, tag `prereg/F21-c`; `E2/e2_output.txt`, `E2/e2_results.json` (10 s, first run, no addendum).
+Controls pass: prime zeta P(2) to 2.5e-31; S(3) formula against the direct sum (4e-12); A(12.010) = 4.358 > π
+(the criterion is not vacuous).
+
+- **HD1 holds.** A(12.035) = 3.13456954525 ± 1.5e-12 < π (margin 0.0070). The verifier's float value 3.1346 is confirmed.
+- **HD2 holds, with equality.** U_arg = 12.035 on the 0.001 grid: A(12.034) = 3.1624 > π is certified too, so this
+  criterion gives nothing below 12.034.
+- **Consequence (if the proof in §8.1 is accepted).** For every h ≥ 4, Z_h has no zero with Re s ≥ 12.035. The
+  table of Part B becomes U(h) ≤ min(old U(h), 12.035): unchanged for h = 4 (12.008), lowered for all h ≥ 5
+  (they were 12.083 to 12.525).
+- **Ordering now certified at the top.** sup Re ρ(Leech) ≥ 12.7253 > 12.582 ≥ sup Re ρ(A1^24) ≥ 12.4350 > 12.199 ≥
+  sup Re ρ(h) for every other h (12.199 is U(3); 12.035 covers h ≥ 5; 12.008 is U(4)). So the Leech lattice and
+  A1^24 are, in this order, the two Niemeier lattices whose zeta function has zeros furthest to the right.
+  Before this round the comparison of h = 2 with h = 6, 7 was undecided.
+- **Still undecided.** Which lattice has the smallest sup Re ρ: no lower bound exists for any h other than 0 and 2
+  (no zero with Re s > 12 has been found for them). Nothing here is claimed to be sharp.
+- All five Drive estimates for h ≥ 5 quoted by the verifier (h = 5, 6, 7, 8, 12) and the one for h = 46 (12.159) lie
+  above 12.035, hence are not sup Re ρ. (The Drive numbers for h = 5-12 were read by the verifier's report, not
+  re-read by the producer in this round.)
+
+**Verification request.** Check the proof of §8.1 (principal logarithms, arcsin bound, monotonicity, the step
+"G = w < 0 ⇒ |Im log G| ≥ π"), the enclosures of §8.2 (prime zeta truncation, tail of the remainder), re-run
+`E2/f21_e2.py` at `prereg/F21-c`, and recompute A(12.034), A(12.035) independently.
