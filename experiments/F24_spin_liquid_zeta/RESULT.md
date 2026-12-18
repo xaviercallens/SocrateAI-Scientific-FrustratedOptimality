@@ -59,7 +59,7 @@ coordinate-sign/permutation symmetry of `r_3(n)`):
 *(Non-cubic exact controls also verified: `HCP` `k=2, d_min²=9, z=[12], tri=[24], bip=False`; `hyperhoneycomb`
 `β-Li_2IrO_3` `k=16, d_min²=16, z=[3], tri=[0], bip=True, cos(angle) = −1/2` — same `cos = −1/2` as `Laves_K4`.)*
 
-**Wait — clean exact proof sketch for `trillium` (all `n → ∞`, draft Tier C):** Every `v ∈ ℤ³` with `|v|² ≡ 6 (mod 8)`
+**Clean exact proof sketch for `trillium` (all `n → ∞`, draft Tier C):** Every `v ∈ ℤ³` with `|v|² ≡ 6 (mod 8)`
 has one entry `≡ 2 (mod 4)` and two odd entries (`1` or `3 mod 4`), giving 12 classes in `(ℤ/4)³` that all contain the
 exact same count `r_3(n)/12` of vectors by coordinate permutations and sign flips `x_i ↦ −x_i`. For `trillium`
 (`k = 4`), `δ_R` assigns `4` to `(0,0,0)` and `2` to the 6 permutations of `(1, 2, 3)` (0 elsewhere), yielding
