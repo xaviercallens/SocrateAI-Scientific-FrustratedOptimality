@@ -227,3 +227,23 @@ whole-family statement is for a ∈ [10.8, 200] at those seven b only, nothing b
 
 **Run.** As §6 with `E2/f20_e2.py` and output `/mnt/data/xdev-cache/f20/e2_results.json`, budget 30 min; if it runs
 out, the b values completed are reported and the rest are not run without a dated addendum.
+
+## 7b. Dated addendum (2026-12-18 ~10:25 CET), after the round-2 run timed out — before any re-run
+
+Round 2 (`E2/f20_e2.py`, run 09:49-10:19) completed C1 and Part A, then hit the 30-min timeout inside the first
+Part B cover (b = 1); C3 did not run. Part A and C1 are kept as run. Diagnosis (scratchpad, not a metric): over an
+interval of a of width w the Arb enclosure of the Bain entry h_a has relative radius ≈ 160·w (cancellation inside the
+Hessian sum; 15-40·w at larger a), so the covers of §7 need about 1e4-1e5 pieces per b. The §7 Part B claim
+(uniqueness of the crossing on [10.8, 200]) is therefore **withdrawn for this round, not reported as failed or held**.
+It is replaced by the following, with the same objects, b values and controls. Script: `E2/f20_e2b.py`, which reuses
+the frozen definitions of `f20_e2.py` unchanged.
+
+- **B1 (existence).** As §7: bisection on [30, 200] → [a_lo, a_hi], width ≤ 1e-4, certified R(a_lo) < 1 < R(a_hi),
+  and an interval-a evaluation (subdivided down to 1e-9 if needed) certifying H_a PD and D(a) > 0 on the bracket.
+  Claim: R − 1 has a zero in [a_lo, a_hi] (intermediate value theorem). No uniqueness claim.
+- **B2 (point grid).** The certified sign of R − 1 at a = 11, 11.5, ..., 200 (379 points per b). Reported: counts and
+  the positions of sign changes. Expected: one sign change per b, next to the B1 bracket. No claim between points.
+- **H-cross′.** For each of the 7 values of b: B1 certified, and B2 has exactly one sign change with no undecided point.
+  Falsified at a b where B2 has more than one sign change (R not monotone along the grid).
+- **Controls.** C1 again and C3 as §7.
+- Budget 30 min; same run command shape, output `/mnt/data/xdev-cache/f20/e2b_results.json`.

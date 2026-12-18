@@ -1,0 +1,7 @@
+C1 (round-1 value at (30,1)): {'R(30,1)': '[0.827339029022298 +/- 4.47e-17]', 'ok': True}
+A: (a,b)=(50,1) R=[1.026477634 +/- 1.93e-10] H_a PD & D(a)>0: True -> R >= 1 certified (H-meta fails)  [0s]
+A: (a,b)=(60,1) R=[1.232263465 +/- 4.42e-10] H_a PD & D(a)>0: True -> R >= 1 certified (H-meta fails)  [0s]
+A: (a,b)=(60,3) R=[1.205714594 +/- 3.93e-10] H_a PD & D(a)>0: True -> R >= 1 certified (H-meta fails)  [0s]
+A: (a,b)=(100,9) R=[1.958845672 +/- 4.96e-11] H_a PD & D(a)>0: True -> R >= 1 certified (H-meta fails)  [0s]
+A: (a,b)=(40,1) R=[0.8966190414 +/- 2.54e-11] H_a PD & D(a)>0: True -> R < 1 certified (H-meta holds)  [0s]
+A: (a,b)=(100,9.8) R=[0.2563328753 +/- 3.16e-11] H_a PD & D(a)>0: True -> R < 1 certified (H-meta holds)  [0s]

@@ -20,3 +20,5 @@ c8377dc30436e05598d10a6ac2d154ceac701cd63bd0db9242d714e703db7109  E1/e1_output.t
 | When (CET) | What | Result |
 |---|---|---|
 | 2026-12-18 (before tag) | `E2/f20_e2.py` written; `py_compile`; one timing call of the building block (interval-a Bain Hessian + D at a = 150, width 0.02) in the scratchpad | 0.012 s; no metric computed |
+| 2026-12-18 09:49:16 | E2 run at tag `prereg/F20-r2` (`E2/CMD.txt`) | **timeout** (rc 124, 1800 s): C1 pass, Part A complete (`E2/e2_output.txt`), Part B b = 1 cover unfinished, C3 not run; no JSON written |
+| 2026-12-18 ~10:20 | diagnosis in scratchpad: relative radius of h_a over an a-interval of width w ≈ 160·w at a = 11, 15-40·w for a = 20-150 | covers infeasible in budget → addendum §7b |
