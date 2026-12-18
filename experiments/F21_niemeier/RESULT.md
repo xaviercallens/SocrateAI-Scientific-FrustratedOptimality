@@ -27,7 +27,7 @@ a_30(2) = 179280); C3 shifted square has winding 0.
 | 3, 4, 5, …, 46 (17 values) | 0 | none | none |
 
   By-product for Leech: the zero near 12.7263 + 1401.98 i is to the right of every zero certified so far in the repo
-  (largest left edge so far 12.68635, t ≤ 1000), so sup Re ρ ≥ 12.7253 once verified. The second one,
+  (for the previous right-most zero, near 12.6963 + 875.01 i: Arb left edge 12.68635, Lean disc bound 12.6961; t ≤ 1000), so sup Re ρ ≥ 12.7253 once verified. The second one,
   12.696351 + 875.0112 i, is the repo's known right-most zero.
 
 ## Part B — zero-free half-planes (no zero of Z_h with Re s ≥ U(h))
@@ -59,16 +59,17 @@ a_30(2) = 179280); C3 shifted square has winding 0.
 - **Three values of the Drive table are refuted as sup Re ρ:** for h = 3, 4, 46 the heuristic estimate lies in a
   certified zero-free half-plane. The other listed values are inside [Lo, U] or below U and are not tested.
 - **HB-min ("frustration minimal at h = 4"):** certified against h = 0 and h = 2 (U(4) = 12.008 < 12.4350 < 12.7253);
-  **undecided for the 16 other values of h** (no certified zero). What IS certified: A3^8 has the smallest U of the
-  family, and its rebel zeros, if any are ever exhibited, satisfy 12 < Re s < 12.008.
+  **undecided for the 16 other values of h** (no certified zero). What IS certified: A3^8 has the smallest U in this table (U depends on the three criteria and the 0.001 grid), and its rebel zeros, if any are ever exhibited, satisfy 12 < Re s < 12.008.
 
 ## Reading (producer's, Tier C, for the verifier to attack)
-- The qualitative picture of the Drive note survives for what could be tested (h = 4 is extreme; h = 0 and 2 are
-  ordered 12.73 > 12.44 by certified zeros), but its numbers for h = 3, 4, 46 do not.
+- The qualitative picture of the Drive note survives for what could be tested (h = 4 is extreme; h = 0 is certified more frustrated than h = 2,
+  because Lo(0) = 12.7253 > U(2) = 12.582), but its numbers for h = 3, 4, 46 do not.
 - Why nothing is found for h ≥ 3 at accessible heights: for w_h < 0 a zero needs arg G(s) = π, and
   |arg ζ(1+ε+it)| ≤ Σ_p arcsin(p^{-1-ε}), which grows like log log of the primes involved; for h = 3 a zero needs
   |G| = 0.24, i.e. |ζ(1+ε+it)| ≈ 0.24, below what occurs for t ≤ 1500. So "the sign of w matters" has a concrete
-  form: positive w not too small (h = 0, 2) is reached at low height; the rest needs astronomical height. Existence of
+  form: positive w not too small (h = 0, 2) is reached at low height; h ≥ 4 needs astronomical height (verifier: arg G stays in
+  [−1.54, 1.34] for t ≤ 1500). For h = 3 nothing of the kind is shown: only that min |G| = 0.294 > 0.241 for t ≤ 1500; the
+  verifier's rough guess is t ~ 1e5-1e7. Existence of
   rebel zeros for those h is not addressed here (it would follow from Bohr-type arguments, as in the Lean proof M4 for
   Leech, not from a search).
 
@@ -80,3 +81,39 @@ The monotonicity proofs of PREREG §3 are the producer's and unchecked.
 code (mpmath) the six certified zeros, the Part B table (at least h = 0, 2, 3, 4, 8, 46, with the three criteria),
 and check the proofs of criteria (i)-(iii); check that run 1 is reported honestly; attack the "reading" section.
 Write `VERIFY.md`.
+
+## After verification (2026-12-18, `VERIFY.md`: accept_with_notes)
+Run 2 reproduced byte for byte from a fresh clone; formula, zeros, U(h) and the proofs of (i)-(iii) confirmed with
+independent code; wording corrected above (notes N2-N5). Two things to keep in mind:
+- **N1 (verifier's finding, uncertified, Tier C).** For w_h < 0 the bound |arg G(s)| ≤ A(σ) (a decreasing sum of
+  arcsines over primes) is itself a criterion, and A(12.035) ≈ 3.1346 < π. If certified, U(h) ≤ 12.035 for every
+  h ≥ 5, far below the values 12.083-12.525 of the table, which are an artefact of criteria (i)-(iii). Preregistered
+  as round F21c.
+- **N6 (erratum).** The times written "~12:25" (PREREG §7) and "~12:20"/"~11:55" (LOG) were the producer's guesses and
+  are wrong by about 25 minutes; git and the `E1/start*.txt` files give the true order: tag `prereg/F21` 11:53:5x →
+  run 1 → tag `prereg/F21-b` 12:00:51 → run 2 12:00:5x. The order of events is as stated.
+
+## Round F21c (2026-12-18, producer report, not independently verified): the argument criterion
+Protocol: PREREG §8, tag `prereg/F21-c`; `E2/e2_output.txt`, `E2/e2_results.json` (10 s, first run, no addendum).
+Controls pass: prime zeta P(2) to 2.5e-31; S(3) formula against the direct sum (4e-12); A(12.010) = 4.358 > π
+(the criterion is not vacuous).
+
+- **HD1 holds.** A(12.035) = 3.13456954525 ± 1.5e-12 < π (margin 0.0070). The verifier's float value 3.1346 is confirmed.
+- **HD2 holds, with equality.** U_arg = 12.035 on the 0.001 grid: A(12.034) = 3.1624 > π is certified too, so this
+  criterion gives nothing below 12.034.
+- **Consequence (if the proof in §8.1 is accepted).** For every h ≥ 4, Z_h has no zero with Re s ≥ 12.035. The
+  table of Part B becomes U(h) ≤ min(old U(h), 12.035): unchanged for h = 4 (12.008), lowered for all h ≥ 5
+  (they were 12.083 to 12.525).
+- **Ordering now certified at the top.** sup Re ρ(Leech) ≥ 12.7253 > 12.582 ≥ sup Re ρ(A1^24) ≥ 12.4350 > 12.199 ≥
+  sup Re ρ(h) for every other h (12.199 is U(3); 12.035 covers h ≥ 5; 12.008 is U(4)). So the Leech lattice and
+  A1^24 are, in this order, the two Niemeier lattices whose zeta function has zeros furthest to the right.
+  Before this round the comparison of h = 2 with h = 6, 7 was undecided.
+- **Still undecided.** Which lattice has the smallest sup Re ρ: no lower bound exists for any h other than 0 and 2
+  (no zero with Re s > 12 has been found for them). Nothing here is claimed to be sharp.
+- All five Drive estimates for h ≥ 5 quoted by the verifier (h = 5, 6, 7, 8, 12) and the one for h = 46 (12.159) lie
+  above 12.035, hence are not sup Re ρ. (The Drive numbers for h = 5-12 were read by the verifier's report, not
+  re-read by the producer in this round.)
+
+**Verification request.** Check the proof of §8.1 (principal logarithms, arcsin bound, monotonicity, the step
+"G = w < 0 ⇒ |Im log G| ≥ π"), the enclosures of §8.2 (prime zeta truncation, tail of the remainder), re-run
+`E2/f21_e2.py` at `prereg/F21-c`, and recompute A(12.034), A(12.035) independently.

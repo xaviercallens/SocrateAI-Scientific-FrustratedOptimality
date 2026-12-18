@@ -154,3 +154,14 @@ entendre que la propriété s'étend à tout a (« la limite de g(a) est probabl
 que g(a) croît exponentiellement (BCC, présent dans T(FCC), a une norme minimale 1,1906 < 1,2071 pour m.c.c.) et que
 H-meta échoue dès a ≈ 48,33. Règle : avant d'écrire une conjecture d'extrapolation hors de la grille, calculer
 l'asymptotique des plus courts vecteurs (une ligne) ; un titre de commit ne décrit que la région préenregistrée.
+
+
+## LL-18 (18 déc. 2026) — F21, F22b : un contrôle jamais exécuté avant le gel casse le premier run
+Deux fois le même jour, le premier run préenregistré a échoué dans le code de contrôle du producteur et non sur la
+question posée : F21 run 1 (échelle de certification qui réduisait le carré sans réduire le rapport boule/côté, contrôle
+C1 en échec) et F22b run 1 (test `ball.contains(valeur publiée tronquée)` impossible pour une boule de rayon 1e-26, puis
+assertion de domaine déclenchée par le contrôle C2). Chaque fois : run déclaré nul, addendum daté avant relance, second
+script gelé. `py_compile` ne suffit pas. Règle : avant le tag `prereg/…`, exécuter une fois tout le code de contrôle sur
+une entrée hors métrique (option `--dry`, comme `F21_niemeier/E2/f21_e2.py`) et l'écrire dans le PREREG. Second point
+(F21, F22b) : ne pas écrire d'heures « à peu près » dans les addenda ; citer les horodatages de git et des fichiers
+`start*.txt`.

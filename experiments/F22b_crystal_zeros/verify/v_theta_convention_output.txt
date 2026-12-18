@@ -1,0 +1,14 @@
+t=0.6: |flint[1]-theta2|=4.48e-45 |flint[2]-theta3|=4.61e-45 |flint[3]-theta4|=1.83e-46 max|Im|=0.0e+00
+t=1: |flint[1]-theta2|=3.93e-46 |flint[2]-theta3|=2.75e-45 |flint[3]-theta4|=3.93e-46 max|Im|=0.0e+00
+t=1.3: |flint[1]-theta2|=1.9e-46 |flint[2]-theta3|=1.18e-45 |flint[3]-theta4|=2.42e-46 max|Im|=0.0e+00
+t=7.25: |flint[1]-theta2|=1.72e-48 |flint[2]-theta3|=2.91e-46 |flint[3]-theta4|=4.01e-46 max|Im|=0.0e+00
+t=80: |flint[1]-theta2|=2.55e-72 |flint[2]-theta3|=0.0 |flint[3]-theta4|=0.0 max|Im|=0.0e+00
+convention OK: True
+Jacobi: theta3(1/t)-sqrt(t)theta3(t) = 0.0 ; theta4(1/t)-sqrt(t)theta2(t) = 1.34e-51 ; theta2(1/t)-sqrt(t)theta4(t) = 0.0
+NaCl theta - theta4^3 = 4.01e-50 ; diamond theta - (th3^3+th4^3+th2^3)/2 = 1.07e-50
+t=1: (theta3^3-1)/q=6.5340781 (<=7)  (1-theta4^3)/q=5.4959684 (<=7)  theta2^3/q^(3/4)=8.0449025 (<=9)
+t=2: (theta3^3-1)/q=6.0224373 (<=7)  (1-theta4^3)/q=5.9776185 (<=7)  theta2^3/q^(3/4)=8.0000837 (<=9)
+t=80: (theta3^3-1)/q=0.0 (<=7)  (1-theta4^3)/q=0.0 (<=7)  theta2^3/q^(3/4)=8.0 (<=9)
+80^2, 80^3.5 vs exp(pi*80/4): 6400 4.5795e+6 1.9388e+27 ; d/dt[pi t/4 - 3.5 log t] at 80 = 0.7416 > 0
+24*(2/pi) = 15.2789 <= 16;  16 exp(-pi*80/2) = 4.257e-54
+modular_theta on a ball leaving the half-plane: finite = [False, False, False]

@@ -1,0 +1,40 @@
+A. zeros (Newton started at producer centre + (0.004 - 0.003i), i.e. outside the producer's square)
+ h=0 [C1] rho = 12.38401494645008 + 23.32995957480583 i | dist to centre 5.026e-11 | inside square True | |Z(rho)| 6.8903e-49 (N=2000: 1.5934e-21) | |Z'| 19.801816 | winding 1.0 | Rouche ratio 0.0013903 | ok True  [19s]
+ h=2 [HA1] rho = 12.36622402767861 + 14.00819276662487 i | dist to centre 8.9994e-16 | inside square True | |Z(rho)| 2.5808e-49 (N=2000: 6.2301e-22) | |Z'| 37.024072 | winding 1.0 | Rouche ratio 0.0005658 | ok True  [40s]
+ h=2 [HA1] rho = 12.0487729928454 + 49.44128319460025 i | dist to centre 9.4176e-16 | inside square True | |Z(rho)| 8.3971e-49 (N=2000: 7.7613e-21) | |Z'| 35.265046 | winding 1.0 | Rouche ratio 0.0013634 | ok True  [60s]
+ h=2 [HA1] rho = 12.19235494152737 + 95.01424491414078 i | dist to centre 4.4665e-15 | inside square True | |Z(rho)| 6.5995e-49 (N=2000: 2.7284e-21) | |Z'| 29.209684 | winding 1.0 | Rouche ratio 0.00058547 | ok True  [80s]
+ h=0 [search] rho = 12.72634522615506 + 1401.975705971539 i | dist to centre 7.2792e-14 | inside square True | |Z(rho)| 1.9497e-47 (N=2000: 6.8118e-22) | |Z'| 23.543616 | winding 1.0 | Rouche ratio 0.0018696 | ok True  [111s]
+ h=0 [search] rho = 12.696350753612 + 875.0112421358894 i | dist to centre 8.0886e-14 | inside square True | |Z(rho)| 1.2227e-47 (N=2000: 2.3499e-21) | |Z'| 22.564939 | winding 1.0 | Rouche ratio 0.0018766 | ok True  [141s]
+ h=0 [search] rho = 12.69440630179926 + 1045.897064306527 i | dist to centre 5.5699e-14 | inside square True | |Z(rho)| 1.0316e-47 (N=2000: 1.3123e-21) | |Z'| 22.51879 | winding 1.0 | Rouche ratio 0.0018617 | ok True  [168s]
+ h=2 [search] rho = 12.43603514255803 + 1083.417920731656 i | dist to centre 5.2156e-15 | inside square True | |Z(rho)| 2.4438e-47 (N=2000: 2.7121e-21) | |Z'| 36.544654 | winding 1.0 | Rouche ratio 0.00047734 | ok True  [196s]
+ h=2 [search] rho = 12.37272046090247 + 946.9446230940662 i | dist to centre 3.1546e-14 | inside square True | |Z(rho)| 2.099e-47 (N=2000: 1.1023e-20) | |Z'| 39.130311 | winding 1.0 | Rouche ratio 0.00068106 | ok True  [225s]
+ h=2 [search] rho = 12.36622402767861 + 14.00819276662487 i | dist to centre 8.9994e-16 | inside square True | |Z(rho)| 2.5808e-49 (N=2000: 6.2301e-22) | |Z'| 37.024072 | winding 1.0 | Rouche ratio 0.0005658 | ok True  [245s]
+ negative control (C3 square): winding 8.3082757e-55
+B. U(h) (verifier, mpmath) vs producer
+ h= 0: U = 13.412 (i); first k: {'i': 1412}; producer: U k=1412, {'i': 1412}; agree True; margin at U 0.01603, at U-0.001 -0.001202
+ h= 2: U = 12.582 (ii); first k: {'i': 1178, 'ii': 582}; producer: U k=582, {'ii': 582, 'i': 1178}; agree True; margin at U 0.0002564, at U-0.001 -0.0002221
+ h= 3: U = 12.199 (ii); first k: {'i': 893, 'ii': 199}; producer: U k=199, {'ii': 199, 'i': 893}; agree True; margin at U 0.0007038, at U-0.001 -0.0002249
+ h= 4: U = 12.008 (ii); first k: {'i': 723, 'ii': 8}; producer: U k=8, {'ii': 8, 'i': 723}; agree True; margin at U 0.0002197, at U-0.001 -0.001346
+ h= 5: U = 12.226 (ii); first k: {'i': 608, 'ii': 226}; producer: U k=226, {'ii': 226, 'i': 608}; agree True; margin at U 0.0001045, at U-0.001 -0.0007705
+ h= 6: U = 12.525 (i); first k: {'i': 525, 'ii': 636}; producer: U k=525, {'i': 525, 'ii': 636}; agree True; margin at U 0.1342, at U-0.001 -0.204
+ h= 7: U = 12.462 (i); first k: {'i': 462, 'ii': 1529}; producer: U k=462, {'i': 462}; agree True; margin at U 0.009204, at U-0.001 -0.4294
+ h= 8: U = 12.413 (i); first k: {'i': 413}; producer: U k=413, {'i': 413}; agree True; margin at U 0.08009, at U-0.001 -0.4705
+ h= 9: U = 12.374 (i); first k: {'i': 374, 'iii': 1719}; producer: U k=374, {'i': 374}; agree True; margin at U 0.5006, at U-0.001 -0.1723
+ h=10: U = 12.341 (i); first k: {'i': 341, 'iii': 1163}; producer: U k=341, {'i': 341, 'iii': 1163}; agree True; margin at U 0.2921, at U-0.001 -0.5189
+ h=12: U = 12.291 (i); first k: {'i': 291, 'iii': 724}; producer: U k=291, {'i': 291, 'iii': 724}; agree True; margin at U 1.071, at U-0.001 -0.04594
+ h=13: U = 12.271 (i); first k: {'i': 271, 'iii': 612}; producer: U k=271, {'i': 271, 'iii': 612}; agree True; margin at U 1.271, at U-0.001 -0.01752
+ h=14: U = 12.253 (i); first k: {'i': 253, 'iii': 530}; producer: U k=253, {'i': 253, 'iii': 530}; agree True; margin at U 0.6145, at U-0.001 -0.8656
+ h=16: U = 12.224 (i); first k: {'i': 224, 'iii': 419}; producer: U k=224, {'i': 224, 'iii': 419}; agree True; margin at U 0.5231, at U-0.001 -1.368
+ h=18: U = 12.201 (i); first k: {'i': 201, 'iii': 347}; producer: U k=201, {'i': 201, 'iii': 347}; agree True; margin at U 0.4781, at U-0.001 -1.873
+ h=22: U = 12.167 (i); first k: {'i': 167, 'iii': 258}; producer: U k=167, {'i': 167, 'iii': 258}; agree True; margin at U 1.147, at U-0.001 -2.266
+ h=25: U = 12.148 (i); first k: {'i': 148, 'iii': 217}; producer: U k=148, {'i': 148, 'iii': 217}; agree True; margin at U 0.7494, at U-0.001 -3.601
+ h=30: U = 12.125 (i); first k: {'i': 125, 'iii': 171}; producer: U k=125, {'i': 125, 'iii': 171}; agree True; margin at U 3.634, at U-0.001 -2.476
+ h=46: U = 12.083 (i); first k: {'i': 83, 'iii': 102}; producer: U k=83, {'i': 83, 'iii': 102}; agree True; margin at U 6.051, at U-0.001 -7.874
+ monotonicity on 56 grid samples: {'m_increasing': True, 'M_decreasing': True, 'Zh_decreasing_all_h': True, '2^sigma_Z0_decreasing': True}
+ [273s]
+C. mutants
+ delta_sign: zero squares caught [True, True] (|Zmut(centre)| ['190.45', '94.013'], winding ['-6.70515e-36', '1.91576e-36']); U caught [(0, True, None), (2, True, 12.532), (3, False, 12.199), (4, False, 12.008), (8, True, None), (46, True, 12.102)]  [291s]
+ K_inverted: zero squares caught [False, True] (|Zmut(centre)| ['1.107e-13', '48.187'], winding ['1.0', '0.0']); U caught [(0, False, 13.411999999999999), (2, True, 12.001), (3, True, 12.001), (4, True, 12.001), (8, True, 12.001), (46, True, 12.001)]  [305s]
+ zeta_s_minus_12: zero squares caught [True, True] (|Zmut(centre)| ['54.264', '56.353'], winding ['-7.66303e-35', '1.14945e-34']); U caught [(0, True, None), (2, True, 13.574), (3, True, 13.196), (4, True, 13.008), (8, True, 13.414), (46, True, 13.083)]  [324s]
+ roots_12h: zero squares caught [False, True] (|Zmut(centre)| ['9.9524e-10', '24.096'], winding ['1.0', '5.36412e-35']); U caught [(0, False, 13.411999999999999), (2, True, 13.398), (3, True, 12.903), (4, True, 12.582), (8, True, 12.008), (46, True, 12.16)]  [341s]
+zeros_all_ok True U_all_agree True total 341s
