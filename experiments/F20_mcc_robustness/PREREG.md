@@ -247,3 +247,12 @@ the frozen definitions of `f20_e2.py` unchanged.
   Falsified at a b where B2 has more than one sign change (R not monotone along the grid).
 - **Controls.** C1 again and C3 as §7.
 - Budget 30 min; same run command shape, output `/mnt/data/xdev-cache/f20/e2b_results.json`.
+
+## 7c. Dated addendum (2026-12-18), answers VERIFY_r2.md note N1 — before any run
+
+B2 certified only the sign of R − 1 at the 379 grid points. **H-grid:** at every a = 11, 11.5, ..., 200 the five
+diagonal Hessian entries of T_a at m.c.c. are certified > 0 (so H_a is PD, Lemma H) and D(a) > 0. Falsified by one
+point where either is certified ≤ 0; a point without certified sign counts as a failure of the addendum (not of the
+physics). Script `E2/f20_e2c.py` (reuses the frozen `f20_e2.py` definitions); budget 10 min; output
+`/mnt/data/xdev-cache/f20/e2c_results.json`. If H-grid holds, the round-2 statements "window below a*(b) / Bain
+entry turns negative first above a*(b)" become certified at the B2 grid points (still nothing between points).
