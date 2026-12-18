@@ -210,6 +210,7 @@ bienvenues (issues).
 | `RESEARCH_DIRECTIONS.md` | pistes et statut |
 | `program/FRONTIER_DIRECTIONS_2026-12.md` | 38 pistes Tier C (32 initiales + 6 ajoutées le 18 déc. 2026 : Leech, optimalité frustrée, Möbius, formalisation/chtoucas/Epstein, ponts physique ; statut vague 1 et vague 2) |
 | `literature/WATCH_2026-12-18_ALPOGE_SCHOLZE_EPSTEIN.md` | veille du 18 déc. 2026 (Alpöge–Sutherland, Scholze, ULAM.AI, OpenAI ERH/`abc`/Schanuel, Colbrook et prépublications Epstein, correctif `D1`–`D4` en attente) |
+| `literature/NOTE_2026-12-18_ULAM_SHTUKAS_SPEC_Z.md` | lecture critique `[T]` de *Shtukas over Spec Z* (Ulam.AI, 15 déc. 2026, 60 pp.), grille `Ladder.E2`, audits `JoseBrox` et script `check_ulam_shtuka_props.py` |
 | `LL.md` | journal des erreurs et corrections |
 | `REPRODUCE.md`, `repro/`, `SHA256SUMS` | guide, scripts et empreintes pour tout revérifier |
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
