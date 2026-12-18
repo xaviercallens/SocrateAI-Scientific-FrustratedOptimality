@@ -1,0 +1,37 @@
+Z[i] mu=(-1, -1) N=2: sets 1 (producer 1), Pi2 1, crit(ii) 1, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-2, 0) N=4: sets 7 (producer 7), Pi2 7, crit(ii) 7, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-2, -1) N=5: sets 14 (producer 14), Pi2 14, crit(ii) 14, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-2, 1) N=5: sets 14 (producer 14), Pi2 14, crit(ii) 14, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-2, -2) N=8: sets 63 (producer 63), Pi2 63, crit(ii) 63, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-3, 0) N=9: sets 92 (producer 92), Pi2 16, crit(ii) 16, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-3, -1) N=10: sets 129 (producer 129), Pi2 129, crit(ii) 129, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-3, 1) N=10: sets 129 (producer 129), Pi2 129, crit(ii) 129, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[i] mu=(-3, -2) N=13: sets 298 (producer 298), Pi2 28, crit(ii) 28, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-3, 2) N=13: sets 298 (producer 298), Pi2 28, crit(ii) 28, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, 0) N=16: sets 120 (producer 120), Pi2 76, crit(ii) 76, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, -1) N=17: sets 136 (producer 136), Pi2 0, crit(ii) 0, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, 1) N=17: sets 136 (producer 136), Pi2 0, crit(ii) 0, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-3, -3) N=18: sets 153 (producer 153), Pi2 1, crit(ii) 1, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, -2) N=20: sets 190 (producer 190), Pi2 98, crit(ii) 98, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, 2) N=20: sets 190 (producer 190), Pi2 98, crit(ii) 98, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-5, 0) N=25: sets 300 (producer 300), Pi2 20, crit(ii) 20, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, -3) N=25: sets 300 (producer 300), Pi2 10, crit(ii) 10, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] mu=(-4, 3) N=25: sets 300 (producer 300), Pi2 10, crit(ii) 10, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[i] Pi2' norms: [2, 4, 5, 8, 10] all norms: [2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25]
+Z[omega] mu=(-2, -1) N=3: sets 3 (producer 3), Pi2 3, crit(ii) 3, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-2, -2) N=4: sets 7 (producer 7), Pi2 7, crit(ii) 7, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-3, -2) N=7: sets 41 (producer 41), Pi2 41, crit(ii) 41, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-3, -1) N=7: sets 41 (producer 41), Pi2 41, crit(ii) 41, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-3, -3) N=9: sets 92 (producer 92), Pi2 92, crit(ii) 92, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-4, -2) N=12: sets 231 (producer 231), Pi2 231, crit(ii) 231, Pi2' True (producer True), two-point crit True, mismatches 0
+Z[omega] mu=(-4, -3) N=13: sets 298 (producer 298), Pi2 76, crit(ii) 76, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-4, -1) N=13: sets 298 (producer 298), Pi2 76, crit(ii) 76, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-4, -4) N=16: sets 120 (producer 120), Pi2 42, crit(ii) 42, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-5, -3) N=19: sets 171 (producer 171), Pi2 54, crit(ii) 54, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-5, -2) N=19: sets 171 (producer 171), Pi2 54, crit(ii) 54, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-5, -4) N=21: sets 210 (producer 210), Pi2 96, crit(ii) 96, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-5, -1) N=21: sets 210 (producer 210), Pi2 96, crit(ii) 96, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] mu=(-5, -5) N=25: sets 300 (producer 300), Pi2 0, crit(ii) 0, Pi2' False (producer False), two-point crit False, mismatches 0
+Z[omega] Pi2' norms: [3, 4, 7, 9, 12] all norms: [3, 4, 7, 9, 12, 13, 16, 19, 21, 25]
+TOTAL {'sets': 5063, 'pi2_vs_crit': 0, 'vs_producer': 0, 'quot_vs_producer': 0, 'unmatched': 0}
+elapsed 26.85 s

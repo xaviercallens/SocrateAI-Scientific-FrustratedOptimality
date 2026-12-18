@@ -1,0 +1,9 @@
+H3 7 (0, 1, 3) diffset True lambda 1 euler True psi_cond 1 D {1: '2/3', 7: '4/3'} D==PREREG True D==producer True
+H3 13 (0, 1, 3, 9) diffset True lambda 1 euler True psi_cond 1 D {1: '1/2', 13: '3/2'} D==PREREG True D==producer True
+H3 21 (0, 1, 4, 14, 16) diffset True lambda 1 euler True psi_cond 1 D {1: '2/5', 21: '8/5'} D==PREREG True D==producer True
+H1: sets 12231 producer sets 12231 Euler (q,r,cond): [(2, 1, 1), (3, 1, 1), (3, 2, 1), (4, 1, 1), (4, 3, 1), (6, 1, 1), (6, 5, 1)] mismatches vs producer: 0
+H2 class counts (mine, bracelets-2, producer): {2: (1, 1, 1), 3: (2, 2, 2), 4: (4, 4, 4), 5: (6, 6, 6), 6: (11, 11, 11), 7: (16, 16, 16), 8: (28, 28, 28), 9: (44, 44, 44), 10: (76, 76, 76), 11: (124, 124, 124), 12: (222, 222, 222), 13: (378, 378, 378), 14: (685, 685, 685), 15: (1222, 1222, 1222), 16: (2248, 2248, 2248)}
+H2 same class set as producer: True | SW(mine) vs Pi1 disagreements: 0 | Euler with psi != 1: 0 | verdict/D mismatches vs producer: 0
+brute force sample (seed 20261218 ): 120 sets, n <= 600, disagreements with SW verdict / D: 0
+q=5 corrected H0 formula holds n<=600: True
+elapsed 21.50 s

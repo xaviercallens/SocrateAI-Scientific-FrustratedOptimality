@@ -1,0 +1,7 @@
+M1 mismatches found: 1
+M2 own D {1: '1/2', 13: '3/2'} planted {1: '1/2', 13: '1/2'}
+M3 disagreements flagged: 3
+M4 Pi2 vs (ii) disagreements: 15 of 21
+M5 |F| mpmath(Legendre) 0.09747176022459728  Arb(mutant char) [0.48611555872863743968781040856234276428 +/- 4.44e-39]
+M6 ideals flagged: 13
+MUTANTS: {'M1 flipped H2 verdict (q=12)': True, 'M2 wrong H3 D (q=13)': True, 'M3 brute force without coset average': True, 'M4 no unit average in g (Z[omega], N=7)': True, 'M5 wrong character in F': True, "M6 Pi2' always false": True} all caught: True

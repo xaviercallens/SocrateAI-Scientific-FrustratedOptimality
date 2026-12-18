@@ -42,3 +42,10 @@ where the PREREG left a choice open. Producer: Claude (round 1). Nothing here is
    count.
 7. **Wall time.** The 30 min budget is applied to the compute time of each experiment (`timeout 1800` inside the
    lock). Time spent waiting for the lock is not counted; it is logged in `LOG.md`.
+
+## Post-verification additions (2026-12-18, after VERIFY.md; disclosed, not changes to the runs)
+8. **Run window (VERIFY.md N1).** E2, E3 and E4 ran 23:38-00:03, outside the 07:00-22:00 window of PREREG §5. This
+   deviation was not recorded at the time. The verifier's fresh-clone re-run of E1-E3 (and E4 to t ≤ 260) gives
+   identical outputs, so it has no effect on the results.
+9. **Commit order (VERIFY.md N2).** The E1-E4 scripts were committed after the runs (hashes in LOG.md were taken at
+   run time). The verifier re-ran from the commit and got identical outputs.

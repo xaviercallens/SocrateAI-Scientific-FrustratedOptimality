@@ -1,0 +1,18 @@
+chi table (flint, as exponent of i): [None, 0, 2, 2, 0]
+L(2,chi): flint [0.7062114032597409699310031757625640277 +/- 5.65e-38]  mpmath 0.706211403259740969931003175763
+sigma=1.01 t=822.5: |F| mpmath 0.0974717602245973  arb [0.097471760224597274460874122160023527848 +/- 9.36e-41]  producer(53-bit) 0.09747176022461776  rel.diff mpmath-producer 2.10e-13
+sigma=1.05 t=1379.6: |F| mpmath 0.162778120878072  arb [0.16277812087807161110222795929460726420 +/- 2.33e-39]  producer(53-bit) 0.16277812087802507  rel.diff mpmath-producer 2.86e-13
+sigma=1.15 t=1379.6: |F| mpmath 0.27362367299979  arb [0.27362367299979001886117744349930775846 +/- 1.74e-39]  producer(53-bit) 0.273623672999753  rel.diff mpmath-producer 1.35e-13
+sigma=1.3 t=1379.7: |F| mpmath 0.421375993422766  arb [0.42137599342276550372807966659251362118 +/- 1.24e-39]  producer(53-bit) 0.4213759934227311  rel.diff mpmath-producer 8.17e-14
+min |F| (mpmath) on sigma=1.01, t in [822.4, 822.6] step 0.01: 0.0971176487 at 822.51
+inert primes <= 10000000: 332442 (1.3s)
+sigma=1.01: A_partial=4.432984  tail<= 68.097853  A<= 72.530836  not excluded
+sigma=1.05: A_partial=3.888786  tail<= 7.147652  A<= 11.036438  not excluded
+sigma=1.1: A_partial=3.383954  tail<= 1.596370  A<= 4.980323  not excluded
+sigma=1.15: A_partial=3.005064  tail<= 0.475381  A<= 3.480446  not excluded
+sigma=1.2: A_partial=2.708070  tail<= 0.159259  A<= 2.867329  ZERO-FREE (A < pi)
+sigma=1.25: A_partial=2.466741  tail<= 0.056911  A<= 2.523651  ZERO-FREE (A < pi)
+sigma=1.3: A_partial=2.264898  tail<= 0.021184  A<= 2.286082  ZERO-FREE (A < pi)
+sigma=1.5: A_partial=1.690286  tail<= 0.000506  A<= 1.690792  ZERO-FREE (A < pi)
+zero-free for Re s >= 1.173252 (arg bound with this tail estimate); bound not decisive below 1.173252
+elapsed 21.72 s
