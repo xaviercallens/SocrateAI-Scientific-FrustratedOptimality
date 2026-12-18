@@ -1,0 +1,8 @@
+# F21 LOG
+
+| When (CET) | What | Result |
+|---|---|---|
+| 2026-12-18 ~11:55 | PREREG + `E1/f21_e1.py` committed (608217b), tag `prereg/F21`; before that only `py_compile` and a timing call (no metric) | frozen |
+| 2026-12-18 11:53:59 | run 1 (`E1/CMD.txt`) | rc 0, 314 s. **Control C1 failed** → void for verdicts. C2, C3 pass. Part B printed. Search: candidates only for h = 0, 2 |
+| 2026-12-18 ~12:20 | diagnosis in scratchpad (`dbg21.py`: |Z| at three centres, one segment ball) | zeros present; segment-ball enclosure too wide; ladder never refines the segments → addendum §7 |
+| 2026-12-18 12:00:51 | PREREG §7 + `E1/f21_e1b.py` committed (d9af269), tag `prereg/F21-b`; run 2 (`E1/CMD_e1b.txt`) started after the lock was free | rc 0, 346 s. C1, C2, C3 pass. Part B output identical to run 1 |
