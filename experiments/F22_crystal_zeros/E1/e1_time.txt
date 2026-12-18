@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F22_crystal_zeros/E1/f22_e1.py", line 71, in <module>
+    d = direct(kind); v = F(kind, acb(4)).real
+                          ~^^^^^^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F22_crystal_zeros/E1/f22_e1.py", line 45, in F
+    return Lam(kind, s) * (PI ** s) * s.rgamma()
+           ~~~^^^^^^^^^
+  File "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F22_crystal_zeros/E1/f22_e1.py", line 38, in Lam
+    assert s.real > arb("-0.9") and s.real < 3, "exponent range of the tail bound"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: exponent range of the tail bound
+Command exited with non-zero status 1
+elapsed 4.52 s, cpu 4.48 s, maxrss 31160 KB

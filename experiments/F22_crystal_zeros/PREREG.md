@@ -50,3 +50,15 @@ the honeycomb/kagome factorisations, and any link with physical quantities. No n
 `flock … taskset -c 2,3 nice -n 19 timeout 1800 /mnt/data/xdev-cache/venv-arb/bin/python3 -I E1/f22_e1.py
 /mnt/data/xdev-cache/f22/e1_results.json`, budget 30 min. Before the tag: `py_compile` and an API check of
 python-flint (`modular_theta` at τ = i reproduces θ3(e^{−π}) = π^{1/4}/Γ(3/4); `log(analytic=…)`; one toy integral).
+
+## 7. Dated addendum (2026-12-18 ~12:40 CET), after run 1 crashed — before any re-run
+Run 1 (tag `prereg/F22`, 4.5 s, `E1/e1_output.txt`, `E1/e1_time.txt`) printed C1 and then stopped on the producer's own
+assertion; no zero was evaluated, no verdict exists. Two producer errors in the control code:
+1. C1 tested `ball.contains(22-digit published value)`; the ball has radius 3.6e-26, so a 22-digit truncation cannot be
+   inside it. The value printed, 1.747564594633182190636212 ± 3.6e-26, agrees with the published digits. New test, as
+   §4 states it in words: |value − 1.747564594633182190636| < 1e-20 and radius < 1e-19.
+2. C2 evaluates F at s = 4, outside the range −0.9 < Re s < 3 asserted for the tail bound. The bound holds on
+   −0.9 < Re s < 4.5: the exponents of t then have real part ≤ 3.5, and t^{3.5} ≤ e^{πt/4} for t ≥ 80
+   (80^{3.5} ≈ 4.6e6 < e^{62.8}). The assertion becomes Re s < 4.5.
+Script `E1/f22_e1b.py` = `f22_e1.py` with those two lines (and the docstring title). Nothing else changes.
+Lesson (for LL): a control must be exercised once on a non-metric input before the freeze; `py_compile` is not enough.
