@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.8, 17 December 2026 --- not peer reviewed}
+\date{Version 3.9, 18 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -155,7 +155,8 @@ There are $51$ closed squares, centred at points $s_k$ with
 $0<\Im s_k\le1000$ and of half-side $10^{-2}$, $10^{-3}$ or $10^{-4}$, each contained in
 $\Re s>12$ and each containing exactly one zero of $\zeta_{\Lambda_{24}}$ counted with
 multiplicity. The rightmost square is centred at $12.69635\ldots+875.01124\ldots i$ and lies
-in $\Re s>12.6864$; the leftmost is centred at $12.00265\ldots+269.76853\ldots i$.
+in $\Re s>12.6863$ (left edge $12.68635\ldots$; version~3.8 printed $12.6864$, a lower bound rounded up, see
+\texttt{LL.md}, LL-16; the Lean disk of Theorem~\ref{thm:leech51} gives $\Re s>12.6961$ for the same zero); the leftmost is centred at $12.00265\ldots+269.76853\ldots i$.
 \end{theorem}
 \noindent\emph{Method.} The winding number of $Z$ along the boundary of each square is
 enclosed by Arb ball arithmetic \cite{Arb}; $\zeta(s)$ and $\zeta(s-11)$ are evaluated
@@ -757,8 +758,9 @@ to the originals by reflexivity. A locally run 7-billion-parameter prover model
 (JEPA-LeanLM~v3, CPU; test not archived in the repositories) answered two test goals in $100$ to $130$ seconds each; neither answer
 compiled (one cites a lemma that does not exist). The symbolic check is what kept both
 failures harmless. A third lesson is numerical: a lower bound read off as ``$12.696$'' from a
-centre of a certified square is really $12.6864$, the left edge of the square; the
-certificate, not the summary, is the source.
+centre of a certified square is really $12.68635\ldots$, the left edge of the square (version~3.8 even
+printed it rounded up, as $12.6864$; found by the second, independent certification, LL-16); the
+certificate, not the summary, is the source, and printed lower bounds must be rounded down.
 
 \section{Decisive axes (F8): what was settled and what was not}\label{sec:f8}
 Four axes were preregistered (commit 85482d5) and run by independent producers, each followed by an adversarial verifier. Nothing below is peer reviewed; verifier notes are listed in \texttt{experiments/F8\_decisive/RESULTS.md}.
@@ -1067,7 +1069,14 @@ recomputes the Arb certificates in a fresh Python environment with pinned packag
 ones; on 17 December 2026 its six steps gave certificates identical to the archives (run by the agent that wrote the
 script, on the project's machine). Level~2 (\texttt{repro/lean.sh}) builds M1--M4 and the F1 statements, checks the
 axioms and replays the modules with \texttt{leanchecker}; level~3 (\texttt{repro/lean.sh m3p}) adds the $51$ zeros.
-For measured times, see \texttt{REPRODUCE.md}. No one outside the project has reproduced these results yet.
+For measured times, see \texttt{REPRODUCE.md}. Levels~0--1 also passed on a GitHub-hosted runner (run 50058014004,
+certificates identical). A second, independent certification of commit \texttt{1da4783}, on another machine and with
+another model family (Google Antigravity / Gemini), reproduced levels~0--3 in full: $39/39$ Lean modules rebuilt from
+scratch, $17/17$ axiom checks, $39/39$ \texttt{leanchecker} replays, $39/39$ \texttt{.olean} files identical bit for bit,
+and the global certificates of Sections~\ref{sec:f8} and~\ref{sec:f9}; it found no mathematical counterexample and four defects in
+the checking scripts and documentation, recorded in \texttt{LL.md} (LL-16) and
+\texttt{repro/RED\_TEAM\_REPORT\_2026-12-17\_ANTIGRAVITY.md}. No person outside the project has reproduced these
+results yet.
 Scripts, certificates and logs:
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}
 (\texttt{experiments/}, \texttt{lean/}) and
