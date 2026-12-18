@@ -1,0 +1,13 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_character: pass [0.4304089409640040388894332 +/- 3.30e-26]
+control C2_Pinert(3): pass [0.16575622154155900292 +/- 9.99e-22]
+control C4_factorisation_and_log: pass [1.4910e-12 +/- 1.64e-17]
+control C5_n_primes: pass {'script': 156, 'second_hand': 156}
+control C5_R(1.5,pi/2): FAIL {'lo': '[1.32429421444272419 +/- 7.54e-19]', 'hi': '[1.32429421548103138 +/- 1.14e-18]', 'reference': '1.6812095366897376635'}
+control C5_R(1.5,1.2): FAIL {'lo': '[1.33393082253386874 +/- 5.2e-21]', 'hi': '[1.33393082329980387 +/- 6.16e-19]', 'reference': '1.7039748508276790760'}
+control C5_R(2.0,0.9): FAIL {'lo': '[0.790916649428887377 +/- 1.96e-19]', 'hi': '[0.790916650365366705 +/- 9.26e-20]', 'reference': '0.95510917891362641711'}
+control C6_matches_round_c_at_3: FAIL [0.33018857398185113009 +/- 2.66e-21]
+control C7_fails_at_1.10: FAIL {'max_upper_bound_of_D': '[0.3800274032 +/- 2.42e-11]', 'tail_lower': '[0.3337707424 +/- 3.04e-11]', 'tail_upper': '[0.3337707573 +/- 4.99e-11]'}
+controls done [66s]
+NO VERDICT: control failure in C5_R(1.5,pi/2), C5_R(1.5,1.2), C5_R(2.0,0.9), C6_matches_round_c_at_3, C7_fails_at_1.10
+rc=2

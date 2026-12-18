@@ -1,0 +1,17 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_character: pass [0.4304089409640040388894332 +/- 3.30e-26]
+control C2_Pinert(3): pass [0.16575622154155900292 +/- 9.99e-22]
+control C4_factorisation_and_log: pass [1.4910e-12 +/- 1.64e-17]
+control C5_n_primes: pass {'script': 156, 'second_hand': 156}
+control C5_R(1.5,pi/2): pass {'lo': '[1.68120953628779559 +/- 2.80e-18]', 'hi': '[1.68120953735563298 +/- 1.40e-18]', 'reference': '1.6812095366897376635'}
+control C5_R(1.5,1.2): pass {'lo': '[1.70397485072394066 +/- 2.27e-18]', 'hi': '[1.70397485150243939 +/- 1.73e-18]', 'reference': '1.7039748508276790760'}
+control C5_R(2.0,0.9): pass {'lo': '[0.955109178772576580 +/- 7.58e-20]', 'hi': '[0.955109179715026774 +/- 8.73e-20]', 'reference': '0.95510917891362641711'}
+control C6_matches_round_c_at_3: pass [0.36218789186047319510 +/- 4.90e-21]
+control C7_fails_at_1.10: pass {'max_upper_bound_of_D': '[-0.2971251249 +/- 1.26e-11]', 'tail_lower': '[0.3337707424 +/- 3.04e-11]', 'tail_upper': '[0.3337707573 +/- 4.99e-11]'}
+controls done [63s]
+sigma = 1.1322  best phi = pi/2 + 35/1000  D = [-0.000334759814328 +/- 4.42e-16]  certified: False  (phi = pi/2: [-0.00234922487615 +/- 8.62e-16])
+sigma = 1.1323  best phi = pi/2 + 35/1000  D = [0.000467271258912 +/- 4.86e-16]  certified: True  (phi = pi/2: [-0.00154570676973 +/- 4.58e-15])
+U_support = 1.1323
+VERDICTS: {"HH1_1.1323_certified": true, "HH2_1.1322_not_certified": true}
+total elapsed 80.6s
+rc=0

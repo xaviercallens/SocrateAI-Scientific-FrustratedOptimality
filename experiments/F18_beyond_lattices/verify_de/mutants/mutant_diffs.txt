@@ -1,0 +1,187 @@
+== M0_baseline
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M10_tail_cubic_dropped
+110c110
+<     return up(main) + up(fmpq(2, 3) * arb(N) ** (1 - 3 * sig) / ((3 * sig - 1) * (1 - arb(N) ** (-2 * sig))))
+---
+>     return up(main)
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M11_lower_instead_of_upper
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+159c159
+<         a, b = Rpart(sig, ph); D = PI * ph.sin() - (b + tl)
+---
+>         a, b = Rpart(sig, ph); D = PI * ph.sin() - (a + tl)
+== M12_target_sin_mirror
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+159c159
+<         a, b = Rpart(sig, ph); D = PI * ph.sin() - (b + tl)
+---
+>         a, b = Rpart(sig, ph); D = PI * (PI - ph).sin() - (b + tl)
+== M13_B_times_0.01
+86c86
+<     B = up(B)
+---
+>     B = up(B / 100)
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M1_B_halved
+86c86
+<     B = up(B)
+---
+>     B = up(B / 2)
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M2_tail_upper_dropped
+110c110
+<     return up(main) + up(fmpq(2, 3) * arb(N) ** (1 - 3 * sig) / ((3 * sig - 1) * (1 - arb(N) ** (-2 * sig))))
+---
+>     return arb(0)
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M3_rotation_sign
+74c74
+<     rot = (-I * phi).exp()
+---
+>     rot = (I * phi).exp()
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M4_two_arcsin_5part
+105c105
+<     a, b = maxdir("5", arb(5) ** (-sig), phi)
+---
+>     r5 = arb(5) ** (-sig); a = b = r5.asin() + (3 * r5).asin()
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M5_pi_not_pi_sin_phi
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+145c145
+<     a, b = Rpart(arb("1.10"), ph); dd = PI * ph.sin() - a - tl10       # upper bound of D
+---
+>     a, b = Rpart(arb("1.10"), ph); dd = PI - a - tl10       # upper bound of D
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+159c159
+<         a, b = Rpart(sig, ph); D = PI * ph.sin() - (b + tl)
+---
+>         a, b = Rpart(sig, ph); D = PI - (b + tl)
+== M6_secondhand_json_plus_1e-6
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M7_no_5part
+105c105
+<     a, b = maxdir("5", arb(5) ** (-sig), phi)
+---
+>     a, b = arb(0), arb(0)
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M8_C7_no_tail_lower
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+145c145
+<     a, b = Rpart(arb("1.10"), ph); dd = PI * ph.sin() - a - tl10       # upper bound of D
+---
+>     a, b = Rpart(arb("1.10"), ph); dd = PI * ph.sin() - a       # upper bound of D
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+== M9_TOL_1e-4
+33c33
+< NS = 100000; N = 2000; K = 200; TOL = arb(10) ** -11
+---
+> NS = 100000; N = 2000; K = 200; TOL = arb(10) ** -4
+140c140
+< PHIJ = list(range(0, 81, 5))
+---
+> PHIJ = [35]
+155c155
+< for m in range(11320, 11327):
+---
+> for m in range(11322, 11324):
+15c15
+<       "R": "1.7039748508276790760",
+---
+>       "R": "1.703975850827679",
+72c72
+< }
+---
+> }
+\ No newline at end of file

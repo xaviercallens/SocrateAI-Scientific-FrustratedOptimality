@@ -200,3 +200,16 @@ including C5 (second-hand values) and C7 (non-vacuity at σ = 1.10 over φ = π/
 (the bound B on f″ for both kinds of factor); the lower bound of the tail used in C7; a re-run at `prereg/F18-e`; and
 an independent recomputation of D(1.1323, π/2 + 0.035) and D(1.1322, φ) for φ near π/2 + 0.035 (to check that a
 finer φ grid would not certify 1.1322).
+
+## F18d and F18e after verification (2026-12-18, `VERIFY_de.md`: accept_with_notes — same model family, first filter only)
+- **Checks.**
+  - Fresh-clone re-run at `prereg/F18-e`: byte-identical JSON.
+  - Proof d.1 reviewed step by step; branch and bound found rigorous, leaves pruned at depth 60 included.
+  - Independent mpmath recomputation: D(1.1323, π/2 + 0.035) = +0.000467275509 and D(1.1322, π/2 + 0.035) = −0.000334755553. The producer's Arb values lie 4.4e-9 below these, as lower bounds should.
+- **No direction certifies 1.1322.** Golden-section search over φ gives a best D = −0.000330 at φ = π/2 + 0.0334. The criterion's own threshold is σ ≈ 1.1322412 (float), so it is used up at a 1e-4 grid.
+- **Controls blind on one point.** Replacing π sin φ by π in the target term passes every control and would "certify" 1.1322. The frozen script does not contain this fault. A next round needs a second-hand point at φ > π/2 and a check of the target term.
+- **Mutants caught only by the proof review.** Four mutants (bound B halved or ×0.01, cubic tail term dropped, lower instead of upper bound of R) change the result by less than the 1e-8 control tolerance.
+- **Wording.** "Within about 1e-4 of sup Re ρ" rests on two unproven steps: that iπ lies in the value set for σ below the threshold, and the Bohr/Rouché passage from torus points to zeros. C7 covers only 2 of its 11 directions inside the φ range of the metric.
+- **Not checkable from the repository.** That the exploration came after run 2 (the files share an mtime), and that the second-hand values were computed without reading the script.
+Still owed: a verification by another model family, and a human verdict on d.1. The Lean core
+`lean/ArgCriterion.lean` (compiled, standard axioms only) has not been reviewed.

@@ -51,3 +51,4 @@ Full command lines, e1_results.json / e2_results.json / e3_results.json / e4_res
 | 2026-12-18 20:04:48 | F18d run 1 at tag `prereg/F18-d` (`E7/CMD.txt`) | rc 2, 74 s, NO VERDICT: control C7 failed (control too weak, not in the dry run); addendum d.5 |
 | 2026-12-18 20:07:59 | F18d run 2 at tag `prereg/F18-d2` (`E7/CMD2.txt`) | rc 0, 3129 s; controls pass; HG1, HG2 falsified; U_support = 1.1325 (best phi always pi/2: grid on the wrong side) |
 | 2026-12-18 21:05:04 | F18e run at tag `prereg/F18-e` (`E8/CMD.txt`) | rc 0, 637 s; controls pass; HH1, HH2 hold; U_support = 1.1323 |
+| 2026-12-18 | F18d/F18e verification (same family, first filter) → `VERIFY_de.md` accept_with_notes | cross-family check owed |
