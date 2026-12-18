@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/f26_build/f26_sphere > experiments/F26_spherical_frustration/E1/f26_output.txt 2>&1

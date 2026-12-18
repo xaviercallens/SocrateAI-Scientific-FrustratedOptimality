@@ -1,0 +1,55 @@
+=== PART 1: 2D CRYSTALS (M=2000, exact Fraction) ===
+  honeycomb                (Z[w], k=2, N(mu)= 3, d_min^2= 1, z=[3], bip_NN=True ) | Euler=True  | D=(1/2) + (1/2)*3^(-s)
+  kagome                   (Z[w], k=3, N(mu)= 4, d_min^2= 1, z=[4], bip_NN=False) | Euler=True  | D=(2/3) + (1/3)*4^(-s)
+  Lieb                     (Z[i], k=3, N(mu)= 4, d_min^2= 1, z=[2, 4], bip_NN=True ) | Euler=True  | D=(2/3) + (1/3)*4^(-s)
+  maple-leaf               (Z[w], k=6, N(mu)= 7, d_min^2= 1, z=[5], bip_NN=False) | Euler=True  | D=(5/6) + (1/6)*7^(-s)
+  CaV4O9_1_5_depl_sq       (Z[i], k=4, N(mu)= 5, d_min^2= 1, z=[3], bip_NN=True ) | Euler=True  | D=(3/4) + (1/4)*5^(-s)
+  Shastry_Sutherland_x1_6  (Z[i], k=4, N(mu)=36, d_min^2= 8, z=[1], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=8, count=172)
+  Shastry_Sutherland_x1_8  (Z[i], k=4, N(mu)=64, d_min^2= 8, z=[1], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=20, count=55)
+  square_octagon_4_8_2     (Z[i], k=4, N(mu)=25, d_min^2= 2, z=[2], bip_NN=True ) | Euler=False | D=NON-EULER (first bad n=2, count=397)
+  C0a (honeycomb, kagome, Lieb exact F18 formulas) -> PASS
+  Shastry-Sutherland x=1/6 first shells: [(8, '1'), (10, '4'), (20, '2'), (32, '1')]
+  square-octagon first shells: [(2, '2'), (4, '1'), (9, '1'), (17, '4')]
+  H1 (maple-leaf, CaV4O9 Euler; SS, sq-oct non-Euler) -> True
+  H2 (2D Euler-type orthogonal to magnetic frustration) -> True
+
+=== PART 2: 3D CRYSTALS (M=1200, exact Fraction) ===
+  SC             : k= 1, d_min^2= 1, z=[6], tri/site=[0], bip=True 
+  BCC            : k= 2, d_min^2= 3, z=[8], tri/site=[0], bip=True 
+  FCC            : k= 4, d_min^2= 2, z=[12], tri/site=[24], bip=False
+  diamond        : k= 8, d_min^2= 3, z=[4], tri/site=[0], bip=True 
+  pyrochlore     : k=16, d_min^2= 2, z=[6], tri/site=[6], bip=False
+  Laves_K4       : k= 8, d_min^2= 2, z=[3], tri/site=[0], bip=True , cos(ang)=['-1/2']
+  hyperkagome    : k=12, d_min^2= 2, z=[4], tri/site=[2], bip=False
+  trillium       : k= 4, d_min^2= 6, z=[6], tri/site=[3], bip=False
+  ReO3_O         : k= 3, d_min^2= 2, z=[8], tri/site=[8], bip=False
+  Lieb_3D        : k= 4, d_min^2= 1, z=[2, 6], tri/site=[0], bip=True 
+  HCP            : k= 2, d_min^2= 9, z=[12], tri/site=[24], bip=False
+  hyperhoneycomb : k=16, d_min^2=16, z=[3], tri/site=[0], bip=True , cos(ang)=['-1/2']
+  C0b (all 3D geometric assertions + trillium U hyperkagome == pyrochlore) -> PASS
+  C0d (r_3(1..7) = [6,12,8,6,24,24,0]) -> PASS
+  C0c (Z_diamond = 4^-s Z_FCC + (1/2)*(Z_BCC - 4^-s Z_SC) for all n <= 1200) -> PASS
+
+=== H3: 3D CUBIC EXACT DECOMPOSITIONS (M=1200) ===
+  SC          : rel_SC=True  | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | Z_SC
+  BCC         : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | Z_BCC
+  FCC         : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | Z_FCC
+  diamond     : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | (-1/2)*4^-s*Z_SC + 4^-s*Z_FCC + (1/2)*Z_BCC
+  pyrochlore  : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | (-1/2)*4^-s*Z_SC + (1/2)*Z_FCC + 4^-s*Z_FCC
+  Laves_K4    : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=False | (-1/4)*4^-s*Z_SC + (1/4)*Z_FCC + 4^-s*Z_BCC
+  hyperkagome : rel_SC=False | in_cubic=False | in_mod8=True  | delta_orb_inv=False | (5/12)*Z_SC + (1/4)*4^-s*Z_SC + (1/3)*16^-s*Z_SC + (-5/12)*S_1 + (-1/12)*S_2 + (-5/12)*S_3 + (-5/12)*S_5 + (-2/3)*4^-s*S_1 + (-2/3)*4^-s*S_3 + (-2/3)*4^-s*S_5
+  trillium    : rel_SC=False | in_cubic=False | in_mod8=True  | delta_orb_inv=False | (1/4)*Z_SC + (-1/4)*4^-s*Z_SC + 16^-s*Z_SC + (-1/4)*S_1 + (-1/4)*S_2 + (-1/4)*S_3 + (-1/4)*S_5
+  ReO3_O      : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | (1/3)*4^-s*Z_SC + (2/3)*Z_FCC
+  Lieb_3D     : rel_SC=False | in_cubic=True  | in_mod8=True  | delta_orb_inv=True  | (1/2)*Z_SC + 4^-s*Z_SC + (-1/2)*Z_BCC
+
+=== PART 3: DIAMOND J1-J2 SPIRAL SPIN-LIQUID MINIMAX ===
+  C0e: max|g1^2 - (4+g2)|=5.33e-15; alpha=0.1 min=-2.800000 (q=0: -2.800000); alpha=0.2 min=-2.050000 (exact -2.050000, q=0: -1.600000) -> True
+  Exact diamond minimax on alpha in [0, 0.5]: u* = |g1| = sqrt(7) = 2.6457513111, Phi = 4 - sqrt(7) = 1.3542486889, alpha* = 1/(2 sqrt(7)) = 0.188982
+  3D grid (N=40) check: Phi_grid=1.3545702428 at q=(3.2987,0.7854,0.4712), |g1|=2.645430
+  On alpha in [0, 1/8]: Phi_grid=0.00e+00 at q=0 -> H4=True
+
+=== SUMMARY (elapsed 5.85s) ===
+  H0 controls: 5/5 passed
+  H1 (2D predictions): True
+  H2 (2D orthogonality): True
+  H4 (diamond minimax 4 - sqrt(7)): True
