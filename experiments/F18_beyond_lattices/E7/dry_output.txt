@@ -1,0 +1,15 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_character: pass [0.4304089409640040388894332 +/- 3.30e-26]
+control C2_Pinert(3): pass [0.16575622154155900292 +/- 9.99e-22]
+control C4_factorisation_and_log: pass [1.4910e-12 +/- 1.64e-17]
+control C5_n_primes: pass {'script': 156, 'second_hand': 156}
+control C5_R(1.5,pi/2): pass {'lo': '[1.68120953639845612 +/- 5.72e-20]', 'hi': '[1.68120953743959340 +/- 3.32e-18]', 'reference': '1.6812095366897376635'}
+control C5_R(1.5,1.2): pass {'lo': '[1.70397485080699233 +/- 4.53e-18]', 'hi': '[1.70397485157612761 +/- 1.90e-18]', 'reference': '1.7039748508276790760'}
+control C5_R(2.0,0.9): pass {'lo': '[0.955109178858855436 +/- 1.15e-19]', 'hi': '[0.955109179802077178 +/- 4.26e-20]', 'reference': '0.95510917891362641711'}
+control C6_matches_round_c_at_3: pass [0.36218789186965446897 +/- 1.49e-21]
+controls done [13s]
+dry run: controls only
+
+real	0m13.036s
+user	0m12.963s
+sys	0m0.071s

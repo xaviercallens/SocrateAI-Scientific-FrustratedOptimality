@@ -296,3 +296,40 @@ modulus as well.
 - Dry run before the freeze, archived in `E6/dry_output.txt`: C1, C2, C4, C5, C6 and A′(3); all passed; no value in
   the metric range was computed.
 Budget 10 min, usual command line, output `/mnt/data/xdev-cache/f18c/e6_results.json`.
+
+## Round F18d (2026-12-18, frozen at tag `prereg/F18-d` before the run): support-function criterion
+Origin: the remark of `VERIFY_c.md` (float, heuristic: threshold about 1.13224 when the modulus is used) and its
+notes on controls. Producer: Claude (Fable 5.2). Verifier needed: not the producer.
+**Not a blind test**: the float estimate 1.13224 was known before the freeze; the round asks whether an Arb
+certificate reaches it on a grid of step 1e-4.
+
+### d.1 Statement (hand proof, Tier C)
+For Re s = σ > 1, with g(z) = Log(1 − z) − Log(1 + z), g5(w) = Log(1 − w) − Log(1 + 3w) (principal; analytic on
+|z| < 1, |w| < 1/3) and Λ(s) := Σ_{p inert} g(p^{−s}) + g5(5^{−s}) (absolutely convergent):
+F(s) = ½ζ(s)(1 + 3·5^{−s})(1 + e^{Λ(s)}), so F(s) = 0 ⇔ Λ(s) = iπ(2k + 1), k ∈ ℤ; by F(s̄) = conj F(s) take k ≥ 0.
+For φ ∈ (0, π): Re(e^{−iφ}·iπ(2k + 1)) = (2k + 1)π sin φ ≥ π sin φ, while
+Re(e^{−iφ}Λ(s)) ≤ R(σ, φ) := Σ_p h_p(σ, φ) + h_5(σ, φ), h = max over the circle of Re(e^{−iφ}g). Each h is the
+maximum of a harmonic function over a circle centred at 0, hence nondecreasing in the radius (maximum principle),
+so R(σ, φ) ≤ R(σ0, φ) for σ ≥ σ0. **If π sin φ − R(σ0, φ) > 0 for one φ, F has no zero with Re s ≥ σ0.**
+φ = π/2 is round c. The criterion is the separation of the point iπ from the convex hull of the set of values of Λ.
+
+### d.2 Computation (`E7/f18_e7.py`)
+Upper bound of R: branch and bound on θ for the inert p ≤ 2000 and for 5, with
+f(θ) ≤ f(m) + |f′(m)|d + Bd²/2, B ≥ sup|f″| from |zG′| + |z²G″| (formulas in the script); tail p > 2000 by
+h_p ≤ 2artanh(p^{−σ}) and the prime zeta function of the inert primes. Grid σ = 1.1318, …, 1.1330 (step 1e-4),
+φ = π/2 − j/100, j = 0..40; D := π sin φ − R_up, best φ kept; a point is certified if D > 0 as an Arb statement.
+
+### d.3 Hypotheses
+- **HG1.** σ = 1.1323 is certified. Falsified if not.
+- **HG2.** U_support (smallest grid σ such that it and all larger grid points are certified) ≤ 1.1324.
+- Reported whatever they are: U_support, the best φ, and D at φ = π/2 (must be negative below 1.1325, as in round c).
+
+### d.4 Controls (new harness `repro/prereg_guard.py`: failed control ⇒ "NO VERDICT", exit code 2)
+PI (constant checked against 4·atan 1 and a literal); C1, C2, C4 as before (C4 now tests F against
+½ζ(1 + 3w)(1 + e^Λ) at s = 3 + 2i); **C5, second hand:** R over p ≤ 2000 at (σ, φ) = (1.5, π/2), (1.5, 1.2),
+(2.0, 0.9) and the prime count against `E7/second_hand_values.json`, computed beforehand by another agent from the
+definition only, without reading the script (`E7/second_hand_control.py`, mpmath); **C6:** φ = π/2, σ = 3 reproduces
+A′(3) of round c; **C7, non-vacuity:** at σ = 1.10 the criterion fails for φ = π/2 − j/100, j = 0, 4, …, 40, using
+lower bounds of R. Grid labels are derived from the grid integers. Dry run (all controls except C7, no value in the
+metric range) archived in `E7/dry_output.txt`: all pass.
+Budget 90 min, usual command line, output `/mnt/data/xdev-cache/f18d/e7_results.json`.
