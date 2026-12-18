@@ -1,0 +1,7 @@
+'ArgCriterion.exp_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.pi_le_abs_im_of_exp_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_abs_im_lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_termwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=18

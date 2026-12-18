@@ -80,6 +80,39 @@ theorem ne_zero_of_support {c L : ℂ} (hc : c ≠ 0) (φ : ℝ) (h0 : 0 < φ) (
     · have hr : (k : ℝ) ≤ -1 := by exact_mod_cast (by omega : k ≤ -1)
       nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ -1 - (k : ℝ)) hp.le]
 
+/-- Support-function criterion with a negative target w (Niemeier, F21d): if c != 0, w < 0 and, for one phi in
+(0, pi), the two support inequalities hold with log(-w) cos phi + pi sin phi on the right, then c * (exp L - w) != 0.
+With w = -1 this is `ne_zero_of_support` for c * (1 + exp L). -/
+theorem ne_zero_of_support_neg {c L : ℂ} {w : ℝ} (hc : c ≠ 0) (hw : w < 0) (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi)
+    (hplus : L.re * Real.cos φ + L.im * Real.sin φ < Real.log (-w) * Real.cos φ + Real.pi * Real.sin φ)
+    (hminus : L.re * Real.cos φ - L.im * Real.sin φ < Real.log (-w) * Real.cos φ + Real.pi * Real.sin φ) :
+    c * (exp L - w) ≠ 0 := by
+  intro h
+  rcases mul_eq_zero.mp h with hz | hz
+  · exact hc hz
+  · have hexp : exp L = w := by linear_combination hz
+    have hpos : 0 < -w := by linarith
+    have h1 : exp (L - (Real.log (-w) : ℂ)) = -1 := by
+      rw [exp_sub, hexp, ← ofReal_exp, Real.exp_log hpos]
+      have : ((-w : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
+      field_simp
+      push_cast; ring
+    obtain ⟨k, hk⟩ := (exp_eq_neg_one_iff _).mp h1
+    have hre : L.re = Real.log (-w) := by
+      have := congrArg Complex.re hk
+      simp at this; rw [Real.log_neg_eq_log]; linarith
+    have him : L.im = (2 * (k : ℝ) + 1) * Real.pi := by
+      have := congrArg Complex.im hk
+      simpa using this
+    rw [hre, him] at hplus hminus
+    have hs : 0 < Real.sin φ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
+    have hp : 0 < Real.pi * Real.sin φ := mul_pos Real.pi_pos hs
+    rcases le_or_gt 0 k with hk0 | hk0
+    · have hr : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk0
+      nlinarith [mul_nonneg hr hp.le]
+    · have hr : (k : ℝ) ≤ -1 := by exact_mod_cast (by omega : k ≤ -1)
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ -1 - (k : ℝ)) hp.le]
+
 end ArgCriterion
 
 #print axioms ArgCriterion.exp_eq_neg_one_iff
@@ -87,3 +120,4 @@ end ArgCriterion
 #print axioms ArgCriterion.ne_zero_of_abs_im_lt_pi
 #print axioms ArgCriterion.ne_zero_of_termwise_bound
 #print axioms ArgCriterion.ne_zero_of_support
+#print axioms ArgCriterion.ne_zero_of_support_neg
