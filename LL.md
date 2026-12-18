@@ -187,3 +187,13 @@ Verdict `accept_with_notes` : tous les nombres reproduits, mais des erreurs rée
 5. Lean : le fichier téléchargé « à compiler » ne compilait pas (`decide` bloqué sur de grands rationnels → `decide +kernel` ;
    cast ℚ → ℝ explicite). Un fichier Lean jamais compilé n'est pas une preuve, quel que soit son en-tête.
 Recette réutilisable : skill partagé `cross-model-verification` (`~/.agents-shared/skills/`).
+
+## LL-20 (18 déc. 2026) — vérification d'une PR tierce (F0.8, JoseBrox#60) : ancrer sur la tête exacte, et un jeton de VM n'écrit pas chez un tiers
+Deux faits, pas de défaut de fond. (1) La PR tierce `JoseBrox/Absolute-shtukas-reverse-engineering#60` a changé de tête
+trois fois en une journée (`9e3cd087` → `ad21d881` → `f90b6780`) ; les deux premiers commentaires rédigés auraient été
+périmés à la publication. Règle : relire `headRefOid` juste avant de publier, rejouer sur la tête courante, et ancrer le
+commentaire sur ce SHA (c'est aussi ce que demande leur `WORKFLOW.md`). (2) Le jeton de la VM distante n'a pas d'écriture
+sur un dépôt tiers (`HTTP 403`, deux fois) ; la voie autorisée est le fork de l'organisation (commentaire posté sur
+`xaviercallens/Absolute-shtukas-reverse-engineering#1`), sans contourner. Le commentaire destiné à l'amont reste à poster
+depuis une session locale. Détails et sorties : `literature/F0_8_JOSEBROX_PR60_VERIFICATION_2026-12-18.md`.
+Aucune promotion de tier ; la vérification n'est pas une relecture humaine et n'est pas passée par AgoraSwarmHermes.
