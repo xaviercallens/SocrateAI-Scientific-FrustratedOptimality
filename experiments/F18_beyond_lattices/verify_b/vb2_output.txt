@@ -1,0 +1,29 @@
+  sigma=1.136 t=0.0 max|arg|=0.000000 min|F|=6.122360 [0s]
+  sigma=1.136 t=250.0 max|arg|=2.332326 min|F|=0.305105 [9s]
+  sigma=1.136 t=500.0 max|arg|=2.332326 min|F|=0.305105 [27s]
+  sigma=1.136 t=750.0 max|arg|=2.332326 min|F|=0.305105 [50s]
+  sigma=1.136 t=1000.0 max|arg|=2.452120 min|F|=0.287969 [80s]
+  sigma=1.136 t=1250.0 max|arg|=2.452120 min|F|=0.287969 [114s]
+  sigma=1.136 t=1500.0 max|arg|=2.452120 min|F|=0.258528 [154s]
+  sigma=1.136 t=1750.0 max|arg|=2.452120 min|F|=0.258528 [199s]
+  sigma=1.136 t=2000.0 max|arg|=2.452120 min|F|=0.258528 [249s]
+sigma=1.136: {"dt": 0.05, "points": 40001, "max_abs_cont_arg": 2.452119658242319, "t_at_max": 822.5, "max_step_of_arg": 0.3857291039458765, "min_abs_F": 0.2585278586751901, "t_at_minF": 1379.6000000000001, "min_abs_1plusH": 0.6543127300418212, "t_at_min1H": 822.5500000000001}
+  sigma=1.15 t=0.0 max|arg|=0.000000 min|F|=5.577921 [249s]
+  sigma=1.15 t=500.0 max|arg|=2.287688 min|F|=0.321155 [263s]
+  sigma=1.15 t=1000.0 max|arg|=2.406867 min|F|=0.306344 [290s]
+  sigma=1.15 t=1500.0 max|arg|=2.406867 min|F|=0.273624 [331s]
+  sigma=1.15 t=2000.0 max|arg|=2.406867 min|F|=0.273624 [385s]
+sigma=1.15: {"dt": 0.1, "points": 20001, "max_abs_cont_arg": 2.406866966227925, "t_at_max": 822.5, "max_step_of_arg": 0.6529297547809935, "min_abs_F": 0.27362367299976115, "t_at_minF": 1379.6000000000001, "min_abs_1plusH": 0.6923007087741996, "t_at_min1H": 822.6}
+  sigma=1.2 t=0.0 max|arg|=0.000000 min|F|=4.260731 [385s]
+  sigma=1.2 t=500.0 max|arg|=2.138272 min|F|=0.375713 [398s]
+  sigma=1.2 t=1000.0 max|arg|=2.253847 min|F|=0.367949 [424s]
+  sigma=1.2 t=1500.0 max|arg|=2.253847 min|F|=0.326114 [460s]
+  sigma=1.2 t=2000.0 max|arg|=2.253847 min|F|=0.326114 [507s]
+sigma=1.2: {"dt": 0.1, "points": 20001, "max_abs_cont_arg": 2.253847398041498, "t_at_max": 822.5, "max_step_of_arg": 0.5227404959326981, "min_abs_F": 0.32611354053054264, "t_at_minF": 1379.6000000000001, "min_abs_1plusH": 0.8089516587551602, "t_at_min1H": 822.6}
+  sigma=1.3 t=0.0 max|arg|=0.000000 min|F|=2.958670 [507s]
+  sigma=1.3 t=500.0 max|arg|=1.887819 min|F|=0.472474 [520s]
+  sigma=1.3 t=1000.0 max|arg|=1.983688 min|F|=0.472474 [545s]
+  sigma=1.3 t=1500.0 max|arg|=1.983688 min|F|=0.421376 [580s]
+  sigma=1.3 t=2000.0 max|arg|=1.983688 min|F|=0.421376 [626s]
+sigma=1.3: {"dt": 0.1, "points": 20001, "max_abs_cont_arg": 1.9836877643763888, "t_at_max": 822.5, "max_step_of_arg": 0.37026145667538807, "min_abs_F": 0.4213759934227655, "t_at_minF": 1379.7, "min_abs_1plusH": 0.9919511050110614, "t_at_min1H": 822.7}
+elapsed 626s

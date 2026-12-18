@@ -93,3 +93,23 @@ direct sum (2e-12); factorisation at 3 + 2i (1.5e-12); A(1.05) = 4.196 > π.
 **Verification request.** Check b.1 (the factorisation, the three argument bounds, "≡ π mod 2π"), b.2 (the Möbius
 formula for P_χ with χ^k, both truncations, the sign and size of the remainder), re-run `E5/f18_e5.py` at
 `prereg/F18-b`, and recompute A(1.135), A(1.136), A(1.1733) independently.
+
+## F18b after verification (2026-12-18, `VERIFY_b.md`: accept_with_notes — same model family, first filter only)
+Fresh-clone re-run byte-identical; proof of b.1 and enclosures of b.2 reviewed without finding a gap; A at five
+values of σ recomputed with mpmath by a different formula (direct correction over 332,442 inert primes ≤ 10^7): all
+inside the producer's balls; 80,000 sampled points up to t = 2000 and a targeted search up to t = 2·10^5 on
+Re s = 1.136: max |arg| = 2.557 < π, min |F| = 0.226, no sign of a zero. Notes:
+- **What is certified and what is not.** A(1.136) < π and A(1.135) > π are Arb statements. "No zero with
+  Re s ≥ 1.136" is that plus the hand proof b.1 (Tier C). The words "certified zero-free half-plane" in the PREREG
+  heading and the script docstring overstate; read them with this condition.
+- **Weak controls (N2).** Three unsound mutants pass C1-C4: dropping arcsin(3·5^{−σ}), dropping arcsin(5^{−σ}),
+  replacing arcsin x by x. The controls test the pieces, not the assembly of A; only the verifier's recomputation
+  catches them. Rule for the next round: compare A at a dry-run point with a direct sum.
+- **N1.** The dry run left no archived trace. **N4.** "L(1, χ) to 3e-26" above is the printed radius; the control
+  tests to 1e-30. **N5.** "(1, 1.136]" should read: if zeros with Re s > 1 exist (SW Th. 4, not re-read in this
+  round), their real parts are < 1.136.
+- **N6 (verifier's own, float, Tier C, not part of this round).** The joint bound
+  |arg((1 − w)/(1 + 3w))| ≤ arcsin(4r/(1 + 3r²)), r = 5^{−σ}, would lower the threshold to about 1.1325.
+- The root of A(σ) = π is about 1.135676 (float).
+Still owed: a verification by another model family (the Antigravity quota was exhausted on 18 Dec 2026), or a Lean
+statement of b.1.

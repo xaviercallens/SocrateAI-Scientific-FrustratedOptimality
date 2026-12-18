@@ -1,0 +1,15 @@
+mutant                       | controls           | U_arg  | A(1.136)                         | vs vb1
+M0_identity                  | C1+ C2+ C3+ C4+    | 1.136  | [3.139015633578 +/- 4.96e-13]    | contains verifier value
+M1a_split_list_and_formula   | C1+ C2+ C3- C4-    | 1.1    | [1.477217634638 +/- 3.15e-13]    | EXCLUDES verifier value
+M1b_split_formula_only       | C1+ C2- C3- C4+    | 1.1    | [1.405372916529 +/- 3.08e-13]    | EXCLUDES verifier value
+M2_arctan_once               | C1+ C2+ C3- C4+    | 1.1    | [1.901695171392 +/- 5.27e-13]    | EXCLUDES verifier value
+M3_no_3w_term                | C1+ C2+ C3+ C4+    | 1.1    | [2.636023583902 +/- 4.66e-13]    | EXCLUDES verifier value
+M3b_no_w_term                | C1+ C2+ C3+ C4+    | 1.117  | [2.977632974046 +/- 4.33e-13]    | EXCLUDES verifier value
+M4_order4_character          | CRASH rc=1: AssertionError | -      | -                                | -
+M5_no_parity_in_Pchi         | C1+ C2- C3+ C4+    | 1.1    | [2.831014335346 +/- 1.45e-13]    | EXCLUDES verifier value
+M6_remainder_dropped         | C1+ C2+ C3+ C4+    | 1.145  | [3.211094209561 +/- 2.60e-13]    | EXCLUDES verifier value
+M7_tail_sign                 | C1+ C2+ C3+ C4+    | 1.136  | [3.139015633578 +/- 2.43e-13]    | EXCLUDES verifier value
+M8_five_counted              | C1+ C2- C3+ C4+    | 1.157  | [3.299698686682 +/- 2.86e-13]    | EXCLUDES verifier value
+M9_no_truncation_error       | C1+ C2+ C3+ C4+    | 1.136  | [3.139015633578 +/- 4.96e-13]    | contains verifier value
+M10_K_equals_6               | C1+ C2- C3+ C4+    | 1.149  | [3e+0 +/- 0.235]                 | contains verifier value
+M11_arcsin_as_identity       | C1+ C2+ C3+ C4+    | 1.133  | [3.117373136787 +/- 3.01e-13]    | EXCLUDES verifier value
