@@ -145,3 +145,12 @@ laissés pour une PR dédiée après revue humaine ; aucun tier promu) :
 Règle : toute borne inférieure imprimée doit être tronquée/arrondie par défaut (`floor`), et chaque script de contrôle doit
 être testé contre des mutants de falsification couvrant tous les champs cités dans les articles.
 
+
+## LL-17 (18 déc. 2026) — F20 : une extrapolation du producteur hors de la grille était fausse
+F20 round 1 (préenregistré, `prereg/F20`) : H-meta vaut aux 120 points (a ≤ 30), confirmé au bit près par un vérificateur
+indépendant (`experiments/F20_mcc_robustness/VERIFY.md`, accept_with_notes). Mais le RESULT du producteur laissait
+entendre que la propriété s'étend à tout a (« la limite de g(a) est probablement sous g(1) ») et le titre du commit
+`59856cc` disait « m.c.c. metastable before destabilised » sans qualification. Le vérificateur a montré en quelques minutes
+que g(a) croît exponentiellement (BCC, présent dans T(FCC), a une norme minimale 1,1906 < 1,2071 pour m.c.c.) et que
+H-meta échoue dès a ≈ 48,33. Règle : avant d'écrire une conjecture d'extrapolation hors de la grille, calculer
+l'asymptotique des plus courts vecteurs (une ligne) ; un titre de commit ne décrit que la région préenregistrée.

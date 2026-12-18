@@ -20,7 +20,7 @@ How large can δ get before m.c.c. (i) stops beating FCC/BCC (δ_FB), (ii) stops
 
 M1 (falsified) = 0, M2 (undecided) = 0. At every grid point, upper(δ_FB) < lower(δ_loc): for every δ in the window
 (δ_FB, δ_loc), m.c.c. is a certified strict local minimiser among covolume-one lattices but FCC and BCC have lower
-energy, i.e. m.c.c. is **metastable before it is destabilised**. When finite, δ_loc is always reached in the Bain
+energy, i.e. at these points m.c.c. is **metastable before it is destabilised**. **This is a grid property, not a property of the family: the verifier showed it fails for a ≳ 48.33 (see the correction below and `VERIFY.md` §4b).** When finite, δ_loc is always reached in the Bain
 direction; for b ∈ {10, 10.5, 10.7} (b > a_h = 9.861…) the Hessian of T_b at m.c.c. is positive definite, so δ_loc = +∞.
 
 Ratio δ_FB/δ_loc (window margin; < 1 means H-meta holds):
@@ -53,12 +53,27 @@ preregistered quantitative form fails, and is reported as failed.
 When δ_loc is reached in the Bain direction (all finite cases here), the ratio factorises:
 δ_FB/δ_loc = g(a)/g(b), with g(c) = D(c)/h_Bain(c) (h_Bain = Bain entry of the Hessian of T_c at m.c.c.; for b < a_h
 both D(b) and h_Bain(b) are < 0, so g(b) > 0). The table is indeed a product of a row factor and a column factor. Hence
-H-meta for ALL a > a_c and ALL b ∈ (1/a_h, a_h) is equivalent to **sup_{a > a_c} g(a) < inf_{1/a_h < b < a_h} g(b)**, two
+H-meta for ALL a > a_c and ALL b ∈ (1/a_h, a_h) would be equivalent to (provided, for all such a and b, H_a stays PD, D(b) < 0 and the non-Bain entries of H_b stay > 0 — checked only at grid points) **sup_{a > a_c} g(a) < inf_{1/a_h < b < a_h} g(b)**, two
 one-variable statements. Since T_{1/b} = b^{3/2}T_b, g(1/b) = g(b), so b = 1 is a critical point of g in log b; the grid
-says inf g(b) is near b = 1 and that g(a) increases with a (ratio 0.053 → 0.827). Whether lim_{a→∞} g(a) < g(1)
-(i.e. the ratio stays below 1 as a → ∞) is the open point; the large-a limit should be computable from the first
-shells of m.c.c., FCC and BCC. This is the natural round 2: certify g on intervals (interval Arb in a and b, as in
-it05's `diag_cover`) plus an analytic large-a tail. Not started; needs a dated addendum or a new preregistration.
+says inf g(b) is near b = 1 and that g(a) increases with a (ratio 0.053 → 0.827). ~~Whether lim_{a→∞} g(a) < g(1) … is the open point~~ — **refuted by the verifier, see below.**
+
+## Correction after verification (2026-12-18, from `VERIFY.md` §4b; exploratory, mpmath floating point, not Arb)
+
+The producer's open point is answered **negatively**. g(a) has no finite limit: it grows exponentially (0.0041 at
+a = 30, 0.0061 at 60, 0.77 at 200, 6.2e3 at 400), because T(FCC) = θ_FCC + θ_BCC contains BCC, whose minimal norm
+3·2^{2/3}/4 = 1.1906 is below m.c.c.'s (2√2 + 2)/4 = 1.2071, so D(a)/(T_a − 2) grows like e^{πa·0.0165} while
+h_Bain/(T_a − 2) grows like a². The ratio δ_FB/δ_loc reaches 1 at b = 1 for a* ∈ [48.3295, 48.3296], and H-meta fails
+(computed directly, not via the factorisation) at (50, 1), (60, 1), (60, 3), (100, 9). There, as δ grows, m.c.c.
+becomes a Bain saddle while it still beats FCC/BCC, so a Bain-path BCT lattice beats it first.
+
+So the reading "m.c.c. stops being the global winner before it stops being a local minimum" is **false for the
+family** and true only on the preregistered window a ≤ 30 (where it holds at all 120 points). The commit title of
+`59856cc` ("m.c.c. metastable before destabilised") overstates in the same way; it is corrected here rather than by
+rewriting history. The planned round 2 (certify g on intervals plus a bounded large-a tail) is withdrawn as designed:
+the natural object is now the crossover curve a*(b), above which the order of the two thresholds reverses.
+
+Producer's lesson: the extrapolation "g(a) increases slowly, the limit is probably below g(1)" was written from 8
+values of a without checking the shortest-vector asymptotics, which a one-line computation settles.
 
 ## What this says and does not say
 
