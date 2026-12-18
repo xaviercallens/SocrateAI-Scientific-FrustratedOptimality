@@ -44,6 +44,17 @@ for traceability and are SUPERSEDED by this section where they differ.
    of f_a are ~1e-20 at a = 12), not through oscillation. Relative to its own scale (D/(T−2) = 3.4% at a = 12) it is
    not knife-edge. Every robustness statement must therefore name its norm.
 
+**Prior work in this repository (must be cited, not redone).** The self-duality-breaking family
+f_{a,u} = e^{-πar²} + u·a^{-3/2}e^{-πr²/a} is already studied: `experiments/F11_rust_phase/RESULT_E.md` (answer to E3,
+Tier X, reproduced by the verifier; paper v3.9 Sec. F9 "Phase diagram") — for a ≥ 12 and u ≠ 1 the ground states are
+body-centred tetragonal with axial ratio strictly between BCC and FCC, passing through m.c.c. at u = 1;
+`experiments/STRUCTURING_HYPOTHESIS.md` (C4, Bain-selection rule) and F16-C4 test it out of sample. So F20 does NOT ask
+about breaking self-duality by reweighting the two existing scales; it asks about ADDING a third scale b (and
+alternating-sign mixtures of further scales), which no file in the repository covers (grep for f_{a,u}, "perturb",
+"three scales" in `experiments/*.md` on 2026-12-18: the "perturbation" hits, F15-N phonons and F16-D around Λ5,
+perturb the CONFIGURATION, not the potential; F15-N's local stability of m.c.c. against periodic perturbations is the
+configuration-side companion of F20 and must be cited with it).
+
 Revised round-1 question (replaces H0/H1 of §3 as the main target): **the (a, b, δ) phase diagram of the self-dual
 family T_{a,b,δ} = T_a + δ T_b** — where is m.c.c. (i) the global lattice winner (δ < δ*), (ii) a local minimum
 only (global flip happened, m.c.c. metastable), (iii) a saddle (a Bain or other diagonal Hessian entry of
