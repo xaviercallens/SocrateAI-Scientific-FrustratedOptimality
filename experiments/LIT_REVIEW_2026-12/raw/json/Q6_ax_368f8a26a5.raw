@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/poSrnQkZ9VMsit79wM+oiP1akoE</id>
+  <title>arXiv Query: search_query=abs:"universal optimality" AND abs:perturbation&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-18T05:44:24Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22universal+optimality%22+AND+abs:perturbation&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2510.00348v1</id>
+    <title>Initial Distribution Sensitivity of Constrained Markov Decision Processes</title>
+    <updated>2025-09-30T23:19:20Z</updated>
+    <link href="https://arxiv.org/abs/2510.00348v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.00348v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Constrained Markov Decision Processes (CMDPs) are notably more complex to solve than standard MDPs due to the absence of universally optimal policies across all initial state distributions. This necessitates re-solving the CMDP whenever the initial distribution changes. In this work, we analyze how the optimal value of CMDPs varies with different initial distributions, deriving bounds on these variations using duality analysis of CMDPs and perturbation analysis in linear programming. Moreover, we show how such bounds can be used to analyze the regret of a given policy due to unknown variations of the initial distribution.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-30T23:19:20Z</published>
+    <arxiv:comment>Full version of CDC 2025 paper</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alperen Tercan</name>
+    </author>
+    <author>
+      <name>Necmiye Ozay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.03405v1</id>
+    <title>TsallisPGD: Adaptive Gradient Weighting for Adversarial Attacks on Semantic Segmentation</title>
+    <updated>2026-05-05T06:23:48Z</updated>
+    <link href="https://arxiv.org/abs/2605.03405v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.03405v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Attacking semantic segmentation models is significantly harder than image classification models because an attacker must flip thousands of pixel predictions simultaneously. Standard pixel-wise cross-entropy (CE) is ill-suited to this setting: it tends to overemphasize already-misclassified pixels, which slows optimization and overstates model robustness. To address these issues, we introduce TsallisPGD, an adversarial attack built on the Tsallis cross-entropy, a generalization of CE parameterized by $q$, which adaptively reshapes the gradient landscape by controlling gradient concentration across pixels. By varying $q$, we steer the attack toward pixels at different confidence levels. We first show that no single fixed-$q$ is universally optimal, as its effectiveness depends on the dataset, model architecture, and perturbation budget. Motivated by this, we propose a dynamic $q$-schedule that sweeps $q$ during optimization. Extensive experiments on Cityscapes, Pascal VOC, and ADE20K show that TsallisPGD, using a single validation-selected schedule, achieves the best average attack rank across all evaluated settings and improves over CEPGD, SegPGD, CosPGD, JSPGD, and MaskedPGD in reducing accuracy and mIoU on both standard and robust models.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-05T06:23:48Z</published>
+    <arxiv:comment>Accepted to IJCNN 2026. Code: https://github.com/aam-at/tsallis_pgd</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Alexander Matyasko</name>
+    </author>
+    <author>
+      <name>Xin Lou</name>
+    </author>
+    <author>
+      <name>Indriyati Atmosukarto</name>
+    </author>
+    <author>
+      <name>Wei Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.01454v1</id>
+    <title>VidDoS: Universal Denial-of-Service Attack on Video-based Large Language Models</title>
+    <updated>2026-03-02T05:11:47Z</updated>
+    <link href="https://arxiv.org/abs/2603.01454v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.01454v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Video-LLMs are increasingly deployed in safety-critical applications but are vulnerable to Energy-Latency Attacks (ELAs) that exhaust computational resources. Current image-centric methods fail because temporal aggregation mechanisms dilute individual frame perturbations. Additionally, real-time demands make instance-wise optimization impractical for continuous video streams. We introduce VidDoS, which is the first universal ELA framework tailored for Video-LLMs. Our method leverages universal optimization to create instance-agnostic triggers that require no inference-time gradient calculation. We achieve this through $\textit{masked teacher forcing}$ to steer models toward expensive target sequences, combined with a $\textit{refusal penalty}$ and $\textit{early-termination suppression}$ to override conciseness priors. Testing across three mainstream Video-LLMs and three video datasets, which include video question answering and autonomous driving scenarios, shows extreme degradation. VidDoS induces a token expansion of more than 205$\times$ and inflates the inference latency by more than 15$\times$ relative to clean baselines. Simulations of real-time autonomous driving streams further reveal that this induced latency leads to critical safety violations. We urge the community to recognize and mitigate these high-hazard ELA in Video-LLMs.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-02T05:11:47Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Duoxun Tang</name>
+    </author>
+    <author>
+      <name>Dasen Dai</name>
+    </author>
+    <author>
+      <name>Jiyao Wang</name>
+    </author>
+    <author>
+      <name>Xiao Yang</name>
+    </author>
+    <author>
+      <name>Jianyu Wang</name>
+    </author>
+    <author>
+      <name>Siqi Cai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39191v1</id>
+    <title>Combining standard chemoradiotherapy with CAR-T cell therapy in malignant gliomas: Insights from an impulsive mathematical framework and virtual trials</title>
+    <updated>2026-09-30T07:44:22Z</updated>
+    <link href="https://arxiv.org/abs/2609.39191v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39191v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The extreme therapeutic resistance of malignant gliomas motivates the development of multimodal treatment strategies. We present a mechanistic mathematical framework to investigate the coupled dynamics of radiotherapy, temozolomide, and chimeric antigen receptor (CAR) T-cell therapy. The model is formulated as a nine-dimensional impulsive dynamical system that captures proliferative-quiescent tumor states, treatment-specific resistance, tissue damage, TMZ pharmacokinetics, and the lymphotoxic interferences exerted by conventional regimens on engineered T cells. Mathematical analysis establishes the existence of biologically meaningful solutions, maps invariant structures, and identifies threshold conditions under which sustained therapy locally stabilizes the tumor-free equilibrium.
+  After study-matched benchmarking against clinical trials, including the standard Stupp protocol, we deploy heterogeneous virtual patient cohorts to evaluate five combined CAR-T--Stupp sequences. At the population level, the immunotherapeutic adjunct yields a consistent but modest survival extension, increasing median overall survival by $0.8$--$0.9$ months with minimal sensitivity to temporal ordering or scheduling perturbations.
+  Crucially, these population-level medians mask profound individual heterogeneity: under combined protocols, $19\%$--$22\%$ of virtual patients extend survival by more than $60$ days, and $\sim 3\%$ gain over a year. A low intrinsic tumor proliferation rate $r_1$ emerges as the primary determinant of response, bolstered by robust T-cell expansion and attenuated microenvironmental suppression. These findings suggest that the clinical promise of multimodal integration depends on identifying responsive tumor phenotypes for personalized treatments rather than searching for a single universally optimal timeline.</summary>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T07:44:22Z</published>
+    <arxiv:primary_category term="math.DS"/>
+    <author>
+      <name>Dmitry Sinelshchikov</name>
+    </author>
+    <author>
+      <name>Nikols Amaru Mora Millán</name>
+    </author>
+    <author>
+      <name>Miguel Perales-Patón</name>
+    </author>
+    <author>
+      <name>Juan Belmonte-Beitia</name>
+    </author>
+    <author>
+      <name>Matteo Italia</name>
+    </author>
+  </entry>
+</feed>

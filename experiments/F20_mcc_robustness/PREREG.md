@@ -29,6 +29,32 @@ of, Q5's finding that quasicrystal stability in soft matter is always an entropi
 energy statement — the natural "T=0, energy-only, is it fragile" question has not been asked of F9/F10's own
 result, and this review raised it, rather than finding it answered.
 
+## 0b. Revision 2026-12-18 (same day, before any run): design changed after reading the code and Bétermin-Petrache
+
+Two findings, recorded in `LIT_REVIEW_2026-12/PHYSICS.md` §Q6, change the design below; §1-§3 are kept as written
+for traceability and are SUPERSEDED by this section where they differ.
+1. Perturbations must be Gaussian superpositions, not cos(2πνr)e^{-r²}. The energy used everywhere in F9 is a
+   theta value (`arbtheta.theta_m1`); for g = Σ c_k e^{-π b_k r²} (atomic inverse Laplace transform, the framework
+   of Bétermin-Petrache arXiv:1806.02233) the perturbed energy is EXACTLY Σ c_k θ_L(b_k) by linearity, with the
+   existing certified tails. An arbitrary oscillating g would need new, uncertified Fourier machinery.
+   Hamrick-Radin-style oscillation is then modelled by alternating signs c_k (sign changes of g in r).
+2. The norm decides the answer. From existing committed numbers (`F9_frontier/H2/it02_output.txt`), the global
+   flip threshold of the self-dual perturbation f_a + δ f_b is δ*(a, b) = D(a)/(−D(b)): 1.3e-17 for (a, b) = (12, 1),
+   0.23 for (12, 10.7). In sup norm the win is extremely fragile, through a SCALE mismatch (lattice-dependent parts
+   of f_a are ~1e-20 at a = 12), not through oscillation. Relative to its own scale (D/(T−2) = 3.4% at a = 12) it is
+   not knife-edge. Every robustness statement must therefore name its norm.
+
+Revised round-1 question (replaces H0/H1 of §3 as the main target): **the (a, b, δ) phase diagram of the self-dual
+family T_{a,b,δ} = T_a + δ T_b** — where is m.c.c. (i) the global lattice winner (δ < δ*), (ii) a local minimum
+only (global flip happened, m.c.c. metastable), (iii) a saddle (a Bain or other diagonal Hessian entry of
+H_a + δ H_b becomes ≤ 0)? Both thresholds are exact Arb quantities from existing code (D and the diagonal Hessian,
+Lemma H applies to any radial self-dual energy). Candidate falsifiable hypothesis, to be fixed at the freeze:
+**H-meta: for every (a, b) on the grid with a_c < a ≤ 30 and 1/a_c < b < a_c, the global threshold δ* is strictly
+below the local threshold δ_loc (m.c.c. becomes metastable before it stops being a local minimum).** Falsified by
+one grid point with δ_loc ≤ δ*. Secondary: the generic (non-self-dual) perturbation f_a + δ e^{-π b r²}, where the
+critical point moves along the Bain path, and the alternating-sign mixtures (oscillation), measured in two
+declared norms: sup norm, and the lattice-dependent part sup_L |Σ c_k (θ_L(b_k) − θ_FCC(b_k))| on the F9 list.
+
 ## 1. Question (scoped)
 
 Does the existing certified local-minimum property of m.c.c. for f_a (a ≥ a_h, F9-H2) survive when f_a is replaced

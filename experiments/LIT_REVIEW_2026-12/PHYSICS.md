@@ -375,6 +375,64 @@ merely resembles one (an "approximant")? Searches: `raw/Q5_zb.log`, `raw/Q5_ax.l
 - Per Xav's instruction this session: literature only, nothing run; any next step needs its own PREREG and his
   sign-off, same rule as Q4.
 
+## Q6. Robustness of the m.c.c. win; further leads (2026-12-18, Xav: "améliore et cherche d'autres pistes")
+
+Searches: `raw/Q6_zb.log`, `raw/Q6_ax.log`. Full text via alphaXiv MCP.
+
+### (a) The right framework already exists: signed superpositions of Gaussians (Bétermin-Petrache)
+- Bétermin-Petrache, "Optimal and non-optimal lattices for non-completely monotone interaction potentials",
+  Anal. Math. Phys. 9 (2019) 2033-2073, arXiv:1806.02233 [READ: abstract, Thm 1.5, Question 1.6]. They write
+  f(r²) = ∫ e^{-t r²} dμ_f(t) (μ_f = inverse Laplace transform, a signed Radon measure) and give minimality /
+  non-minimality criteria from the SIGN of μ_f near 0 and near +∞ (Thm 1.5: if μ_f < 0 on (0, r0), resp. on
+  (r0, ∞), the universal minimiser L_m of the theta functions loses at large, resp. small, scale). Their
+  **Question 1.6** asks: "how negative can μ_f be while the triangular lattice stays the minimiser at all scales?"
+- Consequence for us: the perturbed potentials of F20 (f_a + δ Σ c_k e^{-π b_k r²}) have an ATOMIC μ, so the
+  energy is EXACTLY Σ (weights) × θ_L(scales) — computable with `F9_frontier/H2/arbtheta.py` by linearity, no
+  Fourier transform of an arbitrary g needed. F20 is a quantitative 3D instance of Bétermin-Petrache Question 1.6,
+  with the difference that in 3D there is no universal minimiser (FCC wins θ_L(t) at large t, BCC at small t), so
+  the m.c.c. win is itself a "frustration" between scales held together by the self-dual weighting.
+- The rest of Bétermin's line [listing only, `raw/Q6_ax.log`]: "Minimal soft lattice theta functions" 1809.00473;
+  "2D theta functions and crystallization among Bravais lattices" 1502.03839; "Optimal lattice configurations for
+  interacting spatially extended particles" (Bétermin-Knüpfer) 1710.05581 — the last one (smeared particles =
+  convolving f with a Gaussian) is a second natural perturbation family for F20, again Gaussian-closed.
+
+### (b) First quantitative observation (Tier X arithmetic on EXISTING numbers, no new run)
+Using D(b) = T_b(FCC) − T_b(mcc) already printed by `F9_frontier/H2/it02_output.txt` (committed, Arb mid-points) and
+the identity f_{1/b} = b^{3/2} f_b (so D(1/b) = b^{3/2} D(b)): for the self-dual perturbation f_a + δ f_b (which
+keeps m.c.c. a critical point, since it keeps the L ↦ L* symmetry), the m.c.c.-vs-FCC margin is D(a) + δ D(b), so
+FCC/BCC win back as soon as δ > δ*(a, b) = D(a) / (−D(b)) for 1/a_c < b < a_c. Values:
+
+| a \ b | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 10.7 |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 1.3e-17 | 1.2e-16 | 2.6e-15 | 7.4e-14 | 9.4e-11 | 2.0e-7 | 1.1e-3 | 0.23 |
+| 13 | 5.6e-19 | 5.2e-18 | 1.2e-16 | 3.3e-15 | 4.2e-12 | 8.9e-9 | 4.7e-5 | 1.0e-2 |
+
+Reading: in sup norm the global m.c.c. win is extremely fragile (adding 1.3e-17 · f_1 to f_12 gives the win back to
+FCC/BCC), but the mechanism is NOT the Hamrick-Radin one (oscillation); it is a SCALE mismatch: every
+lattice-dependent quantity of f_a is O(e^{-π a λ²}) ≈ 1e-20 at a = 12, while a broader Gaussian has lattice-dependent
+part O(1e-3). Relative to its own scale the win is not knife-edge (D/(T(FCC)−2) = 3.4% at a = 12, same file).
+So "robust or fragile" has no meaning until the norm is fixed; F20's draft hypothesis H1 (frequency matters) is
+probably the wrong variable — the operative variable is the perturbation's scale b. F20 is revised accordingly.
+Also: for δ > 0 the perturbed potential stays completely monotone in r², so the H-3 Torquato-Stillinger
+counterexample survives exactly on 0 ≤ δ < δ*(a, b): it is an open set, but very thin along broad directions.
+
+### (c) Other leads found or sharpened (not started; each needs its own PREREG)
+- L1 (phase diagram of the two-scale self-dual family). T_{a,b,δ} = T_a + δ T_b is a 3-parameter family of
+  self-dual CM energies containing F9-H2 as δ = 0. Map where m.c.c. is (i) the global lattice winner,
+  (ii) only a local minimum (metastable: global flip before local loss, which (b) suggests happens first since the
+  global margin is 3% of scale while the Hessian entries are O(1) of scale — to be checked), (iii) a saddle.
+  Exactly computable: δ* from D, local threshold from the diagonal Hessians (Lemma H holds for every radial
+  self-dual energy). This is the cleanest F20 round 1.
+- L2 (Bétermin-Knüpfer smeared particles, 1710.05581). Convolving f_a with a Gaussian of width ε maps f_a to
+  another two-Gaussian potential with shifted scales and weights; asks whether "spatially extended" particles keep
+  the m.c.c. phase. Gaussian-closed, same tools.
+- L3 (Engel-Trebin diagnostic, Q5(b)). Their T = 0 test (energy vs phason strain over 2601 approximants) is
+  a template for an honest "does any periodic non-lattice set beat m.c.c." check — H-3/I8 already list two-point
+  bases (hcp, D3+ type) as the missing competitors. F18's exact pair-zeta machinery computes such energies.
+- L4 (Bétermin-Petrache Thm 1.5 as a proof tool for P2). The sign pattern of μ for the self-dual f_a is two atoms
+  (scales a and 1/a, both positive); whether Thm 1.5's large/small-scale argument can be adapted to a two-atom
+  measure with NO universal minimiser (3D) is unchecked — a possible proof route for P2, complementary to I7.
+
 ## Ranked top 3 (for P1 first, then P2/P3)
 
 1. I1 + I6 (separate-convexity tangent bound in Y and Y^{-1}, with whitened anisotropic boxes). Most direct: the energy is
