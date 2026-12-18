@@ -165,3 +165,25 @@ script gelé. `py_compile` ne suffit pas. Règle : avant le tag `prereg/…`, ex
 une entrée hors métrique (option `--dry`, comme `F21_niemeier/E2/f21_e2.py`) et l'écrire dans le PREREG. Second point
 (F21, F22b) : ne pas écrire d'heures « à peu près » dans les addenda ; citer les horodatages de git et des fichiers
 `start*.txt`.
+
+
+## LL-19 (18 déc. 2026) — contribution externe (chtoucas, WC4) : un second modèle d'une autre famille trouve ce que la relecture maison manque
+Contexte : contribution de vérification envoyée au dépôt amont `JoseBrox/Absolute-shtukas-reverse-engineering` (PR #60),
+produite avec Claude Code, puis auditée par Gemini 4 Carbon via `agy` dans un worktree isolé (gestionnaire d'AgoraSwarmHermes).
+Verdict `accept_with_notes` : tous les nombres reproduits, mais des erreurs réelles dans le texte du producteur.
+1. **Deux phrases fausses dans le README**, déjà publiées dans la PR : « les deux dernières affirmations échouent » sous le
+   contrôle négatif (en réalité trois sur quatre) ; et l'explication du mutant « 99 points » accepté par Lean (« une somme
+   plus courte est plus petite ») alors que les termes s'annulent dès j = 89 et que les deux sommes sont égales : ce
+   n'était pas un mutant. Règle : toute phrase qui décrit une sortie se compare à la sortie, ligne par ligne ; un mutant
+   survivant s'explique par un calcul, pas par une phrase plausible.
+2. **Un théorème Lean dont l'unique hypothèse est la conclusion pré-combinée de l'argument analytique n'est qu'un pas
+   d'arithmétique linéaire.** Le mutant D du vérificateur (somme vide + borne au-dessus de π) passait. Règle : relier les
+   pièces dans Lean (monotonie, support, π tiré de Mathlib) ou écrire en toutes lettres que ce n'est que de l'arithmétique.
+3. **Scripts de vérification** : code de sortie non nul en cas d'échec ; identité rationnelle testée exactement (`fmpq`),
+   pas par inclusion de boule ; ne pas écrire « chapitre 33 à L = log 3 » sans rouvrir le chapitre (c'était L = 1).
+4. **Procédure** : un sous-agent de la même famille est un premier filtre, pas la vérification croisée ; la vérification ne
+   couvre que le commit audité (les 13 déclarations Lean ajoutées ensuite ne sont pas couvertes) ; dans une description de
+   PR, ne citer que les outils qui ont réellement tourné pour ce travail.
+5. Lean : le fichier téléchargé « à compiler » ne compilait pas (`decide` bloqué sur de grands rationnels → `decide +kernel` ;
+   cast ℚ → ℝ explicite). Un fichier Lean jamais compilé n'est pas une preuve, quel que soit son en-tête.
+Recette réutilisable : skill partagé `cross-model-verification` (`~/.agents-shared/skills/`).
