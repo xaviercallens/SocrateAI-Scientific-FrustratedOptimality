@@ -88,3 +88,53 @@ values of a without checking the shortest-vector asymptotics, which a one-line c
 **Verification request.** An independent verifier should re-run `E1/f20_e1.py` from a fresh clone at tag
 `prereg/F20`, recompute δ_FB and δ_loc at a sample of points with independent code (e.g. mpmath theta sums and finite
 differences, not `hess.py`), check the factorisation algebra, and write `VERIFY.md`. Tier decisions are Xav's.
+
+---
+
+# F20 RESULT, round 2 (2026-12-18, producer report, not independently verified)
+
+Protocol: `PREREG.md` §7 (tag `prereg/F20-r2`) and addendum §7b (tag `prereg/F20-r2b`, written after the §7 run
+timed out, before any re-run). Outputs: `E2/e2_output.txt` (§7 run, timeout after Part A, no JSON),
+`E2/e2b_output.txt`, `E2/e2b_results.json`. No tier promoted; reachable after verification: B at the listed points and
+brackets.
+
+**Controls.** C1 (R(30, 1) = 0.827339029022298, round 1) pass in both runs. C3 (independent of `hess.py`) pass: at
+(60, 1), δ = (δ_loc + δ_FB)/2, the Bain second derivative of T_60 + δT_1 at m.c.c. is −4.792e-96 < 0 while
+T(FCC) − T(mcc) = +2.375e-98 > 0: **m.c.c. is a certified Bain saddle that still beats FCC/BCC.**
+
+**Part A, H-fail: holds 4/4** (from the §7 run). R = δ_FB/δ_loc certified: 1.0264776 at (50, 1), 1.2322635 at (60, 1),
+1.2057146 at (60, 3), 1.9588457 at (100, 9) (all ≥ 1, H_a PD and D(a) > 0 there); reference points 0.8966190 at
+(40, 1) and 0.2563329 at (100, 9.8) (< 1). The verifier's floating-point values are confirmed to all printed digits.
+
+**Part B (§7 version: uniqueness via interval covers): withdrawn**, not run to completion (timeout; see §7b).
+
+**B1, existence of the crossover: 7/7.** R − 1 changes sign in a certified bracket of width 8.1e-5, with H_a PD and
+D(a) > 0 certified on the whole bracket, so a crossing a*(b) lies in it:
+
+| b | 1 | 2 | 3 | 6 | 9 | 9.5 | 9.8 |
+|---|---|---|---|---|---|---|---|
+| a*(b) ∈ | [48.329487, 48.329568] | [49.228225, 49.228306] | [49.727569, 49.727650] | [53.968587, 53.968668] | [76.743369, 76.743450] | [95.470061, 95.470142] | [139.339852, 139.339933] |
+
+a*(1) agrees with the verifier's [48.329468, 48.329544] (overlap [48.329487, 48.329544]). As predicted, a*(b) increases
+with b; it blows up as b → a_h = 9.861… (where h_b → 0 and δ_loc → ∞). My extrapolation "a*(9.8) ≈ 120-130" was
+off (139.34).
+
+**B2, point grid: H-cross′ holds 7/7.** On a = 11, 11.5, ..., 200 (379 points per b, all signs certified, none
+undecided), R − 1 changes sign exactly once, at the grid step that contains the B1 bracket.
+
+**What this says.** For the self-dual perturbation f_a + δf_b with b ∈ {1, 2, 3, 6, 9, 9.5, 9.8}, among lattices:
+- for a below a*(b) (certified on the round-1 grid and on the B2 points), increasing δ makes m.c.c. lose to FCC/BCC
+  while it is still a strict local minimiser (metastable window);
+- for a above a*(b) (certified at the B2 points and Part A), m.c.c. becomes a Bain saddle first, while it still beats
+  FCC/BCC: the destabilisation is local (towards a Bain-path BCT lattice), not a jump to FCC/BCC.
+
+**What it does not say.** Uniqueness of the crossing between grid points (only a sign pattern at 0.5 spacing);
+anything for other b, other perturbation directions or non-lattice configurations; the true global threshold
+(δ_FB compares with FCC/BCC only; above a*(b) a BCT lattice wins first, and below it some other lattice could still win
+before FCC/BCC). Mechanism (shortest vectors: BCC 1.1906 < m.c.c. 1.2071) is the verifier's explanation; it fits the
+data but is not itself certified.
+
+**Verification request.** An independent verifier should re-run both E2 scripts from a fresh clone at the tags,
+recompute a*(1) and a*(9.8) and the Part A values with independent code, check that §7b was committed before the
+E2b run (git timestamps vs `E2/start_e2b.txt`) and that withdrawing the §7 covers is reported honestly, and write
+`VERIFY_r2.md`.

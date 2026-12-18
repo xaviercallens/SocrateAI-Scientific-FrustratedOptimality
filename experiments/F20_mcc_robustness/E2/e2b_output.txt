@@ -1,0 +1,18 @@
+C1: {'R(30,1)': '[0.827339029022298 +/- 4.47e-17]', 'ok': True}
+B1: b=1: a* in [48.329487, 48.329568] -> crossing certified in bracket  [0s]
+B1: b=2: a* in [49.228225, 49.228306] -> crossing certified in bracket  [0s]
+B1: b=3: a* in [49.727569, 49.727650] -> crossing certified in bracket  [1s]
+B1: b=6: a* in [53.968587, 53.968668] -> crossing certified in bracket  [1s]
+B1: b=9: a* in [76.743369, 76.743450] -> crossing certified in bracket  [1s]
+B1: b=9.5: a* in [95.470061, 95.470142] -> crossing certified in bracket  [1s]
+B1: b=9.8: a* in [139.339852, 139.339933] -> crossing certified in bracket  [1s]
+B2: b=1: R<1 at 75 points, R>1 at 304, undecided 0, sign changes (right grid point) [48.5]  [4s]
+B2: b=2: R<1 at 77 points, R>1 at 302, undecided 0, sign changes (right grid point) [49.5]  [7s]
+B2: b=3: R<1 at 78 points, R>1 at 301, undecided 0, sign changes (right grid point) [50.0]  [9s]
+B2: b=6: R<1 at 86 points, R>1 at 293, undecided 0, sign changes (right grid point) [54.0]  [12s]
+B2: b=9: R<1 at 132 points, R>1 at 247, undecided 0, sign changes (right grid point) [77.0]  [14s]
+B2: b=9.5: R<1 at 169 points, R>1 at 210, undecided 0, sign changes (right grid point) [95.5]  [17s]
+B2: b=9.8: R<1 at 257 points, R>1 at 122, undecided 0, sign changes (right grid point) [139.5]  [20s]
+C3: {'delta_loc': '[2.628115121e-94 +/- 4.84e-104]', 'delta_FB': '[3.238530244e-94 +/- 3.34e-104]', 'bain_second_derivative': '[-4.7924095e-96 +/- 2.64e-104]', 'D_total': '[2.3749475e-98 +/- 1.67e-106]', 'ok': True}
+METRICS: {"B1_certified": 7, "B2_single_sign_change": 7, "controls_ok": true}
+total elapsed 19.7s
