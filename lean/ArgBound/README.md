@@ -16,5 +16,11 @@ Status
   was compiled as is: it fails (4 errors: `abs_le_of_sq_le_sq'` used as an equivalence, a `Function expected`, two
   invalid projections). It is not kept; `OnePrime.lean` replaces it. Its idea (square both sides, (Re z − x)² ≥ 0)
   is the one used here.
-- Not started: T2 to T5. The logical core of the criteria is already in
+- **T2 `Criterion.lean`: compiled** (rc 0, 13 s; `Criterion_compile_output.txt`; needs `ArgBound.OnePrime` and `ArgCriterion` built as modules:
+  `lean/lc_leech.sh lean/ArgBound/OnePrime.lean ArgBound.OnePrime`, then `ROOT=<repo>/experiments/F18_beyond_lattices/lean
+  lean/lc_leech.sh experiments/F18_beyond_lattices/lean/ArgCriterion.lean ArgCriterion`). Three theorems, standard axioms only:
+  `abs_im_log_one_sub_le_arcsin_norm` (|Im Log(1 - u)| <= arcsin ‖u‖ for ‖u‖ < 1), `abs_im_sum_log_le` (a local factor of
+  degree d: <= d arcsin x), `ne_zero_of_euler_ratio` (the assembly: F = c(1 + exp Λ), Σ(arcsin‖a_i‖ + arcsin‖b_i‖) < π ⇒ F ≠ 0).
+  The identification of an actual Dirichlet series with c(1 + exp Λ) is not in Lean yet.
+- Not started: T3 to T5. The logical core of the criteria is already in
   `experiments/F18_beyond_lattices/lean/ArgCriterion.lean`.

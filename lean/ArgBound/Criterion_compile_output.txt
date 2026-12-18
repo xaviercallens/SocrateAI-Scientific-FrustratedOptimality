@@ -1,0 +1,4 @@
+'ArgBound.abs_im_log_one_sub_le_arcsin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_sum_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.ne_zero_of_euler_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=12
