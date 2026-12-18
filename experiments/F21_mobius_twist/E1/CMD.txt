@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/venv/bin/python3 -I experiments/F21_mobius_twist/E1/f21_mobius.py > experiments/F21_mobius_twist/E1/f21_output.txt 2>&1
