@@ -67,3 +67,24 @@ family itself is not done.
 /mnt/data/xdev-cache/venv-arb/bin/python3 -I E1/f21_e1.py /mnt/data/xdev-cache/f21/e1_results.json`. Budget 30 min;
 the script stops starting new h at 1320 s and reports the rest as "not run". Before the tag only: `py_compile` and a
 timing call of the building block (200 evaluations of ζ·ζ and 200 exponentials, no τ, no metric: 0.47 s).
+
+## 7. Dated addendum (2026-12-18 ~12:25 CET), after run 1 — before any re-run
+
+Run 1 (tag `prereg/F21`, 12:0x, 314 s, `E1/e1_output.txt`, `E1/e1_results.json`) is **void for verdicts: control C1
+failed** (the Leech zero at 12.3840149465 + 23.3299595748 i was not re-certified), and two of the three HA1 centres
+were not certified either. Diagnosis (scratchpad, `|Z|` and one segment ball printed): the zeros are there
+(|Z_h(centre)| ≤ 1e-9); the routine returned "a segment ball contains 0" because Arb's enclosure of ζ(s − 11) over a
+ball of radius ρ has radius ≈ 8ρ, giving a Z-enclosure of radius ≈ 0.05 at ρ = 6e-5, larger than |Z| ≈ |Z′|·1e-3 on
+the square. Both scale linearly with the half-side, so the preregistered ladder (1e-3, 16), (1e-4, 16), (1e-5, 16),
+which only shrinks the square, cannot help. This is the producer's parameter error (F1's `certify_Z.py` used 32
+segments per side with half-side 1e-2 and passed).
+
+Change, the only one: the ladder becomes (half-side, segments per side) = (1e-3, 64), (1e-3, 256), (1e-4, 256).
+Script `E1/f21_e1b.py` = `f21_e1.py` with that line (diff: 2 lines). Hypotheses, controls, search, Part B unchanged.
+
+Disclosure: the producer has seen the run-1 output before this addendum, including Part B (which does not use the
+certification routine): U(h) values, and that the search returned no candidate for any h ≥ 3. Neither is tuned by
+the change. The search is NOT modified, although it found nothing for h ≥ 3: a wider search would be a new round.
+Expected reason, to be checked by the verifier (Tier C): for w_h < 0 a zero needs arg ζ(s−11)ζ(s)/L(Δ,s) = π, and
+|arg ζ(1+ε+it)| ≤ Σ_p arcsin(p^{-1-ε}) grows only like log log of the primes involved, so such zeros sit at
+astronomical heights; for h = 3 a zero needs |ζ(1+ε+it)| ≈ 0.24, not reached for t ≤ 1500.
