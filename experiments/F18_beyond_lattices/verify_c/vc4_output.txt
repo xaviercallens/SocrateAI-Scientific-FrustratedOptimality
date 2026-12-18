@@ -1,0 +1,25 @@
+mutant                                               | kind             | controls       | controls_ok | U_arg  | A'(1.133) of the mutant        | vs verifier value
+V0 identity                                          | -                | all pass       | True        | 1.133  | [3.137529879785 +/- 3.79e-13]  | meets
+V1 5-part dropped (A)                                | unsound          | FAIL C5        | False       | 1.12   | [2.495282817960 +/- 4.98e-13]  | EXCLUDES
+V1c 5-part dropped (A and C5 direct sum)             | unsound          | all pass       | True        | 1.12   | [2.495282817960 +/- 4.98e-13]  | EXCLUDES
+V2 x for arcsin x (A)                                | unsound          | FAIL C5        | False       | 1.128  | [3.094279108859 +/- 6.30e-13]  | EXCLUDES
+V2c x for arcsin x (all)                             | unsound          | FAIL C6        | False       | 1.128  | [3.094279108859 +/- 6.30e-13]  | EXCLUDES
+V3a 2x for 2arctan x (remainder dropped)             | conservative     | FAIL C5        | False       | None   | [3.210098357791 +/- 3.11e-13]  | EXCLUDES
+V3b arctan counted once (Sin)                        | unsound          | FAIL C3,C5     | False       | 1.12   | [1.889888470805 +/- 1.30e-13]  | EXCLUDES
+V3c arctan counted once (Sin and C5 direct sum)      | unsound          | FAIL C3        | False       | 1.12   | [1.889888470805 +/- 1.30e-13]  | EXCLUDES
+W1 4r/(1+3r) (A)                                     | unsound          | FAIL C5        | False       | 1.12   | [2.945423403578 +/- 4.22e-13]  | EXCLUDES
+W1c 4r/(1+3r) (all)                                  | unsound          | FAIL C6        | False       | 1.12   | [2.945423403578 +/- 4.22e-13]  | EXCLUDES
+W2 4r/(1-9r^2), radius for sine (A)                  | conservative     | FAIL C3,C5     | False       | None   | [3.499658141901 +/- 3.11e-13]  | EXCLUDES
+W2c 4r/(1-9r^2) (all)                                | conservative     | FAIL C3,C6     | False       | None   | [3.499658141901 +/- 3.11e-13]  | EXCLUDES
+W3 arctan for arcsin (A)                             | unsound          | FAIL C5        | False       | 1.12   | [3.034963970017 +/- 5.73e-13]  | EXCLUDES
+W3c arctan for arcsin (all)                          | unsound          | FAIL C6        | False       | 1.12   | [3.034963970017 +/- 5.73e-13]  | EXCLUDES
+W4 4r/(1+9r^2) (A)                                   | unsound          | FAIL C5        | False       | 1.121  | [3.045776636533 +/- 1.43e-13]  | EXCLUDES
+W4c 4r/(1+9r^2) (all)                                | unsound          | FAIL C6        | False       | 1.121  | [3.045776636533 +/- 1.43e-13]  | EXCLUDES
+W5 old split bound arcsin r + arcsin 3r (A)          | conservative     | FAIL C5        | False       | 1.136  | [3.163110409471 +/- 2.32e-13]  | EXCLUDES
+W6 grid evaluated at sigma + 0.003, labels unchanged | unsound          | all pass       | True        | 1.13   | [3.113807747789 +/- 3.18e-13]  | EXCLUDES
+W7 pi replaced by 3.15                               | unsound          | all pass       | True        | 1.132  | [3.137529879785 +/- 3.79e-13]  | meets
+W8 tail sign (+half), M7 of VERIFY_b                 | unsound (2e-13)  | all pass       | True        | 1.133  | [3.137529879786 +/- 6.22e-13]  | EXCLUDES
+W9 truncation error 0, M9 of VERIFY_b                | harmless (1e-60) | all pass       | True        | 1.133  | [3.137529879785 +/- 3.79e-13]  | meets
+W10 r = 5^-(sigma+0.01) in the 5-part (A)            | unsound          | FAIL C5        | False       | 1.132  | [3.127320971007 +/- 5.68e-13]  | EXCLUDES
+
+mutants that pass C1-C6: ['V1c 5-part dropped (A and C5 direct sum)', 'W6 grid evaluated at sigma + 0.003, labels unchanged', 'W7 pi replaced by 3.15', 'W8 tail sign (+half), M7 of VERIFY_b', 'W9 truncation error 0, M9 of VERIFY_b']

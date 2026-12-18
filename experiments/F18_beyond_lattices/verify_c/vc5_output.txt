@@ -1,0 +1,6 @@
+sigma = 1.125  max Im (lam=0) = 3.203373952 [A' check]  Re there = 0.124153 [= log sqrt((1-r^2)/(1-9r^2)) = 0.124153]  lam* = -0.033679  I0 = 3.201283992  Re = -6.8e-09  A'-I0 = 0.002090  I0-pi = +0.059691
+sigma = 1.130  max Im (lam=0) = 3.161767409 [A' check]  Re there = 0.121847 [= log sqrt((1-r^2)/(1-9r^2)) = 0.121847]  lam* = -0.033502  I0 = 3.159727024  Re = 1.8e-08  A'-I0 = 0.002040  I0-pi = +0.018134
+sigma = 1.131  max Im (lam=0) = 3.153629533 [A' check]  Re there = 0.121392 [= log sqrt((1-r^2)/(1-9r^2)) = 0.121392]  lam* = -0.033466  I0 = 3.151598962  Re = -1.1e-08  A'-I0 = 0.002031  I0-pi = +0.010006
+sigma = 1.132  max Im (lam=0) = 3.145550649 [A' check]  Re there = 0.120939 [= log sqrt((1-r^2)/(1-9r^2)) = 0.120939]  lam* = -0.033430  I0 = 3.143529861  Re = -4.7e-09  A'-I0 = 0.002021  I0-pi = +0.001937
+sigma = 1.133  max Im (lam=0) = 3.137529880 [A' check]  Re there = 0.120488 [= log sqrt((1-r^2)/(1-9r^2)) = 0.120488]  lam* = -0.033393  I0 = 3.135518839  Re = -2.1e-08  A'-I0 = 0.002011  I0-pi = -0.006074
+root of I0(sigma) = pi by linear interpolation: sigma* ~ 1.13224

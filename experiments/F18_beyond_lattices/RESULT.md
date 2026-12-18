@@ -130,3 +130,23 @@ direct sum (difference 4e-12); C6, sampled maximum 0.64534248594 against the bou
 **Verification request.** Check c.1 (image circle, arcsin(4r/(1 + 3r²)), monotonicity of A′), the two new controls,
 re-run `E6/f18_e6.py` at `prereg/F18-c`, recompute A′(1.132) and A′(1.133) independently, and test whether the
 controls now catch the three unsound mutants of `VERIFY_b.md`.
+
+## F18c after verification (2026-12-18, `VERIFY_c.md`: accept_with_notes — same model family, first filter only)
+Fresh-clone re-run byte-identical; proof of c.1 reviewed (circle identities exact on 2000 rational points); A′
+recomputed with mpmath by two formulas, inside the producer's balls; root of A′(σ) = π at σ = 1.13249256958
+(bracketed to 1e-10, float); 80,001 sampled points on Re s = 1.133, t ≤ 2000: max |arg| = 2.462, min |F| = 0.254.
+The three unsound mutants of round b are now caught by C5/C6. Notes:
+- **Not a blind test.** The values A′(1.135), A′(1.136) and the root 1.1325 were already in `verify_b/` before the
+  freeze: this round confirms in Arb a number that was known in float.
+- **Controls still incomplete.** A mutant that drops the 5-part in both A′ and the C5 comparison passes (two lines by
+  the same hand); so do a shifted grid with unchanged labels and π replaced by 3.15. The frozen script has none of
+  these faults. With a failed control the script still prints verdicts and exits 0, against "any control failure: no
+  verdict" (to fix in the next round, cf. LL-19 §3).
+- **Wording of "why this line of attack ends here".** Precisely: no bound depending on σ alone can beat A′ (it is a
+  supremum over the Bohr torus, not shown attained on the line), and the limit of this criterion is 1.132493, not
+  the grid point 1.133. "True supremum of Re ρ" assumes zeros with Re s > 1 exist (SW Th. 4, not re-read).
+- **Verifier's own remark (float, heuristic, Tier C).** Maximising the argument on the torus under the constraint
+  modulus = 1 gives a threshold of about 1.13224. If the usual Bohr argument applies, sup Re ρ ≈ 1.1322, and 1.133 is
+  within 0.001 of it.
+- The usage line of `E6/f18_e6.py` still names `f18_e5.py` (cosmetic, file frozen).
+Still owed: a verification by another model family, or a Lean statement of b.1 and c.1.

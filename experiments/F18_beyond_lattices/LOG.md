@@ -47,3 +47,4 @@ Full command lines, e1_results.json / e2_results.json / e3_results.json / e4_res
 | 2026-12-18 16:29:17 | F18b run at tag `prereg/F18-b` (`E5/CMD.txt`) | rc 0, 4.9 s; controls pass; HE1, HE2 hold; U_arg = 1.136 |
 | 2026-12-18 | F18b verification (same family, first filter) → `VERIFY_b.md` accept_with_notes; notes added to RESULT | cross-family check owed |
 | 2026-12-18 18:02:04 | F18c run at tag `prereg/F18-c` (`E6/CMD.txt`), dry run archived | rc 0, 1.6 s; controls C1-C6 pass; HF1, HF2 hold; U_arg = 1.133 |
+| 2026-12-18 | F18c verification (same family, first filter) → `VERIFY_c.md` accept_with_notes; notes added to RESULT | cross-family check owed |

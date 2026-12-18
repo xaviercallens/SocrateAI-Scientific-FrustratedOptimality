@@ -1,0 +1,13 @@
+(a) exact checks on 2000 random rational (r, w): failures = 0
+(b) r = 0.01                         bound = 0.0399986683471413691  sampled max = 0.0399986683467168771  bound - max = 4.24e-13  |w_tangent| - r = 1.54e-33  arg M(w_t) - bound = 6.16e-33
+(b) r = 0.1                          bound = 0.398839853250458346  sampled max = 0.39883985320534818  bound - max = 4.51e-11  |w_tangent| - r = -1.23e-32  arg M(w_t) - bound = 0.0
+(b) r = 0.16146075728589707234       bound = 0.642247061824881036  sampled max = 0.642247061800795531  bound - max = 2.41e-11  |w_tangent| - r = -2.47e-32  arg M(w_t) - bound = 0.0
+(b) r = 0.18453616691811766397       bound = 0.733838448922076668  sampled max = 0.733838448877646043  bound - max = 4.44e-11  |w_tangent| - r = 0.0  arg M(w_t) - bound = -9.86e-32
+(b) r = 0.2                          bound = 0.795602953484535312  sampled max = 0.795602953475419094  bound - max = 9.12e-12  |w_tangent| - r = 2.47e-32  arg M(w_t) - bound = 0.0
+(b) r = 0.3                          bound = 1.23723367524156204  sampled max = 1.23723367515703009  bound - max = 8.45e-11  |w_tangent| - r = 4.93e-32  arg M(w_t) - bound = 1.97e-31
+(b) r = 0.333                        bound = 1.53915641906516114  sampled max = 1.53915641882724605  bound - max = 2.38e-10  |w_tangent| - r = 0.0  arg M(w_t) - bound = 0.0
+(b) violations of the bound: 0
+(c) r = 999997/3000000  4r/(1+3r^2) - 1 = -1.500e-06
+(c) r = 1/3  4r/(1+3r^2) - 1 = 0.000e+00
+(c) r = 1000003/3000000  4r/(1+3r^2) - 1 = 1.500e-06
+(c) r = 1/5  4r/(1+3r^2) - 1 = -2.857e-01

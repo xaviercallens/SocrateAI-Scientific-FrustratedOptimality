@@ -1,0 +1,17 @@
+sigma = 1.133
+tmax = 2000.0
+step = 0.025
+points = 80001
+max_abs_arg_H = 2.461960562014665
+at_t = 822.5
+signed_arg_at_max = -2.461960562014665
+truncated_ImLog_at_max_(p<=1e5) = -2.4620919095306952
+min_abs_F = 0.25401198945005743
+min_abs_F_at_t = 1379.625
+min_abs_1plusH = 0.6441630420994185
+min_abs_1plusH_at_t = 822.575
+max_arg_step = 0.2026179061732137
+max_abs_arg_5part = 0.642247061177683
+bound_5part = 0.642247061824881
+worst_ball_radius = 1.7843949438416774e-14
+seconds = 473.8
