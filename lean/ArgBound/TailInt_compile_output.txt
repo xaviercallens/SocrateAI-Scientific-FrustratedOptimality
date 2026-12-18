@@ -1,0 +1,3 @@
+'ArgBound.sum_range_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.tsum_tail_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=13

@@ -22,5 +22,8 @@ Status
   `abs_im_log_one_sub_le_arcsin_norm` (|Im Log(1 - u)| <= arcsin ‖u‖ for ‖u‖ < 1), `abs_im_sum_log_le` (a local factor of
   degree d: <= d arcsin x), `ne_zero_of_euler_ratio` (the assembly: F = c(1 + exp Λ), Σ(arcsin‖a_i‖ + arcsin‖b_i‖) < π ⇒ F ≠ 0).
   The identification of an actual Dirichlet series with c(1 + exp Λ) is not in Lean yet.
-- Not started: T3 to T5. The logical core of the criteria is already in
+- **T3a `TailInt.lean`: compiled** (rc 0, 13 s). `tsum_tail_rpow_le`: Σ_{n>N} n^(-σ) ≤ N^(1-σ)/(σ-1) over the integers, by Mathlib's
+  series-integral comparison. Too loose near σ = 1 as a bound for primes (N = 10^5, σ = 1.13: ≈ 1.4 against ≈ 0.3); fine for σ ≥ 2.
+  The prime version (Chebyshev + Abel summation) is not done, and it is the one the F18/F21 numbers need.
+- Not started: the prime tail T3, T4 (certificate format), T5 (examples and negative controls). The logical core of the criteria is already in
   `experiments/F18_beyond_lattices/lean/ArgCriterion.lean`.
