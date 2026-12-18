@@ -160,7 +160,7 @@ fn symmetry_seeds(n: usize) -> Vec<Cfg> {
             unit([1.0, 1.0, 1.0]), unit([1.0, -1.0, -1.0]),
             unit([-1.0, 1.0, -1.0]), unit([-1.0, -1.0, 1.0]),
         ]],
-        5 => vec![tbp_5(), sp_5(0.42), sp_5(0.55)],
+        5 => vec![tbp_5(), sp_5(0.08), sp_5(0.25), sp_5(0.45)],
         6 => vec![vec![
             [1.0, 0.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0],
             [0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0],
@@ -495,7 +495,7 @@ fn main() {
     // C0b: N=5 Riesz crossover s_5* between TBP and min_h SP(h)
     let tbp = tbp_5();
     let diff_riesz = |s: f64| -> f64 {
-        let (_, esp) = golden_min(|h| riesz_energy(&sp_5(h), s), 0.15, 0.75, 65);
+        let (_, esp) = golden_min(|h| riesz_energy(&sp_5(h), s), 0.0, 0.75, 65);
         riesz_energy(&tbp, s) - esp
     };
     let mut lo = 10.0f64;
@@ -540,7 +540,7 @@ fn main() {
     // ==================== 1. N=5 AND N=8 GAUSSIAN DEEP DIVE ====================
     println!("\n=== 1. N=5 & N=8 GAUSSIAN DEEP DIVE (alpha in [0.1, 30.0]) ===");
     let diff_g5 = |al: f64| -> f64 {
-        let (_, esp) = golden_min(|h| energy_only(&sp_5(h), Pot::Gauss(al)), 0.15, 0.75, 65);
+        let (_, esp) = golden_min(|h| energy_only(&sp_5(h), Pot::Gauss(al)), 0.0, 0.75, 65);
         energy_only(&tbp, Pot::Gauss(al)) - esp
     };
     let mut lo = 0.5f64;
@@ -558,7 +558,7 @@ fn main() {
         f64::NAN
     };
     println!("  N=5 Gaussian crossover alpha_5* = {al5_star:.10}");
-    let (h_at_cross, _) = if al5_star.is_finite() { golden_min(|h| energy_only(&sp_5(h), Pot::Gauss(al5_star)), 0.15, 0.75, 65) } else { (f64::NAN, 0.0) };
+    let (h_at_cross, _) = if al5_star.is_finite() { golden_min(|h| energy_only(&sp_5(h), Pot::Gauss(al5_star)), 0.0, 0.75, 65) } else { (f64::NAN, 0.0) };
     println!("  N=5 SP optimal height at alpha_5*: h* = {h_at_cross:.10}");
 
     // N=8: SA(z*(alpha)) vs 32-start unconstrained BB across 25 scales in [0.1, 30.0]
@@ -615,7 +615,7 @@ fn main() {
     let mut lm5 = Vec::new();
     for &p in &pots_g {
         let et = energy_only(&tbp, p);
-        let (_, es) = golden_min(|h| energy_only(&sp_5(h), p), 0.15, 0.75, 65);
+        let (_, es) = golden_min(|h| energy_only(&sp_5(h), p), 0.0, 0.75, 65);
         lm5.push(et.min(es).ln());
     }
     let phi_tbp = log_regret_max(&tbp, &pots_g, &lm5);

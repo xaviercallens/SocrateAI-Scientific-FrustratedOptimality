@@ -1,0 +1,6 @@
+=== H0: CONTROLS ===
+  C0a-ico Thomson E_0(12) = 49.165253057629 (exact 49.165253057629, diff 3.55e-14): PASS
+
+thread 'main' (142544) panicked at experiments/F26_spherical_frustration/E1/f26_sphere.rs:509:5:
+C0b failed: s5_star=15.656451456028083
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
