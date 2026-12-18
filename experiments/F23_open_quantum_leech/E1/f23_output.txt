@@ -1,0 +1,35 @@
+F23 init: NTAU=10000, N_A_MAX=3000, prec=200
+F23 init done in 0.06s
+
+=== H0: CONTROLS ===
+  C0a F17 match: <H>=3.03465004 (err=5.67e-08), t_ML=0.67084963 (err=3.71e-07) -> True
+  C0d all 51 boxes have re_lower > 12 (min=12.00165269): True
+  C0b tilted-ray zero survival at j=1, gamma=0.005, beta=12.267365: |A| <= 4.575e-23 -> True
+  C0c Z''(12.5) rel diff vs FD: 7.900e-24
+  C0e level-independent decay identity: diff <= 8.703e-59 -> True
+
+=== ALL 51 CERTIFIED ZEROS: gamma_c^(lin), QSL PENALTY, N_min ===
+  Top 8 zeros by gamma_c^(lin):
+    # 1: 12.384015 +  23.330i | gc_ref=1.646016e-02 (box [0.0160246612, 0.0168960390]) | t_ML=0.6708 t_MT=0.6047 eta_QSL=  34.78 | N_min=20 | |A_50|^2=3.44e-05
+    # 2: 12.350433 +  38.415i | gc_ref=9.122314e-03 (box [0.0088596921, 0.0093850728]) | t_ML=0.6065 t_MT=0.5516 eta_QSL=  63.34 | N_min=20 | |A_50|^2=1.51e-05
+    # 6: 12.422646 +  85.856i | gc_ref=4.922706e-03 (box [0.0048056732, 0.0050397669]) | t_ML=0.7463 t_MT=0.6659 eta_QSL= 115.04 | N_min=20 | |A_50|^2=2.71e-06
+    # 3: 12.222456 +  52.450i | gc_ref=4.241270e-03 (box [0.0040498416, 0.0044327714]) | t_ML=0.3716 t_MT=0.3497 eta_QSL= 141.15 | N_min=20 | |A_50|^2=1.42e-05
+    #11: 12.459000 + 147.952i | gc_ref=3.102353e-03 (box [0.0030345583, 0.0031701565]) | t_ML=0.8187 t_MT=0.7235 eta_QSL= 180.71 | N_min=50 | |A_50|^2=1.32e-06
+    #10: 12.387241 + 132.540i | gc_ref=2.921692e-03 (box [0.0028460284, 0.0029973671]) | t_ML=0.6771 t_MT=0.6098 eta_QSL= 195.75 | N_min=50 | |A_50|^2=1.90e-06
+    #16: 12.563374 + 223.359i | gc_ref=2.522279e-03 (box [0.0024773966, 0.0025671645]) | t_ML=1.0345 t_MT=0.8896 eta_QSL= 215.91 | N_min=50 | |A_50|^2=1.27e-06
+    #14: 12.371142 + 194.046i | gc_ref=1.912653e-03 (box [0.0018610226, 0.0019642884]) | t_ML=0.6460 t_MT=0.5843 eta_QSL= 300.36 | N_min=50 | |A_50|^2=2.17e-06
+    #46: 12.696351 + 875.011i | gc_ref=7.958192e-04 (box [0.0007843818, 0.0008072569]) | eta_QSL= 659.40 | N_min=50 | |A_50|^2=7.69e-06
+  H1: ratio gc(1)/gc(46)=20.68, |A_50(1)|^2=3.439e-05 vs |A_50(46)|^2=7.687e-06 -> True
+  H2: #1 strictly largest gamma_c^(lin) (box-separated) -> True
+  H3: min eta_QSL = 34.78 (#1), max = 64694.24 (#18) -> True
+  Pareto front (max gamma_c_lin, min N_min_1e4): [(1, 20, '1.646e-02')]
+
+=== FLAGSHIP ZEROS: DECAY-CHANNEL THRESHOLDS (|A|^2 = 1e-4) ===
+  Zero # 1 (N=1000): v0=4.68e-07 | lin_exact=1.646e-02 | lin_fix=0.0044591044050630736 | lin_det=0.016417300048209422 | quad_fix=0.0022306423175084055 | quad_det=0.014719216295034102 | pow_fix=0.006187311426289997 | const_env1e-2=9.870e-02
+  Zero # 2 (N=1000): v0=9.73e-08 | lin_exact=9.122e-03 | lin_fix=0.002216960537901711 | lin_det=0.009096282524821767 | quad_fix=0.000908234218487851 | quad_det=0.003865352495410588 | pow_fix=0.002504139922398273 | const_env1e-2=5.994e-02
+  Zero #46 (N=300): v0=1.50e-11 | lin_exact=7.958e-04 | lin_fix=5.2978351660511244e-05 | lin_det=0.0007946763654337656 | quad_fix=1.9970203329633526e-05 | quad_det=4.750319098779642e-05 | pow_fix=5.390007143792354e-05 | const_env1e-2=2.631e-03
+  H4 (quad < lin_exact & detuning rescue > 2x at j=1): True
+
+=== SUMMARY (elapsed 43.99s) ===
+  Controls: C0a=True, C0b_1e20=True, C0c=True, C0d=True, C0e=True
+  H1=True, H2=True, H3=True, H4=True

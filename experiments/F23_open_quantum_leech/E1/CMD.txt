@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/venv/bin/python3 -I -B experiments/F23_open_quantum_leech/E1/f23_open_quantum.py > experiments/F23_open_quantum_leech/E1/f23_output.txt 2>&1
