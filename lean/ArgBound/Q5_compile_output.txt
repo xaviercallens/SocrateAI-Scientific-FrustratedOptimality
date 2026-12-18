@@ -1,0 +1,8 @@
+'ArgBound.q5_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=23
+(29 linter/deprecation warnings omitted; no errors)

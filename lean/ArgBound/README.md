@@ -25,5 +25,8 @@ Status
 - **T3a `TailInt.lean`: compiled** (rc 0, 13 s). `tsum_tail_rpow_le`: Σ_{n>N} n^(-σ) ≤ N^(1-σ)/(σ-1) over the integers, by Mathlib's
   series-integral comparison. Too loose near σ = 1 as a bound for primes (N = 10^5, σ = 1.13: ≈ 1.4 against ≈ 0.3); fine for σ ≥ 2.
   The prime version (Chebyshev + Abel summation) is not done, and it is the one the F18/F21 numbers need.
+- **`Q5.lean`: compiled** (rc 0, 25 s, re-run by me; 365 lines, no sorry/axiom, standard axioms). `ArgBound.q5_ne_zero`: for Re s > 1 and the
+  arcsin inequality hA as a HYPOTHESIS, (1/2)(1+3·5^-s)ζ(s) + (1/2)L(s,χ5) ≠ 0. Real Euler products from Mathlib (ζ, L(χ5)), local identity
+  checked by cases mod 5. The numerical hA itself (Σ over inert primes) is not proved in Lean: it is the Arb part (F18c/e). Producer: subagent (Sonnet); verification owed.
 - Not started: the prime tail T3, T4 (certificate format), T5 (examples and negative controls). The logical core of the criteria is already in
   `experiments/F18_beyond_lattices/lean/ArgCriterion.lean`.

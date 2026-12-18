@@ -66,3 +66,11 @@ Notes.
 **Verification request.** Re-run `E1/f22c_e1.py` at `prereg/F22c-cert`; derive Θ for the two crystals independently (the sign pattern c(X) and the
 three theta transformations); check the tail bound of PREREG_CERT §2 (the constants 10, 15/8, 40 and the range of t^4); recompute F at the
 two centres with a different method (for example the Dirichlet series truncated, or mpmath with the same theta formulas).
+
+## Round F22c-cert, corrected run (addendum 1, tag `prereg/F22c-cert-a1`; producer report, first-filter verification in `VERIFY_cert.md`)
+The first-filter verifier (same model family) found that the tail bound was false for ZnS and the "z3" majorant was not Z³; the first run's
+certificates are withdrawn as proofs. After addendum 1 (new tail 100 T³ e^(−3πT/16), true Z³, control C6, weaker negative control) the run at the
+tag (`E1/e1_output2.txt`, `E1/e1_results2.json`) gives the same centres and **HZ1 holds again**: ZnS 1.76173161316177 + 12.3044394673752 i (2.6e-13 < 7.8e-9),
+CsCl 1.85488414074901 + 45.3097119638443 i (2e-13 < 1.0e-8). Majorants now M = 105.6 and 44.4 (the verifier's values for Z³). All controls pass, C5 fails to certify as required.
+`e1_output2_untagged_run.txt`: an earlier run of the same script made before the commit (my git error); it differs only in timings. Wording to keep: "Rouché certificate
+after addendum, same-family first filter, cross-family check owed". No tier set; B proposed.
