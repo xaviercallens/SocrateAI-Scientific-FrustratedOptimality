@@ -9,20 +9,12 @@ enclosures may print differently with another FLINT build or processor, the cert
 """
 import json, os, re, shutil, subprocess, sys, tempfile, time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import controls  # noqa: E402  (shared, mutation-tested checks: repro/test_controls.py)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F1 = "experiments/F1_leech_zeros"
 failures = []
-
-
-def verdicts(x):
-    """What a certificate claims, without the printed enclosures."""
-    if "boxes" in x:
-        return [(b["center"], b["half_side"], b["certified_exactly_one_zero"]) for b in x["boxes"]]
-    return [(r["sigma0"], r["certified"]) for r in x["results"]]
-
-
-def all_true(x):
-    return all(v[-1] is True for v in verdicts(x))
 
 
 def run(name, cmd, cwd, judge):
@@ -37,18 +29,14 @@ def run(name, cmd, cwd, judge):
 def same_json(work, name, certificate=True):
     def judge(_):
         new, old = (json.load(open(os.path.join(d, F1, name))) for d in (work, ROOT))
-        if certificate and not all_true(new):
-            return False, "a box or bound is not certified"
-        if new == old:
-            return True, f"{name} identical to the archive"
-        if certificate and verdicts(new) == verdicts(old):
-            return True, f"{name}: same verdicts, enclosures printed differently"
-        return False, f"{name} differs from the archive"
+        ok, note = controls.compare_certificate(new, old, certificate)
+        return ok, f"{name}: {note}"
     return judge
 
 
-def prints(*needles):
-    return lambda out: (all(n in out for n in needles), "expected output: " + ", ".join(needles))
+def line(expected):
+    """The output must contain `expected` as a whole line, and no line reporting FAIL / NOT OK / ERROR."""
+    return lambda out: (controls.exact_line(out, expected), "expected line: " + expected)
 
 
 def main():
@@ -68,15 +56,22 @@ def main():
         src = open(os.path.join(ROOT, "lean/FrustratedOptimality/LeechZeros51.lean"), encoding="utf-8").read()
         body = src.split("def boxes", 1)[1].split(":=", 1)[1].split("]", 1)[0]
         boxes = re.findall(r"\((\d+), (\d+), (\d+), (\d+)\)", body)
-        if len(boxes) != 51:
+        boxes_i = [tuple(int(v) for v in b) for b in boxes]
+        geo = controls.disk_errors(boxes_i, re_min=12, expected=51)
+        pinned = open(os.path.join(ROOT, "repro/LEAN_BOXES_SHA256")).read().split()[0]
+        if controls.boxes_sha256(boxes_i) != pinned:
+            geo.append("the 51 disks in LeechZeros51.lean differ from repro/LEAN_BOXES_SHA256")
+        if geo:
             failures.append("boxes")
-            print("FAIL  expected 51 disks in LeechZeros51.lean, found", len(boxes))
+            print("FAIL  Lean disks:", "; ".join(geo[:5]))
+        else:
+            print("PASS  51 Lean disks: pinned SHA-256, pairwise disjoint, Re s - r > 12 (exact rationals)")
         with open(os.path.join(work, "boxes.txt"), "w") as f:
             f.writelines(" ".join(b) + "\n" for b in boxes)
         run("51 Lean disks, one zero each (Arb, Krawczyk)",
             [os.path.join(ROOT, "lean/leech_m3p_verify_krawczyk.py"), "boxes.txt", os.path.join(ROOT, F1, "zeros_1000.json")],
-            work, prints("ALL OK 51 / 51"))
-        run("hand demonstration, all numbers", [os.path.join(ROOT, "paper/leech_a_la_main_check.py")], work, prints("OK"))
+            work, line("ALL OK 51 / 51"))
+        run("hand demonstration, all numbers", [os.path.join(ROOT, "paper/leech_a_la_main_check.py")], work, line("OK"))
     print("RESULT:", "ALL PASS" if not failures else "FAILED: " + "; ".join(failures))
     return 1 if failures else 0
 

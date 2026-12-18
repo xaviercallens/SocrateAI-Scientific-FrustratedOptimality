@@ -8,7 +8,8 @@ For Re s > 12 everything is evaluated directly:
 Argument principle on a square: each boundary segment is enclosed in a ball B; if the
 Arb enclosure of Z(B) excludes 0, the argument varies by less than pi on that segment.
 """
-import sys, json
+import sys, json, math
+from fractions import Fraction
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from flint import arb, acb, ctx
 import leech_zeta as L
@@ -22,6 +23,10 @@ def Z(s, sig_min):
     LD = sum((TAU[n]*acb(n)**(-s) for n in range(1, N+1)), acb(0))
     LD += acb(arb(0, tail), arb(0, tail))
     return C*(s.zeta()*(s-11).zeta() - LD)
+
+def floor_str(x, d=4):
+    """Lower bound printed with d decimals, rounded DOWN (LL-16 D1: '.4f' rounded 12.68635 up to 12.6864)."""
+    return format(math.floor(Fraction(x) * 10**d) / Fraction(10**d), f'.{d}f')
 
 def ball(z, rad):
     return acb(arb(z.real, rad), arb(z.imag, rad))
@@ -50,7 +55,7 @@ for z in zeros:
         if w is not None: break
     ok = w is not None and float(w.lower()) > 0.5 and float(w.upper()) < 1.5
     print(f"s0 = {s0.real:.10f} + {s0.imag:.10f} i | square half-side {h:g} | winding = {w} | "
-          f"{'CERTIFIED: exactly one zero, Re s > ' + format(s0.real-h, '.4f') if ok else 'NOT certified'}", flush=True)
+          f"{'CERTIFIED: exactly one zero, Re s > ' + floor_str(s0.real-h) if ok else 'NOT certified'}", flush=True)
     out.append({"center": [z["re"], z["im"]], "half_side": h, "segments_per_side": K,
                 "winding": str(w), "certified_exactly_one_zero": ok, "re_lower_bound": s0.real-h})
 json.dump({"method": "Arb argument principle on Z directly", "prec_bits": 200, "N": N,

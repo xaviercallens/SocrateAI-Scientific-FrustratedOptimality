@@ -7,6 +7,7 @@ et rend un code de sortie 0 seulement si tout passe. Rien ne suppose notre machi
 |---|---|---|---|
 | 0 | les fichiers sont ceux que nous avons publiés | `sha256sum -c --quiet SHA256SUMS` | quelques secondes |
 | 1 | les certificats numériques (Arb) se recalculent | `python3 -I repro/numeric.py` | 5 min |
+| 1′ | les contrôles eux-mêmes attrapent les falsifications de l'audit (LL-16) | `python3 -I repro/test_controls.py` | secondes |
 | 2 | les preuves Lean M1 à M4 et F1 compilent, axiomes, relecture par `leanchecker` | `repro/lean.sh` | 15 min, plus le téléchargement de Mathlib (environ 5 Go) |
 | 3 | les mêmes, plus les 51 zéros (M3′) | `repro/lean.sh m3p` | 3 h 30 |
 
@@ -123,9 +124,7 @@ Avant de pousser un changement, une fois tout ajouté à l'index :
 
 `SHA256SUMS` est calculé sur le contenu ajouté à l'index de git, pas sur les fichiers de travail. Quand il change sur `main`, GitHub
 refait les niveaux 0 et 1 sur une autre machine (`.github/workflows/reproduce.yml`). Quand `lean/` ou `repro/` change sur
-`main`, ou à la demande (*Run workflow*), GitHub refait le niveau 2 (`.github/workflows/lean.yml`) : elan et Lean sont
-téléchargés à une version fixe et vérifiés par leur empreinte sha256, puis `repro/lean.sh` tourne avec un seul fil
-(16 Go de mémoire sur ces machines). Le niveau 3 n'y est pas refait. Ce workflow n'a pas encore tourné sur GitHub :
-tant qu'aucune exécution verte n'y est liée, il ne compte pas comme reproduction. `lean/lake-manifest.json` doit être
+`main`, le niveau 2 n'est **pas** refait sur GitHub : le workflow `.github/workflows/lean.yml` décrit dans les versions
+précédentes de ce fichier n'a jamais existé (audit du 17 déc. 2026, LL-16 D4). Seul `reproduce.yml` existe. `lean/lake-manifest.json` doit être
 suivi par git pour que les dépendances y soient celles fixées ici. `repro/OLEAN_SHA256SUMS` est à
 refaire dès qu'un fichier Lean du tableau change, même un commentaire.
