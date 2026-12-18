@@ -208,7 +208,8 @@ bienvenues (issues).
 | `CLAUDE.md`, `GEMINI.md`, `.agent/rules/` | points d'entrée Claude Code, Gemini CLI, Antigravity |
 | `program.md` | boucle autoresearch, échelons, budget |
 | `RESEARCH_DIRECTIONS.md` | pistes et statut |
-| `program/FRONTIER_DIRECTIONS_2026-12.md` | 32 nouvelles pistes Tier C (Leech, optimalité frustrée, Möbius, ponts physique : cosmologie, quantique, liquides quantiques, biologie) |
+| `program/FRONTIER_DIRECTIONS_2026-12.md` | 38 pistes Tier C (32 initiales + 6 ajoutées le 18 déc. 2026 : Leech, optimalité frustrée, Möbius, formalisation/chtoucas/Epstein, ponts physique ; statut vague 1 et vague 2) |
+| `literature/WATCH_2026-12-18_ALPOGE_SCHOLZE_EPSTEIN.md` | veille du 18 déc. 2026 (Alpöge–Sutherland, Scholze, ULAM.AI, OpenAI ERH/`abc`/Schanuel, Colbrook et prépublications Epstein, correctif `D1`–`D4` en attente) |
 | `LL.md` | journal des erreurs et corrections |
 | `REPRODUCE.md`, `repro/`, `SHA256SUMS` | guide, scripts et empreintes pour tout revérifier |
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
