@@ -49,3 +49,4 @@ Full command lines, e1_results.json / e2_results.json / e3_results.json / e4_res
 | 2026-12-18 18:02:04 | F18c run at tag `prereg/F18-c` (`E6/CMD.txt`), dry run archived | rc 0, 1.6 s; controls C1-C6 pass; HF1, HF2 hold; U_arg = 1.133 |
 | 2026-12-18 | F18c verification (same family, first filter) → `VERIFY_c.md` accept_with_notes; notes added to RESULT | cross-family check owed |
 | 2026-12-18 20:04:48 | F18d run 1 at tag `prereg/F18-d` (`E7/CMD.txt`) | rc 2, 74 s, NO VERDICT: control C7 failed (control too weak, not in the dry run); addendum d.5 |
+| 2026-12-18 20:07:59 | F18d run 2 at tag `prereg/F18-d2` (`E7/CMD2.txt`) | rc 0, 3129 s; controls pass; HG1, HG2 falsified; U_support = 1.1325 (best phi always pi/2: grid on the wrong side) |

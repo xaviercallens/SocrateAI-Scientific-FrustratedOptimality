@@ -150,3 +150,23 @@ The three unsound mutants of round b are now caught by C5/C6. Notes:
   within 0.001 of it.
 - The usage line of `E6/f18_e6.py` still names `f18_e5.py` (cosmetic, file frozen).
 Still owed: a verification by another model family, or a Lean statement of b.1 and c.1.
+
+## Round F18d (2026-12-18, producer report, not independently verified): support-function criterion — hypotheses refuted
+Protocol: PREREG "Round F18d" (tag `prereg/F18-d`), addendum d.5 (tag `prereg/F18-d2`). Run 1 (`E7/e7_output.txt`):
+rc 2, NO VERDICT, control C7 failed (control too weak, and not run in the dry run). Run 2 (`E7/e7b_output.txt`,
+`E7/e7b_results.json`, 52 min, rc 0): every control passes, including C5 against the second-hand values.
+
+- **HG1 is falsified.** σ = 1.1323 is not certified: D = −0.00154570686920 ± 9e-16 for the best φ of the grid.
+- **HG2 is falsified.** U_support = 1.1325 (D = +5.96e-5), the same as the argument criterion: on every grid point
+  the best direction was φ = π/2 and D equals D(π/2).
+- **Why: a design error in the preregistration.** The grid φ = π/2 − j/100 tilts towards Re > 0, the side where the
+  extreme point of the set of values of Λ lies (its real part is +0.12 according to `VERIFY_c.md`). The useful side
+  is φ > π/2. The round therefore tested only directions that could not help, and its negative outcome says nothing
+  about the criterion itself.
+- **Exploration after the run (float, not a certificate, `E7/phi_side.py`, `E7/delta.py`).** With only p ≤ 2000 and
+  the 5-part (the leading term of the tail does not depend on φ), D(φ) − D(π/2) is maximal at φ ≈ π/2 + 0.035,
+  with a gain of 0.00201 at σ = 1.1321, 1.1322 and 1.1323. Added to the Arb values of D(π/2), this predicts that
+  σ = 1.1323 can be certified (−0.00155 + 0.00201 > 0) and σ = 1.1322 cannot (−0.00235 + 0.00201 < 0). This
+  prediction is tested in round F18e.
+- **Lessons (see LL-20).** The dry run must execute every control, including those outside the metric range. The
+  direction or sign of a search grid must be justified in the preregistration by a stated property of the object.

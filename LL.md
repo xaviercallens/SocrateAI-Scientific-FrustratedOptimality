@@ -197,3 +197,17 @@ sur un dépôt tiers (`HTTP 403`, deux fois) ; la voie autorisée est le fork de
 `xaviercallens/Absolute-shtukas-reverse-engineering#1`), sans contourner. Le commentaire destiné à l'amont reste à poster
 depuis une session locale. Détails et sorties : `literature/F0_8_JOSEBROX_PR60_VERIFICATION_2026-12-18.md`.
 Aucune promotion de tier ; la vérification n'est pas une relecture humaine et n'est pas passée par AgoraSwarmHermes.
+
+## LL-20 — A control left out of the dry run, and a search grid on the wrong side (F18d, 18 Dec 2026)
+**What happened.** Round F18d tested a support-function criterion. Run 1 stopped with "NO VERDICT": control C7
+(non-vacuity at σ = 1.10) had been left out of the dry run because it took one minute, and it was too weak to pass.
+This is LL-18 again, one day later, by the same producer. The new guard (`repro/prereg_guard.py`) did its job: exit
+code 2, no verdict printed. Run 2, after an addendum, refuted both hypotheses. The reason was not the mathematics but
+the grid of directions: it tilted to φ < π/2, the side where the extreme point of the set lies, and so could not
+help. A float exploration after the run found the gain on the other side.
+**Rules.**
+1. The dry run executes every control. A slow control is not a reason to skip it; it is a reason to start earlier.
+2. The direction, sign and range of every search grid are justified in the preregistration by a stated property of
+   the object (here: the sign of Re Λ at the extreme point, known from the previous verification).
+3. A negative result caused by a design error is reported as such, and the corrected round is a new preregistered
+   round with its own falsifiable prediction, not a re-run.

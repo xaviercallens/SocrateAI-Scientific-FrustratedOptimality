@@ -1,0 +1,2 @@
+elapsed 3128.79 s, cpu 3127.76 s, maxrss 30460 KB
+rc=0
