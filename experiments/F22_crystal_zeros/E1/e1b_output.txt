@@ -1,0 +1,8 @@
+C1 Madelung NaCl: {'value': '[1.747564594633182190636212 +/- 3.56e-26]', 'ok': True} [0s]
+C2 direct sums at s = 4: {'nacl': {'direct': -5.345565773304668, 'theta': '[-5.34556577330410 +/- 3.06e-15]', 'ok': True}, 'diam': {'direct': 13.690986636815941, 'theta': '[13.6909866476137 +/- 4.93e-14]', 'ok': True}} [9s]
+HC1: {'kind': 'nacl', 're': '1.75209738616538', 'im': '9.41645709877172', 'M': '[124.443 +/- 4.72e-4]', 'abs_f_c': '[3.10687e-14 +/- 4.12e-20]', 'abs_fprime': '[6.6307954 +/- 4.00e-8]', 'lhs': '[3.42175e-13 +/- 4.32e-21]', 'rhs': '[6.63080e-8 +/- 4.57e-14]', 'certified_one_zero_in_disc_1e-8': True} [9s]
+HC1: {'kind': 'diam', 're': '1.73678582972512', 'im': '16.3484202187122', 'M': '[175.635 +/- 4.48e-5]', 'abs_f_c': '[2.18006e-13 +/- 4.06e-19]', 'abs_fprime': '[9.0062956 +/- 6.27e-9]', 'lhs': '[6.57094e-13 +/- 3.91e-20]', 'rhs': '[9.00630e-8 +/- 4.40e-14]', 'certified_one_zero_in_disc_1e-8': True} [9s]
+HC1: {'kind': 'diam', 're': '1.77530332831049', 'im': '22.2175771310805', 'M': '[88.3288 +/- 3.03e-5]', 'abs_f_c': '[8.80844e-14 +/- 4.79e-20]', 'abs_fprime': '[9.3588645 +/- 2.45e-8]', 'lhs': '[3.08906e-13 +/- 2.88e-19]', 'rhs': '[9.35886e-8 +/- 4.53e-14]', 'certified_one_zero_in_disc_1e-8': True} [10s]
+C3 negative control (1.9 + 9.4 i, NaCl): {'certified': False, 'ok': True, 'detail': {'kind': 'nacl', 're': '1.9', 'im': '9.4', 'M': '[35.2979 +/- 3.59e-5]', 'abs_f_c': '[0.887535 +/- 1.39e-7]', 'abs_fprime': '[5.3564931 +/- 1.58e-8]', 'lhs': '[0.887535 +/- 1.39e-7]', 'rhs': '[5.35649e-8 +/- 3.09e-14]', 'certified_one_zero_in_disc_1e-8': False}}
+VERDICTS: {"HC1_three_zeros_certified": true, "controls_ok": true}
+total elapsed 9.8s

@@ -6,3 +6,4 @@ Input archive (read, not executed): `~/Downloads/LatticeSolver.zip` sha256 2d08e
 |---|---|---|
 | 2026-12-18 12:28 | API check of python-flint (no metric), `py_compile`; PREREG + script committed, tag `prereg/F22` | frozen |
 | 2026-12-18 12:28:26 | run 1 (`E1/CMD.txt`) | **crash** after C1 (producer's assertion), 4.5 s, no verdict → addendum §7, `E1/f22_e1b.py`, tag `prereg/F22-b` |
+| 2026-12-18 12:31:27 | run 2 at tag `prereg/F22-b` (same command with `f22_e1b.py`) | rc 0, 10.0 s; C1, C2, C3 pass; HC1 3/3 |
