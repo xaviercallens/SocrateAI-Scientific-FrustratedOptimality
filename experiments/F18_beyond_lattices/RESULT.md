@@ -113,3 +113,20 @@ Re s = 1.136: max |arg| = 2.557 < π, min |F| = 0.226, no sign of a zero. Notes:
 - The root of A(σ) = π is about 1.135676 (float).
 Still owed: a verification by another model family (the Antigravity quota was exhausted on 18 Dec 2026), or a Lean
 statement of b.1.
+
+## Round F18c (2026-12-18, producer report, not independently verified): joint bound for the 5-part
+Protocol: PREREG "Round F18c", tag `prereg/F18-c`; `E6/e6_output.txt`, `E6/e6_results.json` (1.6 s, single run, no
+addendum); dry run archived in `E6/dry_output.txt`. Controls pass, including the two new ones: C5, A′(3) against the
+direct sum (difference 4e-12); C6, sampled maximum 0.64534248594 against the bound 0.64534248595.
+
+- **HF1 holds.** A′(1.133) = 3.137529879785 ± 4e-13 < π (margin 0.0041).
+- **HF2 holds.** U_arg = 1.133; A′(1.132) = 3.14555 > π is certified, so this criterion stops at 1.132.
+- **Consequence (if the hand proofs b.1 and c.1 are accepted, Tier C).** The q = 5 function has no zero with
+  Re s ≥ 1.133. Chain of bounds so far: 1.1733 (verifier of F18, float) → 1.136 (F18b, Arb) → 1.133 (this round, Arb).
+- **Why this line of attack ends here.** A′(σ) is the exact supremum of the argument over the Bohr torus, so no
+  sharper argument bound exists; the remaining gap between 1.133 and the true supremum of Re ρ can only be closed by
+  using the modulus as well (producer's remark, Tier C, not part of the preregistered claim).
+
+**Verification request.** Check c.1 (image circle, arcsin(4r/(1 + 3r²)), monotonicity of A′), the two new controls,
+re-run `E6/f18_e6.py` at `prereg/F18-c`, recompute A′(1.132) and A′(1.133) independently, and test whether the
+controls now catch the three unsound mutants of `VERIFY_b.md`.
