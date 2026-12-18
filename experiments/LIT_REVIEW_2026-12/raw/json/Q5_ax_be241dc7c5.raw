@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/eFAtTLKfdUGt3zan7iUZCnzweF8</id>
+  <title>arXiv Query: search_query=abs:aperiodic AND abs:"ground state" AND abs:rigorous&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-18T05:30:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:aperiodic+AND+(abs:%22ground+state%22+AND+abs:rigorous)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2501.15723v3</id>
+    <title>Quasi-aperiodic grain boundary phases of Σ5 tilt grain boundaries in refractory metals</title>
+    <updated>2025-07-06T16:54:35Z</updated>
+    <link href="https://arxiv.org/abs/2501.15723v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.15723v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report new ground-state structures and phase transitions in $Σ$5[001] tilt grain boundaries (GBs) in body-centered cubic (BCC) refractory metals Nb, Ta, Mo, and W. $Σ$5 tilt GBs have been extensively investigated over the past several decades, with their ground-state structure -- composed of kite-shaped structural units -- previously thought to be well understood. By performing a rigorous GB structure search that optimizes the number of atoms in the boundary core, we predict new quasi-aperiodic "split kite" phases analogous to those previously found in GBs in face-centered cubic metals. Our results suggest that complex aperiodic phases of GBs appear to be a general phenomenon, as validated through density functional theory calculations. Moreover, the atoms in the split kite phase demonstrate distinct collective diffusion dynamics. Phase-contrast image simulations of split kites show better agreement with experimental observations, offering an alternative explanation for previous microscopy results and motivating future atomically resolved imaging of the GB structure.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-27T01:26:38Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Physical Review B, vol. 112, (6), 2025, pg. L060101</arxiv:journal_ref>
+    <author>
+      <name>Enze Chen</name>
+    </author>
+    <author>
+      <name>Timofey Frolov</name>
+    </author>
+    <arxiv:doi>10.1103/vsgc-gkdx</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/vsgc-gkdx" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06383v2</id>
+    <title>Exact residual entropy of the monotile artificial spin ice and the sign of Pauling's error</title>
+    <updated>2026-12-07T09:34:24Z</updated>
+    <link href="https://arxiv.org/abs/2612.06383v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06383v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An artificial spin ice whose nanomagnets lie along the edges of the hat tiling, the tiling of the plane by the aperiodic monotile, or einstein (from the German ein Stein, 'one stone'), of Smith, Myers, Kaplan and Goodman-Strauss, has a macroscopically degenerate ground state in which one magnetic excitation is caged on every reflected tile. We show that the two vertices able to carry this excitation act together as a single not-all-equal constraint on three groups of magnets, so that the ground states are those of a zero-temperature Ising antiferromagnet on a planar network of corner-sharing triangles, with one triangle per tile and one more per reflected tile. Counting corners gives the exact frequency of every element of this network and, with it, a closed Pauling estimate of the entropy per magnet, $\frac{1}{10}[\ln\frac{3}{2}+f\ln 6]=0.063360$, where $f=(3-\sqrt{5})/6$ is the frequency of reflected tiles. Writing every vertex rule as a decorated star turns the number of ground states into a Kac-Ward determinant, which we evaluate exactly for patches of up to 54289 tiles; an expansion over supertiles then gives the bulk entropy $0.06260(1)\,k_B$ per magnet. Pauling's estimate is therefore 1.2% too high, an error comparable in size to that for water ice but of the opposite sign. For the ice rule Pauling's count is a rigorous lower bound; we show that the same holds for not-all-equal networks in which every group of magnets has at most two legs and every loop of the high-temperature expansion is positive, and that the monotile network violates both conditions, every reflected tile lying on two negative shortest loops. The caged excitation occupies its doubly degenerate position with probability about 0.64 rather than 2/3, in two separate bands across the tiling, and the correlations between magnets decay exponentially, with a correlation length of 4.2 short edges.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T13:06:37Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Josep Batle</name>
+    </author>
+  </entry>
+</feed>

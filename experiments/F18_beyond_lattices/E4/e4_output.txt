@@ -1,0 +1,15 @@
+scan t = 250, zeros found 0, certified 0, 20s
+scan t = 500, zeros found 0, certified 0, 64s
+scan t = 750, zeros found 0, certified 0, 131s
+scan t = 1000, zeros found 0, certified 0, 192s
+scan t = 1250, zeros found 0, certified 0, 263s
+scan t = 1500, zeros found 0, certified 0, 349s
+scan t = 1750, zeros found 0, certified 0, 450s
+scan t = 2000, zeros found 0, certified 0, 551s
+scan t = 2250, zeros found 0, certified 0, 676s
+scan t = 2500, zeros found 0, certified 0, 806s
+scan t = 2750, zeros found 0, certified 0, 949s
+scan t = 3000, zeros found 0, certified 0, 1095s
+scan t = 3250, zeros found 0, certified 0, 1255s
+smallest |F| on each sigma line (53-bit, diagnostic): {1.01: [0.09747176022461776, 822.5], 1.05: [0.16277812087802507, 1379.6], 1.15: [0.273623672999753, 1379.6], 1.3: [0.4213759934227311, 1379.7]}
+M3 = 0 certified zeros with Re s > 1; scan reached t = 3439.4 (scan budget reached); 137580 evaluations; elapsed 1380s

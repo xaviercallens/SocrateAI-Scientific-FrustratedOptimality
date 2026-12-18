@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -53,7 +53,7 @@ ce demi-plan (fait élémentaire). Ce contraste reste modeste :
 
 - la revue F4 (zbMATH et suivi des citations, vérifiée par un second agent) a trouvé les deux sources ci-dessus, que la revue F1 (`literature/F1_revue.md`, arXiv seulement) avait manquées (voir `LL.md`, LL-13). Verdict de nouveauté recommandé : « partiellement connu » ; les corrections ont été décidées par le propriétaire du dépôt ;
 - le phénomène est attendu pour une série de Dirichlet qui n'est pas un produit eulérien ;
-- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (borne certifiée pour le plus à droite : Re ρ > 12,6864) (`certificate_1000.json`). Un argument classique de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (valeur certifiée par Arb, relecture en attente : `certify_dominance.py`) ; la méthode est connue (par exemple Banks 2026, prop. 4.1), seule la valeur certifiée pour Leech est à nous ;
+- la recherche (grille, sans garantie d'exhaustivité) a couvert 12,1 ≤ Re s ≤ 13,5 et 0 < Im s ≤ 1000 : 51 zéros certifiés, centres des carrés de Re s = 12,0027 à 12,6964 (bord gauche du carré Arb le plus à droite : 12,68635… ; jusqu'à la v3.8 nous imprimions « Re ρ > 12,6864 », borne inférieure arrondie vers le haut, donc fausse pour ce carré — trouvé par la seconde certification, `LL.md`, LL-16 ; pour ce même zéro, le disque Lean M3′ donne Re s > 12,6961) (`certificate_1000.json`). Un argument classique de dominance du premier terme donne Re ρ < 13,412 pour tout zéro (valeur certifiée par Arb, relecture en attente : `certify_dominance.py`) ; la méthode est connue (par exemple Banks 2026, prop. 4.1), seule la valeur certifiée pour Leech est à nous ;
 - l'encadrement certifié de sup Re ρ (voir l'article) applique la méthode de Bombieri–Ghosh (2011, th. 7) ; seul le calcul certifié est à nous.
 
 Reproduire ces certificats : `python3 -I repro/numeric.py` (voir `REPRODUCE.md`) ; détail des scripts dans
@@ -62,8 +62,8 @@ Reproduire ces certificats : `python3 -I repro/numeric.py` (voir `REPRODUCE.md`)
 ### Ce qui est formalisé en Lean 4
 
 État au 17 décembre 2026. Tout ce qui suit est vérifié par le noyau Lean et par un second agent indépendant, puis
-accepté en **tier A** par Xav (`LL.md`, LL-14). Les articles et la version Zenodo v3.8.0, publiés avant cette décision,
-disent encore « tier A proposé » et ne contiennent ni M3′ ni F1. Tous ces résultats concernent des mathématiques connues
+accepté en **tier A** par Xav (`LL.md`, LL-14). La version Zenodo v3.8.0, publiée avant cette décision, disait encore
+« tier A proposé » et ne contenait ni M3′ ni F1 ; les articles v3.9 (Zenodo v3.9.0) les contiennent. Tous ces résultats concernent des mathématiques connues
 (voir plus haut) ; ce qui est à nous, ce sont les preuves formelles et les certificats.
 
 La série est Z(s) = Σ a(n) n^{-s}, où `leechCoeff n` = a(n) est défini par une formule en sommes de diviseurs σ₁₁, σ₅.
@@ -186,6 +186,16 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
   Faulhuber et Petersen l'ont publié en prépublication
   ([arXiv:2611.06278](https://arxiv.org/abs/2611.06278)), à partir de la preuve d'OpenAI.
 - **U4** et la conjecture sur l'indice de frustration sont des conjectures.
+- **Scripts de contrôle** : la seconde certification a trouvé quatre défauts (LL-16). D1 (borne 12,6864 arrondie vers le
+  haut) est corrigé dans le texte (README, articles v3.9) ; les scripts `certify_1000.py`/`certify_Z.py` impriment encore
+  l'arrondi fautif. D2 et D3 (`repro/numeric.py`, `repro/lean.sh` et `check_axioms.py` laissent passer des falsifications
+  plantées) et D4 (workflow `lean.yml` documenté mais absent) restent à corriger : un PASS de ces scripts ne vaut que ce que
+  valent leurs contrôles.
+- **Travaux en cours, non vérifiés, sans tier** : F18 (`experiments/F18_beyond_lattices/`, produits d'Euler pour des
+  cristaux non réseaux en 1D et 2D) — exécution du producteur terminée (0 désaccord, prédictions H3 et H4(b) confirmées,
+  aucun zéro certifié trouvé dans le budget pour q = 5), en attente d'un vérificateur ; revue de littérature Q4–Q6
+  (`experiments/LIT_REVIEW_2026-12/PHYSICS.md` : diamant, sel gemme, matière molle, quasicristaux, robustesse de la phase
+  m.c.c.) ; brouillons de préenregistrement F19 et F20, non figés, rien d'exécuté.
 
 Les erreurs trouvées en route sont consignées dans `LL.md`. Corrections et objections
 bienvenues (issues).

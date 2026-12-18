@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/c0GPXfW3BAEf8uQVrhhTGLgVA6Y</id>
+  <title>arXiv Query: search_query=abs:"cluster crystal" AND abs:"soft matter"&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-17T22:50:08Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22cluster+crystal%22+AND+abs:%22soft+matter%22&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1008.2303v1</id>
+    <title>Dynamics in binary cluster crystals</title>
+    <updated>2010-08-13T12:19:42Z</updated>
+    <link href="https://arxiv.org/abs/1008.2303v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1008.2303v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a result of the application of coarse-graining procedures to describe complex fluids, the study of systems consisting of particles interacting through bounded, repulsive pair potentials has become of increasing interest in the last years. A well known example is the so-called Generalized Exponential Model (GEM-$m$), for which the interaction between particles is described by the potential $v(r)=ε\exp[-(r/σ)^m]$. Interactions with $m &gt; 2$ lead to the formation of a novel phase of soft matter consisting of cluster crystals. Recent studies on the phase behavior of binary mixtures of GEM-$m$ particles have provided evidence for the formation of novel kinds of alloys, depending on the cross interactions between the two species. This work aims to study the dynamic behavior of such binary mixtures by means of extensive molecular dynamics simulations, and in particular to investigate the effect of the addition of non-clustering particles on the dynamic scenario of one-component cluster crystals. Analogies and differences with the one-component case are revealed and discussed by analyzing self- and collective dynamic correlators.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-08-13T12:19:42Z</published>
+    <arxiv:comment>17 pages, 8 figures, submitted to JSTAT</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Manuel Camargo</name>
+    </author>
+    <author>
+      <name>Angel J. Moreno</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+    <arxiv:doi>10.1088/1742-5468/2010/10/P10015</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-5468/2010/10/P10015" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1402.0852v3</id>
+    <title>Monodisperse cluster crystals: classical and quantum dynamics</title>
+    <updated>2015-11-10T10:01:00Z</updated>
+    <link href="https://arxiv.org/abs/1402.0852v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1402.0852v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the phases and dynamics of a gas of monodisperse particles interacting via soft-core potentials in two spatial dimensions, which is of interest for soft-matter colloidal systems and quantum atomic gases. Using exact theoretical methods, we demonstrate that the equilibrium low-temperature classical phase simultaneously breaks continuous translational symmetry and dynamic space-time homogeneity, whose absence is usually associated with out-of-equilibrium glassy phenomena. This results in an exotic self-assembled cluster crystal with coexisting liquid-like long-time dynamical properties, which corresponds to a classical analog of supersolid behavior. We demonstrate that the effects of quantum fluctuations and bosonic statistics on cluster-glassy crystals are separate and competing: zero-point motion tends to destabilize crystalline order, which can be restored by bosonic statistics.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-02-04T20:23:25Z</published>
+    <arxiv:comment>8 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. E 92, 052307 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Rogelio Diaz-Mendez</name>
+    </author>
+    <author>
+      <name>Fabio Mezzacapo</name>
+    </author>
+    <author>
+      <name>Fabio Cinti</name>
+    </author>
+    <author>
+      <name>Wolfgang Lechner</name>
+    </author>
+    <author>
+      <name>Guido Pupillo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.07062v1</id>
+    <title>Structure and stimuli-responsiveness of all-DNA dendrimers: theory and experiment</title>
+    <updated>2018-06-19T06:31:57Z</updated>
+    <link href="https://arxiv.org/abs/1806.07062v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.07062v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a comprehensive theoretical and experimental study of the solution phase properties of DNA-based family of nanoparticles - dendrimer-like DNA molecules (DL-DNA). These charged DNA dendrimers are novel macromolecular aggregates, which hold high promise in targeted self-assembly of soft matter systems in the bulk and at interfaces. To describe the behavior of this family of dendrimers (with generations ranging from G1 to G7), we use a theoretical model in which base-pairs of a single DL-DNA molecule are modeled by charged monomers, whose interactions are chosen to mimic the equilibrium properties of DNA correctly. Experimental results on the sizes and conformations of DL-DNA are based on static and 1dynamic light scattering; at the same time, Molecular Dynamics simulations are employed to model the equilibrium properties of DL-DNA, which compare favorably with the findings from experiments while at the same time providing a host of additional information and insight into the molecular structure of the nanostructures. We also examine the salt-responsiveness of these macromolecules, finding that despite the strong screening of electrostatic interactions, brought about by the added salt, the macromolecules shrink only slightly, their size robustness stemming from the high bending rigidity of the DNA-segments. The study of these charged dendrimer systems is an important field of research in the area of soft matter due to their potential role for various interdisciplinary applications, ranging from molecular cages and carriers for drug delivery in a living organism to the development of dendrimer- and dendron-based ultra-thin films in the area of nanotechnology. These findings are essential to determine if DL-DNA is a viable candidate for the experimental realization of cluster crystals in the bulk, a novel form of solids with multiple site occupancy.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-06-19T06:31:57Z</published>
+    <arxiv:comment>38 pages, 17 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Clemens Jochum</name>
+    </author>
+    <author>
+      <name>Nataša Adžić</name>
+    </author>
+    <author>
+      <name>Emmanuel Stiakakis</name>
+    </author>
+    <author>
+      <name>Thomas L. Derrien</name>
+    </author>
+    <author>
+      <name>Dan Luo</name>
+    </author>
+    <author>
+      <name>Gerhard Kahl</name>
+    </author>
+    <author>
+      <name>Christos N. Likos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.04075v1</id>
+    <title>Study of flow of crystals and deformable particles in a channel and the effective segregation of soft and hard particles</title>
+    <updated>2026-03-04T13:48:33Z</updated>
+    <link href="https://arxiv.org/abs/2603.04075v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.04075v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Soft matters whose constituents are deformable are ubiquitous in nature especially in biological systems-including cells and their organelles-as well as in foams and emulsions. The capacity for deformation in these soft materials gives rise to a range of intriguing phenomena, such as glassy behavior without any size dispersity, cluster crystal formation, and re-entrant melting. Deformability also plays a crucial role in facilitating essential biological processes, such as the flow of blood through veins and arteries. In this work, we investigate assemblies of two-dimensional (2D) polymeric, non-overlapping rings, which mimic deformable particulates in 2D using extensive molecular dynamics simulations. The rings are confined in a rectangular channel with hard walls perpendicular to the flow direction, mimicking natural flow conditions. We analyze the flow properties of these deformable particle assemblies at two different stiffness values. To further asses the impact of deformability, we examine the same monodisperse system at higher densities for the stiffer rings, where deformation is necessary and a fluid layer emerges at the channel edges. Finally, we explore a mixture of rings with two distinct stiffnesses and observe effective segregation of soft and hard particles at small channel widths.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-04T13:48:33Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Padmanabha Bose</name>
+    </author>
+    <author>
+      <name>Smarajit Karmakar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.01469v1</id>
+    <title>Association and phase transitions in simple models for biological and soft matter condensates</title>
+    <updated>2026-01-04T10:26:26Z</updated>
+    <link href="https://arxiv.org/abs/2601.01469v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.01469v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate a set of design principles that link specific features of interparticle interactions to predictable structural and dynamic outcomes in two-dimensional self-assembly, a framework relevant to soft matter and biological condensates. Using extensive Molecular Dynamics simulations of single- and two-component systems, we systematically dissect how modifications to competing short-range attraction and long-range repulsion (SALR) potentials (both isotropic and anisotropic) serve as independent control parameters. In particular, we have focused on tuning the repulsive barrier height, decorating the attractive well with oscillatory components, and changing particle geometry. We demonstrate that these modifications dictate cluster size distributions, the degree of intra-cluster ordering, the geometry of the clusters, and the propensity for inter-cluster crystallization. A key finding is the decoupling of internal and global dynamics: oscillatory wells promote solid-like order within clusters while maintaining liquid-like cluster mobility. Furthermore, we show how asymmetric interactions in a binary SALR mixture can be designed to induce internal phase segregation within condensates. Complementing this, we observe that in anisotropic models in which the short rage component of the interaction stems from the presence of attractive patchy sites, stoichiometry and the geometric distribution of the patches are essential to control self-assembly and cluster morphology, whereas long-range repulsion can be used to tune cluster size and polydispersity. The extracted principles provide a causal road-map for engineering self-assembled materials and a set of basic physical concepts for interpreting the complex phase behavior of biomolecular condensates.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-04T10:26:26Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Cecilia Bores</name>
+    </author>
+    <author>
+      <name>Antonio Diaz-Pozuelo</name>
+    </author>
+    <author>
+      <name>Enrique Lomba</name>
+    </author>
+  </entry>
+</feed>

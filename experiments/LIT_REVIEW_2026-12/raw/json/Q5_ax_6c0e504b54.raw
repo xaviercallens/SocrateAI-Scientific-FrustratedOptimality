@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/731dTck7yQ44glv78QjDQ1chgmc</id>
+  <title>arXiv Query: search_query=abs:"Lifshitz-Petrich" AND abs:quasicrystal&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-18T05:30:51Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Lifshitz-Petrich%22+AND+abs:quasicrystal&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1505.07300v1</id>
+    <title>Stability of Two-Dimensional Soft Quasicrystals</title>
+    <updated>2015-05-26T09:22:03Z</updated>
+    <link href="https://arxiv.org/abs/1505.07300v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.07300v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The relative stability of two-dimensional soft quasicrystals is examined using a recently developed projection method which provides a unified numerical framework to compute the free energy of periodic crystal and quasicrystals. Accurate free energies of numerous ordered phases, including dodecagonal, decagonal and octagonal quasicrystals, are obtained for a simple model, i.e. the Lifshitz-Petrich free energy functional, of soft quasicrystals with two length-scales. The availability of the free energy allows us to construct phase diagrams of the system, demonstrating that, for the Lifshitz-Petrich model, the dodecagonal and decagonal quasicrystals can become stable phases, whereas the octagonal quasicrystal stays as a metastable phase.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-26T09:22:03Z</published>
+    <arxiv:comment>11 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. E 92, 042159 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Jiajun Tong</name>
+    </author>
+    <author>
+      <name>Pingwen Zhang</name>
+    </author>
+    <author>
+      <name>An-Chang Shi</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.92.042159</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.92.042159" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.15866v4</id>
+    <title>Transition pathways connecting crystals and quasicrystals</title>
+    <updated>2021-12-02T05:41:22Z</updated>
+    <link href="https://arxiv.org/abs/2007.15866v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.15866v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Due to structural incommensurability, the emergence of a quasicrystal from a crystalline phase represents a challenge to computational physics. Here the nucleation of quasicrystals is investigated by using an efficient computational method applied to a Landau free-energy functional. Specifically, transition pathways connecting different local minima of the Lifshitz-Petrich model are obtained by using the high-index saddle dynamics. Saddle points on these paths are identified as the critical nuclei of the 6-fold crystals and 12-fold quasicrystals. The results reveal that phase transitions between the crystalline and quasicrystalline phases could follow two possible pathways, corresponding to a one-stage phase transition and a two-stage phase transition involving a metastable lamellar quasicrystalline state, respectively.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-31T06:40:44Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Jianyuan Yin</name>
+    </author>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>An-Chang Shi</name>
+    </author>
+    <author>
+      <name>Pingwen Zhang</name>
+    </author>
+    <author>
+      <name>Lei Zhang</name>
+    </author>
+    <arxiv:doi>10.1073/pnas.2106230118</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1073/pnas.2106230118" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.12434v1</id>
+    <title>Self-induced Bose glass phase in quantum cluster quasicrystals</title>
+    <updated>2023-08-23T21:32:58Z</updated>
+    <link href="https://arxiv.org/abs/2308.12434v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.12434v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the emergence of Bose glass phases in self sustained bosonic quasicrystals induced by a pair interaction between particles of Lifshitz-Petrich type. By using a mean field variational method designed in momentum space as well as Gross-Pitaevskii simulations we determine the phase diagram of the model. The study of the local and global superfluid fraction allows the identification of supersolid, super quasicrystal, Bose glass and insulating phases. The Bose glass phase emerges as a quasicrystal phase in which the global superfluidity is essentially zero, while the local superfluidity remains finite in certain ring structures of the quasicrystalline pattern. Furthermore, we perform continuous space Path Integral Monte Carlo simulations for a case in which the interaction between particles stabilizes a quasicrystal phase. Our results show that as the strength of the interaction between particles is increased the system undergoes a sequence of states consistent with the super quasicrystal, Bose glass, and quasicrystal insulator thermodynamic phases.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-23T21:32:58Z</published>
+    <arxiv:comment>7 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Results in Physics, 65, 107991, ( 2024)</arxiv:journal_ref>
+    <author>
+      <name>Matheus Grossklags</name>
+    </author>
+    <author>
+      <name>Matteo Ciardi</name>
+    </author>
+    <author>
+      <name>Vinicius Zampronio</name>
+    </author>
+    <author>
+      <name>Fabio Cinti</name>
+    </author>
+    <author>
+      <name>Alejandro Mendoza-Coto</name>
+    </author>
+    <arxiv:doi>10.1016/j.rinp.2024.107991</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.rinp.2024.107991" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.05753v1</id>
+    <title>Nucleation and phase transition of decagonal quasicrystals</title>
+    <updated>2024-08-11T11:54:07Z</updated>
+    <link href="https://arxiv.org/abs/2408.05753v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.05753v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we study the nucleation of quasicrystals from liquid or periodic crystals by developing an efficient order-order phase transition algorithm, namely the nullspace-preserving saddle search method. Specifically, we focus on nucleation and phase transitions of the decagonal quasicrystal (DQC) based on the Lifshitz-Petrich model. We present the nucleation path of DQC from the liquid and demonstrate one- and two-stage transition paths between DQC and periodic crystals. We provide a perspective of the group-subgroup phase transition and nucleation rates to understand the nucleation and phase transition mechanisms involving DQC. These results reveal the one-step and stepwise modes of symmetry breaking or recovery in the phase transition from DQC, where the stepwise modes are more probable.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-11T11:54:07Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Tiejun Zhou</name>
+    </author>
+    <author>
+      <name>Lei Zhang</name>
+    </author>
+    <author>
+      <name>Pingwen Zhang</name>
+    </author>
+    <author>
+      <name>An-Chang Shi</name>
+    </author>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.12073v2</id>
+    <title>Quantum Cluster Quasicrystals</title>
+    <updated>2020-04-29T18:56:42Z</updated>
+    <link href="https://arxiv.org/abs/1905.12073v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.12073v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals remain among the most intriguing materials in physics and chemistry. Their structure results in many unusual properties including anomalously low friction as well as poor electrical and thermal conductivity but it also supports superconductivity, which shows that quantum effects in quasicrystals can be quite unique. Here we theoretically study superfluidity in a model quantum cluster quasicrystal. Using path-integral Monte Carlo simulations, we explore a 2D ensemble of bosons with the Lifshitz-Petrich-Gaussian pair potential, finding that moderate quantum fluctuations do not destroy the dodecagonal quasicrystalline order. This quasicrystal is characterized by a small yet finite superfluidity, demonstrating that particle clustering combined with the local cogwheel structure can underpin superfluidity even in the almost classical regime. This type of distributed superfluidity may also be expected in certain open crystalline lattices. Large quantum fluctuations are shown to induce transitions to cluster solids, supersolids and superfluids, which we characterize fully quantum-mechanically.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-28T20:28:49Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Phys. Rev. B 101, 134522 (2020)</arxiv:journal_ref>
+    <author>
+      <name>Guido Pupillo</name>
+    </author>
+    <author>
+      <name>Primoz Ziherl</name>
+    </author>
+    <author>
+      <name>Fabio Cinti</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.101.134522</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.101.134522" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1212.3326v2</id>
+    <title>Numerical Methods for Quasicrystals</title>
+    <updated>2013-10-04T13:00:57Z</updated>
+    <link href="https://arxiv.org/abs/1212.3326v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1212.3326v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals are one kind of space-filling structures. The traditional crystalline approximant method utilizes periodic structures to approximate quasicrystals. The errors of this approach come from two parts: the numerical discretization, and the approximate error of Simultaneous Diophantine Approximation which also determines the size of the domain necessary for accurate solution. As the approximate error decreases, the computational complexity grows rapidly, and moreover, the approximate error always exits unless the computational region is the full space. In this work we focus on the development of numerical method to compute quasicrystals with high accuracy. With the help of higher-dimensional reciprocal space, a new projection method is developed to compute quasicrystals. The approach enables us to calculate quasicrystals rather than crystalline approximants. Compared with the crystalline approximant method, the projection method overcomes the restrictions of the Simultaneous Diophantine Approximation, and can also use periodic boundary conditions conveniently. Meanwhile, the proposed method efficiently reduces the computational complexity through implementing in a unit cell and using pseudospectral method. For illustrative purpose we work with the Lifshitz-Petrich model, though our present algorithm will apply to more general systems including quasicrystals. We find that the projection method can maintain the rotational symmetry accurately. More significantly, the algorithm can calculate the free energy density to high precision.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-12-14T02:55:13Z</published>
+    <arxiv:comment>27 pages, 8 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Pingwen Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.07108v2</id>
+    <title>An efficient saddle search method for ordered phase transitions involving translational invariance</title>
+    <updated>2024-04-18T12:29:29Z</updated>
+    <link href="https://arxiv.org/abs/2310.07108v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.07108v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we propose an efficient nullspace-preserving saddle search (NPSS) method for a class of phase transitions involving translational invariance, where the critical states are often degenerate. The NPSS method includes two stages, escaping from the basin and searching for the index-1 generalized saddle point. The NPSS method climbs upward from the generalized local minimum in segments to overcome the challenges of degeneracy. In each segment, an effective ascent direction is ensured by keeping this direction orthogonal to the nullspace of the initial state in this segment. This method can escape the basin quickly and converge to the transition states. We apply the NPSS method to the phase transitions between crystals, and between crystal and quasicrystal, based on the Landau-Brazovskii and Lifshitz-Petrich free energy functionals. Numerical results show a good performance of the NPSS method.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-11T01:10:04Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Gang Cui</name>
+    </author>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Tiejun Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.11293v1</id>
+    <title>Derivative-informed Graph Convolutional Autoencoder with Phase Classification for the Lifshitz-Petrich Model</title>
+    <updated>2025-09-14T14:32:42Z</updated>
+    <link href="https://arxiv.org/abs/2509.11293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.11293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Lifshitz-Petrich (LP) model is a classical model for describing complex spatial patterns such as quasicrystals and multiphase structures. Solving and classifying the solutions of the LP model is challenging due to the presence of high-order gradient terms and the long-range orientational order characteristic of the quasicrystals. To address these challenges, we propose a Derivative-informed Graph Convolutional Autoencoder (DiGCA) to classify the multi-component multi-state solutions of the LP model. The classifier consists of two stages. In the offline stage, the DiGCA phase classifier innovatively incorporates both solutions and their derivatives for training a graph convolutional autoencoder which effectively captures intricate spatial dependencies while significantly reducing the dimensionality of the solution space. In the online phase, the framework employs a neural network classifier to efficiently categorize encoded solutions into distinct phase diagrams. The numerical results demonstrate that the DiGCA phase classifier accurately solves the LP model, classifies its solutions, and rapidly generates detailed phase diagrams in a robust manner, offering significant improvements in both efficiency and accuracy over traditional methods.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-14T14:32:42Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Yanlai Chen</name>
+    </author>
+    <author>
+      <name>Yajie Ji</name>
+    </author>
+    <author>
+      <name>Zhenli Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.00305v1</id>
+    <title>An efficient method for computing stationary states of phase field crystal models</title>
+    <updated>2019-09-01T02:30:51Z</updated>
+    <link href="https://arxiv.org/abs/1909.00305v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.00305v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computing stationary states is an important topic for phase field crystal (PFC) models. Great efforts have been made for energy dissipation of the numerical schemes when using gradient flows. However, it is always time-consuming due to the requirement of small effective time steps. In this paper, we propose an adaptive accelerated proximal gradient method for finding the stationary states of PFC models. The energy dissipation is guaranteed and the convergence property is established for the discretized energy functional. Moreover, the connections between generalized proximal operator with classical (semi-)implicit and explicit schemes for gradient flow are given. Extensive numerical experiments, including two three dimensional periodic crystals in Landau-Brazovskii (LB) model and a two dimensional quasicrystal in Lifshitz-Petrich (LP) model, demonstrate that our approach has adaptive time steps which lead to significant acceleration over semi-implicit methods for computing complex structures. Furthermore, our result reveals a deep physical mechanism of the simple LB model via which the sigma phase is first discovered.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-01T02:30:51Z</published>
+    <arxiv:comment>18 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Wei Si</name>
+    </author>
+    <author>
+      <name>Chenglong Bao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.00931v1</id>
+    <title>Nucleation and phase transition of spherical crystals and quasicrystals</title>
+    <updated>2026-10-01T02:05:43Z</updated>
+    <link href="https://arxiv.org/abs/2610.00931v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.00931v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigated the nucleation, growth, and solid-to-solid phase transition processes of spherical six-fold symmetric crystals (C6) and ten-fold symmetric quasicrystals (DQC) using the Lifshitz-Petrich model. By combining the spherical-harmonic pseudospectral method with a nullspace-preserving saddle-point search technique, we resolved the critical nucleus structures and phase transition pathways. Although both transitions from the homogeneous state to the ordered state involve the formation of localized critical nuclei, their subsequent growth processes exhibit distinct modes of accommodating geometric mismatch: C6 forms branched domain structures and persistent line defects associated with orientation and phase mismatches, whereas DQC relaxes collision-induced defects through local coordination rearrangements. The resolved DQC-to-C6 pathway proceeds through a series of metastable intermediates that progressively connect these distinct modes of mismatch accommodation. Its multi-step character reflects the coupled adjustment of local coordination and compatibility between the emerging C6 domains. These results reveal the intrinsic link between the multi-step nature of the phase transition and the distinct structural requirements for accommodating geometric mismatch.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T02:05:43Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Tiejun Zhou</name>
+    </author>
+    <author>
+      <name>Aibei Xie</name>
+    </author>
+    <author>
+      <name>Gang Cui</name>
+    </author>
+    <author>
+      <name>Xianbo Huang</name>
+    </author>
+    <author>
+      <name>Li Peng</name>
+    </author>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2002.09898v3</id>
+    <title>Efficient numerical methods for computing the stationary states of phase field crystal models</title>
+    <updated>2020-11-10T15:32:10Z</updated>
+    <link href="https://arxiv.org/abs/2002.09898v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2002.09898v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Finding the stationary states of a free energy functional is an important problem in phase field crystal (PFC) models. Many efforts have been devoted for designing numerical schemes with energy dissipation and mass conservation properties. However, most existing approaches are time-consuming due to the requirement of small effective step sizes. In this paper, we discretize the energy functional and propose efficient numerical algorithms for solving the constrained non-convex minimization problem. A class of gradient based approaches, which is the so-called adaptive accelerated Bregman proximal gradient (AA-BPG) methods, is proposed and the convergence property is established without the global Lipschitz constant requirements. A practical Newton method is also designed to further accelerate the local convergence with convergence guarantee. One key feature of our algorithms is that the energy dissipation and mass conservation properties hold during the iteration process. Moreover, we develop a hybrid acceleration framework to accelerate the AA-BPG methods and most of existing approaches through coupling with the practical Newton method. Extensive numerical experiments, including two three dimensional periodic crystals in Landau-Brazovskii (LB) model and a two dimensional quasicrystal in Lifshitz-Petrich (LP) model, demonstrate that our approaches have adaptive step sizes which lead to a significant acceleration over many existing methods when computing complex structures.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-02-23T13:25:44Z</published>
+    <arxiv:comment>28 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Wei Si</name>
+    </author>
+    <author>
+      <name>Chen Chang</name>
+    </author>
+    <author>
+      <name>Chenglong Bao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.15195v1</id>
+    <title>MCMS-RBM: Multi-Component Multi-State Reduced Basis Method toward Efficient Transition Pathway Identification for Crystals and Quasicrystals</title>
+    <updated>2023-08-29T10:22:46Z</updated>
+    <link href="https://arxiv.org/abs/2308.15195v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.15195v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Due to quasicrystals having long-range orientational order but without translational symmetry, traditional numerical methods usually suffer when applied as is. In the past decade, the projection method has emerged as a prominent solver for quasiperiodic problems. Transforming them into a higher dimensional but periodic ones, the projection method facilitates the application of the fast Fourier transform. However, the computational complexity inevitably becomes high which significantly impedes e.g. the generation of the phase diagram since a high-fidelity simulation of a problem whose dimension is doubled must be performed for numerous times.
+  To address the computational challenge of quasiperiodic problems based on the projection method, this paper proposes a multi-component multi-state reduced basis method (MCMS-RBM). Featuring multiple components with each providing reduction functionality for one branch of the problem induced by one part of the parameter domain, the MCMS-RBM does not resort to the parameter domain configurations (e.g. phase diagrams) a priori. It enriches each component in a greedy fashion via a phase-transition guided exploration of the multiple states inherent to the problem. Adopting the empirical interpolation method, the resulting online-efficient method vastly accelerates the generation of a delicate phase diagram to a matter of minutes for a parametrized two-turn-four dimensional Lifshitz-Petrich model with two length scales. Moreover, it furnishes surrogate and equally accurate field variables anywhere in the parameter domain.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-29T10:22:46Z</published>
+    <arxiv:comment>18 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Yajie Ji</name>
+    </author>
+    <author>
+      <name>Lijie Ji</name>
+    </author>
+    <author>
+      <name>Yanlai Chen</name>
+    </author>
+    <author>
+      <name>Zhenli Xu</name>
+    </author>
+  </entry>
+</feed>

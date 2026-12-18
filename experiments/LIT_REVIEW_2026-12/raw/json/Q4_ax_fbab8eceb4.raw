@@ -1,0 +1,398 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/PdNhXH1Ye1td2aMWl/yRxJZ3IdU</id>
+  <title>arXiv Query: search_query=abs:diamond AND abs:lattice AND abs:ground AND abs:energy&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-17T22:50:01Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:diamond+AND+(abs:lattice+AND+(abs:ground+AND+abs:energy))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>34</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1204.3438v1</id>
+    <title>HP-sequence design for lattice proteins - an exact enumeration study on diamond as well as square lattice</title>
+    <updated>2012-04-16T11:03:28Z</updated>
+    <link href="https://arxiv.org/abs/1204.3438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1204.3438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present an exact enumeration algorithm for identifying the {\it native} configuration - a maximally compact self avoiding walk configuration that is also the minimum energy configuration for a given set of contact-energy schemes; the process is implicitly sequence-dependent. In particular, we show that the 25-step native configuration on a diamond lattice consists of two sheet-like structures and is the same for all the contact-energy schemes, ${(-1,0,0);(-7,-3,0); (-7,-3,-1); (-7,-3,1)}$; on a square lattice also, the 24-step native configuration is independent of the energy schemes considered. However, the designing sequence for the diamond lattice walk depends on the energy schemes used whereas that for the square lattice walk does not. We have calculated the temperature-dependent specific heat for these designed sequences and the four energy schemes using the exact density of states. These data show that the energy scheme $(-7,-3,-1)$ is preferable to the other three for both diamond and square lattice because the associated sequences give rise to a sharp low-temperature peak. We have also presented data for shorter (23-, 21- and 17-step) walks on a diamond lattice to show that this algorithm helps identify a unique minimum energy configuration by suitably taking care of the ground-state degeneracy. Interestingly, all these shorter target configurations also show sheet-like secondary structures.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-04-16T11:03:28Z</published>
+    <arxiv:comment>19 pages, 7 figures (eps), 11 tables (latex files)</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>S. L. Narasimhan</name>
+    </author>
+    <author>
+      <name>A. K. Rajarajan</name>
+    </author>
+    <author>
+      <name>L. Vardharaj</name>
+    </author>
+    <arxiv:doi>10.1063/1.4752479</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4752479" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1608.02735v1</id>
+    <title>Ground States of Spin-1/2 Heisenberg Antiferromagnets with Frustration on a Diamond-Like Decorated Square Lattice</title>
+    <updated>2016-08-09T09:15:48Z</updated>
+    <link href="https://arxiv.org/abs/1608.02735v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1608.02735v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the ground-state phase diagram of a Heisenberg model with spin $S=\frac{1}{2}$ on a diamond-like decorated square lattice. A diamond unit has two types of antiferromagnetic exchange interactions, and the ratio $λ$ between the length of the diagonal bond and that of the other four edges determines the strength of frustration. It has been pointed out [J. Phys. Soc. Jpn {\bf85}, 033705 (2016)] that the so-called tetramer-dimer states, which are expected to be stabilized in an intermediate region of $λ_{\rm c}&lt;λ&lt;2$, are identical to the square-lattice dimer covering states, which ignited renewed interest in high-dimensional diamond-like decorated lattices. In order to determine the phase boundary $λ_{\rm c}$, we employ the modified spin wave method to estimate the energy of the ferrimagnetic state and obtain $λ_{\rm c}=0.974$. Our obtained magnetizations for spin-$\frac{1}{2}$ sites and for spin-1 sites are $m=0.398$ and $\tilde{m}=0.949$, and spin reductions are 20 \% and 5\%, respectively. This indicates that spin fluctuation is much smaller than that of the $S=\frac{1}{2}$ square-lattice antiferromagnet: thus, we can consider that our obtained ground-state energy is highly accurate. Further, our numerical diagonalization study suggests that other cluster states do not appear in the ground-state phase diagram.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-08-09T09:15:48Z</published>
+    <arxiv:comment>22 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Yuhei Hirose</name>
+    </author>
+    <author>
+      <name>Akihide Oguchi</name>
+    </author>
+    <author>
+      <name>Yoshiyuki Fukumoto</name>
+    </author>
+    <arxiv:doi>10.7566/JPSJ.86.014002</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7566/JPSJ.86.014002" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.04064v1</id>
+    <title>Magnetic properties of nitrogen doped diamond: A first principles study</title>
+    <updated>2025-05-07T02:06:04Z</updated>
+    <link href="https://arxiv.org/abs/2505.04064v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.04064v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The magnetic and electrical properties of nitrogen doped diamond system have been studied within the framework of a density functional theoretical approach. Spin-polarised calculations reveal that only the nitrogen doped system with adjacent carbon vacancies (NV-centre) leads to stable magnetism in N-doped diamond. The magnitude of the induced magnetic moment increases linearly with increasing number of NV centres in the system. This result explains earlier experimental reports suggesting unconventional magnetism in N-doped pristine diamond. The 2p-orbital electrons of the three carbon atoms adjacent to the vacancy contribute to the magnetic moment in the system. Notably, lone N at the lattice site in diamond system fails to induce any significant moment, whearas the C-vacancy and N-interstitial positions induce magnetic moment in the diamond system. Moreover, the NV-center system has p-type semiconducting characteristics, making it a potential candidate for spintronics applications. To quantify the feasibility of different systems, the magnetic moment, ground state free energy, Fermi energy and defect formation energy were calculated for each structure.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-07T02:06:04Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Homnath Luitel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1510.06016v1</id>
+    <title>Luminescent Ge-related centre in high-pressure synthesized diamond</title>
+    <updated>2015-10-20T19:34:05Z</updated>
+    <link href="https://arxiv.org/abs/1510.06016v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1510.06016v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the high-pressure synthesis of novel nano- and microcrystalline high-quality diamonds with luminescent Ge-related centers. Observation of the four-line fine structure in luminescence at 2 eV (602 nm) at temperatures below 80 K manifests a high quality of diamonds. We demonstrate germanium and carbon isotope shifts in the fine structure of luminescence at 602 nm and its vibrational sideband which allows us to unambiguously associate the center with the germanium impurity entering into the diamond lattice. We show that there are two ground-state energy levels with the separation of 0.7 meV and two excited-state levels separated by 4.6 meV in the electronic structure of the center and suggest a split-vacancy structure of this center.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-10-20T19:34:05Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>E. A. Ekimov</name>
+    </author>
+    <author>
+      <name>S. G. Lyapin</name>
+    </author>
+    <author>
+      <name>K. N. Boldyrev</name>
+    </author>
+    <author>
+      <name>M. V. Kondrin</name>
+    </author>
+    <author>
+      <name>R. Khmelnitskiy</name>
+    </author>
+    <author>
+      <name>V. A. Gavva</name>
+    </author>
+    <author>
+      <name>T. V. Kotereva</name>
+    </author>
+    <author>
+      <name>M. N. Popova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1104.1614v3</id>
+    <title>Orbital ice: an exact Coulomb phase on the diamond lattice</title>
+    <updated>2011-11-26T08:30:54Z</updated>
+    <link href="https://arxiv.org/abs/1104.1614v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1104.1614v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We demonstrate the existence of orbital Coulomb phase as the exact ground state of p-orbital exchange Hamiltonian on the diamond lattice. The Coulomb phase is an emergent state characterized by algebraic dipolar correlations and a gauge structure resulting from local constraints (ice rules) of the underlying lattice models. For most ice models on the pyrochlore lattice, these local constraints are a direct consequence of minimizing the energy of each individual tetrahedron. On the contrary, the orbital ice rules are emergent phenomena resulting from the quantum orbital dynamics. We show that the orbital ice model exhibits an emergent geometrical frustration by mapping the degenerate quantum orbital ground states to the spin-ice states obeying the 2-in-2-out constraints on the pyrochlore lattice. We also discuss possible realization of the orbital ice model in optical lattices with p-band fermionic cold atoms.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-04-08T17:29:30Z</published>
+    <arxiv:comment>6 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Phys. Rev. E 84, 061127 (2011)</arxiv:journal_ref>
+    <author>
+      <name>Gia-Wei Chern</name>
+    </author>
+    <author>
+      <name>Congjun Wu</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.84.061127</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.84.061127" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1511.01548v1</id>
+    <title>Enhanced strain coupling of nitrogen vacancy spins to nanoscale diamond cantilevers</title>
+    <updated>2015-11-04T23:14:49Z</updated>
+    <link href="https://arxiv.org/abs/1511.01548v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1511.01548v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nitrogen vacancy (NV) centers can couple to confined phonons in diamond mechanical resonators via the effect of lattice strain on their energy levels. Access to the strong spin-phonon coupling regime with this system requires resonators with nanoscale dimensions in order to overcome the weak strain response of the NV ground state spin sublevels. In this work, we study NVs in diamond cantilevers with lateral dimensions of a few hundred nm. Coupling of the NV ground state spin to the mechanical mode is detected in electron spin resonance (ESR), and its temporal dynamics are measured via spin echo. Our small mechanical mode volume leads to a 10-100X enhancement in spin-phonon coupling strength over previous NV-strain coupling demonstrations. This is an important step towards strong spin-phonon coupling, which can enable phonon-mediated quantum information processing and quantum metrology.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-11-04T23:14:49Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Applied 5, 034010 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Srujan Meesala</name>
+    </author>
+    <author>
+      <name>Young-Ik Sohn</name>
+    </author>
+    <author>
+      <name>Haig A. Atikian</name>
+    </author>
+    <author>
+      <name>Samuel Kim</name>
+    </author>
+    <author>
+      <name>Michael J. Burek</name>
+    </author>
+    <author>
+      <name>Jennifer T. Choy</name>
+    </author>
+    <author>
+      <name>Marko Lončar</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevApplied.5.034010</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevApplied.5.034010" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1602.00439v1</id>
+    <title>Hubbard models with nearly flat bands: Ground-state ferromagnetism driven by kinetic energy</title>
+    <updated>2016-02-01T09:26:20Z</updated>
+    <link href="https://arxiv.org/abs/1602.00439v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1602.00439v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the standard repulsive Hubbard model with a flat lowest-energy band for two one-dimensional lattices (diamond chain and ladder) as well as for a two-dimensional lattice (bilayer) at half filling of the flat band. The considered models do not fall in the class of Mielke-Tasaki flat-band ferromagnets, since they do not obey the connectivity conditions. However, the ground-state ferromagnetism can emerge, if the flat band becomes dispersive. To study this kinetic-energy-driven ferromagnetism we use perturbation theory and exact diagonalization of finite lattices. We find as a typical scenario that small and moderate dispersion may lead to a ferromagnetic ground state for sufficiently large on-site Hubbard repulsion $U&gt;U_c$, where $U_c$ increases monotonically with the acquired bandwidth. However, we also observe for some specific parameter cases, that (i) ferromagnetism appears at already very small $U_c$, (ii) ferromagnetism does not show up at all, (iii) the critical on-site repulsion $U_c$ is a nonmonotonic function of the bandwidth, or that (iv) a critical bandwidth is needed to open the window for ground-state ferromagnetism.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-02-01T09:26:20Z</published>
+    <arxiv:comment>22 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Phys. Rev. B 93, 144418 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Johannes Richter</name>
+    </author>
+    <author>
+      <name>Oleg Derzhko</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.93.144418</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.93.144418" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2002.06942v1</id>
+    <title>Pseudo-critical behavior of spin-1/2 Ising diamond and tetrahedral chains</title>
+    <updated>2020-02-17T13:13:05Z</updated>
+    <link href="https://arxiv.org/abs/2002.06942v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2002.06942v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A few paradigmatic one-dimensional lattice-statistical spin models have recently attracted a vigorous scientific interest owing to their peculiar thermodynamic behavior, which is highly reminiscent of a temperature-driven phase transition. The pseudotransitions of one-dimensional lattice-statistical spin models differ from actual phase transitions in several important aspects: the first-order derivatives of the Gibbs free energy such as entropy or magnetization exhibit near a pseudo-transition an abrupt continuous change instead of a true discontinuity, whereas the second-order derivatives of the Gibbs free energy such as specific heat or susceptibility display near a pseudo-transition a vigorous finite peak instead of an actual power-law divergence. In the present chapter we will comprehensively examine a pseudo-critical behavior of the spin-1/2 Ising diamond and tetrahedral chains by a detailed examination of basic magnetothermodynamic quantities such as the entropy, specific heat and susceptibility. It will be demonstrated that density plots of these magnetothermodynamic quantities provide a useful tool for establishing a finite-temperature diagram, which clearly delimits boundaries between individual quasi-phases in spite of a lack of true spontaneous long-range order at any nonzero temperature. It is suggested that a substantial difference between the degeneracies of two ground states of the spin-1/2 Ising diamond and tetrahedral chains is an essential prerequisite for observation of a relevant pseudo-critical behavior in a close vicinity of their ground-state phase boundary.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-02-17T13:13:05Z</published>
+    <arxiv:comment>18 pages, 11 figures, book chapter to "An Introduction to the Ising model" to be published by Nova Science Publisher</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>An Introduction to the Ising model, Nova Science Publisher, Chapter 4, 2020, ISBN: 978-1-53618-145-6</arxiv:journal_ref>
+    <author>
+      <name>Jozef Strecka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1701.04832v1</id>
+    <title>Gaussian-based coupled-cluster theory for the ground state and band structure of solids</title>
+    <updated>2017-01-17T19:00:37Z</updated>
+    <link href="https://arxiv.org/abs/1701.04832v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1701.04832v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the results of Gaussian-based ground-state and excited-state equation-of-motion coupled-cluster theory with single and double excitations for three-dimensional solids. We focus on diamond and silicon, which are paradigmatic covalent semiconductors. In addition to ground-state properties (the lattice constant, bulk modulus, and cohesive energy), we compute the quasiparticle band structure and band gap. We sample the Brillouin zone with up to 64 k-points using norm-conserving pseudopotentials and polarized double- and triple-zeta basis sets, leading to canonical coupled-cluster calculations with as many as 256 electrons in 2,176 orbitals.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-01-17T19:00:37Z</published>
+    <arxiv:comment>10 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>James McClain</name>
+    </author>
+    <author>
+      <name>Qiming Sun</name>
+    </author>
+    <author>
+      <name>Garnet Kin-Lic Chan</name>
+    </author>
+    <author>
+      <name>Timothy C. Berkelbach</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1201.3532v1</id>
+    <title>Continuous and Discontinuous Quantum Phase Transitions in a Model Two-Dimensional Magnet</title>
+    <updated>2012-01-17T15:35:22Z</updated>
+    <link href="https://arxiv.org/abs/1201.3532v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1201.3532v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Shastry-Sutherland model, which consists of a set of spin 1/2 dimers on a 2-dimensional square lattice, is simple and soluble, but captures a central theme of condensed matter physics by sitting precariously on the quantum edge between isolated, gapped excitations and collective, ordered ground states. We compress the model Shastry-Sutherland material, SrCu2(BO3)2, in a diamond anvil cell at cryogenic temperatures to continuously tune the coupling energies and induce changes in state. High-resolution x-ray measurements exploit what emerges as a remarkably strong spin-lattice coupling to both monitor the magnetic behavior and the absence or presence of structural discontinuities. In the low-pressure spin-singlet regime, the onset of magnetism results in an expansion of the lattice with decreasing temperature, which permits a determination of the pressure dependent energy gap and the almost isotropic spin-lattice coupling energies. The singlet-triplet gap energy is suppressed continuously with increasing pressure, vanishing completely by 2 GPa. This continuous quantum phase transition is followed by a structural distortion at higher pressure.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-01-17T15:35:22Z</published>
+    <arxiv:comment>16 pages, 4 figures. Accepted for publication in PNAS</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>PNAS v109 p2286-2289 (2012)</arxiv:journal_ref>
+    <author>
+      <name>S. Haravifard</name>
+    </author>
+    <author>
+      <name>A. Banerjee</name>
+    </author>
+    <author>
+      <name>J. C. Lang</name>
+    </author>
+    <author>
+      <name>G. Srajer</name>
+    </author>
+    <author>
+      <name>D. M. Silevitch</name>
+    </author>
+    <author>
+      <name>B. D. Gaulin</name>
+    </author>
+    <author>
+      <name>H. A. Dabkowska</name>
+    </author>
+    <author>
+      <name>T. F. Rosenbaum</name>
+    </author>
+    <arxiv:doi>10.1073/pnas.1114464109</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1073/pnas.1114464109" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.23741v1</id>
+    <title>Structural and thermodynamic stability of hexagonal-diamond $\text{Si}_{1 - x - y}\,\text{Ge}_{x}\,\text{B}_{y}$ alloys</title>
+    <updated>2025-07-31T17:26:50Z</updated>
+    <link href="https://arxiv.org/abs/2507.23741v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.23741v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pushing dopant concentrations beyond the solubility limit in semiconductors -- a process known as hyperdoping -- has been demonstrated as an effective strategy for inducing superconductivity in cubic-diamond Si and SiGe materials. Additionally, previous studies have reported that several polytypes of Si may exhibit a type-I superconducting state under high pressure. In this work, we employ ground-state Density Functional Theory simulations to investigate the effects of both low and high B doping concentrations on the structural and thermodynamic properties of hexagonal-diamond SiGe alloys, with a systematic comparison to their cubic-diamond counterparts. Our results highlight three key findings: (i) structural analysis confirms that the lattice parameters of SiGeB alloys adhere to a ternary Vegard's law, consistent with observations in cubic-diamond SiGe alloys. However, at high doping concentrations, B incorporation can locally disrupt the hexagonal symmetry, particularly in the presence of B clustering; (ii) dopant formation energy calculations reveal that B is thermodynamically more stable in the hexagonal phase than in the cubic phase across all Ge concentrations, regardless of the doping level; (iii) mixing enthalpy calculations demonstrate that hyperdoped hexagonal-diamond SiGe alloys are thermodynamically stable across the full range of Ge compositions and that their tendency for hyperdoping is more favorable than that of cubic-diamond SiGe alloys. Taken together, these findings indicate that hyperdoping is experimentally viable in hexagonal-diamond SiGe alloys and, in light of previous evidence, position these materials as a promising platform for the exploration of superconductivity in group IV semiconductors.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-31T17:26:50Z</published>
+    <arxiv:comment>21 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Marc Túnica</name>
+    </author>
+    <author>
+      <name>Francesca Chiodi</name>
+    </author>
+    <author>
+      <name>Michele Amato</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1109.5960v1</id>
+    <title>Resolving magnetic frustration in a pyrochlore lattice</title>
+    <updated>2011-09-27T16:28:23Z</updated>
+    <link href="https://arxiv.org/abs/1109.5960v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1109.5960v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>CeFe$_2$ is a geometrically frustrated ferromagnet that lies close to an instability at which a subtle change in the lattice symmetry couples to a transition to antiferromagnetism. We use x-ray diffraction, diamond-anvil-cell techniques, and numerical simulation to identify the ground states and to quantitatively illustrate effects of competing magnetic energy scales and geometrical frustration on the magnetic phase diagram. Comparison of phase transitions under both chemical substitution and applied pressure suggests a general solution to the physics of pyrochlore rare earth inter-metallic magnets.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-09-27T16:28:23Z</published>
+    <arxiv:comment>5 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Physical Review B, Vol. 86, 014422 (2012)</arxiv:journal_ref>
+    <author>
+      <name>Jiyang Wang</name>
+    </author>
+    <author>
+      <name>Yejun Feng</name>
+    </author>
+    <author>
+      <name>R. Jaramillo</name>
+    </author>
+    <author>
+      <name>Jasper van Wezel</name>
+    </author>
+    <author>
+      <name>P. C. Canfield</name>
+    </author>
+    <author>
+      <name>T. F. Rosenbaum</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.86.014422</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.86.014422" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1903.00331v2</id>
+    <title>Finite crystallization and Wulff shape emergence for ionic compounds in the square lattice</title>
+    <updated>2019-10-21T13:27:47Z</updated>
+    <link href="https://arxiv.org/abs/1903.00331v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1903.00331v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present two-dimensional crystallization results in the square lattice for finite particle systems consisting of two different atomic types. We identify energy minimizers of configurational energies featuring two-body short-ranged particle interactions which favor some reference distance between different atomic types and contain repulsive contributions for atoms of the same type. We first prove that ground states are connected subsets of the square lattice with alternating arrangement of the two atomic types in the crystal lattice, and address the emergence of a square macroscopic Wulff shape for an increasing number of particles. We then analyze the signed difference of the number of the two atomic types, the so-called net charge, for which we prove the sharp scaling ${\rm O}(n^{1/4})$ in terms of the particle number $n$. Afterwards, we investigate the model under prescribed net charge. We provide a characterization for the minimal energy and identify a critical net charge beyond which crystallization in the square lattice fails. Finally, for this specific net charge we prove a crystallization result and identify a diamond-like Wulff-shape of energy minimizers which illustrates the sensitivity of the macroscopic geometry on the net charge.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-27T10:44:45Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Manuel Friedrich</name>
+    </author>
+    <author>
+      <name>Leonard Kreutz</name>
+    </author>
+    <arxiv:doi>10.1088/1361-6544/ab591f</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-6544/ab591f" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1005.5297v2</id>
+    <title>Haldane Phases and Ferrimagnetic Phases with Spontaneous Translational Symmetry Breakdown in Distorted Mixed Diamond Chains with Spins 1 and 1/2</title>
+    <updated>2010-11-10T05:57:45Z</updated>
+    <link href="https://arxiv.org/abs/1005.5297v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1005.5297v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ground states of two types of distorted mixed diamond chains with spins 1 and 1/2 are investigated using exact diagonalization, DMRG, and mapping onto low-energy effective models. In the undistorted case, the ground state consists of an array of independent spin-1 clusters separated by singlet dimers. The lattice distortion induces an effective interaction between cluster spins. When this effective interaction is antiferromagnetic, several Haldane phases appear with or without spontaneous translational symmetry breakdown (STSB). The transition between the Haldane phase without STSB and that with $(n+1)$-fold STSB ($n$ = 1, 2, and 3) belongs to the same universality class as the $(n+1)$-clock model. In contrast, when the effective interaction is ferromagnetic, the quantized and partial ferrimagnetic phases appear with or without STSB. An effective low-energy theory for the partial ferrimagnetic phase is presented.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-05-28T14:25:18Z</published>
+    <arxiv:comment>10 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>published in J. Phys. Soc. Jpn. 79 (2010) 114703</arxiv:journal_ref>
+    <author>
+      <name>Kazuo Hida</name>
+    </author>
+    <author>
+      <name>Ken'ichi Takano</name>
+    </author>
+    <author>
+      <name>Hidenori Suzuki</name>
+    </author>
+    <arxiv:doi>10.1143/JPSJ.79.114703</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1143/JPSJ.79.114703" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1309.1132v1</id>
+    <title>Phase Behavior of Materials with Isotropic Interactions Designed by Inverse Strategies to Favor Diamond and Simple Cubic Lattice Ground States</title>
+    <updated>2013-09-04T18:43:59Z</updated>
+    <link href="https://arxiv.org/abs/1309.1132v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1309.1132v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We use molecular simulation to construct equilibrium phase diagrams for two recently introduced model materials with isotropic, soft-repulsive pair interactions designed to favor diamond and simple cubic lattice ground states, respectively, over a wide range of densities [Jain et al., Soft Matter 9 14 (2013)]. We employ free energy based Monte Carlo simulation techniques to precisely trace the inter-crystal and fluid-crystal coexistence curves. We find that both model materials display rich polymorphic phase behavior featuring stable crystals corresponding to the target ground-state structures, as well as a variety of other crystalline (e.g., hexagonal and body-centered cubic) phases and multiple reentrant melting transitions.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-09-04T18:43:59Z</published>
+    <arxiv:comment>4 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>J. Chem. Phys. 139, 141102 (2013)</arxiv:journal_ref>
+    <author>
+      <name>Avni Jain</name>
+    </author>
+    <author>
+      <name>Jeffrey R. Errington</name>
+    </author>
+    <author>
+      <name>Thomas M. Truskett</name>
+    </author>
+    <arxiv:doi>10.1063/1.4825173</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4825173" title="doi"/>
+  </entry>
+</feed>

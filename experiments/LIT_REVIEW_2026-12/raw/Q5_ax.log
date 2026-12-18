@@ -1,0 +1,89 @@
+## 2026-12-18 06:30:04 [ax] query: abs:quasicrystal AND abs:ground AND abs:energy AND abs:lattice
+url: http://export.arxiv.org/api/query?search_query=abs%3Aquasicrystal+AND+abs%3Aground+AND+abs%3Aenergy+AND+abs%3Alattice&start=0&max_results=20&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:cond-mat/9703171v1 | 1997-03-18 | A. R. Denton; J. Hafner | Thermodynamically Stable One-Component Metallic Quasicrystals
+  arXiv:2304.05089v1 | 2023-04-11 | Zebin Qiu; Muneto Nitta | Quasicrystals in QCD
+  arXiv:cond-mat/9704021v1 | 1997-04-02 | A. R. Denton; J. Hafner | Thermodynamically Stable One-Component Quasicrystals: A Density-Functional Survey of Relative Stabilities
+  arXiv:cond-mat/0409711v1 | 2004-09-28 | A. Jagannathan | Ground state of a two dimensional quasiperiodic antiferromagnet
+  arXiv:2508.01564v3 | 2025-08-03 | Yiming Li; Mingxiang Pan; Jun Leng; Yuxiao Chen; Huaqing Huang | Unconventional Altermagnetism in Quasicrystals: A Hyperspatial Projective Construction
+  arXiv:1904.12870v2 | 2019-04-29 | Dean Johnstone; Patrik Öhberg; Callum W. Duncan | Mean-field phases of an ultracold gas in a quasicrystalline potential
+  arXiv:2409.18050v2 | 2024-09-26 | Lu Liu; Zi-Xiang Li; Fan Yang | Superconductivity and charge-density-wave in the Holstein model on the Penrose Lattice
+
+## 2026-12-18 06:30:05 [ax] query: abs:quasicrystal AND abs:"pair potential" AND abs:isotropic
+url: http://export.arxiv.org/api/query?search_query=abs%3Aquasicrystal+AND+abs%3A%22pair+potential%22+AND+abs%3Aisotropic&start=0&max_results=20&sortBy=relevance
+total hits: 7; shown: 7
+  arXiv:1702.08678v2 | 2017-02-28 | Pablo F. Damasceno; Sharon C. Glotzer; Michael Engel | Non-Close-Packed Three-Dimensional Quasicrystals
+  arXiv:1410.7294v4 | 2014-10-27 | R. E. Ryltsev; B. A. Klumov; N. M. Chtchelkatchev | Self-assembly of the decagonal quasicrystalline order in simple three-dimensional systems
+  arXiv:1005.5257v2 | 2010-05-28 | Kobi Barkan; Haim Diamant; Ron Lifshitz | Stability of Quasicrystals Composed of Soft Isotropic Particles
+  arXiv:1906.05091v1 | 2019-06-12 | M. Martinsons; J. Hielscher; S. C. Kapfer; M. Schmiedeberg | Event-chain Monte Carlo simulations of the liquid to solid transition of two-dimensional decagonal colloidal quasicrystals
+  arXiv:1401.4475v1 | 2014-01-17 | Kobi Barkan; Michael Engel; Ron Lifshitz | Controlled self-assembly of periodic and aperiodic cluster crystals
+  arXiv:1902.10549v2 | 2019-02-27 | Anja Gemeinhardt; Miriam Martinsons; Michael Schmiedeberg | Stabilizing quasicrystals composed of patchy colloids by narrowing the patch width
+  arXiv:cond-mat/0508495v1 | 2005-08-20 | Mikael Rechtsman; Frank Stillinger; Salvatore Torquato | Optimized Interactions for Targeted Self-Assembly: Application to Honeycomb Lattice
+
+## 2026-12-18 06:30:07 [ax] query: abs:"Penrose tiling" AND abs:energy AND abs:minimize
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22Penrose+tiling%22+AND+abs%3Aenergy+AND+abs%3Aminimize&start=0&max_results=15&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:2409.12652v1 | 2024-09-19 | Matheus I. N. Rosa; Konstantinos Karapiperis; Kaoutar Radi; Dennis M. Kochmann | Stiff and Deformable Quasicrystalline Architected Materials
+
+## 2026-12-18 06:30:33 [ax] query: abs:aperiodic AND abs:"ground state" AND abs:rigorous
+url: http://export.arxiv.org/api/query?search_query=abs%3Aaperiodic+AND+abs%3A%22ground+state%22+AND+abs%3Arigorous&start=0&max_results=15&sortBy=relevance
+total hits: 2; shown: 2
+  arXiv:2501.15723v3 | 2025-01-27 | Enze Chen; Timofey Frolov | Quasi-aperiodic grain boundary phases of Σ5 tilt grain boundaries in refractory metals
+  arXiv:2612.06383v2 | 2026-12-03 | Josep Batle | Exact residual entropy of the monotile artificial spin ice and the sign of Pauling's error
+
+## 2026-12-18 06:30:35 [ax] query: au:Radin AND abs:tiling AND abs:energy
+url: http://export.arxiv.org/api/query?search_query=au%3ARadin+AND+abs%3Atiling+AND+abs%3Aenergy&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-18 06:30:38 [ax] query: abs:"crystallization conjecture" AND abs:quasicrystal
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22crystallization+conjecture%22+AND+abs%3Aquasicrystal&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-18 06:30:39 [ax] query: abs:"icosahedral quasicrystal" AND abs:"lattice energy"
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22icosahedral+quasicrystal%22+AND+abs%3A%22lattice+energy%22&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-18 06:30:51 [ax] query: abs:"Lifshitz-Petrich" AND abs:quasicrystal
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22Lifshitz-Petrich%22+AND+abs%3Aquasicrystal&start=0&max_results=15&sortBy=relevance
+total hits: 12; shown: 12
+  arXiv:1505.07300v1 | 2015-05-26 | Kai Jiang; Jiajun Tong; Pingwen Zhang; An-Chang Shi | Stability of Two-Dimensional Soft Quasicrystals
+  arXiv:2007.15866v4 | 2020-07-31 | Jianyuan Yin; Kai Jiang; An-Chang Shi; Pingwen Zhang; Lei Zhang | Transition pathways connecting crystals and quasicrystals
+  arXiv:2308.12434v1 | 2023-08-23 | Matheus Grossklags; Matteo Ciardi; Vinicius Zampronio; Fabio Cinti; Alejandro Mendoza-Coto | Self-induced Bose glass phase in quantum cluster quasicrystals
+  arXiv:2408.05753v1 | 2024-08-11 | Tiejun Zhou; Lei Zhang; Pingwen Zhang; An-Chang Shi; Kai Jiang | Nucleation and phase transition of decagonal quasicrystals
+  arXiv:1905.12073v2 | 2019-05-28 | Guido Pupillo; Primoz Ziherl; Fabio Cinti | Quantum Cluster Quasicrystals
+  arXiv:1212.3326v2 | 2012-12-14 | Kai Jiang; Pingwen Zhang | Numerical Methods for Quasicrystals
+  arXiv:2310.07108v2 | 2023-10-11 | Gang Cui; Kai Jiang; Tiejun Zhou | An efficient saddle search method for ordered phase transitions involving translational invariance
+  arXiv:2509.11293v1 | 2025-09-14 | Yanlai Chen; Yajie Ji; Zhenli Xu | Derivative-informed Graph Convolutional Autoencoder with Phase Classification for the Lifshitz-Petrich Model
+  arXiv:1909.00305v1 | 2019-09-01 | Kai Jiang; Wei Si; Chenglong Bao | An efficient method for computing stationary states of phase field crystal models
+  arXiv:2610.00931v1 | 2026-10-01 | Tiejun Zhou; Aibei Xie; Gang Cui; Xianbo Huang; Li Peng; Kai Jiang | Nucleation and phase transition of spherical crystals and quasicrystals
+  arXiv:2002.09898v3 | 2020-02-23 | Kai Jiang; Wei Si; Chen Chang; Chenglong Bao | Efficient numerical methods for computing the stationary states of phase field crystal models
+  arXiv:2308.15195v1 | 2023-08-29 | Yajie Ji; Lijie Ji; Yanlai Chen; Zhenli Xu | MCMS-RBM: Multi-Component Multi-State Reduced Basis Method toward Efficient Transition Pathway Identification for Crystals and Quasicrystals
+
+## 2026-12-18 06:30:52 [ax] query: abs:quasicrystal AND abs:"two length scale" AND abs:stability
+url: http://export.arxiv.org/api/query?search_query=abs%3Aquasicrystal+AND+abs%3A%22two+length+scale%22+AND+abs%3Astability&start=0&max_results=15&sortBy=relevance
+total hits: 5; shown: 5
+  arXiv:1602.05361v1 | 2016-02-17 | P. Subramanian; A. J. Archer; E. Knobloch; A. M. Rucklidge | Three-dimensional Phase Field Quasicrystals
+  arXiv:1505.07300v1 | 2015-05-26 | Kai Jiang; Jiajun Tong; Pingwen Zhang; An-Chang Shi | Stability of Two-Dimensional Soft Quasicrystals
+  arXiv:1903.07859v2 | 2019-03-19 | Kai Jiang; Wei Si | Stability of three-dimensional icosahedral quasicrystals in multi-component systems
+  arXiv:2304.14194v2 | 2023-04-27 | Merin Joseph; Daniel J. Read; Alastair M. Rucklidge | Design of linear block copolymers and ABC star terpolymers that produce two length scales at phase separation
+  arXiv:1912.03486v2 | 2019-12-07 | R. E. Ryltsev; N. M. Chtchelkatchev; V. Ankudinov; V. N. Ryzhov; M. Apel; P. K. Galenko | Freezing of two-length-scale systems: complexity, universality and prediction
+
+## 2026-12-18 06:30:56 [ax] query: abs:"no known" AND abs:quasicrystal AND abs:potential
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22no+known%22+AND+abs%3Aquasicrystal+AND+abs%3Apotential&start=0&max_results=10&sortBy=relevance
+total hits: 25; shown: 10
+  arXiv:1702.08678v2 | 2017-02-28 | Pablo F. Damasceno; Sharon C. Glotzer; Michael Engel | Non-Close-Packed Three-Dimensional Quasicrystals
+  arXiv:1506.07984v2 | 2015-06-26 | Felix Flicker; Jasper van Wezel | One-Dimensional Quasicrystals from Incommensurate Charge Order
+  arXiv:0709.4399v2 | 2007-09-27 | Michael Engel; Hans-Rainer Trebin | Stability of the decagonal quasicrystal in the Lennard-Jones-Gauss system
+  arXiv:1402.7319v1 | 2014-02-28 | Anuradha Jagannathan; Michel Duneau | The eight-fold way for optical quasicrystals
+  arXiv:1403.6668v1 | 2014-03-26 | A. S. Prokhoda; A. M. Ovrutsky | Quasicrystals in the Molecular Dynamic Model of Pure Aluminum
+  arXiv:1401.4475v1 | 2014-01-17 | Kobi Barkan; Michael Engel; Ron Lifshitz | Controlled self-assembly of periodic and aperiodic cluster crystals
+  arXiv:math-ph/0511012v1 | 2005-11-03 | J-M. Gambaudo; P. Guiraud; S. Petite | Minimal configurations for Frenkel-Kontorova model on a quasicrystal
+  arXiv:1112.3951v1 | 2011-12-16 | M. Mihalkovic; C. L. Henley; J. Richmond-Decker; M. Oxborrow | Ab-initio tiling and atomic structure for decagonal ZnMgDy quasicrystal
+  arXiv:2507.19147v1 | 2025-07-25 | Ignacio Sardinero; Jorge Cayao; Keiji Yada; Yukio Tanaka; Pablo Burset | The Josephson effect in Fibonacci superconductors
+  arXiv:1906.02632v1 | 2019-06-06 | Gerardo Naumis | A higher-dimensional quasicrystalline approach to the Hofstadter and Fibonacci butterflies topological phase diagram and band conductance: symbolic sequences, Sturmian coding and self-similar rules at all magnetic fluxes
+
+## 2026-12-18 06:31:18 [ax] query: au:Blanc AND au:Lewin AND ti:crystallization
+url: http://export.arxiv.org/api/query?search_query=au%3ABlanc+AND+au%3ALewin+AND+ti%3Acrystallization&start=0&max_results=5&sortBy=relevance
+total hits: 1; shown: 1
+  arXiv:1504.01153v2 | 2015-04-05 | Xavier Blanc; Mathieu Lewin | The Crystallization Conjecture: A Review
+

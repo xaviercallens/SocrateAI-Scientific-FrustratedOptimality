@@ -1,0 +1,5 @@
+Euler-type sets checked: 315, failures: 0, elapsed 18.7s
+Pi1-false sets: 4753 (H2 set 5067), sampled 200, failures: 0, elapsed 34.9s
+H0 q=5 corrected formula holds for n <= 2000: True
+disagreements: 0 []
+total elapsed 34.9s

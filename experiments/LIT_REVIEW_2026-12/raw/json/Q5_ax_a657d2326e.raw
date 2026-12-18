@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/PzS5qqgStOIhsm4n6CejdYeX8HU</id>
+  <title>arXiv Query: search_query=abs:quasicrystal AND abs:"pair potential" AND abs:isotropic&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-18T05:30:05Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:quasicrystal+AND+(abs:%22pair+potential%22+AND+abs:isotropic)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1702.08678v2</id>
+    <title>Non-Close-Packed Three-Dimensional Quasicrystals</title>
+    <updated>2017-06-23T11:06:01Z</updated>
+    <link href="https://arxiv.org/abs/1702.08678v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.08678v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals are frequently encountered in condensed matter. They are important candidates for equilibrium phases from the atomic scale to the nanoscale. Here, we investigate the computational self-assembly of four quasicrystals in a single model system of identical particles interacting with a tunable isotropic pair potential. We reproduce a known icosahedral quasicrystal and report a decagonal quasicrystal, a dodecagonal quasicrystal, and an octagonal quasicrystal. The quasicrystals have low coordination number or occur in systems with mesoscale density variations. We also report a network gel phase.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-28T07:37:25Z</published>
+    <arxiv:comment>9 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>J. Phys. Cond. Mat. 29, 234005 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Pablo F. Damasceno</name>
+    </author>
+    <author>
+      <name>Sharon C. Glotzer</name>
+    </author>
+    <author>
+      <name>Michael Engel</name>
+    </author>
+    <arxiv:doi>10.1088/1361-648X/aa6cc1</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-648X/aa6cc1" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1410.7294v4</id>
+    <title>Self-assembly of the decagonal quasicrystalline order in simple three-dimensional systems</title>
+    <updated>2015-08-03T12:57:46Z</updated>
+    <link href="https://arxiv.org/abs/1410.7294v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1410.7294v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For a three dimensional system we answer two questions, how simple a particle system might be to show the quasicrystal order and, what system features are the most important for quasicrystal formation? One-component system of particles with isotropic pair interaction is one of the simplest ones. We show that such system may be driven to three-dimensional decagonal (10-fold) quasicrystalline state just by purely repulsive, isotropic and monotonic interaction pair potential with two characteristic length scales; no attraction is needed. The second question we answer defining universal (nearly independent from the shape of the pair potential) effective integral parameters related to the first peak of the radial distribution function. The universality is illustrated by demonstrating the quasicrystalline order for a number of particle systems with absolutely different interaction potentials, both purely repulsive and attractive, but with the same effective integral parameters. Simple models like we study qualitatively describe effective interaction in molecular liquids, soft matter systems and metallic alloys for which quasicrystals have been experimentally observed.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-10-27T16:15:43Z</published>
+    <arxiv:comment>8 pages, 5 figures. Published online in Soft Matter, 2015</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 11, 6991-6998 (2015)</arxiv:journal_ref>
+    <author>
+      <name>R. E. Ryltsev</name>
+    </author>
+    <author>
+      <name>B. A. Klumov</name>
+    </author>
+    <author>
+      <name>N. M. Chtchelkatchev</name>
+    </author>
+    <arxiv:doi>10.1039/C5SM01397F</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C5SM01397F" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1005.5257v2</id>
+    <title>Stability of Quasicrystals Composed of Soft Isotropic Particles</title>
+    <updated>2011-03-15T22:54:01Z</updated>
+    <link href="https://arxiv.org/abs/1005.5257v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1005.5257v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals whose building blocks are of mesoscopic rather than atomic scale have recently been discovered in several soft-matter systems. Contrary to metallurgic quasicrystals whose source of stability remains a question of great debate to this day, we argue that the stability of certain soft-matter quasicrystals can be directly explained by examining a coarse-grained free energy for a system of soft isotropic particles. We show, both theoretically and numerically, that the stability can be attributed to the existence of two natural length scales in the pair potential, combined with effective three-body interactions arising from entropy. Our newly gained understanding of the stability of soft quasicrystals allows us to point at their region of stability in the phase diagram, and thereby may help control the self-assembly of quasicrystals and a variety of other desired structures in future experimental realizations.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-05-28T10:24:15Z</published>
+    <arxiv:comment>Revised abstract, more detailed explanations, and better images of the numerical minimization of the free energy</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. B 83 (2011) 172201</arxiv:journal_ref>
+    <author>
+      <name>Kobi Barkan</name>
+    </author>
+    <author>
+      <name>Haim Diamant</name>
+    </author>
+    <author>
+      <name>Ron Lifshitz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.83.172201</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.83.172201" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1906.05091v1</id>
+    <title>Event-chain Monte Carlo simulations of the liquid to solid transition of two-dimensional decagonal colloidal quasicrystals</title>
+    <updated>2019-06-12T12:41:34Z</updated>
+    <link href="https://arxiv.org/abs/1906.05091v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.05091v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In event-chain Monte Carlo simulations we model colloidal particles in two dimensions that interact according to an isotropic short-ranged pair potential which supports the two typical length scales present in decagonal quasicrystals. We investigate the assembled structures as we vary the density and temperature. Our special interest is related to the transition from quasicrystal to liquid. We find a one-step first-order melting transition without a pentahedratic phase as predicted within the KTHNY melting theory for quasicrystals. However, we discover that the slow relaxation of phasonic flips, i.e. rearrangements of the particles due to additional degrees of freedom in quasicrystals, changes the positional correlation functions such that structures with long-range orientational correlations but exponentially decaying positional correlations are observed.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-12T12:41:34Z</published>
+    <arxiv:comment>10 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Journal of Physics: Condensed Matter 31, 475103 (2019)</arxiv:journal_ref>
+    <author>
+      <name>M. Martinsons</name>
+    </author>
+    <author>
+      <name>J. Hielscher</name>
+    </author>
+    <author>
+      <name>S. C. Kapfer</name>
+    </author>
+    <author>
+      <name>M. Schmiedeberg</name>
+    </author>
+    <arxiv:doi>10.1088/1361-648X/ab3519</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-648X/ab3519" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1401.4475v1</id>
+    <title>Controlled self-assembly of periodic and aperiodic cluster crystals</title>
+    <updated>2014-01-17T21:37:39Z</updated>
+    <link href="https://arxiv.org/abs/1401.4475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1401.4475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Soft particles are known to overlap and form stable clusters that self-assemble into periodic crystalline phases with density-independent lattice constants. We use molecular dynamics simulations in two dimensions to demonstrate that, through a judicious design of an isotropic pair potential, one can control the ordering of the clusters and generate a variety of phases, including decagonal and dodecagonal quasicrystals. Our results confirm analytical predictions based on a mean-field approximation, providing insight into the stabilization of quasicrystals in soft macromolecular systems, and suggesting a practical approach for their controlled self-assembly in laboratory realizations using synthesized soft-matter particles.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.PS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-01-17T21:37:39Z</published>
+    <arxiv:comment>Supplemental Material can be obtained through the author's website at: http://www.tau.ac.il/~ronlif/pubs/ClusterCrystals-Supp.pdf</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 113 (2014) 098304</arxiv:journal_ref>
+    <author>
+      <name>Kobi Barkan</name>
+    </author>
+    <author>
+      <name>Michael Engel</name>
+    </author>
+    <author>
+      <name>Ron Lifshitz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.113.098304</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.113.098304" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1902.10549v2</id>
+    <title>Stabilizing quasicrystals composed of patchy colloids by narrowing the patch width</title>
+    <updated>2019-06-03T12:35:02Z</updated>
+    <link href="https://arxiv.org/abs/1902.10549v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1902.10549v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We explore the behavior of two-dimensional patchy colloidal particles with 8 or 10 symmetrically arranged patches by employing Monte-Carlo simulations. The particles interact according to an isotropic pair potential that possesses only one typical length. The patches lead to additional attractions that are anisotropic and depend on the relative orientation of two neighboring particles. We investigate the assembled structures with a special interest in quasicrystals. We found that the patch width is of great importance: Only in case of narrow patch widths we are able to observe metastable octagonal and decagonal quasicrystals, while dodecagonal quasicrystals can also occur for broad patches. These results are important to understand the role of interactions with preferred binding angles in order to obtain quasicrystals. Our findings suggest that in case of sharp binding angles, as they occur in metallic alloys, octagonal and decagonal symmetries might be observed more often than in systems with less sharp binding angles as it is the case in soft matter systems where dodecagonal quasicrystals dominate.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-27T14:19:42Z</published>
+    <arxiv:comment>7 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>EPL 126, 38001 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Anja Gemeinhardt</name>
+    </author>
+    <author>
+      <name>Miriam Martinsons</name>
+    </author>
+    <author>
+      <name>Michael Schmiedeberg</name>
+    </author>
+    <arxiv:doi>10.1209/0295-5075/126/38001</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1209/0295-5075/126/38001" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0508495v1</id>
+    <title>Optimized Interactions for Targeted Self-Assembly: Application to Honeycomb Lattice</title>
+    <updated>2005-08-20T22:09:48Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0508495v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0508495v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We devise an inverse statistical-mechanical methodology to find optimized interaction potentials that lead spontaneously to a target many-particle configuration. Target structures can possess varying degrees of disorder, thus extending the traditional idea of self-assembly to incorporate both amorphous and crystalline structures as well as quasicrystals. For illustration purposes, our computational technique is applied to yield an optimized isotropic (non-directional) pair potential that spontaneously yields the three-coordinated honeycomb lattice as the ground state structure in two dimensions. This target choice is motivated by its three-dimensional analog, the diamond lattice, which is known to possess desirable photonic bandgap properties.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-08-20T22:09:48Z</published>
+    <arxiv:comment>4 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Mikael Rechtsman</name>
+    </author>
+    <author>
+      <name>Frank Stillinger</name>
+    </author>
+    <author>
+      <name>Salvatore Torquato</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.95.228301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.95.228301" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/OmrTzDyJAsPwBcCulm2nTQmNzNk</id>
+  <title>arXiv Query: search_query=abs:quasicrystal AND abs:ground AND abs:energy AND abs:lattice&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-18T05:30:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:quasicrystal+AND+(abs:ground+AND+(abs:energy+AND+abs:lattice))&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/9703171v1</id>
+    <title>Thermodynamically Stable One-Component Metallic Quasicrystals</title>
+    <updated>1997-03-18T13:18:24Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/9703171v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/9703171v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Classical density-functional theory is employed to study finite-temperature trends in the relative stabilities of one-component quasicrystals interacting via effective metallic pair potentials derived from pseudopotential theory. Comparing the free energies of several periodic crystals and rational approximant models of quasicrystals over a range of pseudopotential parameters, thermodynamically stable quasicrystals are predicted for parameters approaching the limits of mechanical stability of the crystalline structures. The results support and significantly extend conclusions of previous ground-state lattice-sum studies.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1997-03-18T13:18:24Z</published>
+    <arxiv:comment>REVTeX, 13 pages + 2 figures, to appear, Europhys. Lett</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Europhys. Lett. 38, 189 (1997)</arxiv:journal_ref>
+    <author>
+      <name>A. R. Denton</name>
+      <arxiv:affiliation>Forschungszentrum Juelich, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Hafner</name>
+      <arxiv:affiliation>Technische Universitaet Wien, Austria</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1209/epl/i1997-00224-x</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1209/epl/i1997-00224-x" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.05089v1</id>
+    <title>Quasicrystals in QCD</title>
+    <updated>2023-04-11T09:35:02Z</updated>
+    <link href="https://arxiv.org/abs/2304.05089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.05089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the ground state of the low energy dense QCD with the assumption of chiral condensates of quarks. Under an external magnetic field, mesons could form soliton lattices via the chiral anomaly. For such scenarios, we present a unified description of pions and $η$ meson with a $U(2)$ field in the framework of the chiral perturbation theory. Our result shows the ground state is a mixture of the magnetized domain walls formed by neutral pion $π^0$ and $η$ meson when they coexist. The winding number of the ground state would alter according to the strength of the magnetic field. When the magnetic field is strong or the chemical potential is large, the proportion of the mixture is determined by the decay constants and the contributions to the anomalous action of $π^0$ and $η$ meson. The resulting configuration is either a mixed soliton lattice or a quasicrystal which could be dubbed a ``chiral soliton quasicrystal''.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-11T09:35:02Z</published>
+    <arxiv:comment>19 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Zebin Qiu</name>
+    </author>
+    <author>
+      <name>Muneto Nitta</name>
+    </author>
+    <arxiv:doi>10.1007/JHEP05(2023)170</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/JHEP05(2023)170" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/9704021v1</id>
+    <title>Thermodynamically Stable One-Component Quasicrystals: A Density-Functional Survey of Relative Stabilities</title>
+    <updated>1997-04-02T19:48:34Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/9704021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/9704021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  A combination of classical density-functional theory and thermodynamic perturbation theory is applied to a survey of finite-temperature trends in the relative stabilities of one-component crystals and quasicrystals interacting via effective metallic pair potentials derived from pseudopotential theory. Comparing the free energies of several periodic crystals and rational approximant models of quasicrystals over a range of pseudopotential parameters, thermodynamically stable quasicrystals are predicted for parameters approaching the limits of mechanical stability of the crystal structures. Quasicrystalline stability is attributed to vibrational stiffness and energetically favorable medium- and long-range interactions. The results support and significantly extend conclusions of previous ground-state lattice-sum studies.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1997-04-02T19:48:34Z</published>
+    <arxiv:comment>REVTeX, 37 pages + 7 figures, submitted, Phys. Rev. B</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>Phys. Rev. B 56, 2469 (1997)</arxiv:journal_ref>
+    <author>
+      <name>A. R. Denton</name>
+      <arxiv:affiliation>Forschungszentrum Juelich, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Hafner</name>
+      <arxiv:affiliation>Technische Universitaet Wien, Austria</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.56.2469</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.56.2469" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0409711v1</id>
+    <title>Ground state of a two dimensional quasiperiodic antiferromagnet</title>
+    <updated>2004-09-28T08:51:11Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0409711v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0409711v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We consider the spin 1/2 Heisenberg antiferromagnet on a two dimensional quasiperiodic tiling. The T=0 state is long range ordered, with an inhomogeneous distribution of the staggered moment. An approximate real space renormalization scheme first developed for the square lattice is generalized and used to obtain information on the ground state energy as well as the distribution of local correlations in the quasicrystal.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2004-09-28T08:51:11Z</published>
+    <arxiv:comment>15 pages including 15 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <author>
+      <name>A. Jagannathan</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.71.115101</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.71.115101" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.01564v3</id>
+    <title>Unconventional Altermagnetism in Quasicrystals: A Hyperspatial Projective Construction</title>
+    <updated>2026-03-10T01:21:33Z</updated>
+    <link href="https://arxiv.org/abs/2508.01564v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.01564v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Altermagnetism, a novel magnetic phase characterized by symmetry-protected, momentum-dependent spin splitting and collinear compensated magnetic moments, has thus far been explored primarily in periodic crystals. In this Letter, we extend the concept of altermagnetism to quasicrystals -- aperiodic systems with long-range order and noncrystallographic rotational symmetries. Using a hyperspatial projection framework, we construct decorated Ammann-Beenker and Penrose quasicrystalline lattices with inequivalent sublattices and investigate a Hubbard model with anisotropic hopping. We demonstrate that interaction-induced Néel order on such lattices gives rise to alternating spin-polarized spectral functions that reflect the underlying quasicrystalline symmetry, revealing the emergence of unconventional $g$-wave (octagonal) and $h$-wave (decagonal) altermagnetism. Our symmetry analysis and low-energy effective theory further reveal unconventional altermagnetic spin splitting, which is compatible with quasicrystalline rotational symmetry. Our work shows that quasicrystals provide a fertile ground for realizing unconventional altermagnetic phases beyond crystallographic constraints, offering a platform for novel magnetisms and transport phenomena unique to quasiperiodic systems.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-03T03:23:25Z</published>
+    <arxiv:comment>33 pages, 23 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Physical Review Letters (2026)</arxiv:journal_ref>
+    <author>
+      <name>Yiming Li</name>
+    </author>
+    <author>
+      <name>Mingxiang Pan</name>
+    </author>
+    <author>
+      <name>Jun Leng</name>
+    </author>
+    <author>
+      <name>Yuxiao Chen</name>
+    </author>
+    <author>
+      <name>Huaqing Huang</name>
+    </author>
+    <arxiv:doi>10.1103/hx9n-v1yg</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/hx9n-v1yg" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1904.12870v2</id>
+    <title>Mean-field phases of an ultracold gas in a quasicrystalline potential</title>
+    <updated>2019-10-17T10:42:20Z</updated>
+    <link href="https://arxiv.org/abs/1904.12870v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1904.12870v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The recent experimental advancement to realise ultracold gases scattering off an eight-fold optical potential [Phys. Rev. Lett. 122, 110404 (2019)] heralds the beginning of a new technique to study the properties of quasicrystalline structures. Quasicrystals possess long-range order but are not periodic, and are still little studied in comparison to their periodic counterparts. Here, we consider an ultracold bosonic gas in an eight-fold symmetric lattice and assume a toy model where the atoms occupy the ground states of the local minima of the potential. The ground state phases of the system are studied, with particular interest in the local nature of the phases. The usual Mott-insulator, density wave, and supersolid phases of the standard and extended Bose-Hubbard model are observed. For non-zero long-range interactions, we find that density wave states can spontaneously break the eight-fold symmetry, and may even possess no rotational symmetry. We find the local variation in the number of nearest neighbours to play a vital role in the phase transitions, local structure, and global symmetries of the ground states. This variation in the number of nearest neighbours is not a unique property of the considered eight-fold lattice, and we expect our results to be generalisable to any quasicrystalline potential where there are only small position dependent variations in the site energy, tunnelling and interactions.</summary>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-04-29T18:00:05Z</published>
+    <arxiv:comment>10 pages, 10 figures, accepted to PRA</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.quant-gas"/>
+    <arxiv:journal_ref>Phys. Rev. A 100, 053609 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Dean Johnstone</name>
+    </author>
+    <author>
+      <name>Patrik Öhberg</name>
+    </author>
+    <author>
+      <name>Callum W. Duncan</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.100.053609</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.100.053609" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.18050v2</id>
+    <title>Superconductivity and charge-density-wave in the Holstein model on the Penrose Lattice</title>
+    <updated>2025-11-30T04:53:43Z</updated>
+    <link href="https://arxiv.org/abs/2409.18050v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.18050v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The exotic quantum states emerging in the quasicrystal (QC) have attracted extensive interest because of various properties absent in the crystal. In this paper, we systematically study the Holstein model at half filling on a prototypical structure of QC, namely rhombic Penrose lattice, aiming at investigating the superconductivity (SC) and other intertwined ordering arising from the interplay between quasiperiodicity and electron-phonon ({\it e}-ph) interaction. Through unbiased sign-problem-free determinant quantum Monte Carlo simulations, we reveal the salient features of the ground-state phase diagram. Distinct from the results on bipartite periodic lattices at half filling, SC is dominant in a large parameter regime on the Penrose lattice. When {\it e}-ph coupling is sufficiently strong, charge-density-wave order appears and strongly suppresses the SC. The strongest SC emerges at intermediate {\it e}-ph coupling strength and pronounced pairing fluctuation exists above the SC transition temperature. The strong pairing originates from the cooperative effects of unique lattice structure and macroscopically degenerate confined states at Fermi energy which uniquely exist on the Penrose lattice. Moreover, we demonstrate the forbidden ladders substantially suppress the phase coherence of SC. Our unbiased numerical results suggest that Penrose lattice is a potential platform to realize strong SC pairing, providing a promising avenue to searching for relatively high-$T_c$ SC dominantly induced by {\it e}-ph coupling.</summary>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-26T16:50:55Z</published>
+    <arxiv:comment>11 pages and 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.supr-con"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 134, 206001 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Lu Liu</name>
+    </author>
+    <author>
+      <name>Zi-Xiang Li</name>
+    </author>
+    <author>
+      <name>Fan Yang</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.134.206001</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.134.206001" title="doi"/>
+  </entry>
+</feed>

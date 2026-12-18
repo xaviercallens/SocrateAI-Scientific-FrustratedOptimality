@@ -1,0 +1,507 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/9oiBRRJnOEEo7KcArHJApvMgL+s</id>
+  <title>arXiv Query: search_query=all:soft OR all:matter OR all:diamond OR all:network OR all:tetrahedral OR all:self-assembly&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-17T22:49:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:soft+OR+(all:matter+OR+(all:diamond+OR+(all:network+OR+(all:tetrahedral+OR+all:self-assembly))))&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>912752</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/0805.2759v1</id>
+    <title>Stochastic resonance in soft matter systems: combined effects of static and dynamic disorder</title>
+    <updated>2008-05-18T22:20:33Z</updated>
+    <link href="https://arxiv.org/abs/0805.2759v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0805.2759v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the impact of static and dynamic disorder on the phenomenon of stochastic resonance (SR) in a representative soft matter system. Due to their extreme susceptibility to weak perturbations soft matter systems appear to be excellent candidates for the observation of SR. Indeed, we derive generic SR equations from a polymer stabilized ferroelectric liquid crystal (LC) cell, which is a typical soft matter representative constituting one of the basic components in several electro-optic applications. We generalize these equations further in order to study an even broader class of qualitatively different systems, especially disclosing the influence of different types of static disorder and interaction ranges amongst LC molecules on the SR response. We determine the required conditions for the observation of SR in the examined system, and moreover, reveal that a random field type static disorder yields qualitatively different responses with respect to random dilution, random bond and spin glass universality classes. In particular, while the latter three decrease the level of dynamic disorder (Gaussian noise) warranting the optimal response, the former evokes exactly the opposite effect, hence increasing the optimal noise level that is needed to resonantly fine-tune the system's response in accordance with the weak deterministic electric field. These observations are shown to be independent of the system size and range of interactions, thus implying their general validity and potentially wide applicability also within other similar settings. We argue that soft matter systems might be particularly adequate as a base for different SR-based sensitive detectors and thus potent candidates for additional theoretical as well as experimental research in the presently outlined direction.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-05-18T22:20:33Z</published>
+    <arxiv:comment>11 two-column pages, 6 figures; accepted for publication in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 4 (2008) 1861-1870</arxiv:journal_ref>
+    <author>
+      <name>Matjaz Perc</name>
+    </author>
+    <author>
+      <name>Marko Gosak</name>
+    </author>
+    <author>
+      <name>Samo Kralj</name>
+    </author>
+    <arxiv:doi>10.1039/b804566f</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/b804566f" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1309.1755v1</id>
+    <title>From adhesion to wetting of a soft particle</title>
+    <updated>2013-09-06T19:55:51Z</updated>
+    <link href="https://arxiv.org/abs/1309.1755v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1309.1755v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using a thermodynamical approach, we calculate the deformation of a spherical elastic particle placed on a rigid substrate, under zero external load, and including an ingredient of importance in soft matter: the interfacial tension of the cap. In a first part, we limit the study to small deformation. In contrast with previous works, we obtain an expression for the energy that precisely contains the JKR and Young-Dupré asymptotic regimes, and which establishes a continuous bridge between them. In a second part, we consider the large deformation case, which is relevant for future comparison with numerical simulations and experiments on very soft materials. Using a fruitful analogy with fracture mechanics, we derive the exact energy of the problem and thus obtain the equilibrium state for any given choice of physical parameters.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.class-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-09-06T19:55:51Z</published>
+    <arxiv:comment>Accepted for publication in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter, 9 10699 (2013)</arxiv:journal_ref>
+    <author>
+      <name>Thomas Salez</name>
+    </author>
+    <author>
+      <name>Michael Benzaquen</name>
+    </author>
+    <author>
+      <name>Elie Raphaël</name>
+    </author>
+    <arxiv:doi>10.1039/C3SM51780B</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C3SM51780B" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1311.4824v1</id>
+    <title>Self-assembly of Chiral Tubules</title>
+    <updated>2013-11-19T18:28:59Z</updated>
+    <link href="https://arxiv.org/abs/1311.4824v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1311.4824v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The efficient and controlled assembly of complex structures from macromolecular building blocks is a critical open question in both biological systems and nanoscience. Using molecular dynamics simulations we study the self-assembly of tubular structures from model macromolecular monomers with multiple binding sites on their surfaces [Cheng et al., Soft Matter 8, 5666-5678 (2012)]. In this work we add chirality to the model monomer and a lock-and-key interaction. The self-assembly of free monomers into tubules yields a pitch value that often does not match the chirality of the monomer (including achiral monomers). We show that this mismatch occurs because of a twist deformation that brings the lateral interaction sites into alignment when the tubule pitch differs from the monomer chirality. The energy cost for this deformation is small as the energy distributions substantially overlap for small differences in the pitch and chirality. In order to control the tubule pitch by preventing the twist deformation, the interaction between the vertical surfaces must be increased without resulting in kinetically trapped structures. For this purpose, we employ the lock-and-key interactions and obtain good control of the self-assembled tubule pitch. These results explain some fundamental features of microtubules. The vertical interaction strength is larger than the lateral in microtubules because this yields a controlled assembly of tubules with the proper pitch. We also generally find that the control of the assembly into tubules is difficult, which explains the wide range of pitch and protofilament number observed in microtubule assembly.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-11-19T18:28:59Z</published>
+    <arxiv:comment>To appear in Soft Matter, 14 pages, 11 figures, 2 tables, Supplementary Material included</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 10, 510 (2014)</arxiv:journal_ref>
+    <author>
+      <name>Shengfeng Cheng</name>
+    </author>
+    <author>
+      <name>Mark J. Stevens</name>
+    </author>
+    <arxiv:doi>10.1039/c3sm52631c</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/c3sm52631c" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0905.1224v1</id>
+    <title>The zero-temperature phase diagram of soft-repulsive particle fluids</title>
+    <updated>2009-05-08T10:17:44Z</updated>
+    <link href="https://arxiv.org/abs/0905.1224v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0905.1224v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Effective pair interactions with a soft-repulsive component are a well-known feature of polymer solutions and colloidal suspensions, but they also provide a key to interpret the high-pressure behaviour of simple elements. We have computed the zero-temperature phase diagram of four different model potentials with various degrees of core softness. Among the reviewed crystal structures, there are also a number of non-Bravais lattices, chosen among those observed in real systems. Some of these crystals are indeed found to be stable for the selected potentials. We recognize an apparently universal trend for unbounded potentials, going from high- to low-coordinated crystal phases and back upon increasing the pressure. Conversely, a bounded repulsion may lead to intermittent appearance of compact structures with compression and no eventual settling down in a specific phase. In both cases, the fluid phase repeatedly reenters at intermediate pressures, as suggested by a cell-theory treatment of the solids. These findings are of relevance for soft matter in general, but they also offer fresh insight into the mechanisms subtended to solid polymorphism in elemental substances.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-05-08T10:17:44Z</published>
+    <arxiv:comment>16 pages, 5 figures, to be published on Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 5 (2009) 2795-2803</arxiv:journal_ref>
+    <author>
+      <name>Santi Prestipino</name>
+    </author>
+    <author>
+      <name>Franz Saija</name>
+    </author>
+    <author>
+      <name>Gianpietro Malescio</name>
+    </author>
+    <arxiv:doi>10.1039/b903931g</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/b903931g" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1409.0903v2</id>
+    <title>How soft repulsion enhances the depletion mechanism</title>
+    <updated>2014-11-12T13:16:15Z</updated>
+    <link href="https://arxiv.org/abs/1409.0903v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1409.0903v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate binary mixtures of large colloids interacting through soft potentials with small, ideal depletants. We show that softness has a dramatic effect on the resulting colloid-colloid effective potential when the depletant-to-colloid size ratio $q$ is small, with significant consequences on the colloidal phase behaviour. We also provide an exact relation that allows us to obtain the effective pair potential for {\it any} type of colloid-depletant interactions in the case of ideal depletants, without having to rely on complicated and expensive full-mixture simulations. We also show that soft repulsion among depletants further enhances the tendency of colloids to aggregate. Our theoretical and numerical results demonstrate that --- in the limit of small $q$ --- soft mixtures cannot be mapped onto hard systems and hence soft depletion is not a mere extension of the widely used Asakura-Oosawa potential.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-09-02T22:18:16Z</published>
+    <arxiv:comment>Accepted for publication in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter, 2015,11, 692-700</arxiv:journal_ref>
+    <author>
+      <name>Lorenzo Rovigatti</name>
+    </author>
+    <author>
+      <name>Nicoletta Gnan</name>
+    </author>
+    <author>
+      <name>Alberto Parola</name>
+    </author>
+    <author>
+      <name>Emanuela Zaccarelli</name>
+    </author>
+    <arxiv:doi>10.1039/C4SM02218A</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C4SM02218A" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0811.1526v2</id>
+    <title>Surface Instabilities and Magnetic Soft Matter</title>
+    <updated>2009-03-06T12:44:56Z</updated>
+    <link href="https://arxiv.org/abs/0811.1526v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0811.1526v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We report on the formation of surface instabilities in a layer of thermoreversible ferrogel when exposed to a vertical magnetic field. Both static and time dependent magnetic fields are employed. Under variations of temperature, the viscoelastic properties of our soft magnetic matter can be tuned. Stress relaxation experiments unveil a stretched exponential scaling of the shear modulus, with an exponent of beta=1/3. The resulting magnetic threshold for the formation of Rosensweig-cusps is measured for different temperatures, and compared with theoretical predictions by Bohlius et. al. in J. Phys.: Condens. Matter., 2006, 18, 2671-2684.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-11-10T17:33:32Z</published>
+    <arxiv:comment>accepted to Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Christian Gollwitzer</name>
+    </author>
+    <author>
+      <name>Marina Krekhova</name>
+    </author>
+    <author>
+      <name>Guenter Lattermann</name>
+    </author>
+    <author>
+      <name>Ingo Rehberg</name>
+    </author>
+    <author>
+      <name>Reinhard Richter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.07196v1</id>
+    <title>Softening and Yielding of Soft Glassy Materials</title>
+    <updated>2017-11-20T08:31:24Z</updated>
+    <link href="https://arxiv.org/abs/1711.07196v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.07196v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Solids deform and fluids flow, but soft glassy materials, such as emulsions, foams, suspensions, and pastes, exhibit an intricate mix of solid and liquid-like behavior. While much progress has been made to understand their elastic (small strain) and flow (infinite strain) properties, such understanding is lacking for the softening and yielding phenomena that connect these asymptotic regimes. Here we present a comprehensive framework for softening and yielding of soft glassy materials, based on extensive numerical simulations of oscillatory rheological tests, and show that two distinct scenarios unfold depending on the material's packing density. For dense systems, there is a single, pressure-independent strain where the elastic modulus drops and the particle motion becomes diffusive. In contrast, for weakly jammed systems, a two-step process arises: at an intermediate softening strain, the elastic and loss moduli both drop down and then reach a new plateau value, whereas the particle motion becomes diffusive at the distinctly larger yield strain. We show that softening is associated with an extensive number of microscopic contact changes leading to a non-analytic rheological signature. Moreover, the scaling of the softening strain with pressure suggest the existence of a novel pressure scale above which softening and yielding coincide, and we verify the existence of this crossover scale numerically. Our findings thus evidence the existence of two distinct classes of soft glassy materials -- jamming dominated and dense -- and show how these can be distinguished by their rheological fingerprint.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-20T08:31:24Z</published>
+    <arxiv:comment>9 pages, 11 figures, to appear in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 13, 9036-9045 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Simon Dagois-Bohy</name>
+    </author>
+    <author>
+      <name>Ellák Somfai</name>
+    </author>
+    <author>
+      <name>Brian P. Tighe</name>
+    </author>
+    <author>
+      <name>Martin van Hecke</name>
+    </author>
+    <arxiv:doi>10.1039/C7SM01846K</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C7SM01846K" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0711.4629v1</id>
+    <title>Effective Interactions in Soft Materials</title>
+    <updated>2007-11-29T00:21:43Z</updated>
+    <link href="https://arxiv.org/abs/0711.4629v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0711.4629v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Soft materials, such as colloidal suspensions, polymer solutions, and biological systems, are typically multicomponent mixtures of macromolecules and simpler components (e.g., microions, monomers, solvent) that can assemble into complex structures spanning broad length and time scales. Many characteristic traits of soft matter, e.g., mechanical fragility, sensitivity to external influence, and tunable thermal and optical properties, emerge from a mingling of microscopic and mesoscopic constituents. Large asymmetries in size and charge between macromolecules and microscopic components often make impractical the explicit modeling of all degrees of freedom over physically significant length and time scales. The complexity often can be reduced, however, by pre-averaging (coarse-graining) the degrees of freedom of some microscopic components, thus mapping the real system onto a simpler model of fewer components, but governed by effective interparticle interactions. This chapter reviews the statistical mechanical foundations of effective interactions in soft materials and discusses illustrative applications to charged colloids, polyelectrolytes, and colloid-polymer mixtures</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-11-29T00:21:43Z</published>
+    <arxiv:comment>Chapter contributed to Nanostructured Soft Matter: Experiment, Theory, Simulation and Perspectives, edited by A. V. Zvelindovsky; 39 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Nanostructured Soft Matter: Experiment, Theory, Simulation and Perspectives, edited by A. V. Zvelindovsky, pp. 395-433 (Springer, Dordrecht, 2007)</arxiv:journal_ref>
+    <author>
+      <name>Alan R. Denton</name>
+    </author>
+    <arxiv:doi>10.1007/978-1-4020-6330-5_13</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-1-4020-6330-5_13" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0906.4394v1</id>
+    <title>Dynamic Deformations and Forces in Soft Matter</title>
+    <updated>2009-06-24T03:17:14Z</updated>
+    <link href="https://arxiv.org/abs/0906.4394v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0906.4394v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The ability of soft matter such as drops and bubbles to change shape dynamically during interaction can give rise to counter-intuitive behaviour that may be expected of rigid materials. Here we show that dimple formation on approach and the possibility of coalescence on separation of proximal drops in relative motion are examples of this general dynamic behaviour of soft matter that arise from the coupling between hydrodynamic forces and geometric deformations. The key parameter is a film capillary number Caf = (muVo/sigma)(R/Ho)2 that depends on viscosity mu, interfacial tension sigma, the Laplace radius R, characteristic film thickness Ho and velocity Vo.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-06-24T03:17:14Z</published>
+    <arxiv:comment>11 pages, 4 figures, submitted to Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Derek Y. C. Chan</name>
+    </author>
+    <author>
+      <name>Evert Klaseboer</name>
+    </author>
+    <author>
+      <name>Rogerio Manica</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.20724v2</id>
+    <title>Soft Diamond Regularizers for Deep Learning</title>
+    <updated>2025-09-12T05:20:39Z</updated>
+    <link href="https://arxiv.org/abs/2412.20724v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.20724v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This chapter presents the new family of soft diamond synaptic regularizers based on thick-tailed symmetric alpha stable $SαS$ probability bell curves. These new parametrized weight priors improved deep-learning performance on image and language-translation test sets and increased the sparsity of the trained weights. They outperformed the state-of-the-art hard-diamond Laplacian regularizer of sparse lasso regression and classification. The $SαS$ synaptic weight priors have power-law bell-curve tails that are thicker than the thin exponential tails of Gaussian bell curves that underly ridge regularizers. Their tails get thicker as the $α$ parameter decreases. These thicker tails model more impulsive behavior and allow for occasional distant search in synaptic weight spaces of extremely high dimension. The geometry of their constraint sets has a diamond shape. The shape varies from a circle to a star or diamond that depends on the $α$ tail thickness and dispersion of the $SαS$ weight prior. These $SαS$ bell curves lack a closed form in general and this makes direct training computationally intensive. We removed this computational bottleneck by using a precomputed look-up table. We tested the soft diamond regularizers with deep neural classifiers on both image test sets and German-to-English language translation. The image simulations used the three datasets CIFAR-10, CIFAR-100, and Caltech-256. The regularizers improved the accuracy and sparsity of the classifiers. We also tested with deep neural machine-translation models on the IWSLT-2016 Evaluation dataset for German-to-English text translation. They also outperformed ridge regularizers and lasso regularizers. These findings recommend the sub-Cauchy $α= 0.5$ soft diamond regularizer as a competitive and sparse regularizer for large-scale machine learning.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-30T05:53:17Z</published>
+    <arxiv:comment>25 pages, 15 figures. This version extends the earlier version titled "Training Deep Neural Classifiers with Soft Diamond Regularizers"</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Olaoluwa Adigun</name>
+    </author>
+    <author>
+      <name>Bart Kosko</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0912.2657v1</id>
+    <title>Anomalous structural evolution of soft particles: Equibrium liquid state theory</title>
+    <updated>2009-12-14T15:07:34Z</updated>
+    <link href="https://arxiv.org/abs/0912.2657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0912.2657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We use the hyper-netted chain approximation of liquid state theory to analyze the evolution with density of the pair correlation function in a model of soft spheres with harmonic repulsion. As observed in recent experiments on jammed soft particles, theory predicts an `anomalous' (nonmonotonic) evolution of the intensity of the first peak when density is increased at constant temperature. This structural anomaly is a direct consequence of particle softness, and can be explained from purely equilibrium considerations, emphasizing the generality of the phenomenon. This anomaly is also predicted to have a non-trivial, `${\cal S}$-shaped', evolution with temperature, as a result of a competition between three distinct effects, which we describe in detail. Computer simulations support our predictions.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-12-14T15:07:34Z</published>
+    <arxiv:comment>5 pages, 4 figures; Submitted to Soft Matter, special issue on Granular and Jammed Materials</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Soft Matter 6, 2970 (2010)</arxiv:journal_ref>
+    <author>
+      <name>Hugo Jacquin</name>
+    </author>
+    <author>
+      <name>Ludovic Berthier</name>
+    </author>
+    <arxiv:doi>10.1039/b926412d</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/b926412d" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1311.5359v2</id>
+    <title>Master equation for the probability distribution functions of forces in soft particle packings</title>
+    <updated>2014-11-05T12:15:28Z</updated>
+    <link href="https://arxiv.org/abs/1311.5359v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1311.5359v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Employing molecular dynamics simulations of jammed soft particles, we study microscopic responses of force-chain networks to quasi-static isotropic (de)compressions. We show that not only contacts but also interparticle gaps between the nearest neighbors must be considered for the stochastic evolution of the probability distribution functions (PDFs) of forces, where the mutual exchange of contacts and interparticle gaps, i.e. opening and closing contacts, are also crucial to the incremental system behaviors. By numerically determining the transition rates for all changes of contacts and gaps, we formulate a Master equation for the PDFs of forces, where the insight one gets from the transition rates is striking: The mean change of forces reflects non-affine system response, while their fluctuations obey uncorrelated Gaussian statistics. In contrast, interparticle gaps are reacting mostly affine in average, but imply multi-scale correlations according to a wider stable distribution function.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-11-21T10:40:31Z</published>
+    <arxiv:comment>5 pages, 4 figures, submitted to Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 11, 1253 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Kuniyasu Saitoh</name>
+    </author>
+    <author>
+      <name>Vanessa Magnanimo</name>
+    </author>
+    <author>
+      <name>Stefan Luding</name>
+    </author>
+    <arxiv:doi>10.1039/C4SM02452D</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C4SM02452D" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0804.2657v1</id>
+    <title>Confinement Effects on Phase Behavior of Soft Matter Systems</title>
+    <updated>2008-04-16T18:23:39Z</updated>
+    <link href="https://arxiv.org/abs/0804.2657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0804.2657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  When systems that can undergo phase separation between two coexisting phases in the bulk are confined in thin film geometry between parallel walls, the phase behavior can be profoundly modified. These phenomena shall be described and exemplified by computer simulations of the Asakura-Oosawa model for colloid-polymer mixtures, but applications to other soft matter systems (e.g. confined polymer blends) will also be mentioned. Typically a wall will prefer one of the phases, and hence the composition of the system in the direction perpendicular to the walls will not be homogeneous. If both walls are of the same kind, this effect leads to a distortion of the phase diagram of the system in thin film geometry, in comparison with the bulk, analogous to the phenomenon of "capillary condensation" of simple fluids in thin capillaries. In the case of "competing walls", where both walls prefer different phases of the two phases coexisting in the bulk, a state with an interface parallel to the walls gets stabilized. The transition from the disordered phase to this "soft mode phase" is rounded by the finite thickness of the film and not a sharp phase transition. However, a sharp transition can occur where this interface gets localized at (one of) the walls. The relation of this interface localization transition to wetting phenomena is discussed. Finally, an outlook to related phenomena is given, such as the effects of confinement in cylindrical pores on the phase behavior, and more complicated ordering phenomena (lamellar mesophases of block copolymers or nematic phases of liquid crystals under confinement).</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-04-16T18:23:39Z</published>
+    <arxiv:comment>25 pages, 17 figures, to be published in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Kurt Binder</name>
+      <arxiv:affiliation>Univ. Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Juergen Horbach</name>
+      <arxiv:affiliation>DLR, Koeln, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Richard Vink</name>
+      <arxiv:affiliation>Univ. Goettingen</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Andres De Virgiliis</name>
+      <arxiv:affiliation>UNLP, CONICET, La Plata, Argentina</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1010.5087v2</id>
+    <title>Spatially heterogeneous dynamics in a thermosensitive soft suspension before and after the glass transition</title>
+    <updated>2011-02-18T14:10:42Z</updated>
+    <link href="https://arxiv.org/abs/1010.5087v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1010.5087v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The microscopic dynamics and aging of a soft thermosensitive suspension was investigated by looking at the thermal fluctuations of tracers in the suspension. Below and above the glass transition, the dense microgel particles suspension was found to develop an heterogeneous dynamics, featured by a non  Gaussian Probability Distribution Function (PDF) of the probes' displacements, with an exponential tail. We show that non Gaussian shapes are a characteristic of the ensemble-averaged PDF, while local PDF remain Gaussian. This shows that the scenario behind the non Gaussian van Hove functions is a spatially heterogeneous dynamics, characterized by a spatial distribution of locally  homogeneous dynamical environments through the sample, on the considered time scales. We characterize these statistical distributions of dynamical environments, in the liquid, supercooled, and glass states, and show that it can explain the observed exponential tail of the van Hove functions observed in the concentrated states. The intensity of spatial heterogeneities was found to amplify with increasing volume fraction. In the aging regime, it tends to increase as the glass gets more arrested.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-10-25T11:03:16Z</published>
+    <arxiv:comment>19 pages, 10 figures, Soft Matter accepted</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter, vol. 7, 4504-4514 (2011)</arxiv:journal_ref>
+    <author>
+      <name>Rémy Colin</name>
+    </author>
+    <author>
+      <name>Ahmed M. Alsayed</name>
+    </author>
+    <author>
+      <name>Jean-Christophe Castaing</name>
+    </author>
+    <author>
+      <name>Rajesh Goyal</name>
+    </author>
+    <author>
+      <name>Larry Hough</name>
+    </author>
+    <author>
+      <name>Bérengère Abou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2002.12224v1</id>
+    <title>Collective forces in scalar active matter</title>
+    <updated>2020-02-27T16:12:51Z</updated>
+    <link href="https://arxiv.org/abs/2002.12224v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2002.12224v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large-scale collective behavior in suspensions of many particles can be understood from the balance of statistical forces emerging beyond the direct microscopic particle interactions. Here we review some aspects of the collective forces that can arise in suspensions of self-propelled active Brownian particles: wall forces under confinement, interfacial forces, and forces on immersed bodies mediated by the suspension. Even for non-aligning active particles, these forces are intimately related to a non-uniform polarization of particle orientations induced by walls and bodies, or inhomogeneous density profiles. We conclude by pointing out future directions and promising areas for the application of collective forces in synthetic active matter, as well as their role in living active matter.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-02-27T16:12:51Z</published>
+    <arxiv:comment>the revised version will appear in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Soft Matter 16, 2652 (2020)</arxiv:journal_ref>
+    <author>
+      <name>Thomas Speck</name>
+    </author>
+    <arxiv:doi>10.1039/D0SM00176G</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/D0SM00176G" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.11961v1</id>
+    <title>Microscopic precursors of failure in soft matter</title>
+    <updated>2019-09-26T07:54:11Z</updated>
+    <link href="https://arxiv.org/abs/1909.11961v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.11961v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The mechanical properties of soft matter are of great importance in countless applications, in addition of being an active field of academic research. Given the relative ease with which soft materials can be deformed, their non-linear behavior is of particular relevance. Large loads eventually result in material failure. In this Perspective article, we discuss recent work aiming at detecting precursors of failure by scrutinizing the microscopic structure and dynamics of soft systems under various conditions of loading. In particular, we show that the microscopic dynamics is a powerful indicator of the ultimate fate of soft materials, capable of unveiling precursors of failure up to thousands of seconds before any macroscopic sign of weakening.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-26T07:54:11Z</published>
+    <arxiv:comment>12 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 16, 82-93 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Luca Cipelletti</name>
+    </author>
+    <author>
+      <name>Kirsten Martens</name>
+    </author>
+    <author>
+      <name>Laurence Ramos</name>
+    </author>
+    <arxiv:doi>10.1039/C9SM01730E</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C9SM01730E" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1102.5589v2</id>
+    <title>Self Assembly of Soft Matter Quasicrystals and Their Approximants</title>
+    <updated>2011-10-24T00:37:08Z</updated>
+    <link href="https://arxiv.org/abs/1102.5589v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1102.5589v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The surprising recent discoveries of quasicrystals and their approximants in soft matter systems poses the intriguing possibility that these structures can be realized in a broad range of nano- and micro-scale assemblies. It has been theorized that soft matter quasicrystals and approximants are largely entropically stabilized, but the thermodynamic mechanism underlying their formation remains elusive. Here, we use computer simulation and free energy calculations to demonstrate a simple design heuristic for assembling quasicrystals and approximants in soft matter systems. Our study builds on previous simulation studies of the self-assembly of dodecagonal quasicrystals and approximants in minimal systems of spherical particles with complex, highly-specific interaction potentials. We demonstrate an alternative entropy-based approach for assembling dodecagonal quasicrystals and approximants based solely on particle functionalization and shape, thereby recasting the interaction-potential-based assembly strategy in terms of simpler-to-achieve bonded and excluded-volume interactions. Here, spherical building blocks are functionalized with mobile surface entities to encourage the formation of structures with low surface contact area, including non-close-packed and polytetrahedral structures. The building blocks also possess shape polydispersity, where a subset of the building blocks deviate from the ideal spherical shape, discouraging the formation of close-packed crystals. We show that three different model systems with both of these features -- mobile surface entities and shape polydispersity -- consistently assemble quasicrystals and/or approximants. We argue that this design strategy can be widely exploited to assemble quasicrystals and approximants on the nano- and micro- scales. In addition, our results further elucidate the formation of soft matter quasicrystals in experiment.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-02-28T04:00:08Z</published>
+    <arxiv:comment>12 pages 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>PNAS, 2011, 108 (52), pp 20935-20940</arxiv:journal_ref>
+    <author>
+      <name>Christopher R. Iacovella</name>
+    </author>
+    <author>
+      <name>Aaron S. Keys</name>
+    </author>
+    <author>
+      <name>Sharon C. Glotzer</name>
+    </author>
+    <arxiv:doi>10.1073/pnas.1019763108</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1073/pnas.1019763108" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.08385v1</id>
+    <title>Mesoscopic Modelling and Simulation of Soft Matter</title>
+    <updated>2017-11-22T16:46:30Z</updated>
+    <link href="https://arxiv.org/abs/1711.08385v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.08385v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The deformability of soft condensed matter often requires modelling of hydrodynamical aspects to gain quantitative understanding. This, however, requires specialised methods that can resolve the multiscale nature of soft matter systems. We review a number of the most popular simulation methods that have emerged, such as Langevin dynamics, dissipative particle dynamics, multi-particle collision dynamics, sometimes also referred to as stochastic rotation dynamics, and the lattice-Boltzmann method. We conclude this review with a short glance at current compute architectures for high-performance computing and community codes for soft matter simulation.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-22T16:46:30Z</published>
+    <arxiv:comment>16 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter 14, 9 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Ulf D. Schiller</name>
+    </author>
+    <author>
+      <name>Timm Krüger</name>
+    </author>
+    <author>
+      <name>Oliver Henrich</name>
+    </author>
+    <arxiv:doi>10.1039/C7SM01711A</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/C7SM01711A" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0606466v1</id>
+    <title>Slow dynamics, aging, and glassy rheology in soft and living matter</title>
+    <updated>2006-06-17T12:28:35Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0606466v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0606466v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We explore the origins of slow dynamics, aging and glassy rheology in soft and living matter. Non-diffusive slow dynamics and aging in materials characterised by crowding of the constituents can be explained in terms of structural rearrangement or remodelling events that occur within the jammed state. In this context, we introduce the jamming phase diagram proposed by Liu and Nagel to understand the ergodic-nonergodic transition in these systems, and discuss recent theoretical attempts to explain the unusual, faster-than-exponential dynamical structure factors observed in jammed soft materials. We next focus on the anomalous rheology (flow and deformation behaviour) ubiquitous in soft matter characterised by metastability and structural disorder, and refer to the Soft Glassy Rheology (SGR) model that quantifies the mechanical response of these systems and predicts aging under suitable conditions. As part of a survey of experimental work related to these issues, we present x-ray photon correlation spectroscopy (XPCS) results of the aging of laponite clay suspensions following rejuvenation. We conclude by exploring the scientific literature for recent theoretical advances in the understanding of these models and for experimental investigations aimed at testing their predictions.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-06-17T12:28:35Z</published>
+    <arxiv:comment>22 pages, 5 postscript figures; invited review aricle, to appear in special issue on soft matter in Solid State Communications</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Ranjini Bandyopadhyay</name>
+    </author>
+    <author>
+      <name>Dennis Liang</name>
+    </author>
+    <author>
+      <name>James L. Harden</name>
+    </author>
+    <author>
+      <name>Robert L. Leheny</name>
+    </author>
+    <arxiv:doi>10.1016/j.ssc.2006.06.023</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ssc.2006.06.023" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.11722v2</id>
+    <title>Geometric Learning of Knot Topology</title>
+    <updated>2023-10-20T10:23:08Z</updated>
+    <link href="https://arxiv.org/abs/2305.11722v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.11722v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Knots are deeply entangled with every branch of science. One of the biggest open challenges in knot theory is to formalise a knot invariant that can unambiguously and efficiently distinguish any two knotted curves. Additionally, the conjecture that the geometrical embedding of a curve encodes information on its underlying topology is, albeit physically intuitive, far from proven. Here we attempt to tackle both these outstanding challenges by proposing a neural network (NN) approach that takes as input a geometric representation of a knotted curve and tries to make predictions of the curve's topology. Intriguingly, we discover that NNs trained with a so-called geometrical "local writhe" representation of a knot can distinguish curves that share one or many topological invariants and knot polynomials, such as mutant and composite knots, and can thus classify knotted curves more precisely than some knot polynomials. Additionally, we also show that our approach can be scaled up to classify all prime knots up to 10-crossings with more than 95\% accuracy. Finally, we show that our NNs can also be trained to solve knot localisation problems on open and closed curves. Our main discovery is that the pattern of "local writhe" is a potentially unique geometric signature of the underlying topology of a curve. We hope that our results will suggest new methods for quantifying generic entanglements in soft matter and even inform new topological invariants.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-19T14:58:18Z</published>
+    <arxiv:comment>Accepted in Soft Matter</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Soft Matter, 2024,20, 71-78</arxiv:journal_ref>
+    <author>
+      <name>Joseph Lahoud Sleiman</name>
+    </author>
+    <author>
+      <name>Filippo Conforto</name>
+    </author>
+    <author>
+      <name>Yair Augusto Gutierrez Fosado</name>
+    </author>
+    <author>
+      <name>Davide Michieletto</name>
+    </author>
+    <arxiv:doi>10.1039/D3SM01199B</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1039/D3SM01199B" title="doi"/>
+  </entry>
+</feed>

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce dépôt, citez-le ainsi. Travail en cours, non relu par des pairs."
 title: "Frustrated optimality: a neuro-symbolic research programme"
-version: 3.8.0
-date-released: 2026-12-17
+version: 3.9.0
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality"
 authors:
@@ -15,5 +15,5 @@ keywords:
   - certified numerics
   - ball arithmetic
   - universal optimality
-abstract: "Zéros de la zêta d'Epstein du réseau de Leech dans Re s > 12, certifiés par arithmétique de boules (Arb) et principe de l'argument. L'existence d'une infinité de tels zéros est démontrée par Nakamura et Pańkowski (J. Math. Anal. Appl. 433, 2016, cor. 1.6) et Proskurin (Zap. Nauchn. Semin. POMI 404, 2012) a calculé 3,2 millions de zéros, de parties réelles entre 11,13 et 12,85 (donc certains seulement dans Re s > 12), sans certificat ; nous ajoutons des certificats, et des preuves Lean 4 (tier A proposé, en attente de relecture humaine) : un zéro explicite, une infinité de zéros, aucun zéro pour Re s >= 13,412. Résultat de calcul, non relu par des pairs."
+abstract: "Zéros de la zêta d'Epstein du réseau de Leech dans Re s > 12, certifiés par arithmétique de boules (Arb) et principe de l'argument. L'existence d'une infinité de tels zéros est démontrée par Nakamura et Pańkowski (J. Math. Anal. Appl. 433, 2016, cor. 1.6) et Proskurin (Zap. Nauchn. Semin. POMI 404, 2012) a calculé 3,2 millions de zéros, de parties réelles entre 11,13 et 12,85 (donc certains seulement dans Re s > 12), sans certificat ; nous ajoutons des certificats, et des preuves Lean 4 (tier A, accepté par l'auteur le 17 décembre 2026 après vérification par un second agent ; seconde certification indépendante sur une autre machine) : un zéro explicite, une infinité de zéros, aucun zéro pour Re s >= 13,412. Résultat de calcul, non relu par des pairs."
 doi: 10.5281/zenodo.25205382

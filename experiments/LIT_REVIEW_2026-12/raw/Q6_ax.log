@@ -1,0 +1,30 @@
+## 2026-12-18 06:44:19 [ax] query: au:Betermin AND abs:"completely monotone" AND abs:lattice
+url: http://export.arxiv.org/api/query?search_query=au%3ABetermin+AND+abs%3A%22completely+monotone%22+AND+abs%3Alattice&start=0&max_results=20&sortBy=relevance
+total hits: 6; shown: 6
+  arXiv:2103.10286v2 | 2021-03-18 | Laurent Bétermin | On energy ground states among crystal lattice structures with prescribed bonds
+  arXiv:1809.00473v3 | 2018-09-03 | Laurent Bétermin | Minimal Soft Lattice Theta Functions
+  arXiv:1806.02233v3 | 2018-06-05 | Laurent Bétermin; Mircea Petrache | Optimal and non-optimal lattices for non-completely monotone interaction potentials
+  arXiv:1704.02887v2 | 2017-04-10 | Laurent Bétermin; Hans Knüpfer | On Born's conjecture about optimal distribution of charges for an infinite ionic crystal
+  arXiv:1710.05581v2 | 2017-10-16 | Laurent Bétermin; Hans Knüpfer | Optimal lattice configurations for interacting spatially extended particles
+  arXiv:1502.03839v2 | 2015-02-12 | Laurent Bétermin | 2D Theta Functions and Crystallization among Bravais Lattices
+
+## 2026-12-18 06:44:21 [ax] query: au:Petrache AND abs:lattice AND abs:Gaussian
+url: http://export.arxiv.org/api/query?search_query=au%3APetrache+AND+abs%3Alattice+AND+abs%3AGaussian&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-18 06:44:22 [ax] query: abs:"sum of Gaussians" AND abs:lattice AND abs:optimal
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22sum+of+Gaussians%22+AND+abs%3Alattice+AND+abs%3Aoptimal&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+
+## 2026-12-18 06:44:24 [ax] query: abs:"universal optimality" AND abs:perturbation
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22universal+optimality%22+AND+abs%3Aperturbation&start=0&max_results=10&sortBy=relevance
+total hits: 4; shown: 4
+  arXiv:2510.00348v1 | 2025-09-30 | Alperen Tercan; Necmiye Ozay | Initial Distribution Sensitivity of Constrained Markov Decision Processes
+  arXiv:2605.03405v1 | 2026-05-05 | Alexander Matyasko; Xin Lou; Indriyati Atmosukarto; Wei Zhang | TsallisPGD: Adaptive Gradient Weighting for Adversarial Attacks on Semantic Segmentation
+  arXiv:2603.01454v1 | 2026-03-02 | Duoxun Tang; Dasen Dai; Jiyao Wang; Xiao Yang; Jianyu Wang; Siqi Cai | VidDoS: Universal Denial-of-Service Attack on Video-based Large Language Models
+  arXiv:2609.39191v1 | 2026-09-30 | Dmitry Sinelshchikov; Nikols Amaru Mora Millán; Miguel Perales-Patón; Juan Belmonte-Beitia; Matteo Italia | Combining standard chemoradiotherapy with CAR-T cell therapy in malignant gliomas: Insights from an impulsive mathematical framework and virtual trials
+
+## 2026-12-18 06:44:25 [ax] query: abs:"Gaussian core model" AND abs:"phase transition" AND abs:lattice
+url: http://export.arxiv.org/api/query?search_query=abs%3A%22Gaussian+core+model%22+AND+abs%3A%22phase+transition%22+AND+abs%3Alattice&start=0&max_results=15&sortBy=relevance
+total hits: 0; shown: 0
+

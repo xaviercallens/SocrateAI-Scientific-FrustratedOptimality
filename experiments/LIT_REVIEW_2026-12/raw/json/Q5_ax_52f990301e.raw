@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/DMYai3Oi7jnvsu7KA8vWtRITpUY</id>
+  <title>arXiv Query: search_query=abs:quasicrystal AND abs:"two length scale" AND abs:stability&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-18T05:30:52Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:quasicrystal+AND+(abs:%22two+length+scale%22+AND+abs:stability)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1602.05361v1</id>
+    <title>Three-dimensional Phase Field Quasicrystals</title>
+    <updated>2016-02-17T10:33:45Z</updated>
+    <link href="https://arxiv.org/abs/1602.05361v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1602.05361v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the formation and stability of icosahedral quasicrytalline structures using a dynamic phase field crystal model. Nonlinear interactions between density waves at two length scales stabilize three-dimensional quasicrystals. We determine the phase diagram and parameter values required for the quasicrystal to be the global minimum free energy state. We demonstrate that traits that promote the formation of two-dimensional quasicrystals are extant in three dimensions, and highlight the characteristics required for 3D soft matter quasicrystal formation.</summary>
+    <category term="nlin.PS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-02-17T10:33:45Z</published>
+    <arxiv:comment>5 pages, 5 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="nlin.PS"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 117, 075501 (2016)</arxiv:journal_ref>
+    <author>
+      <name>P. Subramanian</name>
+    </author>
+    <author>
+      <name>A. J. Archer</name>
+    </author>
+    <author>
+      <name>E. Knobloch</name>
+    </author>
+    <author>
+      <name>A. M. Rucklidge</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.117.075501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.117.075501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1505.07300v1</id>
+    <title>Stability of Two-Dimensional Soft Quasicrystals</title>
+    <updated>2015-05-26T09:22:03Z</updated>
+    <link href="https://arxiv.org/abs/1505.07300v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.07300v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The relative stability of two-dimensional soft quasicrystals is examined using a recently developed projection method which provides a unified numerical framework to compute the free energy of periodic crystal and quasicrystals. Accurate free energies of numerous ordered phases, including dodecagonal, decagonal and octagonal quasicrystals, are obtained for a simple model, i.e. the Lifshitz-Petrich free energy functional, of soft quasicrystals with two length-scales. The availability of the free energy allows us to construct phase diagrams of the system, demonstrating that, for the Lifshitz-Petrich model, the dodecagonal and decagonal quasicrystals can become stable phases, whereas the octagonal quasicrystal stays as a metastable phase.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-26T09:22:03Z</published>
+    <arxiv:comment>11 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. E 92, 042159 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Jiajun Tong</name>
+    </author>
+    <author>
+      <name>Pingwen Zhang</name>
+    </author>
+    <author>
+      <name>An-Chang Shi</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.92.042159</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.92.042159" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1903.07859v2</id>
+    <title>Stability of three-dimensional icosahedral quasicrystals in multi-component systems</title>
+    <updated>2019-09-05T14:50:42Z</updated>
+    <link href="https://arxiv.org/abs/1903.07859v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1903.07859v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The relative stability of three-dimensional icosahedral quasicrystals in multi-component systems has been investigated based on a coupled-mode Swift-Hohenberg model with two-length-scales. A recently developed projection method, which provides a unified numerical framework to study periodic crystals and quasicrystals, is used to compute free energies to high accuracy. Compared with traditional approaches, the advantage of the projection method has been also discussed detailedly. A rigorous and systematical computation demonstrates that three-dimensional icosahedral quasicrystal, two-dimensional decagonal quasicrystal are stable phases in such a simple multi-component coupled-mode Swift-Hohenberg model. The result extends the multiple length-scales interaction mechanism which can stabilize quasicrystals from single-component to multi-component systems.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-03-19T07:01:16Z</published>
+    <arxiv:comment>17 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Kai Jiang</name>
+    </author>
+    <author>
+      <name>Wei Si</name>
+    </author>
+    <arxiv:doi>10.1080/14786435.2019.1671997</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1080/14786435.2019.1671997" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.14194v2</id>
+    <title>Design of linear block copolymers and ABC star terpolymers that produce two length scales at phase separation</title>
+    <updated>2023-10-11T11:11:22Z</updated>
+    <link href="https://arxiv.org/abs/2304.14194v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.14194v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals (materials with long range order but without the usual spatial periodicity of crystals) were discovered in several soft matter systems in the last twenty years. The stability of quasicrystals has been attributed to the presence of two prominent length scales in a specific ratio, which is 1.93 for the twelve-fold quasicrystals most commonly found in soft matter. We propose design criteria for block copolymers such that quasicrystal-friendly length scales emerge at the point of phase separation from a melt, basing our calculations on the Random Phase Approximation. We consider two block copolymer families: linear chains containing two different monomer types in blocks of different lengths, and ABC star terpolymers. In all examples, we are able to identify parameter windows with the two length scales having a ratio of 1.93. The models that we consider that are simplest for polymer synthesis are, first, a monodisperse A_L B A_S B melt and, second, a model based on random reactions from a mixture of A_L, A_S and B chains: both feature the length scale ratio of 1.93 and should be relatively easy to synthesise.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.PS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-27T14:00:02Z</published>
+    <arxiv:comment>37 pages, 8 figures, Dataset available at https://doi.org/10.5518/1333</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Macromolecules 2023, 56, 7847-7859</arxiv:journal_ref>
+    <author>
+      <name>Merin Joseph</name>
+    </author>
+    <author>
+      <name>Daniel J. Read</name>
+    </author>
+    <author>
+      <name>Alastair M. Rucklidge</name>
+    </author>
+    <arxiv:doi>10.1021/acs.macromol.3c00800</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1021/acs.macromol.3c00800" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.03486v2</id>
+    <title>Freezing of two-length-scale systems: complexity, universality and prediction</title>
+    <updated>2020-11-24T04:57:22Z</updated>
+    <link href="https://arxiv.org/abs/1912.03486v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.03486v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Two-length-scale pair potentials arise ubiquitously in condensed matter theory as effective interparticle interactions in molecular, metallic and soft matter systems. The existence of two different bond lengths generated by the shape of potential causes complex behavior in even one-component systems: polymorphism in solid and liquid states, water-like anomalies, the formation of quasicrystals and high stability against crystallization. Here we address general properties of freezing in one-component two-length-scale systems and argue that the formation of solid phases during cooling a liquid is essentially determined by the radial distribution function (RDF) of the liquid. We show that different two-length-scale systems having similar RDF freeze into the same solid phases. In most cases, the similarity between RDFs can be expressed by the proximity of two dimensionless effective parameters: the ratio between effective bond lengths, $λ$, and the fraction of short-bonded particles $φ$. We validate this idea by studying the formation of different solid phases in different two-length-scale systems. The method proposed allows predicting effectively the formation of solid phases in both numerical simulations and self-assembling experiments in soft matter systems with tunable interactions.</summary>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-07T10:35:08Z</published>
+    <arxiv:comment>7 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.chem-ph"/>
+    <author>
+      <name>R. E. Ryltsev</name>
+    </author>
+    <author>
+      <name>N. M. Chtchelkatchev</name>
+    </author>
+    <author>
+      <name>V. Ankudinov</name>
+    </author>
+    <author>
+      <name>V. N. Ryzhov</name>
+    </author>
+    <author>
+      <name>M. Apel</name>
+    </author>
+    <author>
+      <name>P. K. Galenko</name>
+    </author>
+  </entry>
+</feed>

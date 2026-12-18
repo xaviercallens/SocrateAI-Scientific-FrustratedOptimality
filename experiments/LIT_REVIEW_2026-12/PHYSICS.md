@@ -7,7 +7,7 @@ MEM = from memory, NOT verified (flagged, never used as evidence).
 Raw search logs: raw/PHYS_*.log (+ raw/json/), produced with tools/search.py (zbMATH Open API, arXiv export API,
 generic User-Agent, only scientific terms and published authors' names sent) and raw/PHYS_alphaxiv.log (alphaXiv MCP).
 
-(status: complete 2026-12-15)
+(status: complete 2026-12-15; Q4 added 2026-12-17, same reading codes and raw/ convention, searches tagged `Q4_*`)
 
 ## 0. Headline findings so far (updated as the review proceeds)
 
@@ -199,6 +199,239 @@ I9. SDP / bootstrap and Cohn-Elkies style lower bound for P3 [Bertucci-Bonifacio
   as an SDP. Why it helps: gives a non-perturbative lower bound that does not see the Hessian at all. Caveat: these bounds are
   sharp only in d = 2, 4, 8, 24; in d = 3 they are not expected to be sharp (B-B upper bound 1.3381 vs 4/3). Cheap test: LP with
   a handful of Gaussian test functions for a two-scale version, see how far below 6.845e-4 it lands.
+
+## Q4. Diamond lattice, rock-salt (charged) structures, soft-matter diamond-forming potentials
+
+Started 2026-12-17, requested by Xav ("diamant, sel et matière molle"). Scope: (i) is there a rigorous ground-state
+optimality proof for the diamond lattice/network, analogous to the FCC/BCC proofs in H-2; (ii) is there one for the
+rock-salt (two-charge alternating cubic) structure, which F18 PREREG explicitly puts out of scope for 3D; (iii) what
+does the soft-matter literature say about potentials that favour a diamond or rock-salt ground state, as a possible
+bridge between F18's charged periodic sets (1D/2D, out-of-scope 3D) and the m.c.c./BCT programme (P1-P3). Searches:
+`raw/Q4_zb.log`, `raw/Q4_ax.log` (zbMATH Open API + arXiv export API, `tools/search.py`); full texts via alphaXiv MCP.
+
+### (a) Rock-salt / charged lattices: PROVEN (Born's conjecture)
+- Bétermin-Knüpfer, "On Born's conjecture about optimal distribution of charges for an infinite ionic crystal",
+  arXiv:1704.02887 [READ: abstract, intro, Thm/Cor statements] — **proves Born's 1921 conjecture**: among periodic
+  ±1 charge distributions on a FIXED d-dimensional orthorhombic (in particular cubic) lattice, the rock-salt
+  alternation is the energy minimiser, for a class of completely monotone interaction potentials that includes
+  Coulomb for d ≥ 3; also proves optimality of a two-component honeycomb charge distribution on the 2D triangular
+  lattice. Method: reduces the charge-optimisation problem to a minimisation of a *translated* lattice theta
+  function (direct structural analogue of the theta-function tools already used in the F9/F10 m.c.c. programme
+  and in F18's Dirichlet-series/Euler-product machinery).
+- Bétermin-Faulhuber-Knüpfer, "On the optimality of the rock-salt structure among lattices with charge
+  distributions", arXiv:2004.04553 [READ: abstract, intro, theorem statements (2.1-2.7), Conjecture 2.7] — extends
+  (a) to let the LATTICE SHAPE also vary (not just the charge pattern on a fixed lattice): proves the d-dimensional
+  rock-salt structure (cubic lattice, alternating ±1 charges) is always a *critical point* among periodic
+  charge/lattice structures of fixed density, for a large class of potentials (Thm 2.1); proves high-density
+  minimality and low-density non-optimality for inverse-power-law and Gaussian potentials among orthorhombic
+  lattices (Thms 2.2-2.6); states as **Conjecture 2.7** (open) that rock-salt is the GLOBAL minimiser among *all*
+  lattices and periodic charges (not just orthorhombic), supported numerically in d = 2, 3, 8; in d = 2 they find a
+  phase transition "triangular → rhombic → square → rectangular" in the minimiser's shape as density decreases —
+  structurally the direct 2-charge analogue of the Bain/cuboidal path (FCC-mcc-BCC) already in H-1/H-3/I3.
+- These two papers jointly answer the "salt" half of the request: optimality of rock-salt on a fixed lattice is a
+  THEOREM (Born's conjecture, proved 2018); optimality of rock-salt over ALL lattices is a stated open CONJECTURE
+  (2020), not yet proved even at a single density, and apparently never numerically contradicted.
+
+### (b) Diamond lattice: NOT a proven ground state of any natural pair potential
+- No analogue of Born's theorem was found for the diamond lattice. Targeted queries (`Q4_zb`, `Q4_ax`:
+  "diamond lattice ground state", "diamond cubic periodic minimize", zbMATH "diamond lattice optimality") return
+  no rigorous optimality proof for the diamond network under a radially symmetric pair potential; the only proved
+  3D non-FCC/BCC lattice ground state found anywhere in this review (H-2, Luo-Wei LJ, arXiv:2611.19696) is BCT, not
+  diamond.
+- Jain-Errington-Truskett, arXiv:1309.1132 [READ in full] (companion: Jain-Errington-Truskett, Soft Matter 9, 3866
+  (2013), not on arXiv, ABS only via citation) — **soft matter**, not a proof: an *inverse-designed* isotropic,
+  convex, short-range repulsive pair potential φ_dia, obtained by numerical optimisation (not derived from a
+  physical model), has diamond as its T = 0 ground state over "a wide range of densities" (claimed, not proved for
+  all densities — a finite candidate-lattice comparison at T=0, then free-energy MC at T>0). At finite T the
+  diamond phase survives as a stable region of the phase diagram alongside FCC, BCC, hexagonal, A7, A20, βSn. A
+  companion potential φ_sc favours simple cubic instead; the two potentials differ only "subtly" (shoulder height),
+  which the authors note is itself worth explaining. Marcotte-Stillinger-Torquato (cited as refs. 28-29, 35 in
+  1309.1132; NOT read, MEM-level only via citation) independently found a similar diamond-forming potential by a
+  different inverse-design method ⇒ the qualitative shape of "a diamond-favouring potential" is robust across
+  methods, but in every case the potential is FOUND BY SEARCH, not derived, and the optimality is checked against a
+  finite candidate list, not proved.
+- Grason-Thomas, "How does your gyroid grow?: A mesoatomic perspective on supramolecular, soft matter network
+  crystals", arXiv:2212.00938 [ABS/listing only] and related triply-periodic-minimal-surface hits (Hao Chen
+  2608.02120, 1610.07926; Duque et al. 2309.04632) [ABS/listing]: diamond (and gyroid) networks appear throughout
+  self-assembling soft matter (block copolymers, DNA/protein assemblies) as triply-periodic *minimal-surface*
+  network phases, a different (continuum, surface-energy) optimality criterion from the discrete pair-potential
+  lattice-energy criterion used everywhere else in this review (F9/F10/F18); not cross-checked against the
+  discrete criterion and NOT used as evidence for anything here.
+
+### (c) Verdict Q4
+- **Rock-salt / salt**: fixed-lattice optimality is a theorem (Bétermin-Knüpfer 2018, Born's conjecture); all-lattice
+  optimality is an explicit, numerically-supported open conjecture (Bétermin-Faulhuber-Knüpfer 2020, Conjecture
+  2.7), not contradicted by anything found here. This is the strongest, most citable prior-art result among the
+  three topics, and it directly abuts F18's own stated scope boundary (F18 PREREG §0: "3D (diamond, hcp…) … out of
+  scope, each needs its own preregistration" — rock-salt in 3D is the charged/2-colour case of exactly that
+  boundary, 1D/2D versions of which F18 E1-E4 already test).
+- **Diamond**: NOT FOUND as a proven ground state of any completely-monotone or other "natural" (non-inverse-
+  designed) pair potential, in 3D or otherwise; it appears only as (i) a numerically inverse-designed soft-matter
+  target (Jain-Errington-Truskett and others; empirical, finite-candidate-list optimality, not a proof) and (ii) a
+  continuum minimal-surface network phase (different optimality notion, not reconciled with the lattice-energy
+  one). No contradiction of anything in the repository was found; this is a genuine gap, not a new result.
+- **Soft matter** (as a general topic, beyond Q2's GCM/cluster-crystal coverage): the diamond/simple-cubic inverse-
+  design literature (b) is the main new thread; it does not touch P1-P3 (BCT/mcc) directly, but it is a second,
+  independent illustration — alongside the Bain-path soft matter already in Q2 — that THREE-dimensional,
+  low-symmetry (non-FCC/BCC/cubic) lattice and network ground states do occur for engineered isotropic potentials,
+  reinforcing that an mcc/BCT ground state for a *natural* (not inverse-designed) potential, as in F9/F10, would
+  still be the first instance among potentials not specifically built to produce it.
+- Nothing here changes any tier in this repository; Q4 is Tier X (own synthesis of READ/ABS sources), same honesty
+  rules as Q1-Q3 apply (see Honesty notes below).
+
+### (d) Possible next steps (not started; no PREREG written, no compute run)
+- A genuine extension would be: F18-style, exact/finite tests of Conjecture 2.7 (rock-salt among ALL 3D lattices,
+  not just orthorhombic) restricted to a finite, preregistered family (e.g. the Bravais lattices already enumerated
+  for F9/F10, or a rational/CM-potential slice), independent of Bétermin-Faulhuber-Knüpfer's own numerics — this
+  reuses F18's Euler-product/charge-function machinery (E1-E4) directly, just in 3D and with charges instead of a
+  0/1 indicator.
+- Diamond has no analogous theorem to try to reproduce; any F-series work here would be exploratory (does OUR
+  m.c.c./BCT energy T_a, or F18's Euler-product energy, ever prefer a diamond-type periodic set for some parameter
+  range?), not a verification of a known result, and would need its own hypotheses and success criteria before any
+  run, per the project's preregistration rule.
+- Per Xav's instruction this session: write up this literature section tonight; a PREREG for either extension is
+  separate work, to be drafted next and shown to Xav before any computation (no tier claimed, nothing run).
+
+## Q5. Non-crystals: quasicrystals and other aperiodic ground states
+
+Started 2026-12-18, requested by Xav ("les non-cristaux"), continuing directly from F18 PREREG's third listed
+out-of-scope item ("quasicrystals... each needs its own preregistration", PREREG §0) and from Q4's diamond/
+rock-salt pattern. Question: is there any potential — physical or soft-matter, proved or merely numerical — whose
+TRUE (T = 0) ground state is a quasicrystal or other aperiodic configuration, as opposed to a periodic one that
+merely resembles one (an "approximant")? Searches: `raw/Q5_zb.log`, `raw/Q5_ax.log`; full texts via alphaXiv MCP.
+
+### (a) Rigorous mathematics: a proved 1D aperiodic ground state EXISTS, but as an instability result
+- Hamrick-Radin, "The symmetry of ground states under perturbation", J. Stat. Phys. 21 (1979) 601-607 [cited via
+  Blanc-Lewin arXiv:1504.01153 §2.3, ref. [124]; NOT read directly, MEM-level citation only] — construct an
+  explicit 1D pair potential (an arbitrarily small, highly oscillating perturbation of a potential whose own ground
+  state IS periodic/equidistant, à la Ventevogel-Nijboer) whose ground state has NO periodicity at all. Blanc-Lewin
+  state the moral explicitly: "crystallization is an unstable property if V is perturbed by a small but highly
+  oscillating function" (§2.3) — i.e. the known 1D aperiodic ground state is a genuine theorem, but it is also a
+  demonstration of FRAGILITY, not of a robust or natural mechanism, and it is 1D only. Blanc-Lewin cite no analogous
+  d ≥ 2 result anywhere in their survey (their only other quasicrystal-related citation is Radin, "Crystals and
+  quasicrystals: a continuum model", Comm. Math. Phys. 105 (1986) 385-390 [cited, NOT read], listed but not
+  discussed in the body text we read). This is the strongest rigorous result found on this topic, and it already
+  tempers any hope of a "natural" aperiodic ground state in higher dimensions.
+- No d ≥ 2 or d = 3 analogue — a potential proved (not merely simulated) to have a quasicrystalline or other
+  aperiodic T = 0 ground state — was found anywhere in this review, in Blanc-Lewin's own extensive 2015 survey of
+  the crystallization conjecture or in the targeted searches below.
+
+### (b) Soft matter / molecular dynamics: quasicrystals are consistently ENTROPY-stabilized, not T=0 ground states
+- Barkan-Diamant-Lifshitz, arXiv:1005.5257 [READ in full] — explains the stability of DODECAGONAL soft-matter
+  quasicrystals via a mean-field coarse-grained free energy: two characteristic length scales in the Fourier
+  transform of the pair potential (ratio ≈ 2cos(π/12)) PLUS effective three-body terms from translational entropy
+  (the Lifshitz-Petrich mechanism, already cross-referenced from Q2). The stabilization is explicitly a FINITE-
+  TEMPERATURE, free-energy (entropy-included) result: "the delicate interplay between interaction and entropy can
+  give rise to stable quasicrystals" — not a T = 0 energy minimisation. Octagonal and decagonal symmetries are
+  stated (citing Lifshitz-Petrich 1997) to be UNREACHABLE by this mechanism at all, "due to insufficiently-many
+  resonant triplets of modes": a genuine structural obstruction for 12-fold order specifically, within this model.
+- Engel-Trebin, arXiv:0709.4399 [READ in full] — a concrete, simulated Lennard-Jones-Gauss (two-length-scale)
+  model that DOES form a decagonal quasicrystal above a critical temperature T_c. Crucially, the paper's own stated
+  conclusion is the opposite of a quasicrystal ground state: "the decagonal phase is stabilized by the entropy of
+  phason fluctuations... the quasicrystal cannot be stable at T = 0" (their final section), demonstrated directly —
+  the periodic approximant "Xi" has strictly lower potential energy (E = -6.70 vs -6.66 for the quasicrystal) over
+  a grid of 2601 competing periodic approximants, and one of the two phason elastic constants at the quasicrystal's
+  saddle point is NEGATIVE (λ₂ = -2.1), which is itself the mechanism of the T=0 instability. This is a rare case
+  where a paper explicitly tests and REJECTS "quasicrystal is the ground state" for its own model, in its own
+  words — the cleanest negative result found anywhere in this review (Q1-Q5).
+- Haji-Akbari et al., arXiv:1012.5138 (Nature 2010, cited via zbMATH) [ABS only] and Damasceno-Glotzer-Engel,
+  arXiv:1702.08678 [ABS only]: hard-tetrahedra and other hard/soft-particle simulations finding quasicrystalline
+  or quasicrystal-APPROXIMANT phases; in all cases these are finite-T simulation results (densely packed /
+  self-assembled), not T=0 ground-state proofs, and not read in enough depth here to say more.
+- The broader phase-field-crystal / Lifshitz-Petrich numerical literature (Jiang-Zhang and collaborators,
+  arXiv:1505.07300, 1903.07859, 1602.05361, 1912.03486, and others found in `raw/Q5_ax.log`) studies STABILITY
+  (free-energy local minima, phase diagrams) of quasicrystal-forming free energies, never a T = 0 global
+  optimality proof; none read beyond title/abstract here.
+
+### (c) Verdict Q5
+- **A rigorous, non-fragile, natural (not adversarially constructed) potential with a quasicrystalline or other
+  aperiodic T = 0 GLOBAL ground state: NOT FOUND**, in mathematics or in physics/soft matter, in anything read or
+  listed in this review. The one existing mathematical proof of an aperiodic ground state (Hamrick-Radin 1979) is
+  explicitly a 1D instability/perturbation construction, not a natural mechanism, and has no known higher-
+  dimensional analogue even as a citation in a 2015 survey devoted to exactly this question.
+  **Every physics/soft-matter quasicrystal result read in detail explicitly attributes stability to ENTROPY at
+  T > 0**, and in the one case with an explicit T = 0 energy comparison (Engel-Trebin), the quasicrystal LOSES to a
+  periodic approximant and is shown unstable at T = 0 by its own phason elastic constants.
+- This sharpens, rather than just extends, the Q2/Q4 "NOT FOUND" pattern (H-2, Q2(b), Q4(c) for diamond): for
+  diamond and mcc/BCT the question is open (no proof either way for a natural potential); for quasicrystals, the
+  one detailed case checked (Engel-Trebin) is a stated NEGATIVE result at T = 0, and the general soft-matter
+  mechanism (Lifshitz-Petrich / Barkan-Diamant-Lifshitz) is BY CONSTRUCTION an entropic, T > 0 phenomenon, not a
+  T = 0 energy statement at all — so there is no candidate mechanism here analogous to F9/F10's m.c.c./BCT (a true
+  T = 0 energy minimiser for a specific potential), only finite-temperature stabilisation.
+- Nothing here changes any tier in this repository. Tier X (own synthesis of READ/ABS/MEM sources), same honesty
+  rules as Q1-Q4.
+
+### (d) Possible next steps (not started; no PREREG written, no compute run)
+- The cleanest, most F-series-shaped question raised by (a)/(b) is NOT "does a quasicrystal ever win at T=0" (every
+  detailed case found says no, or is fragile/1D) but the T=0 side of F9/F10's own programme: is m.c.c./BCT's win
+  over FCC/BCC for f_a (a > a_c) itself fragile in the Hamrick-Radin sense (destroyed by an arbitrarily small
+  oscillating perturbation of f_a), or robust? This is answerable with the EXISTING F9/F10 Hessian/perturbation
+  machinery, reusing P1-P3's own tools, and is a genuinely new question this review raises — not started, no
+  PREREG. A draft (not frozen, not run) is at `experiments/F20_mcc_robustness/PREREG.md`.
+- A second possible thread: Engel-Trebin's phason-elastic-constant argument (λ₂ < 0 ⇒ T=0 instability) is a
+  reusable DIAGNOSTIC, not specific to their potential; checking whether an analogous "quasicrystal-vs-approximant"
+  comparison can even be POSED for F18's Euler-product/charge machinery (which has no phason degree of freedom, no
+  geometric tiling structure) is unclear and would need its own scoping before any PREREG.
+- Per Xav's instruction this session: literature only, nothing run; any next step needs its own PREREG and his
+  sign-off, same rule as Q4.
+
+## Q6. Robustness of the m.c.c. win; further leads (2026-12-18, Xav: "améliore et cherche d'autres pistes")
+
+Searches: `raw/Q6_zb.log`, `raw/Q6_ax.log`. Full text via alphaXiv MCP.
+
+### (a) The right framework already exists: signed superpositions of Gaussians (Bétermin-Petrache)
+- Bétermin-Petrache, "Optimal and non-optimal lattices for non-completely monotone interaction potentials",
+  Anal. Math. Phys. 9 (2019) 2033-2073, arXiv:1806.02233 [READ: abstract, Thm 1.5, Question 1.6]. They write
+  f(r²) = ∫ e^{-t r²} dμ_f(t) (μ_f = inverse Laplace transform, a signed Radon measure) and give minimality /
+  non-minimality criteria from the SIGN of μ_f near 0 and near +∞ (Thm 1.5: if μ_f < 0 on (0, r0), resp. on
+  (r0, ∞), the universal minimiser L_m of the theta functions loses at large, resp. small, scale). Their
+  **Question 1.6** asks: "how negative can μ_f be while the triangular lattice stays the minimiser at all scales?"
+- Consequence for us: the perturbed potentials of F20 (f_a + δ Σ c_k e^{-π b_k r²}) have an ATOMIC μ, so the
+  energy is EXACTLY Σ (weights) × θ_L(scales) — computable with `F9_frontier/H2/arbtheta.py` by linearity, no
+  Fourier transform of an arbitrary g needed. F20 is a quantitative 3D instance of Bétermin-Petrache Question 1.6,
+  with the difference that in 3D there is no universal minimiser (FCC wins θ_L(t) at large t, BCC at small t), so
+  the m.c.c. win is itself a "frustration" between scales held together by the self-dual weighting.
+- The rest of Bétermin's line [listing only, `raw/Q6_ax.log`]: "Minimal soft lattice theta functions" 1809.00473;
+  "2D theta functions and crystallization among Bravais lattices" 1502.03839; "Optimal lattice configurations for
+  interacting spatially extended particles" (Bétermin-Knüpfer) 1710.05581 — the last one (smeared particles =
+  convolving f with a Gaussian) is a second natural perturbation family for F20, again Gaussian-closed.
+
+### (b) First quantitative observation (Tier X arithmetic on EXISTING numbers, no new run)
+Using D(b) = T_b(FCC) − T_b(mcc) already printed by `F9_frontier/H2/it02_output.txt` (committed, Arb mid-points) and
+the identity f_{1/b} = b^{3/2} f_b (so D(1/b) = b^{3/2} D(b)): for the self-dual perturbation f_a + δ f_b (which
+keeps m.c.c. a critical point, since it keeps the L ↦ L* symmetry), the m.c.c.-vs-FCC margin is D(a) + δ D(b), so
+FCC/BCC win back as soon as δ > δ*(a, b) = D(a) / (−D(b)) for 1/a_c < b < a_c. Values:
+
+| a \ b | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 10.7 |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 1.3e-17 | 1.2e-16 | 2.6e-15 | 7.4e-14 | 9.4e-11 | 2.0e-7 | 1.1e-3 | 0.23 |
+| 13 | 5.6e-19 | 5.2e-18 | 1.2e-16 | 3.3e-15 | 4.2e-12 | 8.9e-9 | 4.7e-5 | 1.0e-2 |
+
+Reading: in sup norm the global m.c.c. win is extremely fragile (adding 1.3e-17 · f_1 to f_12 gives the win back to
+FCC/BCC), but the mechanism is NOT the Hamrick-Radin one (oscillation); it is a SCALE mismatch: every
+lattice-dependent quantity of f_a is O(e^{-π a λ²}) ≈ 1e-20 at a = 12, while a broader Gaussian has lattice-dependent
+part O(1e-3). Relative to its own scale the win is not knife-edge (D/(T(FCC)−2) = 3.4% at a = 12, same file).
+So "robust or fragile" has no meaning until the norm is fixed; F20's draft hypothesis H1 (frequency matters) is
+probably the wrong variable — the operative variable is the perturbation's scale b. F20 is revised accordingly.
+Also: for δ > 0 the perturbed potential stays completely monotone in r², so the H-3 Torquato-Stillinger
+counterexample survives exactly on 0 ≤ δ < δ*(a, b): it is an open set, but very thin along broad directions.
+
+### (c) Other leads found or sharpened (not started; each needs its own PREREG)
+- L1 (phase diagram of the two-scale self-dual family). T_{a,b,δ} = T_a + δ T_b is a 3-parameter family of
+  self-dual CM energies containing F9-H2 as δ = 0. Map where m.c.c. is (i) the global lattice winner,
+  (ii) only a local minimum (metastable: global flip before local loss, which (b) suggests happens first since the
+  global margin is 3% of scale while the Hessian entries are O(1) of scale — to be checked), (iii) a saddle.
+  Exactly computable: δ* from D, local threshold from the diagonal Hessians (Lemma H holds for every radial
+  self-dual energy). This is the cleanest F20 round 1.
+- L2 (Bétermin-Knüpfer smeared particles, 1710.05581). Convolving f_a with a Gaussian of width ε maps f_a to
+  another two-Gaussian potential with shifted scales and weights; asks whether "spatially extended" particles keep
+  the m.c.c. phase. Gaussian-closed, same tools.
+- L3 (Engel-Trebin diagnostic, Q5(b)). Their T = 0 test (energy vs phason strain over 2601 approximants) is
+  a template for an honest "does any periodic non-lattice set beat m.c.c." check — H-3/I8 already list two-point
+  bases (hcp, D3+ type) as the missing competitors. F18's exact pair-zeta machinery computes such energies.
+- L4 (Bétermin-Petrache Thm 1.5 as a proof tool for P2). The sign pattern of μ for the self-dual f_a is two atoms
+  (scales a and 1/a, both positive); whether Thm 1.5's large/small-scale argument can be adapted to a two-atom
+  measure with NO universal minimiser (3D) is unchecked — a possible proof route for P2, complementary to I7.
 
 ## Ranked top 3 (for P1 first, then P2/P3)
 

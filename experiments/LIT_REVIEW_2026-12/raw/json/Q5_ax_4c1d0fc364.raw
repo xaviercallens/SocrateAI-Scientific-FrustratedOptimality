@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/u1vKp1jncfawpTW1GwH9z1o879M</id>
+  <title>arXiv Query: search_query=abs:"Penrose tiling" AND abs:energy AND abs:minimize&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-18T05:30:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Penrose+tiling%22+AND+(abs:energy+AND+abs:minimize)&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2409.12652v1</id>
+    <title>Stiff and Deformable Quasicrystalline Architected Materials</title>
+    <updated>2024-09-19T11:02:55Z</updated>
+    <link href="https://arxiv.org/abs/2409.12652v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.12652v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Architected materials achieve unique mechanical properties through precisely engineered microstructures that minimize material usage. However, a key challenge of low-density materials is balancing high stiffness with stable deformability up to large strains. Current microstructures, which employ slender elements such as thin beams and plates arranged in periodic patterns to optimize stiffness, are largely prone to instabilities, including buckling and brittle collapse at low strains. This challenge is here addressed by introducing a new class of aperiodic architected materials inspired by quasicrystalline lattices. Beam networks derived from canonical quasicrystalline patterns, such as the Penrose tiling in 2D and icosahedral quasicrystals in 3D, are shown to create stiff, stretching-dominated topologies with non-uniform force chain distributions, effectively mitigating the global instabilities observed in periodic designs. Numerical and experimental results confirm the effectiveness of these designs in combining stiffness and stable deformability at large strains, representing a significant advancement in the development of low-density metamaterials for applications requiring high impact resistance and energy absorption. Our results demonstrate the potential of deterministic quasi-periodic topologies to bridge the gap between periodic and random structures, while branching towards uncharted territory in the property space of architected materials.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-19T11:02:55Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Matheus I. N. Rosa</name>
+    </author>
+    <author>
+      <name>Konstantinos Karapiperis</name>
+    </author>
+    <author>
+      <name>Kaoutar Radi</name>
+    </author>
+    <author>
+      <name>Dennis M. Kochmann</name>
+    </author>
+  </entry>
+</feed>

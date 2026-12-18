@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.8, 17 décembre 2026 --- non relu par des pairs}
+\date{Version 3.9, 18 décembre 2026 --- non relu par des pairs}
 
 \begin{document}
 \maketitle
@@ -164,7 +164,9 @@ Il existe $51$ carrés fermés, centrés en des points $s_k$ avec $0<\Im s_k\le1
 demi-côté $10^{-2}$, $10^{-3}$ ou $10^{-4}$, chacun contenu dans $\Re s>12$ et chacun
 contenant exactement un zéro de $\zeta_{\Lambda_{24}}$ compté avec multiplicité. Le carré le
 plus à droite est centré en $12.69635\ldots+875.01124\ldots i$ et se trouve dans
-$\Re s>12.6864$ ; le plus à gauche est centré en $12.00265\ldots+269.76853\ldots i$.
+$\Re s>12.6863$ (bord gauche $12.68635\ldots$ ; la version~3.8 imprimait $12.6864$, une borne inférieure arrondie
+vers le haut, voir \texttt{LL.md}, LL-16 ; le disque Lean du théorème~\ref{thm:leech51} donne $\Re s>12.6961$ pour le
+même zéro) ; le plus à gauche est centré en $12.00265\ldots+269.76853\ldots i$.
 \end{theorem}
 \noindent\emph{Méthode.} Le nombre d'enroulement de $Z$ le long du bord de chaque carré est encadré par
 l'arithmétique d'intervalles (boules) d'Arb \cite{Arb} ; $\zeta(s)$ et $\zeta(s-11)$ sont
@@ -814,8 +816,10 @@ paramètres exécuté localement (JEPA-LeanLM~v3, CPU ; test non archivé dans l
 répondu à deux buts de test en $100$ à $130$ secondes chacun ; aucune des deux réponses n'a
 compilé (l'une cite un lemme qui n'existe pas). C'est la vérification symbolique qui a rendu
 les deux échecs inoffensifs. Une troisième leçon est numérique : une borne inférieure lue
-comme « $12.696$ » à partir du centre d'un carré certifié vaut en réalité $12.6864$, le bord
-gauche du carré ; c'est le certificat, non le résumé, qui fait foi.
+comme « $12.696$ » à partir du centre d'un carré certifié vaut en réalité $12.68635\ldots$, le bord
+gauche du carré (la version~3.8 l'imprimait même arrondie vers le haut, $12.6864$ ; trouvé par la seconde certification
+indépendante, LL-16) ; c'est le certificat, non le résumé, qui fait foi, et une borne inférieure imprimée s'arrondit
+vers le bas.
 
 \section{Axes décisifs (F8) : ce qui est établi et ce qui ne l'est pas}\label{sec:f8}
 Quatre axes ont été préenregistrés (commit 85482d5) et exécutés par des producteurs indépendants, chacun suivi d'un vérificateur adverse. Rien ci-dessous n'est relu par des pairs ; les notes des vérificateurs sont dans \texttt{experiments/F8\_decisive/RESULTS.md}.
@@ -1127,7 +1131,14 @@ certificats Arb dans un environnement Python neuf aux paquets épinglés et les 
 étapes ont donné des certificats identiques aux archives (exécution par l'agent auteur du script, sur la machine du projet). Le
 niveau~2 (\texttt{repro/lean.sh}) compile M1--M4 et les énoncés F1, contrôle les axiomes et fait relire les modules par
 \texttt{leanchecker} ; le niveau~3 (\texttt{repro/lean.sh m3p}) y ajoute les $51$ zéros. Pour les durées mesurées, voir
-\texttt{REPRODUCE.md}. Personne d'extérieur au projet n'a encore reproduit ces résultats. Scripts, certificats et journaux :
+\texttt{REPRODUCE.md}. Les niveaux~0--1 ont aussi réussi sur une machine hébergée par GitHub (exécution 50058014004,
+certificats identiques). Une seconde certification indépendante du commit \texttt{1da4783}, sur une autre machine et avec
+une autre famille de modèles (Google Antigravity / Gemini), a reproduit les niveaux~0--3 en entier : $39/39$ modules Lean
+recompilés de zéro, $17/17$ contrôles d'axiomes, $39/39$ relectures par \texttt{leanchecker}, $39/39$ fichiers
+\texttt{.olean} identiques au bit près, ainsi que les certificats globaux des sections~\ref{sec:f8} et~\ref{sec:f9} ; elle n'a
+trouvé aucun contre-exemple mathématique, et quatre défauts dans les scripts de contrôle et la documentation, consignés
+dans \texttt{LL.md} (LL-16) et \texttt{repro/RED\_TEAM\_REPORT\_2026-12-17\_ANTIGRAVITY.md}. Aucune personne extérieure
+au projet n'a encore reproduit ces résultats. Scripts, certificats et journaux :
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality}
 (\texttt{experiments/}, \texttt{lean/}) et
 \url{https://github.com/xaviercallens/triangular-universal-optimality-lean}
