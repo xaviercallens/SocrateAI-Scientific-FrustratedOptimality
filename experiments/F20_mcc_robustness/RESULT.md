@@ -60,7 +60,7 @@ says inf g(b) is near b = 1 and that g(a) increases with a (ratio 0.053 → 0.82
 ## Correction after verification (2026-12-18, from `VERIFY.md` §4b; exploratory, mpmath floating point, not Arb)
 
 The producer's open point is answered **negatively**. g(a) has no finite limit: it grows exponentially (0.0041 at
-a = 30, 0.0061 at 60, 0.77 at 200, 6.2e3 at 400), because T(FCC) = θ_FCC + θ_BCC contains BCC, whose minimal norm
+a = 30, 0.0061 at 60, 0.77 at 200, 6.2e3 at 400), because T(FCC) = θ_FCC + θ_BCC contains BCC, whose squared minimal norm
 3·2^{2/3}/4 = 1.1906 is below m.c.c.'s (2√2 + 2)/4 = 1.2071, so D(a)/(T_a − 2) grows like e^{πa·0.0165} while
 h_Bain/(T_a − 2) grows like a². The ratio δ_FB/δ_loc reaches 1 at b = 1 for a* ∈ [48.3295, 48.3296], and H-meta fails
 (computed directly, not via the factorisation) at (50, 1), (60, 1), (60, 3), (100, 9). There, as δ grows, m.c.c.
@@ -100,7 +100,7 @@ brackets.
 
 **Controls.** C1 (R(30, 1) = 0.827339029022298, round 1) pass in both runs. C3 (independent of `hess.py`) pass: at
 (60, 1), δ = (δ_loc + δ_FB)/2, the Bain second derivative of T_60 + δT_1 at m.c.c. is −4.792e-96 < 0 while
-T(FCC) − T(mcc) = +2.375e-98 > 0: **m.c.c. is a certified Bain saddle that still beats FCC/BCC.**
+T(FCC) − T(mcc) = +2.375e-98 > 0. (The Arb ball encloses the finite-difference quotient at h = 1e-25, not the derivative itself, and the sign also follows from δ_loc < δ < δ_FB; so C3 is a consistency check, not an independent certificate that m.c.c. is a Bain saddle there.)
 
 **Part A, H-fail: holds 4/4** (from the §7 run). R = δ_FB/δ_loc certified: 1.0264776 at (50, 1), 1.2322635 at (60, 1),
 1.2057146 at (60, 3), 1.9588457 at (100, 9) (all ≥ 1, H_a PD and D(a) > 0 there); reference points 0.8966190 at
@@ -116,22 +116,24 @@ D(a) > 0 certified on the whole bracket, so a crossing a*(b) lies in it:
 | a*(b) ∈ | [48.329487, 48.329568] | [49.228225, 49.228306] | [49.727569, 49.727650] | [53.968587, 53.968668] | [76.743369, 76.743450] | [95.470061, 95.470142] | [139.339852, 139.339933] |
 
 a*(1) agrees with the verifier's [48.329468, 48.329544] (overlap [48.329487, 48.329544]). As predicted, a*(b) increases
-with b; it blows up as b → a_h = 9.861… (where h_b → 0 and δ_loc → ∞). My extrapolation "a*(9.8) ≈ 120-130" was
+with b; it presumably blows up as b → a_h = 9.861… (h_b → 0, δ_loc → ∞; extrapolation, not computed). My extrapolation "a*(9.8) ≈ 120-130" was
 off (139.34).
 
 **B2, point grid: H-cross′ holds 7/7.** On a = 11, 11.5, ..., 200 (379 points per b, all signs certified, none
 undecided), R − 1 changes sign exactly once, at the grid step that contains the B1 bracket.
 
 **What this says.** For the self-dual perturbation f_a + δf_b with b ∈ {1, 2, 3, 6, 9, 9.5, 9.8}, among lattices:
-- for a below a*(b) (certified on the round-1 grid and on the B2 points), increasing δ makes m.c.c. lose to FCC/BCC
-  while it is still a strict local minimiser (metastable window);
-- for a above a*(b) (certified at the B2 points and Part A), m.c.c. becomes a Bain saddle first, while it still beats
-  FCC/BCC: the destabilisation is local (towards a Bain-path BCT lattice), not a jump to FCC/BCC.
+- for a below a*(b): increasing δ makes m.c.c. lose to FCC/BCC while it is still a strict local minimiser (window).
+  Certified on the round-1 grid (a ≤ 30) and at the reference points of Part A. At the B2 points with a > 30 only the
+  sign of R − 1 is certified, not h_a > 0 and D(a) > 0 (the script discards them; R < 1 would also hold if R were
+  negative), so there the window is floating-point evidence (verifier, VERIFY_r2.md N1), not certified;
+- for a above a*(b) (certified sign at B2 points; with h_a > 0 and D(a) > 0 also certified at the Part A points),
+  δ_loc < δ_FB: as δ grows, the Bain entry turns negative while m.c.c. still beats FCC/BCC, so BCT lattices near
+  m.c.c. on the Bain path beat m.c.c., FCC and BCC. Nothing is claimed about which lattice is then globally lowest.
 
 **What it does not say.** Uniqueness of the crossing between grid points (only a sign pattern at 0.5 spacing);
 anything for other b, other perturbation directions or non-lattice configurations; the true global threshold
-(δ_FB compares with FCC/BCC only; above a*(b) a BCT lattice wins first, and below it some other lattice could still win
-before FCC/BCC). Mechanism (shortest vectors: BCC 1.1906 < m.c.c. 1.2071) is the verifier's explanation; it fits the
+(δ_FB compares with FCC/BCC only; some other lattice could win before FCC/BCC on either side of a*(b)). The §7 side product (H_a PD on all of [10.8, 200]) was dropped with the covers; only brackets and Part A points are certified. Mechanism (squared minimal norms at covolume one: BCC 1.19055 < m.c.c. 1.20711 < FCC 1.25992) is the verifier's explanation; it fits the
 data but is not itself certified.
 
 **Verification request.** An independent verifier should re-run both E2 scripts from a fresh clone at the tags,

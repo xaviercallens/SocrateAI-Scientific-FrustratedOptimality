@@ -23,3 +23,4 @@ c8377dc30436e05598d10a6ac2d154ceac701cd63bd0db9242d714e703db7109  E1/e1_output.t
 | 2026-12-18 09:49:16 | E2 run at tag `prereg/F20-r2` (`E2/CMD.txt`) | **timeout** (rc 124, 1800 s): C1 pass, Part A complete (`E2/e2_output.txt`), Part B b = 1 cover unfinished, C3 not run; no JSON written |
 | 2026-12-18 ~10:20 | diagnosis in scratchpad: relative radius of h_a over an a-interval of width w ≈ 160·w at a = 11, 15-40·w for a = 20-150 | covers infeasible in budget → addendum §7b |
 | 2026-12-18 10:20:41 | E2b run at tag `prereg/F20-r2b` (`E2/CMD_e2b.txt`) | rc = 0, elapsed 19.9 s (`E2/e2b_time.txt`); C1, C3 pass; B1 7/7, B2 7/7 single sign change |
+| 2026-12-18 ~10:55 | independent verification of round 2 → `VERIFY_r2.md`, accept_with_notes | RESULT round 2 reworded per notes N1, N3-N5; N2: the §7b heading says "~10:25 CET", git records the commit at 10:20:41 (the frozen text is left unchanged) |
