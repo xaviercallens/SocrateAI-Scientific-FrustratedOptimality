@@ -43,3 +43,26 @@ chante simplement plus tôt. La vraie question devient : qu'est-ce qui fixe la h
 réelle maximale ?
 À faire : certifier en Arb/Rouché au moins le premier zéro de la blende et celui de CsCl (évaluateur de Riemann
 existant, précision à augmenter pour t ≈ 45).
+
+## Round F22c-cert (2026-12-18, producer report: Claude Sonnet 5.5, not independently verified; tag `prereg/F22c-cert`)
+Run `E1/e1_output.txt`, `E1/e1_results.json` (9.7 s, rc 0, single run, no addendum); dry run `E1/dry_output.txt`. All controls pass:
+Madelung constants CsCl 1.76267477307099 ± 1.6e-15 and ZnS 1.63805505338879 ± 5.8e-16 (published 1.762675 and 1.638055), the theta
+transformation against the definition (4e-89), direct lattice sums at s = 4 (1e-9 agreement).
+
+**HZ1 holds.** Two zeros of charged crystals other than NaCl and diamond, certified by Rouché in Arb (300 bits), each alone in a disc
+of radius 1e-8, entirely in Re s > 3/2:
+| crystal | certified centre | |F′| | Rouché: left < right |
+|---|---|---|---|
+| zinc blende (ZnS) | 1.76173161316177 + 12.3044394673752 i | 0.780 | 3.4e-13 < 7.8e-9 |
+| caesium chloride (CsCl) | 1.85488414074901 + 45.3097119638443 i | 1.029 | 1.8e-13 < 1.0e-8 |
+Notes.
+- The float centres of the handoff (1.7617316271 + 12.3044394712 i; 1.8548841229 + 45.3097119727 i) are 1.4e-8 and 1.8e-8 away from
+  the zeros: they would not certify as such (disc 1e-8). The 3 Newton steps in Arb are part of the preregistered method.
+- The negative control C5 (start 1.9 + 12.3 i) is weak: it ends near the ZnS zero but not converged (|F(c)| = 2e-5), and so fails
+  the test; it shows that the test is not vacuous, not that 1.9 + 12.3 i is far from a zero.
+- This certifies the existence of the zeros, which settles the question of the note: ZnS and CsCl do sing. It does not certify that
+  they are the first zeros, nor the other zeros listed in the scans (float, tier X), nor Re s = 2.0105 for CsCl.
+- Proposed tier: B for the two zeros after verification by someone other than the producer. Nothing is set here.
+**Verification request.** Re-run `E1/f22c_e1.py` at `prereg/F22c-cert`; derive Θ for the two crystals independently (the sign pattern c(X) and the
+three theta transformations); check the tail bound of PREREG_CERT §2 (the constants 10, 15/8, 40 and the range of t^4); recompute F at the
+two centres with a different method (for example the Dirichlet series truncated, or mpmath with the same theta formulas).

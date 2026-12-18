@@ -1,0 +1,1 @@
+flock /mnt/data/xdev-cache/leech-olean/lean.lock taskset -c 2,3 nice -n 19 /usr/bin/time -f "elapsed %e s" timeout 1800 /mnt/data/xdev-cache/venv-arb/bin/python3 -I experiments/F22c_crystals_why/E1/f22c_e1.py /mnt/data/xdev-cache/f22c/e1_results.json > experiments/F22c_crystals_why/E1/e1_output.txt 2> experiments/F22c_crystals_why/E1/e1_time.txt  # tag prereg/F22c-cert
