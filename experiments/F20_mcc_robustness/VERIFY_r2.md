@@ -245,3 +245,78 @@ These are not supported as certified:
 - uniqueness of the crossing between grid points (Tier X support: g increasing on the 0.05 grid);
 - PD of H_a and D(a) > 0 at the B2 points with a > 30 (Tier X only, N1);
 - anything about the global minimiser.
+
+## Addendum 7c (verification of PREREG §7c, `E2/f20_e2c.py`, tag `prereg/F20-r2c`)
+
+**Verdict: accept_with_notes.** H-grid is reproduced bit for bit from a fresh clone and confirmed independently at
+all 379 points. This closes note N1 at the B2 grid points. One wording note remains (7c-N1).
+
+**Provenance.**
+
+```
+git ls-remote --tags origin | grep F20-r2c   -> 74bfa66e0650c12de38439e716581cd2ba4d7341
+git show --stat prereg/F20-r2c               -> 74bfa66 (11:03:00): E2/f20_e2c.py (new, 25 lines), PREREG.md (+9 = §7c), SHA256SUMS
+reflog: 74bfa66 11:03:00, result commit 47074b7 11:03:13
+mtimes: f20_e2c.py 11:02:59.09, CMD_e2c.txt 11:03:00.465, start_e2c.txt 11:03:00.464 (2026-12-18T11:03:00+01:00), e2c_output.txt 11:03:03.46
+sha256 (16 hex) f20_e2c.py at tag / origin/main / local: 8cd164bd724a0f1b (all three); f20_e2.py unchanged (7b2a2f6d1f473d87)
+F9_frontier/H2 unchanged between prereg/F20-r2b and prereg/F20-r2c; grep F20 SHA256SUMS | sha256sum -c -> all OK
+```
+
+- The tag commit is in the same clock second as `start_e2c.txt` (11:03:00, start at .464).
+- `CMD_e2c.txt` is not in the tagged commit, so the order is the same as for E2b: commit, then run.
+- As before, a run before the tag cannot be excluded from the repository. The script was last saved 1 s before the
+  commit.
+- §7c fixes the hypothesis, the falsifier (one point certified ≤ 0, or undecided, counts as a failure) and a 10-min
+  budget before the run. The heading gives no clock time; the commit time (11:03:00) is the reference.
+- The script only exec's the frozen `f20_e2.py` definitions (`diag`) and `arbtheta.D` / `theta_m1`. It makes no new
+  modelling choices.
+
+**Re-run** from a fresh clone at `prereg/F20-r2c` (checked out at 74bfa66):
+
+```
+flock /mnt/data/xdev-cache/leech-olean/lean.lock taskset -c 2,3 nice -n 19 timeout 600 \
+  /mnt/data/xdev-cache/venv-arb/bin/python3 -I S/clone/experiments/F20_mcc_robustness/E2/f20_e2c.py S/e2c_results.json > S/e2c_output.txt
+rc = 0, elapsed 3.0 s
+diff (without "elapsed") vs E2/e2c_output.txt -> identical;  cmp S/e2c_results.json E2/e2c_results.json -> identical
+```
+
+The result is `{"points": 379, "failed": [], "min_diag_over_scale": 6.5366520987796735, "ok": true}`.
+
+**Independent check.** `S/tools/check7c.py` exec's the definitions of my own `verify/f20_verify_r2.py` (mpmath,
+70 digits, explicit dual bases). It evaluates all five diagonal entries and D at the same 379 points, all normalised
+by T_a(mcc) − 2. Here T − 2 is computed from the explicit m.c.c. and m.c.c.* sums. The producer uses
+2·(θ_mcc − 1), which assumes isoduality; the two agree. Run time 26 s.
+
+| a | D/(T−2) | Bain/(T−2) | (x²−y²) = xy | xz = yz |
+|---|---|---|---|---|
+| 11 | 0.006528335 | **6.536652099** | 548.918 | 1629.24 |
+| 30.5 | 1.447750564 | 352.154 | 4455.09 | 12820.6 |
+| 48.5 | 5.230659838 | 1052.75 | 11392.4 | 32572.0 |
+| 100 | 89.74661481 | 5077.55 | 48903.7 | 139041 |
+| 139.5 | 707.0766976 | 10193.4 | 95412.7 | 270873 |
+| 200 | 16468.89618 | 21444.1 | 196504 | 557237 |
+
+- At all 379 points, all five entries are > 0 and D(a) > 0. Over the grid, min diag/(T−2) is 6.53665209878, at
+  a = 11, on the Bain entry. It agrees with the producer's 6.5366520988, an Arb lower bound, to about 1e-11.
+- The positivity margins are large: the smallest relative quantity is D/(T−2) = 6.5e-3 at a = 11, against Arb radii of
+  about 1e-10 relative.
+- The check catches a plausible error. The `noDual` mutant of §4 already fails "PD at 200", so a missing dual sum
+  would not pass this check.
+
+**Logic.** With H_a PD and D(a) > 0 certified at the grid points, and D(b) < 0 and h_b < 0 certified (with Bain the only
+negative entry), R > 0 at every B2 point. So the certified sign of R − 1 now means δ_FB < δ_loc (window) or
+δ_FB > δ_loc (Bain entry negative first) at those points. PD of the full Hessian also uses Lemma H (off-diagonal
+entries vanish at m.c.c. by symmetry), as everywhere in F20. The addendum's claim is correct at the B2 points and,
+as stated, nowhere between them.
+
+**7c-N1 (wording, stale text).** RESULT round 2, "What this says", first bullet still reads "At the B2 points with
+a > 30 … the window is floating-point evidence …, not certified". The "Addendum 7c" section now supersedes that,
+which leaves two contradictory sentences in the same file. Add a forward pointer, e.g. "(superseded at the B2 points
+by Addendum 7c)", or update the bullet. The "Addendum 7c" section itself does not overclaim:
+- it limits the certification to the grid points;
+- it says nothing between points and nothing about the global minimiser;
+- its two statements (window below a*(b), Bain entry negative first above it) are exactly what the certified signs
+  give.
+
+Commands and outputs: `S = /mnt/data/xdev-cache/tmp/claude-1000/s/994425728466/scratchpad/f20verify2`
+(`e2c_output.txt`, `e2c_results.json`, `check7c.txt`, `tools/check7c.py`). Total compute for this addendum: under 1 min.

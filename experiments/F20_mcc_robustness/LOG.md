@@ -25,3 +25,4 @@ c8377dc30436e05598d10a6ac2d154ceac701cd63bd0db9242d714e703db7109  E1/e1_output.t
 | 2026-12-18 10:20:41 | E2b run at tag `prereg/F20-r2b` (`E2/CMD_e2b.txt`) | rc = 0, elapsed 19.9 s (`E2/e2b_time.txt`); C1, C3 pass; B1 7/7, B2 7/7 single sign change |
 | 2026-12-18 ~10:55 | independent verification of round 2 → `VERIFY_r2.md`, accept_with_notes | RESULT round 2 reworded per notes N1, N3-N5; N2: the §7b heading says "~10:25 CET", git records the commit at 10:20:41 (the frozen text is left unchanged) |
 | 2026-12-18 11:03:00 | E2c run at tag `prereg/F20-r2c` (`E2/CMD_e2c.txt`) | rc = 0, 3.0 s; H-grid holds at 379/379 points (min diagonal entry / (T − 2) = 6.54) |
+| 2026-12-18 ~11:06 | verification of addendum 7c appended to `VERIFY_r2.md` (accept_with_notes; fresh-clone re-run identical, independent check 379/379) | stale round-2 bullet given a forward pointer to 7c |

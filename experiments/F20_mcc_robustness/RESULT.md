@@ -126,7 +126,7 @@ undecided), R − 1 changes sign exactly once, at the grid step that contains th
 - for a below a*(b): increasing δ makes m.c.c. lose to FCC/BCC while it is still a strict local minimiser (window).
   Certified on the round-1 grid (a ≤ 30) and at the reference points of Part A. At the B2 points with a > 30 only the
   sign of R − 1 is certified, not h_a > 0 and D(a) > 0 (the script discards them; R < 1 would also hold if R were
-  negative), so there the window is floating-point evidence (verifier, VERIFY_r2.md N1), not certified;
+  negative), so there the window was floating-point evidence (verifier, VERIFY_r2.md N1) — **superseded at the B2 points by Addendum 7c below, which certifies h_a > 0 and D(a) > 0 there**;
 - for a above a*(b) (certified sign at B2 points; with h_a > 0 and D(a) > 0 also certified at the Part A points),
   δ_loc < δ_FB: as δ grows, the Bain entry turns negative while m.c.c. still beats FCC/BCC, so BCT lattices near
   m.c.c. on the Bain path beat m.c.c., FCC and BCC. Nothing is claimed about which lattice is then globally lowest.
