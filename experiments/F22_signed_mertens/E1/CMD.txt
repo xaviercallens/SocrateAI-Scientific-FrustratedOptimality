@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/venv/bin/python3 -I -B experiments/F22_signed_mertens/E1/f22_mertens.py > experiments/F22_signed_mertens/E1/f22_output.txt 2>&1
