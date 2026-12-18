@@ -213,3 +213,8 @@ finer φ grid would not certify 1.1322).
 - **Not checkable from the repository.** That the exploration came after run 2 (the files share an mtime), and that the second-hand values were computed without reading the script.
 Still owed: a verification by another model family, and a human verdict on d.1. The Lean core
 `lean/ArgCriterion.lean` (compiled, standard axioms only) has not been reviewed.
+
+## Tier decision (2026-12-18, LL-21)
+Decided by Xav by explicit delegation to Claude; see `LL.md`, LL-21, for the exact list (B for the exact or Arb
+statements replayed by a second agent, C for the hand proofs, nothing in A). A defect found by the cross-family
+verification still owed would demote the item concerned to C.

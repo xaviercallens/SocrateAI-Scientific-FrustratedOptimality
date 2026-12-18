@@ -213,3 +213,44 @@ help. A float exploration after the run found the gain on the other side.
    round with its own falsifiable prediction, not a re-run.
 4. Before opening a round, search the paper and the earlier rounds for the same quantity. F21, F21c and the draft
    F21d bounded sup Re ρ of the Niemeier zetas while item H1 of the paper already certified it to 2e-5.
+
+## LL-21 (18 déc. 2026) — verdicts de tier pour F18 et F22b, par délégation explicite de Xav
+Xav, dans la session du 18 déc. 2026 au soir : « décide pour moi F18 et F22b ». Il délègue la décision à Claude
+(Opus 5.5). Elle est consignée ici comme un verdict humain par délégation, sur proposition de l'IA : ce n'est pas une
+relecture humaine des preuves. Règle suivie : **B** seulement pour ce qui satisfait la définition d'AGENTS.md (script
+reproductible, arithmétique exacte ou Arb, sortie archivée) **et** a été rejoué par un second agent ; les preuves à la
+main restent **C** ; rien en **A**. Toutes les vérifications sont « même famille de modèles » (premier filtre) : si la
+vérification par une autre famille, encore due, trouve un défaut, le tier concerné retombe en C.
+
+**F18 (E1–E3)** — **tier B**, dans la couverture déclarée (H1 q ≤ 200, H2 q ≤ 16, E3 N(μ) ≤ 25). Arithmétique
+rationnelle exacte, sorties identiques au rejeu sur un clone neuf, et accord avec le code propre du vérificateur
+(`VERIFY.md`). Prédictions H3 (3/3) et H4(b) : B. Réserve consignée : les scripts ont été commités après les runs
+(VERIFY N1–N2). Cela n'affecte aucun nombre, mais affaiblit la preuve de préenregistrement.
+**E4** : résultat négatif, aucun énoncé, donc pas de tier.
+
+**F18b, F18c, F18e (fonction q = 5)**
+- **Tier B** pour les inégalités numériques. Ce sont des boules Arb, rejouées à l'identique et recalculées par une
+  autre formule :
+  - A(1.136) < π et A(1.135) > π (b) ;
+  - A′(1.133) < π et A′(1.132) > π (c) ;
+  - D(1.1323, π/2 + 0.035) > 0 et D(1.1322, ·) < 0 sur la grille (e).
+- **Tier C** pour les demi-plans sans zéro qui s'en déduisent (Re s ≥ 1.136, 1.133, 1.1323). Les preuves à la main
+  b.1, c.1, d.1 n'ont été relues que par des agents de la même famille, ni par un humain ni par le noyau.
+- **Sans tier** : `lean/ArgCriterion.lean`. Il compile avec les axiomes standard, mais n'a pas été relu et ne contient
+  pas l'énoncé du résultat (pas de factorisation, pas de bornes terme à terme). Ce n'est donc pas un A.
+- **F18d** : hypothèses réfutées, aucun énoncé.
+- La borne flottante 1.1733 du vérificateur de F18 (VERIFY N4) est dépassée, mais reste C.
+
+**F22b (cristaux)**
+- **Tier B** pour les trois zéros : 1.75209738616538 + 9.41645709877172 i (NaCl chargé), 1.73678582972512 +
+  16.3484202187122 i et 1.77530332831049 + 22.2175771310805 i (diamant).
+  - Chacun est seul dans un disque de rayon 1e-8, par le théorème de Rouché en Arb, et ce disque est entièrement dans
+    Re s > 3/2.
+  - Deux voies sans code commun ont été suivies (enumération par coquilles de l'autre session, constantes thêta et
+    intégrale rigoureuse ici). Une troisième méthode du vérificateur concorde à 2.4e-14, et 7/7 mutants sont attrapés.
+- La constante de Madelung de NaCl est **L** pour sa valeur (littérature) et **B** pour notre encadrement à 3.6e-26.
+  C'est un contrôle, pas un résultat nouveau.
+- Novelty: none claimed.
+
+**Ce que cela ne change pas.** La v3.10.0 publiée sur Zenodo (25398193) dit « aucun tier promu » : c'était vrai à sa
+date. La prochaine version reprendra ces tiers. La décision est révocable par Xav à tout moment.

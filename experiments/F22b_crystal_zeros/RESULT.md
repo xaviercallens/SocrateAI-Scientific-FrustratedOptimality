@@ -61,3 +61,8 @@ with OEIS A085469 to 42 digits; diamond functional equation checked to 1e-46; 7/
   "Shares no code with the other session" is the producer's statement; the verifier did not read that archive's code.
   Zeros inside the half-plane of absolute convergence for Dirichlet series without Euler product are classical
   (Davenport-Heilbronn): no novelty is claimed.
+
+## Tier decision (2026-12-18, LL-21)
+Decided by Xav by explicit delegation to Claude; see `LL.md`, LL-21, for the exact list (B for the exact or Arb
+statements replayed by a second agent, C for the hand proofs, nothing in A). A defect found by the cross-family
+verification still owed would demote the item concerned to C.

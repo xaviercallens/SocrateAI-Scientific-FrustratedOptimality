@@ -192,7 +192,9 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
   plantées) ont un correctif fusionné (PR #5, `repro/test_controls.py` 30/30), mais `repro/lean.sh` n'a pas été rejoué
   depuis. D4 (workflow `lean.yml` documenté mais absent) reste à corriger : un PASS de ces scripts ne vaut que ce que
   valent leurs contrôles.
-- **Rondes du 18 décembre 2026 (v3.10), aucun tier promu.** Chacune est préenregistrée (tag `prereg/…`) et relue par un
+- **Rondes du 18 décembre 2026 (v3.10).** Tiers décidés le soir même, par délégation explicite de Xav (`LL.md`, LL-21) :
+  F18 E1–E3 en **B** ; pour F18b/c/e, les inégalités Arb en **B** et les demi-plans sans zéro en **C** ; les trois zéros
+  de F22b en **B** ; F20 et F21 sans tier. Chacune est préenregistrée (tag `prereg/…`) et relue par un
   second agent **de la même famille de modèles** : c'est un premier filtre, pas un audit indépendant. La vérification
   par une autre famille de modèles (agy / Gemini) reste due ; son quota était épuisé ce jour-là.
   - **F18b–F18e** (`experiments/F18_beyond_lattices/`), fonction zêta hors réseau ½(1+3·5^−s)ζ(s)+½L(s,(·/5)) : aucun zéro
