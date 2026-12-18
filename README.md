@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -188,14 +188,31 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
 - **U4** et la conjecture sur l'indice de frustration sont des conjectures.
 - **Scripts de contrôle** : la seconde certification a trouvé quatre défauts (LL-16). D1 (borne 12,6864 arrondie vers le
   haut) est corrigé dans le texte (README, articles v3.9) ; les scripts `certify_1000.py`/`certify_Z.py` impriment encore
-  l'arrondi fautif. D2 et D3 (`repro/numeric.py`, `repro/lean.sh` et `check_axioms.py` laissent passer des falsifications
-  plantées) et D4 (workflow `lean.yml` documenté mais absent) restent à corriger : un PASS de ces scripts ne vaut que ce que
+  l'arrondi fautif. D2 et D3 (`repro/numeric.py`, `repro/lean.sh` et `check_axioms.py` laissaient passer des falsifications
+  plantées) ont un correctif fusionné (PR #5, `repro/test_controls.py` 30/30), mais `repro/lean.sh` n'a pas été rejoué
+  depuis. D4 (workflow `lean.yml` documenté mais absent) reste à corriger : un PASS de ces scripts ne vaut que ce que
   valent leurs contrôles.
-- **Travaux en cours, non vérifiés, sans tier** : F18 (`experiments/F18_beyond_lattices/`, produits d'Euler pour des
-  cristaux non réseaux en 1D et 2D) — exécution du producteur terminée (0 désaccord, prédictions H3 et H4(b) confirmées,
-  aucun zéro certifié trouvé dans le budget pour q = 5), en attente d'un vérificateur ; revue de littérature Q4–Q6
-  (`experiments/LIT_REVIEW_2026-12/PHYSICS.md` : diamant, sel gemme, matière molle, quasicristaux, robustesse de la phase
-  m.c.c.) ; brouillons de préenregistrement F19 et F20, non figés, rien d'exécuté.
+- **Rondes du 18 décembre 2026 (v3.10), aucun tier promu.** Chacune est préenregistrée (tag `prereg/…`) et relue par un
+  second agent **de la même famille de modèles** : c'est un premier filtre, pas un audit indépendant. La vérification
+  par une autre famille de modèles (agy / Gemini) reste due ; son quota était épuisé ce jour-là.
+  - **F18b–F18e** (`experiments/F18_beyond_lattices/`), fonction zêta hors réseau ½(1+3·5^−s)ζ(s)+½L(s,(·/5)) : aucun zéro
+    avec Re s ≥ 1,1323, si les preuves à la main sont acceptées (tier C). Les valeurs numériques sont certifiées en Arb.
+    Le noyau logique des critères est compilé en Lean (`lean/ArgCriterion.lean`, axiomes standard), mais pas la
+    factorisation ni les bornes terme à terme. Le critère de l'argument seul s'arrête à 1,1325 ; la fonction support ne
+    peut pas descendre sous ≈ 1,13224 (flottant). F18d a réfuté ses deux hypothèses, à cause d'une grille de directions
+    placée du mauvais côté (LL-20).
+  - **F22b** (`experiments/F22b_crystal_zeros/`) : trois zéros des sommes de réseau de NaCl chargé et du diamant, à droite
+    de l'abscisse 3/2, sont certifiés par Rouché par une voie indépendante (constantes thêta). Constante de Madelung de
+    NaCl à 3,6e-26.
+  - **F20** (`experiments/F20_mcc_robustness/`), robustesse de la phase m.c.c. sous une troisième échelle : aux points
+    des grilles certifiées, il existe une fenêtre où m.c.c. est métastable avant d'être déstabilisée. Ce n'est qu'une
+    propriété des points calculés : elle tombe pour a ≳ 48,33, et rien n'est dit entre les points.
+  - **F21, F21c** (`experiments/F21_niemeier/`) : bornes sur sup Re ρ des zêtas de Niemeier, cohérentes avec le résultat
+    H1 de l'article mais plus faibles que lui (H1 encadre déjà ces valeurs à 2e-5). Ce sont des recoupements, pas des
+    bornes nouvelles.
+- **Autres travaux, sans tier** : revue de littérature Q4–Q6 (`experiments/LIT_REVIEW_2026-12/PHYSICS.md`) ;
+  préenregistrement F19 non exécuté ; contribution externe au dépôt des chtoucas absolus de JoseBrox (PR #60, ouverte,
+  non fusionnée).
 
 Les erreurs trouvées en route sont consignées dans `LL.md`. Corrections et objections
 bienvenues (issues).

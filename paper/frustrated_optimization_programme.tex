@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.9, 18 December 2026 --- not peer reviewed}
+\date{Version 3.10, 18 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -51,13 +51,14 @@ $\varphi(\Lambda_{24})=0.92634170\ldots$, by a known method \cite{BG11}. The Lea
 checks a zero-free half-plane, the $51$ zeros (each alone in a small disk, one of them with $\Re s>12.6864$),
 the existence of infinitely many, and that the coefficients count Leech vectors; the repository owner
 accepted these Lean results as tier~A on 17 December 2026.
-This version adds a physical reading, through a dictionary known for the Riemann zeta function and
+Version 3.9 added a physical reading, through a dictionary known for the Riemann zeta function and
 general Dirichlet series \cite{Mack10,FS15}: each zero is a time at which a coherent thermal state of a
 toy system with energies $\log n$ becomes exactly orthogonal to its initial state, and $\varphi$
 measures how far from the limiting temperature this can happen. The spectrum is engineered; no
 material is claimed. We end with possible uses and ranked directions. Language models propose,
 symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
-novelty is not confirmed.
+novelty is not confirmed. Version 3.10 adds a zero-free half-plane $\Re s\ge1.1323$ for a non-lattice
+zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -1009,7 +1010,7 @@ $P=q\Z\cup(q\Z+r)$ with $\gcd(r,q)=1$. Then $Z_P$ is a Dirichlet polynomial time
 Euler's totient of $q$ is at most $2$, that is $q\in\{2,3,4,6\}$; for instance $Z_P=(1+3^{-s})\zeta(s)$ for $q=3$. This was checked for
 $q\le30$ by two independent computations; for general $q$ there is only a proof sketch. For the other $q\le30$ the
 series is not of that form, and Saias and Weingartner \cite[Th.~4]{SW09} then give infinitely many zeros in
-$1<\Re s<1+\eta$; for $q=5$ and $r=1$, $Z_P=\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,(\cdot/5))$. In dimension two, with
+$1<\Re s<1+\eta$; for $q=5$ and $r=1$, $Z_P=\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,(\cdot/5))$. For this function, rounds F18b--F18e of the repository (Arb; hand proofs Tier~C; their logical core compiled in Lean, \nolinkurl{experiments/F18_beyond_lattices/lean/ArgCriterion.lean}, standard axioms only) give a zero-free half-plane: no zero with $\Re s\ge1.1323$. The bound projects the logarithm of the Euler-factor ratio on the direction $\varphi=\pi/2+0.035$ and takes the maximum over the Bohr torus (a support function); the argument criterion alone ($\varphi=\pi/2$) stops at $1.1325$, and the support criterion cannot go below $\approx1.13224$ (float). Each round was checked by a second agent of the same model family, a first filter and not an independent audit; no zero of this function has been located yet, and whether $\sup\Re\rho$ equals that float value is not proved. Beyond lattices, the charged NaCl and diamond lattice sums have zeros to the right of their abscissa of absolute convergence $3/2$: three were certified by Rouch\'e's theorem in Arb ($1.75209738616538+9.41645709877172\,i$ for NaCl; $1.73678582972512+16.3484202187122\,i$ and $1.77530332831049+22.2175771310805\,i$ for diamond), with theta constants and a rigorous integral, a route that shares no code with the computation that first found them (round F22b, checked by a second agent). In dimension two, with
 $\abs x^{2}=N(x)$ and nearest-neighbour distance $1$ for the honeycomb, exact checks up to norm $400$ give
 $Z_{\mathrm{honeycomb}}=\tfrac12(1+3^{-s})\zeta_{A_2}(s)$, $Z_{\mathrm{kagome}}=\tfrac13(2+4^{-s})\zeta_{A_2}(s)$ and
 $Z_{\mathrm{Lieb}}=\tfrac13(2+4^{-s})\zeta_{\Z^2}(s)$, where $\zeta_{A_2}$ is summed over $\Z[\omega]\setminus0$; the
