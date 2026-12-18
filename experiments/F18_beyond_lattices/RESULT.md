@@ -73,3 +73,23 @@ in `LOG.md`. No incorrect output was produced or reported at any point; this is 
 - No novelty or priority claim is made (PREREG §8 is not done).
 - **Next step per AGENTS.md: an independent verifier should re-run E1-E4 and write `VERIFY.md`.** Only Xav decides
   any tier promotion.
+
+## Round F18b (2026-12-18, producer report, not independently verified): zero-free half-plane for q = 5
+Protocol: PREREG "Round F18b", tag `prereg/F18-b`; `E5/e5_output.txt`, `E5/e5_results.json` (4.9 s, single run, no
+addendum; the controls were dry-run before the freeze). Controls pass: L(1, χ) to 3e-26; P_in(3) formula against the
+direct sum (2e-12); factorisation at 3 + 2i (1.5e-12); A(1.05) = 4.196 > π.
+
+- **HE1 holds.** A(1.1733) = 2.87537602061 ± 8e-14 < π. The verifier's note N4 is confirmed, now in Arb.
+- **HE2 holds.** A(1.150) = 3.03284345577 < π (N4's heuristic estimate was about 3.045).
+- **U_arg = 1.136** on the 0.001 grid: A(1.136) = 3.139015633578 < π (margin 0.0026), and A(1.135) = 3.14699 > π is
+  certified too, so this criterion gives nothing below 1.135.
+- **Consequence (if the proof of b.1 is accepted; it is a hand proof, Tier C).** The q = 5 function
+  ½(1 + 3·5^{−s})ζ(s) + ½L(s, (·/5)) has no zero with Re s ≥ 1.136, at any height. The zeros to the right of the line
+  Re s = 1 whose existence follows from the literature (SW Th. 4) lie in 1 < Re s < 1.136. In the preregistered search
+  box of E4 (1 < σ ≤ 1.5), the part σ ≥ 1.136 is empty; the scan lines σ = 1.15 and 1.3 of E4 could not find anything.
+- **Not shown.** No zero is exhibited (H5 of round 1 stays "no zero detected"). The bound is not claimed sharp: the
+  true supremum of Re ρ is somewhere in (1, 1.136].
+
+**Verification request.** Check b.1 (the factorisation, the three argument bounds, "≡ π mod 2π"), b.2 (the Möbius
+formula for P_χ with χ^k, both truncations, the sign and size of the remainder), re-run `E5/f18_e5.py` at
+`prereg/F18-b`, and recompute A(1.135), A(1.136), A(1.1733) independently.

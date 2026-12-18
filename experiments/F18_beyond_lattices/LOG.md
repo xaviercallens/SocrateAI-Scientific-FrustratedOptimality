@@ -44,3 +44,4 @@ e37801cd3c7d5116605439b93aa03cca929f52859e73ce36aca6c09fd4bfe96f  E4/e4_q5_zero.
 
 Full command lines, e1_results.json / e2_results.json / e3_results.json / e4_results.json (large, kept only under
 `/mnt/data/xdev-cache/f18/`, not copied into the repo) and raw stdout are in `E*/CMD.txt` and `E*/e*_output.txt`.
+| 2026-12-18 16:29:17 | F18b run at tag `prereg/F18-b` (`E5/CMD.txt`) | rc 0, 4.9 s; controls pass; HE1, HE2 hold; U_arg = 1.136 |
