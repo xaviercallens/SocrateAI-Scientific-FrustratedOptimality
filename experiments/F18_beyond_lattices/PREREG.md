@@ -268,3 +268,31 @@ Grid σ = 1.100, 1.101, …, 1.180, plus σ = 1.1733.
 - Dry run before the freeze (LL-18): `--dry` executed C1, C2, C4 and A(3); all passed; no value in the metric range was
   computed.
 Budget 10 min, usual command line, output `/mnt/data/xdev-cache/f18b/e5_results.json`.
+
+## Round F18c (2026-12-18, frozen at tag `prereg/F18-c` before the run): joint bound for the 5-part
+Origin: note N6 of `VERIFY_b.md` (the verifier's own remark, float, Tier C) and its note N2 (controls did not test
+the assembly of A). Producer: Claude (Fable 5.2). Verifier needed: not the producer, not the author of N6.
+
+### c.1 Statement
+Same setting and same proof as b.1, except that the two factors in w = 5^{−s} are bounded together. For |w| = r < 1/3
+the Möbius map w ↦ (1 − w)/(1 + 3w) sends the circle |w| = r to the circle of centre (1 + 3r²)/(1 − 9r²) and radius
+4r/(1 − 9r²) (its real points are (1 − r)/(1 + 3r) and (1 + r)/(1 − 3r)), which does not contain 0; hence
+|arg((1 − w)/(1 + 3w))| ≤ arcsin(4r/(1 + 3r²)), with equality at the tangent points. With
+A′(σ) := 2Σ_{p inert} arctan(p^{−σ}) + arcsin(4r/(1 + 3r²)), r = 5^{−σ} (decreasing in σ):
+**if A′(σ0) < π, F has no zero with Re s ≥ σ0.** A′ ≤ A of round b.
+Remark, not claimed here: A′(σ) is the exact supremum of |Im log| over the Bohr torus (each prime contributes its
+own maximum), so this argument criterion cannot be improved by sharper argument bounds; a better bound must use the
+modulus as well.
+
+### c.2 Computation
+`E6/f18_e6.py` = `E5/f18_e5.py` with A replaced by A′, two added controls, grid σ = 1.120, …, 1.140.
+
+### c.3 Hypotheses and controls
+- **HF1.** A′(1.133) < π is certified (N6 estimated a threshold of about 1.1325). Falsified if not.
+- **HF2.** U_arg (smallest grid σ with A′ < π certified) is < 1.136. Reported whatever it is.
+- C1-C4 as in round b. **C5 (assembly):** A′(3) from the formula agrees to 1e-9 with the direct sum
+  Σ_{inert p ≤ 10^5} 2arctan(p^{−3}) + the 5-part. **C6 (joint bound):** over 20000 phases at r = 5^{−1.13}, the
+  sampled maximum of |arg((1 − w)/(1 + 3w))| is ≤ the bound and within 1e-6 of it. Any control failure: no verdict.
+- Dry run before the freeze, archived in `E6/dry_output.txt`: C1, C2, C4, C5, C6 and A′(3); all passed; no value in
+  the metric range was computed.
+Budget 10 min, usual command line, output `/mnt/data/xdev-cache/f18c/e6_results.json`.
