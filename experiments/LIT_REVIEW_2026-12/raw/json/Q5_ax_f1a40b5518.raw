@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/c/GgCy7B8j//adRXFCDKft+gTyY</id>
+  <title>arXiv Query: search_query=abs:"no known" AND abs:quasicrystal AND abs:potential&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-18T05:30:56Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22no+known%22+AND+(abs:quasicrystal+AND+abs:potential)&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>25</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1702.08678v2</id>
+    <title>Non-Close-Packed Three-Dimensional Quasicrystals</title>
+    <updated>2017-06-23T11:06:01Z</updated>
+    <link href="https://arxiv.org/abs/1702.08678v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.08678v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quasicrystals are frequently encountered in condensed matter. They are important candidates for equilibrium phases from the atomic scale to the nanoscale. Here, we investigate the computational self-assembly of four quasicrystals in a single model system of identical particles interacting with a tunable isotropic pair potential. We reproduce a known icosahedral quasicrystal and report a decagonal quasicrystal, a dodecagonal quasicrystal, and an octagonal quasicrystal. The quasicrystals have low coordination number or occur in systems with mesoscale density variations. We also report a network gel phase.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-28T07:37:25Z</published>
+    <arxiv:comment>9 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <arxiv:journal_ref>J. Phys. Cond. Mat. 29, 234005 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Pablo F. Damasceno</name>
+    </author>
+    <author>
+      <name>Sharon C. Glotzer</name>
+    </author>
+    <author>
+      <name>Michael Engel</name>
+    </author>
+    <arxiv:doi>10.1088/1361-648X/aa6cc1</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-648X/aa6cc1" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1506.07984v2</id>
+    <title>One-Dimensional Quasicrystals from Incommensurate Charge Order</title>
+    <updated>2015-12-04T13:07:33Z</updated>
+    <link href="https://arxiv.org/abs/1506.07984v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1506.07984v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Artificial quasicrystals are nowadays routinely manufactured, yet only two naturally occurring examples are known. We present a class of systems with the potential to be realized both artificially and in nature, in which the lowest energy state is a one-dimensional quasicrystal. These systems are based on incommensurately charge-ordered materials, in which the quasicrystalline phase competes with the formation of a regular array of discommensurations as a way of interpolating between incommensurate charge order at high temperatures and commensurate order at low temperatures. The nonlocal correlations characteristic of the quasicrystalline state emerge from a free-energy contribution localized in reciprocal space. We present a theoretical phase diagram showing that the required material properties for the appearance of such a ground state allow for one-dimensional quasicrystals to form in real materials. The result is a potentially wide class of one-dimensional quasicrystals.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-06-26T07:51:59Z</published>
+    <arxiv:comment>5 pages, 3 figures; added supplementary information; final version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 115, 236401 (2015)</arxiv:journal_ref>
+    <author>
+      <name>Felix Flicker</name>
+    </author>
+    <author>
+      <name>Jasper van Wezel</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.115.236401</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.115.236401" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0709.4399v2</id>
+    <title>Stability of the decagonal quasicrystal in the Lennard-Jones-Gauss system</title>
+    <updated>2008-06-30T17:21:45Z</updated>
+    <link href="https://arxiv.org/abs/0709.4399v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0709.4399v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Although quasicrystals have been studied for 25 years, there are many open questions concerning their stability: What is the role of phason fluctuations? Do quasicrystals transform into periodic crystals at low temperature? If yes, by what mechanisms? We address these questions here for a simple two-dimensional model system, a monatomic decagonal quasicrystal, which is stabilized by the Lennard-Jones-Gauss potential in thermodynamic equilibrium. It is known to transform to the approximant Xi, when cooled below a critical temperature. We show that the decagonal phase is an entropically stabilized random tiling. By determining the average particle energy for a series of approximants, it is found that the approximant Xi is the one with lowest potential energy.</summary>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-09-27T14:05:26Z</published>
+    <arxiv:comment>7 pages, 2 figures, Proceedings of Quasicrystals - The Silver Jubilee</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.other"/>
+    <arxiv:journal_ref>Philosophical Magazine 88, 1959-1965 (2008)</arxiv:journal_ref>
+    <author>
+      <name>Michael Engel</name>
+    </author>
+    <author>
+      <name>Hans-Rainer Trebin</name>
+    </author>
+    <arxiv:doi>10.1080/14786430802132548</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1080/14786430802132548" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1402.7319v1</id>
+    <title>The eight-fold way for optical quasicrystals</title>
+    <updated>2014-02-28T17:04:34Z</updated>
+    <link href="https://arxiv.org/abs/1402.7319v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1402.7319v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a recent Letter we proposed a means to realize a quasicrystal with eight-fold symmetry by trapping particles in an optical potential created by four lasers. The quasicrystals obtained in this way, which are closely related to the well-known octagonal tiling, offer unique possibilities to study the effects of quasiperiodicity on physical properties. This method allows to transform the structures, to inflate or deflate them, include interactions or disorder and thus realize a large variety of theoretical models, both classical and quantum. In this paper we derive a number of interesting geometrical properties of the optical quasicrystals, and present some results obtained by numerical calculations.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-02-28T17:04:34Z</published>
+    <arxiv:comment>Paper following short report published in Europhys.Lett. vol.104 p. 66003 (2013)</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Anuradha Jagannathan</name>
+    </author>
+    <author>
+      <name>Michel Duneau</name>
+    </author>
+    <arxiv:doi>10.1209/0295-5075/104/66003</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1209/0295-5075/104/66003" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1403.6668v1</id>
+    <title>Quasicrystals in the Molecular Dynamic Model of Pure Aluminum</title>
+    <updated>2014-03-26T13:52:39Z</updated>
+    <link href="https://arxiv.org/abs/1403.6668v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.6668v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Growth and structures of crystals in the model of Al obtained in results of isothermal annealing after quick cooling to certain temperatures are studied by the method of molecular dynamics applying the known potential of EAM type. The growing nanocrystals have not fcc crystal structure in spite of it stable when setting in initial condition. We have determined two types of crystallization centers with hexagonal and rhombic crystalline lattices. Both lattices are built from hexagonal clusters of 15 atoms, the Frank and Kasper type. In many places, small crystalline chips with these lattices coincide one with another forming pictures typical for quasicrystals of dodecagonal type; and translation symmetry in direction perpendicular to the sections with hexagons takes place. The tilling picture for the obtained structure is constructed and it is compared with the tilling picture for the known quasicrystals of dodecagonal type. The nature of forming of such quasicrystals is considered including the question on additional Laue patterns of twelfth order.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-26T13:52:39Z</published>
+    <arxiv:comment>10 pages, 6 figures, 19 references</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>A. S. Prokhoda</name>
+    </author>
+    <author>
+      <name>A. M. Ovrutsky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1401.4475v1</id>
+    <title>Controlled self-assembly of periodic and aperiodic cluster crystals</title>
+    <updated>2014-01-17T21:37:39Z</updated>
+    <link href="https://arxiv.org/abs/1401.4475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1401.4475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Soft particles are known to overlap and form stable clusters that self-assemble into periodic crystalline phases with density-independent lattice constants. We use molecular dynamics simulations in two dimensions to demonstrate that, through a judicious design of an isotropic pair potential, one can control the ordering of the clusters and generate a variety of phases, including decagonal and dodecagonal quasicrystals. Our results confirm analytical predictions based on a mean-field approximation, providing insight into the stabilization of quasicrystals in soft macromolecular systems, and suggesting a practical approach for their controlled self-assembly in laboratory realizations using synthesized soft-matter particles.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.PS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-01-17T21:37:39Z</published>
+    <arxiv:comment>Supplemental Material can be obtained through the author's website at: http://www.tau.ac.il/~ronlif/pubs/ClusterCrystals-Supp.pdf</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 113 (2014) 098304</arxiv:journal_ref>
+    <author>
+      <name>Kobi Barkan</name>
+    </author>
+    <author>
+      <name>Michael Engel</name>
+    </author>
+    <author>
+      <name>Ron Lifshitz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.113.098304</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.113.098304" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math-ph/0511012v1</id>
+    <title>Minimal configurations for Frenkel-Kontorova model on a quasicrystal</title>
+    <updated>2005-11-03T19:15:57Z</updated>
+    <link href="https://arxiv.org/abs/math-ph/0511012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math-ph/0511012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In this paper, we consider the Frenkel-Kontorova model of a one dimensional chain of atoms submitted to a potential. This potential splits into an interaction potential and a potential induced by an underlying substrate which is a quasicrystal. Under standard hypotheses, we show that every minimal configuration has a rotation number, that the rotation number varies continuously with the minimal configuration, and that every non negative real number is the rotation number of a minimal configuration. This generalizes well known results obtained by S. Aubry and P.Y. le Daeron in the case of a crystalline substrate.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-11-03T19:15:57Z</published>
+    <arxiv:comment>25 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>J-M. Gambaudo</name>
+    </author>
+    <author>
+      <name>P. Guiraud</name>
+    </author>
+    <author>
+      <name>S. Petite</name>
+    </author>
+    <arxiv:doi>10.1007/s00220-006-1531-x</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00220-006-1531-x" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1112.3951v1</id>
+    <title>Ab-initio tiling and atomic structure for decagonal ZnMgDy quasicrystal</title>
+    <updated>2011-12-16T20:54:46Z</updated>
+    <link href="https://arxiv.org/abs/1112.3951v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1112.3951v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discover the detailed atomic structure of $d$-MgZnY, a stable decagonal quasicrystal alloy of the layered Frank-Kasper type, and related phases, using the "tiling and decoration" approach. The atoms have invariable sites in the rectangle and triangle tiles of a 10-fold-symmetric planar tiling. To discover the lowest-energy structures, we combine the methods of density functional theory (DFT) total energy calculations, empirical oscillating pair potentials (fitted to DFT), fitting effective Hamiltonians for tilings, and discovering optimum tiling structures using a nonlocal tile-reshuffling algorithm. We find a family of practically stable compounds with varying composition, including the decagonal quasicrystal and the known Mg$_4$Zn$_7$ phase these are more stable than competing icosahedral structures by a small margi</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-12-16T20:54:46Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>M. Mihalkovic</name>
+    </author>
+    <author>
+      <name>C. L. Henley</name>
+    </author>
+    <author>
+      <name>J. Richmond-Decker</name>
+    </author>
+    <author>
+      <name>M. Oxborrow</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.19147v1</id>
+    <title>The Josephson effect in Fibonacci superconductors</title>
+    <updated>2025-07-25T10:36:15Z</updated>
+    <link href="https://arxiv.org/abs/2507.19147v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.19147v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We theoretically investigate the Josephson effect between two proximized Fibonacci quasicrystals. A quasiperiodic modulation of the chemical potential on a superconducting substrate induces topological gaps and edge modes with energies above the superconducting gap. We reveal that these edge modes develop superconducting correlations which significantly impact the Josephson current, and we term them Fibonacci-Andreev bound states. Notably, the contribution from these edge modes can be controlled by the Fibonacci sequence arrangement, known as phason angle, and can dominate the Josephson effect over the conventional subgap Andreev bound states in short junctions. The interplay between the Josephson effect and nontrivial edge modes in quasiperiodic systems presents new opportunities for exploring exotic superconducting phenomena in quasicrystals.</summary>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-25T10:36:15Z</published>
+    <arxiv:comment>14 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.supr-con"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 136, 186002 - Published 7 May, 2026</arxiv:journal_ref>
+    <author>
+      <name>Ignacio Sardinero</name>
+    </author>
+    <author>
+      <name>Jorge Cayao</name>
+    </author>
+    <author>
+      <name>Keiji Yada</name>
+    </author>
+    <author>
+      <name>Yukio Tanaka</name>
+    </author>
+    <author>
+      <name>Pablo Burset</name>
+    </author>
+    <arxiv:doi>10.1103/6m6b-y3yv</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/6m6b-y3yv" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1906.02632v1</id>
+    <title>A higher-dimensional quasicrystalline approach to the Hofstadter and Fibonacci butterflies topological phase diagram and band conductance: symbolic sequences, Sturmian coding and self-similar rules at all magnetic fluxes</title>
+    <updated>2019-06-06T15:04:25Z</updated>
+    <link href="https://arxiv.org/abs/1906.02632v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.02632v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The topological properties of the quantum Hall effect in a crystalline lattice, described by Chern numbers of the Hofstadter butterfly quantum phase diagram, are deduced by using a geometrical method to generate the structure of quasicrystals: the cut and projection method. Based on this, we provide a geometric unified approach to the Hofstadter topological phase diagram at all fluxes. Then we show that for any flux, the bands conductance follow a two letter symbolic sequence . As a result, bands conductance at different fluxes obey inflation/deflation rules as the ones observed to build quasicrystals. The bands conductance symbolic sequences are given by the Sturmian coding of the flux and can be found by considering a circle map, a billiard or trajectories on a torus. Simple and fast techniques are thus provided to obtain Chern numbers at any magnetic flux. This approach rationalize the previously observed topological equivalences between the Fibonacci and Harper potentials (also known as the almost Mathieu operator problem) or with other trigonometric potential, as well as the relationship with Farey sequences and trees.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-06T15:04:25Z</published>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <arxiv:journal_ref>Phys. Rev. B 100, 165101 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Gerardo Naumis</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.100.165101</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.100.165101" title="doi"/>
+  </entry>
+</feed>

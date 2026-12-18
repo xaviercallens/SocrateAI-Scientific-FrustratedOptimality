@@ -292,6 +292,89 @@ bridge between F18's charged periodic sets (1D/2D, out-of-scope 3D) and the m.c.
 - Per Xav's instruction this session: write up this literature section tonight; a PREREG for either extension is
   separate work, to be drafted next and shown to Xav before any computation (no tier claimed, nothing run).
 
+## Q5. Non-crystals: quasicrystals and other aperiodic ground states
+
+Started 2026-12-18, requested by Xav ("les non-cristaux"), continuing directly from F18 PREREG's third listed
+out-of-scope item ("quasicrystals... each needs its own preregistration", PREREG §0) and from Q4's diamond/
+rock-salt pattern. Question: is there any potential — physical or soft-matter, proved or merely numerical — whose
+TRUE (T = 0) ground state is a quasicrystal or other aperiodic configuration, as opposed to a periodic one that
+merely resembles one (an "approximant")? Searches: `raw/Q5_zb.log`, `raw/Q5_ax.log`; full texts via alphaXiv MCP.
+
+### (a) Rigorous mathematics: a proved 1D aperiodic ground state EXISTS, but as an instability result
+- Hamrick-Radin, "The symmetry of ground states under perturbation", J. Stat. Phys. 21 (1979) 601-607 [cited via
+  Blanc-Lewin arXiv:1504.01153 §2.3, ref. [124]; NOT read directly, MEM-level citation only] — construct an
+  explicit 1D pair potential (an arbitrarily small, highly oscillating perturbation of a potential whose own ground
+  state IS periodic/equidistant, à la Ventevogel-Nijboer) whose ground state has NO periodicity at all. Blanc-Lewin
+  state the moral explicitly: "crystallization is an unstable property if V is perturbed by a small but highly
+  oscillating function" (§2.3) — i.e. the known 1D aperiodic ground state is a genuine theorem, but it is also a
+  demonstration of FRAGILITY, not of a robust or natural mechanism, and it is 1D only. Blanc-Lewin cite no analogous
+  d ≥ 2 result anywhere in their survey (their only other quasicrystal-related citation is Radin, "Crystals and
+  quasicrystals: a continuum model", Comm. Math. Phys. 105 (1986) 385-390 [cited, NOT read], listed but not
+  discussed in the body text we read). This is the strongest rigorous result found on this topic, and it already
+  tempers any hope of a "natural" aperiodic ground state in higher dimensions.
+- No d ≥ 2 or d = 3 analogue — a potential proved (not merely simulated) to have a quasicrystalline or other
+  aperiodic T = 0 ground state — was found anywhere in this review, in Blanc-Lewin's own extensive 2015 survey of
+  the crystallization conjecture or in the targeted searches below.
+
+### (b) Soft matter / molecular dynamics: quasicrystals are consistently ENTROPY-stabilized, not T=0 ground states
+- Barkan-Diamant-Lifshitz, arXiv:1005.5257 [READ in full] — explains the stability of DODECAGONAL soft-matter
+  quasicrystals via a mean-field coarse-grained free energy: two characteristic length scales in the Fourier
+  transform of the pair potential (ratio ≈ 2cos(π/12)) PLUS effective three-body terms from translational entropy
+  (the Lifshitz-Petrich mechanism, already cross-referenced from Q2). The stabilization is explicitly a FINITE-
+  TEMPERATURE, free-energy (entropy-included) result: "the delicate interplay between interaction and entropy can
+  give rise to stable quasicrystals" — not a T = 0 energy minimisation. Octagonal and decagonal symmetries are
+  stated (citing Lifshitz-Petrich 1997) to be UNREACHABLE by this mechanism at all, "due to insufficiently-many
+  resonant triplets of modes": a genuine structural obstruction for 12-fold order specifically, within this model.
+- Engel-Trebin, arXiv:0709.4399 [READ in full] — a concrete, simulated Lennard-Jones-Gauss (two-length-scale)
+  model that DOES form a decagonal quasicrystal above a critical temperature T_c. Crucially, the paper's own stated
+  conclusion is the opposite of a quasicrystal ground state: "the decagonal phase is stabilized by the entropy of
+  phason fluctuations... the quasicrystal cannot be stable at T = 0" (their final section), demonstrated directly —
+  the periodic approximant "Xi" has strictly lower potential energy (E = -6.70 vs -6.66 for the quasicrystal) over
+  a grid of 2601 competing periodic approximants, and one of the two phason elastic constants at the quasicrystal's
+  saddle point is NEGATIVE (λ₂ = -2.1), which is itself the mechanism of the T=0 instability. This is a rare case
+  where a paper explicitly tests and REJECTS "quasicrystal is the ground state" for its own model, in its own
+  words — the cleanest negative result found anywhere in this review (Q1-Q5).
+- Haji-Akbari et al., arXiv:1012.5138 (Nature 2010, cited via zbMATH) [ABS only] and Damasceno-Glotzer-Engel,
+  arXiv:1702.08678 [ABS only]: hard-tetrahedra and other hard/soft-particle simulations finding quasicrystalline
+  or quasicrystal-APPROXIMANT phases; in all cases these are finite-T simulation results (densely packed /
+  self-assembled), not T=0 ground-state proofs, and not read in enough depth here to say more.
+- The broader phase-field-crystal / Lifshitz-Petrich numerical literature (Jiang-Zhang and collaborators,
+  arXiv:1505.07300, 1903.07859, 1602.05361, 1912.03486, and others found in `raw/Q5_ax.log`) studies STABILITY
+  (free-energy local minima, phase diagrams) of quasicrystal-forming free energies, never a T = 0 global
+  optimality proof; none read beyond title/abstract here.
+
+### (c) Verdict Q5
+- **A rigorous, non-fragile, natural (not adversarially constructed) potential with a quasicrystalline or other
+  aperiodic T = 0 GLOBAL ground state: NOT FOUND**, in mathematics or in physics/soft matter, in anything read or
+  listed in this review. The one existing mathematical proof of an aperiodic ground state (Hamrick-Radin 1979) is
+  explicitly a 1D instability/perturbation construction, not a natural mechanism, and has no known higher-
+  dimensional analogue even as a citation in a 2015 survey devoted to exactly this question.
+  **Every physics/soft-matter quasicrystal result read in detail explicitly attributes stability to ENTROPY at
+  T > 0**, and in the one case with an explicit T = 0 energy comparison (Engel-Trebin), the quasicrystal LOSES to a
+  periodic approximant and is shown unstable at T = 0 by its own phason elastic constants.
+- This sharpens, rather than just extends, the Q2/Q4 "NOT FOUND" pattern (H-2, Q2(b), Q4(c) for diamond): for
+  diamond and mcc/BCT the question is open (no proof either way for a natural potential); for quasicrystals, the
+  one detailed case checked (Engel-Trebin) is a stated NEGATIVE result at T = 0, and the general soft-matter
+  mechanism (Lifshitz-Petrich / Barkan-Diamant-Lifshitz) is BY CONSTRUCTION an entropic, T > 0 phenomenon, not a
+  T = 0 energy statement at all — so there is no candidate mechanism here analogous to F9/F10's m.c.c./BCT (a true
+  T = 0 energy minimiser for a specific potential), only finite-temperature stabilisation.
+- Nothing here changes any tier in this repository. Tier X (own synthesis of READ/ABS/MEM sources), same honesty
+  rules as Q1-Q4.
+
+### (d) Possible next steps (not started; no PREREG written, no compute run)
+- The cleanest, most F-series-shaped question raised by (a)/(b) is NOT "does a quasicrystal ever win at T=0" (every
+  detailed case found says no, or is fragile/1D) but the T=0 side of F9/F10's own programme: is m.c.c./BCT's win
+  over FCC/BCC for f_a (a > a_c) itself fragile in the Hamrick-Radin sense (destroyed by an arbitrarily small
+  oscillating perturbation of f_a), or robust? This is answerable with the EXISTING F9/F10 Hessian/perturbation
+  machinery, reusing P1-P3's own tools, and is a genuinely new question this review raises — not started, no
+  PREREG. A draft (not frozen, not run) is at `experiments/F20_mcc_robustness/PREREG.md`.
+- A second possible thread: Engel-Trebin's phason-elastic-constant argument (λ₂ < 0 ⇒ T=0 instability) is a
+  reusable DIAGNOSTIC, not specific to their potential; checking whether an analogous "quasicrystal-vs-approximant"
+  comparison can even be POSED for F18's Euler-product/charge machinery (which has no phason degree of freedom, no
+  geometric tiling structure) is unclear and would need its own scoping before any PREREG.
+- Per Xav's instruction this session: literature only, nothing run; any next step needs its own PREREG and his
+  sign-off, same rule as Q4.
+
 ## Ranked top 3 (for P1 first, then P2/P3)
 
 1. I1 + I6 (separate-convexity tangent bound in Y and Y^{-1}, with whitened anisotropic boxes). Most direct: the energy is

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/30htkDvTP5+OIdeVE0OD5LWpE5k</id>
+  <title>arXiv Query: search_query=au:Blanc AND au:Lewin AND ti:crystallization&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-18T05:31:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Blanc+AND+(au:Lewin+AND+ti:crystallization)&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1504.01153v2</id>
+    <title>The Crystallization Conjecture: A Review</title>
+    <updated>2015-10-05T12:11:06Z</updated>
+    <link href="https://arxiv.org/abs/1504.01153v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1504.01153v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this article we describe the crystallization conjecture. It states that, in appropriate physical conditions, interacting particles always place themselves into periodic configurations, breaking thereby the natural translation-invariance of the system. This famous problem is still largely open. Mathematically, it amounts to studying the minima of a real-valued function defined on $\mathbb{R}^{3N}$ where $N$ is the number of particles, which tends to infinity. We review the existing literature and mention several related open problems, of which many have not been thoroughly studied.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-04-05T19:33:27Z</published>
+    <arxiv:comment>Final version to appear in EMS Surv. Math. Sci</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>EMS Surveys in Mathematical Sciences, EMS, 2015</arxiv:journal_ref>
+    <author>
+      <name>Xavier Blanc</name>
+      <arxiv:affiliation>LJLL</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Mathieu Lewin</name>
+      <arxiv:affiliation>CEREMADE</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>
