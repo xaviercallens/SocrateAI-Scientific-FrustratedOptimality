@@ -1,0 +1,1 @@
+/home/antigravity/red_team_work/f25_build/f25_duality > experiments/F25_minimax_duality_gap/E1/f25_output.txt 2>&1
