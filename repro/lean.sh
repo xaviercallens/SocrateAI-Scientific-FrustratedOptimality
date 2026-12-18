@@ -22,8 +22,10 @@ lean --version
 [ -n "${SKIP_CACHE:-}" ] || lake exe cache get
 for m in $MODS; do
   s=$(date +%s); lake build "FrustratedOptimality.$m" > "$TMP/build.log" 2>&1 || { cat "$TMP/build.log"; echo "FAIL  build $m"; exit 1; }
+  if grep -q "declaration uses 'sorry'" "$TMP/build.log"; then cat "$TMP/build.log"; echo "FAIL  build $m uses sorry"; exit 1; fi
   echo "PASS  build $m  [$(( $(date +%s) - s )) s]"
 done
+python3 -I ../repro/scan_sources.py $MODS
 for a in $AUDITS; do
   lake env lean "../repro/$a.lean" > "$TMP/axioms.log"
   python3 -I ../repro/check_axioms.py "../repro/$a.lean" "$TMP/axioms.log"

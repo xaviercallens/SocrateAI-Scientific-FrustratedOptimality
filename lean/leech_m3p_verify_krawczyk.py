@@ -5,7 +5,9 @@ cross-checked against 691*a3(n) = 3*65520*(sigma11(n)-tau(n)) for n <= NCHK. Tai
 |tau(n)| <= d(n) n^(11/2) <= 2 n^6. Krawczyk on the square X = c +- r(1+i):
 K = c - Y Z(c) + (1 - Y Z'(X))(X - c); K inside the open disk and |1 - Y Z'(X)| < 1 => exactly one zero in X
 (hence at most one in the closed disk) and it lies in K (inside the open disk)."""
-import sys, json
+import os, sys, json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'repro'))
+import controls  # noqa: E402  (exact geometry: disjoint, Re s - r > 12)
 from fractions import Fraction as F
 from flint import fmpz_poly, arb, acb, acb_series, ctx
 ctx.prec = 256
@@ -57,6 +59,9 @@ def newton(c, it=8):
 boxes = [tuple(int(x) for x in l.split()) for l in open(sys.argv[1])]
 ONLY = [int(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else None
 listed = json.load(open(sys.argv[2]))
+geo = controls.disk_errors(boxes, re_min=12, expected=None if ONLY is not None else 51)
+for e in geo:
+    print('FAIL geometry:', e, flush=True)
 out = []
 for i, (A, B, D, Rd) in enumerate(boxes):
     if ONLY is not None and i not in ONLY: continue
@@ -73,12 +78,14 @@ for i, (A, B, D, Rd) in enumerate(boxes):
     distK = (K - acb(c)).abs_upper()
     contr = M.abs_upper()
     ok = bool(distK < r.lower() if hasattr(r,'lower') else distK < r) and bool(contr < 1)
+    # the listed zero (F1-bis/F5) must be the one found in this disk (LL-16 D2c)
     # own Newton zero, distance to listed F1-bis/F5 value and to the centre
     z = newton(acb(c))
     L = acb(arb(listed[i]['re']), arb(listed[i]['im']))
     d_list = float((z - L).abs_upper()); d_c = float((z - acb(c)).abs_upper())
+    ok = ok and d_list < float(r)
     out.append(dict(i=i, ok=ok, distK=float(distK), r=float(r), ratio=float(distK)/float(r), contr=float(contr),
                     zre=z.real.str(20, radius=False), zim=z.imag.str(20, radius=False), d_listed=d_list, d_centre_over_r=d_c/float(r)))
     print(i, 'OK' if ok else 'FAIL', f"|K-c|/r={float(distK)/float(r):.3e} |1-YZ'|<={float(contr):.3e} |z-listed|={d_list:.2e} |z-c|/r={d_c/float(r):.2e} Re z={z.real.str(12, radius=False)}", flush=True)
 json.dump(out, open('krawczyk_out.json' if ONLY is None else 'krawczyk_partial.json', 'w'), indent=1)
-print('ALL OK' if all(o['ok'] for o in out) else 'SOME FAIL', sum(o['ok'] for o in out), '/', len(out))
+print('ALL OK' if all(o['ok'] for o in out) and not geo else 'SOME FAIL', sum(o['ok'] for o in out), '/', len(out))
