@@ -1,9 +1,6 @@
 # F20 preregistration (DRAFT): is the mcc/BCT win over FCC/BCC fragile or robust under a small perturbation of f_a?
 
-Written 2026-12-18 (night), before any F20 experiment. Producer: Claude. **Status: draft, NOT frozen.** Per
-AGENTS.md rule 5 it becomes frozen only when the lead commits it and tags `prereg/F20`. **No experiment below may
-run before that tag and before Xav has read this file.** This session ran nothing beyond the literature search
-logged in `experiments/LIT_REVIEW_2026-12/` (raw/Q5_*.log) and this draft.
+Written 2026-12-18 (night), before any F20 experiment. Producer: Claude. **Status: frozen for round 1 by §6 (2026-12-18), tag `prereg/F20`.** §0-§5 are the draft history, kept for traceability; §0b and §6 fix the design, and §6 is the protocol actually run. Before the tag, nothing was run beyond the literature search (`experiments/LIT_REVIEW_2026-12/raw/Q5_*.log`, `Q6_*.log`) and arithmetic on already-committed F9-H2 outputs.
 
 Rules (unchanged, as in AGENTS.md/CLAUDE.md): tiers A/B/L/C; producer ≠ verifier; no tier promotion by an AI; no
 novelty claim; every error goes to `LL.md`. Nothing here is a result.
@@ -131,3 +128,66 @@ Literature-only tonight (2026-12-18): this file records the motivation and scope
 anything in this file. Hamrick-Radin 1979 is cited at Tier MEM only (via Blanc-Lewin's 2015 survey) and MUST be
 read directly before any novelty, priority, or "analogous to Hamrick-Radin" wording is used anywhere beyond this
 draft.
+
+## 6. Round-1 protocol, fixed before any run (2026-12-18, supersedes the placeholders of §1-§5 where they differ)
+
+Xav asked on 2026-12-18 to go further on F20. This section fixes everything §4 required; the file is then committed
+with the script and tagged `prereg/F20` (AGENTS.md rule 5) before the run.
+
+**Status of §4's conditions.** (a) definitions: below, reused verbatim from F9-H2 (`arbtheta.py`, `hess.py`, Lemma H
+of `F9_frontier/H2/RESULT.md`, all imported unchanged). (b) criteria: below. (c) Hamrick-Radin is no longer used by
+the design: round 1 makes no "analogous to Hamrick-Radin" claim, and the source stays Tier MEM (motivation only); it
+must be read before any such wording appears anywhere. (d) budget: below. (e) Xav's go-ahead: his message of
+2026-12-18 ("go further on" the F20 summary).
+
+**Object.** For a > a_c, b > 0, δ ≥ 0: T = T_a + δ·T_b, the lattice energy of f_a + δ·f_b, f_c(r) = e^{-πcr²} +
+c^{-3/2}e^{-πr²/c}. It is radial, completely monotone in r² for δ ≥ 0, and self-dual (T(L) = T(L*)), so m.c.c. stays a
+critical point and Lemma H (Hessian at m.c.c. diagonal in E1..E5) holds for every δ.
+
+**Quantities (Arb balls, ctx.prec = 300).**
+- δ_FB(a, b) = D(a)/(−D(b)), D = T(FCC) − T(mcc). For δ > δ_FB, FCC and BCC beat m.c.c. It is an UPPER bound on the
+  true global (all-lattice) flip threshold.
+- δ_loc(a, b) = min over diagonal entries i with h_b,i < 0 of h_a,i/(−h_b,i); +∞ if none. For δ < δ_loc m.c.c. is a
+  strict local minimiser among covolume-one lattices, at δ_loc it stops being one.
+
+**Grid.** a ∈ {10.8, 11, 12, 13, 16, 20, 24, 30} (all > a_c, where m.c.c. is the unique lattice ground state at δ = 0,
+F15-W/H, verified); b ∈ {1, 1.25, 1.5, 2, 3, 4, 5, 6, 8, 9, 9.5, 9.8, 10, 10.5, 10.7} (all in (1/a_c, a_c), where D(b) < 0
+is expected; a point with D(b) not certified < 0 is excluded and reported). b < 1 is not in the grid: b ↦ 1/b
+multiplies T_b by b^{3/2}, so both thresholds scale by the same factor and the verdict is unchanged (checked in C2).
+120 points.
+
+**Hypothesis H-meta (main).** At every grid point, upper(δ_FB) < lower(δ_loc): m.c.c. stops being the lowest of
+{m.c.c., FCC, BCC} strictly before it stops being a strict local minimiser. Then for every δ in (δ_FB, δ_loc) m.c.c.
+is a certified strict local minimiser that is not the global lattice minimiser (metastable). **Falsified** by one
+grid point with lower(δ_FB) ≥ upper(δ_loc). Overlapping balls or a diagonal entry of H_b without certified sign:
+UNDECIDED, reported, not counted either way.
+Producer's expectation, written now from already-committed numbers (it02/it05, Tier X reading): it holds at (12, 3)
+and (12, 6) with margins of about 2; the tightest points should be b near 1 (small |h_b,Bain|) — this is where it
+can fail.
+
+**H-scale (secondary, descriptive, partly already seen).** Over the grid, the spread max/min of δ_FB exceeds 1e10,
+while the spread of the normalised threshold δ_FB·(T_b(mcc) − 2)/(T_a(mcc) − 2) is below 1e3. Honest note: the
+it02 column D/(T(FCC) − 2) already showed this at a = 12 for b = 1..10.7 (Tier X); round 1 only certifies it on the
+grid. Falsified if either inequality fails.
+
+**Controls (any failure = code wrong, stop, no H verdict).** C1: δ = 0 reproduces F9-H2 at a = 12 (D = 9.804381e-21
+to 1e-6 relative; Hessian/(T − 2) = 13.6193, 657.719, 1945.15 to 1e-5). C2: D(1/b) = b^{3/2}D(b) and the same for
+the five diagonal Hessian entries, as Arb ball identities, at b = 2, 5. C3: at every scale computed, off-diagonal
+Hessian entries and the gradient at m.c.c. are below 1e-60 relative to T − 2 (Lemma H, criticality). C4 (independent
+of `hess.py`): the Bain second derivative of T_12 + δT_3 by finite differences of the certified theta (h = 1e-25) is
+> 0 at 0.99·δ_loc(12, 3) and < 0 at 1.01·δ_loc(12, 3), if that δ_loc is attained in the Bain direction.
+
+**Metrics.** M1 = number of grid points where H-meta is falsified (success: 0). M2 = number of UNDECIDED points
+(reported; success needs M2 ≤ 12, i.e. ≥ 90% decided). M3 = max over finite-δ_loc points of δ_FB/δ_loc (reported:
+the safety margin of the metastable window). M4, M5 = absolute and normalised spreads (H-scale).
+
+**What a success would and would not say.** Tier B after verification, for the 120 listed (a, b) only, for the
+one-parameter direction f_b added to f_a, among lattices, comparing m.c.c. with FCC/BCC for the global part. It says
+nothing about non-lattice periodic sets, other perturbation directions (non-self-dual, alternating mixtures: round 2),
+or values between grid points (no interval in a or b in round 1).
+
+**Run.** `flock /mnt/data/xdev-cache/leech-olean/lean.lock taskset -c 2,3 nice -n 19 timeout 1800
+/mnt/data/xdev-cache/venv-arb/bin/python3 -I E1/f20_e1.py /mnt/data/xdev-cache/f20/e1_results.json`, between 07:00 and
+22:00, output and timing into `E1/`. **Budget 30 min wall time.** If it runs out: report the completed points only;
+any extension needs a dated addendum first. Records: `LOG.md`, `RESULT.md`; then an independent verifier writes
+`VERIFY.md`. No tier is promoted by the producer.
