@@ -140,3 +140,11 @@ data but is not itself certified.
 recompute a*(1) and a*(9.8) and the Part A values with independent code, check that §7b was committed before the
 E2b run (git timestamps vs `E2/start_e2b.txt`) and that withdrawing the §7 covers is reported honestly, and write
 `VERIFY_r2.md`.
+
+## Addendum 7c (2026-12-18, producer report, not yet verified)
+
+H-grid holds at 379/379 points (tag `prereg/F20-r2c`, `E2/e2c_output.txt`, 3 s): at every a = 11, 11.5, ..., 200 the
+five diagonal Hessian entries of T_a at m.c.c. are certified > 0 (smallest entry / (T_a − 2) = 6.54) and D(a) > 0.
+With the B2 signs, the round-2 statements are now certified **at the B2 grid points** (note N1 of `VERIFY_r2.md` is
+answered there): below a*(b) the window δ_FB < δ < δ_loc exists, and above a*(b) the Bain entry turns negative before
+m.c.c. loses to FCC/BCC. Still nothing between grid points, and nothing about the true global minimiser.
