@@ -1,0 +1,6 @@
+# dry run of `f39.py test` (final code: prec 220, T=200, explicit real theta sums with n,m in [-6,6]); transcribed before freezing
+control C1_F30_zero_is_small: pass [1.3537e-11 +/- 6.29e-17]       # |Z| at the F30 zero 2.3609096841+3.8895047199i, a 10-digit centre
+control C0_taylor_coefficient0_matches_F30_route: pass [1.5701e-24 +/- 2.11e-29]   # at 1.9+14i against the F30 route (flint theta3, T=100, its own tails)
+short segment arg change [-0.0044380187 +/- 4.00e-11] pieces 1 sec 22.1
+OK test sec 22
+# earlier dry runs failed and were fixed before freezing: (i) the Z^3 pole term -1/(3/2-s) was wrongly applied to pent2 (|Z| = 50 at the F30 zero); (ii) flint theta3 with complex z at T=250 took 271 s per Taylor centre, replaced by explicit real sums.
