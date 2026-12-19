@@ -254,3 +254,6 @@ rationnelle exacte, sorties identiques au rejeu sur un clone neuf, et accord ave
 
 **Ce que cela ne change pas.** La v3.10.0 publiée sur Zenodo (25398193) dit « aucun tier promu » : c'était vrai à sa
 date. La prochaine version reprendra ces tiers. La décision est révocable par Xav à tout moment.
+
+## LL-27 (19 déc. 2026) — évaluer un évaluateur certifié sur une boule, pas seulement en un point (F37)
+Un évaluateur Arb exact en un point peut devenir inutilisable sur une boule : Λ(s)=π^(-s)Γ(s)Z(s) est de l'ordre de e^(-πt/2) alors que ses termes sont O(1) ; une boule d'entrée de rayon 1e-6 gonfle |Z| de 7 à 4e5. Avant de préenregistrer une méthode « boîtes certifiées par évaluation en boule », mesurer l'enclosure et le temps sur des rayons 0, 1e-6, 1e-2, 1e-1 (E1/ball_timing_probe.py). La piste F37 a été arrêtée avant gel pour cette raison ; ne pas la relancer sans modèle de Taylor ou principe de l'argument 1-D.
