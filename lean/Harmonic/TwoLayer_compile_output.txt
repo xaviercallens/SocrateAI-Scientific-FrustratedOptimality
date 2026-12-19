@@ -1,0 +1,13 @@
+'Harmonic.two_layer_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.two_layer_zero_iff_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.beat_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.local_factor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_add_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.pythagorean_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.no_pow_three_eq_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_periods_incommensurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.nacl_toy_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=25
