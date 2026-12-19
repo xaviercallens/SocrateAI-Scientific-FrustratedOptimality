@@ -16,5 +16,6 @@
 | `lean/Harmonic/InfiniteZeros.lean` | `analytic_of_summable`, `infinite_zeros_generic`, `crystal_summable`, `crystal_infinitely_many_zeros` (zéros d'abscisse proche de Re z₀, hauteurs non bornées) ; importe `FrustratedOptimality.LeechM4` | majorant g de r₃ sommable pour σ>3/2 (non prouvé), zéro certifié z₀, point w non nul ; densité relative non prouvée | non encore | due |
 | `lean/Harmonic/R3Summable.lean` | `r3_LSeriesSummable` (σ>3/2, sans hypothèse ; via `ZLattice.summable_norm_rpow`), `crystal_infinitely_many_zeros_r3` | restent : ‖f n‖ ≤ r₃(n), zéro certifié z₀, point w | non encore | due |
 | `lean/Harmonic/RelativeDensity.lean` | `exists_height_near_one_window`, `LSeries_zeros_relatively_dense` (zéros d'abscisse proche de Re z₀ dans toute fenêtre [T, T+L]), version Leech ; importe `FrustratedOptimality.LeechM4` | zéro z₀, point w, sommabilité ; L non explicite, pas de comptage | non encore | due |
+| `lean/Harmonic/CrystalDensity.lean` | `crystal_zeros_relatively_dense_r3` : R3Summable + RelativeDensity assemblés (seulement l'assemblage) | ‖f n‖ ≤ r₃(n), zéro z₀ certifié, point w ; L non explicite | non encore | due |
 
 Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.

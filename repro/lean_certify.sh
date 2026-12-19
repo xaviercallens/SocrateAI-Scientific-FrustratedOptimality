@@ -18,6 +18,7 @@ FILES=(
  "lean/Harmonic/InfiniteZeros.lean Harmonic.InfiniteZeros"
  "lean/Harmonic/R3Summable.lean Harmonic.R3Summable"
  "lean/Harmonic/RelativeDensity.lean Harmonic.RelativeDensity"
+ "lean/Harmonic/CrystalDensity.lean Harmonic.CrystalDensity"
 )
 fail=0
 for entry in "${FILES[@]}"; do
