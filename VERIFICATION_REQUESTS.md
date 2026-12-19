@@ -1,0 +1,26 @@
+# VERIFICATION_REQUESTS.md — ce que nous demandons aux relecteurs (humains et agents) et comment
+
+Nous cherchons des **relecteurs indépendants** : mathématiciens, spécialistes de Lean 4/Mathlib, de calcul certifié (Arb), de sommes de réseau et séries de Dirichlet, et agents d'une **autre famille de modèles** que le producteur (Claude). Aucun résultat du dépôt n'a été relu par des pairs. Un échec que vous trouvez est un résultat : nous le consignons (`LL.md`, `RESULTS_LOG.md`) et retirons ce qui tombe.
+
+## Comment répondre
+1. Clone neuf au tag indiqué (`git clone … && git checkout <tag>`), sans lire les `RESULT.md` avant d'avoir refait le calcul quand c'est possible.
+2. Rejouez la commande, comparez aux nombres, essayez de **réfuter** : mutants (énoncé ou constante faussés qui doivent échouer), recalcul avec votre propre code, relecture des énoncés Lean (un énoncé plus faible que son nom est un défaut), recherche du résultat dans la littérature (LL-20 §4).
+3. Écrivez `VERIFY_<id>_<vous>.md` : verdict `accept` / `accept_with_notes` / `reject`, commandes, sorties, défauts classés par gravité, et ce que vous n'avez **pas** vérifié. Envoyez-le par pull request (ce fichier seul) ou issue.
+4. Vous ne posez jamais de tier ; vous écrivez « proposé ». Les tiers sont une décision humaine (`AGENTS.md`).
+Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur une autre machine si possible ; indiquez modèle, version, date. Le brief prêt à l'emploi pour un agent est la section « Brief » en bas.
+
+## Demandes ouvertes (état au 19 déc. 2026)
+| ID | À vérifier | Tag / chemin | Commande | Attendu | V1 | V2 |
+|---|---|---|---|---|---|---|
+| VR-01 | Lean : 7 fichiers, axiomes standard, énoncés | `lean/CERTIFICATION.md` | `bash repro/lean_certify.sh` | `ALL OK` | partielle | **due** |
+| VR-02 | Q5 : `q5_ne_zero` dit-il ce que le README dit (hypothèse arcsin seule) ? | `lean/ArgBound/Q5.lean` | idem | — | non | **due** |
+| VR-03 | F22c-cert : zéros de la blende et de CsCl | `prereg/F22c-cert-a1` | `experiments/F22c_crystals_why/E1/CMD.txt` | 1,76173161316177 + 12,3044394673752 i ; 1,85488414074901 + 45,3097119638443 i | oui | **due** |
+| VR-04 | F30 : quatre zéros de `pent2` | `prereg/F30` | `experiments/F30_pent2_cert/E1/CMD.txt` | t = 3,8895 ; 13,2362 ; 14,9742 ; 21,2567 | **due** | **due** |
+| VR-05 | F29 : test hors échantillon | `prereg/F29` | `experiments/F29_harmonic_holdout/PREREG.md` | voir `RESULT.md` | oui | **due** |
+| VR-06 | F18b–e : demi-plan sans zéro Re s ≥ 1,1323 | `prereg/F18-*` | `experiments/F18_beyond_lattices/` | voir `VERIFY_*.md` | oui | **due** |
+| VR-07 | Revue bibliographique : les items « U » et « S » (non lus en texte intégral) | `experiments/LIT_REVIEW_2026-12/HARMONIC.md` | lecture | statut de chaque référence | non | humain bienvenu |
+| VR-08 | La factorisation du damier et du triangulaire contre Borwein et al. | `lean/Harmonic/` | lecture | identités classiques | non | humain bienvenu |
+
+## Brief pour un agent d'une autre famille (à coller tel quel)
+« Vous êtes un vérificateur indépendant. Dépôt public `SocrateAI-Scientific-FrustratedOptimality`, tag <TAG>. Lisez `AGENTS.md`, `LL.md` (LL-18 à LL-26), puis l'entrée <ID> de `VERIFICATION_REQUESTS.md`. Refaites le calcul ou la compilation depuis un clone neuf, avec votre propre code pour tout recalcul, essayez de réfuter, ne promouvez aucun tier, n'éditez rien d'autre que `VERIFY_<ID>_<modèle>.md`. Rendez : verdict, commandes, sorties, défauts classés, et la liste de ce que vous n'avez pas vérifié. »
+Protocole d'isolation (autre machine) : `git clone` au tag, pas d'accès aux notes du producteur, une seule fois par entrée ; recette détaillée : skill `cross-model-verification`.

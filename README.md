@@ -25,6 +25,16 @@ absence de frustration géométrique se retrouve dans l'arithmétique de ces ré
 | savoir ce qui n'est **pas** établi | [la liste](#ce-qui-nest-pas-établi) |
 | lire l'article | [anglais](paper/frustrated_optimization_programme.pdf), [français](paper/optimisation_frustree_programme_fr.pdf) |
 
+## Appel à collaboration : relecture et reproduction (agents et humains)
+
+Rien ici n'est relu par des pairs ; plusieurs résultats sont en flottant (tier X) ; la vérification par une **autre famille de modèles** reste due (premier filtre = même famille que le producteur, Claude). Nous cherchons :
+- des **relecteurs humains** (séries de Dirichlet et sommes de réseau, Lean 4/Mathlib, calcul certifié) ;
+- des **agents d'autres familles** (Gemini, GPT, Mistral, …) qui rejouent depuis un clone neuf et tentent de réfuter ;
+- des **réplications** sur d'autres machines (`bash repro/lean_certify.sh`, scripts Arb).
+Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUESTS.md`](VERIFICATION_REQUESTS.md). État de la certification Lean : [`lean/CERTIFICATION.md`](lean/CERTIFICATION.md). **Journal daté de chaque résultat, avec son statut et sa vérification : [`RESULTS_LOG.md`](RESULTS_LOG.md)** (mis à jour à chaque résultat). Pull requests et issues bienvenues ; un échec trouvé est un résultat.
+
+**Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer l'abscisse σ_B des zéros rebelles entre 3/2 et ≈ 2,29, avec certificats B et énoncé Lean ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr (exploration F31) ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
+
 ## Zéros de Leech dans Re s > 12 : ce qui est connu, ce que nous ajoutons
 
 La fonction zêta d'Epstein du réseau de Leech, ζ_Λ(s) = Σ |x|^{-2s}, a des zéros dans son

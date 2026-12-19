@@ -57,3 +57,17 @@
 - Lien avec Strömbergsson–Södergren (sup des parties réelles pour un réseau aléatoire) :
   Leech se comporte-t-il comme un réseau générique ? **F3 (Tier C) : non.** En unités σ/24 il est entre 0,529 et 0,559, soit
   environ le 6e à 12e percentile de la loi limite (médiane 0,83) ; voir `experiments/F3_generic_prediction/README.md`.
+
+## 7. Feuille de route du 19 décembre 2026 (du plus modeste au plus novateur)
+
+Chaque étape : préenregistrement (tag `prereg/…`) avant calcul, entrée dans `RESULTS_LOG.md`, demande de vérification explicite, aucun tier posé par le producteur.
+
+1. **Hygiène et appel aux relecteurs** (fait ce jour) : README, journal des résultats, appel humains et agents, `repro/lean_certify.sh`, `lean/CERTIFICATION.md`.
+2. **Vérification inter-familles** : protocole `VERIFICATION_REQUESTS.md` (quels fichiers, quelles commandes, quel format de verdict), prêt pour le retour du quota Gemini et pour une autre machine ou un autre modèle ; première famille déjà passée = même famille seulement.
+3. **Lean** : factorisation du damier (en cours), puis le cas triangulaire √3×√3 ; ensuite les tiers A seulement après la vérification.
+4. **Encadrer σ_B** (l'abscisse au-delà de laquelle il n'y a plus de zéros rebelles) entre 3/2 et environ 2,29 : borne haute rigoureuse par dominance (Arb, énoncé Lean), borne basse par les zéros certifiés. Peu novateur, propre et rapide.
+5. **Certifier d'autres zéros** : F30 a quatre zéros de `pent2` ; viser le zéro de CsCl à σ ≈ 2,01 (borne basse de σ_B pour CsCl) et un zéro de `col`.
+6. **Règle d'existence par le tore de Bohr** (F31, exploratoire) : si σ_B calculé sur le tore s'accorde avec le sup Re observé sur les sept matériaux, préenregistrer des prédictions sur des matériaux nouveaux.
+7. **Élargir au-delà des cristaux ordinaires** : quasi-cristaux (la chaîne de Fibonacci est déjà dans le dépôt), dimensions 4 et plus (E8, Leech), ordres de charge aléatoires. Une prédiction de σ_B qui tient sur des matériaux très différents serait la pièce la plus convaincante.
+
+**À ne pas faire.** Présenter la règle des intervalles musicaux (zéros près de k·2π/log(n₂/n₁)) comme une nouveauté : son noyau est le principe classique des deux exponentielles dominantes (revue : `experiments/LIT_REVIEW_2026-12/HARMONIC.md`), le test décisif sur `col` a échoué, et la part nouvelle éventuelle (décalage d'un demi-battement pour des signes égaux) est numérique et en flottant. L'image des cordes et de la musique reste une explication, pas un résultat.

@@ -1,0 +1,16 @@
+# lean/CERTIFICATION.md — état de la certification Lean des tours du 18-19 décembre 2026
+
+Épingle : Lean v4.34.0-rc2, Mathlib 85e3a25e00. Rejouer tout : `bash repro/lean_certify.sh` (environ 3 minutes, un build à la fois ; il refuse `sorry`, `admit`, `native_decide`, `axiom`, et tout axiome autre que `propext`, `Classical.choice`, `Quot.sound`). Les fichiers qui utilisent `decide +kernel` demandent `VMEM_KB=40000000` (le plafond par défaut de 16 Go fait échouer la création d'un fil).
+« Certifié » ici = compilé, axiomes standard, énoncés relus par le producteur ; **aucun** n'a encore été vérifié par une autre famille de modèles (V2 due, Gemini), et aucun tier n'est posé par le producteur.
+
+| Fichier | Contenu | Hypothèses explicites | V1 (même famille) | V2 (autre famille) |
+|---|---|---|---|---|
+| `experiments/F18_beyond_lattices/lean/ArgCriterion.lean` | 6 théorèmes : critère d'argument et de fonction d'appui (noyau logique) | bornes termes à terme | accept (F18d/e) | due |
+| `lean/ArgBound/OnePrime.lean` | \|Im Log(1 − xz)\| ≤ arcsin x | — | accept_with_notes | due |
+| `lean/ArgBound/Criterion.lean` | forme en norme, facteur local de degré d, `ne_zero_of_euler_ratio` | sommabilité, inégalité arcsin | non encore | due |
+| `lean/ArgBound/TailInt.lean` | queue entière Σ n^(−σ) ≤ N^(1−σ)/(σ−1) | — | non encore | due |
+| `lean/ArgBound/Q5.lean` | `q5_ne_zero` : ½(1+3·5^(−s))ζ + ½L(χ₅) ≠ 0 si l'inégalité arcsin tient | `hA` (inégalité numérique, certifiée en Arb, pas en Lean) | non encore | due |
+| `lean/Harmonic/TwoLayer.lean` | 12 théorèmes sur le jouet à deux partiels, facteur local, intervalles | portent sur le jouet, pas sur les zêtas de cristaux | accept_with_notes | due |
+| `lean/Harmonic/Checkerboard.lean` | factorisation du damier (en cours) | théorème de Jacobi des deux carrés si absent de Mathlib | — | due |
+
+Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.
