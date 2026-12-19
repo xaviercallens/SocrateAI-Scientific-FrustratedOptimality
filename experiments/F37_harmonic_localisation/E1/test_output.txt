@@ -1,0 +1,7 @@
+# dry run of `f37b.py test` (J=20 at that time; transcribed from the terminal before freezing; J was then set to 16 and equal-part splitting added)
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = sup|Z| bound on Re s>=1.51: [632.14354 +/- 3.65e-6] sec 0.1
+taylor centre sec 2.49 Z(c) [-0.01818981539 +/- 2.18e-12] + [0.1082608459 +/- 2.56e-11]j
+control C0_taylor_coefficient0_matches_point_eval: pass [1.7302e-107 +/- 6.59e-113]
+segment arg change [1.1315272 +/- 3.06e-8] pieces 64 sec 164.6
+OK test total sec 165
