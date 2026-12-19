@@ -1,0 +1,1 @@
+flock /mnt/data/xdev-cache/leech-olean/lean.lock taskset -c 2,3 nice -n 19 timeout 1800 /mnt/data/xdev-cache/venv-arb/bin/python3 -I experiments/F30_pent2_cert/E1/f30_e1.py /mnt/data/xdev-cache/f22c/f30_results.json > experiments/F30_pent2_cert/E1/e1_output.txt  # tag prereg/F30
