@@ -12,5 +12,6 @@
 | `lean/ArgBound/Q5.lean` | `q5_ne_zero` : ½(1+3·5^(−s))ζ + ½L(χ₅) ≠ 0 si l'inégalité arcsin tient | `hA` (inégalité numérique, certifiée en Arb, pas en Lean) | non encore | due |
 | `lean/Harmonic/TwoLayer.lean` | 12 théorèmes sur le jouet à deux partiels, facteur local, intervalles | portent sur le jouet, pas sur les zêtas de cristaux | accept_with_notes | due |
 | `lean/Harmonic/Checkerboard.lean` | `checkerboard_factorisation` (Re s>1), `c_eq`, `g_two_mul`, `L_g`, `alt_g` ; compilé rc 0, axiomes standard | `jacobi` : r₂(n)=4Σχ₄(d), absent de Mathlib, hypothèse explicite | non encore | due |
+| `lean/Harmonic/Triangular.lean` | `triangular_factorisation` : LSeries r s = 6 ζ(s) L(χ₃,s), Re s>1 | `eisenstein` (r(n)=6Σχ₃(d)), hypothèse ; χ₃ défini localement, non relié à Mathlib ; boîte `sols` justifiée en commentaire seulement | non encore | due |
 
 Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.

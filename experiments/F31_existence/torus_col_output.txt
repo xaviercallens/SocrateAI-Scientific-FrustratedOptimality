@@ -1,0 +1,5 @@
+col sigma=2.3000 UNDECIDED nodes=2000001 open=25 min|Ztrunc| centre=0.2615 slack=0.2055
+col sigma=2.4000 UNDECIDED nodes=2000001 open=21 min|Ztrunc| centre=0.2230 slack=0.1258
+col sigma=2.5000 CERT_NO_ZERO(f64) nodes=14379 open=0 min|Ztrunc| centre=0.4118 slack=0.0781
+col sigma=2.6000 CERT_NO_ZERO(f64) nodes=519 open=0 min|Ztrunc| centre=0.6437 slack=0.0490
+col sigma=2.7000 CERT_NO_ZERO(f64) nodes=123 open=0 min|Ztrunc| centre=0.8229 slack=0.0310

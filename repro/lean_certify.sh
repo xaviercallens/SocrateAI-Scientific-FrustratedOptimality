@@ -14,6 +14,7 @@ FILES=(
  "lean/ArgBound/Q5.lean ArgBound.Q5"
  "lean/Harmonic/TwoLayer.lean Harmonic.TwoLayer"
  "lean/Harmonic/Checkerboard.lean Harmonic.Checkerboard"
+ "lean/Harmonic/Triangular.lean Harmonic.Triangular"
 )
 fail=0
 for entry in "${FILES[@]}"; do
