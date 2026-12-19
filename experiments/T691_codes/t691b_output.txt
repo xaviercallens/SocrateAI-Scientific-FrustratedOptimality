@@ -1,0 +1,9 @@
+T-691b (producer: Claude Sonnet 5.5; tier X/L check, no verifier yet)
+n 8 N(codes)= 30 mean A4 = 14
+n 16 N(codes)= 9845550 mean A4 = 28
+n 24 N(codes)= 171634285407048750 mean A4 = 10626/1025
+n=8 mass: 8!/1344 = 30 OK; A4 mean 70/5 = 14 = A4(Hamming) OK
+n=16: |Aut(e8^2)| = 3612672 ; mass formula forces |Aut(d16+)| = 5160960 (known 2^7*8! * ... check: 5160960 )
+weighted mean A4 = 28 formula 1820/65 = 28 equal: True
+negative control n=8 without the Hamming code: mass 0 vs 1/1344 -> fails as it must
+n=24: NOT checked: needs the nine |Aut| of Pless-Sloane, which are not in the repo and are not recalled; mean value 10626/1025 only restated
