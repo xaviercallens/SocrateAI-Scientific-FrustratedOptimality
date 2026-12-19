@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -212,6 +212,17 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
   - **F21, F21c** (`experiments/F21_niemeier/`) : bornes sur sup Re ρ des zêtas de Niemeier, cohérentes avec le résultat
     H1 de l'article mais plus faibles que lui (H1 encadre déjà ces valeurs à 2e-5). Ce sont des recoupements, pas des
     bornes nouvelles.
+- **Ajouts du 18-19 décembre (v3.11), sans tier ; premier filtre de même famille, contrôle inter-familles (agy) dû.**
+  - **F22c** (`experiments/F22c_crystals_why/`) : premiers zéros de la blende (1,76173161316177 + 12,3044394673752 i) et de CsCl
+    (1,85488414074901 + 45,3097119638443 i) certifiés par Rouché en Arb (`PREREG_CERT.md`, addendum 1, `VERIFY_cert.md`). Le premier essai
+    avait une borne de queue fausse pour ZnS et un majorant qui n'était pas Z³ (trouvé par le vérificateur, corrigé, relancé : mêmes zéros).
+    Les autres zéros des balayages (NaCl 10, ZnS 13, CsCl 7 sous t = 200) sont en flottant (tier X).
+  - **F27** (`experiments/F27_fibonacci_chain/`) : zéro de la chaîne de Fibonacci (F6, 1,0116433785 + 2892,3989984 i) recertifié à
+    l'identique, fonction confrontée à une construction directe ; la borne de queue |E| ≤ 3 et la chaîne ne sont pas redérivées.
+  - **`rust/zetascan`** : balayage de zéros de fonctions zêta de cristaux, 3 tests (`cargo test --release`).
+  - **`lean/ArgBound/`** : `OnePrime`, `Criterion`, `TailInt`, `Q5`, compilés (rc 0, axiomes standard). `Q5.lean` prouve que
+    ½(1+3·5^−s)ζ(s)+½L(s,χ5) ≠ 0 dès que l'inégalité en arcsin de F18 tient (hypothèse, certifiée en Arb et non en Lean). La queue sur les
+    nombres premiers et le format de certificat restent à faire.
 - **Autres travaux, sans tier** : revue de littérature Q4–Q6 (`experiments/LIT_REVIEW_2026-12/PHYSICS.md`) ;
   préenregistrement F19 non exécuté ; contribution externe au dépôt des chtoucas absolus de JoseBrox (PR #60, ouverte,
   non fusionnée).

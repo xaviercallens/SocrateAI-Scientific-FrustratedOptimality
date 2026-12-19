@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.10, 18 décembre 2026 --- non relu par des pairs}
+\date{Version 3.11, 19 décembre 2026 --- non relu par des pairs}
 
 \begin{document}
 \maketitle
@@ -61,7 +61,8 @@ mesure jusqu'où, depuis la température limite, cela peut se produire. Le spect
 matériau n'est revendiqué. Nous terminons par des usages possibles et des pistes classées. Les modèles de langage
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
-fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}).
+fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -1081,6 +1082,18 @@ convergence absolue, et pourtant elles ne sont pas optimales (en dimension un pa
 pairs \cite{OpenAI26}). Nakamura \cite{NakRMJ23} étudie les zéros de $\zeta(s,a)+\zeta(s,1-a)$, qui est exactement la somme sur réseau
 décalé en dimension un ; nous n'en avons lu que le résumé, et les factorisations ci-dessus sont élémentaires et très probablement
 classiques. La nouveauté n'est pas établie.
+
+\paragraph{Ajouts de la version 3.11 (dépôt, non relu par des pairs ; premier filtre de même famille seulement, contrôle inter-familles dû).}
+\emph{Cristaux} (\nolinkurl{experiments/F22c_crystals_why}) : les sommes de réseau chargées de la blende et de CsCl ont des zéros rebelles à droite de
+$3/2$. Le premier zéro de chacune est certifié par le théorème de Rouch\'e en Arb, par les constantes thêta (après un premier essai dont la borne de queue
+et le majorant, jugés faux par un vérificateur, ont été corrigés par un addendum daté) : $1{,}76173161316177+12{,}3044394673752\,i$ (ZnS) et
+$1{,}85488414074901+45{,}3097119638443\,i$ (CsCl). Les autres zéros des balayages et la partie réelle $2{,}0105$ de CsCl ne sont qu'en flottant.
+\emph{Quasi-cristal} (\nolinkurl{experiments/F27_fibonacci_chain}) : le certificat reçu d'un zéro de la chaîne de Fibonacci a été rejoué à l'identique et confronté à une
+construction directe du mot de période~8 ; la chaîne elle-même et la borne de queue ne sont pas redérivées. L'outil Rust \nolinkurl{rust/zetascan} balaie ces fonctions
+(3 tests passent). \emph{Lean~4} (\nolinkurl{lean/ArgBound}) : modules compilés, axiomes standard seulement : la borne par premier $|\operatorname{Im}\operatorname{Log}(1-u)|\le\arcsin\|u\|$,
+son assemblage pour un rapport de produits d'Euler, une borne de queue entière, et \texttt{q5\_ne\_zero} : si l'inégalité en arcsin tient pour $\Re s>1$, alors
+$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, à partir des produits d'Euler de Mathlib. L'inégalité en arcsin relève d'Arb et n'est pas prouvée en Lean ; la borne
+de queue sur les nombres premiers manque encore.
 
 \paragraph{Questions ouvertes sans calendrier.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}

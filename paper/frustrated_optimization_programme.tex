@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.10, 18 December 2026 --- not peer reviewed}
+\date{Version 3.11, 19 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -58,7 +58,8 @@ measures how far from the limiting temperature this can happen. The spectrum is 
 material is claimed. We end with possible uses and ranked directions. Language models propose,
 symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
 novelty is not confirmed. Version 3.10 adds a zero-free half-plane $\Re s\ge1.1323$ for a non-lattice
-zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}).
+zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}). Version 3.11 adds
+certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -1021,6 +1022,19 @@ is universally optimal \cite{CK07}, not re-read here; in the plane by the unique
 rests on the unrefereed preprint \cite{OpenAI26}). Nakamura \cite{NakRMJ23} studies the zeros of
 $\zeta(s,a)+\zeta(s,1-a)$, which is exactly the one-dimensional shifted lattice sum; we have read only its abstract,
 and the factorisations above are elementary and very likely classical. Novelty is not established.
+
+\paragraph{Version 3.11 additions (repository, not peer reviewed; same-family first filter only, cross-family check owed).}
+\emph{Crystals} (\nolinkurl{experiments/F22c_crystals_why}): the charged lattice sums of zinc blende and CsCl have rebellious zeros to the
+right of $3/2$. The first zero of each is certified by Rouch\'e's theorem in Arb through theta constants (after a first run whose tail
+bound and majorant were found wrong by a verifier and were corrected by a dated addendum): $1.76173161316177+12.3044394673752\,i$ (ZnS) and
+$1.85488414074901+45.3097119638443\,i$ (CsCl). The other zeros of the scans and the real part $2.0105$ for CsCl are floating-point only.
+\emph{Quasi-crystal} (\nolinkurl{experiments/F27_fibonacci_chain}): the received certificate of a zero of the Fibonacci chain was re-run
+identically and checked against a direct construction of the period-8 word; the chain itself and the tail bound are not re-derived. The
+Rust tool \nolinkurl{rust/zetascan} scans such functions (3 tests pass). \emph{Lean~4} (\nolinkurl{lean/ArgBound}): modules
+compiled with standard axioms only: the per-prime argument bound $|\operatorname{Im}\operatorname{Log}(1-u)|\le\arcsin\|u\|$, its
+assembly for a ratio of Euler products, an integer tail bound, and \texttt{q5\_ne\_zero}: if the arcsin inequality holds at $\Re s>1$, then
+$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, from Mathlib's Euler products. The arcsin inequality itself is the Arb part and is
+not proved in Lean; a tail bound over primes is still missing.
 
 \paragraph{Open questions without a schedule.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}
