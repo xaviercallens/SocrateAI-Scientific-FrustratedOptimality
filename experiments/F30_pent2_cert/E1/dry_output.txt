@@ -1,0 +1,13 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_transform_2.3: pass [+/- 4.62e-89]
+control C1_transform_7.1: pass [+/- 7.21e-90]
+control C2_direct_s4: pass {'direct': -0.4924445914493052, 'theta': '[-0.492444591449255 +/- 1.48e-17]'}
+control C2_direct_s3: pass {'direct': -0.6049955441574556, 'theta': '[-0.604995544158029 +/- 3.67e-16]'}
+control C3_Z3_direct_s4: pass [6.94580792722637 +/- 3.77e-16]
+control C3b_Z3_majorates_pent2_s4: pass 
+controls done [15s]
+dry run: controls only
+
+real	0m25.064s
+user	0m15.192s
+sys	0m0.053s
