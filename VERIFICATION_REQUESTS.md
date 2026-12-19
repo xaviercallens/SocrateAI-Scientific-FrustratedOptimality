@@ -24,3 +24,11 @@ Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur 
 ## Brief pour un agent d'une autre famille (à coller tel quel)
 « Vous êtes un vérificateur indépendant. Dépôt public `SocrateAI-Scientific-FrustratedOptimality`, tag <TAG>. Lisez `AGENTS.md`, `LL.md` (LL-18 à LL-26), puis l'entrée <ID> de `VERIFICATION_REQUESTS.md`. Refaites le calcul ou la compilation depuis un clone neuf, avec votre propre code pour tout recalcul, essayez de réfuter, ne promouvez aucun tier, n'éditez rien d'autre que `VERIFY_<ID>_<modèle>.md`. Rendez : verdict, commandes, sorties, défauts classés, et la liste de ce que vous n'avez pas vérifié. »
 Protocole d'isolation (autre machine) : `git clone` au tag, pas d'accès aux notes du producteur, une seule fois par entrée ; recette détaillée : skill `cross-model-verification`.
+
+## Lien avec le modèle Éléphant–Poisson rouge (Google, oct. 2026)
+Le billet de Google Open Source (opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html, dépôt google/elephant-goldfish-model, Apache 2.0) décrit : un **Éléphant** (session longue, mémoire du projet, ne code pas) et des **Poissons rouges** (sessions sans état et sans contexte, qui valident). Trois contrôles : compréhension (le poisson doit réexpliquer l'architecture), revue antagoniste (plusieurs poissons sceptiques), préparation à l'implémentation (go/no-go). Le billet ne mentionne ni « poisson rouge » comme rôle de vérification de preuves ni revue inter-modèles : la correspondance suivante est **notre lecture**, pas la leur.
+- Éléphant = le producteur (session longue, PREREG, LOG). Poisson rouge = le vérificateur à contexte vierge : clone neuf, aucun accès aux notes du producteur, `VERIFY_*.md`.
+- Compréhension : le vérificateur redit en ses mots ce qu'un énoncé Lean affirme avant de compiler (un énoncé plus faible que son nom est un défaut).
+- Antagoniste : plusieurs poissons, de **familles différentes** (Gemini, GPT, …) quand le quota Gemini revient, chacun avec mutants et recalcul indépendant.
+- Prêt-à-implémenter / go-no-go : verdict `accept` / `accept_with_notes` / `reject`.
+Notre « premier filtre » actuel est un poisson rouge de la **même** famille (Claude) : il ne couvre pas les angles morts communs, d'où la demande inter-familles.
