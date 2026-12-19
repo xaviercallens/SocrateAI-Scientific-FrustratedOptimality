@@ -33,7 +33,19 @@ Rien ici n'est relu par des pairs ; plusieurs résultats sont en flottant (tier 
 - des **réplications** sur d'autres machines (`bash repro/lean_certify.sh`, scripts Arb).
 Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUESTS.md`](VERIFICATION_REQUESTS.md). État de la certification Lean : [`lean/CERTIFICATION.md`](lean/CERTIFICATION.md). **Journal daté de chaque résultat, avec son statut et sa vérification : [`RESULTS_LOG.md`](RESULTS_LOG.md)** (mis à jour à chaque résultat). Pull requests et issues bienvenues ; un échec trouvé est un résultat.
 
-**Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer l'abscisse σ_B des zéros rebelles entre 3/2 et ≈ 2,29, avec certificats B et énoncé Lean ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr (exploration F31) ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
+**Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer σ_B : fait pour NaCl et `col` (F32, F33, B proposé), F34 pour la blende et CsCl, énoncé Lean à écrire ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr : prédictions préenregistrées sur matériaux nouveaux ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
+
+## Où s'arrêtent les zéros « rebelles » des cristaux chargés (résultats proposés, non vérifiés)
+
+Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne par le haut l'abscisse σ_B au-delà de laquelle il n'y a plus de zéro. Tier **B proposé** (calcul Arb, bornes de queue) ; **aucun vérificateur extérieur n'a encore relu** ces lignes, d'où leur absence des articles (règle : seuls les résultats acceptés y entrent). Un vérificateur de la même famille de modèles a relu F32 (NaCl, pent2) et F30 : accept_with_notes.
+
+| Ordre | zéro rebelle observé le plus à droite | demi-plan sans zéro, dominance (F32) | demi-plan sans zéro, tore de Bohr (F33) |
+|---|---|---|---|
+| NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
+| col | Re ≈ 2,27 | Re s ≥ 2,531 | **Re s ≥ 2,48** |
+| blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | en préparation (F34, échec probable annoncé) |
+
+Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
 
 ## Zéros de Leech dans Re s > 12 : ce qui est connu, ce que nous ajoutons
 
