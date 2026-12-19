@@ -17,5 +17,8 @@
 | `lean/Harmonic/R3Summable.lean` | `r3_LSeriesSummable` (σ>3/2, sans hypothèse ; via `ZLattice.summable_norm_rpow`), `crystal_infinitely_many_zeros_r3` | restent : ‖f n‖ ≤ r₃(n), zéro certifié z₀, point w | non encore | due |
 | `lean/Harmonic/RelativeDensity.lean` | `exists_height_near_one_window`, `LSeries_zeros_relatively_dense` (zéros d'abscisse proche de Re z₀ dans toute fenêtre [T, T+L]), version Leech ; importe `FrustratedOptimality.LeechM4` | zéro z₀, point w, sommabilité ; L non explicite, pas de comptage | non encore | due |
 | `lean/Harmonic/CrystalDensity.lean` | `crystal_zeros_relatively_dense_r3` : R3Summable + RelativeDensity assemblés (seulement l'assemblage) | ‖f n‖ ≤ r₃(n), zéro z₀ certifié, point w ; L non explicite | non encore | due |
+| `lean/Harmonic/Chi3Mathlib.lean` | χ₃ = caractère quadratique de ZMod 3 de Mathlib ; `triangular_factorisation_LFunction` (ζ·`DirichletCharacter.LFunction`) | hypothèse d'Eisenstein explicite | non encore | due |
+| `lean/Harmonic/ZeroCount.lean` | borne inférieure linéaire c·T du nombre de zéros distincts dans la bande, version cristaux (r₃) | mêmes entrées que CrystalDensity ; zéros « poubelle » si la bande sort du demi-plan de sommabilité (petit ε seulement) | non encore | due |
+| `lean/Harmonic/ZeroUpperBound.lean` | `LSeries_zero_count_le` : borne de Jensen (Mathlib `AnalyticOnNhd.sum_divisor_le`) sur le nombre de zéros avec multiplicité dans un disque | LSeries f c ≠ 0, majorant sommable ; comptage avec multiplicité | non encore | due |
 
 Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.

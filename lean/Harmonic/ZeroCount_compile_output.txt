@@ -1,0 +1,15 @@
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Harmonic/ZeroCount.lean:100:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCount.count_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.zeros_linear_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.crystal_zeros_linear_lower_bound_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=21

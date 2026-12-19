@@ -1,0 +1,4 @@
+lean/Harmonic/ZeroUpperBound.lean:33:36: warning: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+'Harmonic.ZeroUpperBound.norm_LSeries_le_of_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroUpperBound.LSeries_zero_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=17

@@ -1,0 +1,6 @@
+'Harmonic.Chi3Mathlib.chi3_eq_chi3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.chi3_funext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.triangular_factorisation_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=14
