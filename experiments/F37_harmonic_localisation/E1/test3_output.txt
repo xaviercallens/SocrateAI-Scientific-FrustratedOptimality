@@ -1,0 +1,6 @@
+# dry run of `f37c.py test` (transcribed from the terminal before freezing PREREG3)
+M = [632.14354 +/- 3.65e-6]
+taylor centre t=99.8 sec 1.83 Z(c) [-0.67196377 +/- 3.18e-9] + [-0.020426587 +/- 3.91e-10]j
+control C0_taylor_coefficient0_matches_point_eval_t99.8: pass [4.1196e-47 +/- 3.38e-52]
+short segment arg change [0.036787658 +/- 2.04e-10] pieces 1 sec 3.8
+OK test sec 4
