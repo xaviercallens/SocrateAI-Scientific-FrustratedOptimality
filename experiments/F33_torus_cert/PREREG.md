@@ -1,0 +1,13 @@
+# F33 — Bohr-torus branch-and-bound with an independent Arb certificate checker (frozen 2026-12-19, tag `prereg/F33`)
+Producer: Claude (Sonnet 5.5). Tier B proposed for each certified strip only after a verifier other than the producer; nothing set here.
+**Prior search** (LL-20 §4): F32 gives dominance half-planes (NaCl 2.2900, col 2.531, tier B proposed, verifier accept_with_notes for NaCl). F31 exploration (`rust/frustopt/src/bin/torus.rs`, f64) found no zero at NaCl σ=2.2 and col σ=2.5. No published equivalent known to us (`experiments/LIT_REVIEW_2026-12/HARMONIC.md`); no novelty claimed, the method is a box lower bound.
+## Claim
+For a charged order Z(s)=Σ a(n)n^(-s) on the strip σ∈[s1,s2], and M<N: Z has no zero on the strip if, for a complete binary box tree over the torus [-π,π]^d (d = number of primes ≤ M, axis-halving), every leaf box B (centre c, half-widths h) satisfies  |Σ_{n≤M} w_n e^{-iK(n)·c}| − Σ_{n≤M}|w_n| Σ_j K_j(n)h_j − Σ_{M<n≤N}|a(n)|n^(-s1) − T(s1,N) > 0, with w_n = a(n)n^(-σ) a ball over the strip, T the Z³ tail Σ_{|v|²>N}|v|^(-2σ) ≤ (R/(R−√3/2))^{2σ}·4π(R−√3/2)^{3−2σ}/(2σ−3), R=√N (F32 formula, verified in F32 VERIFY for N=2000).
+The Rust program (untrusted, f64) only proposes the tree: `torus <mat> M N s s 0.1 cap pad certdir`, path of each leaf = list of 2·axis+side. The checker `E1/check_cert.py` (python-flint, ball arithmetic, exact integer a(n)) re-derives everything: leaf geometry from the path, completeness (prefix-free and Σ2^(-depth) = 1 in exact rationals), the leaf inequality.
+## Plan
+nacl: M=30, N=4000, Rust search at strip midpoints with pad 0.05; strips [2.24,2.25],…,[2.28,2.29] (five strips of width 0.01), beyond 2.29 F32 dominance.
+col: M=40, N=20000, pad 0.05, cap 4,000,000; strips [2.48,2.49],…,[2.52,2.53].
+Success (frozen): nacl all five strips certified (⇒ zero-free half-plane Re s ≥ 2.24, gain 0.05 over 2.29); col all five strips certified (⇒ Re s ≥ 2.48, gain 0.051 over 2.531). Partial results are reported as such; a failed strip is not retried with other parameters without an addendum.
+## Controls (failure ⇒ "NO VERDICT", exit 2)
+PI (prec 200). C1 completeness of each certificate. C2 tail formula ≥ exact Σ n^(-σ)r₃(n) over N<n≤2N at σ=2.2 (N=4000). C3 planted zero: with a(1) set to 0 the nacl strip [2.24,2.25] must NOT certify with the same tree. C4 mutant tree: one leaf deleted ⇒ C1 must fail. C5 second hand: min over the torus centres of |Z_M| for nacl at 2.24 must agree with the Rust-reported value to 1e-6 relative (checker evaluates Rust's printed centre... skipped if absent: not used). C6 σ-strip consistency: certify with s2 replaced by s1 (point strip) must also pass.
+Commands: see `E1/CMD.txt`.

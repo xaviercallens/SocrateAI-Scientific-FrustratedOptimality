@@ -33,26 +33,32 @@ fn main() {
     let a: Vec<String> = std::env::args().collect(); let mat = &a[1]; let m: usize = a[2].parse().unwrap(); let nn: usize = a[3].parse().unwrap();
     let (lo, hi, st): (f64, f64, f64) = (a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap());
     let cap: usize = a.get(7).map(|s| s.parse().unwrap()).unwrap_or(3_000_000);
+    let pad: f64 = a.get(8).map(|s| s.parse().unwrap()).unwrap_or(0.0); let cert_dir: Option<String> = a.get(9).cloned();
     let co = coefs(mat, nn); let pr = primes(m); let mut s = lo;
     while s <= hi + 1e-9 {
         let mut w = vec![]; let mut k = vec![];
         for n in 1..=m { if co[n].abs() > 1e-9 { w.push(co[n] * (n as f64).powf(-s));
             let mut v = vec![0.0; pr.len()]; let mut r = n; for (j, p) in pr.iter().enumerate() { while r % p == 0 { v[j] += 1.0; r /= p; } } k.push(v); } }
         let mid: f64 = (m + 1..=nn).map(|n| co[n].abs() * (n as f64).powf(-s)).sum();
-        let p = P { w, k, slack: mid + tail_z3(s, nn as f64) + 1e-7 };
-        let d = pr.len(); let mut stack = vec![(vec![PI; d], vec![PI; d])]; let (mut nodes, mut best_ub, mut open) = (0usize, f64::INFINITY, 0usize);
+        let p = P { w, k, slack: mid + tail_z3(s, nn as f64) + 1e-7 + pad };
+        let d = pr.len(); let mut stack = vec![(vec![PI; d], vec![PI; d], Vec::<u32>::new())]; let mut leaves: Vec<Vec<u32>> = vec![]; let (mut nodes, mut best_ub, mut open) = (0usize, f64::INFINITY, 0usize);
         // symmetry: Z(-theta)=conj Z(theta) so |Z| even: no reduction used (safe).
-        while let Some((c, h)) = stack.pop() {
+        while let Some((c, h, path)) = stack.pop() {
             nodes += 1; if nodes > cap { open = stack.len() + 1; break; }
             let lb = lower(&p, &c, &h); let ctr = lower(&p, &c, &vec![0.0; d]) + p.slack; if ctr < best_ub { best_ub = ctr; }
-            if lb > 0.0 { continue; }
+            if lb > 0.0 { leaves.push(path); continue; }
             // split dimension with largest effect
             let (mut bj, mut bv) = (0, -1.0); for j in 0..d { let e: f64 = p.w.iter().enumerate().map(|(i, w)| w.abs() * p.k[i][j]).sum::<f64>() * h[j]; if e > bv { bv = e; bj = j; } }
             if h[bj] < 1e-4 { open += 1; continue; }
-            for sg in [-1.0, 1.0] { let mut c2 = c.clone(); let mut h2 = h.clone(); h2[bj] = h[bj] / 2.0; c2[bj] = c[bj] + sg * h2[bj]; stack.push((c2, h2)); }
+            for sg in [-1.0, 1.0] { let mut c2 = c.clone(); let mut h2 = h.clone(); h2[bj] = h[bj] / 2.0; c2[bj] = c[bj] + sg * h2[bj]; let mut p2 = path.clone(); p2.push((bj as u32) * 2 + if sg > 0.0 { 1 } else { 0 }); stack.push((c2, h2, p2)); }
         }
         let verdict = if open == 0 && nodes <= cap { "CERT_NO_ZERO(f64)" } else { "UNDECIDED" };
         println!("{} sigma={:.4} {} nodes={} open={} min|Ztrunc| centre={:.4} slack={:.4}", mat, s, verdict, nodes, open, best_ub, p.slack);
+        if let (Some(dir), true) = (&cert_dir, open == 0 && nodes <= cap) {
+            let body: Vec<String> = leaves.iter().map(|l| format!("[{}]", l.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","))).collect();
+            let js = format!("{{\"material\":\"{}\",\"M\":{},\"N\":{},\"sigma_search\":{},\"pad\":{},\"dim\":{},\"primes\":{:?},\"leaves\":[{}]}}", mat, m, nn, s, pad, d, pr, body.join(","));
+            std::fs::write(format!("{}/cert_{}_{:.3}.json", dir, mat, s), js).unwrap();
+        }
         s += st;
     }
 }

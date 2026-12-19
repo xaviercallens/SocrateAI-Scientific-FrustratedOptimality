@@ -1,0 +1,4 @@
+# per strip [s1,s2] (mid = (s1+s2)/2), from repo root:
+taskset -c 2,3 nice -n 19 rust/frustopt/target/release/torus <mat> <M> <N> <mid> <mid> 0.1 <cap> 0.05 experiments/F33_torus_cert/E1/certs
+taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -I experiments/F33_torus_cert/E1/check_cert.py <mat> experiments/F33_torus_cert/E1/certs/cert_<mat>_<mid>.json <s1> <s2>
+# controls: add --plant (C3) or the argument drop_leaf (C4); C6: s1 == s2
