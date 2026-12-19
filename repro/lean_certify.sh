@@ -22,6 +22,7 @@ FILES=(
  "lean/Harmonic/Chi3Mathlib.lean Harmonic.Chi3Mathlib"
  "lean/Harmonic/ZeroCount.lean Harmonic.ZeroCount"
  "lean/Harmonic/ZeroUpperBound.lean Harmonic.ZeroUpperBound"
+ "lean/Harmonic/ZeroCountTwoSided.lean Harmonic.ZeroCountTwoSided"
 )
 fail=0
 for entry in "${FILES[@]}"; do
