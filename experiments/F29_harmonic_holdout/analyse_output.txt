@@ -1,0 +1,5 @@
+nacl   zeros= 18 A:T=9.065,off=0.0 mean=0.021 p=1.4e-12 | B:T=9.065 mean=0.021 p=1.4e-12 | T2 0.021 T3 0.243
+col    zeros= 33 A:T=9.065,off=0.5 mean=0.126 p=1.2e-07 | B:T=5.719 mean=0.124 p=1.5e-06 | T2 0.374 T3 0.124
+pent2  zeros= 59 A:T=9.065,off=0.5 mean=0.131 p=3.3e-09 | B:T=3.904 mean=0.203 p=2.4e-02 | T2 0.369 T3 0.272
+tri3   zeros=0 (window t in [150,400], sigma in [1.55,2.25])
+pent   zeros=0 (window t in [150,400], sigma in [1.55,2.25])
