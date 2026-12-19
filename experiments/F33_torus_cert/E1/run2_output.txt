@@ -1,0 +1,54 @@
+nacl sigma=2.2450 CERT_NO_ZERO(f64) nodes=43079 open=0 min|Ztrunc| centre=2.1098 slack=0.8465
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.24,2.25] leaves=21540 certified=True worst_lower_endpoint=0.106191
+control STRIP_CERTIFIED: pass 
+rc=0
+nacl sigma=2.2550 CERT_NO_ZERO(f64) nodes=29063 open=0 min|Ztrunc| centre=2.1512 slack=0.8163
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 14532}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.25,2.26] leaves=14532 certified=True worst_lower_endpoint=0.115632
+control STRIP_CERTIFIED: pass 
+rc=0
+nacl sigma=2.2650 CERT_NO_ZERO(f64) nodes=19031 open=0 min|Ztrunc| centre=2.1919 slack=0.7875
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 9516}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.26,2.27] leaves=9516 certified=True worst_lower_endpoint=0.115137
+control STRIP_CERTIFIED: pass 
+rc=0
+nacl sigma=2.2750 CERT_NO_ZERO(f64) nodes=12763 open=0 min|Ztrunc| centre=2.2321 slack=0.7602
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 6382}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.27,2.28] leaves=6382 certified=True worst_lower_endpoint=0.117754
+control STRIP_CERTIFIED: pass 
+rc=0
+nacl sigma=2.2850 CERT_NO_ZERO(f64) nodes=9023 open=0 min|Ztrunc| centre=2.2718 slack=0.7343
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 4512}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.28,2.29] leaves=4512 certified=True worst_lower_endpoint=0.121318
+control STRIP_CERTIFIED: pass 
+rc=0
+--- controls
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.24,2.25] leaves=21540 certified=False worst_lower_endpoint=-1.102040
+control C3_planted_zero_not_certified: pass 
+rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '8191/8192', 'leaves': 21539}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+rc=2
+col sigma=2.5250 CERT_NO_ZERO(f64) nodes=10127 open=0 min|Ztrunc| centre=0.4673 slack=0.1194
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 5064}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.52,2.53] leaves=5064 certified=True worst_lower_endpoint=0.022805
+control STRIP_CERTIFIED: pass 
+rc=0
+ALLDONE2
