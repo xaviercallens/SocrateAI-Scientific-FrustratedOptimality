@@ -1,0 +1,1 @@
+taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -I E1/dom_arb.py > E1/dom_output.txt  # tag prereg/F32

@@ -3,7 +3,7 @@ import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "repro"))
 from prereg_guard import Guard
 from flint import arb, ctx
-ctx.prec = 120
+ctx.prec = 200
 D = os.path.dirname(os.path.abspath(__file__)); N = 20000
 PI = arb.pi(); R = arb(N).sqrt(); H = arb(3).sqrt() / 2
 def tail(s):                       # bound for sum over integer v, |v|^2 > N, of |v|^(-2 s); s > 3/2
@@ -37,7 +37,15 @@ out = {}
 for m in C:
     out[m] = sigma_dom(C[m]); print(m, "sigma_dom =", out[m], flush=True)
 second = {"nacl": 2.2895, "cscl": 2.3615, "zns": 2.1955}
-for m, v in second.items(): G.control(f"C2_second_hand_{m}", abs(out[m] - v) < 0.01, {"ours": out[m], "handoff": v})
+for m, v in second.items(): G.control(f"C2_second_hand_{m}", v - 0.001 <= out[m] <= v + 0.02, {"ours": out[m], "handoff": v})   # addendum 1
+def float_sigma(coef):                     # plain float, full sum to N, no tail
+    n1, a1 = coef[0]; lo, hi = 1.6, 3.5
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if sum(a * n ** -mid for n, a in coef[1:]) / (a1 * n1 ** -mid) > 1: lo = mid
+        else: hi = mid
+    return hi
+for m in C: fs = float_sigma(C[m]); G.control(f"C5_above_float_{m}", out[m] >= fs - 0.001, {"ours": out[m], "float_full_sum": round(fs, 4)})   # addendum 1
 for m in ("nacl", "pent2"):
     d = abs(sigma_dom(C[m], tailscale=1e-3) - out[m]); G.control(f"C3_tail_not_decisive_{m}", d < 0.01, d)
 for m in C: G.control(f"C4_monotone_{m}", margin(C[m], out[m] + 0.1).lower() > 0, None)
