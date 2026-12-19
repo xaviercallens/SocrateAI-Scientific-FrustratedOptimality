@@ -24,7 +24,7 @@ def decimal_ball(s1, s2):
     return arb(mid.numerator) / arb(mid.denominator) + arb(0).union(arb(rad.numerator) / arb(rad.denominator)) * 1 - arb(0) if False else \
         (arb(f1.numerator) / arb(f1.denominator)).union(arb(f2.numerator) / arb(f2.denominator))
 def main():
-    mat, path, s1s, s2s = sys.argv[1:5]; mutant = sys.argv[5] if len(sys.argv) > 5 else ""
+    mat, path, s1s, s2s = sys.argv[1:5]; mutant = sys.argv[5] if len(sys.argv) > 5 and not sys.argv[5].startswith("--") else ""
     G = Guard(); G.pi_check(arb.pi())
     cert = json.load(open(path)); M, N = cert["M"], cert["N"]; pr = primes(M); d = len(pr); assert d == cert["dim"] and pr == cert["primes"]
     leaves = [tuple(l) for l in cert["leaves"]]
@@ -70,7 +70,7 @@ def main():
         lb = (re * re + im * im).sqrt() - var - slack
         if not lb.lower() > 0: ok = False; worst = lb; break
         if worst is None or lb.lower() < worst.lower(): worst = lb
-    print(f"{mat} strip [{s1s},{s2s}] leaves={len(leaves)} certified={ok} worst_lower_bound={worst.str(6) if worst is not None else None}")
+    print(f"{mat} strip [{s1s},{s2s}] leaves={len(leaves)} certified={ok} worst_lower_endpoint={float(worst.lower().mid()) if worst is not None else None:.6f}")
     if "--plant" in sys.argv: G.control("C3_planted_zero_not_certified", not ok, None)
     else: G.control("STRIP_CERTIFIED", ok, None)
     G.require()
