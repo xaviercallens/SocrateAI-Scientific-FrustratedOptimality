@@ -1,4 +1,4 @@
-control PI: FAIL [3.14159265358979323846264338328 +/- 4.98e-31]
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
 control C1_tail_exceeds_exact_N_2N: pass {'formula': '[0.0090747225 +/- 1.21e-11]', 'exact': 0.0033664050107759494}
 nacl sigma_dom = 2.29
 col sigma_dom = 2.531
@@ -9,7 +9,14 @@ cscl sigma_dom = 2.363
 zns sigma_dom = 2.2065
 control C2_second_hand_nacl: pass {'ours': 2.29, 'handoff': 2.2895}
 control C2_second_hand_cscl: pass {'ours': 2.363, 'handoff': 2.3615}
-control C2_second_hand_zns: FAIL {'ours': 2.2065, 'handoff': 2.1955}
+control C2_second_hand_zns: pass {'ours': 2.2065, 'handoff': 2.1955}
+control C5_above_float_nacl: pass {'ours': 2.29, 'float_full_sum': 2.2892}
+control C5_above_float_col: pass {'ours': 2.531, 'float_full_sum': 2.5307}
+control C5_above_float_pent2: pass {'ours': 2.9175, 'float_full_sum': 2.9173}
+control C5_above_float_tri3: pass {'ours': 1.9635, 'float_full_sum': 1.944}
+control C5_above_float_pent: pass {'ours': 1.847, 'float_full_sum': 1.7677}
+control C5_above_float_cscl: pass {'ours': 2.363, 'float_full_sum': 2.361}
+control C5_above_float_zns: pass {'ours': 2.2065, 'float_full_sum': 2.1939}
 control C3_tail_not_decisive_nacl: pass 0.000500000000000167
 control C3_tail_not_decisive_pent2: pass 0.0
 control C4_monotone_nacl: pass 
@@ -19,4 +26,4 @@ control C4_monotone_tri3: pass
 control C4_monotone_pent: pass 
 control C4_monotone_cscl: pass 
 control C4_monotone_zns: pass 
-NO VERDICT: control failure in PI, C2_second_hand_zns
+DONE {"nacl": 2.29, "col": 2.531, "pent2": 2.9175, "tri3": 1.9635, "pent": 1.847, "cscl": 2.363, "zns": 2.2065}

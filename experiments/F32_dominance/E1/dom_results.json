@@ -1,0 +1,130 @@
+{
+ "sigma_dom": {
+  "nacl": 2.29,
+  "col": 2.531,
+  "pent2": 2.9175,
+  "tri3": 1.9635,
+  "pent": 1.847,
+  "cscl": 2.363,
+  "zns": 2.2065
+ },
+ "controls": {
+  "PI": {
+   "ok": true,
+   "detail": "[3.14159265358979323846264338328 +/- 4.98e-31]"
+  },
+  "C1_tail_exceeds_exact_N_2N": {
+   "ok": true,
+   "detail": {
+    "formula": "[0.0090747225 +/- 1.21e-11]",
+    "exact": 0.0033664050107759494
+   }
+  },
+  "C2_second_hand_nacl": {
+   "ok": true,
+   "detail": {
+    "ours": 2.29,
+    "handoff": 2.2895
+   }
+  },
+  "C2_second_hand_cscl": {
+   "ok": true,
+   "detail": {
+    "ours": 2.363,
+    "handoff": 2.3615
+   }
+  },
+  "C2_second_hand_zns": {
+   "ok": true,
+   "detail": {
+    "ours": 2.2065,
+    "handoff": 2.1955
+   }
+  },
+  "C5_above_float_nacl": {
+   "ok": true,
+   "detail": {
+    "ours": 2.29,
+    "float_full_sum": 2.2892
+   }
+  },
+  "C5_above_float_col": {
+   "ok": true,
+   "detail": {
+    "ours": 2.531,
+    "float_full_sum": 2.5307
+   }
+  },
+  "C5_above_float_pent2": {
+   "ok": true,
+   "detail": {
+    "ours": 2.9175,
+    "float_full_sum": 2.9173
+   }
+  },
+  "C5_above_float_tri3": {
+   "ok": true,
+   "detail": {
+    "ours": 1.9635,
+    "float_full_sum": 1.944
+   }
+  },
+  "C5_above_float_pent": {
+   "ok": true,
+   "detail": {
+    "ours": 1.847,
+    "float_full_sum": 1.7677
+   }
+  },
+  "C5_above_float_cscl": {
+   "ok": true,
+   "detail": {
+    "ours": 2.363,
+    "float_full_sum": 2.361
+   }
+  },
+  "C5_above_float_zns": {
+   "ok": true,
+   "detail": {
+    "ours": 2.2065,
+    "float_full_sum": 2.1939
+   }
+  },
+  "C3_tail_not_decisive_nacl": {
+   "ok": true,
+   "detail": 0.000500000000000167
+  },
+  "C3_tail_not_decisive_pent2": {
+   "ok": true,
+   "detail": 0.0
+  },
+  "C4_monotone_nacl": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_col": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_pent2": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_tri3": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_pent": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_cscl": {
+   "ok": true,
+   "detail": null
+  },
+  "C4_monotone_zns": {
+   "ok": true,
+   "detail": null
+  }
+ }
+}

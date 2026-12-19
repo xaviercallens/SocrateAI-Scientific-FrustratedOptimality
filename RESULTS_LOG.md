@@ -4,6 +4,7 @@ Règle : une entrée par résultat, ajoutée dans le même commit que le résult
 
 | Date | ID | Résultat | Statut | Vérification | Tag / commit | Reproduire |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | F32 | Demi-plans sans zéro par dominance de la première couche, Arb : NaCl 2,29 ; col 2,531 ; pent2 2,9175 ; tri3 1,9635 ; pent 1,847 ; CsCl 2,363 ; blende 2,2065 (premier essai sans verdict, addendum post hoc) | B proposé | V1 due | `prereg/F32`, `prereg/F32-a1` | `experiments/F32_dominance/RESULT.md` |
 | 2026-12-19 | F31 | Exploration : minimum de \|Z\| sur le tore de Bohr comme critère d'existence des zéros rebelles (σ_B) ; sept matériaux, en cours | X, exploratoire | aucune | — | `experiments/F31_existence/bohr.py` |
 | 2026-12-19 | F30 | Quatre zéros de l'ordre à cinq états `pent2` certifiés par Rouché (t = 3,8895 ; 13,2362 ; 14,9742 ; 21,2567) | B proposé | V1 due | `prereg/F30` eede6a7, 5fea838 | `experiments/F30_pent2_cert/RESULT.md` |
 | 2026-12-19 | F29 | Test hors échantillon préenregistré de la règle « deux premières couches » : tient pour NaCl et `pent2`, absence tient pour `tri3`/`pent`, test décisif sur `col` échoué | X | V1 : accept_with_notes (fenêtre σ corrigée) | `prereg/F29` e6c4942, 90117b3 | `experiments/F29_harmonic_holdout/` |
