@@ -9,3 +9,6 @@ Success: all strips of a material certified ⇒ that material's zero-free half-p
 ## Controls (as F33, same exit rules)
 PI; C1 complete tree (exact Kraft); C2 tail formula ≥ exact Σ n^(-σ)r₃ on N<n≤2N at σ=2.2 (computed with the material's N); C3 planted zero (a(1) → 0 must not certify; for cscl and zns the first nonzero shell is n=3 and n=3 respectively, so the planted control sets a(1)=0 which changes nothing: the control is replaced by **a(n₁)=0 for the first nonzero shell n₁** — `--plant` zeroes that shell); C4 dropped leaf ⇒ C1 fails (the script exits 2: the control working).
 Commands: `E1/run.sh` (sequential, under the shared lock).
+
+## Addendum 1 (2026-12-19, after run 1 gave no certificate; post hoc, disclosed; tag `prereg/F34-a1`)
+Run 1 (`E1/run1_output.txt`): every strip UNDECIDED at the node cap. Changes for run 2, and only these: M = 50 (15 primes; was 40), search pad 0.05 (was 0.20; the checker alone is the judge), cap 20,000,000 (was 6,000,000). N = 20000, the strips, the controls and the success criteria are unchanged. If strips are still undecided they are reported as failed; no further parameter change without a new addendum.
