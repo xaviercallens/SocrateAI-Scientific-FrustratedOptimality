@@ -20,6 +20,11 @@ Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur 
 | VR-06 | F18b–e : demi-plan sans zéro Re s ≥ 1,1323 | `prereg/F18-*` | `experiments/F18_beyond_lattices/` | voir `VERIFY_*.md` | oui | **due** |
 | VR-07 | Revue bibliographique : les items « U » et « S » (non lus en texte intégral) | `experiments/LIT_REVIEW_2026-12/HARMONIC.md` | lecture | statut de chaque référence | non | humain bienvenu |
 | VR-08 | La factorisation du damier et du triangulaire contre Borwein et al. | `lean/Harmonic/` | lecture | identités classiques | non | humain bienvenu |
+| VR-09 | F33 : demi-plans zéro-libres du tore de Bohr (NaCl Re s ≥ 2,24 ; col Re s ≥ 2,48) | `prereg/F33-a1` | `experiments/F33_torus_cert/E1/CMD.txt` | tous les contrôles passent ; strips certifiés | non | **due** |
+| VR-10 | F37 : comptes de zéros de NaCl par principe de l'argument (t ≤ 3,1·T₂ ; extension t ≤ 11,1·T₂ en cours) | `prereg/F37p`, `prereg/F37e` | `experiments/F37_harmonic_localisation/E1/run_all.sh` | B₁ = 1, autres rectangles 0 | non | **due** |
+| VR-11 | F38 / `Harmonic.InfiniteZeros` : infinité de zéros (hypothèses explicites : sommabilité de r₃, zéro certifié, point w) | `prereg/F38` | `bash repro/lean_certify.sh` | `ALL OK` | non | **due** |
+| VR-12 | `Harmonic.Checkerboard`, `Harmonic.Triangular` : factorisations sous hypothèses de Jacobi et d'Eisenstein | `lean/Harmonic/` | idem | `ALL OK` | non | **due** |
+| VR-13 | F34 : résultat négatif (CsCl, blende) — relire la cause (marge de queue ≈ minimum du tore) | `prereg/F34-a1` | `experiments/F34_ionic_cert/E1/run2.sh` | aucune bande certifiée | non | souhaitée |
 
 ## Brief pour un agent d'une autre famille (à coller tel quel)
 « Vous êtes un vérificateur indépendant. Dépôt public `SocrateAI-Scientific-FrustratedOptimality`, tag <TAG>. Lisez `AGENTS.md`, `LL.md` (LL-18 à LL-26), puis l'entrée <ID> de `VERIFICATION_REQUESTS.md`. Refaites le calcul ou la compilation depuis un clone neuf, avec votre propre code pour tout recalcul, essayez de réfuter, ne promouvez aucun tier, n'éditez rien d'autre que `VERIFY_<ID>_<modèle>.md`. Rendez : verdict, commandes, sorties, défauts classés, et la liste de ce que vous n'avez pas vérifié. »
