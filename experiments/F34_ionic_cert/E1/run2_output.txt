@@ -1,0 +1,23 @@
+cscl sigma=2.3150 UNDECIDED nodes=20000001 open=43 min|Ztrunc| centre=0.1332 slack=0.1350
+cscl [2.31,2.32] SEARCH UNDECIDED (no certificate)
+cscl sigma=2.3250 UNDECIDED nodes=20000001 open=37 min|Ztrunc| centre=0.1297 slack=0.1307
+cscl [2.32,2.33] SEARCH UNDECIDED (no certificate)
+cscl sigma=2.3350 UNDECIDED nodes=20000001 open=41 min|Ztrunc| centre=0.1254 slack=0.1266
+cscl [2.33,2.34] SEARCH UNDECIDED (no certificate)
+cscl sigma=2.3450 UNDECIDED nodes=20000001 open=43 min|Ztrunc| centre=0.1226 slack=0.1228
+cscl [2.34,2.35] SEARCH UNDECIDED (no certificate)
+cscl sigma=2.3550 UNDECIDED nodes=20000001 open=39 min|Ztrunc| centre=0.1206 slack=0.1191
+cscl [2.35,2.36] SEARCH UNDECIDED (no certificate)
+zns sigma=2.1550 UNDECIDED nodes=20000001 open=39 min|Ztrunc| centre=0.1417 slack=0.1597
+zns [2.15,2.16] SEARCH UNDECIDED (no certificate)
+zns sigma=2.1650 UNDECIDED nodes=20000001 open=39 min|Ztrunc| centre=0.1428 slack=0.1532
+zns [2.16,2.17] SEARCH UNDECIDED (no certificate)
+zns sigma=2.1750 UNDECIDED nodes=20000001 open=43 min|Ztrunc| centre=0.1439 slack=0.1472
+zns [2.17,2.18] SEARCH UNDECIDED (no certificate)
+zns sigma=2.1850 UNDECIDED nodes=20000001 open=41 min|Ztrunc| centre=0.1407 slack=0.1415
+zns [2.18,2.19] SEARCH UNDECIDED (no certificate)
+zns sigma=2.1950 UNDECIDED nodes=20000001 open=43 min|Ztrunc| centre=0.1360 slack=0.1363
+zns [2.19,2.20] SEARCH UNDECIDED (no certificate)
+zns sigma=2.2050 UNDECIDED nodes=20000001 open=45 min|Ztrunc| centre=0.1309 slack=0.1314
+zns [2.20,2.21] SEARCH UNDECIDED (no certificate)
+ALLDONE2
