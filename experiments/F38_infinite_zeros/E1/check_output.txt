@@ -1,0 +1,17 @@
+K1 nacl 1.75209738616538 disc in Re s>3/2: True
+K1 diam 1.7367858297 disc in Re s>3/2: True
+K1 diam 1.7753033283 disc in Re s>3/2: True
+K1 zns 1.76173161316177 disc in Re s>3/2: True
+K1 cscl 1.85488414074901 disc in Re s>3/2: True
+K1 pent2 2.3609096841 disc in Re s>3/2: True
+K1 pent2 1.8070096739 disc in Re s>3/2: True
+K1 pent2 1.9739546971 disc in Re s>3/2: True
+K1 pent2 1.8843540587 disc in Re s>3/2: True
+K2 nacl w = 2.39 dominance sigma_dom 2.29 ok True
+K3 diam NOT COVERED (no F32 dominance value for w)
+K2 zns w = 2.3065 dominance sigma_dom 2.2065 ok True
+K2 cscl w = 2.463 dominance sigma_dom 2.363 ok True
+K2 pent2 w = 3.0175 dominance sigma_dom 2.9175 ok True
+K4 negative control: 2-D checkerboard has no zero in Re s > 1 (Euler product); hypothesis H2 fails, theorem not applied
+covered: ['cscl', 'nacl', 'pent2', 'zns']
+ALL K1/K2 OK

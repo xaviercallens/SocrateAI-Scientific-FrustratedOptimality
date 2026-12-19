@@ -15,6 +15,7 @@ FILES=(
  "lean/Harmonic/TwoLayer.lean Harmonic.TwoLayer"
  "lean/Harmonic/Checkerboard.lean Harmonic.Checkerboard"
  "lean/Harmonic/Triangular.lean Harmonic.Triangular"
+ "lean/Harmonic/InfiniteZeros.lean Harmonic.InfiniteZeros"
 )
 fail=0
 for entry in "${FILES[@]}"; do
