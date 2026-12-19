@@ -1,0 +1,5 @@
+nacl T=9.065 off=0 n=18 mean=0.021 D=0.853 asym_p=8.4e-12 MC_p=0.0e+00
+col T=9.065 off=0.5 n=33 mean=0.126 D=0.490 asym_p=2.6e-07 MC_p=0.0e+00
+col T=5.719 off=0 n=33 mean=0.124 D=0.451 asym_p=2.9e-06 MC_p=0.0e+00
+pent2 T=9.065 off=0.5 n=59 mean=0.131 D=0.407 asym_p=6.6e-09 MC_p=0.0e+00
+pent2 T=3.904 off=0 n=59 mean=0.203 D=0.191 asym_p=2.8e-02 MC_p=2.4e-02

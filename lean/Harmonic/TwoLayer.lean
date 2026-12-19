@@ -111,8 +111,8 @@ theorem beat_spacing {a₁ a₂ : ℝ} (ha : a₁ * a₂ < 0) {n₁ n₂ : ℕ} 
     linarith
   rw [hk]; push_cast; field_simp; ring
 
-/-- The exact 2D case: the local factor 1 - p^(1-s) (it divides the checkerboard and triangular sums) vanishes exactly at the
-"harmonics of p" on the line Re s = 1: s = 1 + 2πik/log p. -/
+/-- The exact 2D case: the local factor 1 - p^(1-s) vanishes exactly at the "harmonics of p" on the line Re s = 1: s = 1 + 2πik/log p.
+(That it is a factor of the checkerboard and triangular sums is a classical identity, NOT proved here.) -/
 theorem local_factor_zero_iff {p : ℕ} (hp : 1 < p) (s : ℂ) :
     1 - (p : ℂ) ^ (1 - s) = 0 ↔ ∃ k : ℤ, s = 1 + ((2 * Real.pi * k / Real.log p : ℝ) : ℂ) * Complex.I := by
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast (by omega : p ≠ 0)

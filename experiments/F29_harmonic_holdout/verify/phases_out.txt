@@ -1,0 +1,6 @@
+NaCl        T= 9.0647  t/T= 1.0388  offset 0.0  distance 0.0388
+ZnS         T= 6.4060  t/T= 1.9208  offset 0.0  distance 0.0792
+CsCl        T=21.8407  t/T= 2.0746  offset 0.0  distance 0.0746
+diamond #1  T= 6.4060  t/T= 2.5521  offset 0.5  distance 0.0521
+diamond #2  T= 6.4060  t/T= 3.4682  offset 0.5  distance 0.0318
+max distance 0.0792; chance of five distances <= 0.08 under U(0,1/2): 1.0e-04 (post hoc: the rule was written after these zeros were known)

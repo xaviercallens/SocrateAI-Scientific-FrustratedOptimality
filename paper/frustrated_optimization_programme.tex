@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.11, 19 December 2026 --- not peer reviewed}
+\date{Version 3.12, 19 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,7 @@ material is claimed. We end with possible uses and ranked directions. Language m
 symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
 novelty is not confirmed. Version 3.10 adds a zero-free half-plane $\Re s\ge1.1323$ for a non-lattice
 zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}). Version 3.11 adds
-certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}).
+certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}). Version 3.12 adds a harmonic reading of crystal zeros (beating partials, musical intervals) with Lean~4 theorems on the two-partial toy and a preregistered hold-out test.
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -1035,6 +1035,12 @@ compiled with standard axioms only: the per-prime argument bound $|\operatorname
 assembly for a ratio of Euler products, an integer tail bound, and \texttt{q5\_ne\_zero}: if the arcsin inequality holds at $\Re s>1$, then
 $\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, from Mathlib's Euler products. The arcsin inequality itself is the Arb part and is
 not proved in Lean; a tail bound over primes is still missing.
+
+\paragraph{Version 3.12: a harmonic notion of matter (repository, not peer reviewed; same-family first filter, cross-family check owed).}
+\emph{The picture.} A stretched string vibrates as a sum of partials whose pitches compose, and two sounding notes beat at the difference of their frequencies. Musical pitch is the logarithm of a frequency: an octave multiplies by $2$, a fifth by $3/2$, a fourth by $4/3$. A crystal lattice sum $Z(\sigma+it)=\sum_n a(n)\,n^{-\sigma}e^{-it\log n}$ is such a chord: the shell of norm $n$ is a partial of pitch $\log n$, its amplitude is $a(n)n^{-\sigma}$, and its phase turns at speed $\log n$ as $t$ advances. Two shells $n_1<n_2$ form the interval $n_2/n_1$ and beat with period $T=2\pi/\log(n_2/n_1)$ in $t$. A zero is an instant of perfect silence of the whole chord. The charges $\pm$ are opposite phases: two shells of opposite charge cancel when their phases align, two shells of the same sign when they are in antiphase, half a beat apart. The frustration of the programme is the tension between such competing contributions; a zero is where it resolves exactly (an image, not a derivation).
+\emph{Proved (Lean~4, \nolinkurl{lean/Harmonic}, standard axioms).} For the two-partial toy $a_1n_1^{-s}+a_2n_2^{-s}$, the zeros are exactly $\sigma_0+2\pi ik/\log(n_2/n_1)$ for opposite signs and half a beat later for equal signs; the local factor $1-p^{1-s}$, which is the exact two-dimensional case (checkerboard, triangular), vanishes exactly at $1+2\pi ik/\log p$, the harmonics of $p$ on $\Re s=1$; octave plus fifth is a twelfth; $(3/2)^{12}\neq2^7$ (the Pythagorean comma); $T_2=2\pi/\log2$ and $T_3=2\pi/\log3$ are incommensurable, so the octave and the fifth never close; the first NaCl shells $(-6,12,-8)$ are counted by the kernel. This is about the toy, not about the crystal functions: it gives the beat spacing, not the real part (NaCl zeros lie at $\Re s\approx1.6$--$1.8$, the toy at $1$).
+\emph{Measured (floating point, tier X unless said).} Harmonie~1, out of sample for $t\in[200,400]$: for NaCl and CsCl, 12 of 13 rebel zeros lie within $0.1$ of a multiple of $2\pi/\log2$ (test on the doubled distance, $p\approx10^{-7}$; the analysis script of the handoff computes a weaker test, see the repository note). Each crystal plays the interval of its first two shells: salt the octave $2/1$, CsCl the fourth $4/3$, zinc blende the eleventh $8/3$ (post hoc). The five zeros certified in Arb lie within $0.08$ of the grid (the two diamond zeros, whose first shells have the same sign, on half beats: read after the fact). Preregistered hold-out F29 with a general rule (first two shells; offset $\tfrac12$ for equal signs): holds for NaCl (10 zeros in the preregistered $\sigma$ window) and for a five-state order (48 zeros, mean distance $0.137$ against a null of $0.25$, $p\approx2\cdot10^{-7}$); the absence of rebel zeros for two other orders holds in its window; the decisive test on a columnar order fails (two periods fit equally). Nothing here is certified beyond the earlier zeros, and no novelty is claimed: the literature search is incomplete.
+\emph{Limits.} The toy explains spacing and not existence (CsCl has zeros although its toy sits at $\sigma_0=-1$); the interval rule is partly post hoc; the real crystal functions are not factorised, which is why in three dimensions the zeros are pushed to the right of $1$ ("inharmonic", like the sharpened partials of a stiff piano string: an analogy only).
 
 \paragraph{Open questions without a schedule.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}

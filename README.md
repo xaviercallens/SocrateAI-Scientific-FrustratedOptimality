@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.12.0 : [10.5281/zenodo.25409060](https://doi.org/10.5281/zenodo.25409060) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
@@ -223,6 +223,16 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
   - **`lean/ArgBound/`** : `OnePrime`, `Criterion`, `TailInt`, `Q5`, compilés (rc 0, axiomes standard). `Q5.lean` prouve que
     ½(1+3·5^−s)ζ(s)+½L(s,χ5) ≠ 0 dès que l'inégalité en arcsin de F18 tient (hypothèse, certifiée en Arb et non en Lean). La queue sur les
     nombres premiers et le format de certificat restent à faire.
+- **Une notion harmonique de la matière (19 déc., v3.12), sans tier ; premier filtre de même famille, contrôle inter-familles dû.** Fiche
+  d'explication par les cordes, la hauteur (logarithme d'une fréquence), les battements et l'harmonie : `experiments/F28_harmonie_octave/README.md`.
+  - **Lean 4** `lean/Harmonic/TwoLayer.lean` (12 théorèmes, rc 0, axiomes standard) : zéros exacts d'un jouet à deux partiels (σ₀ + 2πik/log(n₂/n₁), demi-battement si
+    même signe), facteur local 1 − p^(1−s) (harmoniques de p sur Re s = 1), octave + quinte, comma pythagoricien, incommensurabilité de 2π/log 2 et 2π/log 3, premières couches du
+    sel comptées par le noyau. Le jouet donne l'espacement, pas la partie réelle ni l'existence des zéros du vrai ζ.
+  - **F28** : documents Harmonie 1 à 3 reçus et intégrés sans modification ; rejeu et revue (le `analyse.py` livré teste la phase, p ≈ 0,02, plus faible que les p annoncés ; avec le test
+    de la distance, p ≈ 1e-7 sur sel + CsCl, 12 zéros sur 13 à moins de 0,1 de k·2π/log 2). Les cinq zéros certifiés (sel, blende, CsCl, diamant ×2) sont à moins de 0,08 de la grille
+    des deux premières couches (lecture a posteriori).
+  - **F29** (préenregistré, tag `prereg/F29`, t ∈ [150, 400]) : la règle « deux premières couches, décalage ½ si même signe » tient pour le sel et pour un ordre à cinq états (48 zéros, p ≈ 2e-7), l'absence
+    de zéros de deux autres ordres tient dans sa fenêtre ; le test décisif sur un ordre en colonnes **échoue**. `VERIFY.md` : accept_with_notes (fenêtre σ corrigée).
 - **Autres travaux, sans tier** : revue de littérature Q4–Q6 (`experiments/LIT_REVIEW_2026-12/PHYSICS.md`) ;
   préenregistrement F19 non exécuté ; contribution externe au dépôt des chtoucas absolus de JoseBrox (PR #60, ouverte,
   non fusionnée).

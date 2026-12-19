@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.11, 19 décembre 2026 --- non relu par des pairs}
+\date{Version 3.12, 19 décembre 2026 --- non relu par des pairs}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ matériau n'est revendiqué. Nous terminons par des usages possibles et des pist
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
 fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
-de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}).
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré.
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -1094,6 +1094,12 @@ construction directe du mot de période~8 ; la chaîne elle-même et la borne de
 son assemblage pour un rapport de produits d'Euler, une borne de queue entière, et \texttt{q5\_ne\_zero} : si l'inégalité en arcsin tient pour $\Re s>1$, alors
 $\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, à partir des produits d'Euler de Mathlib. L'inégalité en arcsin relève d'Arb et n'est pas prouvée en Lean ; la borne
 de queue sur les nombres premiers manque encore.
+
+\paragraph{Version 3.12 : une notion harmonique de la matière (dépôt, non relu par des pairs ; premier filtre de même famille, contrôle inter-familles dû).}
+\emph{L'image.} Une corde tendue vibre en une somme de partiels dont les hauteurs se composent, et deux notes jouées ensemble battent à la différence de leurs fréquences. La hauteur musicale est le logarithme d'une fréquence : l'octave multiplie par $2$, la quinte par $3/2$, la quarte par $4/3$. Une somme de réseau $Z(\sigma+it)=\sum_n a(n)\,n^{-\sigma}e^{-it\log n}$ est un tel accord : la couche de norme $n$ est un partiel de hauteur $\log n$, d'amplitude $a(n)n^{-\sigma}$, dont la phase tourne à la vitesse $\log n$ quand $t$ avance. Deux couches $n_1<n_2$ forment l'intervalle $n_2/n_1$ et battent avec la période $T=2\pi/\log(n_2/n_1)$ en $t$. Un zéro est un instant de silence parfait de tout l'accord. Les charges $\pm$ sont des phases opposées : deux couches de charges opposées se compensent quand leurs phases s'alignent, deux couches de même signe quand elles sont en opposition, à un demi-battement. La frustration du programme est la tension entre ces contributions concurrentes ; un zéro est l'endroit où elle se résout exactement (image, non dérivation).
+\emph{Démontré (Lean~4, \nolinkurl{lean/Harmonic}, axiomes standard).} Pour le jouet à deux partiels $a_1n_1^{-s}+a_2n_2^{-s}$, les zéros sont exactement $\sigma_0+2\pi ik/\log(n_2/n_1)$ pour des signes opposés, et un demi-battement plus loin pour des signes égaux ; le facteur local $1-p^{1-s}$, cas exact en dimension deux (damier, triangulaire), s'annule exactement en $1+2\pi ik/\log p$, les harmoniques de $p$ sur $\Re s=1$ ; octave plus quinte égale douzième ; $(3/2)^{12}\neq2^7$ (comma pythagoricien) ; $T_2=2\pi/\log2$ et $T_3=2\pi/\log3$ sont incommensurables : l'octave et la quinte ne se referment jamais ; les premières couches du sel $(-6,12,-8)$ sont comptées par le noyau. Cela porte sur le jouet, non sur les fonctions de cristaux : il donne l'espacement des battements, pas la partie réelle (les zéros du sel sont à $\Re s\approx1{,}6$--$1{,}8$, le jouet à $1$).
+\emph{Mesuré (flottant, tier X sauf mention).} Harmonie~1, hors échantillon pour $t\in[200,400]$ : pour le sel et CsCl, 12 zéros rebelles sur 13 sont à moins de $0{,}1$ d'un multiple de $2\pi/\log2$ (test sur la distance doublée, $p\approx10^{-7}$ ; le script d'analyse de la livraison calcule un test plus faible, voir la note du dépôt). Chaque cristal joue l'intervalle de ses deux premières couches : le sel l'octave $2/1$, CsCl la quarte $4/3$, la blende la onzième $8/3$ (a posteriori). Les cinq zéros certifiés en Arb sont à moins de $0{,}08$ de la grille (les deux zéros du diamant, dont les premières couches ont le même signe, sur des demi-battements : lu après coup). Test préenregistré hors échantillon F29, avec une règle générale (deux premières couches ; décalage $\tfrac12$ si signes égaux) : tient pour NaCl (10 zéros dans la fenêtre $\sigma$ préenregistrée) et pour un ordre à cinq états (48 zéros, distance moyenne $0{,}137$ pour une loi nulle à $0{,}25$, $p\approx2\cdot10^{-7}$) ; l'absence de zéros rebelles pour deux autres ordres tient dans sa fenêtre ; le test décisif sur un ordre en colonnes échoue (deux périodes s'ajustent aussi bien). Rien n'est certifié en dehors des zéros antérieurs, et aucune nouveauté n'est revendiquée : la recherche bibliographique est incomplète.
+\emph{Limites.} Le jouet explique l'espacement et non l'existence (CsCl a des zéros alors que son jouet est à $\sigma_0=-1$) ; la règle des intervalles est en partie a posteriori ; les vraies fonctions de cristaux ne se factorisent pas, ce qui pousse en dimension trois les zéros à droite de $1$ (« inharmonicité », comme les partiels relevés d'une corde de piano raide : analogie seulement).
 
 \paragraph{Questions ouvertes sans calendrier.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}

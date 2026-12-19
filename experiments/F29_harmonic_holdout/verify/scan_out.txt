@@ -1,0 +1,14 @@
+/mnt/data/xdev-cache/f29verify/tag/experiments/F29_harmonic_holdout/harm.py:34: RuntimeWarning: overflow encountered in exp
+  e = a_n * np.exp(-s * ln); return np.sum(e), -np.sum(e * ln)
+/mnt/data/xdev-cache/f29verify/tag/experiments/F29_harmonic_holdout/harm.py:34: RuntimeWarning: invalid value encountered in multiply
+  e = a_n * np.exp(-s * ln); return np.sum(e), -np.sum(e * ln)
+/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/experiments/F29_harmonic_holdout/verify/v_scan.py:21: RuntimeWarning: invalid value encountered in scalar divide
+  ds=f/d; s-=ds
+hold zeros in window 4
+baseline cands 17 zeros 4 with 1.55<=sigma<=2.25: 2 not in hold list: []
+fine cands 36 zeros 4 with 1.55<=sigma<=2.25: 2 not in hold list: []
+fine+thr1.0 cands 81 zeros 4 with 1.55<=sigma<=2.25: 2 not in hold list: []
+
+real	3m20.729s
+user	3m1.176s
+sys	0m19.485s
