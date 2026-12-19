@@ -1,0 +1,7 @@
+# F37 extension — result (2026-12-19, tag `prereg/F37e`, producer Claude Sonnet 5.5; NO TIER set, verification owed)
+**Prediction (frozen in `PREREG3.md`):** windings 1 in bands k = 1, 4, 5, 8, 10, 11 and 0 elsewhere, total 6, for charged NaCl, 1.55 ≤ σ ≤ 2.30, −0.1·T₂ ≤ t ≤ 11.1·T₂ (T₂ = 9.0647202836).
+**Measured (Arb, Taylor-model argument principle, 70 elementary segments, 6.17 h on one core; `E1/run3_output.txt`, `E1/ext_results.json`):**
+B1, B4, B5, B8, B10, B11 each 1.00000 ± (2.0 to 3.1)·10⁻⁶; B0, B2, B3, B6, B7, B9 and G0 to G10 each 0 ± (1.9 to 4.0)·10⁻⁶; total over the big rectangle 6.0000 ± 6.2·10⁻⁵. Every prediction holds; nothing was refuted. PI control passed; the planted-zero control C2 is reused from the pilot (`RESULT.md`, winding 1.0000 ± 2.3e-5), as preregistered.
+**Disclosure.** The first run computed all 70 segments and printed all 23 rectangle windings, then crashed in a leftover unused line of the assembly (`tot = sum(...)`, a generator type error) before writing the total. I deleted that line and re-ran `run` from the checkpoint (0.3 s, no recomputation): the windings are the same numbers, now with the total and `ext_results.json`. The change touches no pieces, tolerances or acceptance rules.
+**What it says:** in this window the certified zero count of charged NaCl is six, all in the preregistered half-beat bands. **What it does not say:** nothing for σ < 1.55, t > 11.1·T₂, other crystals, or a law for larger t.
+Verification owed (V1 first filter, V2 cross-family): VR-10.
