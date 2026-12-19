@@ -256,7 +256,7 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
   - **F29** (préenregistré, tag `prereg/F29`, t ∈ [150, 400]) : la règle « deux premières couches, décalage ½ si même signe » tient pour le sel et pour un ordre à cinq états (48 zéros, p ≈ 2e-7), l'absence
     de zéros de deux autres ordres tient dans sa fenêtre ; le test décisif sur un ordre en colonnes **échoue**. `VERIFY.md` : accept_with_notes (fenêtre σ corrigée).
 - **Autres travaux, sans tier** : revue de littérature Q4–Q6 (`experiments/LIT_REVIEW_2026-12/PHYSICS.md`) ;
-  préenregistrement F19 non exécuté ; contribution externe au dépôt des chtoucas absolus de JoseBrox (PR #60, ouverte,
+  préenregistrement F19 non exécuté ; contribution externe au dépôt des chtoucas absolus de JoseBrox (PR #60, fermée sans fusion le 19 déc. 2026 : contrôles numériques repris par le mainteneur avec crédit, énoncé Lean jugé arithmétique seulement,
   non fusionnée).
 
 Les erreurs trouvées en route sont consignées dans `LL.md`. Corrections et objections
