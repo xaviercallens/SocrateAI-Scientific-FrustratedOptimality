@@ -14,5 +14,6 @@
 | `lean/Harmonic/Checkerboard.lean` | `checkerboard_factorisation` (Re s>1), `c_eq`, `g_two_mul`, `L_g`, `alt_g` ; compilé rc 0, axiomes standard | `jacobi` : r₂(n)=4Σχ₄(d), absent de Mathlib, hypothèse explicite | non encore | due |
 | `lean/Harmonic/Triangular.lean` | `triangular_factorisation` : LSeries r s = 6 ζ(s) L(χ₃,s), Re s>1 | `eisenstein` (r(n)=6Σχ₃(d)), hypothèse ; χ₃ défini localement, non relié à Mathlib ; boîte `sols` justifiée en commentaire seulement | non encore | due |
 | `lean/Harmonic/InfiniteZeros.lean` | `analytic_of_summable`, `infinite_zeros_generic`, `crystal_summable`, `crystal_infinitely_many_zeros` (zéros d'abscisse proche de Re z₀, hauteurs non bornées) ; importe `FrustratedOptimality.LeechM4` | majorant g de r₃ sommable pour σ>3/2 (non prouvé), zéro certifié z₀, point w non nul ; densité relative non prouvée | non encore | due |
+| `lean/Harmonic/R3Summable.lean` | `r3_LSeriesSummable` (σ>3/2, sans hypothèse ; via `ZLattice.summable_norm_rpow`), `crystal_infinitely_many_zeros_r3` | restent : ‖f n‖ ≤ r₃(n), zéro certifié z₀, point w | non encore | due |
 
 Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.

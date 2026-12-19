@@ -1,0 +1,15 @@
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Harmonic/R3Summable.lean:146:38: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.R3Summable.F_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_lseries_summable_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.crystal_infinitely_many_zeros_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=26
