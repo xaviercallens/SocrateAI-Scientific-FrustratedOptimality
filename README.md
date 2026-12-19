@@ -43,7 +43,7 @@ Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne
 |---|---|---|---|
 | NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
 | col | Re ≈ 2,27 | Re s ≥ 2,531 | **Re s ≥ 2,48** |
-| blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | en préparation (F34, échec probable annoncé) |
+| blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée |
 
 Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
 
