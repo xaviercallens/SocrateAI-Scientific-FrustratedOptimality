@@ -1,0 +1,5 @@
+# dry run of `f40.py test` (final code; prec 1000, T = 240, window point t = 199.8 only because it is the hardest point of the later rounds); transcribed before freezing
+control C0_taylor_coefficient0_matches_independent_point_eval_t199.8: pass [2.6778e-93 +/- 2.78e-98]
+short segment arg change [-0.023530392 +/- 3.59e-10] pieces 1 sec 22.5
+# Z(1.75+199.8i) = [-2.3965912...] + [-1.0256659...]j was printed by the first dry run; one piece at t=199.8 takes about 22 s; pieces at t ~ 100 to 150 should be cheaper.
+# the first dry run FAILED C0 (3e-13) because a stray `ctx.prec = 500` in the copied code lowered the precision inside the Taylor routine; removed before freezing. Without a precision of about 1000 bits the e^(pi t/2) cancellation (about 1e136 at t = 200) is not covered.
