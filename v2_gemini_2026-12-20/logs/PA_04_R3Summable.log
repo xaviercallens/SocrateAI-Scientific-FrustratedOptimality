@@ -1,0 +1,35 @@
+================================================================
+MODULE: Harmonic.R3Summable
+TAG: lean/harmonic-r3summable-v1
+START_UTC: 2026-12-20T11:07:58Z
+Previous HEAD position was 90822eb F38 preregistration: infinitely many zeros of certified charged crystals via Bohr almost periodicity (conditional Lean statement, literature note) — no tier promoted
+HEAD is now at 056fca3 Harmonic.R3Summable: sum r3(n) n^-sigma summable for sigma > 3/2 in Lean, discharging the F38 hypothesis; corollary for crystals — no tier promoted
+COMMIT: 056fca37a2fa149df4eb54019c00b62a2c74c780
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: 423771243d3cafceb62e3c9dbdfe8c4c3530f2bf07ca0fa4a3a3ffdb23583736
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:88:25: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:146:9: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:146:38: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.R3Summable.F_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_lseries_summable_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.crystal_infinitely_many_zeros_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 14.54
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=25 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:08:24Z

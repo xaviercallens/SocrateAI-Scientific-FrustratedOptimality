@@ -1,0 +1,71 @@
+=== PB_F38_AND_F32 BLIND REPLAY ===
+START_UTC: 2026-12-20T11:14:41Z
+--- 2a. Test documented 'python3 -I dom_coef.py' portability ---
+Traceback (most recent call last):
+  File "/home/antigravity/v2_verify/pb_scratch/F38/experiments/F32_dominance/E1/dom_coef.py", line 2, in <module>
+    import sys, os, json, numpy as np
+ModuleNotFoundError: No module named 'numpy'
+DOM_COEF_DOCUMENTED_RC=1
+--- 2b. Replay F32 dom_arb.py (on archived coef_*.json) ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_tail_exceeds_exact_N_2N: pass {'formula': '[0.0090747225 +/- 1.21e-11]', 'exact': 0.0033664050107759494}
+nacl sigma_dom = 2.29
+col sigma_dom = 2.531
+pent2 sigma_dom = 2.9175
+tri3 sigma_dom = 1.9635
+pent sigma_dom = 1.847
+cscl sigma_dom = 2.363
+zns sigma_dom = 2.2065
+control C2_second_hand_nacl: pass {'ours': 2.29, 'handoff': 2.2895}
+control C2_second_hand_cscl: pass {'ours': 2.363, 'handoff': 2.3615}
+control C2_second_hand_zns: pass {'ours': 2.2065, 'handoff': 2.1955}
+control C5_above_float_nacl: pass {'ours': 2.29, 'float_full_sum': 2.2892}
+control C5_above_float_col: pass {'ours': 2.531, 'float_full_sum': 2.5307}
+control C5_above_float_pent2: pass {'ours': 2.9175, 'float_full_sum': 2.9173}
+control C5_above_float_tri3: pass {'ours': 1.9635, 'float_full_sum': 1.944}
+control C5_above_float_pent: pass {'ours': 1.847, 'float_full_sum': 1.7677}
+control C5_above_float_cscl: pass {'ours': 2.363, 'float_full_sum': 2.361}
+control C5_above_float_zns: pass {'ours': 2.2065, 'float_full_sum': 2.1939}
+control C3_tail_not_decisive_nacl: pass 0.000500000000000167
+control C3_tail_not_decisive_pent2: pass 0.0
+control C4_monotone_nacl: pass 
+control C4_monotone_col: pass 
+control C4_monotone_pent2: pass 
+control C4_monotone_tri3: pass 
+control C4_monotone_pent: pass 
+control C4_monotone_cscl: pass 
+control C4_monotone_zns: pass 
+DONE {"nacl": 2.29, "col": 2.531, "pent2": 2.9175, "tri3": 1.9635, "pent": 1.847, "cscl": 2.363, "zns": 2.2065}
+F32_DOM_ARB_RC=0 SECONDS=20.55
+--- 2c. Independent Pure-Arb Dominance Audit (zero f64, exact rational grid k/2000, conservative lower bound on |a(n1)|) ---
+PURE_ARB nacl : sigma_dom = 2.2900 (229/100), margin(hi)=[0.0046231459 +/- 4.64e-11], margin(lo)=[-0.00028726766 +/- 4.71e-12]
+PURE_ARB col  : sigma_dom = 2.5310 (2531/1000), margin(hi)=[0.00062138068 +/- 3.34e-12], margin(lo)=[-0.00080293613 +/- 5.56e-13]
+PURE_ARB pent2: sigma_dom = 2.9175 (1167/400), margin(hi)=[0.00010158228 +/- 2.68e-12], margin(lo)=[-0.00011996577 +/- 4.62e-12]
+PURE_ARB tri3 : sigma_dom = 1.9635 (3927/2000), margin(hi)=[0.0033338726 +/- 2.71e-11], margin(lo)=[-0.0010991825 +/- 5.79e-12]
+PURE_ARB pent : sigma_dom = 1.8470 (1847/1000), margin(hi)=[0.00022822679 +/- 3.01e-12], margin(lo)=[-0.0067271826 +/- 1.04e-11]
+PURE_ARB cscl : sigma_dom = 2.3630 (2363/1000), margin(hi)=[7.5539636e-5 +/- 4.26e-14], margin(lo)=[-0.00031923767 +/- 2.25e-12]
+PURE_ARB zns  : sigma_dom = 2.2065 (4413/2000), margin(hi)=[0.00033945727 +/- 5.77e-13], margin(lo)=[-4.6518266e-5 +/- 4.74e-14]
+--- 2d. Replay F38 check_F38.py (from prereg/F38) & fluorite_check.py ---
+K1 nacl 1.75209738616538 disc in Re s>3/2: True
+K1 diam 1.7367858297 disc in Re s>3/2: True
+K1 diam 1.7753033283 disc in Re s>3/2: True
+K1 zns 1.76173161316177 disc in Re s>3/2: True
+K1 cscl 1.85488414074901 disc in Re s>3/2: True
+K1 pent2 2.3609096841 disc in Re s>3/2: True
+K1 pent2 1.8070096739 disc in Re s>3/2: True
+K1 pent2 1.9739546971 disc in Re s>3/2: True
+K1 pent2 1.8843540587 disc in Re s>3/2: True
+K2 nacl w = 2.39 dominance sigma_dom 2.29 ok True
+K3 diam NOT COVERED (no F32 dominance value for w)
+K2 zns w = 2.3065 dominance sigma_dom 2.2065 ok True
+K2 cscl w = 2.463 dominance sigma_dom 2.363 ok True
+K2 pent2 w = 3.0175 dominance sigma_dom 2.9175 ok True
+K4 negative control: 2-D checkerboard has no zero in Re s > 1 (Euler product); hypothesis H2 fails, theorem not applied
+covered: ['cscl', 'nacl', 'pent2', 'zns']
+ALL K1/K2 OK
+CHECK_F38_RC=0
+blende -0.04722947059793607 fluorite -0.18891788239176388 ratio 4.000000000000415
+wrong (one F sublattice only) ratio 1.867647369171492
+OK
+FLUORITE_CHECK_RC=0
+END_BLIND_UTC: 2026-12-20T11:15:50Z

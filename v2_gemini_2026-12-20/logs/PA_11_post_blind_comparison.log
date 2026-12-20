@@ -1,0 +1,139 @@
+=== P-A POST-BLIND COMPARISON TIMESTAMP ===
+2026-12-20T11:12:02Z
+=== Compiler warnings across PA_01..PA_10 ===
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_01_Checkerboard.log:12:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:84:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_01_Checkerboard.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:84:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_01_Checkerboard.log:14:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:92:25: warning: Variable name `hn` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_01_Checkerboard.log:16:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_02_Triangular.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Triangular.lean:33:25: warning: Variable name `hn` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_02_Triangular.log:15:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_04_R3Summable.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:88:25: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_04_R3Summable.log:14:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:146:9: warning: Variable name `n` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_04_R3Summable.log:16:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_04_R3Summable.log:20:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/R3Summable.lean:146:38: warning: Variable name `σ` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_04_R3Summable.log:22:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_05_RelativeDensity.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/RelativeDensity.lean:52:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_06_CrystalDensity.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/CrystalDensity.lean:26:11: warning: Variable name `n` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_06_CrystalDensity.log:15:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_06_CrystalDensity.log:19:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/CrystalDensity.lean:26:40: warning: Variable name `σ` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_06_CrystalDensity.log:21:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_08_ZeroCount.log:12:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCount.lean:101:11: warning: Variable name `n` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_08_ZeroCount.log:14:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_08_ZeroCount.log:18:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCount.lean:101:40: warning: Variable name `σ` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_08_ZeroCount.log:20:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_09_ZeroUpperBound.log:12:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroUpperBound.lean:33:36: warning: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:13:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:44:25: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:14:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:62:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:15:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:63:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:16:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:90:10: warning: This simp argument is unused:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:23:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: `ENat.some_eq_coe` has been deprecated: Use `ENat.some_eq_natCast` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:24:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:35: warning: `ENat.map_coe` has been deprecated: Use `ENat.map_natCast` instead
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:25:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: This simp argument is unused:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:32:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:133:10: warning: This simp argument is unused:
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:39:/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:139:38: warning: Variable name `hε` is not explicitly referenced.
+/home/antigravity/v2_gemini_2026-12-20/logs/PA_10_ZeroCountTwoSided.log:41:Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+=== Producer compile_output.txt files comparison ===
+--- Producer Checkerboard_compile_output.txt ---
+lean/Harmonic/Checkerboard.lean:84:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+lean/Harmonic/Checkerboard.lean:84:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+lean/Harmonic/Checkerboard.lean:92:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Checkerboard.c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.g_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.alt_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.checkerboard_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=17
+--- Producer Triangular_compile_output.txt ---
+lean/Harmonic/Triangular.lean:33:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Triangular.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Triangular.triangular_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=17
+--- Producer InfiniteZeros_compile_output.txt ---
+'Harmonic.InfiniteZeros.analytic_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.infinite_zeros_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_infinitely_many_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=20
+--- Producer R3Summable_compile_output.txt ---
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Harmonic/R3Summable.lean:146:38: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.R3Summable.F_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_lseries_summable_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.crystal_infinitely_many_zeros_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=26
+--- Producer RelativeDensity_compile_output.txt ---
+lean/Harmonic/RelativeDensity.lean:52:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'Harmonic.RelativeDensity.exists_height_near_one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.exists_near_one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_almost_period_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.zeros_relatively_dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.leech_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=55
+--- Producer CrystalDensity_compile_output.txt ---
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.CrystalDensity.crystal_zeros_relatively_dense_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=14
+--- Producer Chi3Mathlib_compile_output.txt ---
+'Harmonic.Chi3Mathlib.chi3_eq_chi3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.chi3_funext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.triangular_factorisation_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=14
+--- Producer ZeroCount_compile_output.txt ---
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Harmonic/ZeroCount.lean:100:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCount.count_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.zeros_linear_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.crystal_zeros_linear_lower_bound_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=21
+--- Producer ZeroUpperBound_compile_output.txt ---
+lean/Harmonic/ZeroUpperBound.lean:33:36: warning: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+'Harmonic.ZeroUpperBound.norm_LSeries_le_of_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroUpperBound.LSeries_zero_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=17
+--- Producer ZeroCountTwoSided_compile_output.txt ---
+  [apply] simp [hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean/Harmonic/ZeroCountTwoSided.lean:139:38: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCountTwoSided.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_in_unit_rectangle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_card_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.crystal_zeros_two_sided_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=72

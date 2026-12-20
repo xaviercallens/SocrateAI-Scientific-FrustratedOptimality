@@ -1,0 +1,56 @@
+=== PB_F39 FRESH ARB BATCH 'A' START_UTC=2026-12-20T11:37:38Z ===
+  Edge H0          : dArg=[-0.0542 +/- 5.88e-5] pieces=  69 (89.0s)
+  Edge H1          : dArg=[0.8067 +/- 6.01e-5] pieces=  69 (91.4s)
+  Edge V0_R        : dArg=[-0.9496 +/- 6.96e-5] pieces= 182 (218.5s)
+=== BATCH 'A' DONE in 398.95s UTC=2026-12-20T11:44:17Z ===
+=== PB_F39 FRESH ARB BATCH 'B' START_UTC=2026-12-20T11:44:44Z ===
+  Edge V0_L        : dArg=[-1.8105 +/- 3.57e-5] pieces= 182 (221.2s)
+  Edge H3          : dArg=[0.7236 +/- 4.93e-5] pieces=  69 (102.9s)
+  Edge H4          : dArg=[-2.2671 +/- 5.62e-5] pieces=  69 (106.4s)
+=== BATCH 'B' DONE in 430.62s UTC=2026-12-20T11:51:54Z ===
+=== PB_F39 FRESH ARB BATCH 'C' START_UTC=2026-12-20T11:52:14Z ===
+  Edge V3_R        : dArg=[1.202 +/- 1.57e-4] pieces= 182 (248.4s)
+  Edge V3_L        : dArg=[-8.374 +/- 4.29e-4] pieces= 182 (251.2s)
+=== BATCH 'C' DONE in 499.64s UTC=2026-12-20T12:00:33Z ===
+=== PB_F39 FRESH ARB BATCH 'D' START_UTC=2026-12-20T12:00:47Z ===
+  Edge G1_pl_bot   : dArg=[0.1000 +/- 4.52e-5] pieces=  69 (102.9s)
+  Edge G1_pl_rgt   : dArg=[-1.693 +/- 3.48e-4] pieces= 272 (341.3s)
+=== BATCH 'D' DONE in 449.51s UTC=2026-12-20T12:08:16Z ===
+=== PB_F39 FRESH ARB BATCH 'E' START_UTC=2026-12-20T12:08:29Z ===
+  Edge G1_pl_top   : dArg=[0.2545 +/- 3.51e-5] pieces=  69 (103.9s)
+  Edge G1_pl_lft   : dArg=[7.621 +/- 5.00e-4] pieces= 272 (348.9s)
+=== BATCH 'E' DONE in 452.89s UTC=2026-12-20T12:16:02Z ===
+=== PB_F39 FRESH ARB BATCH 'F' START_UTC=2026-12-20T12:16:16Z ===
+  Edge B1_neg_bot  : dArg=[6.08e-5 +/- 6.12e-8] pieces=  69 (101.7s)
+  Edge B1_neg_top  : dArg=[-0.0003952 +/- 3.52e-8] pieces=  69 (107.0s)
+  Edge B1_neg_rgt  : dArg=[-0.950953 +/- 3.86e-7] pieces= 182 (250.3s)
+=== BATCH 'F' DONE in 459.01s UTC=2026-12-20T12:23:55Z ===
+=== PB_F39 FRESH ARB BATCH 'G' START_UTC=2026-12-20T12:24:08Z ===
+  Edge B1_neg_lft  : dArg=[0.951288 +/- 4.12e-7] pieces= 182 (251.7s)
+=== BATCH 'G' DONE in 251.83s UTC=2026-12-20T12:28:20Z ===
+=== PB_F39 FRESH ARB BATCH 'SUMMARY' START_UTC=2026-12-20T12:28:20Z ===
+{
+  "summary_utc": "2026-12-20T12:28:20Z",
+  "G0_empty": {
+    "winding": "[+/- 2.22e-5]",
+    "pred": 0,
+    "pass": true
+  },
+  "B1_k1": {
+    "winding": "[2.0000 +/- 5.26e-5]",
+    "pred": 2,
+    "pass": true
+  },
+  "C2_planted_G1": {
+    "winding": "[1.0000 +/- 3.22e-5]",
+    "pred": 1,
+    "pass": true
+  },
+  "Negative_witness_B1": {
+    "winding": "[+/- 3.69e-8]",
+    "refutes_pred_2": true,
+    "guard_exit": 2,
+    "pass": true
+  }
+}
+=== BATCH 'SUMMARY' DONE in 0.10s UTC=2026-12-20T12:28:20Z ===

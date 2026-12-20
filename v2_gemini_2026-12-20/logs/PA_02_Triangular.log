@@ -1,0 +1,26 @@
+================================================================
+MODULE: Harmonic.Triangular
+TAG: lean/harmonic-triangular-v1
+START_UTC: 2026-12-20T11:07:19Z
+Previous HEAD position was a564aa3 Harmonic.Checkerboard (Lean, Jacobi as explicit hypothesis), frustopt torus branch-and-bound tool, elephant-goldfish mapping in verification requests — no tier promoted
+HEAD is now at 53eea19 Harmonic.Triangular (Lean, Eisenstein identity as explicit hypothesis), first-filter VERIFY for F30 and F32, Fisher-zero literature review, F31 col in Rust, certified-compute proposal — no tier promoted
+COMMIT: 53eea19d692f949f24d644fabc4616ffc89028f6
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: bbb34d7eef87eda75c93bafb94eb7a195eabaa4d0bedd9e7429125393f32dc4b
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Triangular.lean:33:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Triangular.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Triangular.triangular_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.80
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=9 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:39Z

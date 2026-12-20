@@ -1,0 +1,22 @@
+================================================================
+MODULE: Harmonic.InfiniteZeros
+TAG: lean/harmonic-infinitezeros-v1
+START_UTC: 2026-12-20T11:07:39Z
+Previous HEAD position was 53eea19 Harmonic.Triangular (Lean, Eisenstein identity as explicit hypothesis), first-filter VERIFY for F30 and F32, Fisher-zero literature review, F31 col in Rust, certified-compute proposal — no tier promoted
+HEAD is now at 90822eb F38 preregistration: infinitely many zeros of certified charged crystals via Bohr almost periodicity (conditional Lean statement, literature note) — no tier promoted
+COMMIT: 90822eb366e3312b32840ce242893ba54dde6aa9
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: ebf9b78d620c13e3a3dcbfc3633e2fe1d69dfa201ca10226ab7e80d5426c2b6c
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+'Harmonic.InfiniteZeros.analytic_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.infinite_zeros_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_infinitely_many_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.75
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=4 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:58Z

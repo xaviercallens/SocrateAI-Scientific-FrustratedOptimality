@@ -1,0 +1,30 @@
+================================================================
+MODULE: Harmonic.Checkerboard
+TAG: lean/harmonic-checkerboard-v1
+START_UTC: 2026-12-20T11:05:12Z
+HEAD is now at a564aa3 Harmonic.Checkerboard (Lean, Jacobi as explicit hypothesis), frustopt torus branch-and-bound tool, elephant-goldfish mapping in verification requests — no tier promoted
+COMMIT: a564aa3324cda6f494ac37f82b59bc1118665ac2
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: e8ba49674b6273c747b7e17a83fc01594f68ed402cad01b8e2acdcd48329fbce
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:84:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:84:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/Checkerboard.lean:92:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Checkerboard.c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.g_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.alt_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.checkerboard_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 111.18
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=21 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:19Z

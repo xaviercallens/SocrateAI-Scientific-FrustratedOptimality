@@ -1,0 +1,32 @@
+================================================================
+MODULE: Harmonic.ZeroCount
+TAG: lean/harmonic-zerocount-v1
+START_UTC: 2026-12-20T11:09:36Z
+HEAD is now at 9aa6956 Lean: chi3 equals Mathlib character, linear lower bound and Jensen-type upper bound on zero counts for crystal L-series — no tier promoted
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: d54a11524f5293770da35dbfc386b0eb3d3ad77b50e5dafe6193e1b653a5d2f3
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCount.lean:101:11: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCount.lean:101:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCount.count_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.zeros_linear_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.crystal_zeros_linear_lower_bound_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 12.14
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=3 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:58Z

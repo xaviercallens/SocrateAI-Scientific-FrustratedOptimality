@@ -1,0 +1,13 @@
+=== PB_F37e CONTROLS (iii) PLANTED G0 & (iv) NEGATIVE WITNESS B1 (FRESH ARB) ===
+START_UTC: 2026-12-20T11:31:56Z
+  Edge G0_pl_bot   : dArg=[0.226653 +/- 8.31e-7] pieces=  38 (19.3s)
+  Edge G0_pl_rgt   : dArg=[-2.828 +/- 3.14e-4] pieces= 363 (126.7s)
+  Edge G0_pl_top   : dArg=[0.18018 +/- 2.64e-6] pieces=  38 (11.4s)
+  Edge G0_pl_lft   : dArg=[8.7046 +/- 8.08e-5] pieces= 363 (96.5s)
+  => PLANTED G0: winding = [1.0000 +/- 2.34e-5] (pieces=802, expected 1, pass=True)
+  Edge B1_neg_bot  : dArg=[-0.0001527 +/- 4.20e-8] pieces=  38 (11.0s)
+  Edge B1_neg_rgt  : dArg=[-0.4719729 +/- 4.49e-8] pieces=  91 (22.1s)
+  Edge B1_neg_top  : dArg=[0.0024530 +/- 3.36e-8] pieces=  38 (10.9s)
+  Edge B1_neg_lft  : dArg=[0.4696726 +/- 8.37e-8] pieces=  91 (21.9s)
+  => NEGATIVE WITNESS B1: winding = [+/- 1.76e-8] (pieces=258, refutes pred 1, Guard exit=2, rejected=True)
+END_BLIND_UTC: 2026-12-20T11:37:16Z (wall_seconds=320.04)

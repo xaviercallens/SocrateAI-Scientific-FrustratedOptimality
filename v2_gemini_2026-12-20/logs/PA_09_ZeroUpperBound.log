@@ -1,0 +1,20 @@
+================================================================
+MODULE: Harmonic.ZeroUpperBound
+TAG: lean/harmonic-zeroupperbound-v1
+START_UTC: 2026-12-20T11:09:58Z
+HEAD is now at 9aa6956 Lean: chi3 equals Mathlib character, linear lower bound and Jensen-type upper bound on zero counts for crystal L-series — no tier promoted
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: 8c20deb54ffe1422495d3e43eae5fa19d522a2f38b95676fb4ab6b33a5361565
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroUpperBound.lean:33:36: warning: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+'Harmonic.ZeroUpperBound.norm_LSeries_le_of_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroUpperBound.LSeries_zero_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 11.88
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=4 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:10:19Z

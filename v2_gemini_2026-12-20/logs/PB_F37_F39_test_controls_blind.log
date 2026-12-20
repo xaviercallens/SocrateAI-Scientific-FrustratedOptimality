@@ -1,0 +1,28 @@
+=== TIMING & CONTROL BENCHMARK FOR F37b, F37c, F39 (test mode, zero cached checkpoints) ===
+START_UTC: 2026-12-20T11:17:08Z
+--- f37b.py test ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = sup|Z| bound on Re s>=1.51: [632.14354 +/- 3.65e-6] sec 0.1
+taylor centre sec 0.92 Z(c) [-0.01818981539 +/- 2.18e-12] + [0.1082608459 +/- 2.56e-11]j
+control C0_taylor_coefficient0_matches_point_eval: pass [1.7302e-107 +/- 6.59e-113]
+segment arg change [1.1315272 +/- 3.11e-8] pieces 64 sec 60.1
+OK test total sec 60
+f37b_test_rc=0
+--- f37c.py test ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = [632.14354 +/- 3.65e-6]
+taylor centre t=99.8 sec 0.97 Z(c) [-0.67196377 +/- 3.18e-9] + [-0.020426587 +/- 3.91e-10]j
+control C0_taylor_coefficient0_matches_point_eval_t99.8: pass [4.1196e-47 +/- 3.38e-52]
+short segment arg change [0.036787658 +/- 2.04e-10] pieces 1 sec 2.0
+OK test sec 2
+f37c_test_rc=0
+--- f39.py test ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = [632.14354 +/- 3.65e-6]
+taylor centre sec 4.95 Z(F30 zero) = [-6.45196e-12 +/- 5.92e-19] + [1.19006e-11 +/- 4.13e-19]j
+control C1_F30_zero_is_small: pass [1.3537e-11 +/- 6.29e-17]
+control C0_taylor_coefficient0_matches_F30_route: pass [1.5701e-24 +/- 2.11e-29]
+short segment arg change [-0.0044380187 +/- 4.00e-11] pieces 1 sec 19.7
+OK test sec 20
+f39_test_rc=0
+END_BENCH_UTC: 2026-12-20T11:18:30Z

@@ -1,0 +1,24 @@
+{
+  "summary_utc": "2026-12-20T12:28:20Z",
+  "G0_empty": {
+    "winding": "[+/- 2.22e-5]",
+    "pred": 0,
+    "pass": true
+  },
+  "B1_k1": {
+    "winding": "[2.0000 +/- 5.26e-5]",
+    "pred": 2,
+    "pass": true
+  },
+  "C2_planted_G1": {
+    "winding": "[1.0000 +/- 3.22e-5]",
+    "pred": 1,
+    "pass": true
+  },
+  "Negative_witness_B1": {
+    "winding": "[+/- 3.69e-8]",
+    "refutes_pred_2": true,
+    "guard_exit": 2,
+    "pass": true
+  }
+}

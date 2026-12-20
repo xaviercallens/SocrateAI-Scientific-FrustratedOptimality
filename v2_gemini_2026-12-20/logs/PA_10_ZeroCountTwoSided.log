@@ -1,0 +1,55 @@
+================================================================
+MODULE: Harmonic.ZeroCountTwoSided
+TAG: lean/harmonic-zerocounttwosided-v1
+START_UTC: 2026-12-20T11:10:19Z
+Previous HEAD position was 9aa6956 Lean: chi3 equals Mathlib character, linear lower bound and Jensen-type upper bound on zero counts for crystal L-series — no tier promoted
+HEAD is now at 5030ee7 Harmonic.ZeroCountTwoSided: uniform-in-height Jensen bound, two-sided linear zero count in a strip for crystal L-series (Lean) — no tier promoted
+COMMIT: 5030ee7a20d04fcca8edbaa83f2c73403d2bcae3
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: 028a3588baf6a065ab0146c25b3a51ad9aaf1868565693b9f327797caeaed4f9
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:44:25: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:62:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:63:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:90:10: warning: This simp argument is unused:
+  LSeries.term_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: `ENat.some_eq_coe` has been deprecated: Use `ENat.some_eq_natCast` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:35: warning: `ENat.map_coe` has been deprecated: Use `ENat.map_natCast` instead
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: This simp argument is unused:
+  ENat.some_eq_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ENat.map_coe, WithTop.untop₀_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:133:10: warning: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/ZeroCountTwoSided.lean:139:38: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCountTwoSided.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_in_unit_rectangle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_card_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.crystal_zeros_two_sided_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 34.05
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=6 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:11:03Z

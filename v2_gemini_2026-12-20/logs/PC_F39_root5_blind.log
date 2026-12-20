@@ -1,0 +1,5 @@
+/home/antigravity/v2_gemini_2026-12-20/v2_f39_independent_mpmath.py:12: SyntaxWarning: invalid escape sequence '\ '
+  Z(s) = sum_{v in Z^3 \ {0}} cos(2*pi*(x + y + 2*z)/5) * (x^2 + y^2 + z^2)^(-s)
+START_UTC: 2026-12-20T11:15:09Z
+  [B2 root #2] z* = 2.083490136432786508921 + 23.91537852349135417731i (t/T2=2.638292), |Z(z*)|=5.42e-26, |Z'(z*)|=0.4806, Rouche ratio(r=1e-3)=9.6968e-04 (<1: True)
+END_BLIND_UTC: 2026-12-20T11:15:38Z
