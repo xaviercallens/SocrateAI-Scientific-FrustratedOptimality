@@ -4,3 +4,11 @@
 **Use for F38.** K1: the two certified diamond zeros of F22b (σ = 1.7368, 1.7753) lie in Re s > 3/2 with margin ≫ 1e-8. K2: w = 2.3065 has Re w > σ_dom, hence Z(w) ≠ 0. With `Harmonic.CrystalDensity` (relative density near the certified real parts) and `Harmonic.ZeroCountTwoSided` (linear count) the diamond zeta is now covered in the same conditional way as the four crystals of F38. The inputs are tier B proposed.
 **Not covered.** Fluorite: the identity "fluorite zeta = 2 × zinc blende zeta" is a note of Xav that I have not checked; until it is, F38 does not cover fluorite. Nothing about density constants or the zeros' location.
 Verification owed (V1, V2).
+
+## Addendum (2026-12-20, after the cross-family review `V2c_gemini/REPORT.md`; addenda 1-2 of the PREREG)
+- **Withdrawn (R8):** the sentence above that `Harmonic.ZeroCountTwoSided` gives a linear zero count for diamond. That module assumes f 1 ≠ 0, and diamond's first non-zero coefficient is at n₄ = 3. For diamond only K1, K2 and `Harmonic.CrystalDensity` (relative density) remain; the linear count is not covered.
+- **Value confirmed by an independent route:** the verifier re-derived the 4,794 coefficients and found the true dominance abscissa 2.19553254307…, so 2.2065 has a margin of 0.011.
+- **v2 run** (`E1/dom_diamond_v2.py`, `E1/v2_run_output.txt`, 55 s): every control passes, including the new ones (C2 as a true inclusion of F22b's theta value, C5 tail above a rigorous lower bound, C6 margin below an upper bound, B0/B1 bracketing). The result is k = 4413, so σ_dom = 4413/2000 = 2.2065, unchanged; `G.require()` now runs before any output.
+- **Disclosed:** the script frozen under `prereg/F41` crashed (numpy missing) and was rewritten inside the result commit without an addendum. The first gate caught 3/4, because one of its mutants was a sound weakening (`E1/tail_upper_check_output.txt`). The corrected gate of addendum 2 catches 4/4 (`E1/mutants_f41_a2_output.txt`).
+- C2 of the first run named F22b's theta value 13.69098664761 a "direct sum"; F22b's direct cube sum is 13.69098663682.
+Tier: B proposed; one cross-family pass done (values accept, protocol reject, now addressed); a re-check of addenda 1-2 is owed.

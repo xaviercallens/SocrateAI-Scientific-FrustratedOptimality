@@ -3,7 +3,7 @@
 1. Draw random doubly even self-dual codes (grow from the all-ones word by random doubly even words of the dual;
    a second batch of the same size prefers weight-4 words, to reach the codes with huge automorphism groups).
 2. Split them into classes by an invariant (weight distribution + coordinate incidence profile of the weight-4
-   and weight-8 words) and keep one representative per class.
+   and weight-8 words + component sizes of the weight-4 hypergraph) and keep one representative per class.
 3. Compute |Aut(C)| exactly for each representative by a stabiliser chain: for each base point, the orbit under the
    pointwise stabiliser of the previous base points is found by an exact backtracking search for an automorphism.
 4. Certificate: the mass formula sum_C 24!/|Aut(C)| = prod_{i=0}^{10} (2^i + 1) (number of doubly even self-dual
@@ -193,7 +193,7 @@ def aut_order(words):
 
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    draws = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
+    draws = int(sys.argv[2]) if len(sys.argv) > 2 else 1500   # the archived run used: python3 -I t691b_n24.py 1 1500
     rng = random.Random(seed)
     reps = {}
     for t in range(2 * draws):

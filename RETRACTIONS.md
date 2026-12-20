@@ -8,3 +8,4 @@
 | R5 | 2026-12-19 | F33 first run: NaCl strips certified (planned) | not certified: padding preregistered too small; fixed by a post hoc, disclosed addendum | `experiments/F33_torus_cert/RESULT.md` |
 | R6 | 2026-12-19 | F37 first draft: 2-D ball exclusion | infeasible (ball evaluation inflates |Z| by 1e5 to 1e12); never frozen; replaced by the Taylor/argument-principle pilot | `experiments/F37_harmonic_localisation/DRY_FINDING.md`, LL-27 |
 | R7 | 2026-12-19 | F34: CsCl and ZnS torus half-planes | nothing certified in two preregistered runs | `experiments/F34_ionic_cert/RESULT.md` |
+| R8 | 2026-12-20 | F41: diamond covered by `Harmonic.ZeroCountTwoSided` (linear zero count), as in F38 | the module needs f 1 ≠ 0; diamond starts at n₄ = 3 (found by the cross-family verifier); diamond keeps only relative density | `experiments/F41_diamond_dominance/RESULT.md` |

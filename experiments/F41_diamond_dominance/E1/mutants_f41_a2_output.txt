@@ -1,0 +1,5 @@
+tail_dropped_from_margin   rc=2 wrote=False ['control C6_margin_below_upper_bound_of_true_margin'] -> CAUGHT
+tail_without_4_power       rc=2 wrote=False ['control C6_margin_below_upper_bound_of_true_margin'] -> CAUGHT
+tail_div20                 rc=2 wrote=False ['control C2_Z4_bracket_contains_F22b_theta_value', 'control C5_tail_exceeds_lower_bound_of_true_tail', 'control C6_margin_below_upper_bound_of_true_margin'] -> CAUGHT
+wrong_lattice              rc=2 wrote=False ['control C4_first_shells', 'control C2_Z4_bracket_contains_F22b_theta_value', 'control C3_wrong_lattice_differs'] -> CAUGHT
+caught 4/4 ALL_CAUGHT
