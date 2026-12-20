@@ -1,0 +1,228 @@
+{
+  "total_elapsed_s": 107.598,
+  "expected_mass": 171634285407048750,
+  "computed_mass": 171634285407048750,
+  "weighted_mean_A4": "10626/1025",
+  "weighted_mean_A8": "735471/1025",
+  "disclosed_deficit_exact_match": true,
+  "subset_sum_collisions_among_9_masses": 0,
+  "classes": [
+    {
+      "pless_sloane_1975": "G24",
+      "conway_pless_1980": "g24 (Golay)",
+      "niemeier_root_system": "emptyset",
+      "A4": 0,
+      "A8": 759,
+      "A12": 2576,
+      "w4_components": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "aut_order": 244823040,
+      "lit_formula": "|M_24| = 24*23*22*21*20*48",
+      "orbit_mass": 2534272925184000,
+      "wl_shells_used": [
+        8
+      ],
+      "bsgs_base_len": 7,
+      "bsgs_num_generators": 8
+    },
+    {
+      "pless_sloane_1975": "F24",
+      "conway_pless_1980": "(d4^6)^+",
+      "niemeier_root_system": "D4^6",
+      "A4": 6,
+      "A8": 735,
+      "A12": 2612,
+      "w4_components": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "aut_order": 8847360,
+      "lit_formula": "4^6 * (3 * 6!)",
+      "orbit_mass": 70128083601576000,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 7,
+      "bsgs_num_generators": 12
+    },
+    {
+      "pless_sloane_1975": "E24",
+      "conway_pless_1980": "(d6^4)^+",
+      "niemeier_root_system": "D6^4",
+      "A4": 12,
+      "A8": 711,
+      "A12": 2648,
+      "w4_components": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "aut_order": 7962624,
+      "lit_formula": "(2^2 * 3!)^4 * 4! = 24^5",
+      "orbit_mass": 77920092890640000,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 8,
+      "bsgs_num_generators": 19
+    },
+    {
+      "pless_sloane_1975": "D24",
+      "conway_pless_1980": "(d8^3)^+",
+      "niemeier_root_system": "D8^3",
+      "A4": 18,
+      "A8": 687,
+      "A12": 2684,
+      "w4_components": [
+        8,
+        8,
+        8
+      ],
+      "aut_order": 42467328,
+      "lit_formula": "(2^3 * 4!)^3 * 3!",
+      "orbit_mass": 14610017416995000,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 9,
+      "bsgs_num_generators": 20
+    },
+    {
+      "pless_sloane_1975": "C24",
+      "conway_pless_1980": "(d10 e7^2)^+",
+      "niemeier_root_system": "D10 E7^2",
+      "A4": 24,
+      "A8": 663,
+      "A12": 2720,
+      "w4_components": [
+        7,
+        7,
+        10
+      ],
+      "aut_order": 108380160,
+      "lit_formula": "(2^5 * 5!) * 168^2",
+      "orbit_mass": 5724741518496000,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 10,
+      "bsgs_num_generators": 19
+    },
+    {
+      "pless_sloane_1975": "B24",
+      "conway_pless_1980": "(d12^2)^+",
+      "niemeier_root_system": "D12^2",
+      "A4": 30,
+      "A8": 639,
+      "A12": 2756,
+      "w4_components": [
+        12,
+        12
+      ],
+      "aut_order": 1061683200,
+      "lit_formula": "(2^5 * 6!)^2 * 2",
+      "orbit_mass": 584400696679800,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 10,
+      "bsgs_num_generators": 21
+    },
+    {
+      "pless_sloane_1975": "E8 + B16",
+      "conway_pless_1980": "e8 + d16^+",
+      "niemeier_root_system": "D16 E8",
+      "A4": 42,
+      "A8": 591,
+      "A12": 2828,
+      "w4_components": [
+        8,
+        16
+      ],
+      "aut_order": 6936330240,
+      "lit_formula": "(2^7 * 8!) * 1344",
+      "orbit_mass": 89449086226500,
+      "wl_shells_used": [
+        4,
+        8
+      ],
+      "bsgs_base_len": 11,
+      "bsgs_num_generators": 19
+    },
+    {
+      "pless_sloane_1975": "E8^3",
+      "conway_pless_1980": "e8^3",
+      "niemeier_root_system": "E8^3",
+      "A4": 42,
+      "A8": 591,
+      "A12": 2828,
+      "w4_components": [
+        8,
+        8,
+        8
+      ],
+      "aut_order": 14566293504,
+      "lit_formula": "1344^3 * 3!",
+      "orbit_mass": 42594802965000,
+      "wl_shells_used": [
+        4
+      ],
+      "bsgs_base_len": 12,
+      "bsgs_num_generators": 17
+    },
+    {
+      "pless_sloane_1975": "A24",
+      "conway_pless_1980": "d24^+",
+      "niemeier_root_system": "D24",
+      "A4": 66,
+      "A8": 495,
+      "A12": 2972,
+      "w4_components": [
+        24
+      ],
+      "aut_order": 980995276800,
+      "lit_formula": "2^11 * 12!",
+      "orbit_mass": 632468286450,
+      "wl_shells_used": [
+        4,
+        12
+      ],
+      "bsgs_base_len": 11,
+      "bsgs_num_generators": 22
+    }
+  ]
+}

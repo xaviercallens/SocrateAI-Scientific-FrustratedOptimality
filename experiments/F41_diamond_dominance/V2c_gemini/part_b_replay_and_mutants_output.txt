@@ -1,0 +1,8 @@
+=== PART B REPLAY, PREREG DIFF, AND MUTANT AUDIT ===
+1. HEAD replay: byte-identical to E1/run_output.txt and type-strict identical to E1/dom_diamond_results.json (rc=0).
+2. Running frozen tag prereg/F41 script in venv-arb: rc=1, error=ModuleNotFoundError: No module named 'numpy'
+   prereg_numpy_counts == head_pure_python_counts: True (both modes, all shells)
+3. Mutant M1 (drop + tail_d(s) in margin, line 45): rc=0, json={'diamond_sigma_dom': 2.194} -> SURVIVES (unsound 2.194 < 2.1955325...)
+4. Mutant M2 (missing /4 on leading term in margin, line 46): rc=1 -> CAUGHT
+5. Mutant M3 (forget 4^s factor in margin tail, line 45): rc=0, json={'diamond_sigma_dom': 2.195} -> SURVIVES (unsound 2.1945 < 2.1955325...)
+6. Mutant M4 (force C3 control FAIL to test Guard.require() placement, lines 53-56): rc=2, printed_verdict=True, wrote_json_before_exit=True

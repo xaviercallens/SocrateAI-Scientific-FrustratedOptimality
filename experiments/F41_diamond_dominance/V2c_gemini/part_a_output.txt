@@ -1,0 +1,22 @@
+=== PART A INDEPENDENT VERIFICATION (n = 24 Type II Binary Codes) ===
+G24      | g24 (Golay)    | A4= 0 A8=759 | comp=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) | |Aut|=   244823040 (lit: OK) | mass= 2534272925184000 | shells=[8] | 0.521s
+F24      | (d4^6)^+       | A4= 6 A8=735 | comp=(4, 4, 4, 4, 4, 4)   | |Aut|=     8847360 (lit: OK) | mass=70128083601576000 | shells=[4, 8] | 1.119s
+E24      | (d6^4)^+       | A4=12 A8=711 | comp=(6, 6, 6, 6)         | |Aut|=     7962624 (lit: OK) | mass=77920092890640000 | shells=[4, 8] | 1.731s
+D24      | (d8^3)^+       | A4=18 A8=687 | comp=(8, 8, 8)            | |Aut|=    42467328 (lit: OK) | mass=14610017416995000 | shells=[4, 8] | 1.800s
+C24      | (d10 e7^2)^+   | A4=24 A8=663 | comp=(7, 7, 10)           | |Aut|=   108380160 (lit: OK) | mass= 5724741518496000 | shells=[4, 8] | 1.686s
+B24      | (d12^2)^+      | A4=30 A8=639 | comp=(12, 12)             | |Aut|=  1061683200 (lit: OK) | mass=  584400696679800 | shells=[4, 8] | 1.450s
+E8 + B16 | e8 + d16^+     | A4=42 A8=591 | comp=(8, 16)              | |Aut|=  6936330240 (lit: OK) | mass=   89449086226500 | shells=[4, 8] | 1.629s
+E8^3     | e8^3           | A4=42 A8=591 | comp=(8, 8, 8)            | |Aut|= 14566293504 (lit: OK) | mass=   42594802965000 | shells=[4] | 0.317s
+A24      | d24^+          | A4=66 A8=495 | comp=(24,)                | |Aut|=980995276800 (lit: OK) | mass=     632468286450 | shells=[4, 12] | 9.882s
+
+Mass sum      = 171634285407048750
+Product 0..10 = 171634285407048750
+Weighted mean A4 = 10626/1025 (expected 10626/1025)
+Weighted mean A8 = 735471/1025 (expected 735471/1025)
+All 9 class lines in t691b_n24_output.txt match Pless-Sloane and WL+Schreier-Sims byte-for-byte.
+Disclosed deficit check: mass(E8+B16) + mass(A24) = 89449086226500 + 632468286450 = 90081554512950
+Non-empty distinct subset-sum collisions among the 9 orbit masses: 0
+Sampling replay (seed=1, draws=1500) reproduced lines 1-9 of t691b_n24_output.txt verbatim in 84.91s.
+Explicit S_24 coordinate-permutation isomorphisms verified for all 9 sampled representatives -> Pless-Sloane codes.
+
+ALL PART A CHECKS PASSED in 107.60s.

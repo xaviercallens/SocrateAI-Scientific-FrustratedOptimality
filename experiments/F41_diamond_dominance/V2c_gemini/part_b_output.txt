@@ -1,0 +1,40 @@
+=== PART B INDEPENDENT VERIFICATION (F41: Diamond Zeta Dominance Half-Plane) ===
+1. Shell counts for n4 <= 20000: 4794 non-zero shells; D_3 direct == theta polynomial EXACT.
+   First 10 shells (n4 = 4|v|^2, multiplicity a(n4)): [(3, 4), (8, 12), (11, 12), (16, 6), (19, 12), (24, 24), (27, 16), (32, 12), (35, 24), (40, 24)]
+   Cross-check against F32 coef_zns.json: all 4794 shells identical in |multiplicity|.
+
+2. Arb (prec=200) margin checks (N=20000 + unit-cube tail):
+   exact s = 4413/2000 = 2.2065 : margin = [0.00723153486399058 +/- 2.37e-19] (lower > 0: True)
+   float s = 4413*0.0005        : margin = [0.00723153486399268 +/- 1.72e-18] (s_flt - s_rat = [1.27898e-16 +/- 3.08e-22])
+   exact s = 4412/2000 = 2.2060 : margin = [-0.000990302462666200 +/- 1.49e-19] (upper < 0: True)
+
+2. Arb (prec=256) margin checks (N=20000 + unit-cube tail):
+   exact s = 4413/2000 = 2.2065 : margin = [0.00723153486399058 +/- 2.37e-19] (lower > 0: True)
+   float s = 4413*0.0005        : margin = [0.00723153486399268 +/- 1.72e-18] (s_flt - s_rat = [1.27898e-16 +/- 3.08e-22])
+   exact s = 4412/2000 = 2.2060 : margin = [-0.000990302462666200 +/- 1.49e-19] (upper < 0: True)
+   Exact continuous root for (N=20000 + F41 tail): [[2.206060182770903306786226 +/- 3.43e-26], [2.206060182770903306786226 +/- 3.43e-26]]
+
+3. Independent Mellin-Jacobi-Theta Arb (prec=400) checks:
+   True Z_diamond(4) (Mellin-Theta, 400-bit) = [13.690986647613650757489500071397650 +/- 9.21e-36]
+   Truncated sum (n4 <= 20000) lo            = [13.690986646192021037 +/- 3.71e-19]
+   Truncated sum + F41 tail    hi            = [13.690986658511281155 +/- 1.92e-19]
+   Verified: [z4_trunc, z4_trunc + tail_d(4)] strictly brackets true Z_diamond(4).
+   F22b direct cube sum (|x_i|<=40) at s=4   = [13.690986636812951114 +/- 4.19e-19]
+   Note: z4_f22b_cube < z4_trunc (True): 13.69098664761 in F22b was the THETA value, while F22b's direct sum was 13.69098663682!
+
+   TRUE infinite-crystal dominance threshold sigma_dom^true:
+     lower = [2.1955325430745663276997807639536581 +/- 2.95e-35]
+     upper = [2.1955325430745663276997807639536581 +/- 2.18e-35]
+   Certified margin above true threshold: 2.2065 - sigma_dom^true = [0.01096745693 +/- 4.57e-12] > 0.
+
+4. Control C1 (exact Arb vs tail3 at s = 22/10):
+   exact sum N < n <= 2N = [0.00336640501077772425 +/- 7.39e-22]
+   tail3(22/10)          = [0.00907472248796160721 +/- 1.46e-21]
+   Control C3 wrong lattice Z_trunc(4) = [32.7275390656874 +/- 1.28e-14] (RESULT.md quotes 32.73; run_output.txt has 32.72753907)
+
+5. Mutant test (dropping tail_d in margin):
+   No-tail N=20000 grid result = 2.1940 (1097/500)
+   True infinite-crystal root  = [2.19553254307 +/- 4.57e-12]
+   Is no-tail mutant UNSOUND (< sigma_dom^true) while passing all F41 controls? True
+
+ALL PART B INDEPENDENT COMPUTATIONS COMPLETED in 45.61s.
