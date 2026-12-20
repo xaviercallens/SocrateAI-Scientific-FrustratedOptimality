@@ -6,3 +6,4 @@ E1/dry/*/certs/
 E1/run_output.txt
 E1/start.txt
 E1/lean_certify_output.txt
+V2b_gemini/tmp_*.json

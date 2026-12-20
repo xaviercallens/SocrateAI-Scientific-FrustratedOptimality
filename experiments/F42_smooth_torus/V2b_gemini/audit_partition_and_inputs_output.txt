@@ -1,0 +1,65 @@
+=== 1. STANDALONE torus_partition_check.py --selftest & DRY/PRIOR CERTS ===
+--selftest rc=0: selftest: 4 valid trees accepted, 7 invalid trees rejected
+dry cert rc=0: /mnt/data/xdev-cache/v2-f42-a2/cert_cscl_2.400.json: leaves=30398 dim=6 exact_partition=True
+prior exploit exploit_depth12_4096leaves.json: rc=1 | /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-f42-a2/experiments/F42_smooth_torus/V2_gemini/exploit_depth12_4096leaves.json: leaves=4096 dim=6 exact_partition=False
+prior exploit exploit_depth13_false_strip_2.010.json: rc=1 | /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-f42-a2/experiments/F42_smooth_torus/V2_gemini/exploit_depth13_false_strip_2.010.json: leaves=8192 dim=6 exact_partition=False
+prior exploit exploit_depth8_256leaves.json: rc=1 | /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-f42-a2/experiments/F42_smooth_torus/V2_gemini/exploit_depth8_256leaves.json: leaves=256 dim=6 exact_partition=False
+prior exploit exploit_depth9_512leaves.json: rc=1 | /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-f42-a2/experiments/F42_smooth_torus/V2_gemini/exploit_depth9_512leaves.json: leaves=512 dim=6 exact_partition=False
+prior exploit exploit_single_box_cert.json: rc=1 | /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-f42-a2/experiments/F42_smooth_torus/V2_gemini/exploit_single_box_cert.json: leaves=1024 dim=6 exact_partition=False
+
+=== 2. TEN ADVERSARIAL PARTITION CONSTRUCTIONS ===
+Adv-2_cross_axis_root       : is_partition=False | voxel_exact=False covered=0.7500 max_mult=2
+Adv-3_depth2_cross_axis     : is_partition=False | voxel_exact=False covered=0.7500 max_mult=2
+Adv-4_commuted_dup_box      : is_partition=False | voxel_exact=False covered=0.8750 max_mult=2
+Adv-5a_dup_missing_sib      : is_partition=False | voxel_exact=False covered=0.7500 max_mult=2
+Adv-5b_dup_extra_kraft      : is_partition=False | voxel_exact=False covered=1.0000 max_mult=2
+Adv-6_ancestor_descendant   : is_partition=False | voxel_exact=False covered=0.7500 max_mult=2
+Adv-1_512leaf_single_box          : is_partition=False checker_rc=2 | control C1_complete_tree: FAIL {'kraft': '1', 'leaves': 512, 'exact_partition': False} | NO VERDICT: control failure in C1_complete_tree | verdict_lines=0
+Adv-1b_4096leaf_false_strip_2.01  : is_partition=False checker_rc=2 | control C1_complete_tree: FAIL {'kraft': '1', 'leaves': 8192, 'exact_partition': False} | NO VERDICT: control failure in C1_complete_tree | verdict_lines=0
+Adv-7_30398leaf_sibling_swap      : is_partition=False checker_rc=2 | control C1_complete_tree: FAIL {'kraft': '1', 'leaves': 30398, 'exact_partition': False} | NO VERDICT: control failure in C1_complete_tree | verdict_lines=0
+Adv-8_30398leaf_commuted_cousin   : is_partition=False checker_rc=2 | control C1_complete_tree: FAIL {'kraft': '1', 'leaves': 30398, 'exact_partition': False} | NO VERDICT: control failure in C1_complete_tree | verdict_lines=0
+Adv-9a_booleans             : is_partition=False
+Adv-9b_floats               : is_partition=False
+Adv-9c_negative_int         : is_partition=False
+Adv-9d_out_of_range         : is_partition=False
+Adv-9e_strings              : is_partition=False
+Adv-9f_empty_leaves         : is_partition=False
+Adv-9g_generator_input      : is_partition=False
+
+=== 3. ADV-10 BOUNDARY & CONTAINER TYPE PROBES ===
+standalone is_partition(root_leaf_d_zero      ): returned True
+standalone is_partition(root_leaf_d_neg5      ): returned True
+standalone is_partition(root_leaf_d_None      ): returned True
+standalone is_partition(split_d_bool_True     ): returned True
+standalone is_partition(split_d_float_1.5     ): returned True
+standalone is_partition(leaves_with_empty_str ): returned True
+checker container leaves_empty_list       : rc=2 | NO VERDICT: control failure in C1_complete_tree
+checker container leaves_list_of_ints     : rc=1 | control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+checker container leaves_empty_str_elem   : rc=2 | NO VERDICT: control failure in STRIP_CERTIFIED
+checker container leaves_dict_0_1         : rc=2 | NO VERDICT: control failure in C1_complete_tree
+
+=== 4. RANDOMIZED FUZZING OF is_partition vs EXACT VOXEL ORACLE (d=3) ===
+fuzz summary: valid_guillotine=1000 (false_neg=0), perturbed=931 (commuted_true_covers_conservatively_rejected=120), FALSE_POSITIVES=0
+
+=== 5. INPUT VALIDATION, C0 TYPE STRICTNESS, AND G.require ORDERING ===
+CLI reversed_strip                : rc=2 | need 3/2 < s1 < s2
+CLI equal_strip                   : rc=2 | need 3/2 < s1 < s2
+CLI s1_eq_1.5                     : rc=2 | need 3/2 < s1 < s2
+CLI s1_lt_1.5                     : rc=2 | need 3/2 < s1 < s2
+CLI unknown_mode_dash_dropleaf    : rc=2 | usage: check_cert42.py <cscl|zns> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]
+CLI unknown_mode_foo              : rc=2 | usage: check_cert42.py <cscl|zns> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]
+CLI too_few_args                  : rc=2 | usage: check_cert42.py <cscl|zns> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]
+CLI too_many_args                 : rc=2 | usage: check_cert42.py <cscl|zns> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]
+CLI unknown_material              : rc=2 | material
+CLI material_mismatch_zns_on_cscl : rc=2 | control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31] | control C0_cert_header: FAIL {'M': 13, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header M_float_13.0            : rc=2 | control C0_cert_header: FAIL {'M': 13.0, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header M_bool_True             : rc=2 | control C0_cert_header: FAIL {'M': True, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header N_float_20000.0         : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': 20000.0, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header N_bool_True             : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': True, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header dim_float_6.0           : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header smooth_int_1            : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header o2_int_1                : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': 20000, 'material': 'cscl'} | NO VERDICT: control failure in C0_cert_header
+Header material_missing        : rc=2 | control C0_cert_header: FAIL {'M': 13, 'N': 20000, 'material': None} | NO VERDICT: control failure in C0_cert_header
+Header N_zero_root_leaf        : rc=2 | control C2_tail_formula_exceeds_exact: FAIL nan | NO VERDICT: control failure in C2_tail_formula_exceeds_exact
+Header N_neg1_root_leaf        : rc=1 | control C0_cert_header: pass {'M': 13, 'N': -1, 'material': 'cscl'} | control C1_complete_tree: pass {'kraft': '1', 'leaves': 1, 'exact_partition': True}
+Header M_1_dim_0_root_leaf     : rc=2 | control STRIP_CERTIFIED: FAIL  | NO VERDICT: control failure in STRIP_CERTIFIED

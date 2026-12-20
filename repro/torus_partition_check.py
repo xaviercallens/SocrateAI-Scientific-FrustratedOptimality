@@ -13,6 +13,8 @@ sys.setrecursionlimit(100000)
 
 
 def is_partition(paths, d):
+    if type(d) is not int or d < 1 or not isinstance(paths, list) or not all(isinstance(p, (list, tuple)) for p in paths):
+        return False
     if any(type(e) is not int for p in paths for e in p):
         return False
     paths = sorted(tuple(p) for p in paths)
@@ -35,6 +37,7 @@ def is_partition(paths, d):
 
 def selftest():
     good = [[[]], [[0], [1]], [[0, 2], [0, 3], [1]], [[2, 0], [2, 1], [3, 4], [3, 5]]]
+    assert not is_partition([[]], 0) and not is_partition([[]], True) and not is_partition([[]], 1.5)
     bad = [[[0], [2]],                 # two axes at the root: Kraft 1, prefix-free, not a cover
            [[0], [0], [1]],            # repeated leaf
            [[0]],                      # half missing

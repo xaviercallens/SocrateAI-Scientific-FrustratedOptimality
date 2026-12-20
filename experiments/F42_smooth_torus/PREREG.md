@@ -43,3 +43,11 @@ The cross-family report is complete: `V2_gemini/REPORT.md` (Gemini Carbon, verdi
 3. Input checks: 3/2 < s1 < s2, unknown mode or material rejected (exit 2), C0 checks the material and integer types, `G.require()` before the leaf loop.
 4. Printing: the worst lower bound is printed as a ball, not a rounded float.
 Not changed: the mathematics, strips, M, N, pads, caps, success rule. The end-to-end dry run with all changes (`run.sh dry`, σ = 2.40 only): mutant gate 6/6, strip certified, C1–C6 as expected, 9 min 25 s. A second cross-family pass on this addendum is owed.
+
+## Addendum 3 (2026-12-20, before any claimed strip was searched or checked; tag `prereg/F42-a3`)
+Second cross-family pass on addendum 2: `V2b_gemini/REPORT.md` (Gemini Carbon), verdict **accept_with_notes**: the partition check resisted ten adversarial constructions and 1,931 fuzzed trees; input checks and the six mutants work; the checker code is judged mathematically sound. Its notes, all control gaps, are closed here:
+1. A mutant zeroing the non-smooth remainder survived (C6 only checked the bookkeeping). C6 now also requires NS > 0 and |Σ_{non-smooth} a(n) n^(−s1−it)| ≤ NS at five random heights t (points of the full torus).
+2. A mutant halving the tail formula survived (C2 compared it with the single octave N < n ≤ 2N). C2 now requires the formula to exceed a rigorous **lower** bound of the true tail (exact sum on N < n ≤ 2N plus ∫_{|x|>√(2N)+h}(|x|+h)^(−2σ)dx), at σ = 2.2 and at s1: 0.0090747 against 0.0086657 at 2.2.
+3. A mutant bypassing the partition check would have survived the gate. The gate (`E1/mutants.py`) now also requires the unmodified checker to reject a crafted non-covering certificate (deepest leaf moved to another axis) through C1, and `run.sh` runs the partition self-test first.
+4. C0 also requires M ≥ 2 and N ≥ M; leaves must be a list of lists; the standalone partition check rejects d that is not a positive int.
+Gate result: baseline OK, **9/9** unsound mutants caught (remainder dropped, linear sign flipped, first-order variation dropped, E not added, E zero, non-smooth part dropped from the slack, non-smooth part zeroed, tail halved, partition bypassed), 12 min 28 s. Not changed: mathematics, strips, M, N, pads, caps, success rule. The large crafted certificates of the verifier (`V2b_gemini/tmp_*.json`, 1.8 MB each) are not committed.

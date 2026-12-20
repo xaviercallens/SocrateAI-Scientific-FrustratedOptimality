@@ -93,11 +93,13 @@ def main():
     if not Fraction(3, 2) < s1 < s2: print("need 3/2 < s1 < s2"); sys.exit(2)
     G = Guard(); G.pi_check(arb.pi()); ctx.prec = 96   # pi check at 200 bits, working precision 96 bits
     cert = json.load(open(path)); M, N = cert["M"], cert["N"]
-    ints = type(M) is int and type(N) is int and type(cert["dim"]) is int
+    ints = type(M) is int and type(N) is int and type(cert["dim"]) is int and M >= 2 and N >= M
     pr = primes(M) if ints else []; d = len(pr)
     G.control("C0_cert_header", ints and cert.get("material") == mat and d == cert["dim"] and pr == cert["primes"]
               and cert.get("smooth") is True and cert.get("o2") is True, {"M": M, "N": N, "material": cert.get("material")})
     G.require()
+    if not (isinstance(cert["leaves"], list) and all(isinstance(l, list) for l in cert["leaves"])):
+        print("NO VERDICT: leaves must be a list of lists"); sys.exit(2)
     leaves = [tuple(l) for l in cert["leaves"]]
     if mode == "drop_leaf": leaves = leaves[1:]
     kraft = sum(Fraction(1, 2 ** len(l)) for l in leaves); srt = sorted(leaves)
@@ -117,8 +119,17 @@ def main():
             for z in range(-r, r + 1):
                 n = xy + z * z
                 if N < n <= 2 * N: cnt[n] = cnt.get(n, 0) + 1
-    ex = sum((c * arb(n) ** arb("-2.2") for n, c in cnt.items()), arb(0))
-    G.control("C2_tail_formula_exceeds_exact", tail(arb("2.2"), N) > ex, tail(arb("2.2"), N).str(8))
+    # C2 (addendum 3): the tail formula must exceed a rigorous LOWER bound of the true tail, the exact sum over
+    # N < n <= 2N plus int_{|x| > R2+h} (|x|+h)^(-2 sigma) dx beyond 2N (|v| <= |x| + h on the unit cube of v,
+    # h = sqrt(3)/2, R2 = sqrt(2N)), at sigma = 2.2 and at s1. A halved or otherwise too small tail fails here.
+    def lower_tail(sig):
+        h = arb(3).sqrt() / 2; u0 = arb(2 * N).sqrt() + 2 * h
+        beyond = 4 * arb.pi() * (u0 ** (3 - 2 * sig) / (2 * sig - 3) - 2 * h * u0 ** (2 - 2 * sig) / (2 * sig - 2)
+                                 + h * h * u0 ** (1 - 2 * sig) / (2 * sig - 1))
+        return sum((c * arb(n) ** (-sig) for n, c in cnt.items()), arb(0)) + beyond
+    c2 = all(tail(sig, N).lower() > lower_tail(sig).upper() for sig in (arb("2.2"), q(s1)))
+    G.control("C2_tail_formula_exceeds_lower_bound_of_true_tail", c2,
+              {"tail_2.2": tail(arb("2.2"), N).str(8), "lower_2.2": lower_tail(arb("2.2")).str(8)})
     def factor(n):
         v = [0] * d; m = n
         for j, p in enumerate(pr):
@@ -168,6 +179,17 @@ def main():
             for re, im in vals[1:]:
                 if absZ_upper(re - vals[0][0], im - vals[0][1]).lower() > E_term.upper(): bad6 += 1
         decomp = (slack - (NS + tail(S1, N) + E_term)).contains(0)
+        # addendum 3: NS must dominate the non-smooth sum at points of the full torus (heights t), and be > 0
+        nsm = [n for n in range(1, N + 1) if a[n] != 0 and n not in set(ns)]
+        bad_ns = 0
+        for t in range(5):
+            tt = arb(rnd.randint(1, 10 ** 6)) / 1000
+            re = arb(0); im = arb(0)
+            for n_ in nsm:
+                amp = a[n_] * arb(n_) ** (-S1); ph = tt * arb(n_).log()
+                re += amp * ph.cos(); im -= amp * ph.sin()
+            if absZ_upper(re, im).lower() > NS.upper() or not absZ_upper(re, im).upper() > 0: bad_ns += 1
+        decomp = decomp and NS.lower() > 0 and bad_ns == 0
         G.control("C6_strip_term_bounds_sigma_variation", bad6 == 0 and E_term.lower() > 0 and decomp, {"points": 40, "violations": bad6, "E": E_term.str(6), "slack_decomposition": decomp})
         G.require(); return
     worst = None; ok = True; n1 = n2 = 0

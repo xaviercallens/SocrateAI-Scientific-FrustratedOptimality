@@ -1,0 +1,30 @@
+=== 1. absZ_upper ZERO-CROSSING BALL TEST ===
+zero-crossing ball re=[+/- 1.01e-20], im=[+/- 1.01e-20]:
+  old (re*re + im*im).sqrt() = nan (is_nan=True)
+  new absZ_upper(re, im)     = [1.414213565688455199231396612e-20 +/- 3.94e-48] (is_nan=False)
+
+=== 2. SLACK & C2 TAIL QUANTITATIVE BREAKDOWN ===
+NS (6,141 non-smooth shells at s1=2.3975) = [0.05627833227 +/- 1.36e-13] (91.53% of slack)
+E_term (strip MVT on 528 smooth shells)   = [0.004203802239 +/- 5.00e-13] (6.84% of slack)
+T(s1=2.3975, N=20000)                     = [0.001005891123 +/- 2.08e-13] (1.64% of slack)
+Total slack                               = [0.06148802563 +/- 2.58e-12]
+C2 exact octave sum (20000 < n <= 40000, s=2.2) = [0.003366405011 +/- 2.23e-13]
+C2 tail(2.2, 20000)                             = [0.009074722488 +/- 3.86e-14] (ratio ex/tail = 0.370965)
+C2 halved tail 0.5 * tail(2.2, 20000)           = [0.004537361244 +/- 1.93e-14] > ex_c2 ? True
+
+=== 3. C5 BOX-BY-BOX & POINT-BY-POINT MARGIN ANALYSIS (exact seed=42) ===
+  base_lb1        : violations=   0/1890 | max(bound.lower - |Z_S|.upper) = -1.935234e-02
+  base_lb2        : violations=   0/1890 | max(bound.lower - |Z_S|.upper) = -5.839507e-04
+  drop_quad_lb2   : violations=  61/1890 | max(bound.lower - |Z_S|.upper) = +1.442368e-01
+  quad_div4_lb2   : violations=   1/1890 | max(bound.lower - |Z_S|.upper) = +1.576264e-03
+  var_div2_lb1    : violations=  10/1890 | max(bound.lower - |Z_S|.upper) = +8.267560e-02
+  phi_conj_lb2    : violations=   6/1890 | max(bound.lower - |Z_S|.upper) = +3.920104e-03
+  drop_quad violations by box cohort : {'cert_leaf': 3, 'rand_pi/8': 42, 'rand_pi/32': 9, 'rand_pi/128': 7}
+  drop_quad violations by point type : {'adv_corner': 15, 'rand_corner': 41, 'interior': 5}
+
+=== 4. C6 STRIP VARIATION MARGIN ANALYSIS (exact seed=42 continuation) ===
+  E_term                   = 0.00420380
+  E_term / 2 (HW/2)        = 0.00210190
+  E_term / 4 (HW/4)        = 0.00105095
+  max_{40 rand pts} |dZ_S| = 0.00291230 (ratio to E_term = 0.6928)
+  origin theta=0   |dZ_S|  = 0.00036648 (ratio to E_term = 0.0872)

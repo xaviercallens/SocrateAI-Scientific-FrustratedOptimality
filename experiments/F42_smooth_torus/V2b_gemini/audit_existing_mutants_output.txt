@@ -1,0 +1,33 @@
+=== AUDIT OF THE 6 EXISTING MUTANTS IN E1/mutants.py (--sound) ===
+
+Mutant: drop_quadratic_remainder     | rc=2 | wall=48.77s | caught=True
+   control C5_bounds_below_point_values: FAIL {'boxes': 70, 'violations': 61}
+   control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': True}
+   NO VERDICT: control failure in C5_bounds_below_point_values
+
+Mutant: plus_linear_term             | rc=2 | wall=45.14s | caught=True
+   control C5_bounds_below_point_values: FAIL {'boxes': 70, 'violations': 648}
+   control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': True}
+   NO VERDICT: control failure in C5_bounds_below_point_values
+
+Mutant: drop_first_order_variation   | rc=2 | wall=44.49s | caught=True
+   control C5_bounds_below_point_values: FAIL {'boxes': 70, 'violations': 1005}
+   control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': True}
+   NO VERDICT: control failure in C5_bounds_below_point_values
+
+Mutant: E_not_added_to_slack         | rc=2 | wall=43.76s | caught=True
+   control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+   control C6_strip_term_bounds_sigma_variation: FAIL {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': False}
+   NO VERDICT: control failure in C6_strip_term_bounds_sigma_variation
+
+Mutant: E_zero                       | rc=2 | wall=44.19s | caught=True
+   control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+   control C6_strip_term_bounds_sigma_variation: FAIL {'points': 40, 'violations': 80, 'E': '0', 'slack_decomposition': True}
+   NO VERDICT: control failure in C6_strip_term_bounds_sigma_variation
+
+Mutant: nonsmooth_dropped            | rc=2 | wall=44.61s | caught=True
+   control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+   control C6_strip_term_bounds_sigma_variation: FAIL {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': False}
+   NO VERDICT: control failure in C6_strip_term_bounds_sigma_variation
+
+Existing mutants summary: 6/6 caught (all rc=2 with explicit control FAIL).

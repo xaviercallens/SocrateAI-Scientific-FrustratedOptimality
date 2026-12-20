@@ -1,0 +1,35 @@
+=== 1. BASELINE check_cert42.py ON cert_cscl_2.400.json [2.3975, 2.4025] ===
+
+--- Baseline mode=(default '') | rc=0 | wall=230.55s ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=25560 second_order=4838 certified=True worst_lower_bound=[1.4259212e-7 +/- 4.61e-15]
+control STRIP_CERTIFIED: pass
+
+--- Baseline mode=--sound | rc=0 | wall=44.60s ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00420380 +/- 2.24e-9]', 'slack_decomposition': True}
+
+--- Baseline mode=--plant | rc=0 | wall=25.29s ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.3975,2.4025] M=13 N=20000 terms=527 slack=[0.0599105 +/- 6.72e-10] leaves=30398 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.14627624 +/- 2.96e-9]
+control C3_planted_zero_not_certified: pass
+
+--- Baseline mode=drop_leaf | rc=2 | wall=0.99s ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 30397, 'exact_partition': False}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+
+=== 2. AUDIT OF THE 6 EXISTING MUTANTS IN E1/mutants.py (--sound) ===
+
+Mutant: drop_quadratic_remainder | rc=1 | wall=0.14s
