@@ -1,6 +1,8 @@
 /-
 ArgBound.Q5 — the real q = 5 function  F(s) = 1/2 (1 + 3·5^{-s}) ζ(s) + 1/2 L(s, (·/5))  has no zero in
-Re s > 1 as soon as the numerical hypothesis `hA` (a sum over the inert primes of arcsin p^{-σ}) holds.
+Re s > 1 as soon as the numerical hypothesis `hA` (a sum over the inert primes of arcsin p^{-σ}) holds
+(`q5_ne_zero`), and also under F18's weaker, Arb-certified hypothesis with arctan (`q5_ne_zero_arctan`, added
+2026-12-20 after R9: the inert pair (1 − w)/(1 + w) has |arg| ≤ 2 arctan |w|).
 Hand proof: b.1 of experiments/F18_beyond_lattices/PREREG.md.  hA stays a hypothesis; nothing numerical is proved here.
 
 Proof scheme.  With w_p = p^{-s}, a_p = w_p (p inert or p = 5) else 0, b_p = -w_p (p inert), -3 w_5 (p = 5), else 0:
@@ -355,6 +357,168 @@ theorem q5_ne_zero (s : ℂ) (hs : 1 < s.re)
   rw [← hzero]
   field_simp
 
+/-! ### The arctan bound of F18 (added 2026-12-20, R9): the inert factor pair `(1 − w)/(1 + w)` -/
+
+lemma arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : Complex.arg z = Real.arctan (z.im / z.re) := by
+  have hb := Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
+  rw [← Complex.tan_arg, Real.arctan_tan] <;> [linarith [abs_lt.mp hb]; linarith [abs_lt.mp hb]]
+
+/-- `|Im (Log(1 − w) − Log(1 + w))| ≤ 2 arctan ‖w‖` for `‖w‖ < 1` (the pairing used by F18). -/
+theorem abs_im_log_ratio_le_two_arctan (w : ℂ) (hw : ‖w‖ < 1) :
+    |(Complex.log (1 - w) - Complex.log (1 - -w)).im| ≤ 2 * Real.arctan ‖w‖ := by
+  set x := w.re; set y := w.im
+  have hn : x ^ 2 + y ^ 2 < 1 := by
+    have h2 : ‖w‖ ^ 2 = x ^ 2 + y ^ 2 := by rw [Complex.sq_norm, Complex.normSq_apply]; ring
+    nlinarith [norm_nonneg w]
+  have hx1 : x < 1 := by nlinarith [sq_nonneg y]
+  have hx2 : -1 < x := by nlinarith [sq_nonneg y]
+  have hre1 : 0 < (1 - w).re := by simp only [Complex.sub_re, Complex.one_re]; linarith
+  have hre2 : 0 < (1 - -w).re := by simp only [Complex.sub_re, Complex.one_re, Complex.neg_re]; linarith
+  rw [Complex.sub_im, Complex.log_im, Complex.log_im, arg_eq_arctan_of_re_pos hre1,
+    arg_eq_arctan_of_re_pos hre2]
+  have e1 : (1 - w).im / (1 - w).re = -y / (1 - x) := by
+    simp only [Complex.sub_im, Complex.sub_re, Complex.one_im, Complex.one_re]; congr 1; ring
+  have e2 : (1 - -w).im / (1 - -w).re = y / (1 + x) := by
+    simp only [Complex.sub_im, Complex.sub_re, Complex.one_im, Complex.one_re, Complex.neg_im, Complex.neg_re]
+    congr 1 <;> ring
+  rw [e1, e2, sub_eq_add_neg, ← Real.arctan_neg]
+  have hp1 : 0 < 1 - x := by linarith
+  have hp2 : 0 < 1 + x := by linarith
+  have hxy : -y / (1 - x) * -(y / (1 + x)) < 1 := by
+    rw [show -y / (1 - x) * -(y / (1 + x)) = y ^ 2 / ((1 - x) * (1 + x)) by field_simp]
+    rw [div_lt_one (by positivity)]; nlinarith
+  rw [Real.arctan_add hxy]
+  have hq : 0 < 1 - x ^ 2 - y ^ 2 := by linarith
+  have e3 : (-y / (1 - x) + -(y / (1 + x))) / (1 - -y / (1 - x) * -(y / (1 + x)))
+      = -(2 * y) / (1 - x ^ 2 - y ^ 2) := by
+    have hd1 : 1 - x ≠ 0 := hp1.ne'
+    have hd2 : 1 + x ≠ 0 := hp2.ne'
+    have hd3 : 1 - x ^ 2 - y ^ 2 ≠ 0 := hq.ne'
+    have hd4 : (1 - x) * (1 + x) - y * y ≠ 0 := by nlinarith
+    rw [div_eq_div_iff (by
+      rw [show 1 - -y / (1 - x) * -(y / (1 + x)) = ((1 - x) * (1 + x) - y * y) / ((1 - x) * (1 + x)) by
+        field_simp]
+      exact div_ne_zero hd4 (mul_ne_zero hd1 hd2)) hd3]
+    field_simp; ring
+  rw [e3]
+  -- |arctan u| = arctan |u| ≤ arctan (2r/(1−r²)) = 2 arctan r
+  set r := ‖w‖ with hr
+  have hr0 : 0 ≤ r := norm_nonneg w
+  have hy : |y| ≤ r := Complex.abs_im_le_norm w
+  have hr2 : r ^ 2 = x ^ 2 + y ^ 2 := by rw [hr, Complex.sq_norm, Complex.normSq_apply]; ring
+  have hq' : 0 < 1 - r ^ 2 := by rw [hr2]; linarith
+  have hmono : |-(2 * y) / (1 - x ^ 2 - y ^ 2)| ≤ 2 * r / (1 - r ^ 2) := by
+    rw [abs_div, abs_of_pos hq, abs_neg, abs_mul, abs_two, show 1 - x ^ 2 - y ^ 2 = 1 - r ^ 2 by rw [hr2]; ring]
+    exact div_le_div_of_nonneg_right (by linarith) hq'.le
+  have hat : |Real.arctan (-(2 * y) / (1 - x ^ 2 - y ^ 2))| = Real.arctan |-(2 * y) / (1 - x ^ 2 - y ^ 2)| := by
+    rcases le_or_gt 0 (-(2 * y) / (1 - x ^ 2 - y ^ 2)) with h | h
+    · rw [abs_of_nonneg h, abs_of_nonneg (Real.arctan_nonneg.mpr h)]
+    · rw [abs_of_neg h, abs_of_neg (Real.arctan_lt_zero.mpr h), Real.arctan_neg]
+  rw [hat, Real.two_mul_arctan (by linarith) (by rw [hr] at hq' ⊢; nlinarith [hw])]
+  exact Real.arctan_strictMono.monotone hmono
+
+lemma arctan_le_self' {x : ℝ} (hx : 0 ≤ x) : Real.arctan x ≤ x := by
+  have h0 := Real.arctan_nonneg.mpr hx
+  have h1 := Real.arctan_lt_pi_div_two x
+  calc Real.arctan x ≤ Real.tan (Real.arctan x) := Real.le_tan h0 h1
+    _ = x := Real.tan_arctan x
+
+/-- The arctan pieces: `2 arctan rv` on inert primes, the two arcsin at p = 5. -/
+noncomputable def g5 (s : ℂ) (p : Nat.Primes) : ℝ :=
+  if Pin p then 2 * Real.arctan (rv s p) else f2 s p
+
+lemma g5_bound {s : ℂ} (hs : 1 < s.re) (p : Nat.Primes) :
+    |(Complex.log (1 - av s p) - Complex.log (1 - bv s p)).im| ≤ g5 s p := by
+  unfold g5
+  by_cases hP : Pin p
+  · rw [if_pos hP]
+    have ha : av s p = wv s p := by simp [av, hP]
+    have hb : bv s p = -wv s p := by simp [bv, hP]
+    rw [ha, hb, ← norm_wv]
+    exact abs_im_log_ratio_le_two_arctan _ (norm_wv_lt hs p)
+  · rw [if_neg hP, Complex.sub_im]
+    refine (abs_sub _ _).trans ?_
+    refine (add_le_add (abs_im_log_one_sub_le_arcsin_norm _ (norm_av_lt hs p))
+      (abs_im_log_one_sub_le_arcsin_norm _ (norm_bv_lt hs p))).trans (le_of_eq ?_)
+    rw [arcsin_split p]; simp [f1, hP]
+
+lemma summable_g5 {s : ℂ} (hs : 1 < s.re) : Summable (g5 s) := by
+  have h : g5 s = fun p : Nat.Primes => 2 * (if Pin (p : ℕ) then Real.arctan (rv s p) else 0) + f2 s p := by
+    funext p; unfold g5 f2
+    by_cases hP : Pin p
+    · simp [hP, pin_ne_five hP]
+    · simp [hP]
+  rw [h]
+  refine (Summable.mul_left 2 ?_).add (summable_f2 s)
+  refine Summable.of_nonneg_of_le (fun p => ?_) (fun p => ?_) (summable_rv hs)
+  · split_ifs
+    · exact Real.arctan_nonneg.mpr (rv_nonneg s p)
+    · exact le_rfl
+  · split_ifs
+    · exact arctan_le_self' (rv_nonneg s p)  -- arctan x ≤ x for x ≥ 0
+    · exact rv_nonneg s p
+
+lemma tsum_g5 {s : ℂ} (hs : 1 < s.re) : ∑' p, g5 s p =
+    2 * ∑' p : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)}, Real.arctan ((p : ℝ) ^ (-s.re))
+      + Real.arcsin ((5 : ℝ) ^ (-s.re)) + Real.arcsin (3 * (5 : ℝ) ^ (-s.re)) := by
+  have hsplit : g5 s = fun p : Nat.Primes => 2 * (if Pin (p : ℕ) then Real.arctan (rv s p) else 0) + f2 s p := by
+    funext p; unfold g5 f2
+    by_cases hP : Pin p
+    · simp [hP, pin_ne_five hP]
+    · simp [hP]
+  have hs1 : Summable fun p : Nat.Primes => if Pin (p : ℕ) then Real.arctan (rv s p) else 0 :=
+    Summable.of_nonneg_of_le (fun p => by split_ifs; exacts [Real.arctan_nonneg.mpr (rv_nonneg s p), le_rfl])
+      (fun p => by split_ifs; exacts [arctan_le_self' (rv_nonneg s p), rv_nonneg s p]) (summable_rv hs)
+  have hin : ∑' p : Nat.Primes, (if Pin (p : ℕ) then Real.arctan (rv s p) else 0) =
+      ∑' p : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)}, Real.arctan ((p : ℝ) ^ (-s.re)) := by
+    let S : Set Nat.Primes := {p | Pin p}
+    let e : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)} ≃ S :=
+      { toFun := fun p => ⟨⟨p.1, p.2.1⟩, p.2.2⟩
+        invFun := fun q => ⟨q.1.1, q.1.2, q.2⟩
+        left_inv := fun p => rfl
+        right_inv := fun q => rfl }
+    have h1 : ∑' p : Nat.Primes, (if Pin (p : ℕ) then Real.arctan (rv s p) else 0) = ∑' q : S, Real.arctan (rv s q) := by
+      rw [tsum_subtype S (fun p => Real.arctan (rv s p))]
+      congr 1; funext p
+      simp only [Set.indicator, S, Set.mem_setOf_eq]
+    rw [h1, ← Equiv.tsum_eq e]
+    rfl
+  rw [hsplit, Summable.tsum_add (hs1.mul_left 2) (summable_f2 s), tsum_mul_left, tsum_f2, hin]
+  ring
+
+open Complex in
+/-- **Main theorem, arctan form (the inequality A(σ) < π certified by F18b/c/e in Arb).** -/
+theorem q5_ne_zero_arctan (s : ℂ) (hs : 1 < s.re)
+    (hA : 2 * ∑' p : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)}, Real.arctan ((p : ℝ) ^ (-s.re))
+          + Real.arcsin ((5 : ℝ) ^ (-s.re)) + Real.arcsin (3 * (5 : ℝ) ^ (-s.re)) < Real.pi) :
+    (1 / 2 : ℂ) * (1 + 3 * (5 : ℂ) ^ (-s)) * riemannZeta s
+      + (1 / 2 : ℂ) * LSeries (fun n => (χ5 n : ℂ)) s ≠ 0 := by
+  obtain ⟨A, B, hAp, hBp, hAdef, hBdef, hkey⟩ := euler_identity hs
+  have h5 : ‖(3 : ℂ) * (5 : ℂ) ^ (-s)‖ < 1 := by
+    have := Complex.norm_natCast_cpow_of_pos (n := 5) (by norm_num) (-s)
+    simp only [Nat.cast_ofNat, Complex.neg_re] at this
+    rw [norm_mul, this]
+    simpa using rv5 hs
+  have h1 : (1 : ℂ) + 3 * (5 : ℂ) ^ (-s) ≠ 0 := one_add_ne_zero h5
+  have hζ : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_lt_re hs
+  have hc : (1 / 2 : ℂ) * (1 + 3 * (5 : ℂ) ^ (-s)) * riemannZeta s ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) h1) hζ
+  have hlt : ∑' p, g5 s p < Real.pi := by rw [tsum_g5 hs]; exact hA
+  have hmain := ArgCriterion.ne_zero_of_termwise_bound hc
+    (fun p => Complex.log (1 - av s p) - Complex.log (1 - bv s p)) (g5 s)
+    ((summable_log_av hs).sub (summable_log_bv hs)) (summable_g5 hs) (g5_bound hs) hlt
+  have hB0 : B ≠ 0 := by rw [hBdef]; exact Complex.exp_ne_zero _
+  have hexp : Complex.exp (∑' p, (Complex.log (1 - av s p) - Complex.log (1 - bv s p))) = A / B := by
+    rw [Summable.tsum_sub (summable_log_av hs) (summable_log_bv hs), Complex.exp_sub, hAdef, hBdef]
+  rw [hexp] at hmain
+  intro hzero
+  apply hmain
+  have hL : LSeries (fun n => (χ5 n : ℂ)) s = riemannZeta s * A * (1 + 3 * (5 : ℂ) ^ (-s)) / B := by
+    field_simp; linear_combination hkey
+  rw [hL] at hzero
+  rw [← hzero]
+  field_simp
+
 end ArgBound
 
 #print axioms ArgBound.q5_ne_zero
@@ -363,3 +527,5 @@ end ArgBound
 #print axioms ArgBound.χ5_split
 #print axioms ArgBound.χ5_inert
 #print axioms ArgBound.χ5_zero
+#print axioms ArgBound.abs_im_log_ratio_le_two_arctan
+#print axioms ArgBound.q5_ne_zero_arctan
