@@ -1,0 +1,110 @@
+{
+  "experiment": "F39_pent2_blind_independent_PC",
+  "start_utc": "2026-12-20T11:08:15Z",
+  "end_blind_utc": "2026-12-20T11:14:43Z",
+  "wall_seconds": 388.16,
+  "mpmath_version": "1.4.1",
+  "dps": 28,
+  "max_ewald_alpha_diff": 3.162065618014525e-15,
+  "control_c1_abs_Z": 1.3537062841391525e-11,
+  "global_min_mod_on_grid": 0.06181157539711556,
+  "total_contour_evals": 724,
+  "band_windings": {
+    "G0": {
+      "winding": 5.411273035974244e-25,
+      "count": 0,
+      "int_residual": 5.411273035974244e-25,
+      "predicted": 0,
+      "match": true
+    },
+    "B0": {
+      "winding": 1.0,
+      "count": 1,
+      "int_residual": 0.0,
+      "predicted": 1,
+      "match": true
+    },
+    "G1": {
+      "winding": 0.0,
+      "count": 0,
+      "int_residual": 0.0,
+      "predicted": 0,
+      "match": true
+    },
+    "B1": {
+      "winding": 2.0,
+      "count": 2,
+      "int_residual": 0.0,
+      "predicted": 2,
+      "match": true
+    },
+    "G2": {
+      "winding": 0.0,
+      "count": 0,
+      "int_residual": 0.0,
+      "predicted": 0,
+      "match": true
+    },
+    "B2": {
+      "winding": 2.0,
+      "count": 2,
+      "int_residual": 0.0,
+      "predicted": 2,
+      "match": true
+    },
+    "G3": {
+      "winding": 0.0,
+      "count": 0,
+      "int_residual": 0.0,
+      "predicted": 0,
+      "match": true
+    }
+  },
+  "sum_windings": 5.0,
+  "outer_winding": 5.0,
+  "roots": [
+    {
+      "band": "B0",
+      "sigma": "2.360909684076779172",
+      "t": "3.8895047199264187504",
+      "t_over_T2": 0.429082,
+      "abs_Z": 5.945744374161763e-29,
+      "abs_Zprime": 0.38486817186663563,
+      "rouche_ratio_at_1e-3": 0.0006516301381129671,
+      "rouche_simple_root_holds": true
+    },
+    {
+      "band": "B1",
+      "sigma": "1.8070096738669840357",
+      "t": "13.236162083509748038",
+      "t_over_T2": 1.460184,
+      "abs_Z": 9.096589147715337e-23,
+      "abs_Zprime": 0.45427397349409077,
+      "rouche_ratio_at_1e-3": 0.001210886538283654,
+      "rouche_simple_root_holds": true
+    },
+    {
+      "band": "B1",
+      "sigma": "1.9739546970706079169",
+      "t": "14.974166562719370944",
+      "t_over_T2": 1.651917,
+      "abs_Z": 5.111773112866122e-22,
+      "abs_Zprime": 0.5170110559112894,
+      "rouche_ratio_at_1e-3": 0.0010523203851819664,
+      "rouche_simple_root_holds": true
+    },
+    {
+      "band": "B2",
+      "sigma": "1.8843540587332305319",
+      "t": "21.256710682336721694",
+      "t_over_T2": 2.344994,
+      "abs_Z": 0.0,
+      "abs_Zprime": 0.6055292681596101,
+      "rouche_ratio_at_1e-3": 0.0012358780400270888,
+      "rouche_simple_root_holds": true
+    }
+  ],
+  "control_c2_planted_g1_winding": 1.0,
+  "negative_control_b0_winding": -7.846944529866948e-32,
+  "all_predictions_matched": false
+}

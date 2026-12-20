@@ -1,0 +1,17 @@
+OK    experiments/F18_beyond_lattices/lean/ArgCriterion.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/ArgBound/OnePrime.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/ArgBound/Criterion.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/ArgBound/TailInt.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=1
+OK    lean/ArgBound/Q5.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/TwoLayer.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/Checkerboard.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/Triangular.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/InfiniteZeros.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/R3Summable.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/RelativeDensity.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/CrystalDensity.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/Chi3Mathlib.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/ZeroCount.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/ZeroUpperBound.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+OK    lean/Harmonic/ZeroCountTwoSided.lean  (0 #print axioms lines, standard axioms only)  rc=127 seconds=0
+ALL OK

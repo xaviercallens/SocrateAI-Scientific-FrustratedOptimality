@@ -1,0 +1,158 @@
+MODULE: Harmonic.Checkerboard
+TAG: lean/harmonic-checkerboard-v1
+START_UTC: 2026-12-20T11:05:12Z
+COMMIT: a564aa3324cda6f494ac37f82b59bc1118665ac2
+SOURCE_SHA256: e8ba49674b6273c747b7e17a83fc01594f68ed402cad01b8e2acdcd48329fbce
+TOKEN_SCAN: CLEAN
+'Harmonic.Checkerboard.c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.g_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.alt_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.checkerboard_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 111.18
+AUDITED_DECLS=21 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:19Z
+
+MODULE: Harmonic.Triangular
+TAG: lean/harmonic-triangular-v1
+START_UTC: 2026-12-20T11:07:19Z
+COMMIT: 53eea19d692f949f24d644fabc4616ffc89028f6
+SOURCE_SHA256: bbb34d7eef87eda75c93bafb94eb7a195eabaa4d0bedd9e7429125393f32dc4b
+TOKEN_SCAN: CLEAN
+'Harmonic.Triangular.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Triangular.triangular_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.80
+AUDITED_DECLS=9 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:39Z
+
+MODULE: Harmonic.InfiniteZeros
+TAG: lean/harmonic-infinitezeros-v1
+START_UTC: 2026-12-20T11:07:39Z
+COMMIT: 90822eb366e3312b32840ce242893ba54dde6aa9
+SOURCE_SHA256: ebf9b78d620c13e3a3dcbfc3633e2fe1d69dfa201ca10226ab7e80d5426c2b6c
+TOKEN_SCAN: CLEAN
+'Harmonic.InfiniteZeros.analytic_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.infinite_zeros_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_infinitely_many_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.75
+AUDITED_DECLS=4 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:07:58Z
+
+MODULE: Harmonic.R3Summable
+TAG: lean/harmonic-r3summable-v1
+START_UTC: 2026-12-20T11:07:58Z
+COMMIT: 056fca37a2fa149df4eb54019c00b62a2c74c780
+SOURCE_SHA256: 423771243d3cafceb62e3c9dbdfe8c4c3530f2bf07ca0fa4a3a3ffdb23583736
+TOKEN_SCAN: CLEAN
+'Harmonic.R3Summable.F_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_lseries_summable_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.crystal_infinitely_many_zeros_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 14.54
+AUDITED_DECLS=25 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:08:24Z
+
+MODULE: Harmonic.RelativeDensity
+TAG: lean/harmonic-relativedensity-v1
+START_UTC: 2026-12-20T11:08:24Z
+COMMIT: fdef1fdc83ef282925183381b04159e8f0803fe0
+SOURCE_SHA256: b80895ebc3a752aa918ab9933b4ee66f272a38f8ae74e2ebe3b92976a049c48d
+TOKEN_SCAN: CLEAN
+'Harmonic.RelativeDensity.exists_height_near_one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.exists_near_one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_almost_period_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.zeros_relatively_dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.leech_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 24.79
+AUDITED_DECLS=7 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:08:58Z
+
+MODULE: Harmonic.CrystalDensity
+TAG: lean/harmonic-crystaldensity-v1
+START_UTC: 2026-12-20T11:08:58Z
+COMMIT: 0fbcb20bf708aa547c332c1805ae600a17363140
+SOURCE_SHA256: f59e479323683da77d8ece179b2d2c5dc0d5706e1aa792488a92f691860a02d0
+TOKEN_SCAN: CLEAN
+'Harmonic.CrystalDensity.crystal_zeros_relatively_dense_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 8.94
+AUDITED_DECLS=1 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:17Z
+
+MODULE: Harmonic.Chi3Mathlib
+TAG: lean/harmonic-chi3mathlib-v1
+START_UTC: 2026-12-20T11:09:17Z
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+SOURCE_SHA256: 1d0c42cf0c2d098063f5e70eac880483007e636c6a8fc5cb5a595e93b1576b33
+TOKEN_SCAN: CLEAN
+'Harmonic.Chi3Mathlib.chi3_eq_chi3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.chi3_funext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.triangular_factorisation_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.42
+AUDITED_DECLS=10 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:36Z
+
+MODULE: Harmonic.ZeroCount
+TAG: lean/harmonic-zerocount-v1
+START_UTC: 2026-12-20T11:09:36Z
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+SOURCE_SHA256: d54a11524f5293770da35dbfc386b0eb3d3ad77b50e5dafe6193e1b653a5d2f3
+TOKEN_SCAN: CLEAN
+'Harmonic.ZeroCount.count_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.zeros_linear_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.crystal_zeros_linear_lower_bound_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 12.14
+AUDITED_DECLS=3 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:58Z
+
+MODULE: Harmonic.ZeroUpperBound
+TAG: lean/harmonic-zeroupperbound-v1
+START_UTC: 2026-12-20T11:09:58Z
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+SOURCE_SHA256: 8c20deb54ffe1422495d3e43eae5fa19d522a2f38b95676fb4ab6b33a5361565
+TOKEN_SCAN: CLEAN
+'Harmonic.ZeroUpperBound.norm_LSeries_le_of_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroUpperBound.LSeries_zero_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 11.88
+AUDITED_DECLS=4 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:10:19Z
+
+MODULE: Harmonic.ZeroCountTwoSided
+TAG: lean/harmonic-zerocounttwosided-v1
+START_UTC: 2026-12-20T11:10:19Z
+COMMIT: 5030ee7a20d04fcca8edbaa83f2c73403d2bcae3
+SOURCE_SHA256: 028a3588baf6a065ab0146c25b3a51ad9aaf1868565693b9f327797caeaed4f9
+TOKEN_SCAN: CLEAN
+'Harmonic.ZeroCountTwoSided.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_in_unit_rectangle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_card_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.crystal_zeros_two_sided_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 34.05
+AUDITED_DECLS=6 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:11:03Z
+
+ALL_PA_MODULES_DONE_UTC=2026-12-20T11:11:03Z

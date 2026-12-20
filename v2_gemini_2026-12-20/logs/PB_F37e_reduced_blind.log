@@ -1,0 +1,33 @@
+=================================================================
+=== PB_F37e REDUCED WINDOW (FRESH ARB, ZERO CHECKPOINT) ===
+START_UTC: 2026-12-20T11:21:24Z
+M_bound (Re s >= 1.51) = [632.1435436 +/- 4.88e-8]
+  Edge H1          : dArg=[-0.13482 +/- 1.96e-6] pieces=  38 (12.0s)
+  Edge H2          : dArg=[0.20378 +/- 1.71e-6] pieces=  38 (11.2s)
+  Edge V1_R        : dArg=[-0.6258 +/- 6.06e-5] pieces= 363 (88.3s)
+  Edge V1_L        : dArg=[-0.9644 +/- 6.02e-5] pieces= 363 (87.2s)
+  => BAND G0 : winding = [+/- 3.76e-6] (predicted 0, |w-pred| <= [3.7567e-6 +/- 3.15e-11], pass=True)
+  Edge H3          : dArg=[-1.13919 +/- 5.64e-6] pieces=  38 (11.2s)
+  Edge V2_R        : dArg=[1.07329 +/- 8.30e-6] pieces=  91 (22.3s)
+  Edge V2_L        : dArg=[-3.86693 +/- 7.74e-6] pieces=  91 (22.1s)
+  => BAND B1 : winding = [1.00000 +/- 2.21e-6] (predicted 1, |w-pred| <= [2.2054e-6 +/- 2.82e-11], pass=True)
+  Edge H4          : dArg=[0.69234 +/- 2.83e-6] pieces=  38 (11.3s)
+  Edge H5          : dArg=[-0.64021 +/- 2.48e-6] pieces=  38 (11.6s)
+  Edge V4_R        : dArg=[0.92031 +/- 6.05e-6] pieces=  91 (22.8s)
+  Edge V4_L        : dArg=[2.2529 +/- 4.91e-5] pieces=  91 (24.5s)
+  => BAND B2 : winding = [+/- 3.25e-6] (predicted 0, |w-pred| <= [3.2406e-6 +/- 4.44e-11], pass=True)
+  Edge H6          : dArg=[-0.01657 +/- 1.70e-6] pieces=  38 (11.6s)
+  Edge H7          : dArg=[-0.71583 +/- 4.84e-6] pieces=  38 (11.5s)
+  Edge V6_R        : dArg=[0.64450 +/- 4.72e-6] pieces=  91 (23.1s)
+  Edge V6_L        : dArg=[1.3438 +/- 5.18e-5] pieces=  91 (23.3s)
+  => BAND B3 : winding = [+/- 2.36e-6] (predicted 0, |w-pred| <= [2.3578e-6 +/- 4.92e-11], pass=True)
+  Edge H22         : dArg=[0.82748 +/- 5.24e-6] pieces=  38 (11.9s)
+  Edge H23         : dArg=[-0.60444 +/- 3.43e-6] pieces=  38 (11.9s)
+  Edge V22_R       : dArg=[1.13024 +/- 9.15e-6] pieces=  91 (26.1s)
+  Edge V22_L       : dArg=[-3.7210 +/- 3.71e-5] pieces=  91 (24.5s)
+  => BAND B11: winding = [1.00000 +/- 2.93e-6] (predicted 1, |w-pred| <= [2.9206e-6 +/- 2.76e-11], pass=True)
+
+--- (iii) F37 Planted Zero Control C2 in G0 (s0 = 2 + 4.53i) ---
+  Edge G0_pl_bot   : dArg=[0.226653 +/- 8.31e-7] pieces=  38 (11.2s)
+  Edge G0_pl_rgt   : dArg=[-2.828 +/- 3.14e-4] pieces= 363 (87.8s)
+  Edge G0_pl_top   : dArg=[0.18018 +/- 2.64e-6] pieces=  38 (11.1s)

@@ -1,0 +1,85 @@
+=== TIMESTAMP ===
+2026-12-20T11:02:09Z
+=== HEAD ===
+d211dc689e301ec35f6e7ec3b5d1ec05a3989e15
+=== OS & KERNEL ===
+Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+=== CPU ===
+Architecture:                            x86_64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Xeon(R) CPU @ 2.30GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+NUMA node0 CPU(s):                       0-3
+=== RAM ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       673Mi        14Gi       2.8Mi       508Mi        14Gi
+Swap:          8.0Gi       364Ki       8.0Gi
+=== RUST ===
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+=== LEAN / ELAN / LAKE ===
+/home/antigravity/.elan/bin/elan
+/home/antigravity/.elan/bin/lean
+/home/antigravity/.elan/bin/lake
+leanprover/lean4:v4.34.0-rc2
+{
+  "name": "mathlib",
+  "rev": "85e3a25e006c35636f0e53b0e9296caca2685bc0"
+}
+{
+  "name": "plausible",
+  "rev": "d9598f07b1bc701f1e3aae163d2681c1fd978793"
+}
+{
+  "name": "LeanSearchClient",
+  "rev": "ba67e212be1197b84c1f1f6299488a10a3002713"
+}
+{
+  "name": "importGraph",
+  "rev": "d8823026ac7ef130c253089d95685f9877b95323"
+}
+{
+  "name": "proofwidgets",
+  "rev": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f"
+}
+{
+  "name": "aesop",
+  "rev": "18889deb9e83ea7420ef51c160d6f88552e744e3"
+}
+{
+  "name": "Qq",
+  "rev": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3"
+}
+{
+  "name": "batteries",
+  "rev": "d54dddc581e08be364c278052863524bff7a99a9"
+}
+{
+  "name": "Cli",
+  "rev": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+}
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)
+=== PYTHON (system & red_team_work venv) ===
+Python 3.12.16
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'flint'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'mpmath'
+Python 3.12.16
+venv flint: 0.9.0
+venv mpmath: 1.4.1
+=== SHA256SUMS CHECK (sha256sum -c) ===
+sha256sum -c: ALL OK (2148 files)
+=== repro/sha256.py check ===
+2148 files listed, 0 difference(s)

@@ -1,0 +1,25 @@
+================================================================
+MODULE: Harmonic.RelativeDensity
+TAG: lean/harmonic-relativedensity-v1
+START_UTC: 2026-12-20T11:08:24Z
+Previous HEAD position was 056fca3 Harmonic.R3Summable: sum r3(n) n^-sigma summable for sigma > 3/2 in Lean, discharging the F38 hypothesis; corollary for crystals — no tier promoted
+HEAD is now at fdef1fd Harmonic.RelativeDensity: zeros of Dirichlet series with a zero in the half-plane of absolute convergence are relatively dense (Lean, no Kronecker); F38 addendum 2 — no tier promoted
+COMMIT: fdef1fdc83ef282925183381b04159e8f0803fe0
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: b80895ebc3a752aa918ab9933b4ee66f272a38f8ae74e2ebe3b92976a049c48d
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/RelativeDensity.lean:52:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'Harmonic.RelativeDensity.exists_height_near_one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.exists_near_one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_almost_period_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.zeros_relatively_dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.leech_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 24.79
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=7 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:08:58Z

@@ -1,0 +1,23 @@
+================================================================
+MODULE: Harmonic.Chi3Mathlib
+TAG: lean/harmonic-chi3mathlib-v1
+START_UTC: 2026-12-20T11:09:17Z
+Previous HEAD position was 0fbcb20 Harmonic.CrystalDensity: assembly of r3 summability and relative density for crystal L-series (Lean) — no tier promoted
+HEAD is now at 9aa6956 Lean: chi3 equals Mathlib character, linear lower bound and Jensen-type upper bound on zero counts for crystal L-series — no tier promoted
+COMMIT: 9aa6956ca5239d523f19fabe3dc080aa0a4ac43b
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: 1d0c42cf0c2d098063f5e70eac880483007e636c6a8fc5cb5a595e93b1576b33
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+'Harmonic.Chi3Mathlib.chi3_eq_chi3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.chi3_funext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.triangular_factorisation_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 9.42
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=10 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:36Z

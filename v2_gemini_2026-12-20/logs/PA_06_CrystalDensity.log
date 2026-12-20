@@ -1,0 +1,31 @@
+================================================================
+MODULE: Harmonic.CrystalDensity
+TAG: lean/harmonic-crystaldensity-v1
+START_UTC: 2026-12-20T11:08:58Z
+Previous HEAD position was fdef1fd Harmonic.RelativeDensity: zeros of Dirichlet series with a zero in the half-plane of absolute convergence are relatively dense (Lean, no Kronecker); F38 addendum 2 — no tier promoted
+HEAD is now at 0fbcb20 Harmonic.CrystalDensity: assembly of r3 summability and relative density for crystal L-series (Lean) — no tier promoted
+COMMIT: 0fbcb20bf708aa547c332c1805ae600a17363140
+MANIFEST_MATHLIB_REV: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+SOURCE_SHA256: f59e479323683da77d8ece179b2d2c5dc0d5706e1aa792488a92f691860a02d0
+--- FORBIDDEN TOKEN SCAN ---
+TOKEN_SCAN: CLEAN
+--- LEAN COMPILATION ---
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/CrystalDensity.lean:26:11: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/lean_wt/lean/Harmonic/CrystalDensity.lean:26:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.CrystalDensity.crystal_zeros_relatively_dense_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILE_RC: 0
+COMPILE_SECONDS: 8.94
+--- EXHAUSTIVE ENVIRONMENT AXIOM AUDIT ---
+AUDITED_DECLS=1 BAD_COUNT=0 BAD=#[]
+AUDIT_RC: 0
+END_BLIND_UTC: 2026-12-20T11:09:17Z

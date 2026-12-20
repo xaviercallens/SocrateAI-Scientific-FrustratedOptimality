@@ -1,0 +1,101 @@
+=== PB_F33 BLIND REPLAY (Arb check_cert.py + Rust torus build & test) ===
+START_UTC: 2026-12-20T11:17:05Z
+--- 1. Verify all 5 archived NaCl strips [2.24..2.29] with Arb check_cert.py ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.24,2.25] leaves=21540 certified=True worst_lower_endpoint=0.106191
+control STRIP_CERTIFIED: pass 
+  -> nacl [2.24,2.25] rc=0 sec=7.37
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 14532}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.25,2.26] leaves=14532 certified=True worst_lower_endpoint=0.115632
+control STRIP_CERTIFIED: pass 
+  -> nacl [2.25,2.26] rc=0 sec=5.37
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 9516}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.26,2.27] leaves=9516 certified=True worst_lower_endpoint=0.115137
+control STRIP_CERTIFIED: pass 
+  -> nacl [2.26,2.27] rc=0 sec=4.02
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 6382}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.27,2.28] leaves=6382 certified=True worst_lower_endpoint=0.117754
+control STRIP_CERTIFIED: pass 
+  -> nacl [2.27,2.28] rc=0 sec=3.14
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 4512}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.28,2.29] leaves=4512 certified=True worst_lower_endpoint=0.121318
+control STRIP_CERTIFIED: pass 
+  -> nacl [2.28,2.29] rc=0 sec=2.72
+--- 2. Verify all 5 archived col strips [2.48..2.53] with Arb check_cert.py ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 57062}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.48,2.49] leaves=57062 certified=True worst_lower_endpoint=0.028327
+control STRIP_CERTIFIED: pass 
+  -> col [2.48,2.49] rc=0 sec=36.70
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30280}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.49,2.50] leaves=30280 certified=True worst_lower_endpoint=0.023389
+control STRIP_CERTIFIED: pass 
+  -> col [2.49,2.50] rc=0 sec=28.93
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 16022}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.50,2.51] leaves=16022 certified=True worst_lower_endpoint=0.028326
+control STRIP_CERTIFIED: pass 
+  -> col [2.50,2.51] rc=0 sec=21.56
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 8272}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.51,2.52] leaves=8272 certified=True worst_lower_endpoint=0.022307
+control STRIP_CERTIFIED: pass 
+  -> col [2.51,2.52] rc=0 sec=18.84
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 5064}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+col strip [2.52,2.53] leaves=5064 certified=True worst_lower_endpoint=0.022805
+control STRIP_CERTIFIED: pass 
+  -> col [2.52,2.53] rc=0 sec=17.95
+--- 3. Controls: C3 (--plant), C4 (drop_leaf), C6 (point strip s2=s1), plus negative wrong-strip test [2.10,2.11] ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.24,2.25] leaves=21540 certified=False worst_lower_endpoint=-1.102040
+control C3_planted_zero_not_certified: pass 
+  -> C3 --plant rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '8191/8192', 'leaves': 21539}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+  -> C4 drop_leaf rc=2
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.24,2.24] leaves=21540 certified=True worst_lower_endpoint=0.140641
+control STRIP_CERTIFIED: pass 
+  -> C6 point_strip [2.24,2.24] rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 21540}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.10,2.11] leaves=21540 certified=False worst_lower_endpoint=-1.865266
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+  -> NEGATIVE wrong strip [2.10,2.11] rc=2 (expected 2)
+--- 4. Compile Rust torus.rs (f64 proposer, non-interval) & run selftest-o2 + fresh NaCl [2.28,2.29] tree generation + Arb certification ---
+   Compiling frustopt v0.1.0 (/home/antigravity/v2_verify/pb_scratch/F33/rust/frustopt)
+    Finished `release` profile [optimized] target(s) in 5.28s
+selftest-o2 OK: 400 boxes x 300 points, terms=473, dim=15, min(sampled-b1)=1.975e-4, min(sampled-b2)=4.431e-6, o2 tighter on 400 boxes
+selftest-o2 rc=0
+nacl sigma=2.2850 CERT_NO_ZERO(f64) nodes=9023 open=0 min|Ztrunc| centre=2.2718 slack=0.7343 certified_volume=1.000000
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 4512}
+control C2_tail_formula_exceeds_exact: pass [0.029266429 +/- 4.05e-10]
+nacl strip [2.28,2.29] leaves=4512 certified=True worst_lower_endpoint=0.121318
+control STRIP_CERTIFIED: pass 
+  -> fresh Rust->Arb nacl [2.28,2.29] rc=0
+END_BLIND_UTC: 2026-12-20T11:19:58Z
