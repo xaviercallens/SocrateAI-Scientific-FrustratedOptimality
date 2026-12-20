@@ -137,7 +137,6 @@ def main():
         for i in range(len(EDGES) - 1):
             w = (get(ck, key("H", i)) + get(ck, key("V", i, "R")) - get(ck, key("H", i + 1)) - get(ck, key("V", i, "L"))) / (2 * PI)
             res[NAMES[i]] = w.str(10); print(NAMES[i], res[NAMES[i]])
-        tot = sum(((get(ck, key("H", 0)) + get(ck, key("V", i, "R")) for i in range(1)),), arb(0))
         big = (get(ck, key("H", 0)) + sum((get(ck, key("V", i, "R")) for i in range(len(EDGES) - 1)), arb(0)) - get(ck, key("H", len(EDGES) - 1)) - sum((get(ck, key("V", i, "L")) for i in range(len(EDGES) - 1)), arb(0))) / (2 * PI)
         res["TOTAL_big_rectangle"] = big.str(10); print("TOTAL", res["TOTAL_big_rectangle"])
         json.dump(res, open(os.path.join(HERE, "census_results.json"), "w"), indent=1)
