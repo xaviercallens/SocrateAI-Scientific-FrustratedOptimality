@@ -1,0 +1,4 @@
+All 1 <= n <= 120 match exact Lean [-n, n]^2 Finset definitions of Jacobi, c_eq, and Eisenstein.
+Checkerboard at s=4: series(N=2000)=[-3.7462518282047 +/- 8.48e-15], -4*(1-2^(1-s))*zeta*L_chi4=[-3.7462518282051 +/- 4.20e-14], |diff|=[3.4954e-13 +/- 4.74e-18]
+Triangular   at s=4: series(N=2000)=[6.1044698080403 +/- 3.41e-14], 6*zeta*L_chi3             =[6.1044698081907 +/- 4.18e-14], |diff|=[1.5039e-10 +/- 2.30e-15]
+OK

@@ -1,0 +1,66 @@
+{
+  "Z_diamond_4_ewald": "[13.6909866476136507574895000714 +/- 2.36e-30]",
+  "sigma_true": "[2.195532543074566327699781 +/- 2.51e-25]",
+  "full_domain_chain_ok": true,
+  "mutants": {
+    "a2_tail_dropped_from_margin": {
+      "rc": 2,
+      "wrote": false,
+      "wrote_val": null,
+      "failed_controls": [
+        "control C6_margin_below_upper_bound_of_true_margin"
+      ],
+      "caught": true
+    },
+    "a2_tail_without_4_power": {
+      "rc": 2,
+      "wrote": false,
+      "wrote_val": null,
+      "failed_controls": [
+        "control C6_margin_below_upper_bound_of_true_margin"
+      ],
+      "caught": true
+    },
+    "a2_tail_div20": {
+      "rc": 2,
+      "wrote": false,
+      "wrote_val": null,
+      "failed_controls": [
+        "control C2_Z4_bracket_contains_F22b_theta_value",
+        "control C5_tail_exceeds_lower_bound_of_true_tail",
+        "control C6_margin_below_upper_bound_of_true_margin"
+      ],
+      "caught": true
+    },
+    "a2_wrong_lattice": {
+      "rc": 2,
+      "wrote": false,
+      "wrote_val": null,
+      "failed_controls": [
+        "control C4_first_shells",
+        "control C2_Z4_bracket_contains_F22b_theta_value",
+        "control C3_wrong_lattice_differs"
+      ],
+      "caught": true
+    },
+    "custom_unsound_margin_tail_div15": {
+      "rc": 0,
+      "wrote": true,
+      "wrote_val": {
+        "diamond_sigma_dom": "4390/2000",
+        "version": "a1"
+      },
+      "failed_controls": [],
+      "caught": false
+    },
+    "custom_unsound_global_tail_div10": {
+      "rc": 2,
+      "wrote": false,
+      "wrote_val": null,
+      "failed_controls": [
+        "control C2_Z4_bracket_contains_F22b_theta_value"
+      ],
+      "caught": true
+    }
+  }
+}

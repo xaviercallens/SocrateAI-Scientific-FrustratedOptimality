@@ -1,0 +1,12 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C4_first_shells: pass {'3': 4, '8': 12, '11': 12}
+control C1_tail_exceeds_exact_N_2N: pass {'formula': '[0.0090747225 +/- 1.21e-11]', 'exact': 0.0033664050107759494}
+control C2_Z4_bracket_contains_F22b_theta_value: pass {'lo': '[13.6909866461920 +/- 2.11e-14]', 'hi': '[13.6909866585113 +/- 1.89e-14]', 'theta': '[13.69098664761365075749 +/- 1.51e-21]'}
+control C5_tail_exceeds_lower_bound_of_true_tail: pass {'2.2': ('[0.19158669 +/- 2.26e-10]', '[0.010935127 +/- 1.06e-10]'), '2.2065': ('[0.17962934 +/- 4.99e-9]', '[0.010246649 +/- 3.6e-13]'), '3': ('[0.00010016885 +/- 3.00e-12]', '[5.3365585e-6 +/- 4.37e-14]')}
+control C3_wrong_lattice_differs: pass {'wrong': '[32.72753907 +/- 4.32e-9]', 'right': '[13.69098665 +/- 3.81e-9]'}
+control C6_margin_below_upper_bound_of_true_margin: pass 
+control B0_dominance_at_3.5: pass 
+control B1_bisection_brackets: pass {'k_lo': 4412, 'k_hi': 4413}
+control PRED_sigma_dom_in_2_to_3.5: pass 4413/2000
+diamond sigma_dom = 4413/2000 = 2.2065  margin there: [0.007231534864 +/- 9.44e-15]
+OK

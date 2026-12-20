@@ -1,0 +1,14 @@
+lean/Harmonic/Checkerboard.lean:84:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+lean/Harmonic/Checkerboard.lean:84:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+lean/Harmonic/Checkerboard.lean:92:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Checkerboard.c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.g_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.alt_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.checkerboard_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=67

@@ -1,0 +1,21 @@
+Z_diamond(4) [independent Ewald]: [13.6909866476136507574895000714 +/- 2.36e-30]
+Z_diamond(4) [F22b TH in C2]    : [13.69098664761365075749 +/- 1.51e-21]
+|Z_ewald(4) - TH_F22B|          : [+/- 1.01e-21]
+Enumerated 4794 non-empty diamond shells up to N=20000; first shells: 3->4, 8->12, 11->12
+Exact true dominance abscissa sigma_true = [2.195532543074566327699781 +/- 2.51e-25]
+True margin at k=4391 (s=2.1955)         = [-0.000496684042373 +/- 2.70e-16] (NEGATIVE -> dominance FALSE)
+True margin at k=4392 (s=2.1960)         = [0.00713018253714 +/- 2.45e-15] (POSITIVE -> dominance TRUE)
+Full-domain [1.6, 4.0] chain l1 < 2*l1 < T_true < upper_true < tail_d/2 < tail_d holds at all 51 points: True
+  s=   1.6: 1*lowD3=[13.26912 +/- 2.02e-6] < 2*lowD3=[26.53824 +/- 4.03e-6] < T_true=[26.80907 +/- 3.82e-6] < upD3=[27.09475 +/- 1.46e-6] < tail_d/2=[109.4997 +/- 7.25e-6] (tail_d/T_true = 8.169x)
+  s=   2.2: 1*lowD3=[0.01093513 +/- 3.11e-9] < 2*lowD3=[0.02187025 +/- 3.79e-9] < T_true=[0.02310972 +/- 2.31e-9] < upD3=[0.02446793 +/- 4.16e-9] < tail_d/2=[0.09579334 +/- 4.89e-9] (tail_d/T_true = 8.290x)
+  s=2.2065: 1*lowD3=[0.01024665 +/- 1.01e-9] < 2*lowD3=[0.02049330 +/- 2.01e-9] < T_true=[0.02166392 +/- 4.53e-9] < upD3=[0.02294721 +/- 3.93e-9] < tail_d/2=[0.08981467 +/- 2.50e-9] (tail_d/T_true = 8.292x)
+  s=   3.0: 1*lowD3=[5.336559e-6 +/- 4.57e-13] < 2*lowD3=[1.067312e-5 +/- 2.92e-12] < T_true=[1.184722e-5 +/- 4.24e-12] < upD3=[1.319620e-5 +/- 1.22e-12] < tail_d/2=[5.008442e-5 +/- 3.51e-12] (tail_d/T_true = 8.455x)
+  s=   4.0: 1*lowD3=[6.042383e-10 +/- 4.45e-17] < 2*lowD3=[1.208477e-9 +/- 4.89e-16] < T_true=[1.421630e-9 +/- 2.80e-16] < upD3=[1.681092e-9 +/- 2.58e-17] < tail_d/2=[6.159630e-9 +/- 5.91e-17] (tail_d/T_true = 8.666x)
+
+--- Running mutant suite inside verify_vr1/f41_mutants/ ---
+a2_tail_dropped_from_margin        | rc=2 | wrote=False | fails=['control C6_margin_below_upper_bound_of_true_margin'] | result=None -> CAUGHT
+a2_tail_without_4_power            | rc=2 | wrote=False | fails=['control C6_margin_below_upper_bound_of_true_margin'] | result=None -> CAUGHT
+a2_tail_div20                      | rc=2 | wrote=False | fails=['control C2_Z4_bracket_contains_F22b_theta_value', 'control C5_tail_exceeds_lower_bound_of_true_tail', 'control C6_margin_below_upper_bound_of_true_margin'] | result=None -> CAUGHT
+a2_wrong_lattice                   | rc=2 | wrote=False | fails=['control C4_first_shells', 'control C2_Z4_bracket_contains_F22b_theta_value', 'control C3_wrong_lattice_differs'] | result=None -> CAUGHT
+custom_unsound_margin_tail_div15   | rc=0 | wrote=True  | fails=[] | result={'diamond_sigma_dom': '4390/2000', 'version': 'a1'} -> ESCAPED (NOT CAUGHT!)
+custom_unsound_global_tail_div10   | rc=2 | wrote=False | fails=['control C2_Z4_bracket_contains_F22b_theta_value'] | result=None -> CAUGHT

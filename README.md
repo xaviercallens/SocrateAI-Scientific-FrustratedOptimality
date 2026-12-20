@@ -250,7 +250,7 @@ Article : `paper/frustrated_optimization_programme.pdf` (EN) et `paper/optimisat
     l'identique, fonction confrontée à une construction directe ; la borne de queue |E| ≤ 3 et la chaîne ne sont pas redérivées.
   - **`rust/zetascan`** : balayage de zéros de fonctions zêta de cristaux, 3 tests (`cargo test --release`).
   - **`lean/ArgBound/`** : `OnePrime`, `Criterion`, `TailInt`, `Q5`, compilés (rc 0, axiomes standard). `Q5.lean` prouve que
-    ½(1+3·5^−s)ζ(s)+½L(s,χ5) ≠ 0 dès que l'inégalité en arcsin de F18 tient (hypothèse, certifiée en Arb et non en Lean). La queue sur les
+    ½(1+3·5^−s)ζ(s)+½L(s,χ5) ≠ 0 pour Re s > 1 sous une hypothèse `hA` en arcsin sur les premiers inertes. **Corrigé le 20 déc. (R9)** : `hA` n'est PAS l'inégalité certifiée par F18 (F18 certifie la version en arctan, plus faible) ; `hA` est fausse aux seuils de F18 et ne tient qu'à partir de Re s ≈ 1,1504. Le théorème est juste, mais ne s'applique pas aux demi-plans de F18. La queue sur les
     nombres premiers et le format de certificat restent à faire.
 - **Une notion harmonique de la matière (19 déc., v3.12), sans tier ; premier filtre de même famille, contrôle inter-familles dû.** Fiche
   d'explication par les cordes, la hauteur (logarithme d'une fréquence), les battements et l'harmonie : `experiments/F28_harmonie_octave/README.md`.

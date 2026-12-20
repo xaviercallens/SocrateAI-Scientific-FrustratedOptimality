@@ -1,0 +1,26 @@
+Sanity check at s=4.5: Z_ewald=[-0.459230073561806359 +/- 2.89e-19], direct(R=55)=[-0.459230073561806358 +/- 1.12e-20], |diff|=[1.27715e-18 +/- 2.10e-24]
+Zero near t= 3.890:
+  s = [2.360909684076779171962 +/- 2.46e-22] + [3.889504719926418750371 +/- 1.62e-22] i
+  |Z(c)| = [+/- 9.87e-72]
+  box(1e-8) : one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=3.454e-09 (e_chord=[1.59072e-15 +/- 1.43e-22])
+  box(1e-12): one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=3.454e-13 (e_chord=[1.59072e-23 +/- 9.18e-31])
+  neg_ctrl(c+1e-6, 1e-8): zero_zeros=True | W=[+/- 1.98e-64]
+Zero near t=13.236:
+  s = [1.807009673866984035745 +/- 2.62e-22] + [13.23616208350974803842 +/- 2.43e-21] i
+  |Z(c)| = [+/- 6.27e-66]
+  box(1e-8) : one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.087e-09 (e_chord=[5.51872e-15 +/- 3.47e-21])
+  box(1e-12): one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.087e-13 (e_chord=[5.51872e-23 +/- 3.92e-29])
+  neg_ctrl(c+1e-6, 1e-8): zero_zeros=True | W=[+/- 1.06e-58]
+Zero near t=14.974:
+  s = [1.973954697070607916913 +/- 4.55e-22] + [14.97416656271937094389 +/- 4.38e-21] i
+  |Z(c)| = [+/- 4.99e-65]
+  box(1e-8) : one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.207e-09 (e_chord=[2.91244e-15 +/- 2.50e-21])
+  box(1e-12): one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.207e-13 (e_chord=[2.91244e-23 +/- 2.64e-29])
+  neg_ctrl(c+1e-6, 1e-8): zero_zeros=True | W=[+/- 9.46e-58]
+Zero near t=21.257:
+  s = [1.884354058733230506677 +/- 2.66e-23] + [21.25671068233672170315 +/- 2.82e-21] i
+  |Z(c)| = [+/- 7.93e-61]
+  box(1e-8) : one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.974e-09 (e_chord=[3.85130e-15 +/- 3.72e-21])
+  box(1e-12): one_zero=True | W=[1.00000000000000000 +/- 3e-23] | min|Z|_bdry>=4.974e-13 (e_chord=[3.85130e-23 +/- 3.49e-29])
+  neg_ctrl(c+1e-6, 1e-8): zero_zeros=True | W=[+/- 1.28e-53]
+Done in 232.13s -> /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-FrustratedOptimality/v2-vr-batch1/verify_vr1/vr04_pent2_independent.json

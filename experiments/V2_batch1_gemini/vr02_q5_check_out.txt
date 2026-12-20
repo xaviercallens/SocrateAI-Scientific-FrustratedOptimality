@@ -1,0 +1,15 @@
+pi = [3.1415926535897932384626433832795028841971693993751058209749 +/- 4.58e-59]
+Inert primes <= 100000: 4814
+sigma=1.1323 | A_F18b(atan)=3.168806637886 (<pi:False) | A_Q5(asin)=3.285364839923 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.188738936632 (>pi:True )
+sigma= 1.133 | A_F18b(atan)=3.163110409471 (<pi:False) | A_Q5(asin)=3.279477069909 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.183996942785 (>pi:True )
+sigma= 1.136 | A_F18b(atan)=3.139015633578 (<pi:True ) | A_Q5(asin)=3.254565251925 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.163826683690 (>pi:True )
+sigma= 1.145 | A_F18b(atan)=3.069641251138 (<pi:True ) | A_Q5(asin)=3.182776750647 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.104761551291 (>pi:False)
+sigma= 1.147 | A_F18b(atan)=3.054780026051 (<pi:True ) | A_Q5(asin)=3.167386492037 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.091921973315 (>pi:False)
+sigma= 1.148 | A_F18b(atan)=3.047421093474 (<pi:True ) | A_Q5(asin)=3.159764045206 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.085540222958 (>pi:False)
+sigma= 1.149 | A_F18b(atan)=3.040109108016 (<pi:True ) | A_Q5(asin)=3.152189211267 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.079183623161 (>pi:False)
+sigma= 1.150 | A_F18b(atan)=3.032843455773 (<pi:True ) | A_Q5(asin)=3.144661374402 (<pi:False, >pi:True ) | A_Q5_finite_LB(p<=100000)=3.072852019025 (>pi:False)
+sigma= 1.151 | A_F18b(atan)=3.025623535033 (<pi:True ) | A_Q5(asin)=3.137179930991 (<pi:True , >pi:False) | A_Q5_finite_LB(p<=100000)=3.066545256838 (>pi:False)
+sigma=1.1733 | A_F18b(atan)=2.875376020610 (<pi:True ) | A_Q5(asin)=2.981268504814 (<pi:True , >pi:False) | A_Q5_finite_LB(p<=100000)=2.932049915213 (>pi:False)
+sigma=   2.0 | A_F18b(atan)=0.942310431912 (<pi:True ) | A_Q5(asin)=0.959089957321 (<pi:True , >pi:False) | A_Q5_finite_LB(p<=100000)=0.959089154072 (>pi:False)
+sigma=   3.0 | A_F18b(atan)=0.362190963194 (<pi:True ) | A_Q5(asin)=0.364187449197 (<pi:True , >pi:False) | A_Q5_finite_LB(p<=100000)=0.364187449193 (>pi:False)
+Root of A_Q5(sigma) = pi is bracketed in [1.150409432460, 1.150409432460]

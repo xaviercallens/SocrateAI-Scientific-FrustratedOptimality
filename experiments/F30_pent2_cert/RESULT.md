@@ -1,7 +1,7 @@
 # F30 — result (2026-12-19; producer Claude, Sonnet 5.5; not independently verified; no tier promoted; proposed: B after a verifier)
 Run at tag `prereg/F30` (`E1/e1_output.txt`, `E1/f30_results.json`, `E1/start.txt`, `E1/CMD.txt`), single run, no addendum; dry run `E1/dry_output.txt`. All controls pass (transformation 1e-89; direct lattice sums at s = 4 and 3 agree to 5e-14 and 6e-12; Z³ against its direct sum; negative control at a centre shifted by 1e-6: not certified, |F(c)| = 3.8e-7).
 
-**HP1 holds.** Four zeros of the five-state order Z(s) = Σ cos(2π(x+y+2z)/5)|v|^(-2s), certified by Rouché in Arb (300 bits), each alone in a disc of radius 1e-8, Re s > 1.88 > 3/2 (R = 0.2):
+**HP1 holds.** Four zeros of the five-state order Z(s) = Σ cos(2π(x+y+2z)/5)|v|^(-2s), certified by Rouché in Arb (300 bits), each alone in a disc of radius 1e-8, Re s > 1.80 > 3/2 (R = 0.2; corrected 2026-12-20: the second zero has Re s = 1.8070, the earlier "1.88" was wrong, found by the cross-family verifier):
 | zero | t / T₂ (T₂ = 2π/log 2) | distance to a half-integer | Rouché: left < right | \|F'\| |
 |---|---|---|---|---|
 | 2.3609096841 + 3.8895047199 i | 0.4291 | 0.071 | 3.37887e-14 < 3.84868e-9 | 0.38486817 |

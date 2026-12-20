@@ -9,7 +9,7 @@
 | `lean/ArgBound/OnePrime.lean` | \|Im Log(1 − xz)\| ≤ arcsin x | — | accept_with_notes | due |
 | `lean/ArgBound/Criterion.lean` | forme en norme, facteur local de degré d, `ne_zero_of_euler_ratio` | sommabilité, inégalité arcsin | non encore | due |
 | `lean/ArgBound/TailInt.lean` | queue entière Σ n^(−σ) ≤ N^(1−σ)/(σ−1) | — | non encore | due |
-| `lean/ArgBound/Q5.lean` | `q5_ne_zero` : ½(1+3·5^(−s))ζ + ½L(χ₅) ≠ 0 si l'inégalité arcsin tient | `hA` (inégalité numérique, certifiée en Arb, pas en Lean) | non encore | due |
+| `lean/ArgBound/Q5.lean` | `q5_ne_zero` : ½(1+3·5^(−s))ζ + ½L(χ₅) ≠ 0 si 1 < Re s et si l'inégalité arcsin `hA` tient | `hs : 1 < Re s` ; `hA` (arcsin sur les premiers inertes ; **non certifiée** : F18 certifie la version arctan ; `hA` fausse aux seuils de F18, vraie à partir de Re s ≈ 1,1504 ; R9) | non encore | due |
 | `lean/Harmonic/TwoLayer.lean` | 12 théorèmes sur le jouet à deux partiels, facteur local, intervalles | portent sur le jouet, pas sur les zêtas de cristaux | accept_with_notes | due |
 | `lean/Harmonic/Checkerboard.lean` | `checkerboard_factorisation` (Re s>1), `c_eq`, `g_two_mul`, `L_g`, `alt_g` ; compilé rc 0, axiomes standard | `jacobi` : r₂(n)=4Σχ₄(d), absent de Mathlib, hypothèse explicite | non encore | due |
 | `lean/Harmonic/Triangular.lean` | `triangular_factorisation` : LSeries r s = 6 ζ(s) L(χ₃,s), Re s>1 | `eisenstein` (r(n)=6Σχ₃(d)), hypothèse ; χ₃ défini localement, non relié à Mathlib ; boîte `sols` justifiée en commentaire seulement | non encore | due |
