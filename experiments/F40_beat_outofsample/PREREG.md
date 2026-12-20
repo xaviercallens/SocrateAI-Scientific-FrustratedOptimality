@@ -7,3 +7,14 @@ Producer: Claude (Sonnet 5.5). Tier B proposed after a verifier other than the p
 **Controls (failure ⇒ NO VERDICT):** PI; C0, coefficient 0 of the Taylor series at 1.75 + 199.8i equals an independent point evaluation (`E1/f40alt.py`, direct integral to 300, other tolerances) within 1e-25 — passed in the dry run at 2.7e-93; C2, a planted zero at 2 + 122.4i in G13 (term ε·1.3^(−s)): the winding of G13 must be 1 (`f40.py planted`).
 **Not claimed:** nothing for t > 146, σ < 1.55 or other crystals; a null result in the gaps would certify alignment only in this window and would not prove the beat law for all t. The empty bands are expected to be empty or not; the run says which.
 **Cost and order:** estimated 20 to 25 h on one core (about 4500 vertical pieces at about 15 to 20 s, plus horizontals and C2), resumable (`align_checkpoint.json`), started after F39 through the shared lock. Later rounds (16.1·T₂ to 22.1·T₂ ≈ 200) are a separate preregistration.
+
+## Addendum 1 (2026-12-20, written after the census and the failed C2, before any C2b run; tag `prereg/F40-a1`)
+**Why.** C2 (g = Z + ε·1.3^(−s)) failed with winding 2.0000 ± 1.15e-5 instead of 1: its expected count was not guaranteed, because the added term is as large as Z on G13 (LL-36). F40 stands at NO VERDICT; this addendum defines the only way it can leave that state.
+**Replacement control C2b** (`E1/f40_c2b.py`, which loads the frozen `f40.py` without changing it and prints its sha256): g(s) = Z(s)·(s − s₀)/(s − s₁), with s₀ = 2 + 122.4i inside G13 and s₁ = 3 + 122.4i, at distance ≥ 0.66 from every Taylor disc of the G13 boundary. g has the zeros of Z in G13 plus s₀ and no pole there, so **winding(g, G13) − winding(Z, G13) = 1 exactly** (argument principle), whatever the size of Z. Same pieces, J, r and precision as the census. The Cauchy bound is M·K, with K = 5.6432… a rigorous upper bound of |(s − s₀)/(s − s₁)| on the discs. winding(Z, G13) is read from the census checkpoint, not recomputed.
+**Pass:** |winding(g) − winding(Z) − 1| < 0.1. Self-test before the run (`test`, done 2026-12-20, cores 4 and 5, 36 s): coefficient 0 of g's series equals Z(c)·(c − s₀)/(c − s₁) within 1e-40 (got 1.1e-147).
+**Verdict rule after C2b.**
+- C2b passes: C2 is replaced by C2b. F40 is then judged by its frozen rule on the census already computed (gaps G11–G15: 0 ± 4e-6, so the alignment prediction would hold). F35 is then judged on W = 1.
+- C2b fails: F40 stays NO VERDICT and F35 stays inconclusive.
+- The census is not rerun and nothing in it is changed.
+**What this does not test** (known before the run): C2b checks that the instrument detects one extra simple zero in G13 in the presence of Z. It is not a negative witness. The census is unchanged, and a single positive control is weaker than the pair originally intended.
+**Cost:** about 3 h on one core, queued behind F42 and its Lean certification on the shared lock.
