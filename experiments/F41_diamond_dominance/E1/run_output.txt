@@ -1,0 +1,8 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C4_first_shells: pass {'3': 4, '8': 12, '11': 12}
+control C1_tail_exceeds_exact_N_2N: pass {'formula': '[0.0090747225 +/- 1.21e-11]', 'exact': 0.0033664050107759494}
+control C2_Z4_matches_F22b_direct_sum: pass {'ours_lo': '[13.6909866462 +/- 7.99e-12]', 'ours_hi': '[13.6909866585 +/- 1.13e-11]', 'F22b': '13.69098664761'}
+control C3_wrong_lattice_differs: pass {'wrong': '[32.72753907 +/- 4.32e-9]', 'right': '[13.69098665 +/- 3.81e-9]'}
+diamond sigma_dom = 2.2065
+control PRED_sigma_dom_in_2_to_3.5: pass 2.2065
+OK

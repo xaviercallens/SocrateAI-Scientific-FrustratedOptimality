@@ -8,3 +8,6 @@ Conclusion, conditional: each of NaCl, ZnS, CsCl, pent2 has, for every ε > 0, z
 
 ## Addendum 2 (2026-12-19): relative density, Lean
 `lean/Harmonic/RelativeDensity.lean` (recompiled by the producer, rc 0, standard axioms) proves `LSeries_zeros_relatively_dense`: under the same hypotheses (analytic or summable, a zero z₀, a non-vanishing point w) there is L > 0 such that every window [T, T+L] contains the height of a zero with |Re s − Re z₀| < ε. Route: the orbit n ↦ n^(−iτ) lives in a compact polydisc; finitely many orbit times give a syndetic set of almost periods (no Kronecker). Not claimed: L explicit, a count or positive proportion of zeros (needs Jensen or the argument principle). Combined with R3Summable: the four crystals' zeros near their certified Re z₀ are relatively dense, conditional on the certified zero and point w (tier B proposed inputs). Verification owed.
+
+## Addendum 3 (2026-12-20): diamond now covered
+F41 certifies σ_dom(diamond) = 2.2065 (`../F41_diamond_dominance/RESULT.md`); with the F22b diamond zeros (Re 1.7368, 1.7753 > 3/2) and w = 2.3065, K1, K2 hold for diamond too. Fluorite remains uncovered (identity with the zinc blende zeta unchecked).

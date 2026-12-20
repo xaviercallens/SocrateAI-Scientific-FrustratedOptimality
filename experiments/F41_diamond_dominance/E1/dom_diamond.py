@@ -3,24 +3,26 @@ import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "repro"))
 from prereg_guard import Guard
 from flint import arb, ctx
-import numpy as np
 ctx.prec = 200
 N = 20000; PI = arb.pi(); R = arb(N).sqrt(); H = arb(3).sqrt() / 2
 def tail3(s): return (R / (R - H)) ** (2 * s) * 4 * PI * (R - H) ** (3 - 2 * s) / (2 * s - 3)
 def tail_d(s): return arb(4) ** s * tail3(s)
 def counts(mode):
     r = int(N ** 0.5) + 1; cnt = {}
-    rng = np.arange(-r, r + 1)
     for a in range(-r, r + 1):
-        b, c = np.meshgrid(rng, rng, indexing="ij"); n4 = a * a + b * b + c * c
-        if mode == "diamond":
-            ev = ((a % 2 == 0) & (b % 2 == 0) & (c % 2 == 0) & ((a + b + c) % 4 == 0)); od = ((a % 2 != 0) & (b % 2 != 0) & (c % 2 != 0) & ((a + b + c) % 4 == 3))
-            m = (ev | od)
-        else:   # wrong lattice: all same parity only
-            m = ((a % 2 == b % 2) & (b % 2 == c % 2))
-        m = m & (n4 > 0) & (n4 <= N)
-        u, k = np.unique(n4[m], return_counts=True)
-        for x, y in zip(u.tolist(), k.tolist()): cnt[x] = cnt.get(x, 0) + y
+        a2 = a * a
+        for b in range(-r, r + 1):
+            ab = a2 + b * b
+            if ab > N: continue
+            for c in range(-r, r + 1):
+                n4 = ab + c * c
+                if n4 == 0 or n4 > N: continue
+                if mode == "diamond":
+                    pa, pb, pc = a % 2, b % 2, c % 2
+                    ok = (pa == 0 and pb == 0 and pc == 0 and (a + b + c) % 4 == 0) or (pa == 1 and pb == 1 and pc == 1 and (a + b + c) % 4 == 3)
+                else:
+                    ok = (a % 2 == b % 2) and (b % 2 == c % 2)
+                if ok: cnt[n4] = cnt.get(n4, 0) + 1
     return cnt
 def z_at(cnt, s): return sum((arb(k) * (arb(n) / 4) ** (-arb(s)) for n, k in sorted(cnt.items())), arb(0))
 G = Guard(); G.pi_check(PI)
