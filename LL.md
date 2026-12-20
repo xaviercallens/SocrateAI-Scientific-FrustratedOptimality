@@ -257,3 +257,31 @@ date. La prochaine version reprendra ces tiers. La décision est révocable par 
 
 ## LL-27 (19 déc. 2026) — évaluer un évaluateur certifié sur une boule, pas seulement en un point (F37)
 Un évaluateur Arb exact en un point peut devenir inutilisable sur une boule : Λ(s)=π^(-s)Γ(s)Z(s) est de l'ordre de e^(-πt/2) alors que ses termes sont O(1) ; une boule d'entrée de rayon 1e-6 gonfle |Z| de 7 à 4e5. Avant de préenregistrer une méthode « boîtes certifiées par évaluation en boule », mesurer l'enclosure et le temps sur des rayons 0, 1e-6, 1e-2, 1e-1 (E1/ball_timing_probe.py). La piste F37 a été arrêtée avant gel pour cette raison ; ne pas la relancer sans modèle de Taylor ou principe de l'argument 1-D.
+
+## LL-28 (20 déc. 2026) — un comparateur de sorties doit être strict sur les types (PR amont #61)
+Notre script de rejeu comparait les JSON par `json.loads(a) == json.loads(b)`. En Python, `True == 1` et `1 == 1.0` : un booléen devenu nombre passait. Ce n'est pas notre auto-test qui l'a trouvé (ses huit contrôles changeaient des valeurs, jamais des types), c'est le mainteneur amont en l'intégrant. Règles :
+- comparer récursivement avec `type(x) is type(y)` avant `==` (ou comparer les textes JSON canoniques `json.dumps(sort_keys=True)`) ;
+- la liste de mutants d'un comparateur contient toujours un **changement de type** (`true`→`1`, `1`→`1.0`, `"1"`→`1`), une sélection vide et une sélection mal orthographiée, qui doivent échouer ;
+- la référence est lue en lecture seule, jamais réécrite par le rejeu.
+
+## LL-29 (20 déc. 2026) — avant un long run, faire passer UN élément de bout en bout
+Trois pannes évitables de la même famille, en deux jours :
+- F37e et F39 : une ligne orpheline copiée d'un autre script (`tot = sum(...)`) a planté l'**assemblage final**, après des heures de calcul ; reprise sur checkpoint, signalée dans RESULT ;
+- F40 : un `ctx.prec = 500` resté dans le code a fait échouer le contrôle C0 (3e-13 au lieu de 1e-90) ; vu au test à blanc, heureusement ;
+- harnais de rejeu : `f"CP-{n}"` au lieu de `f"CP-{n:03d}"`, plantage après le lancement en tâche de fond.
+Règles : (1) lancer d'abord un seul élément (`--only`, une bande, un σ) jusqu'à la **dernière ligne écrite** ; (2) `grep -n "prec\s*=" ` et chercher les variables non utilisées (`python -m pyflakes`) dans tout script copié ; (3) un checkpoint avant l'assemblage final, pour que l'assemblage seul puisse être rejoué.
+
+## LL-30 (20 déc. 2026) — « DIFFÈRE » n'est pas un résultat tant que la disposition n'est pas comprise
+Au premier rejeu des vérificateurs amont, 6 scripts sur 21 « différaient ». Aucun ne différait : un même `output.txt` concatène deux scripts (CP-113, CP-115), et CP-119 range chaque sortie dans son propre fichier. Règle : avant d'annoncer un écart, tester les concaténations et les autres fichiers de sortie, et inscrire la correspondance script → référence dans un **manifeste explicite**, jamais devinée par heuristique.
+
+## LL-31 (20 déc. 2026) — F42 : lire la bonne métrique d'un branch-and-bound, et se méfier d'un minimum « vu »
+- Le nombre de boîtes ouvertes en fin de parcours en profondeur (33, constant) ne mesure rien. Mesurer le **volume certifié** Σ 2^(−profondeur) : il était figé à 0,000248 entre 1e5 et 1e6 nœuds (M = 50), donc aucune progression ; il a atteint 1,0 pour M = 13.
+- Le minimum de |Z| vu aux centres décroissait (0,119 → 0,096 → 0,084) : c'est une borne **supérieure** du vrai minimum, qui n'était pas atteint. Une descente multi-départs (Adam, 300 départs) a donné 0,073. Ne jamais calculer une marge avec un minimum vu par la recherche elle-même (rappel de LL-11).
+- Une marge positive ne suffit pas : en dimension 15 la couverture est hors de portée (malédiction de la dimension), en dimension 6 elle se ferme en 90 s. Choisir M d'après la dimension, pas seulement d'après l'erreur de troncature.
+- Une nouvelle borne se teste contre un échantillonnage dense (≥ 300 points par boîte) **et** par un mutant qui retire le terme de reste, qui doit échouer.
+- L'exploration faite avant le préenregistrement est déclarée comme telle ; le σ qu'elle a choisi ne peut pas redevenir un paramètre libre du run préenregistré.
+
+## LL-32 (20 déc. 2026) — contacts et dépôts tiers
+- Les règles du dépôt amont interdisent tout « contact record » et détail personnel : le contenu d'un email se résume dans la description de la PR, sans nom, adresse, métier ni mention de l'email. L'email lui-même reste hors de tout dépôt (mémoire locale seulement).
+- Un mainteneur peut intégrer une contribution par son propre commit et fermer la PR : c'est un succès, à consigner avec le commit amont, et ses corrections sont des leçons pour nous (LL-28).
+- Une PR par jour au plus : la vérification de la date de la dernière PR passe avant toute préparation.
