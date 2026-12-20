@@ -13,3 +13,16 @@ Here F_σ(θ) = Σ a(n) n^(−σ) e^{i Σ_p k_p(n) θ_p} is the Bohr lift, with 
 - C3: far right, at σ = 6 the n = 1 term dominates and φ(6) lies within 1e-3 of log 6 (an exact consequence of Jensen's formula when |a(1)| > Σ_{n≥2}|a(n)|n^(−6)).
 - C4, planted controls of the estimator, same code: f(s) = 1 + b·2^(−s) has all its zeros on σ₀ = log₂ b, with density log 2/(2π) = 0.110318 per unit t. With b = 2^1.9 (σ₀ inside the strip), the estimate must be within 3 standard errors of 0.110318. With b = 2^2.6 (outside), it must be within 3 standard errors of 0.
 **Not claimed.** Nothing about where the zeros lie (beat alignment is F40's question), and nothing for σ < 1.55. o(T) is not quantified: a count off by more than the tolerance would show that the window is too short for the asymptotic, not that Jessen is wrong.
+
+## Frozen prediction (2026-12-20, tag `prereg/F35-pred`, before F40 reported any winding)
+Run `E1/jessen.py 200000 20000` (`E1/run_output.txt`, `E1/jessen_results.json`, 75 min on one core), every control passed:
+- C1: c is 0.05301 ± 0.00145 at N = 20000 and 0.05292 ± 0.00155 at N = 50000 (K = 50,000).
+- C2: φ is convex.
+- C3: φ(6) − log 6 = −4e-6.
+- C4: the planted case inside the strip gives 0.10984 ± 0.00047 (expected 0.110318), outside 0.00016 ± 0.00020.
+
+**c = 0.051410 ± 0.000685 per unit t.**
+- F40 prediction: n̂ = c·45.3236 = **2.33**, tolerance 2. **Success iff F40's certified total winding W ∈ {1, 2, 3, 4}.** W = 0 or W ≥ 5 refutes.
+- In-sample check (not the test): c·101.52 = 5.22 against the 6 zeros certified by F37.
+
+At the time of this freeze, F40's output contained only vertical boundary pieces (V0 … V8), and no winding had been computed.
