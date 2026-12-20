@@ -13,9 +13,9 @@ Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur 
 | ID | À vérifier | Tag / chemin | Commande | Attendu | V1 | V2 |
 |---|---|---|---|---|---|---|
 | VR-01 | Lean : 7 fichiers, axiomes standard, énoncés | `lean/CERTIFICATION.md` | `bash repro/lean_certify.sh` | `ALL OK` | partielle | **due** |
-| VR-02 | Q5 : `q5_ne_zero` dit-il ce que le README dit (hypothèse arcsin seule) ? | `lean/ArgBound/Q5.lean` | idem | — | non | **due** |
+| VR-02 | Q5 : `q5_ne_zero` dit-il ce que le README dit (hypothèse arcsin seule) ? | `lean/ArgBound/Q5.lean` | idem | — | non | **faite 20 déc. : reject (R9)** |
 | VR-03 | F22c-cert : zéros de la blende et de CsCl | `prereg/F22c-cert-a1` | `experiments/F22c_crystals_why/E1/CMD.txt` | 1,76173161316177 + 12,3044394673752 i ; 1,85488414074901 + 45,3097119638443 i | oui | **due** |
-| VR-04 | F30 : quatre zéros de `pent2` | `prereg/F30` | `experiments/F30_pent2_cert/E1/CMD.txt` | t = 3,8895 ; 13,2362 ; 14,9742 ; 21,2567 | **due** | **due** |
+| VR-04 | F30 : quatre zéros de `pent2` | `prereg/F30` | `experiments/F30_pent2_cert/E1/CMD.txt` | t = 3,8895 ; 13,2362 ; 14,9742 ; 21,2567 | **due** | **faite 20 déc. : accept_with_notes** |
 | VR-05 | F29 : test hors échantillon | `prereg/F29` | `experiments/F29_harmonic_holdout/PREREG.md` | voir `RESULT.md` | oui | **due** |
 | VR-06 | F18b–e : demi-plan sans zéro Re s ≥ 1,1323 | `prereg/F18-*` | `experiments/F18_beyond_lattices/` | voir `VERIFY_*.md` | oui | **due** |
 | VR-07 | Revue bibliographique : les items « U » et « S » (non lus en texte intégral) | `experiments/LIT_REVIEW_2026-12/HARMONIC.md` | lecture | statut de chaque référence | non | humain bienvenu |
@@ -23,7 +23,7 @@ Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur 
 | VR-09 | F33 : demi-plans zéro-libres du tore de Bohr (NaCl Re s ≥ 2,24 ; col Re s ≥ 2,48) | `prereg/F33-a1` | `experiments/F33_torus_cert/E1/CMD.txt` | tous les contrôles passent ; strips certifiés | non | **due** |
 | VR-10 | F37 : comptes de zéros de NaCl par principe de l'argument (t ≤ 3,1·T₂ ; extension t ≤ 11,1·T₂ en cours) | `prereg/F37p`, `prereg/F37e` | `experiments/F37_harmonic_localisation/E1/run_all.sh` | B₁ = 1, autres rectangles 0 | non | **due** |
 | VR-11 | F38 / `Harmonic.InfiniteZeros` : infinité de zéros (hypothèses explicites : sommabilité de r₃, zéro certifié, point w) | `prereg/F38` | `bash repro/lean_certify.sh` | `ALL OK` | non | **due** |
-| VR-12 | `Harmonic.Checkerboard`, `Harmonic.Triangular` : factorisations sous hypothèses de Jacobi et d'Eisenstein | `lean/Harmonic/` | idem | `ALL OK` | non | **due** |
+| VR-12 | `Harmonic.Checkerboard`, `Harmonic.Triangular` : factorisations sous hypothèses de Jacobi et d'Eisenstein | `lean/Harmonic/` | idem | `ALL OK` | non | **faite 20 déc. : accept_with_notes** |
 | VR-13 | F34 : résultat négatif (CsCl, blende) — relire la cause (marge de queue ≈ minimum du tore) | `prereg/F34-a1` | `experiments/F34_ionic_cert/E1/run2.sh` | aucune bande certifiée | non | souhaitée |
 
 ## Brief pour un agent d'une autre famille (à coller tel quel)

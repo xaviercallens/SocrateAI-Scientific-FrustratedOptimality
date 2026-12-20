@@ -12,3 +12,5 @@ Verification owed (V1, V2).
 - **Disclosed:** the script frozen under `prereg/F41` crashed (numpy missing) and was rewritten inside the result commit without an addendum. The first gate caught 3/4, because one of its mutants was a sound weakening (`E1/tail_upper_check_output.txt`). The corrected gate of addendum 2 catches 4/4 (`E1/mutants_f41_a2_output.txt`).
 - C2 of the first run named F22b's theta value 13.69098664761 a "direct sum"; F22b's direct cube sum is 13.69098663682.
 Tier: B proposed; one cross-family pass done (values accept, protocol reject, now addressed); a re-check of addenda 1-2 is owed.
+
+**Addendum 3 (2026-12-20).** Second cross-family pass (`../V2_batch1_gemini/REPORT.md`): accept_with_notes. The lower tail of C5/C6 now covers both D₃ cosets; v3 (`E1/dom_diamond_v3.py`, `E1/v3_run_output.txt`) gives k = 4413 again with every control passing, and the gate catches 5/5 including the verifier's tail/15 mutant (`E1/mutants_f41_a3_output.txt`).
