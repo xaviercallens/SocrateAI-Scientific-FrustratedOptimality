@@ -294,3 +294,6 @@ La V2 (Gemini) du vérificateur F42 a montré que supprimer le reste quadratique
 
 ## LL-35 (20 déc. 2026) — un mutant n'est « non sûr » que si on l'a prouvé, et un énoncé Lean se cite avec ses hypothèses
 F41 : (1) la porte de mutants attendait que « queue divisée par 2 » soit attrapé ; ce mutant était sûr (la queue utilisée vaut ~8× la vraie), donc l'échec 3/4 venait de la porte, pas du vérificateur. Avant de geler un mutant, borner la vraie quantité des deux côtés et vérifier que le mutant sort de l'intervalle. (2) RESULT.md appliquait `ZeroCountTwoSided` au diamant sans relire l'hypothèse `f 1 ≠ 0` ; toute phrase « couvert par le module X » doit citer les hypothèses de X et dire pourquoi chacune tient. (3) Un script gelé qui plante et qu'on réécrit exige un addendum, même pour un import.
+
+## LL-36 (20 déc. 2026) — un témoin planté doit garantir son propre compte
+F40 : le témoin g = Z + ε·1,3^(−s) annule g en s₀, mais rien n'empêchait un second zéro dans le rectangle ; l'enroulement certifié a donné 2 et le run de 16,5 h est resté sans verdict. Avant de geler un témoin planté, prouver le nombre de zéros attendu (Rouché : terme ajouté dominant sur le bord, ou facteur explicite) ; « il a donné 1 dans le pilote » n'est pas une preuve.
