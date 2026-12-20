@@ -1033,8 +1033,10 @@ identically and checked against a direct construction of the period-8 word; the 
 Rust tool \nolinkurl{rust/zetascan} scans such functions (3 tests pass). \emph{Lean~4} (\nolinkurl{lean/ArgBound}): modules
 compiled with standard axioms only: the per-prime argument bound $|\operatorname{Im}\operatorname{Log}(1-u)|\le\arcsin\|u\|$, its
 assembly for a ratio of Euler products, an integer tail bound, and \texttt{q5\_ne\_zero}: if the arcsin inequality holds at $\Re s>1$, then
-$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, from Mathlib's Euler products. The arcsin inequality itself is the Arb part and is
-not proved in Lean; a tail bound over primes is still missing.
+$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, from Mathlib's Euler products. Correction (v3.14, retraction R9 of the repository, found by a cross-family verifier): the Arb rounds certify the weaker
+arctan form of this inequality, and the arcsin form is false at their thresholds (it holds only from $\Re s\approx1.1504$), so
+\texttt{q5\_ne\_zero} as stated does not cover the half-plane above; an arctan version is in the repository, awaiting
+verification. The inequality itself is not proved in Lean; a tail bound over primes is still missing.
 
 \paragraph{Version 3.12: a harmonic notion of matter (repository, not peer reviewed; same-family first filter, cross-family check owed).}
 \emph{The picture.} A stretched string vibrates as a sum of partials whose pitches compose, and two sounding notes beat at the difference of their frequencies. Musical pitch is the logarithm of a frequency: an octave multiplies by $2$, a fifth by $3/2$, a fourth by $4/3$. A crystal lattice sum $Z(\sigma+it)=\sum_n a(n)\,n^{-\sigma}e^{-it\log n}$ is such a chord: the shell of norm $n$ is a partial of pitch $\log n$, its amplitude is $a(n)n^{-\sigma}$, and its phase turns at speed $\log n$ as $t$ advances. Two shells $n_1<n_2$ form the interval $n_2/n_1$ and beat with period $T=2\pi/\log(n_2/n_1)$ in $t$. A zero is an instant of perfect silence of the whole chord. The charges $\pm$ are opposite phases: two shells of opposite charge cancel when their phases align, two shells of the same sign when they are in antiphase, half a beat apart. The frustration of the programme is the tension between such competing contributions; a zero is where it resolves exactly (an image, not a derivation).

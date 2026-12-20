@@ -1092,7 +1092,10 @@ $1{,}85488414074901+45{,}3097119638443\,i$ (CsCl). Les autres zéros des balayag
 construction directe du mot de période~8 ; la chaîne elle-même et la borne de queue ne sont pas redérivées. L'outil Rust \nolinkurl{rust/zetascan} balaie ces fonctions
 (3 tests passent). \emph{Lean~4} (\nolinkurl{lean/ArgBound}) : modules compilés, axiomes standard seulement : la borne par premier $|\operatorname{Im}\operatorname{Log}(1-u)|\le\arcsin\|u\|$,
 son assemblage pour un rapport de produits d'Euler, une borne de queue entière, et \texttt{q5\_ne\_zero} : si l'inégalité en arcsin tient pour $\Re s>1$, alors
-$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, à partir des produits d'Euler de Mathlib. L'inégalité en arcsin relève d'Arb et n'est pas prouvée en Lean ; la borne
+$\tfrac12(1+3\cdot5^{-s})\zeta(s)+\tfrac12L(s,\chi_5)\neq0$, à partir des produits d'Euler de Mathlib. Correction (v3.14, rétractation R9 du dépôt, trouvée par un vérificateur d'une autre famille) : les rondes Arb certifient la forme
+plus faible en arctan de cette inégalité, et la forme en arcsin est fausse à leurs seuils (elle ne tient qu'à partir de
+$\Re s\approx1{,}1504$) ; \texttt{q5\_ne\_zero} tel quel ne couvre donc pas le demi-plan ci-dessus ; une version en arctan est
+dans le dépôt, en attente de vérification. L'inégalité n'est pas prouvée en Lean ; la borne
 de queue sur les nombres premiers manque encore.
 
 \paragraph{Version 3.12 : une notion harmonique de la matière (dépôt, non relu par des pairs ; premier filtre de même famille, contrôle inter-familles dû).}

@@ -1,6 +1,6 @@
 # SocrateAI-Scientific-FrustratedOptimality
 
-DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.12.0 : [10.5281/zenodo.25409060](https://doi.org/10.5281/zenodo.25409060) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
+DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.14.0 : [10.5281/zenodo.25466128](https://doi.org/10.5281/zenodo.25466128) — v3.12.0 : [10.5281/zenodo.25409060](https://doi.org/10.5281/zenodo.25409060) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
