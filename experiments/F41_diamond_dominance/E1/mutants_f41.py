@@ -6,7 +6,8 @@ out = os.path.join(here, "..", "M1"); os.makedirs(out, exist_ok=True)
 M = {
     "tail_dropped_from_margin": ("for n, k in items[1:]), arb(0)) + tail_d(s)", "for n, k in items[1:]), arb(0))"),
     "tail_without_4_power": ("for n, k in items[1:]), arb(0)) + tail_d(s)", "for n, k in items[1:]), arb(0)) + tail3(s)"),
-    "tail_halved": ("def tail_d(s): return arb(4) ** s * tail3(s)", "def tail_d(s): return arb(4) ** s * tail3(s) / 2"),
+    # addendum 2: tail/2 is a sound weakening (tail_upper_check.py); tail/20 is unsound (below C5's lower bound at 2.2)
+    "tail_div20": ("def tail_d(s): return arb(4) ** s * tail3(s)", "def tail_d(s): return arb(4) ** s * tail3(s) / 20"),
     "wrong_lattice": ("ok = (pa == 0 and pb == 0 and pc == 0 and (a + b + c) % 4 == 0) or (pa == 1 and pb == 1 and pc == 1 and (a + b + c) % 4 == 3)",
                       "ok = (pa == pb == pc)"),
 }

@@ -1,0 +1,5 @@
+s=4400/2000 tail_d=[0.191587 +/- 3.11e-7] upper_true=[0.0244679 +/- 3.42e-8] halved_sound=True div20_sound=False
+s=4413/2000 tail_d=[0.179629 +/- 3.36e-7] upper_true=[0.0229472 +/- 1.40e-8] halved_sound=True div20_sound=False
+s=4500/2000 tail_d=[0.116946 +/- 4.78e-7] upper_true=[0.0149672 +/- 9.78e-9] halved_sound=True div20_sound=False
+s=6000/2000 tail_d=[0.000100169 +/- 1.54e-10] upper_true=[1.31962e-5 +/- 1.22e-12] halved_sound=True div20_sound=False
+s=7000/2000 tail_d=[1.07558e-6 +/- 3.89e-12] upper_true=[1.44248e-7 +/- 3.72e-14] halved_sound=True div20_sound=False
