@@ -21,6 +21,7 @@ chacun relu par un second agent ou par le propriétaire (règles 2 et 3 de `AGEN
 | L2 | S2 : série de l'énergie de A2 | idem, dépend de L1 | ouvert |
 | L3 | zéros de Leech vérifiés par Lean | arithmétique d'intervalles vérifiée | **fait** (17 déc. 2026) : F1.0–F1.2 de `LeechZeros.lean`, 51 zéros (M3′), une infinité (M4) ; tier A par décision de Xav (`LL.md`, LL-14) |
 | Z1 | brouillon Zenodo | F1, F2, F4 relus ; décision humaine | **bloqué : porte humaine** |
+| A2-Sp | application GKP 3 modes ($d=6$) : $\Phi_6^{\mathrm{amb,Sp}} \ge \Phi_6 \ge t_6 > 0$ (Arb) + exploration `frustopt` sur $\mathbb{H}_3$ | design validé, `prereg/A2-Sp` tagué, puis certificat Arb + vérification indépendante | **design prêt** (`experiments/F8_decisive/DESIGN_AXE_A2_BOSONIC_GKP.md`), **bloqué : après A2 + porte humaine** |
 
 ## Portes humaines (jamais franchies par un agent seul)
 
