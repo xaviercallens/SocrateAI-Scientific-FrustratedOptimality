@@ -1,0 +1,10 @@
+'AP0076d.neg_seven_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.neg_one_four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.doubled_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.doubled_product_nine_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.neg_one_not_three_squares_mod_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.trace_sq_le_rank_mul_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.trace_rank_sharp_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.det_dvd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=31
