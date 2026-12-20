@@ -1,0 +1,22 @@
+draw 0 (p_tetrad=0.0): new class 1, A4=42, A8=591
+draw 1 (p_tetrad=0.0): new class 2, A4=12, A8=711
+draw 2 (p_tetrad=0.0): new class 3, A4=6, A8=735
+draw 10 (p_tetrad=0.0): new class 4, A4=18, A8=687
+draw 22 (p_tetrad=0.0): new class 5, A4=0, A8=759
+draw 47 (p_tetrad=0.0): new class 6, A4=24, A8=663
+draw 250 (p_tetrad=0.0): new class 7, A4=30, A8=639
+draw 1501 (p_tetrad=0.6): new class 8, A4=42, A8=591
+draw 1510 (p_tetrad=0.9): new class 9, A4=66, A8=495
+class A4=  0 |Aut|=244823040 mass=2534272925184000
+class A4=  6 |Aut|=8847360 mass=70128083601576000
+class A4= 12 |Aut|=7962624 mass=77920092890640000
+class A4= 18 |Aut|=42467328 mass=14610017416995000
+class A4= 24 |Aut|=108380160 mass=5724741518496000
+class A4= 30 |Aut|=1061683200 mass=584400696679800
+class A4= 42 |Aut|=6936330240 mass=89449086226500
+class A4= 42 |Aut|=14566293504 mass=42594802965000
+class A4= 66 |Aut|=980995276800 mass=632468286450
+classes 9 mass 171634285407048750 expected 171634285407048750 MASS_OK
+negative control: dropping any one class breaks the mass identity
+weighted mean A4 10626/1025 target C(24,4)/1025 = 10626/1025 MEAN_OK
+rc=0
