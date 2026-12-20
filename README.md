@@ -43,9 +43,16 @@ Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne
 |---|---|---|---|
 | NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
 | col | Re ≈ 2,27 | Re s ≥ 2,531 | **Re s ≥ 2,48** |
-| blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée |
+| blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée ; F42 (exploration f64, non certifiée) : CsCl sans zéro à σ = 2,315 en f64 avec le mode « lisse » |
 
 Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
+
+## Nouveau dans v3.13 (19–20 décembre 2026, tout est proposé et non vérifié par une autre famille de modèles)
+
+- **Comptes certifiés de zéros (principe de l'argument, modèles de Taylor, Arb).** NaCl chargé, t ≤ 11,1 T₂ : six zéros, tous dans les bandes préenregistrées (F37) ; ordre à cinq états pent2 : cinq zéros dans les bandes prédites (F39). Recensement hors échantillon de NaCl pour 11,1 < t/T₂ ≤ 16,1 **en cours** (F40, préenregistré, aucune fenêtre lue).
+- **Lean 4 (`lean/Harmonic/`, axiomes standard seulement).** Σ r₃(n) n^(−σ) sommable pour σ > 3/2 ; les zéros d'une série de Dirichlet ayant un zéro dans son demi-plan de convergence absolue sont relativement denses ; comptage linéaire des zéros, minoration et majoration (Jensen) uniformes en hauteur ; χ₃ égal au caractère de Mathlib. Conséquence (F38) : une infinité de zéros pour NaCl, blende, CsCl, pent2, diamant (F41 : demi-plan de dominance 2,2065) et fluorite (vue depuis un Ca, conditionnelle à cette convention d'origine).
+- **Exploration F42** : le mur de F34 (erreur de troncature égale au minimum sur le tore) cède en principe avec une somme principale sur tous les entiers lisses et une borne de second ordre ; CsCl sans zéro à σ = 2,315 en flottants seulement. Rien n'est revendiqué avant un préenregistrement et un vérificateur Arb adapté : [`experiments/F42_smooth_torus/EXPLORATION.md`](experiments/F42_smooth_torus/EXPLORATION.md).
+- **Contributions extérieures** : vérification indépendante de WC4 et du conducteur 43 intégrée par le mainteneur d'un dépôt public de recherche arithmétique (PR #60, close avec crédit), puis rejeu propre des 35 vérificateurs Python de ce dépôt (PR #61, ouverte). Les limites signalées par le mainteneur sont notées dans [`RESULTS_LOG.md`](RESULTS_LOG.md).
 
 ## Zéros de Leech dans Re s > 12 : ce qui est connu, ce que nous ajoutons
 
