@@ -94,7 +94,7 @@ fn main() {
         if let (Some(dir), true) = (&cert_dir, open == 0 && nodes <= cap) {
             let body: Vec<String> = leaves.iter().map(|l| format!("[{}]", l.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","))).collect();
             let js = format!("{{\"material\":\"{}\",\"M\":{},\"N\":{},\"sigma_search\":{},\"pad\":{},\"dim\":{},\"primes\":{:?},\"smooth\":{},\"o2\":{},\"leaves\":[{}]}}", mat, m, nn, s, pad, d, pr, smooth, o2, body.join(","));
-            std::fs::write(format!("{}/cert_{}_{:.3}.json", dir, mat, s), js).unwrap();
+            std::fs::write(format!("{}/cert_{}_{:.4}.json", dir, mat, s), js).unwrap();
         }
         s += st;
     }

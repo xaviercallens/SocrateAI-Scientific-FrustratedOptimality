@@ -1,0 +1,33 @@
+== mode ''
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=25560 second_order=4838 certified=True worst_lower_endpoint=0.000000
+control STRIP_CERTIFIED: pass 
+real	3m45.528s
+rc=0
+== mode '--plant'
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.3975,2.4025] M=13 N=20000 terms=527 slack=[0.0599105 +/- 6.72e-10] leaves=30398 first_order=0 second_order=0 certified=False worst_lower_endpoint=-0.146276
+control C3_planted_zero_not_certified: pass 
+real	0m25.058s
+rc=0
+== mode 'drop_leaf'
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 30397}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+real	0m0.457s
+rc=2
+== mode '--sound'
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+control C5_bounds_below_point_values: pass {'violations': 0}
+real	0m28.659s
+rc=0

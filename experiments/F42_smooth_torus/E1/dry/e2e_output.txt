@@ -1,0 +1,33 @@
+== cscl [2.400,2.405] search at 2.4025, pad 0.006
+cscl sigma=2.4025 CERT_NO_ZERO(f64) nodes=47375 open=0 min|Ztrunc| centre=0.1403 slack=0.0620 certified_volume=1.000000
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.400,2.405] M=13 N=20000 terms=528 slack=[0.0608451 +/- 4.83e-8] leaves=23688 first_order=18530 second_order=5158 certified=True worst_lower_endpoint=0.000010
+control STRIP_CERTIFIED: pass 
+rc=0
+--- controls on the top cscl certificate
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.400,2.405] M=13 N=20000 terms=527 slack=[0.0592720 +/- 5.00e-8] leaves=23688 first_order=0 second_order=0 certified=False worst_lower_endpoint=-0.143305
+control C3_planted_zero_not_certified: pass 
+control --plant rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 23687}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+control drop_leaf rc=2
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+control C5_bounds_below_point_values: pass {'violations': 0}
+control --sound rc=0
+ALLDONE
+
+real	4m11.484s
+user	4m11.229s
+sys	0m0.242s
