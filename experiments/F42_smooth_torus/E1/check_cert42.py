@@ -14,6 +14,7 @@ import sys, os, json, random
 from fractions import Fraction
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "repro"))
 from prereg_guard import Guard
+from torus_partition_check import is_partition   # addendum 1: exact partition, not only Kraft + prefix-free
 from flint import arb, ctx
 ctx.prec = 200
 
@@ -84,7 +85,8 @@ def main():
     if mode == "drop_leaf": leaves = leaves[1:]
     kraft = sum(Fraction(1, 2 ** len(l)) for l in leaves); srt = sorted(leaves)
     prefix_free = all(srt[i + 1][:len(srt[i])] != srt[i] for i in range(len(srt) - 1))
-    G.control("C1_complete_tree" + ("_" + mode if mode == "drop_leaf" else ""), kraft == 1 and prefix_free, {"kraft": str(kraft), "leaves": len(leaves)})
+    partition = is_partition(leaves, d)
+    G.control("C1_complete_tree" + ("_" + mode if mode == "drop_leaf" else ""), kraft == 1 and prefix_free and partition, {"kraft": str(kraft), "leaves": len(leaves), "exact_partition": partition})
     if mode == "drop_leaf": G.require(); return
     a = exact_coefs(mat, N)
     if mode == "--plant": a[next(n for n in range(1, N + 1) if a[n] != 0)] = 0
