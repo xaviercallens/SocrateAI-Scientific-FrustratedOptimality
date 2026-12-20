@@ -1,0 +1,1 @@
+{"material": "cscl", "M": 13, "N": 20000, "sigma_search": 2.4, "pad": 0.0, "dim": 6, "primes": [2, 3, 5, 7, 11, 13], "smooth": true, "o2": true, "leaves": []}

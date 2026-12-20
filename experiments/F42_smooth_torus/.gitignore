@@ -1,3 +1,8 @@
 E1/certs/
 E1/dry/e2e/certs/
 E1/dry/*.json
+M1/
+E1/dry/*/certs/
+E1/run_output.txt
+E1/start.txt
+E1/lean_certify_output.txt

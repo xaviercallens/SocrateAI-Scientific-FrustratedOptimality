@@ -1,0 +1,53 @@
+=== Q7 STAGE 1: INDEPENDENT NUMPY CHECK (system python3, NO python-flint) ===
+Smooth terms |S|=528, non-smooth terms=6141
+f64 non-smooth(2.3975) = 0.056278332270
+f64 tail(2.3975,20000) = 0.001005891123
+f64 strip E            = 0.004203802239
+f64 total slack        = 0.061488025633 (checker printed [0.0614880 +/- 2.57e-8])
+
+--- Cohort: 20_uniform_random_leaves (20 leaves x 200 random points = 4000 evaluations/sigma) ---
+  sigma=2.3975: min |Z_S| across 4000 pts = 0.1450198293 (leaf #5348, depth=22), margin over printed slack = +0.08353180
+  sigma=2.4000: min |Z_S| across 4000 pts = 0.1454881507 (leaf #5348, depth=22), margin over printed slack = +0.08400013
+  sigma=2.4025: min |Z_S| across 4000 pts = 0.1459502314 (leaf #5348, depth=22), margin over printed slack = +0.08446221
+  Per-leaf min |Z_S| on the 20 random leaves (sigma=2.3975 vs sigma=2.4025):
+    leaf #19909 (depth 21): min@2.3975=0.17233375 (margin +0.110846), min@2.4025=0.17299616 (margin +0.111508)
+    leaf # 2941 (depth 21): min@2.3975=0.17574702 (margin +0.114259), min@2.4025=0.17620141 (margin +0.114713)
+    leaf #17543 (depth 19): min@2.3975=0.18589308 (margin +0.124405), min@2.4025=0.18625205 (margin +0.124764)
+    leaf # 3113 (depth 22): min@2.3975=0.15826565 (margin +0.096778), min@2.4025=0.15900853 (margin +0.097521)
+    leaf # 9502 (depth 21): min@2.3975=0.17290861 (margin +0.111421), min@2.4025=0.17347916 (margin +0.111991)
+    leaf #12678 (depth 13): min@2.3975=0.33038115 (margin +0.268893), min@2.4025=0.32938573 (margin +0.267898)
+    leaf #18237 (depth 16): min@2.3975=0.29509370 (margin +0.233606), min@2.4025=0.29420623 (margin +0.232718)
+    leaf # 9628 (depth 19): min@2.3975=0.17955828 (margin +0.118070), min@2.4025=0.18011253 (margin +0.118625)
+    leaf # 7418 (depth 19): min@2.3975=0.19125538 (margin +0.129767), min@2.4025=0.19171670 (margin +0.130229)
+    leaf #18468 (depth 12): min@2.3975=0.38139157 (margin +0.319904), min@2.4025=0.37951617 (margin +0.318028)
+    leaf #11590 (depth 17): min@2.3975=0.26626353 (margin +0.204776), min@2.4025=0.26579713 (margin +0.204309)
+    leaf #19840 (depth 21): min@2.3975=0.18813860 (margin +0.126651), min@2.4025=0.18851680 (margin +0.127029)
+    leaf #29242 (depth 16): min@2.3975=0.25764497 (margin +0.196157), min@2.4025=0.25711132 (margin +0.195623)
+    leaf #  509 (depth 22): min@2.3975=0.16287469 (margin +0.101387), min@2.4025=0.16360743 (margin +0.102119)
+    leaf #19759 (depth 18): min@2.3975=0.21300828 (margin +0.151520), min@2.4025=0.21309265 (margin +0.151605)
+    leaf # 5348 (depth 22): min@2.3975=0.14501983 (margin +0.083532), min@2.4025=0.14595023 (margin +0.084462)
+    leaf #17767 (depth 16): min@2.3975=0.28596311 (margin +0.224475), min@2.4025=0.28549992 (margin +0.224012)
+    leaf #  792 (depth 22): min@2.3975=0.16779912 (margin +0.106311), min@2.4025=0.16832863 (margin +0.106841)
+    leaf #23851 (depth 17): min@2.3975=0.25032860 (margin +0.188841), min@2.4025=0.25007597 (margin +0.188588)
+    leaf #10108 (depth 21): min@2.3975=0.19097769 (margin +0.129490), min@2.4025=0.19121581 (margin +0.129728)
+
+--- Cohort: 20_deepest_leaves_near_minima (20 leaves x 200 random points = 4000 evaluations/sigma) ---
+  sigma=2.3975: min |Z_S| across 4000 pts = 0.1316359762 (leaf #60, depth=23), margin over printed slack = +0.07014795
+  sigma=2.4000: min |Z_S| across 4000 pts = 0.1322069407 (leaf #60, depth=23), margin over printed slack = +0.07071892
+  sigma=2.4025: min |Z_S| across 4000 pts = 0.1327706376 (leaf #60, depth=23), margin over printed slack = +0.07128261
+
+ALL 8000*3 POINT EVALUATIONS STRICTLY EXCEED CHECKER SLACK 0.0614880257.
+
+=== Q7 STAGE 2: 50-DIGIT MPMATH CROSS-VERIFICATION (flint NOT imported) ===
+50-digit non-smooth(2.3975) = 0.05627833226986489354677253
+50-digit tail(2.3975,20000) = 0.001005891123207256725188122
+50-digit strip term E       = 0.004203802239499553039394345
+50-digit total slack        = 0.06148802563257170331135499
+|slack_mp - 0.0614880|      = 2.5632572e-8 (<= 2.57e-8: True)
+  20_uniform_random_leaves sigma=2.3975 leaf=#5348: mpmath=0.1450198292779155, |mpmath - numpy|=3.409e-17, margin=0.08353180365
+  20_uniform_random_leaves sigma=2.4000 leaf=#5348: mpmath=0.1454881507208119, |mpmath - numpy|=1.688e-17, margin=0.08400012509
+  20_uniform_random_leaves sigma=2.4025 leaf=#5348: mpmath=0.1459502314163808, |mpmath - numpy|=1.264e-16, margin=0.08446220578
+  20_deepest_leaves_near_minima sigma=2.3975 leaf=#60: mpmath=0.1316359762117182, |mpmath - numpy|=3.698e-16, margin=0.07014795058
+  20_deepest_leaves_near_minima sigma=2.4000 leaf=#60: mpmath=0.1322069407049335, |mpmath - numpy|=2.666e-17, margin=0.07071891507
+  20_deepest_leaves_near_minima sigma=2.4025 leaf=#60: mpmath=0.1327706375909042, |mpmath - numpy|=3.085e-16, margin=0.07128261196
+MPMATH 50-DIGIT CROSS-CHECK PASSED.

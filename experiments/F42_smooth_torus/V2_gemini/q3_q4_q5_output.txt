@@ -1,0 +1,45 @@
+=== Q4: INDEPENDENT COEFFICIENT VERIFICATION ===
+N=2000: cscl nonzero_shells=668 diffs_vs_checker=0 diffs_vs_rust=0
+N=2000: zns  nonzero_shells=480 diffs_vs_checker=0 diffs_vs_rust=0
+  First 10 nonzero shells cscl: [(3, -8), (4, 6), (8, 12), (11, -24), (12, 8), (16, 6), (19, -24), (20, 24), (24, 24), (27, -32)]
+  First 10 nonzero shells zns : [(3, -4), (8, 12), (11, -12), (16, 6), (19, -12), (24, 24), (27, -16), (32, 12), (35, -24), (40, 24)]
+N=20000: cscl nonzero_shells=6669 diffs_vs_checker=0 diffs_vs_rust=0
+N=20000: zns  nonzero_shells=4794 diffs_vs_checker=0 diffs_vs_rust=0
+  Cross-check vs F32 coef_cscl.json (N=20000): identical support (6669 shells), max |diff|=0.000e+00
+  Cross-check vs F32 coef_zns.json (N=20000): identical support (4794 shells), max |diff|=0.000e+00
+
+=== Q3: GEOMETRY & C1 COVERING AUDIT ===
+Dry cert cert_cscl_2.400.json: leaves=30398, dim=6, min_depth=8, max_depth=23
+True recursive single-axis binary partition check on dry cert: True (ok)
+Max splits on a single axis in dry cert: 7
+Max |Rust_f64_centre - dyadic_pi_f64| across all 30398 leaves: 8.882e-16
+Max |Rust_f64_halfwidth - dyadic_pi_f64| across all 30398 leaves: 0.000e+00
+Counterexample leaves=[[0],[2]]: kraft=1, prefix_free=True, true_partition=False (mixed split axes [0, 1] at depth 0 (prefix ()))
+
+--- Testing permutation-of-one-box exploit against unmodified check_cert42.py ---
+Generated 1024 distinct depth-10 paths; number of distinct geometric boxes covered = 1 (volume 1/1024 of torus!)
+Unmodified check_cert42.py on 1-box exploit at [2.008, 2.012] (CsCl rebel zero Re~2.0105): rc=2
+    control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+    control C0_cert_header: pass {'M': 13, 'N': 20000}
+    control C1_complete_tree: pass {'kraft': '1', 'leaves': 1024}
+    control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+    cscl strip [2.008,2.012] M=13 N=20000 terms=528 slack=[0.442308 +/- 4.32e-7] leaves=1024 first_order=0 second_order=0 certified=False worst_lower_endpoint=-3.880841
+    control STRIP_CERTIFIED: FAIL 
+    NO VERDICT: control failure in STRIP_CERTIFIED
+Unmodified check_cert42.py on 1-box exploit at [1.852, 1.856] (CsCl Rouche-certified zero 1.854884+45.309712i): rc=2
+    control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+    control C0_cert_header: pass {'M': 13, 'N': 20000}
+    control C1_complete_tree: pass {'kraft': '1', 'leaves': 1024}
+    control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+    cscl strip [1.852,1.856] M=13 N=20000 terms=528 slack=[1.39962 +/- 2.90e-6] leaves=1024 first_order=0 second_order=0 certified=False worst_lower_endpoint=-7.809483
+    control STRIP_CERTIFIED: FAIL 
+    NO VERDICT: control failure in STRIP_CERTIFIED
+
+=== Q5: ARB / PYTHON-FLINT RIGOR PROBES ===
+Ball crossing 0: b=[+/- 1.01e-10], b*b+b*b=[+/- 2.01e-20], lower=[-2.000000007212982185596235258e-20 +/- 4.12e-48], (b*b+b*b).sqrt()=nan
+  (rt - arb('0.06')).lower() = nan, > 0 is False
+  nan_ball=nan, nan_ball.lower()=nan, nan_ball.lower() > 0 is False
+  nan_ball.upper() < arb(1).upper() is False
+x=[-0.123456789012345678901235 +/- 5.33e-25], type(x.abs_upper())=<class 'flint.types.arb.arb'>, au=[0.1234567890123456789012346679 +/- 1.00e-29], au >= abs(x).upper() is True
+ph=3/4: cos_pi overlaps -sqrt(2)/2: True, sin_pi overlaps +sqrt(2)/2: True
+Depth 120 dyadic (2^120+1)/2^120: rad=[2.524354896707237777317531409e-29 +/- 9.52e-58] (non-zero rad means rigorous enclosure even above 96-bit prec!)

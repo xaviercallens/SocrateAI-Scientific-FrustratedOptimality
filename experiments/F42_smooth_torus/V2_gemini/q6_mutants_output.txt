@@ -1,0 +1,122 @@
+=== BASELINE REPLAY (with exact unrounded worst.lower() printed) ===
+[baseline mode=''] rc=0 (325.14s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=25560 second_order=4838 certified=True worst_lower_endpoint=0.000000 exact_worst_lower=[1.425921246068745676592270833e-7 +/- 4.03e-35]
+   control STRIP_CERTIFIED: pass
+[baseline mode='--plant'] rc=0 (45.82s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=527 slack=[0.0599105 +/- 6.72e-10] leaves=30398 first_order=0 second_order=0 certified=False worst_lower_endpoint=-0.146276 exact_worst_lower=[-0.1462762429510724836134095230 +/- 3.56e-30]
+   control C3_planted_zero_not_certified: pass
+[baseline mode='drop_leaf'] rc=2 (0.71s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 30397}
+   NO VERDICT: control failure in C1_complete_tree_drop_leaf
+[baseline mode='--sound'] rc=0 (101.87s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+
+=== MUTANT SUITE ON DRY CERTIFICATE [2.3975, 2.4025] ===
+
+--- M1a_flip_dre_sign: Flip sign of Re(dZ_S/dtheta_j) only (line 70) ---
+[M1a_flip_dre_sign mode=''] rc=2 (30.56s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=120 second_order=60 certified=False worst_lower_endpoint=-0.001408
+   control STRIP_CERTIFIED: FAIL 
+   NO VERDICT: control failure in STRIP_CERTIFIED
+[M1a_flip_dre_sign mode='--sound'] rc=0 (33.84s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+
+--- M1b_flip_both_derivs: Flip sign of BOTH Re and Im of dZ_S/dtheta_j (line 70; |-g_j| == |g_j| invariant) ---
+[M1b_flip_both_derivs mode='--sound'] rc=0 (47.27s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+
+--- M2a_drop_half_factor: Drop the 1/2 factor in quadratic remainder (- quad / 2 -> - quad, line 72) ---
+[M2a_drop_half_factor mode=''] rc=2 (41.31s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=38 second_order=0 certified=False worst_lower_endpoint=-0.079381
+   control STRIP_CERTIFIED: FAIL 
+   NO VERDICT: control failure in STRIP_CERTIFIED
+[M2a_drop_half_factor mode='--sound'] rc=0 (53.16s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+
+--- M2b_drop_quad_term: Unsoundly drop entire quadratic remainder (- quad / 2 -> removed, line 72) ---
+[M2b_drop_quad_term mode=''] rc=0 (267.08s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0614880 +/- 2.57e-8] leaves=30398 first_order=25560 second_order=4838 certified=True worst_lower_endpoint=0.000000
+   control STRIP_CERTIFIED: pass
+[M2b_drop_quad_term mode='--sound'] rc=0 (36.49s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+[M2b_drop_quad_term mode='--plant'] rc=0 (117.52s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=527 slack=[0.0599105 +/- 6.72e-10] leaves=30398 first_order=9859 second_order=292 certified=False worst_lower_endpoint=-0.030167
+   control C3_planted_zero_not_certified: pass
+[M2b_drop_quad_term mode='drop_leaf'] rc=2 (0.49s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 30397}
+   NO VERDICT: control failure in C1_complete_tree_drop_leaf
+
+--- M3_drop_strip_E: Unsoundly drop strip-widening term E from slack (line 112) ---
+[M3_drop_strip_E mode=''] rc=0 (245.84s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=528 slack=[0.0572842 +/- 2.34e-8] leaves=30398 first_order=27204 second_order=3194 certified=True worst_lower_endpoint=0.000001
+   control STRIP_CERTIFIED: pass
+[M3_drop_strip_E mode='--sound'] rc=0 (46.45s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   control C5_bounds_below_point_values: pass {'violations': 0}
+[M3_drop_strip_E mode='--plant'] rc=0 (36.98s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree: pass {'kraft': '1', 'leaves': 30398}
+   control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+   cscl strip [2.3975,2.4025] M=13 N=20000 terms=527 slack=[0.0572842 +/- 2.34e-8] leaves=30398 first_order=0 second_order=0 certified=False worst_lower_endpoint=-0.143650
+   control C3_planted_zero_not_certified: pass
+[M3_drop_strip_E mode='drop_leaf'] rc=2 (0.64s)
+   control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+   control C0_cert_header: pass {'M': 13, 'N': 20000}
+   control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 30397}
+   NO VERDICT: control failure in C1_complete_tree_drop_leaf

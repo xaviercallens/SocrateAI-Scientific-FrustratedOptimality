@@ -1,0 +1,8 @@
+=== COMPUTATIONAL EXPLANATION OF SURVIVING MUTANTS ===
+1. M1b (flip both dre & dim): exact bit-equality lb2_orig == lb2_M1b on 40/40 leaves (|-g_j| == |g_j|).
+2. M2b (drop -quad/2) on C5's exact 40 sampled leaves (seed=42):
+   - Leaves where lb2_no_quad > lb1: 40/40
+   - Min (|Z_S(x)| - max(lb1, lb2_no_quad)) over C5's 10 interior random pts/leaf: +1.338253e-03 (> 0, hence C5 reported violations=0!)
+   - Violations at the 1 adversarial gradient corner c - sgn(g)*h on the SAME 40 leaves:
+       Unmodified check_cert42.py: 0/40 violations (sound!)
+       M2b (dropped -quad/2)     : 1/40 violations! (max overshoot = +2.897726e-03)

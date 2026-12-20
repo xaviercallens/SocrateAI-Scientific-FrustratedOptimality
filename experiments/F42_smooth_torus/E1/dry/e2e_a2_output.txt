@@ -1,0 +1,42 @@
+drop_quadratic_remainder     rc=2 CAUGHT by C5_bounds_below_point_values
+plus_linear_term             rc=2 CAUGHT by C5_bounds_below_point_values
+drop_first_order_variation   rc=2 CAUGHT by C5_bounds_below_point_values
+E_not_added_to_slack         rc=2 CAUGHT by C6_strip_term_bounds_sigma_variation
+E_zero                       rc=2 CAUGHT by C6_strip_term_bounds_sigma_variation
+nonsmooth_dropped            rc=2 CAUGHT by C6_strip_term_bounds_sigma_variation
+mutants caught: 6/6 ALL_CAUGHT
+== cscl [2.400,2.405] search at 2.4025, pad 0.006
+cscl sigma=2.4025 CERT_NO_ZERO(f64) nodes=47375 open=0 min|Ztrunc| centre=0.1403 slack=0.0620 certified_volume=1.000000
+5d27d01f0585c7df782eadcfba4488d5b8f44fff98883cc04f066434aeda0dde  experiments/F42_smooth_torus/E1/dry/e2e_a2/certs/cert_cscl_2.4025.json
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.400,2.405] M=13 N=20000 terms=528 slack=[0.0608451 +/- 4.83e-8] leaves=23688 first_order=18530 second_order=5158 certified=True worst_lower_bound=[9.7103436e-6 +/- 2.81e-14]
+control STRIP_CERTIFIED: pass 
+rc=0
+--- controls on the top cscl certificate
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+cscl strip [2.400,2.405] M=13 N=20000 terms=527 slack=[0.0592720 +/- 5.00e-8] leaves=23688 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.14330531 +/- 3.28e-10]
+control C3_planted_zero_not_certified: pass 
+control --plant rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '65535/65536', 'leaves': 23687, 'exact_partition': False}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+control drop_leaf rc=2
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 23688, 'exact_partition': True}
+control C2_tail_formula_exceeds_exact: pass [0.0090747225 +/- 1.21e-11]
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00418312 +/- 2.86e-9]', 'slack_decomposition': True}
+control --sound rc=0
+ALLDONE
+
+real	9m25.120s
+user	9m24.016s
+sys	0m0.605s

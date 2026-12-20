@@ -64,6 +64,7 @@ def evaluate(T, cn, hn, D, pi, slack=None):
         khp = arb(sum(k * hn[j] for j, k in nz)) * ipi; var += wabs[i] * khp; quad += wabs[i] * khp * khp
         terms.append((nz, cs, sn))
     lb1 = (re * re + im * im).sqrt() - var
+    evaluate.last_grad = None
     if slack is not None and (lb1 - slack).lower() > 0: return lb1, None, re, im
     import math
     phi = Fraction(math.atan2(float(im.mid()), float(re.mid()))).limit_denominator(10 ** 12); P = q(phi)
@@ -74,13 +75,29 @@ def evaluate(T, cn, hn, D, pi, slack=None):
             dre[j] = dre[j] - w[i] * k * sn; dim[j] = dim[j] - w[i] * k * cs
     lin = sum(((u_r * dre[j] + u_i * dim[j]).abs_upper() * arb(hn[j]) * ipi for j in range(d)), arb(0))
     lb2 = u_r * re + u_i * im - lin - quad / 2
+    evaluate.last_grad = [u_r * dre[j] + u_i * dim[j] for j in range(d)]
     return lb1, lb2, re, im
 
+def absZ_upper(re, im):
+    """Upper bound for |re + i im| without a square root of a ball crossing 0 (addendum 2)."""
+    return (re.abs_upper() ** 2 + im.abs_upper() ** 2).sqrt()
+
+MODES = ("", "--plant", "drop_leaf", "--sound")
+
 def main():
+    if len(sys.argv) not in (5, 6) or (len(sys.argv) == 6 and sys.argv[5] not in MODES):
+        print("usage: check_cert42.py <cscl|zns> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]"); sys.exit(2)
     mat, path, s1s, s2s = sys.argv[1:5]; mode = sys.argv[5] if len(sys.argv) > 5 else ""
+    if mat not in ("cscl", "zns"): print("material"); sys.exit(2)
+    s1, s2 = Fraction(s1s), Fraction(s2s)
+    if not Fraction(3, 2) < s1 < s2: print("need 3/2 < s1 < s2"); sys.exit(2)
     G = Guard(); G.pi_check(arb.pi()); ctx.prec = 96   # pi check at 200 bits, working precision 96 bits
-    cert = json.load(open(path)); M, N = cert["M"], cert["N"]; pr = primes(M); d = len(pr)
-    G.control("C0_cert_header", d == cert["dim"] and pr == cert["primes"] and cert.get("smooth") is True and cert.get("o2") is True, {"M": M, "N": N})
+    cert = json.load(open(path)); M, N = cert["M"], cert["N"]
+    ints = type(M) is int and type(N) is int and type(cert["dim"]) is int
+    pr = primes(M) if ints else []; d = len(pr)
+    G.control("C0_cert_header", ints and cert.get("material") == mat and d == cert["dim"] and pr == cert["primes"]
+              and cert.get("smooth") is True and cert.get("o2") is True, {"M": M, "N": N, "material": cert.get("material")})
+    G.require()
     leaves = [tuple(l) for l in cert["leaves"]]
     if mode == "drop_leaf": leaves = leaves[1:]
     kraft = sum(Fraction(1, 2 ** len(l)) for l in leaves); srt = sorted(leaves)
@@ -90,7 +107,7 @@ def main():
     if mode == "drop_leaf": G.require(); return
     a = exact_coefs(mat, N)
     if mode == "--plant": a[next(n for n in range(1, N + 1) if a[n] != 0)] = 0
-    s1, s2 = Fraction(s1s), Fraction(s2s); S1 = q(s1); SM = q((s1 + s2) / 2); HW = q((s2 - s1) / 2)
+    S1 = q(s1); SM = q((s1 + s2) / 2); HW = q((s2 - s1) / 2); S2 = q(s2)
     # C2 tail formula >= exact sum over N < n <= 2N at sigma 2.2 (as F33/F34)
     r = int((2 * N) ** 0.5) + 1; cnt = {}
     for x in range(-r, r + 1):
@@ -107,23 +124,52 @@ def main():
         for j, p in enumerate(pr):
             while m % p == 0: v[j] += 1; m //= p
         return v, m == 1
-    ns, K = [], []; slack = tail(S1, N)
+    ns, K = [], []; slack = tail(S1, N); E_term = arb(0); NS = arb(0)
     for n in range(1, N + 1):
         if a[n] == 0: continue
         v, smooth = factor(n)
-        if smooth: ns.append(n); K.append(v); slack += abs(a[n]) * arb(n) ** (-S1) * arb(n).log() * HW   # E, strip term
-        else: slack += abs(a[n]) * arb(n) ** (-S1)
+        if smooth:
+            ns.append(n); K.append(v); e = abs(a[n]) * arb(n) ** (-S1) * arb(n).log() * HW   # E, strip term
+            slack += e; E_term += e
+        else:
+            r = abs(a[n]) * arb(n) ** (-S1); slack += r; NS += r
     w = [a[n] * arb(n) ** (-SM) for n in ns]; wabs = [x.abs_upper() for x in w]; T = (ns, K, w, wabs)
     pi = arb.pi()
-    if mode == "--sound":   # C5: on 40 leaves, the bounds must not exceed |Z_S| at 10 points of the box (ball evaluation at points)
-        rnd = random.Random(42); bad = 0
+    G.require()        # addendum 2: no leaf is evaluated after a failed control
+    if mode == "--sound":
+        # C5 (addendum 2): the first- and second-order bounds never exceed |Z_S| at sampled points, with certain
+        # violations counted (lower end of the bound > upper end of |Z_S|). Points: the adversarial gradient corner,
+        # 16 random corners, 10 interior points, on 40 random leaves of the certificate and on 30 random boxes of
+        # half-widths pi/8, pi/32, pi/128 (as the Rust self-test). C6: |Z_S(s1|s2, th) - Z_S(sm, th)| <= E at 40 points.
+        rnd = random.Random(42); bad = 0; nbox = 0; D0 = 20
+        boxes = []
         for l in rnd.sample(leaves, min(40, len(leaves))):
-            cn, hn, D = leaf_geometry(l, d, extra=10); lb1, lb2, _, _ = evaluate(T, cn, hn, D, pi); best = max(lb1.upper(), lb2.upper())
-            for _ in range(10):
-                x = [cn[j] + (hn[j] >> 10) * rnd.randint(-1024, 1024) for j in range(d)]
-                _, _, re, im = evaluate(T, x, [0] * d, D, pi)
-                if (re * re + im * im).sqrt().upper() < best: bad += 1
-        G.control("C5_bounds_below_point_values", bad == 0, {"violations": bad}); G.require(); return
+            cn, hn, D = leaf_geometry(l, d, extra=10); boxes.append((cn, hn, D))
+        for t in range(30):
+            D = D0 + 10; sc = [8, 32, 128][t % 3]
+            cn = [rnd.randint(0, 2 << D) for _ in range(d)]; hn = [(2 << D) // (2 * sc)] * d
+            boxes.append((cn, hn, D))
+        for cn, hn, D in boxes:
+            nbox += 1; lb1, lb2, _, _ = evaluate(T, cn, hn, D, pi); g = evaluate.last_grad
+            pts = [[cn[j] - (hn[j] if g[j].mid() >= 0 else -hn[j]) for j in range(d)]]
+            pts += [[cn[j] + (hn[j] if rnd.random() < 0.5 else -hn[j]) for j in range(d)] for _ in range(16)]
+            pts += [[cn[j] + (hn[j] >> 10) * rnd.randint(-1024, 1024) for j in range(d)] for _ in range(10)]
+            for x in pts:
+                _, _, re, im = evaluate(T, x, [0] * d, D, pi); v = absZ_upper(re, im)
+                if lb1.lower() > v or lb2.lower() > v: bad += 1
+        G.control("C5_bounds_below_point_values", bad == 0, {"boxes": nbox, "violations": bad})
+        # C6 strip term
+        bad6 = 0; wS1 = [a[n] * arb(n) ** (-S1) for n in ns]; wS2 = [a[n] * arb(n) ** (-S2) for n in ns]
+        for t in range(40):
+            D = 30; x = [rnd.randint(0, 2 << D) for _ in range(d)]
+            vals = []
+            for ww in (w, wS1, wS2):
+                _, _, re, im = evaluate((ns, K, ww, wabs), x, [0] * d, D, pi); vals.append((re, im))
+            for re, im in vals[1:]:
+                if absZ_upper(re - vals[0][0], im - vals[0][1]).lower() > E_term.upper(): bad6 += 1
+        decomp = (slack - (NS + tail(S1, N) + E_term)).contains(0)
+        G.control("C6_strip_term_bounds_sigma_variation", bad6 == 0 and E_term.lower() > 0 and decomp, {"points": 40, "violations": bad6, "E": E_term.str(6), "slack_decomposition": decomp})
+        G.require(); return
     worst = None; ok = True; n1 = n2 = 0
     for l in leaves:
         cn, hn, D = leaf_geometry(l, d); lb1, lb2, _, _ = evaluate(T, cn, hn, D, pi, slack)
@@ -133,7 +179,7 @@ def main():
             if lb.lower() > 0: n2 += 1
             else: ok = False; worst = lb; break
         if worst is None or lb.lower() < worst.lower(): worst = lb
-    print(f"{mat} strip [{s1s},{s2s}] M={M} N={N} terms={len(ns)} slack={slack.str(6)} leaves={len(leaves)} first_order={n1} second_order={n2} certified={ok} worst_lower_endpoint={float(worst.lower().mid()) if worst is not None else None:.6f}", flush=True)
+    print(f"{mat} strip [{s1s},{s2s}] M={M} N={N} terms={len(ns)} slack={slack.str(6)} leaves={len(leaves)} first_order={n1} second_order={n2} certified={ok} worst_lower_bound={worst.str(8) if worst is not None else None}", flush=True)
     if mode == "--plant": G.control("C3_planted_zero_not_certified", not ok, None)
     else: G.control("STRIP_CERTIFIED", ok, None)
     G.require()

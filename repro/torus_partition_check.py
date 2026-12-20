@@ -13,8 +13,10 @@ sys.setrecursionlimit(100000)
 
 
 def is_partition(paths, d):
+    if any(type(e) is not int for p in paths for e in p):
+        return False
     paths = sorted(tuple(p) for p in paths)
-    if any(not 0 <= e < 2 * d for p in paths for e in p):
+    if any(type(e) is not int or not 0 <= e < 2 * d for p in paths for e in p):
         return False
 
     def rec(lo, hi, depth):            # paths[lo:hi] share the prefix of length `depth`
