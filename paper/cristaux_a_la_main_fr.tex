@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
+\usepackage{xurl}
+\usepackage{tikz}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Théorème}[section]
+\theoremstyle{definition}
+\newtheorem{exercice}[theorem]{Exercice}
+\newtheorem{admis}[theorem]{Fait admis}
+\newtheorem{concept}[theorem]{Concept}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}\newcommand{\T}{\mathbb{T}}\newcommand{\N}{\mathbb{N}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ind}[1]{\par\noindent\emph{Indication.} #1}
+\newcommand{\niv}[1]{\textsf{[#1]}}
+
+\title{\textbf{Les zéros des sommes de réseau chargées, à la main}\\[0.3em]
+\large Compagnon de l'article « Zero-free half-planes and beat-aligned zeros of charged lattice sums » :\\
+concepts clés, consignes et exercices corrigés, niveau classes préparatoires}
+\author{SocrateAI Lab --- document pédagogique, préparé avec Claude (Anthropic)}
+\date{21 décembre 2026 --- non relu par des pairs}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ce document permet de refaire au cahier, avec une calculatrice, chaque réduction utilisée dans l'article
+\nolinkurl{paper/article_charged_lattice_zeros.tex} (version française : \nolinkurl{article_charged_lattice_zeros_fr.tex}).
+Il ne refait pas les calculs certifiés eux-mêmes, qui demandent des millions d'opérations en arithmétique de boules :
+il démontre les \emph{lemmes} qui transforment ces calculs en théorèmes, et il les illustre sur des cas assez petits pour
+être faits à la main. Les outils sont ceux de prépa (séries, intégrales, inégalité des accroissements finis, formule de
+Taylor, séries entières), complétés par trois faits classiques d'analyse complexe, signalés comme \emph{admis}.
+Tous les nombres de ce document sont recalculés par \nolinkurl{paper/cristaux_a_la_main_check.py} (bibliothèque standard).
+\end{abstract}
+
+\tableofcontents
+
+\section*{Mode d'emploi}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Ordre.} Lire d'abord la section~\ref{sec:concepts} (concepts clés). Les sections suivantes suivent l'ordre de l'article ; chacune
+commence par « ce qu'on veut montrer », puis les exercices.
+\item \textbf{Consigne générale.} Pour chaque exercice : (1) écrire l'énoncé avec ses hypothèses, (2) chercher 10 minutes
+sans indication, (3) lire l'indication, (4) rédiger, (5) comparer avec le corrigé (annexe~A). Un exercice marqué
+\niv{calc} demande une calculatrice ; \niv{$\star$} signale un exercice plus difficile.
+\item \textbf{Ce qu'il faut vérifier en relisant l'article.} Pour chaque lemme : les hypothèses sont-elles toutes
+écrites ? Chaque inégalité va-t-elle dans le bon sens ? La preuve utilise-t-elle une hypothèse non écrite ? C'est
+exactement le travail d'un rapporteur ; la section~\ref{sec:liste} donne la liste.
+\item \textbf{Ce que ce document ne fait pas.} Il n'établit aucun résultat nouveau et ne remplace pas la relecture des
+calculs certifiés (voir l'article, section « Verification and status »).
+\end{itemize}
+
+\section{Concepts clés (à relire avant de commencer)}\label{sec:concepts}
+
+\begin{concept}[série de Dirichlet]
+Une série $\sum_{n\ge1}a(n)n^{-s}$ avec $s=\sigma+it\in\C$. On pose $n^{-s}=e^{-s\log n}$, donc
+\[ n^{-s}=n^{-\sigma}\,e^{-it\log n},\qquad \abs{n^{-s}}=n^{-\sigma}. \]
+Le module ne dépend que de $\sigma=\Re s$ ; la partie imaginaire $t$ ne fait que \emph{tourner} chaque terme, d'un angle
+$-t\log n$. Tout l'article joue sur cette séparation : $\sigma$ règle les tailles, $t$ règle les phases.
+\end{concept}
+
+\begin{concept}[convergence absolue]
+Si $\sum\abs{a(n)}n^{-\sigma_0}<\infty$, la série converge absolument et uniformément sur $\Re s\ge\sigma_0$, et définit une
+fonction holomorphe (dérivable au sens complexe) sur $\Re s>\sigma_0$. Ici $\abs{a(n)}\le r_3(n)$ et la série converge
+absolument pour $\Re s>3/2$.
+\end{concept}
+
+\begin{concept}[produit eulérien, et pourquoi il interdit les zéros]
+Si $a$ est multiplicative ($a(mn)=a(m)a(n)$ pour $m,n$ premiers entre eux, $a(1)=1$), la série s'écrit comme produit sur
+les nombres premiers, et un produit convergent de facteurs non nuls ne s'annule pas. La fonction $\zeta$ de Riemann n'a donc
+aucun zéro pour $\Re s>1$. Nos sommes \emph{n'ont pas} de produit eulérien (exercice~\ref{ex:euler}) : rien n'interdit
+des zéros dans la zone de convergence absolue, et il y en a.
+\end{concept}
+
+\begin{concept}[demi-plan sans zéro]
+Un énoncé « $Z(s)\ne0$ pour $\Re s\ge\sigma_0$ ». Pour le prouver, il suffit de minorer $\abs{Z}$ par un nombre $>0$.
+Le plus simple : le premier terme domine tous les autres (\emph{dominance}, section~\ref{sec:dom}). Mieux : tenir compte de ce que les
+phases des termes ne peuvent pas toutes s'aligner contre le premier (\emph{tore de Bohr}, section~\ref{sec:tore}).
+\end{concept}
+
+\begin{concept}[battement]
+Deux termes $-6$ et $12\cdot2^{-s}$ se compensent quand $12\cdot2^{-\sigma}=6$ et que $2^{-it}=1$, c'est-à-dire
+$t\log2\in2\pi\Z$. Les hauteurs $t=kT_2$, avec $T_2=2\pi/\log2\approx9{,}0647$, sont les \emph{battements} des deux premières
+couches, comme deux fréquences voisines en acoustique. Le théorème~3 de l'article dit que les zéros de la vraie somme restent
+près de ces hauteurs, dans une fenêtre finie.
+\end{concept}
+
+\begin{concept}[indice, principe de l'argument]
+Pour $f$ holomorphe sans zéro sur le bord d'un rectangle $\mathcal R$, le nombre de zéros dans $\mathcal R$ (avec multiplicité)
+est la variation de l'argument de $f$ le long du bord, divisée par $2\pi$. C'est un \emph{entier} : il suffit donc de le
+calculer à moins de $\pi$ près. C'est ce qui rend un comptage de zéros certifiable avec une précision finie.
+\end{concept}
+
+\begin{concept}[critère de Rouché]
+Si $\abs{f-g}<\abs{g}$ sur un cercle, $f$ et $g$ ont autant de zéros dans le disque. Avec $g$ linéaire (un seul zéro), on
+certifie qu'un disque minuscule contient exactement un zéro de $f$.
+\end{concept}
+
+\begin{concept}[arithmétique de boules]
+Au lieu d'un nombre flottant, on manipule un intervalle $[m-r,m+r]$ qui \emph{contient sûrement} la vraie valeur ; chaque
+opération renvoie un intervalle qui contient le vrai résultat. Une inégalité est « certifiée » quand l'intervalle entier est du
+bon côté. Les recherches rapides en flottant (non fiables) proposent ; le vérificateur en boules (Arb) décide.
+\end{concept}
+
+\begin{concept}[tore et presque-périodicité]
+Si l'on oublie que les phases $t\log2$, $t\log3$, $t\log5,\dots$ viennent du même $t$, on obtient une fonction de plusieurs
+angles $\theta_2,\theta_3,\dots$ : $F(\theta)=\sum a(n)n^{-\sigma}e^{-i\langle K_n,\theta\rangle}$, où $K_n$ est le vecteur des
+exposants de $n$. Les angles vivent sur un \emph{tore} $\T^d=(\R/2\pi\Z)^d$. Comme $\log2,\log3,\dots$ sont linéairement
+indépendants sur $\Q$, la droite $t\mapsto(t\log p)_p$ passe aussi près qu'on veut de tout point du tore (Kronecker). Deux
+conséquences : minorer $\abs F$ sur tout le tore minore $\abs Z$ sur toute la droite verticale ; et un zéro de $Z$ revient,
+approximativement, une infinité de fois (Bohr), ce que dit le théorème~4 (Lean).
+\end{concept}
+
+\section{Les cristaux et leurs coefficients}\label{sec:cristaux}
+\emph{Ce qu'on veut montrer :} les formules des coefficients et les premières valeurs annoncées dans l'introduction de l'article.
+
+\begin{exercice}[le nombre $r_3(n)$]\label{ex:r3}
+Soit $r_3(n)$ le nombre de $x\in\Z^3$ tels que $x_1^2+x_2^2+x_3^2=n$ (signes et ordre comptent). Calculer $r_3(n)$ pour
+$1\le n\le12$.
+\ind{Lister les décompositions non ordonnées en carrés positifs, puis compter permutations et signes. Par exemple
+$9=9+0+0=4+4+1$.}
+\end{exercice}
+
+\begin{exercice}[sel gemme]\label{ex:nacl}
+Pour NaCl, $q(x)=(-1)^{x_1+x_2+x_3}$. Montrer que $a(n)=\sum_{\abs x^2=n}q(x)=(-1)^nr_3(n)$. En déduire $a(1)=-6$, $a(2)=12$.
+\ind{$x_i\equiv x_i^2\pmod 2$.}
+\end{exercice}
+
+\begin{exercice}[chlorure de césium, coordonnées doublées]\label{ex:cscl}
+Pour CsCl, $q(x)=+1$ si les trois coordonnées sont paires, $-1$ si elles sont toutes impaires, $0$ sinon.
+\begin{enumerate}[label=(\alph*)]
+\item Montrer que le carré d'un impair est $\equiv1\pmod8$, puis qu'un vecteur à coordonnées toutes impaires a $\abs x^2\equiv3\pmod8$.
+\item En déduire $a(n)=r_3(n/4)\,[4\mid n]-\#\{x\text{ tout impair}:\abs x^2=n\}$, puis $a(1)=a(2)=0$, $a(3)=-8$, $a(4)=+6$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[blende]\label{ex:zns}
+Pour ZnS, $q=+1$ sur $\{x\in(2\Z)^3:(x_1+x_2+x_3)/2\text{ pair}\}$, $q=-1$ sur son translaté par $(1,1,1)$. Montrer que
+$a(1)=a(2)=0$, $a(3)=-4$ et $a(8)=+12$, et que $a(4)=0$.
+\ind{Pour $n=3$, les vecteurs $(\pm1,\pm1,\pm1)$ ; lesquels sont dans le translaté ? Pour $n=4$, les $(\pm2,0,0)$ : la moitié de la somme est impaire.}
+\end{exercice}
+
+\begin{exercice}[pas de produit eulérien]\label{ex:euler}
+Pour NaCl, on pose $b(n)=a(n)/a(1)$. Calculer $b(2)$, $b(3)$, $b(6)$ et montrer que $b$ n'est pas multiplicative. Pourquoi
+la question ne se pose-t-elle même pas pour CsCl et ZnS ?
+\end{exercice}
+
+\section{Convergence absolue et queue de la série}\label{sec:conv}
+\emph{Ce qu'on veut montrer :} le lemme « tail » de l'article, qui borne tout ce que l'on ne calcule pas terme à terme.
+
+\begin{admis}[intégrale radiale]
+Pour $\rho>0$ et $\sigma>3/2$, $\displaystyle\int_{\abs y\ge\rho}\abs y^{-2\sigma}\,dy=4\pi\int_\rho^\infty r^{2-2\sigma}\,dr=\frac{4\pi\rho^{3-2\sigma}}{2\sigma-3}$
+(intégrale triple en coordonnées sphériques ; l'élément de volume est $4\pi r^2dr$ après intégration des angles).
+\end{admis}
+
+\begin{exercice}[comparaison série--intégrale en dimension 3]\label{ex:tail}
+Soit $N\ge1$, $R=\sqrt N$ et $h=\sqrt3/2$ (la demi-diagonale d'un cube unité).
+\begin{enumerate}[label=(\alph*)]
+\item Soit $x\in\Z^3$ avec $\abs x\ge R$ et $y$ dans le cube $C_x=x+[-\tfrac12,\tfrac12]^3$. Montrer $\abs y\ge\abs x-h$ puis
+$\abs x\le\dfrac{R}{R-h}\abs y$.
+\item En déduire $\abs x^{-2\sigma}\le\big(\tfrac{R}{R-h}\big)^{2\sigma}\int_{C_x}\abs y^{-2\sigma}dy$.
+\item Les cubes $C_x$ sont disjoints (à un ensemble de volume nul près) et contenus dans $\{\abs y\ge R-h\}$. Conclure :
+\[ \sum_{\abs x^2>N}\abs x^{-2\sigma}\le\Big(\frac{R}{R-h}\Big)^{2\sigma}\frac{4\pi(R-h)^{3-2\sigma}}{2\sigma-3}=:\tau(\sigma,N). \]
+\item Pourquoi faut-il $R>h$ ? Pourquoi $\sum_{n>N}\abs{a(n)}n^{-\sigma}\le\sum_{\abs x^2>N}\abs x^{-2\sigma}$ ?
+\end{enumerate}
+\ind{(a) inégalité triangulaire ; puis $\abs y\ge\abs x(1-h/\abs x)\ge\abs x(1-h/R)$. (b) intégrer l'inégalité $\abs x^{-2\sigma}\le(R/(R-h))^{2\sigma}\abs y^{-2\sigma}$ sur un cube de volume 1.}
+\end{exercice}
+
+\begin{exercice}[\niv{calc}]\label{ex:tau}
+Calculer $\tau(3,10)$ et $\tau(3,100)$. Commenter : combien de termes faut-il calculer exactement pour que la queue soit petite ?
+\end{exercice}
+
+\section{Dominance du premier terme}\label{sec:dom}
+\emph{Ce qu'on veut montrer :} le lemme « dominance » et les seuils 2,29 ; 2,363 ; 2,2065.
+
+\begin{exercice}[le lemme]\label{ex:dom}
+Soit $n_1$ le plus petit $n$ avec $a(n)\ne0$. On suppose $\abs{a(n_1)}n_1^{-\sigma_0}>\sum_{n>n_1}\abs{a(n)}n^{-\sigma_0}$.
+Montrer que $Z(s)\ne0$ pour tout $s$ avec $\Re s\ge\sigma_0$.
+\ind{Diviser $\abs{Z(s)}$ par $\abs{a(n_1)}n_1^{-\sigma}$, inégalité triangulaire, puis remarquer que $\sigma\mapsto(n_1/n)^\sigma$ décroît pour $n>n_1$. Où sert $\sigma\ge\sigma_0$ ? Où sert la convergence absolue ?}
+\end{exercice}
+
+\begin{exercice}[\niv{calc} un demi-plan à la main]\label{ex:dom3}
+Montrer que $Z_{\mathrm{NaCl}}(s)\ne0$ pour $\Re s\ge3$, en calculant exactement les termes $2\le n\le10$ et en bornant le
+reste par $\tau(3,10)$.
+\end{exercice}
+
+\begin{exercice}[discussion]
+Pourquoi le seuil exact (2,29 pour NaCl) demande-t-il un ordinateur ? Que se passe-t-il si l'on ajoute $10^{-8}$ à chaque
+$\abs{a(n)}$, \emph{y compris} $\abs{a(n_1)}$ ? (C'était une erreur de la première version ; voir le rapport de relecture,
+constat~5.) Pourquoi la conclusion est-elle restée la même ?
+\end{exercice}
+
+\section{Le modèle jouet : d'où viennent les hauteurs $kT_2$}
+\emph{Ce qu'on veut montrer :} la remarque de l'article sur les battements.
+
+\begin{exercice}[zéros du jouet]\label{ex:toy}
+Résoudre dans $\C$ l'équation $-6+12\cdot2^{-s}=0$. Montrer que les solutions sont exactement $s=1+ikT_2$, $k\in\Z$, avec
+$T_2=2\pi/\log2$.
+\ind{$2^{-s}=\tfrac12$ s'écrit $e^{-(s-1)\log2}=1$.}
+\end{exercice}
+
+\begin{exercice}[ajouter une couche]
+On considère $g(s)=-6+12\cdot2^{-s}-8\cdot3^{-s}$. Montrer que $g$ n'a pas de zéro pour $\Re s>\sigma^\ast$, où $\sigma^\ast$
+est l'unique solution de $12\cdot2^{-\sigma}+8\cdot3^{-\sigma}=6$ ; encadrer $\sigma^\ast$ à $0{,}01$ près \niv{calc} (dichotomie). Expliquer
+pourquoi les zéros de $g$ ne peuvent plus être exactement sur la droite $\Re s=1$, et pourquoi on s'attend à ce qu'ils restent
+près des hauteurs $kT_2$ quand le terme en $3^{-s}$ est petit.
+\end{exercice}
+
+\begin{exercice}[indépendance des logarithmes]\label{ex:indep}
+Montrer que $\log3/\log2$ est irrationnel. Plus généralement, montrer que si $\sum_pm_p\log p=0$ avec des entiers $m_p$
+presque tous nuls, alors tous les $m_p$ sont nuls.
+\ind{Exponentier, puis unicité de la décomposition en facteurs premiers.}
+\end{exercice}
+
+\begin{admis}[Kronecker]
+Si $\lambda_1,\dots,\lambda_d$ sont linéairement indépendants sur $\Q$, la courbe $t\mapsto(t\lambda_1,\dots,t\lambda_d)$ modulo
+$2\pi$ est dense dans $\T^d$.
+\end{admis}
+
+\section{Le tore de Bohr et les certificats}\label{sec:tore}
+\emph{Ce qu'on veut montrer :} les lemmes « slack » et « box bounds » de l'article, qui ramènent le théorème~1 à une
+vérification finie.
+
+\begin{exercice}[deux inégalités de base]\label{ex:base}
+\begin{enumerate}[label=(\alph*)]
+\item Montrer que $\abs{e^{ia}-e^{ib}}\le\abs{a-b}$ pour $a,b$ réels.
+\item Montrer que, pour $n\ge1$ et $\sigma,\sigma'\ge\sigma_1$, $\abs{n^{-\sigma}-n^{-\sigma'}}\le\abs{\sigma-\sigma'}\,(\log n)\,n^{-\sigma_1}$.
+\end{enumerate}
+\ind{(a) $e^{ia}-e^{ib}=\int_b^aie^{iu}du$. (b) accroissements finis pour $u\mapsto n^{-u}$, dont la dérivée est $-(\log n)n^{-u}$.}
+\end{exercice}
+
+\begin{exercice}[lemme « slack »]\label{ex:slack}
+On fixe $3/2<\sigma_1<\sigma_2$, $\sigma_m=(\sigma_1+\sigma_2)/2$, un ensemble fini $S$ d'entiers dont tous les facteurs premiers
+sont parmi $p_1,\dots,p_d$, et $F(\theta)=\sum_{n\in S}a(n)n^{-\sigma_m}e^{-i\langle K_n,\theta\rangle}$. Pour $\theta(t)=(t\log p_j)_j$,
+vérifier que $n^{-it}=e^{-i\langle K_n,\theta(t)\rangle}$ pour $n\in S$, puis démontrer le lemme « slack » de l'article :
+\[ \abs{Z(\sigma+it)}\ge\abs{F(\theta(t))}-\Big(\sum_{n\le N,\,n\notin S}\abs{a(n)}n^{-\sigma_1}+\tau(\sigma_1,N)+\frac{\sigma_2-\sigma_1}{2}\sum_{n\in S}\abs{a(n)}n^{-\sigma_1}\log n\Big). \]
+Pourquoi suffit-il ensuite de minorer $\abs F$ sur tout le tore, sans savoir quels $\theta$ sont atteints ?
+\end{exercice}
+
+\begin{exercice}[lemme « box bounds », borne $B_1$]\label{ex:B1}
+Soit une boîte $B=c+\prod_j[-h_j,h_j]$ avec $h_j\ge0$, et $w_n=a(n)n^{-\sigma_m}$. Montrer, pour $\theta\in B$,
+\[ \abs{F(\theta)}\ge\abs{F(c)}-\sum_{n\in S}\abs{w_n}\langle K_n,h\rangle. \]
+Où sert $K_n\in\Z_{\ge0}^d$ ?
+\end{exercice}
+
+\begin{exercice}[\niv{$\star$} borne $B_2$, ordre deux]\label{ex:B2}
+Soit $\varphi$ réel, $\theta\in B$ et $g(u)=\Re\big(e^{-i\varphi}F(c+u(\theta-c))\big)$ pour $u\in[0,1]$.
+\begin{enumerate}[label=(\alph*)]
+\item Calculer $g'(0)$ et $g''(u)$ ; montrer $\abs{g''(u)}\le\sum_n\abs{w_n}\langle K_n,h\rangle^2$.
+\item Par l'inégalité de Taylor--Lagrange à l'ordre 2, en déduire
+$\abs{F(\theta)}\ge g(1)\ge\Re(e^{-i\varphi}F(c))-\sum_j\abs{\Re(e^{-i\varphi}\partial_jF(c))}h_j-\tfrac12\sum_n\abs{w_n}\langle K_n,h\rangle^2$.
+\item Pourquoi choisit-on $\varphi$ proche de $\arg F(c)$ ? Pourquoi $B_2$ est-elle bien meilleure que $B_1$ sur les petites boîtes ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[\niv{calc} pourquoi le tore fait gagner]\label{ex:gain}
+À $\sigma=2{,}29$, posons $u=3^{-\sigma}$. Dans $Z_{\mathrm{NaCl}}$, les termes $n=3$ et $n=9$ valent $-8u\,z$ et $-30u^2z^2$ avec
+$z=3^{-it}$, $\abs z=1$. La dominance les compte comme s'ils pouvaient s'ajouter tous deux avec le signe le plus défavorable,
+soit une contribution $8u+30u^2$. Montrer que $\max_{\abs z=1}\Re(-8uz-30u^2z^2)=\tfrac4{15}+30u^2$ et calculer le gain
+$8u-\tfrac4{15}$. Commenter : c'est l'idée du certificat sur le tore.
+\ind{Avec $z=e^{i\phi}$ et $c=\cos\phi$, on maximise $-8uc-30u^2(2c^2-1)$ sur $[-1,1]$.}
+\end{exercice}
+
+\begin{exercice}[partition du tore]
+La recherche découpe $\T^d$ en un arbre binaire de boîtes (chaque nœud coupe une coordonnée en deux). Montrer qu'une liste de
+feuilles sans préfixe commun et de somme de volumes $1$ \emph{n'est pas} forcément une partition du tore (contre-exemple
+du rapport : deux feuilles qui coupent des axes différents). Comment vérifier une partition sans erreur ?
+\end{exercice}
+
+\section{Certifier un zéro : estimations de Cauchy et Rouché}\label{sec:rouche}
+\emph{Ce qu'on veut montrer :} le lemme « one zero » et le théorème~2.
+
+\begin{admis}[holomorphie et séries entières]
+Une fonction holomorphe sur le disque fermé $\abs{s-c}\le R$ y est somme de sa série de Taylor $\sum_kc_k(s-c)^k$.
+\end{admis}
+
+\begin{exercice}[estimations de Cauchy]\label{ex:cauchy}
+Soit $f(s)=\sum_kc_k(s-c)^k$ convergente sur $\abs{s-c}\le R$ et $\abs f\le\mathcal M$ sur le cercle $\abs{s-c}=R$.
+\begin{enumerate}[label=(\alph*)]
+\item Montrer $c_k=\frac1{2\pi}\int_0^{2\pi}f(c+Re^{i\phi})R^{-k}e^{-ik\phi}\,d\phi$, puis $\abs{c_k}\le\mathcal M/R^k$.
+\item En déduire, pour $\abs{s-c}=r<R$, $\abs{f(s)-f(c)-f'(c)(s-c)}\le\mathcal Mr^2/(R(R-r))$.
+\item Avec $\Delta=(f(c+e)-f(c-e))/(2e)$, montrer $\abs{f'(c)-\Delta}\le\sum_{k\ge3\text{ impair}}\abs{c_k}e^{k-1}\le e^2\mathcal M/(R-e)^3$.
+\end{enumerate}
+\ind{(a) intervertir somme et intégrale (convergence normale) et utiliser $\int_0^{2\pi}e^{i(j-k)\phi}d\phi=0$ si $j\ne k$. (b) série géométrique. (c) les termes pairs s'annulent dans la différence centrée.}
+\end{exercice}
+
+\begin{admis}[Rouché]
+Si $f,g$ sont holomorphes sur un voisinage du disque fermé $\abs{s-c}\le r$ et $\abs{f-g}<\abs g$ sur le cercle, alors $f$ et $g$ ont
+le même nombre de zéros (avec multiplicité) dans le disque ouvert.
+\end{admis}
+
+\begin{exercice}[le lemme « one zero »]\label{ex:rouche}
+Avec les notations de l'exercice~\ref{ex:cauchy} ($R=R_1$), $\delta=e^2\mathcal M/(R_1-e)^3$, montrer que si
+$\abs{Z(c)}+\mathcal Mr^2/(R_1(R_1-r))+r\delta<(\abs\Delta-\delta)r$, alors $Z$ a exactement un zéro dans $\abs{s-c}<r$.
+\ind{Prendre $g(s)=Z'(c)(s-c)$ et minorer $\abs{g}$ sur le cercle par $(\abs\Delta-\delta)r$.}
+\end{exercice}
+
+\begin{exercice}[sur le jouet]
+Montrer avec Rouché, ou directement, que $-6+12\cdot2^{-s}$ a exactement un zéro dans le disque $\abs{s-(1+iT_2)}<1$.
+\end{exercice}
+
+\begin{exercice}[\niv{calc} refaire le certificat de NaCl]\label{ex:nacl-rouche}
+Le calcul certifié donne, au point $c=1{,}75209738616538+9{,}41645709877172\,i$ : $\mathcal M=124{,}443$ (majorant de $\abs Z$ sur
+$\abs{s-c}\le0{,}2$), $\abs{Z(c)}=3{,}10687\cdot10^{-14}$, $\abs\Delta=6{,}6307954$, avec $R_1=0{,}2$, $r=10^{-8}$, $e=10^{-10}$.
+Calculer les deux membres de l'inégalité de l'exercice~\ref{ex:rouche} et vérifier qu'elle a lieu. Quel terme domine le membre de gauche ?
+Que se passe-t-il au point $1{,}9+9{,}4\,i$, où $\abs{Z}\approx0{,}89$ ?
+\end{exercice}
+
+\section{Compter des zéros : principe de l'argument et pièces de Taylor}\label{sec:arg}
+\emph{Ce qu'on veut montrer :} le lemme « pieces », qui rend le théorème~3 vérifiable.
+
+\begin{admis}[principe de l'argument]
+Si $f$ est holomorphe sur un voisinage d'un rectangle fermé et sans zéro sur son bord, le nombre de zéros à l'intérieur est la
+variation continue de $\arg f$ le long du bord (sens direct), divisée par $2\pi$.
+\end{admis}
+
+\begin{exercice}[l'exemple de base]
+Pour $f(s)=s-s_0$, calculer la variation d'argument le long du bord d'un rectangle quand $s_0$ est intérieur, puis extérieur.
+\end{exercice}
+
+\begin{exercice}[le secteur]\label{ex:sector}
+Soit un disque $D(m,r)$ avec $0<r<\abs m/2$. Montrer que tout $w\in D(m,r)$ vérifie $\abs{\arg(w/m)}\le\arcsin(r/\abs m)<\pi/6$.
+En déduire : si un chemin continu reste dans $D(m,r)$, sa variation d'argument est l'argument principal $\mathrm{Arg}(w_b/w_a)$ de
+ses extrémités, sans ambiguïté modulo $2\pi$.
+\end{exercice}
+
+\begin{exercice}[comparaison]\label{ex:comp}
+Si $\abs{Z/P-1}\le\eta<1/4$ sur un segment, montrer que $Z$ ne s'annule pas, que $\abs{\arg(Z/P)}\le\arcsin\eta\le2\eta$, et que
+les variations d'argument de $Z$ et $P$ diffèrent d'au plus $4\eta$.
+\ind{$\arcsin$ est convexe sur $[0,1]$, donc $\arcsin x\le\frac{\pi}{2}x\le2x$.}
+\end{exercice}
+
+\begin{exercice}[\niv{calc} reste de Taylor]
+Avec $J=16$, $\rho=0{,}01$, $R_0=0{,}04$ et $\mathcal M=\zeta_{\Z^3}(1{,}51)=632{,}14$, calculer
+$\varepsilon=\mathcal Mq^{J+1}/(1-q)$, $q=\rho/R_0$, et justifier $\abs{Z-P}\le\varepsilon$ sur le segment. Pourquoi faut-il
+$\Re c\ge1{,}55$ pour que $\zeta_{\Z^3}(1{,}51)$ majore bien $\abs Z$ sur tout le disque $\abs{s-c}\le R_0$ ?
+\end{exercice}
+
+\begin{exercice}[le témoin planté qui a échoué]
+On veut un contrôle : une fonction dont on \emph{sait} qu'elle a un zéro de plus que $Z$ dans un rectangle $G$.
+\begin{enumerate}[label=(\alph*)]
+\item Première idée : $Z+\varepsilon\cdot1{,}3^{-s}$, avec $\varepsilon$ choisi pour annuler la fonction en $s_0\in G$. Pourquoi
+cela ne garantit-il pas que le nombre de zéros dans $G$ augmente de exactement~1 ?
+\item Seconde idée : $g(s)=Z(s)\dfrac{s-s_0}{s-s_1}$ avec $s_0\in G$, $s_1\notin G$. Montrer que la variation d'argument de $g$ le
+long du bord de $G$ est celle de $Z$ plus $2\pi$.
+\end{enumerate}
+\end{exercice}
+
+\section{Prolongement analytique : Mellin et fonctions thêta}\label{sec:mellin}
+\emph{Ce qu'on veut montrer :} le lemme « Mellin representation », qui permet d'évaluer $Z$ là où la série converge trop lentement.
+
+\begin{exercice}[la fonction Gamma]
+Pour $s>0$ réel et $\lambda>0$, montrer $\int_0^\infty\tau^{s-1}e^{-\lambda\tau}d\tau=\Gamma(s)\lambda^{-s}$. (On admet que
+l'égalité reste vraie pour $\Re s>0$.)
+\end{exercice}
+
+\begin{exercice}[thêta au cube]
+Avec $\theta_4(\tau)=\sum_{n\in\Z}(-1)^ne^{-\pi n^2\tau}$, montrer $\theta_4(\tau)^3=\sum_{x\in\Z^3}(-1)^{x_1+x_2+x_3}e^{-\pi\abs x^2\tau}$,
+puis, pour $\Re s>3/2$, $\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$.
+\ind{Produit de trois séries absolument convergentes ; intervertir somme et intégrale (Fubini pour les séries positives après majoration en module).}
+\end{exercice}
+
+\begin{admis}[formule de Poisson]
+$\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$, avec $\theta_2(\tau)=\sum_{n\in\Z}e^{-\pi(n+\frac12)^2\tau}$.
+\end{admis}
+
+\begin{exercice}[\niv{calc} vérifier Poisson en $\tau=1$]
+Calculer $\theta_4(1)$ et $\theta_2(1)$ avec trois termes chacun ; comparer.
+\end{exercice}
+
+\begin{exercice}[la formule de l'article]
+En coupant l'intégrale en $\tau=1$ et en posant $\tau\mapsto1/\tau$ sur $(0,1)$, démontrer
+\[ \pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}(\theta_4(\tau)^3-1)+\tau^{\frac12-s}\theta_2(\tau)^3\Big)d\tau. \]
+Pourquoi le membre de droite a-t-il un sens pour tout $s\ne0$ ? C'est le \emph{prolongement analytique}.
+\end{exercice}
+
+\begin{exercice}[\niv{$\star$} la queue de l'intégrale]\label{ex:thetatail}
+Pour $\tau\ge1$, montrer $\abs{\theta_4(\tau)-1}\le2e^{-\pi\tau}$ (série alternée), puis $\abs{\theta_4(\tau)^3-1}\le6e^{-\pi\tau}$ en
+écrivant $\theta_4=1+x$ avec $-1<x\le0$ et $(1+x)^3-1$. Montrer aussi $\theta_2(\tau)\le2e^{-\pi\tau/4}(1+e^{-2\pi})/(1-e^{-4\pi})$, et en déduire
+$\theta_2(\tau)^3\le8{,}05\,e^{-3\pi\tau/4}$. Conclure que la contribution de $[T,\infty)$ est de l'ordre de $e^{-0{,}7\pi T}$.
+\end{exercice}
+
+\section{Arithmétique d'intervalles}
+
+\begin{exercice}[le problème de dépendance]
+Avec $x\in[1,2]$, calculer l'intervalle de $x-x$ obtenu en traitant les deux $x$ comme indépendants. Le vrai résultat est $0$.
+Conséquence : une borne certifiée peut être \emph{trop large} (on échoue à certifier), jamais \emph{fausse}. Relier cela aux
+six bandes de la blende qui ont échoué alors que la recherche flottante les acceptait (article, section « Limits », point 2).
+\end{exercice}
+
+\begin{exercice}[flottant contre exact]
+Pourquoi un calcul en double précision de $1-\theta_4(\tau)^3$ pour $\tau=10$ est-il inutilisable, alors que la borne de
+l'exercice~\ref{ex:thetatail} est vraie ? (Le script de contrôle de ce document a rencontré exactement ce piège.)
+\end{exercice}
+
+\section{Liste de relecture pour un rapporteur}\label{sec:liste}
+En relisant l'article, cocher pour chaque lemme :
+\begin{enumerate}[label=$\square$]
+\item \emph{tail} : $\sigma>3/2$, $R>\sqrt3/2$ ; inégalité $\abs x\le\frac{R}{R-h}\abs y$ dans le bon sens (ex.~\ref{ex:tail}).
+\item \emph{dominance} : monotonie en $\sigma$ (ex.~\ref{ex:dom}) ; seuils recalculés avec coefficients entiers et $\sigma$ rationnel exact.
+\item \emph{slack} : $\sigma_1>3/2$ ; le terme $E$ vient des accroissements finis (ex.~\ref{ex:base}, \ref{ex:slack}).
+\item \emph{box bounds} : $h_j\ge0$, $K_n\ge0$ ; signe du reste de Taylor (ex.~\ref{ex:B1}, \ref{ex:B2}).
+\item \emph{partition} : vérifiée par découpage récursif, pas par une somme de Kraft.
+\item \emph{Mellin} : changement de variable, Poisson, borne de queue (ex.~\ref{ex:thetatail}).
+\item \emph{pieces} : $\abs u=1$, $0<\rho<R_0$, $\Re c\ge1{,}55$ ; secteur ; facteur 4 dans $4\varepsilon/L$ (ex.~\ref{ex:sector}, \ref{ex:comp}).
+\item \emph{one zero} : estimations de Cauchy, différence centrée, Rouché (ex.~\ref{ex:cauchy}, \ref{ex:rouche}).
+\item \emph{théorème 3} : rectangle et bandes définis avec le rationnel $T_2=9{,}0647202836$.
+\item \emph{théorème 4} : énoncé identique aux énoncés Lean (\nolinkurl{lean/Harmonic}).
+\end{enumerate}
+
+\appendix
+\section{Corrigés}
+
+\paragraph{Ex.~\ref{ex:r3}.} $r_3(1..12)=6,12,8,6,24,24,0,12,30,24,24,8$. Exemples : $5=4+1+0$ : $3!$ ordres $\times4$ signes $=24$ ;
+$9=9+0+0$ ($6$) et $4+4+1$ ($3$ positions $\times8$ signes $=24$), total $30$ ; $7$ n'est pas somme de trois carrés ($7\equiv7\pmod8$).
+
+\paragraph{Ex.~\ref{ex:nacl}.} $x_1+x_2+x_3\equiv x_1^2+x_2^2+x_3^2=n\pmod2$, donc $q(x)=(-1)^n$ sur toute la couche, et $a(n)=(-1)^nr_3(n)$.
+
+\paragraph{Ex.~\ref{ex:cscl}.} (a) $(2k+1)^2=4k(k+1)+1$ et $k(k+1)$ est pair. Somme de trois tels carrés : $\equiv3\pmod8$.
+(b) Les vecteurs tout pairs $x=2y$ ont $\abs x^2=4\abs y^2$ : ils contribuent $r_3(n/4)$ si $4\mid n$. Les vecteurs mixtes
+contribuent $0$. $n=3$ : les $8$ vecteurs $(\pm1,\pm1,\pm1)$, d'où $-8$ ; $n=4$ : $r_3(1)=6$.
+
+\paragraph{Ex.~\ref{ex:zns}.} $n=3$ : $x$ (tout impair) est dans le translaté si et seulement si $x-(1,1,1)\in(2\Z)^3$ et
+$((x_1-1)+(x_2-1)+(x_3-1))/2$ est pair, c'est-à-dire si le nombre de coordonnées égales à $-1$ est pair ; parmi les huit $(\pm1,\pm1,\pm1)$ exactement quatre conviennent (nombre pair
+de $-1$), d'où $a(3)=-4$. $n=4$ : $(\pm2,0,0)$ a une demi-somme $\pm1$, impaire : $a(4)=0$. $n=8$ : $(\pm2,\pm2,0)$ et permutations,
+demi-somme paire pour les $12$ vecteurs : $a(8)=12$.
+
+\paragraph{Ex.~\ref{ex:euler}.} $b(2)=12/(-6)=-2$, $b(3)=-8/(-6)=\frac43$, $b(6)=24/(-6)=-4$, et $b(2)b(3)=-\frac83\ne-4$. Pour CsCl et
+ZnS, $a(1)=0$ : on ne peut pas normaliser $a(1)$ à $1$.
+
+\paragraph{Ex.~\ref{ex:tail}.} (a) $\abs y\ge\abs x-\abs{y-x}\ge\abs x-h$ ; comme $\abs x\ge R$, $\abs x-h\ge\abs x(1-h/R)$, d'où
+$\abs x\le\frac{R}{R-h}\abs y$. (b) $\abs x^{-2\sigma}\le(\frac{R}{R-h})^{2\sigma}\abs y^{-2\sigma}$ pour tout $y\in C_x$ ; on intègre sur $C_x$
+(volume $1$). (c) Somme sur $x$, puis majoration de la réunion des cubes par $\{\abs y\ge R-h\}$ et fait admis.
+(d) Sinon $R-h\le0$ et la borne n'a pas de sens ; et $\abs{a(n)}\le r_3(n)$ regroupe les $x$ de même norme.
+
+\paragraph{Ex.~\ref{ex:tau}.} $\tau(3,10)\approx2{,}360$ ; $\tau(3,100)\approx0{,}0095$. La queue décroît comme $N^{3/2-\sigma}$ : à
+$\sigma=3$ quelques centaines de termes suffisent ; près de $\sigma=2{,}29$, il en faut des dizaines de milliers (l'article prend $N=20000$).
+
+\paragraph{Ex.~\ref{ex:dom}.} $\abs{Z(s)}\ge\abs{a(n_1)}n_1^{-\sigma}-\sum_{n>n_1}\abs{a(n)}n^{-\sigma}$ ; on divise par $\abs{a(n_1)}n_1^{-\sigma}>0$.
+Chaque $(n_1/n)^\sigma$ décroît en $\sigma$ car $n_1/n<1$ ; la somme à $\sigma$ est donc $\le$ celle à $\sigma_0$, qui est $<1$.
+La convergence absolue justifie l'inégalité triangulaire sur une série infinie.
+
+\paragraph{Ex.~\ref{ex:dom3}.} $\sum_{n=2}^{10}r_3(n)n^{-3}=\frac{12}8+\frac8{27}+\frac6{64}+\frac{24}{125}+\frac{24}{216}+0+\frac{12}{512}+\frac{30}{729}+\frac{24}{1000}\approx2{,}2817$ ;
+avec $\tau(3,10)\approx2{,}3600$ le total vaut $4{,}642<6=\abs{a(1)}$ : marge $1{,}358$. Donc $Z_{\mathrm{NaCl}}(s)\ne0$ pour $\Re s\ge3$.
+
+\paragraph{Discussion (dominance).} Près du seuil, la marge est de l'ordre de $10^{-3}$ à $10^{-5}$ : il faut des milliers de
+termes exacts et une queue précise. Ajouter $10^{-8}$ à $\abs{a(n_1)}$ gonfle le membre de gauche : c'est un arrondi dans le
+mauvais sens (non sûr) pour ce terme. La conclusion n'a pas changé parce que les vraies marges ($7{,}6\cdot10^{-5}$ au plus petit)
+sont bien plus grandes que $10^{-8}$ ; le recalcul exact le confirme.
+
+\paragraph{Ex.~\ref{ex:toy}.} $2^{-s}=\frac12\iff e^{-(s-1)\log2}=1\iff(s-1)\log2\in2\pi i\Z\iff s=1+ik\frac{2\pi}{\log2}$.
+
+\paragraph{Ajouter une couche.} La fonction $\sigma\mapsto12\cdot2^{-\sigma}+8\cdot3^{-\sigma}$ est strictement décroissante, d'où l'unicité de
+$\sigma^\ast$. Si $\Re s>\sigma^\ast$, $\abs{12\cdot2^{-s}-8\cdot3^{-s}}\le12\cdot2^{-\sigma}+8\cdot3^{-\sigma}<6$, donc $g(s)\ne0$ (c'est la
+dominance de la section~\ref{sec:dom}). Dichotomie : $f(1{,}45)\approx+0{,}02$, $f(1{,}46)\approx-0{,}02$ pour $f(\sigma)=12\cdot2^{-\sigma}+8\cdot3^{-\sigma}-6$,
+donc $\sigma^\ast\in[1{,}45;1{,}46]$ ($\sigma^\ast\approx1{,}4539$).
+Sur $\Re s=1$, $\abs{-6+12\cdot2^{-s}}$ ne s'annule qu'aux $kT_2$ où le terme $8\cdot3^{-s}$ vaut $8/3\ne0$ : les zéros bougent.
+Quand ce terme est petit devant la dérivée du jouet, le zéro se déplace peu (Rouché) : il reste près de $kT_2$.
+
+\paragraph{Ex.~\ref{ex:indep}.} $\sum m_p\log p=0\iff\prod_{m_p>0}p^{m_p}=\prod_{m_p<0}p^{-m_p}$ ; l'unicité de la décomposition impose
+que les deux produits soient vides. En particulier $3^b=2^a$ est impossible avec $(a,b)\ne(0,0)$.
+
+\paragraph{Ex.~\ref{ex:base}.} (a) $\abs{\int_b^aie^{iu}du}\le\abs{a-b}$. (b) $\abs{\frac{d}{du}n^{-u}}=(\log n)n^{-u}\le(\log n)n^{-\sigma_1}$ pour $u\ge\sigma_1$.
+
+\paragraph{Ex.~\ref{ex:slack}.} $n^{-it}=e^{-it\sum_jK_{n,j}\log p_j}=e^{-i\langle K_n,\theta(t)\rangle}$. Puis
+\[ Z(\sigma+it)-F(\theta(t))=\sum_{n\le N,\,n\notin S}a(n)n^{-\sigma-it}+\sum_{n>N}a(n)n^{-\sigma-it}+\sum_{n\in S}a(n)(n^{-\sigma}-n^{-\sigma_m})n^{-it}, \]
+chaque morceau étant
+borné comme dans l'énoncé (exercices~\ref{ex:tail} et~\ref{ex:base}, avec $\abs{\sigma-\sigma_m}\le(\sigma_2-\sigma_1)/2$). Comme
+$\theta(t)$ est un point du tore, une minoration de $\abs F$ \emph{partout} sur le tore s'applique à lui, quel qu'il soit.
+
+\paragraph{Ex.~\ref{ex:B1}.} $\abs{F(\theta)-F(c)}\le\sum\abs{w_n}\abs{\langle K_n,\theta-c\rangle}\le\sum\abs{w_n}\langle K_n,h\rangle$ par
+l'exercice~\ref{ex:base}(a), puisque $\abs{\theta_j-c_j}\le h_j$ et $K_{n,j}\ge0$.
+
+\paragraph{Ex.~\ref{ex:B2}.} (a) $g'(0)=\Re\big(e^{-i\varphi}\sum_j\partial_jF(c)(\theta_j-c_j)\big)\ge-\sum_j\abs{\Re(e^{-i\varphi}\partial_jF(c))}h_j$ ;
+$g''(u)=\Re\big(e^{-i\varphi}\sum_nw_n(-i\langle K_n,\theta-c\rangle)^2e^{-i\langle K_n,c+u(\theta-c)\rangle}\big)$, de module
+$\le\sum\abs{w_n}\langle K_n,h\rangle^2$. (b) $g(1)\ge g(0)+g'(0)-\frac12\sup\abs{g''}$, et $\abs F\ge\Re(e^{-i\varphi}F)$.
+(c) Avec $\varphi=\arg F(c)$, $\Re(e^{-i\varphi}F(c))=\abs{F(c)}$ ; la perte de $B_2$ est d'ordre $h^2$ (plus un terme d'ordre $h$ qui ne
+compte que la composante utile du gradient), contre $h$ pour $B_1$.
+
+\paragraph{Ex.~\ref{ex:gain}.} $u=3^{-2{,}29}\approx0{,}0808$. La dérivée de $c\mapsto-8uc-30u^2(2c^2-1)$ s'annule en
+$c^\ast=-1/(15u)\approx-0{,}825\in[-1,1]$, d'où le maximum $\frac8{15}-\frac4{15}+30u^2=\frac4{15}+30u^2$. Gain : $8u-\frac4{15}\approx0{,}380$,
+bien plus grand que la marge de dominance ($0{,}0046$). Les termes $3$ et $9$ dépendent du même angle et ne peuvent pas être
+défavorables ensemble ; le tore exploite toutes ces contraintes à la fois.
+
+\paragraph{Partition du tore.} En dimension 2, les feuilles « $\theta_1<\pi$ » et « $\theta_2<\pi$ » sont sans préfixe commun (codes $[0]$ et $[2]$
+si l'on code chaque coupe par $2\cdot\text{axe}+\text{côté}$), de volumes $\frac12+\frac12=1$, et se chevauchent sans couvrir le tore. On vérifie une partition en
+redescendant l'arbre : à chaque nœud, les feuilles doivent toutes couper le même axe et se répartir entre les deux moitiés.
+
+\paragraph{Ex.~\ref{ex:cauchy}.} (a) Par convergence normale, $\frac1{2\pi}\int_0^{2\pi}\sum_jc_jR^je^{ij\phi}R^{-k}e^{-ik\phi}d\phi=c_k$ ;
+puis majoration de l'intégrande par $\mathcal MR^{-k}$.
+(b) $\sum_{k\ge2}\mathcal M(r/R)^k=\mathcal M\frac{(r/R)^2}{1-r/R}=\frac{\mathcal Mr^2}{R(R-r)}$.
+(c) $\Delta=\sum_{k\text{ impair}}c_ke^{k-1}$, donc
+\[ \abs{\Delta-c_1}\le\sum_{k\ge3\text{ impair}}\mathcal MR^{-k}e^{k-1}=\frac{\mathcal Me^2}{R^3}\,\frac1{1-e^2/R^2}\le\frac{e^2\mathcal M}{(R-e)^3}. \]
+
+\paragraph{Ex.~\ref{ex:rouche}.} Sur $\abs{s-c}=r$ : $\abs{Z(s)-Z'(c)(s-c)}\le\abs{Z(c)}+\mathcal Mr^2/(R_1(R_1-r))$, et
+$\abs{Z'(c)(s-c)}\ge(\abs\Delta-\delta)r$. L'hypothèse (même avec le terme $r\delta$ en plus à gauche, par prudence) donne
+$\abs{Z-g}<\abs g$ ; $g$ a un seul zéro, $c$.
+
+\paragraph{Jouet et Rouché.} $-6+12\cdot2^{-s}=-6(1-e^{-(s-s_0)\log2})$ avec $s_0=1+iT_2$ ; ses zéros sont $s_0+ikT_2$, distants de
+$T_2\approx9{,}06>1$ : un seul dans le disque.
+
+\paragraph{Ex.~\ref{ex:nacl-rouche}.} $\delta\approx1{,}6\cdot10^{-16}$, négligeable. Gauche : $3{,}107\cdot10^{-14}+124{,}443\cdot10^{-16}/0{,}04
+\approx3{,}107\cdot10^{-14}+3{,}111\cdot10^{-13}=3{,}42\cdot10^{-13}$ (le reste de Taylor domine). Droite : $6{,}6308\cdot10^{-8}$. Rapport
+$\approx2\cdot10^5$ : largement certifié. En $1{,}9+9{,}4i$, le membre de gauche vaut au moins $0{,}89\gg10^{-8}\abs\Delta$ :
+le test échoue, comme il le doit (contrôle négatif).
+
+\paragraph{Principe de l'argument, exemple.} $\arg(s-s_0)$ fait un tour complet ($2\pi$) si $s_0$ est intérieur, $0$ sinon.
+
+\paragraph{Ex.~\ref{ex:sector}.} Pour $w\in D(m,r)$, l'angle entre $w$ et $m$ est maximal quand le segment $[0,w]$ est tangent au cercle :
+$\sin\alpha=r/\abs m<\frac12$. Un chemin dans $D(m,r)$ a donc un argument (mesuré par rapport à $\arg m$) qui reste dans
+$(-\frac\pi6,\frac\pi6)$ : sa variation est dans $(-\frac\pi3,\frac\pi3)$ et coïncide avec l'argument principal du quotient des extrémités.
+
+\paragraph{Ex.~\ref{ex:comp}.} $\abs{Z/P-1}<1$ interdit $Z=0$ ; $Z/P$ reste dans $D(1,\eta)$, d'où $\abs{\arg(Z/P)}\le\arcsin\eta$ (même
+argument que l'exercice précédent). La variation d'argument de $Z$ est celle de $P$ plus $\arg(Z/P)(b)-\arg(Z/P)(a)$, de module
+$\le2\arcsin\eta\le4\eta$.
+
+\paragraph{Reste de Taylor.} $q=\frac14$, $\varepsilon=632{,}14\cdot4^{-17}/\frac34\approx4{,}9\cdot10^{-8}$. Par l'exercice~\ref{ex:cauchy}(a)
+sur le cercle de rayon $R_0$, $\abs{Z-P}\le\sum_{k>J}\mathcal M(\rho/R_0)^k$. Le disque $\abs{s-c}\le0{,}04$ est dans $\Re s\ge1{,}51$ dès
+que $\Re c\ge1{,}55$, et là $\abs Z\le\sum r_3(n)n^{-\sigma}\le\zeta_{\Z^3}(1{,}51)$.
+
+\paragraph{Témoin planté.} (a) Ajouter $\varepsilon\cdot1{,}3^{-s}$ crée un zéro en $s_0$ mais peut aussi en créer ou en déplacer d'autres
+dans $G$ : le nombre total n'est pas contrôlé. (b) $\arg g=\arg Z+\arg(s-s_0)-\arg(s-s_1)$ ; le long du bord, le deuxième terme
+varie de $2\pi$, le troisième de $0$.
+
+\paragraph{Gamma, thêta au cube, formule.} Changement de variable $u=\lambda\tau$. Le cube de $\theta_4$ est le produit de trois séries
+$\sum(-1)^{x_i}e^{-\pi x_i^2\tau}$. Sur $(0,1)$ : $\int_0^1\tau^{s-1}(\theta_4(\tau)^3-1)d\tau=\int_1^\infty u^{-s-1}(u^{3/2}\theta_2(u)^3-1)du
+=\int_1^\infty u^{\frac12-s}\theta_2(u)^3du-\frac1s$. Les intégrandes décroissent comme $e^{-c\tau}$ : l'intégrale converge pour tout $s$.
+
+\paragraph{Poisson en $\tau=1$.} $\theta_4(1)\approx1-2e^{-\pi}+2e^{-4\pi}\approx0{,}913579$ ;
+$\theta_2(1)\approx2(e^{-\pi/4}+e^{-9\pi/4})\approx0{,}913579$.
+
+\paragraph{Ex.~\ref{ex:thetatail}.} $\theta_4-1=2\sum_{n\ge1}(-1)^ne^{-\pi n^2\tau}$, série alternée à termes décroissants : $-2e^{-\pi\tau}\le\theta_4-1\le0$.
+Avec $x=\theta_4-1\in(-1,0]$, $\abs{(1+x)^3-1}\le3\abs x$ (accroissements finis, dérivée $3(1+\xi)^2\le3$). Pour $\theta_2$ :
+$2\sum_{n\ge0}e^{-\pi(n+\frac12)^2\tau}\le2e^{-\pi\tau/4}\sum_{n\ge0}e^{-\pi n(n+1)\tau}$, puis cube. La queue
+$\int_T^\infty(6\tau^{5/2}e^{-\pi\tau}+8{,}05\tau e^{-3\pi\tau/4})d\tau$ est $\le32e^{-0{,}7\pi T}$ pour $T\ge40$.
+
+\paragraph{Intervalles.} $[1,2]-[1,2]=[-1,1]$. Une boîte qui « échoue » peut être vraie mais mal bornée ; jamais l'inverse.
+En double précision, $\theta_4(10)^3\approx1-6e^{-10\pi}\approx1-1{,}4\cdot10^{-13}$ : la soustraction $1-\theta_4^3$ perd presque tous ses chiffres.
+
+\section{Valeurs utiles et correspondance avec l'article}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$T_2=2\pi/\log2$ & $9{,}0647202837$ (preuve : rationnel $9{,}0647202836$)\\
+$\zeta_{\Z^3}(1{,}51)$ & $632{,}14$\\
+seuils de dominance & NaCl $2{,}29$ ; CsCl $2{,}363$ ; ZnS $2{,}2065$\\
+demi-plans certifiés & NaCl $2{,}24$ ; CsCl $2{,}310$ ; ZnS $2{,}200$\\
+premier zéro NaCl & $1{,}75209738616538+9{,}41645709877172\,i$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Section ici & Article & Dossiers du dépôt (\nolinkurl{experiments/...})\\
+\midrule
+\ref{sec:cristaux} & Introduction & \nolinkurl{F32_dominance/E2_exact/coef.py}\\
+\ref{sec:conv}, \ref{sec:dom} & Lemmes tail, dominance & \nolinkurl{F32_dominance}\\
+\ref{sec:tore} & Lemmes slack, box bounds & \nolinkurl{F33_torus_cert}, \nolinkurl{F42_smooth_torus}\\
+\ref{sec:rouche} & Lemme one zero, théorème 2 & \nolinkurl{F22b_crystal_zeros}, \nolinkurl{F22c_crystals_why}\\
+\ref{sec:arg} & Lemme pieces, théorème 3 & \nolinkurl{F37_harmonic_localisation}, \nolinkurl{F40_beat_outofsample}\\
+\ref{sec:mellin} & Lemme Mellin & \nolinkurl{F40_beat_outofsample/E1/f40.py}\\
+\ref{sec:concepts} (tore) & Théorème 4 (Lean) & \nolinkurl{lean/Harmonic} (hors \nolinkurl{experiments})\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Pour aller plus loin}
+\begin{itemize}[leftmargin=*]
+\item Analyse complexe (Cauchy, Rouché, principe de l'argument) : tout cours de L3, par exemple le chapitre correspondant d'un
+manuel d'analyse complexe de premier cycle universitaire.
+\item Séries de Dirichlet et presque-périodicité : H.~Bohr, B.~Jessen (Acta Math.\ 1930) ; B.~Jessen, H.~Tornehave (Acta Math.\ 1945).
+\item Sommes de réseau : J.~M.~Borwein et al., \emph{Lattice Sums Then and Now}, Cambridge, 2013.
+\item Arithmétique de boules : F.~Johansson, \emph{Arb}, IEEE Trans.\ Comput.\ 2017.
+\end{itemize}
+\end{document}

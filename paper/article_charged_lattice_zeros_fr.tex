@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.8]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
+\usepackage{icomma}
+\usepackage{xurl}
+\usepackage{tikz}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Théorème}
+\newtheorem{lemma}[theorem]{Lemme}
+\theoremstyle{remark}
+\newtheorem{remark}{Remarque}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}\newcommand{\T}{\mathbb{T}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+
+\title{\textbf{Demi-plans sans zéro et zéros alignés sur les battements\\ des sommes de réseau chargées}\\[0.4em]
+\large Calcul certifié (arithmétique de boules) et énoncés vérifiés par le noyau (Lean~4)}
+\author{Xavier Callens (SocrateAI Lab)\\[0.2em]
+\small Version du 21 décembre 2026, non relue par des pairs.\\
+\small Traduction de la version anglaise (\nolinkurl{paper/article_charged_lattice_zeros.tex}), qui fait foi.\\
+\small Préparé avec l'aide d'une IA (Claude, Anthropic) ; voir la section~\ref{sec:disclosure}.}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+La somme de réseau chargée $Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ d'un cristal ionique $X$ (sel gemme, chlorure de césium, blende)
+est une série de Dirichlet, absolument convergente pour $\Re s>3/2$, à coefficients de signes variables et sans produit eulérien.
+De telles séries s'annulent à droite de leur abscisse de convergence absolue, comme dans les exemples classiques de Davenport et
+Heilbronn. Nous localisons ces zéros des deux côtés par des calculs certifiés.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item \emph{Demi-plans.} Des certificats sur le tore de Bohr, vérifiés en Arb, donnent les demi-plans sans zéro $\Re s\ge2,24$ (NaCl),
+$\Re s\ge2,310$ (CsCl) et $\Re s\ge2,200$ (blende). Ils améliorent les bornes de dominance de la première couche, $2,29$, $2,363$ et $2,2065$.
+\item \emph{Alignement.} Pour le sel gemme, dans le rectangle $1,55\le\sigma\le2,30$, $0\le t\le16,1\,T_2$ avec $T_2\approx2\pi/\log2$, un
+comptage certifié par le principe de l'argument trouve sept zéros. Les sept sont à moins de $0,1\,T_2$ d'un multiple de $T_2$, la période
+de battement des deux premières couches. Cela avait été prédit avant le calcul, d'abord pour une fenêtre d'apprentissage, puis pour une
+fenêtre hors échantillon.
+\end{enumerate}
+Des théorèmes Lean~4 vérifiés par le noyau transforment un zéro certifié en une infinité de zéros dans une bande verticale fine,
+d'ordonnées relativement denses et, pour le sel gemme, en nombre compris entre $c_1T$ et $c_2T$ jusqu'à la hauteur $T$. Tous les calculs
+ont été préenregistrés. Tous sauf un (le zéro du sel gemme du théorème~\ref{thm:zeros}) ont été rejoués par un vérificateur IA
+indépendant d'une seconde famille de modèles. Aucun humain ne les a encore relus ; nous donnons ce statut pour chaque résultat.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Sommes de réseau chargées.} Soit $X$ l'une des structures ioniques ci-dessous, écrite en coordonnées entières avec un ion
+de charge $+1$ à l'origine, et soit $q(x)\in\{+1, -1, 0\}$ la charge au site $x\in\Z^3$ ($q(x)=0$ : pas d'ion en $x$).
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Sel gemme (NaCl)} : $q(x)=(-1)^{x_1+x_2+x_3}$ sur $\Z^3$.
+\item \emph{Chlorure de césium (CsCl)}, en coordonnées doublées : $q(x)=+1$ si toutes les coordonnées sont paires, $-1$ si toutes sont
+impaires, $0$ sinon.
+\item \emph{Blende (ZnS)}, en coordonnées doublées : $q(x)=+1$ sur le sous-réseau cubique à faces centrées
+$\{x\in(2\Z)^3 :\ (x_1+x_2+x_3)/2\ \text{pair}\}$, $q(x)=-1$ sur son translaté par $(1, 1, 1)$, et $0$ ailleurs.
+\end{itemize}
+Nous étudions
+\[ Z_X(s)=\sum_{x\in\Z^3\setminus0}\frac{q(x)}{\abs{x}^{2s}}=\sum_{n\ge1}\frac{a_X(n)}{n^{s}},\qquad a_X(n)=\sum_{\abs{x}^2=n}q(x). \]
+Pour le sel gemme $a(n)=(-1)^nr_3(n)$, où $r_3(n)$ compte les représentations de $n$ comme somme de trois carrés. Dans les trois cas
+$\abs{a_X(n)}\le r_3(n)$, donc la série converge absolument pour $\Re s>3/2$ ; on note $\zeta_{\Z^3}(\sigma)=\sum_{n\ge1}r_3(n)n^{-\sigma}$ la
+série majorante. Après prolongement analytique, $-Z_{\mathrm{NaCl}}(1/2)$ est la constante de Madelung du sel gemme, et
+$-\sqrt3\,Z_X(1/2)$ celle de CsCl et de la blende, dont la distance entre plus proches voisins vaut $\sqrt3$ en coordonnées doublées
+\cite{BGMWZ13}. Les deux premiers coefficients non nuls sont $a(1)=-6$, $a(2)=+12$ pour NaCl ; $a(3)=-8$, $a(4)=+6$ pour CsCl ;
+$a(3)=-4$, $a(8)=+12$ pour la blende. Ces sommes n'ont pas de produit eulérien, c'est-à-dire que $a(n)/a(1)$ n'est pas multiplicative :
+pour le sel gemme, $b(n)=a(n)/a(1)$ donne $b(2)b(3)=(-2)\cdot\tfrac43\ne-4=b(6)$ ; pour CsCl et la blende, $a(1)=0$.
+
+\paragraph{Zéros au-delà de la convergence absolue.} Une série de Dirichlet à produit eulérien ne s'annule pas là où elle converge
+absolument. Sans produit eulérien, elle le peut. Davenport et Heilbronn \cite{DH36} ont montré que la fonction zêta de Hurwitz
+$\zeta(s,a)$ (pour $a$ rationnel, $0<a<1$, $a\ne\frac12$, et pour $a$ transcendant) et la fonction zêta d'Epstein d'une forme
+quadratique binaire entière définie positive de nombre de classes supérieur à un ont une infinité de zéros avec $\Re s>1$. Saias et
+Weingartner \cite[Th.~4]{SW09} ont démontré qu'une série de Dirichlet à coefficients périodiques a une infinité de zéros dans
+$1<\Re s<1+\eta$, sauf si elle est de la forme $P(s)L(s,\chi)$, avec $P$ un polynôme de Dirichlet et $\chi$ un caractère de Dirichlet.
+L'outil derrière ces résultats est la théorie de Bohr des séries de Dirichlet presque périodiques et la théorie de la distribution des
+valeurs de Bohr et Jessen \cite{BJ30}. Sur une droite verticale contenue dans le demi-plan de convergence absolue, $Z(\sigma+it)$ est la
+restriction, à la droite $\theta_p=t\log p$, d'une fonction continue $F_\sigma$ sur un tore de dimension infinie. La densité des zéros
+est gouvernée par la fonction de Jessen $\varphi(\sigma)$, moyenne de $\log\abs{F_\sigma}$ \cite{JT45}. Les sommes chargées $Z_X$ n'ont
+pas de produit eulérien, et les balayages numériques de nos tours précédents montrent des zéros avec $\Re s$ jusqu'à environ $2,0$.
+
+\paragraph{Ce qui est nouveau.} L'existence de tels zéros est classique dans son principe ; nous ne la revendiquons pas. Nous apportons
+ce qui suit.
+\begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
+\item \emph{Des demi-plans certifiés au-delà de la dominance} (théorème~\ref{thm:halfplanes}). La borne triviale vient de la dominance de
+la première couche. Nous l'améliorons par un certificat sur le tore de Bohr : une recherche non fiable propose un arbre fini de boîtes
+recouvrant le tore, et un vérificateur indépendant en arithmétique de boules prouve une minoration positive sur chaque boîte, toutes
+les erreurs de troncature étant incluses dans la marge.
+\item \emph{L'alignement sur les battements, testé hors échantillon} (théorème~\ref{thm:alignment}). Pour le sel gemme, les zéros se
+groupent aux hauteurs $kT_2$, multiples de la période de battement des deux premières couches. Nous l'énonçons comme une prédiction
+préenregistrée, testée par un comptage certifié par le principe de l'argument, où chaque fenêtre sans zéro prédit doit avoir un indice nul.
+\item \emph{Des conséquences vérifiées par le noyau} (théorème~\ref{thm:lean}). En Lean~4 avec Mathlib, un seul zéro certifié donne une
+infinité de zéros proches, relativement denses en hauteur, avec un comptage linéaire à deux côtés pour le sel gemme.
+\end{enumerate}
+Nous ne connaissons ni demi-plan sans zéro certifié au-delà de la dominance, ni test certifié de l'alignement, pour ces sommes. Notre
+recherche bibliographique a été limitée (section~\ref{sec:lit}) ; la nouveauté n'est donc revendiquée qu'en ce sens faible.
+
+\section{Résultats}\label{sec:results}
+
+\begin{theorem}[demi-plans sans zéro]\label{thm:halfplanes}
+Les sommes de réseau chargées n'ont aucun zéro dans les demi-plans suivants :
+\[ Z_{\mathrm{NaCl}}(s)\ne0\ \ (\Re s\ge2,24),\qquad Z_{\mathrm{CsCl}}(s)\ne0\ \ (\Re s\ge2,310),\qquad Z_{\mathrm{ZnS}}(s)\ne0\ \ (\Re s\ge2,200). \]
+\end{theorem}
+\noindent\emph{Statut.} Preuve assistée par ordinateur, en arithmétique de boules (section~\ref{sec:method}).
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Chaque certificat a été rejoué par un vérificateur indépendant d'une autre famille d'IA, avec un vérificateur écrit indépendamment
+pour CsCl et la blende. Les seuils de dominance ont aussi été recalculés avec des coefficients entiers exacts et $\sigma$ rationnel exact
+(section~\ref{sec:method}).
+\item Aucun humain n'a vérifié les preuves.
+\item Les bornes de dominance $2,29$, $2,363$ et $2,2065$ couvrent les demi-plans au-delà des bandes certifiées.
+\item La cible $2,17$ pour la blende n'a pas été atteinte : les six bandes entre $2,170$ et $2,200$ ont échoué au contrôle en arithmétique
+de boules, bien que la recherche en flottant les ait acceptées (section~\ref{sec:limits}).
+\end{itemize}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Cristal & dominance & bandes certifiées & largeur & tore, borne & plus petite marge\\
+\midrule
+NaCl & $2,29$ & $[2,24 ; 2,29]$, 5 bandes & $0,01$ & $\T^{10}$, $B_1$ & $0,106$ \\
+CsCl & $2,363$ & $[2,310 ; 2,365]$, 11 bandes & $0,005$ & $\T^{6}$, $B_1,B_2$ & $4,7\cdot10^{-7}$\\
+ZnS & $2,2065$ & $[2,200 ; 2,210]$, 2 bandes & $0,005$ & $\T^{6}$, $B_1,B_2$ & $3,5\cdot10^{-7}$\\
+ZnS (échec) & & $[2,170 ; 2,200]$, 6 bandes & $0,005$ & idem & 1\textsuperscript{er} échec $-2\cdot10^{-5}$ à $-1\cdot10^{-4}$\\
+\bottomrule
+\end{tabular}
+\caption{Bandes du théorème~\ref{thm:halfplanes}. Pour les bandes certifiées, la marge est un minorant de
+$\min_{\text{feuilles}}\max(B_1,B_2)-\mathrm{jeu}$ (lemmes~\ref{lem:slack}--\ref{lem:box}) : sur chaque feuille, le vérificateur enregistre
+$B_1-\mathrm{jeu}$ s'il est positif, sinon $B_2-\mathrm{jeu}$. Les arbres ont de $55\,956$ à $326\,808$ feuilles pour CsCl. NaCl utilise la
+variante de la section~\ref{sec:method} ($n\le M=30$, $N=4000$, $B_1$ seule). Pour les bandes en échec, le vérificateur s'arrête à la
+première feuille fautive, après 47 à 645 feuilles ; le nombre affiché est la borne sur cette feuille, pas un minimum sur l'arbre.}\label{tab:strips}
+\end{table}
+
+\begin{theorem}[zéros certifiés]\label{thm:zeros}
+Chacun des points $p$ suivants est à moins de $5\cdot10^{-14}$ d'un centre $c$ tel que le disque ouvert $\abs{s-c}<10^{-8}$ contient
+exactement un zéro de la somme indiquée :
+\[ \begin{array}{ll}
+Z_{\mathrm{NaCl}} : & 1,75209738616538+9,41645709877172\,i,\\
+Z_{\mathrm{ZnS}} : & 1,76173161316177+12,3044394673752\,i,\\
+Z_{\mathrm{CsCl}} : & 1,85488414074901+45,3097119638443\,i.
+\end{array} \]
+Les trois sont à droite de l'abscisse de convergence absolue $3/2$.
+\end{theorem}
+\noindent\emph{Statut.} Démontré par le théorème de Rouché en Arb, via la représentation de $Z_X$ par des fonctions thêta
+(lemmes~\ref{lem:mellin} et~\ref{lem:rouche}) ; pour NaCl, $c=p$. Le vérificateur de l'autre famille a rejoué les certificats de la blende
+et de CsCl. Le certificat de NaCl n'a été contrôlé que lors d'un tour antérieur, par un vérificateur de la même famille de modèles que
+le producteur.
+
+\begin{theorem}[alignement des zéros du sel gemme sur les battements]\label{thm:alignment}
+Soit $T_2=9,0647202836$, l'approximation rationnelle de $2\pi/\log2$ utilisée par la preuve ($0<2\pi/\log2-T_2<5,5\cdot10^{-11}$), et
+$\mathcal R=\{1,55\le\sigma\le2,30,\ 0\le t\le16,1\,T_2\}$. Alors $Z_{\mathrm{NaCl}}$ a exactement sept zéros dans $\mathcal R$, comptés avec
+multiplicité. Chacun est à moins de $0,1\,T_2$ de $kT_2$ pour un
+\[ k\in\{1, 4, 5, 8, 10, 11, 14\},\]
+un zéro pour chaque $k$ de la liste. Le complémentaire des bandes $\abs{t-kT_2}\le0,1\,T_2$ dans $\mathcal R$ est sans zéro.
+\end{theorem}
+\noindent\emph{Statut.} Assisté par ordinateur : principe de l'argument sur des modèles de Taylor en Arb (section~\ref{sec:method}). La
+prédiction « chaque zéro dans une bande, chaque intervalle entre bandes vide » a été figée avant chaque calcul, d'abord pour
+$t\le11,1\,T_2$, puis hors échantillon pour $11,1\,T_2<t\le16,1\,T_2$. Le vérificateur a recompté la fenêtre hors échantillon avec un principe
+de l'argument adaptatif indépendant à 550 bits. Il n'a rejoué la fenêtre d'apprentissage que sur un ensemble réduit de pièces. La fenêtre
+d'apprentissage a utilisé 500 bits et l'intégrale de Mellin sur $[1, 120]$ ; la fenêtre hors échantillon, 1000 bits et $[1, 240]$.
+
+\begin{remark}[ce que le théorème~\ref{thm:alignment} montre et ne montre pas]
+Les deux premières couches seules donnent $-6+12\cdot2^{-s}$, qui s'annule exactement en $s=1+ikT_2$, $k\in\Z$ : le battement des couches
+$n=1$ et $n=2$ fixe les hauteurs $kT_2$. Les couches suivantes déplacent les parties réelles à droite de $3/2$ pour certains $k$ et
+suppriment le zéro pour d'autres. Le théorème~\ref{thm:alignment} dit que, dans la fenêtre, les zéros qui subsistent restent à moins de
+$0,1\,T_2$ de leur hauteur de battement. C'est un énoncé fini, dans une fenêtre de hauteur environ $146$ ; ce n'est pas une loi pour tout
+$t$, et la fenêtre hors échantillon ne contient qu'un zéro, de sorte que ce test a peu de puissance. Quelles bandes sont occupées
+($k=1, 4, 5, 8,\dots$) n'est pas prédit.
+\end{remark}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rccc|rccc@{}}
+\toprule
+$k$ & $\sigma$ & $t$ & $t/T_2-k$ & $k$ & $\sigma$ & $t$ & $t/T_2-k$\\
+\midrule
+1 & 1,7521 & 9,4165 & $+0,039$ & 14 & 1,6498 & 126,8904 & $-0,002$\\
+4 & 1,6377 & 36,2358 & $-0,003$ & 16$^\ast$ & 1,5358 & 145,0871 & $+0,006$\\
+5 & 1,7018 & 45,2833 & $-0,004$ & \emph{17} & \emph{1,6474} & \emph{154,1457} & $+0,005$\\
+8 & 1,6311 & 72,0795 & $-0,048$ & 19$^\ast$ & 1,5391 & 172,1294 & $-0,011$\\
+9$^\ast$ & 1,5397 & 81,2624 & $-0,035$ & \emph{20} & \emph{1,7503} & \emph{181,3263} & $+0,004$\\
+10 & 1,6539 & 90,6638 & $+0,002$ & \emph{21} & \emph{1,6772} & \emph{190,1613} & $-0,022$\\
+11 & 1,6384 & 99,8366 & $+0,014$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Zéros de $Z_{\mathrm{NaCl}}$ avec $1,52<\sigma\le2,30$, $0<t\le200$, trouvés par des balayages en flottant (valeurs arrondies à quatre
+décimales). Les lignes sans marque viennent d'un balayage de $1,55\le\sigma\le2,30$ minimisant une somme de Dirichlet tronquée, affinée
+par la méthode de Newton ; aux lignes $k=14$ et $k=20$, le calcul indépendant du rapporteur à 165 chiffres avec prolongement analytique
+concorde à quatre décimales. Les lignes marquées $^\ast$ ($\sigma<1,55$, hors de $\mathcal R$) viennent d'un second balayage
+(\nolinkurl{experiments/F29_harmonic_holdout}) ; le rapporteur les a confirmées par un calcul indépendant à 165 chiffres. Le
+théorème~\ref{thm:alignment} certifie que $\mathcal R$ contient exactement un zéro dans chaque bande $k=1, 4, 5, 8, 10, 11, 14$ et aucun ailleurs.
+Seul le zéro $k=1$ est certifié à $10^{-8}$ près (théorème~\ref{thm:zeros}). Les lignes en italique sont au-dessus de $\mathcal R$. Aucune
+ligne hors de $\mathcal R$ n'est certifiée.}\label{tab:zeros}
+\end{table}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=0.62cm,y=3.2cm]
+\foreach \k in {0,...,21} { \fill[blue!8] (\k-0.1,1.50) rectangle (\k+0.1,2.30); }
+\draw[gray] (0,1.55) rectangle (16.1,2.30);
+\draw[->] (-0.4,1.50) -- (22.2,1.50) node[below left] {$t/T_2$};
+\draw[->] (-0.4,1.50) -- (-0.4,2.35) node[left] {$\sigma$};
+\foreach \x in {0,2,...,20} { \draw (\x,1.50) -- (\x,1.48) node[below] {\scriptsize\x}; }
+\foreach \y/\l in {1.6/1{,}6,1.8/1{,}8,2.0/2{,}0,2.2/2{,}2} { \draw (-0.4,\y) -- (-0.5,\y) node[left] {\scriptsize$\l$}; }
+\draw[dashed] (11.1,1.55) -- (11.1,2.30);
+\node[above] at (5.5,2.30) {\scriptsize apprentissage}; \node[above] at (13.6,2.30) {\scriptsize hors échantillon};
+\foreach \t/\s in {1.039/1.7521,3.997/1.6377,4.996/1.7018,7.952/1.6311,10.002/1.6539,11.014/1.6384,13.998/1.6498} { \fill (\t,\s) circle (2.2pt); }
+\foreach \t/\s in {17.005/1.6474,20.004/1.7503,20.978/1.6772} { \draw (\t,\s) circle (2.2pt); }
+\foreach \t/\s in {8.965/1.5397,16.006/1.5358,18.989/1.5391} { \draw (\t-0.12,\s-0.012) rectangle (\t+0.12,\s+0.012); }
+\end{tikzpicture}
+\caption{Zéros de $Z_{\mathrm{NaCl}}$ (tableau~\ref{tab:zeros}) face aux bandes de battement $\abs{t-kT_2}\le0,1\,T_2$ (grisées). Le cadre gris
+est $\mathcal R$. Pleins : comptés par le théorème~\ref{thm:alignment} (apprentissage $t\le11,1\,T_2$, hors échantillon
+$11,1\,T_2<t\le16,1\,T_2$). Cercles vides ($t>16,1\,T_2$) et carrés ($\sigma<1,55$) : flottant seulement.}\label{fig:zeros}
+\end{figure}
+
+\begin{theorem}[conséquences vérifiées par le noyau ; Lean~4, Mathlib]\label{thm:lean}
+Soit $f:\Z_{\ge0}\to\C$ avec $\abs{f(n)}\le r_3(n)$ pour tout $n$, et $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. On suppose $L_f(z_0)=0$ et
+$L_f(w)\ne0$ pour des $z_0,w$ avec $\Re z_0,\Re w>3/2$. Soit $\varepsilon>0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+\item Pour tout $T$, il existe un zéro $s$ de $L_f$ avec $\abs{\Re s-\Re z_0}<\varepsilon$ et $\Im s>T$.
+\item Il existe $L>0$ tel que tout intervalle $[T, T+L]$ contient l'ordonnée d'un tel zéro.
+\item Si de plus $f(1)\ne0$ et $\Re z_0-\varepsilon>3/2$, il existe $c_1>0$, $c_2\ge0$ et $T_0\ge1$ tels que, pour $T\ge T_0$, les zéros
+$s$ avec $\abs{\Re s-\Re z_0}<\varepsilon$ et $0\le\Im s\le T$ forment un ensemble fini de cardinal $N(T)$ avec $c_1T\le N(T)\le c_2T$.
+\end{enumerate}
+\end{theorem}
+\noindent\emph{Statut.} Le théorème est démontré en Lean~4 (Mathlib \texttt{85e3a25e}), avec les seuls axiomes standard
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), dans les modules \texttt{Harmonic.R3Summable} (a),
+\texttt{CrystalDensity} (b) et \texttt{ZeroCountTwoSided} (c), qui utilisent \texttt{InfiniteZeros}, \texttt{RelativeDensity},
+\texttt{ZeroCount} et \texttt{ZeroUpperBound}. En Lean, (c) dit qu'un ensemble fini de tels zéros a au moins $c_1T$ éléments et que tout
+ensemble fini de tels zéros en a au plus $c_2T$ ; la forme ci-dessus s'en déduit immédiatement. Le vérificateur a recompilé tous les modules.
+
+Application aux trois cristaux :
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Le zéro $z_0$ est le zéro contenu dans un disque du théorème~\ref{thm:zeros} ; pour $w$, tout point au-delà de la dominance convient
+(lemme~\ref{lem:dom}), par exemple $w=3$. Ces données numériques entrent comme \emph{hypothèses} : Lean ne vérifie pas les calculs en
+arithmétique de boules.
+\item Les parties (a) et (b) s'appliquent aux trois cristaux.
+\item La partie (c) s'applique au sel gemme, car $a(1)=-6\ne0$. Elle ne s'applique ni à CsCl ni à la blende, dont le premier coefficient
+est $a(1)=0$.
+\item Les constantes ne sont pas explicites. Les parties (a) et (b) découlent de la presque-périodicité de Bohr, et (c) de celle-ci jointe
+à la formule de Jensen, comme dans \cite{JT45}. Les trois sont classiques en substance ; l'apport est la preuve formelle.
+\end{itemize}
+
+\section{Méthodes et preuves des réductions}\label{sec:method}
+Dans toute la suite, $Z(s)=\sum_{n\ge1}a(n)n^{-s}$ à coefficients entiers, $\abs{a(n)}\le r_3(n)$, $\sigma=\Re s$. Chaque inégalité
+ci-dessous est évaluée en arithmétique de boules (Arb \cite{Arb}, via python-flint). On borne d'abord la queue.
+
+\begin{lemma}[queue]\label{lem:tail}
+Pour $\sigma>3/2$, $N\ge1$ et $R=\sqrt N>\sqrt3/2$,
+\[ \sum_{n>N}\abs{a(n)}n^{-\sigma}\ \le\ \sum_{x\in\Z^3,\ \abs x^2>N}\abs x^{-2\sigma}\ \le\ \Big(\frac{R}{R-\sqrt3/2}\Big)^{2\sigma}\frac{4\pi\,(R-\sqrt3/2)^{3-2\sigma}}{2\sigma-3}=:\tau(\sigma,N). \]
+\end{lemma}
+\begin{proof}
+La première inégalité est $\abs{a(n)}\le r_3(n)$. Pour la seconde, on associe à chaque $x$ le cube unité $x+[-\frac12,\frac12]^3$. Tout
+point $y$ de ce cube vérifie $\abs y\ge\abs x-\sqrt3/2\ge R-\sqrt3/2$, et $\abs x\le\abs y\,R/(R-\sqrt3/2)$ car
+$\abs y\ge\abs x(R-\sqrt3/2)/R$ quand $\abs x\ge R$. Donc $\abs x^{-2\sigma}\le\big(R/(R-\sqrt3/2)\big)^{2\sigma}\int_{\text{cube}}\abs y^{-2\sigma}dy$.
+On somme sur $x$ et on intègre sur $\abs y\ge R-\sqrt3/2$ en coordonnées sphériques.
+\end{proof}
+
+\begin{lemma}[dominance]\label{lem:dom}
+Soit $n_1$ le plus petit $n$ tel que $a(n)\ne0$. Si $\abs{a(n_1)}n_1^{-\sigma_0}>\sum_{n>n_1}\abs{a(n)}n^{-\sigma_0}$, alors $Z(s)\ne0$ pour
+$\Re s\ge\sigma_0$.
+\end{lemma}
+\begin{proof}
+Pour $\sigma\ge\sigma_0$,
+\[ \frac{\abs{Z(s)}}{\abs{a(n_1)}n_1^{-\sigma}}\ \ge\ 1-\sum_{n>n_1}\frac{\abs{a(n)}}{\abs{a(n_1)}}\Big(\frac{n_1}{n}\Big)^{\sigma}. \]
+Chaque rapport $(n_1/n)^\sigma$ décroît en $\sigma$ ; le membre de droite est donc au moins sa valeur en $\sigma_0$, qui est positive.
+\end{proof}
+\noindent Les seuils $2,29$ (NaCl), $2,363$ (CsCl) et $2,2065$ (ZnS) sont les plus petits points de la grille $\frac1{2000}\Z$ où l'inégalité
+a lieu, avec des coefficients entiers exacts pour $n\le N=20000$, $\sigma$ rationnel exact, et le lemme~\ref{lem:tail} au-delà de $N$. Les
+marges sont $4,6\cdot10^{-3}$, $7,6\cdot10^{-5}$ et $3,4\cdot10^{-4}$, et elles sont négatives un pas de grille plus bas. (Le premier calcul
+ajoutait $10^{-8}$ à chaque $\abs{a(n)}$, y compris le premier, et utilisait des points de grille binaires. Un recalcul sans ces raccourcis,
+\nolinkurl{experiments/F32_dominance/E2_exact}, donne les mêmes seuils ; celui du rapporteur aussi.)
+
+\paragraph{Certificats sur le tore de Bohr.} On fixe une bande $\sigma\in[\sigma_1,\sigma_2]$ de milieu $\sigma_m$, une borne $M$, et
+l'ensemble $S$ des $n\le N$ $M$-friables (sans facteur premier $>M$) avec $a(n)\ne0$. Soient $p_1,\dots,p_d$ les nombres premiers $\le M$
+(pour $M=13$, $d=6$), et $K_n\in\Z_{\ge0}^d$ le vecteur des exposants de $n\in S$. On pose $w_n=a(n)n^{-\sigma_m}$ et
+\[ F(\theta)=\sum_{n\in S}w_n\,e^{-i\langle K_n,\theta\rangle},\qquad \theta\in\T^d=(\R/2\pi\Z)^d. \]
+
+\begin{lemma}[jeu]\label{lem:slack}
+Soit $3/2<\sigma_1<\sigma_2$. Pour $\sigma\in[\sigma_1,\sigma_2]$ et $t\in\R$, avec $\theta(t)=(t\log p_j)_j$,
+\begin{gather*} \abs{Z(\sigma+it)}\ \ge\ \abs{F(\theta(t))}-\mathrm{jeu},\qquad \mathrm{jeu}=\sum_{n\le N,\ n\notin S}\abs{a(n)}n^{-\sigma_1}+\tau(\sigma_1,N)+E,\\
+E=\frac{\sigma_2-\sigma_1}{2}\sum_{n\in S}\abs{a(n)}n^{-\sigma_1}\log n. \end{gather*}
+\end{lemma}
+\begin{proof}
+Pour $n\in S$, $n^{-it}=e^{-i\langle K_n,\theta(t)\rangle}$. Donc $Z(\sigma+it)-F(\theta(t))$ se décompose en trois parties :
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item les termes $n\notin S$, $n\le N$, chacun borné par $\abs{a(n)}n^{-\sigma}\le\abs{a(n)}n^{-\sigma_1}$ ;
+\item la queue $n>N$, bornée par le lemme~\ref{lem:tail} en $\sigma_1$ ;
+\item les différences $a(n)(n^{-\sigma}-n^{-\sigma_m})n^{-it}$ pour $n\in S$.
+\end{itemize}
+Par l'inégalité des accroissements finis, ces dernières sont bornées par $\abs{a(n)}\abs{\sigma-\sigma_m}(\log n)n^{-\sigma_1}$, et
+$\abs{\sigma-\sigma_m}\le(\sigma_2-\sigma_1)/2$.
+\end{proof}
+Il suffit donc de prouver $\abs{F}>\mathrm{jeu}$ sur tout le tore, qui contient chaque $\theta(t)$. Soit $B=c+\prod_j[-h_j,h_j]$ une boîte,
+avec $h_j\ge0$, et $\langle K_n,h\rangle=\sum_jK_{n,j}h_j$.
+
+\begin{lemma}[bornes de boîte]\label{lem:box}
+Pour tout $\theta\in B$ et tout réel $\varphi$, $\abs{F(\theta)}\ge\max(B_1,B_2)$, où
+\begin{align*} B_1&=\abs{F(c)}-\sum_{n\in S}\abs{w_n}\langle K_n,h\rangle,\\
+B_2&=\Re\big(e^{-i\varphi}F(c)\big)-\sum_j\abs{\Re\big(e^{-i\varphi}\partial_jF(c)\big)}h_j-\tfrac12\sum_{n\in S}\abs{w_n}\langle K_n,h\rangle^2. \end{align*}
+\end{lemma}
+\begin{proof}
+Pour $B_1$, on utilise $\abs{e^{-ia}-e^{-ib}}\le\abs{a-b}$ terme à terme. Pour $B_2$, on utilise $\abs F\ge\Re(e^{-i\varphi}F)$ et la formule de
+Taylor avec reste pour la fonction réelle $g(u)=\Re\big(e^{-i\varphi}F(c+u(\theta-c))\big)$, dont la dérivée seconde est bornée par
+$\sum\abs{w_n}\langle K_n,\theta-c\rangle^2$.
+\end{proof}
+Une recherche en flottant non fiable (Rust) découpe le tore en un arbre binaire de boîtes, jusqu'à ce que l'une des bornes dépasse le jeu
+sur chaque feuille ; elle utilise un $\varphi$ rationnel proche de $\arg F(c)$. Le vérificateur, écrit en python-flint, ne reçoit que
+l'arbre. Il vérifie trois choses :
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item les feuilles forment une partition exacte de $\T^d$, contrôlée par découpage récursif et non par une somme de Kraft ;
+\item $\max(B_1,B_2)>\mathrm{jeu}$ sur chaque feuille, en arithmétique de boules ;
+\item un minorant de la vraie queue reste sous $\tau$.
+\end{itemize}
+Les lemmes~\ref{lem:slack} et~\ref{lem:box} donnent alors $Z\ne0$ sur la bande. Ceci décrit le vérificateur utilisé pour CsCl et la
+blende ($M=13$, $N=20000$). Les certificats antérieurs du sel gemme utilisent une variante plus simple : $S=\{n\le M=30\}$ (tous ces $n$,
+d'où $d=10$), des poids $a(n)n^{-\sigma}$ encadrés par des boules sur tout l'intervalle $[\sigma_1,\sigma_2]$ au lieu du terme $E$, $N=4000$,
+et $B_1$ seule. Ce vérificateur contrôle l'arbre par l'absence de préfixe commun et une somme de Kraft, ce qui ne prouve pas le
+recouvrement. Le recouvrement des cinq arbres du sel gemme a donc été vérifié séparément par découpage récursif
+(\nolinkurl{repro/torus_partition_check.py}) : ce sont tous des partitions exactes.
+\emph{Lissage.} Un tour antérieur a échoué parce que le jeu dû aux termes non friables égalait le minimum de $\abs F$. Le remède a été de
+ne garder que les termes $M$-friables, si bien que le tore est de dimension $\pi(M)$ au lieu de $\pi(N)$, et d'ajouter la borne d'ordre
+deux $B_2$.
+
+\paragraph{Prolongement analytique.} Soient $\theta_2(\tau)=\sum_{n\in\Z}e^{-\pi(n+\frac12)^2\tau}$ et $\theta_4(\tau)=\sum_{n\in\Z}(-1)^ne^{-\pi n^2\tau}$
+pour $\tau>0$.
+
+\begin{lemma}[représentation de Mellin]\label{lem:mellin}
+Soit $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Alors $\Lambda$ se prolonge en une fonction holomorphe sur $\C\setminus\{0\}$ et
+\[ \Lambda(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\theta_4(\tau)^3-1\big)+\tau^{\frac12-s}\theta_2(\tau)^3\Big)\,d\tau. \]
+Pour $T\ge40$ et $\frac12\le\Re c\le\frac52$, le $j$-ième coefficient de Taylor en $c$ de la partie de l'intégrale sur $[T,\infty)$ est au
+plus $32e^{-0,7\pi T}$ en module.
+\end{lemma}
+\begin{proof}
+Pour $\Re s>3/2$, $\Lambda(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$, car $\theta_4(\tau)^3=\sum_xq(x)e^{-\pi\abs x^2\tau}$. Sur $(0,1)$,
+on substitue $\tau\mapsto1/\tau$ et on utilise $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$ ; le résultat converge pour tout $s\ne0$. Pour la
+queue, $\abs{\theta_4(\tau)^3-1}\le6e^{-\pi\tau}$ et $\theta_2(\tau)^3\le8,05\,e^{-3\pi\tau/4}$ pour $\tau\ge1$, et le $j$-ième coefficient de
+$\tau^{s-1}$ en $c$ est $\tau^{c-1}(\log\tau)^j/j!$, avec $(\log\tau)^j/j!\le\tau$. Le coefficient est donc au plus
+$\int_T^\infty(6\tau^{5/2}e^{-\pi\tau}+8,05\,\tau e^{-3\pi\tau/4})\,d\tau$, inférieur à $32e^{-0,7\pi T}$ pour $T\ge40$ (le rapport vaut
+$8\cdot10^{-3}$ en $T=40$ et décroît).
+\end{proof}
+L'intégrale sur $[1,T]$ est encadrée par la quadrature rigoureuse d'Arb ; le code ajoute la borne plus faible $4^j\cdot32e^{-0,7\pi T}$. Les
+formules analogues pour CsCl et la blende, avec leurs bornes de queue, sont dans \nolinkurl{experiments/F22c_crystals_why}.
+
+\paragraph{Principe de l'argument avec modèles de Taylor.} Chaque morceau du bord d'un rectangle est un segment $\{c+u\tau :\abs\tau\le\rho\}$
+avec $\abs u=1$ (horizontal ou vertical), $0<\rho\le0,01$ et $\Re c\ge1,55$ ; ses extrémités sont $a=c-u\rho$ et $b=c+u\rho$.
+
+\begin{lemma}[pièces]\label{lem:piece}
+Soit $Z$ holomorphe sur $\abs{s-c}\le R_0=0,04$ et $0<\rho<R_0$. Soit $P$ le polynôme de Taylor de degré $J$ de $Z$ en $c$, $q=\rho/R_0$, et
+$\mathcal M\ge\sup_{\abs{s-c}\le R_0}\abs{Z(s)}$. On pose $\varepsilon=\mathcal Mq^{J+1}/(1-q)$. Soit $D$ un disque contenant $P(c+u\tau)$ pour
+tout $\abs\tau\le\rho$, de centre $m$ et de rayon $r<\abs m/2$, et supposons $L=\abs m-r>4\varepsilon$. Alors $Z$ n'a pas de zéro sur le
+segment, et sa variation continue d'argument de $a$ à $b$ est $\mathrm{Arg}\big(P(b)/P(a)\big)$ à $4\varepsilon/L$ près, où $\mathrm{Arg}$
+est la détermination principale.
+\end{lemma}
+\begin{proof}
+\emph{Estimations de Cauchy} : $\abs{Z-P}\le\varepsilon$ sur le segment.
+\emph{Secteur.} Comme $r<\abs m/2$, les valeurs de $P$ sont dans un secteur de demi-angle $\arcsin(r/\abs m)<\pi/6$ autour de $m$ ; la variation
+continue d'argument de $P$ le long du segment est donc la valeur principale $\mathrm{Arg}(P(b)/P(a))$.
+\emph{Comparaison.} $\abs P\ge L$ sur le segment, donc $\abs{Z/P-1}\le\varepsilon/L<1/4$. Ainsi $Z$ ne s'annule pas, $\arg(Z/P)$ a une branche
+continue à valeurs dans $\abs{\arg}\le\arcsin(\varepsilon/L)\le2\varepsilon/L$, et les variations d'argument de $Z$ et de $P$ diffèrent
+d'au plus le double.
+\end{proof}
+On prend $J=16$ ; la précision de travail est de 500 bits avec l'intégrale sur $[1, 120]$ pour $t\le11,1\,T_2$, et de 1000 bits avec
+$[1, 240]$ au-dessus. Pour $\mathcal M$ on utilise $\zeta_{\Z^3}(1,51)=632,14\ldots$, qui majore $\abs Z$ pour $\sigma\ge1,51$, donc sur chaque
+disque $\abs{s-c}\le R_0$. Un segment qui échoue au test est coupé en deux, jusqu'à la profondeur~14. L'indice d'un rectangle est la somme
+sur ses pièces divisée par $2\pi$ ; il n'est accepté que s'il est à moins de $0,1$ d'un entier. Les rectangles sont les bandes
+$\abs{t-kT_2}\le0,1\,T_2$ et les intervalles entre elles, avec le $T_2$ rationnel du théorème~\ref{thm:alignment}. (Avec $2\pi/\log2$, les bords
+des bandes bougeraient de moins de $10^{-9}$ ; le rapporteur a vérifié que $\abs Z>2$ sur le bord supérieur de $\mathcal R$, bien au-dessus de
+la variation possible, mais le théorème est énoncé avec la valeur rationnelle effectivement utilisée.)
+
+\paragraph{Zéros par Rouché.} Pour le théorème~\ref{thm:zeros}, $Z$ est évaluée par les constantes thêta de Jacobi et une intégrale
+rigoureuse, une voie qui ne partage aucun code avec l'énumération des couches.
+\begin{lemma}[un zéro]\label{lem:rouche}
+Soient $R_1=0,2$, $r=10^{-8}$, $e=10^{-10}$, et $\mathcal M\ge\abs Z$ sur $\abs{s-c}\le R_1$, par exemple $\mathcal M=\zeta_{\Z^3}(\Re c-R_1)$
+quand $\Re c-R_1>3/2$. On pose $\Delta=(Z(c+e)-Z(c-e))/(2e)$ et $\delta=e^2\mathcal M/(R_1-e)^3$. Si
+\[ \abs{Z(c)}+\frac{\mathcal Mr^2}{R_1(R_1-r)}+r\delta\ <\ (\abs\Delta-\delta)\,r, \]
+alors $Z$ a exactement un zéro dans $\abs{s-c}<r$.
+\end{lemma}
+\begin{proof}
+Par les estimations de Cauchy, $\abs{Z'(c)-\Delta}\le\delta$, et sur $\abs{s-c}=r$ la linéarisation vérifie
+\[ \abs{Z(s)-Z(c)-Z'(c)(s-c)}\le\frac{\mathcal Mr^2}{R_1(R_1-r)}. \]
+L'hypothèse donne donc $\abs{Z(s)-Z'(c)(s-c)}<\abs{Z'(c)(s-c)}$ sur ce cercle. Par le théorème de Rouché, $Z$ a autant de zéros dans le
+disque que la fonction linéaire $Z'(c)(s-c)$, qui en a exactement un.
+\end{proof}
+\noindent Les inégalités certifiées sont $3,4\cdot10^{-13}<6,6\cdot10^{-8}$ (sel gemme), $2,6\cdot10^{-13}<7,8\cdot10^{-9}$ (blende) et
+$2,0\cdot10^{-13}<1,0\cdot10^{-8}$ (CsCl). Pour la blende et CsCl, le centre $c$ est un itéré de Newton à 300 bits, à moins de $4\cdot10^{-14}$
+du point imprimé ; le rapporteur a aussi vérifié l'inégalité aux points imprimés. Un contrôle négatif en un point qui n'est pas un zéro
+(par exemple $1,9+9,4\,i$ pour le sel gemme) doit échouer, et échoue.
+
+\paragraph{Protocole.} Chaque tour a été préenregistré avant tout calcul de la région revendiquée. Le préenregistrement fixe la prédiction,
+les paramètres et la règle de succès, et reçoit une étiquette git. Les tours comportent les contrôles suivants :
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item tours du principe de l'argument : un zéro planté dont le compte doit être retrouvé, et le zéro connu en $k=1$ ;
+\item Rouché : un contrôle négatif en un point qui n'est pas un zéro ;
+\item tours sur le tore : une feuille supprimée qui doit être rejetée ; dans le premier, une série où $a(1)$ est mis à $0$, qui ne doit pas
+être certifiée ; dans le tour du tore lissé, une barrière de neuf mutants délibérément incorrects du vérificateur, tous détectés avant le
+calcul de toute bande.
+\end{itemize}
+Le premier calcul de dominance n'avait pas de tel contrôle ; il est remplacé par le recalcul exact ci-dessus. Les changements après un
+échec n'ont été faits que par des addenda datés, figés avant la reprise.
+
+Un contrôle planté a échoué, pour une raison qui mérite d'être rapportée. Le témoin $Z+\varepsilon\cdot1,3^{-s}$ s'annulait au point planté,
+mais il avait aussi un second zéro proche, de sorte que son indice attendu de~1 n'était pas garanti. Il a été remplacé par
+$Z(s)(s-s_0)/(s-s_1)$, avec $s_0$ dans le rectangle et $s_1$ hors du rectangle, dont le principe de l'argument fixe le compte. Le nouveau
+contrôle a réussi.
+
+\section{Vérification et statut}\label{sec:status}
+
+Le producteur de chaque calcul et de chaque preuve est un modèle d'IA (Claude). Le vérificateur est un modèle d'IA d'une autre famille
+(Gemini), travaillant sur une autre machine à partir du dépôt public. Il a rejoué les scripts dans des répertoires propres et écrit des
+vérificateurs indépendants pour les énoncés centraux. Le tableau~\ref{tab:status} donne ses verdicts ; ses rapports et journaux bruts sont
+dans le dépôt. Les niveaux de confiance (« tiers ») ne sont fixés que par l'auteur, et aucun ne l'est encore : les résultats sont
+\emph{proposés}.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Résultat & Ce qui a été rejoué & Verdict \\
+\midrule
+Th.~\ref{thm:halfplanes}, CsCl, ZnS & 19/19 bandes (11 certifiées CsCl, 2 certifiées ZnS, 6 échecs ZnS reproduits), vérificateur Arb/Acb indépendant, 9/9 mutants & confirmé\\
+Th.~\ref{thm:halfplanes}, NaCl & vérificateur et certificats des bandes $[2,24 ; 2,29]$ & confirmé\\
+bornes de dominance & tous les seuils recalculés en Arb pur sur la grille exacte & confirmé (un signe de marge relevé)\\
+Th.~\ref{thm:zeros}, ZnS, CsCl & Arb à 300 bits et mpmath & confirmé\\
+Th.~\ref{thm:zeros}, NaCl & non rejoué par l'autre famille (seulement un contrôle antérieur de la même famille) & ---\\
+Th.~\ref{thm:alignment}, $t>11,1\,T_2$ & principe de l'argument adaptatif indépendant (550 bits), contrôle planté & confirmé\\
+Th.~\ref{thm:alignment}, $t\le11,1\,T_2$ & ensemble réduit de pièces & partiellement confirmé\\
+Th.~\ref{thm:lean} & recompilation, audit des axiomes de chaque constante & confirmé\\
+\bottomrule
+\end{tabularx}
+\caption{Vérification par une autre famille de modèles (rapports \texttt{v2\_gemini\_2026-12-20/} et \texttt{v2\_gemini\_2026-12-21/}). Un
+troisième rapport de la même famille, un rapport d'arbitre sur une version préliminaire de cet article
+(\texttt{v2\_gemini\_2026-12-21/article\_review/}), a recalculé les seuils de dominance, les trois certificats de Rouché et plusieurs zéros
+du tableau~\ref{tab:zeros} avec un code mpmath indépendant ; ses corrections sont intégrées ici.}\label{tab:status}
+\end{table}
+
+\section{Travaux voisins}\label{sec:lit}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Sommes de réseau.} Epstein a introduit les fonctions zêta de formes quadratiques \cite{Epstein03}. Les sommes de réseau chargées et
+les constantes de Madelung sont présentées dans \cite{BGMWZ13}. Les zéros de certaines fonctions zêta d'Epstein sont étudiés dans
+\cite{BM08}, et des séries infinies de zéros hors de la droite critique pour des énergies de réseau unidimensionnelles proches de la
+fonction zêta de Riemann dans \cite{BST23}.
+\item \emph{Zéros au-delà de la convergence absolue.} Le prototype est Davenport--Heilbronn \cite{DH36}. Saias et Weingartner \cite{SW09}
+traitent les coefficients périodiques ; Bombieri et Ghosh présentent la fonction de Davenport--Heilbronn \cite{BG11}.
+\item \emph{Presque-périodicité et densité.} Bohr--Jessen \cite{BJ30} donnent la distribution des valeurs. Jessen--Tornehave \cite{JT45}
+relient la densité des zéros dans une bande à la fonction de Jessen. Une estimation Monte Carlo de cette densité pour le sel gemme
+prédisait $2,33$ zéros dans la fenêtre hors échantillon du théorème~\ref{thm:alignment}, contre $1$ observé ; cet accord est faible et n'est
+pas utilisé ici.
+\item \emph{Calcul certifié et preuve formelle.} L'arithmétique de boules est Arb \cite{Arb}. Pour les réseaux aléatoires, la position du
+demi-plan sans zéro des fonctions zêta d'Epstein est étudiée dans \cite{SS18}.
+\item \emph{Ce que nous n'avons pas trouvé.} Nous n'avons trouvé ni région sans zéro au-delà de la dominance pour ces sommes chargées, ni
+test de l'alignement sur les battements. Notre recherche est consignée dans le dépôt et n'est pas systématique.
+\end{itemize}
+
+\section{Limites et problèmes ouverts}\label{sec:limits}
+\begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
+\item \emph{Relecture humaine.} Tous les contrôles ont été faits par des modèles d'IA. Les preuves doivent être lues par un mathématicien
+avant de fixer un niveau de confiance, et les références marquées $\dagger$ doivent être lues avant soumission. Un compagnon pédagogique,
+\nolinkurl{paper/cristaux_a_la_main_fr.tex}, permet de refaire à la main chaque réduction de la section~\ref{sec:method}.
+\item \emph{La blende jusqu'à $2,17$.} Les bandes en échec avaient des marges flottantes de l'ordre de $10^{-4}$. La recherche sous-estimait le
+jeu du vérificateur ($0,0878$ contre $0,0882$), et le vérificateur a trouvé des feuilles de marge $-2\cdot10^{-5}$ à $-10^{-4}$ (il s'arrête
+à la première feuille fautive). Une recherche qui calcule exactement le jeu du vérificateur, avec une marge supérieure à l'écart mesuré
+entre flottant et Arb, est la prochaine étape.
+\item \emph{Puissance du test d'alignement.} La fenêtre hors échantillon ne contient qu'un zéro. Des fenêtres plus hautes ($t\le300$), un
+témoin négatif et une statistique sur de nombreuses bandes sont nécessaires avant de parler de loi.
+\item \emph{Couverture Lean.} Les zéros certifiés entrent dans le théorème~\ref{thm:lean} comme hypothèses ; une vérification des
+certificats eux-mêmes par le noyau reste ouverte. La partie (c) exige $f(1)\ne0$ et exclut donc CsCl et la blende ; remplacer $f(1)$ par le
+premier coefficient non nul devrait lever cette restriction.
+\item \emph{Sous $\sigma=1,55$.} Le tableau~\ref{tab:zeros} montre trois zéros avec $1,52<\sigma<1,55$, eux aussi proches de multiples de $T_2$.
+L'énoncé d'alignement ne dit rien d'eux ; étendre $\mathcal R$ vers la gauche est ouvert.
+\item \emph{Pourquoi ces zéros, pourquoi là.} Aucune théorie que nous connaissions ne prédit le supremum $\sigma_X$ des parties réelles des
+zéros. Les balayages en flottant trouvent des zéros jusqu'à $\Re s\approx2,01$ (CsCl), contre $2,310$ certifié ; l'écart entre le plus grand
+zéro trouvé et le demi-plan certifié est ouvert pour les trois cristaux.
+\end{enumerate}
+
+\section{Données, code et déclaration}\label{sec:disclosure}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Code et données.} Tout est dans le dépôt \texttt{SocrateAI-Scientific-FrustratedOptimality}, version~3.15.0 (DOI de concept
+Zenodo \href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}).
+\item \emph{Où regarder.} Demi-plans : \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} et \nolinkurl{F42_smooth_torus}.
+Zéros : \nolinkurl{F22b_crystal_zeros} et \nolinkurl{F22c_crystals_why}. Alignement : \nolinkurl{F37_harmonic_localisation} et
+\nolinkurl{F40_beat_outofsample}. Lean : \nolinkurl{lean/Harmonic}. Le journal de labo daté du programme, avec les tours ratés et les
+rétractations, est \nolinkurl{paper/optimisation_frustree_programme_fr.tex}.
+\item \emph{Outils.} Lean v4.34.0-rc2 ; Mathlib \texttt{85e3a25e} ; python-flint (Arb).
+\item \emph{Aide de l'IA.} Les calculs, preuves et textes ont été produits avec un modèle d'IA (Claude, Anthropic) et vérifiés par un modèle
+d'une autre famille (Gemini, Google), sous la direction de l'auteur. L'auteur est responsable du contenu et n'a encore fixé aucun niveau
+de confiance. Cette traduction a été faite par le même modèle producteur ; en cas de divergence, la version anglaise fait foi.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
+\bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math.\ Surveys 66 (2011) 221--270.$^\dagger$
+\bibitem{BGMWZ13} J.~M.~Borwein, M.~L.~Glasser, R.~C.~McPhedran, J.~G.~Wan, I.~J.~Zucker, \emph{Lattice Sums Then and Now}, Cambridge Univ.\ Press, 2013.$^\dagger$
+\bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
+\bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
+prépublication, arXiv:2307.06002 (2023) (résumé lu).
+\bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$) ; II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
+\bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
+\bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
+\bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
+\bibitem{SS18} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227, doi:10.1007/s00208-017-1589-0 ; arXiv:1305.1333 (résumé lu).
+\bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
+\end{thebibliography}
+\noindent\footnotesize $^\dagger$ Cité d'après les données bibliographiques ; à relire avant soumission.
+\end{document}
