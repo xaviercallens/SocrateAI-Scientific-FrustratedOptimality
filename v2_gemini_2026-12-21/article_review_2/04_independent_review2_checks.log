@@ -1,0 +1,70 @@
+UTC_START=2026-12-21T20:53:43Z
+====================================================================
+1. INDEPENDENT ARB CHECK OF MELLIN LEMMA & TAIL BOUND (T >= 40)
+====================================================================
+Analytic theta2^3 prefactor = [8.044986540 +/- 4.51e-10] (< 8.05? True)
+Max |theta4(tau)^3 - 1| / e^(-pi*tau) on [1,10]   = [6.0000000 +/- 3e-12] (<= 6.00? True)
+Max theta2(tau)^3 / e^(-3*pi*tau/4) on [1,10]     = [8.0449025 +/- 3.08e-8] (<= 8.05? True)
+  T= 40: exact_tail_int=1.61785e-39  32*e^(-0.7*pi*T)=2.0073e-37  ratio=0.00805983
+  T= 80: exact_tail_int=3.77043e-80  32*e^(-0.7*pi*T)=1.25914e-75  ratio=2.99445e-5
+  T=120: exact_tail_int=6.61344e-121  32*e^(-0.7*pi*T)=7.89835e-114  ratio=8.37319e-8
+  T=240: exact_tail_int=2.12236e-243  32*e^(-0.7*pi*T)=1.9495e-228  ratio=1.08867e-15
+  Arb s*Lambda(s) at s=1e-6: [-0.99999968134432 +/- 2.48e-15]
+  Arb s*Lambda(s) at s=1e-12: [-0.99999999999968 +/- 1.35e-15]
+  Arb Z_NaCl(1e-12) = [-1.000000000001403 +/- 2.90e-16]
+  Arb -Z_NaCl(1/2)  = [1.747564594633182190636 +/- 2.13e-22]
+  Arb Z_NaCl(3)     = [-4.7884437138914220274 +/- 4.10e-20]
+
+====================================================================
+2. INDEPENDENT EWALD RECOMPUTATION OF ALL 13 TABLE 2 ZEROS (650-bit Arb + 180-dps mpmath)
+====================================================================
+T2_exact = 9.0647202836543876193
+T2_exact - T2_rat = 5.438761926e-11
+16.1 * (T2_exact - T2_rat) = 8.7564067e-10
+Cross-check Arb Ewald vs Arb Mellin at 1.75+9.4i: |diff| = [+/- 1.75e-50]
+Cross-check pure mpmath(180 dps) vs Arb Ewald at 1.75+9.4i: |diff| = 1.335e-51
+  k= 1 : root=1.75209738616538 + 9.41645709877172i  |Z|=[2.413e-57 +/- 3.90e-61]  off=+0.038803  tab_match=(True,True,True)  mpmath|Z|=3.11e-39
+  k= 4 : root=1.63766061755670 + 36.2357702181157i  |Z|=[1.155e-55 +/- 2.44e-59]  off=-0.002550  tab_match=(True,True,True)
+  k= 5 : root=1.70181050658968 + 45.2832554180077i  |Z|=[4.808e-56 +/- 2.96e-60]  off=-0.004451  tab_match=(True,True,True)
+  k= 8 : root=1.63107066206683 + 72.0795372511607i  |Z|=[6.506e-54 +/- 7e-61]  off=-0.048344  tab_match=(True,True,True)
+  k= 9*: root=1.53974617080028 + 81.2623581774211i  |Z|=[1.137e-54 +/- 3.21e-58]  off=-0.035315  tab_match=(True,True,True)  mpmath|Z|=4.4e-39
+  k=10 : root=1.65387941785284 + 90.6637761213554i  |Z|=[8.785e-57 +/- 3.22e-61]  off=+0.001828  tab_match=(True,True,True)
+  k=11 : root=1.63841821419756 + 99.8366073529422i  |Z|=[6.390e-63 +/- 2.52e-68]  off=+0.013755  tab_match=(True,True,True)
+  k=14 : root=1.64984126850362 + 126.890443495543i  |Z|=[1.599e-63 +/- 3.84e-67]  off=-0.001725  tab_match=(True,True,True)  mpmath|Z|=1.95e-37
+  k=16*: root=1.53578494795539 + 145.087143179693i  |Z|=[3.574e-55 +/- 3.17e-59]  off=+0.005694  tab_match=(True,True,True)
+  k=17 : root=1.64735762297995 + 154.145717090107i  |Z|=[1.263e-55 +/- 3.22e-59]  off=+0.005016  tab_match=(True,True,True)
+  k=19*: root=1.53911396445335 + 172.129381950695i  |Z|=[1.855e-57 +/- 3.40e-61]  off=-0.011065  tab_match=(True,True,True)
+  k=20 : root=1.75026530019380 + 181.326279181151i  |Z|=[1.181e-55 +/- 1.64e-60]  off=+0.003516  tab_match=(True,True,True)
+  k=21 : root=1.67717699783523 + 190.161252998547i  |Z|=[4.525e-58 +/- 3.07e-62]  off=-0.021829  tab_match=(True,True,True)
+ALL 13 Table 2 rows match to 4 decimals & 3-decimal offset: True
+
+====================================================================
+3. INDEPENDENT EXACT-RATIONAL DOMINANCE CHECK (E2_exact cross-check)
+====================================================================
+  nacl sigma=2.2900 (4580/2000): margin=[0.004623146 +/- 5.37e-11]  certified_pos=True
+  nacl sigma=2.2895 (4579/2000): margin=[-0.0002872677 +/- 3.53e-11]  certified_pos=False
+  cscl sigma=2.3630 (4726/2000): margin=[7.553964e-5 +/- 4.05e-12]  certified_pos=True
+  cscl sigma=2.3625 (4725/2000): margin=[-0.0003192377 +/- 3.23e-11]  certified_pos=False
+  zns  sigma=2.2065 (4413/2000): margin=[0.0003394573 +/- 3.06e-11]  certified_pos=True
+  zns  sigma=2.2060 (4412/2000): margin=[-4.651827e-5 +/- 3.96e-12]  certified_pos=False
+
+====================================================================
+4. ROUCHE r*delta CHECK (article line 378 claim r*delta < 2e-24)
+====================================================================
+  NaCl: M=124.4430  delta=1.5555e-16  r*delta=1.5555e-24  (<2e-24? True)
+  ZnS : M=105.6230  delta=1.3203e-16  r*delta=1.3203e-24  (<2e-24? True)
+  CsCl: M= 44.4357  delta=5.5545e-17  r*delta=5.5545e-25  (<2e-24? True)
+
+====================================================================
+5. EXTRA CHECKS FOR paper/cristaux_a_la_main_fr.tex
+====================================================================
+  Ex 4.2 ('Ajouter une couche'): f(1.45)=0.0187949, f(1.46)=-0.0293162, sigma*=1.4538965
+  Ex 4.2 line 464 bug check: at s=1+i*T2, 8*3^-s = -2.2956318 + 1.3569029i, |8*3^-s| = 2.6666667 (8/3 = 2.666667)
+  Ex 6.6 line 313: |Z_NaCl(1.9 + 9.4i)| = 0.88753514 (companion says ~0.89)
+  Ex 9.2 line 545: 6*e^(-10*pi) = 1.36266e-13 (companion says ~1.4e-13)
+  Arb zeta_Z3(1.51) = [632.1435436 +/- 4.88e-8] (article/companion say 632.14...)
+  Arb zeta_Z3(1.55209738616538) (NaCl M) = [124.4425285 +/- 1.69e-8]
+  Arb zeta_Z3(1.56173161316177) (ZnS M)  = [105.6231352 +/- 3.44e-8]
+  Arb zeta_Z3(1.65488414074901) (CsCl M) = [44.43571388 +/- 4.49e-9]
+DONE
+UTC_END=2026-12-21T20:56:19Z
