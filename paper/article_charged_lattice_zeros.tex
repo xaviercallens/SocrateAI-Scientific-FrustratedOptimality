@@ -119,7 +119,8 @@ ZnS (failed) & & $[2.170,2.200]$, 6 strips & $0.005$ & idem & first failure $-2\
 \caption{Strips of Theorem~\ref{thm:halfplanes}. For certified strips the margin is a lower bound for $\min_{\text{leaves}}\max(B_1,B_2)-\mathrm{slack}$
 (Lemmas~\ref{lem:slack}--\ref{lem:box}): on each leaf the checker records $B_1-\mathrm{slack}$ when it is positive, else $B_2-\mathrm{slack}$. Trees have
 $55\,956$ to $326\,808$ leaves for CsCl. NaCl uses the variant of Section~\ref{sec:method} ($n\le M=30$, $N=4000$, $B_1$ only). For the failed strips the
-checker stops at the first leaf that fails, after 47 to 645 leaves; the number shown is the bound on that leaf, not a minimum over the tree.}\label{tab:strips}
+checker stops at the first leaf that fails, after 47 to 645 leaves; the number shown is the bound on that leaf, not a minimum over the tree.
+All margins are rigorous lower bounds computed in ball arithmetic (Arb), not floating-point margins.}\label{tab:strips}
 \end{table}
 
 \begin{theorem}[certified zeros]\label{thm:zeros}
@@ -202,14 +203,15 @@ for some $z_0,w$ with $\Re z_0,\Re w>3/2$. Let $\varepsilon>0$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
 \item For every $T$ there is a zero $s$ of $L_f$ with $\abs{\Re s-\Re z_0}<\varepsilon$ and $\Im s>T$.
 \item There is $L>0$ such that every interval $[T,T+L]$ contains the ordinate of such a zero.
-\item If moreover $f(1)\ne0$ and $\Re z_0-\varepsilon>3/2$, there are $c_1>0$, $c_2\ge0$ and $T_0\ge1$ such that, for $T\ge T_0$, the zeros $s$ with
+\item If moreover $f(1)\ne0$ and $\Re z_0-\varepsilon>3/2$, there are $c_1>0$, $c_2>0$ and $T_0\ge1$ such that, for $T\ge T_0$, the zeros $s$ with
 $\abs{\Re s-\Re z_0}<\varepsilon$ and $0\le\Im s\le T$ form a finite set of cardinality $N(T)$ with $c_1T\le N(T)\le c_2T$.
 \end{enumerate}
 \end{theorem}
 \noindent\emph{Status.} The theorem is proved in Lean~4 (Mathlib \texttt{85e3a25e}), with only the standard axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}), in the modules \texttt{Harmonic.R3Summable} (a), \texttt{CrystalDensity} (b) and \texttt{ZeroCountTwoSided} (c), which use \texttt{InfiniteZeros},
 \texttt{RelativeDensity}, \texttt{ZeroCount} and \texttt{ZeroUpperBound}. In Lean, (c) says that some finite set of such zeros has at least $c_1T$
-elements and every finite set of them has at most $c_2T$; the form above follows at once. The verifier recompiled all modules.
+elements and every finite set of them has at most $c_2T$, with $c_2\ge0$; the form above follows at once, and $c_2\ge c_1>0$ because
+$c_1T\le N(T)\le c_2T$ with $T\ge T_0\ge1$. The verifier recompiled all modules.
 
 How the theorem applies to the three crystals:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
@@ -305,7 +307,9 @@ For $\Re s>3/2$, $\Lambda(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$
 $\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the integral converges for all $s$ and defines an entire function, so the only
 singularity is the term $-1/s$. The pole comes from $\Gamma(s)$: since $1/\Gamma$ is an entire function with a simple zero at $0$, $Z_{\mathrm{NaCl}}=\pi^s\Lambda/\Gamma$ is
 entire and $Z_{\mathrm{NaCl}}(0)=-1$ (the origin, where $q(0)=1$, is excluded from the sum). For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
-$\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficient of $\tau^{s-1}$ at $c$ is $\tau^{c-1}(\log\tau)^j/j!$, with $(\log\tau)^j/j!\le\tau$.
+$\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficients at $c$ of $\tau^{s-1}$ and $\tau^{\frac12-s}$ are $\tau^{c-1}(\log\tau)^j/j!$ and $\tau^{\frac12-c}(-\log\tau)^j/j!$.
+For $\tau\ge1$, $(\log\tau)^j/j!\le\sum_k(\log\tau)^k/k!=\tau$, $\abs{\tau^{c-1}}=\tau^{\Re c-1}\le\tau^{3/2}$ and $\abs{\tau^{\frac12-c}}=\tau^{\frac12-\Re c}\le1$, since
+$\frac12\le\Re c\le\frac52$.
 So the coefficient is at most $\int_T^\infty(6.01\tau^{5/2}e^{-\pi\tau}+8.05\,\tau e^{-3\pi\tau/4})\,d\tau$, which is below $32e^{-0.7\pi T}$ for $T\ge40$ (the ratio
 is $8\cdot10^{-3}$ at $T=40$ and decreases).
 \end{proof}
@@ -349,7 +353,9 @@ By Cauchy's estimates, $\abs{Z'(c)-\Delta}\le\delta$, and on $\abs{s-c}=r$ the l
 The hypothesis therefore gives $\abs{Z(s)-Z'(c)(s-c)}<\abs{Z'(c)(s-c)}$ on that circle. By Rouch\'e's theorem, $Z$ has as many zeros in the disc as the linear
 function $Z'(c)(s-c)$, which has exactly one.
 \end{proof}
-\noindent The certified inequalities read $3.4\cdot10^{-13}<6.6\cdot10^{-8}$ (rock salt), $2.6\cdot10^{-13}<7.8\cdot10^{-9}$ (zinc blende) and
+\noindent The term $r\delta$ on the left is not needed by the proof, which uses only $\abs{Z(c)}+\mathcal Mr^2/(R_1(R_1-r))<(\abs\Delta-\delta)r$; the hypothesis
+is deliberately stronger, as implemented in the certificates, and $r\delta<2\cdot10^{-24}$ changes none of the numbers below.
+The certified inequalities read $3.4\cdot10^{-13}<6.6\cdot10^{-8}$ (rock salt), $2.6\cdot10^{-13}<7.8\cdot10^{-9}$ (zinc blende) and
 $2.0\cdot10^{-13}<1.0\cdot10^{-8}$ (CsCl). For zinc blende and CsCl the centre $c$ is a 300-bit Newton iterate, within $4\cdot10^{-14}$ of the printed
 point; the referee also checked the inequality at the printed points. A negative control at a
 point that is not a zero (for example $1.9+9.4i$ for rock salt) must fail the test, and does.
