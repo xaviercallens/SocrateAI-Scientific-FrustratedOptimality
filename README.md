@@ -2,6 +2,8 @@
 
 DOI (toutes versions) : [10.5281/zenodo.25205382](https://doi.org/10.5281/zenodo.25205382) — v3.15.0 : [10.5281/zenodo.25485659](https://doi.org/10.5281/zenodo.25485659) — v3.14.0 : [10.5281/zenodo.25466128](https://doi.org/10.5281/zenodo.25466128) — v3.12.0 : [10.5281/zenodo.25409060](https://doi.org/10.5281/zenodo.25409060) — v3.11.0 : [10.5281/zenodo.25401365](https://doi.org/10.5281/zenodo.25401365) — v3.10.0 : [10.5281/zenodo.25398193](https://doi.org/10.5281/zenodo.25398193) — v3.9.0 : [10.5281/zenodo.25369457](https://doi.org/10.5281/zenodo.25369457) — v3.8.0 : [10.5281/zenodo.25309097](https://doi.org/10.5281/zenodo.25309097) — v3.7.0 : [10.5281/zenodo.25291259](https://doi.org/10.5281/zenodo.25291259) — v3.6.0 : [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092)
 
+**Article (brouillon, 21 déc. 2026)** : [`paper/article_charged_lattice_zeros.tex`](paper/article_charged_lattice_zeros.tex) — demi-plans sans zéro certifiés et zéros alignés sur les battements des sommes de réseau chargées. Les deux documents `paper/*programme*.tex` deviennent le **journal de labo** daté du programme.
+
 Volet physique : [SocrateAI-Scientific-FrustratedMatter](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter)
 
 Carnet de recherche de SocrateAI Lab, ouvert et en cours. Ce n'est pas une théorie :
