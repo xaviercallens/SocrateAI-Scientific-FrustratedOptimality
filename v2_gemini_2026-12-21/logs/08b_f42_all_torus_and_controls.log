@@ -1,0 +1,56 @@
+=== V2 BLIND F42 PART 2: NPROC, ALL 19 TORUS SEARCHES, AND TOP-STRIP CONTROLS ===
+UTC_START=2026-12-21T06:37:05Z
+NPROC=4
+--- [1] Unmodified check_cert42.py controls on cscl [2.360, 2.365] ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 55956, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+cscl strip [2.360,2.365] M=13 N=20000 terms=527 slack=[0.0705065 +/- 4.27e-8] leaves=55956 first_order=8 second_order=0 certified=False worst_lower_bound=[-0.10434448 +/- 6.11e-10]
+control C3_planted_zero_not_certified: pass 
+CONTROL cscl [2.360,2.365] mode=--plant rc=0 elapsed=18s
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '262143/262144', 'leaves': 55955, 'exact_partition': False}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+CONTROL cscl [2.360,2.365] mode=drop_leaf rc=2 elapsed=2s
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 55956, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00453056 +/- 4.65e-9]', 'slack_decomposition': True}
+CONTROL cscl [2.360,2.365] mode=--sound rc=0 elapsed=31s
+--- [2] Run Rust torus search on all 11 CsCl strips and 8 ZnS strips ---
+cscl sigma=2.3625 CERT_NO_ZERO(f64) nodes=111911 open=0 min|Ztrunc| centre=0.1293 slack=0.0729 certified_volume=1.000000
+TORUS_CERT cscl [2.360,2.365] mid=2.3625 leaves=55956 elapsed=12s sha256=b2593d2441a82a97cfac00743b2d3de884412648f8284bd14b0240c1da179d22
+cscl sigma=2.3575 CERT_NO_ZERO(f64) nodes=128515 open=0 min|Ztrunc| centre=0.1252 slack=0.0744 certified_volume=1.000000
+TORUS_CERT cscl [2.355,2.360] mid=2.3575 leaves=64258 elapsed=14s sha256=e58e38e090694c8c3707f0b842a01c3a6050e9e0a803079f1d5fbcfd85587272
+cscl sigma=2.3525 CERT_NO_ZERO(f64) nodes=149043 open=0 min|Ztrunc| centre=0.1238 slack=0.0759 certified_volume=1.000000
+TORUS_CERT cscl [2.350,2.355] mid=2.3525 leaves=74522 elapsed=16s sha256=38771a711e4fa590adea6a8790de1c1b5ad603898f30fa471f0cf15dab703405
+cscl sigma=2.3475 CERT_NO_ZERO(f64) nodes=172711 open=0 min|Ztrunc| centre=0.1224 slack=0.0775 certified_volume=1.000000
+TORUS_CERT cscl [2.345,2.350] mid=2.3475 leaves=86356 elapsed=18s sha256=827fadce7b7645bc60ba33299ac29c7e5368b91559e094a5c829de95746cfcd3
+cscl sigma=2.3425 CERT_NO_ZERO(f64) nodes=200787 open=0 min|Ztrunc| centre=0.1209 slack=0.0792 certified_volume=1.000000
+TORUS_CERT cscl [2.340,2.345] mid=2.3425 leaves=100394 elapsed=22s sha256=98d42ce0715a64f1dcfdaa898f172e99135b7391d4ec9426d33f61e08c75e4ba
+cscl sigma=2.3375 CERT_NO_ZERO(f64) nodes=234199 open=0 min|Ztrunc| centre=0.1195 slack=0.0808 certified_volume=1.000000
+TORUS_CERT cscl [2.335,2.340] mid=2.3375 leaves=117100 elapsed=25s sha256=97fb072df86c47962128e7d4fc27c4d56b54c319a6614f505e7a5b88a185ef1d
+cscl sigma=2.3325 CERT_NO_ZERO(f64) nodes=279531 open=0 min|Ztrunc| centre=0.1174 slack=0.0826 certified_volume=1.000000
+TORUS_CERT cscl [2.330,2.335] mid=2.3325 leaves=139766 elapsed=30s sha256=dde88d3ad7c67e28a71942853a9aa6ac2c7958738b3bb61ec3654a54c028df2d
+cscl sigma=2.3275 CERT_NO_ZERO(f64) nodes=297743 open=0 min|Ztrunc| centre=0.1159 slack=0.0843 certified_volume=1.000000
+TORUS_CERT cscl [2.325,2.330] mid=2.3275 leaves=148872 elapsed=32s sha256=ddccd1a39086248d2259e73513edf56fe6ab0e5f66b8d0a0863e418f8a2113b4
+cscl sigma=2.3225 CERT_NO_ZERO(f64) nodes=367479 open=0 min|Ztrunc| centre=0.1120 slack=0.0862 certified_volume=1.000000
+TORUS_CERT cscl [2.320,2.325] mid=2.3225 leaves=183740 elapsed=39s sha256=ad4d2200460b49937153bd1366a80abe2c8a91c4aed23711ffac649530fc64ec
+cscl sigma=2.3175 CERT_NO_ZERO(f64) nodes=477559 open=0 min|Ztrunc| centre=0.1095 slack=0.0880 certified_volume=1.000000
+TORUS_CERT cscl [2.315,2.320] mid=2.3175 leaves=238780 elapsed=52s sha256=985518176f66b93eb76ed54ae8010aea9546873798a00eee9fe74c1ffea90d0f
+cscl sigma=2.3125 CERT_NO_ZERO(f64) nodes=653615 open=0 min|Ztrunc| centre=0.1078 slack=0.0899 certified_volume=1.000000
+TORUS_CERT cscl [2.310,2.315] mid=2.3125 leaves=326808 elapsed=68s sha256=295f3ad64e5f5ff34683b5c5814f9f341735180cb7eac2b01b6886a565cbcff8
+zns sigma=2.2075 CERT_NO_ZERO(f64) nodes=229335 open=0 min|Ztrunc| centre=0.1173 slack=0.0729 certified_volume=1.000000
+TORUS_CERT zns [2.205,2.210] mid=2.2075 leaves=114668 elapsed=20s sha256=532bbb98470da6ac63b4fee2bc8715ad6f22150cfd5c31010b7348d63e10e132
+zns sigma=2.2025 CERT_NO_ZERO(f64) nodes=281455 open=0 min|Ztrunc| centre=0.1163 slack=0.0748 certified_volume=1.000000
+TORUS_CERT zns [2.200,2.205] mid=2.2025 leaves=140728 elapsed=24s sha256=784888ffba1bc650aa5194088ab24bf5cbb4977d30134ddd7f51b15ef6316dd6
+zns sigma=2.1975 CERT_NO_ZERO(f64) nodes=345527 open=0 min|Ztrunc| centre=0.1153 slack=0.0768 certified_volume=1.000000
+TORUS_CERT zns [2.195,2.200] mid=2.1975 leaves=172764 elapsed=30s sha256=149c8d7bdb6d7e503441fac082ed2fa873f6614f4a0aa541a24bbb33d4027be8
+zns sigma=2.1925 CERT_NO_ZERO(f64) nodes=422903 open=0 min|Ztrunc| centre=0.1143 slack=0.0788 certified_volume=1.000000
+TORUS_CERT zns [2.190,2.195] mid=2.1925 leaves=211452 elapsed=36s sha256=e9ffd8ad15f3b7ecfbc23d4fd0a276a8a76f6a135077347491f1d10fc9ddd12c
+zns sigma=2.1875 CERT_NO_ZERO(f64) nodes=473895 open=0 min|Ztrunc| centre=0.1123 slack=0.0809 certified_volume=1.000000
+TORUS_CERT zns [2.185,2.190] mid=2.1875 leaves=236948 elapsed=40s sha256=83f60688a7fe0b5b48ca265cd332e97a9c2b50b69355546176939a9196758d36

@@ -1,0 +1,10 @@
+=== V2 F40 / F40-a1 1000-BIT ARB VERIFIER (mode=g13_chunk, workers=4, UTC=2026-12-21T07:48:03Z) ===
+f40.py sha256 = ebfee87cafde9185ed120081a76e41eb5454b8b98350dfb783af7c6a55e7d202
+G13 total segments=802; running slice [540:802] (262 segments), Mg=[3567.336550 +/- 2.90e-8]
+Saved slice [540:802] in 314.7s; completed=802/802
+
+=== C2b FULL G13 CERTIFICATE ===
+  census winding(Z, G13) = [+/- 3.76e-6]
+  C2b    winding(g, G13) = [1.0000 +/- 2.77e-5] (pieces=802)
+  difference (g - Z)     = [1.0000 +/- 3.15e-5]
+  C2b PASS               = True

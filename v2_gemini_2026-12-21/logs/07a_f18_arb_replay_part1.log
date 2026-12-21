@@ -1,0 +1,150 @@
+=== V2 BLIND ARB REPLAY PART 1: F18b (E5), F18c (E6), F18d2 (E7 --dry), F18e (E8 --dry) ===
+UTC_START=2026-12-21T06:16:23Z
+--- [1] F18b: E5/f18_e5.py ---
+C1: {'L(1,chi)': '[0.4304089409640040388894332 +/- 3.30e-26]', 'ok': True}
+C2: {'formula': '[0.1657562215415590029209987 +/- 1.63e-26]', 'direct': '[0.1657562215394757501780964 +/- 2.88e-26]', 'ok': True}
+C4: {'abs_diff': '[1.4910e-12 +/- 1.64e-17]', 'ok': True} [0s]
+C3: {'A(1.05)': '[4.19608878230 +/- 3.58e-12]', 'ok': True}
+sigma = 1.100  A = [3.468786565700 +/- 6.70e-13]  A<pi: False  A>pi: True
+sigma = 1.101  A = [3.458192376590 +/- 6.64e-13]  A<pi: False  A>pi: True
+sigma = 1.102  A = [3.447697683107 +/- 4.69e-13]  A<pi: False  A>pi: True
+sigma = 1.103  A = [3.437300568233 +/- 7.36e-13]  A<pi: False  A>pi: True
+sigma = 1.104  A = [3.426999170424 +/- 4.67e-13]  A<pi: False  A>pi: True
+sigma = 1.105  A = [3.416791681485 +/- 7.93e-13]  A<pi: False  A>pi: True
+sigma = 1.106  A = [3.406676344553 +/- 7.50e-13]  A<pi: False  A>pi: True
+sigma = 1.107  A = [3.396651452165 +/- 6.83e-13]  A<pi: False  A>pi: True
+sigma = 1.108  A = [3.386715344423 +/- 3.47e-13]  A<pi: False  A>pi: True
+sigma = 1.109  A = [3.376866407240 +/- 8.29e-13]  A<pi: False  A>pi: True
+sigma = 1.110  A = [3.367103070666 +/- 7.60e-13]  A<pi: False  A>pi: True
+sigma = 1.111  A = [3.357423807297 +/- 6.07e-13]  A<pi: False  A>pi: True
+sigma = 1.112  A = [3.347827130739 +/- 3.71e-13]  A<pi: False  A>pi: True
+sigma = 1.113  A = [3.338311594160 +/- 5.66e-13]  A<pi: False  A>pi: True
+sigma = 1.114  A = [3.328875788890 +/- 3.89e-13]  A<pi: False  A>pi: True
+sigma = 1.115  A = [3.319518343093 +/- 4.31e-13]  A<pi: False  A>pi: True
+sigma = 1.116  A = [3.310237920487 +/- 6.02e-13]  A<pi: False  A>pi: True
+sigma = 1.117  A = [3.301033219129 +/- 7.25e-13]  A<pi: False  A>pi: True
+sigma = 1.118  A = [3.291902970243 +/- 3.47e-13]  A<pi: False  A>pi: True
+sigma = 1.119  A = [3.282845937101 +/- 2.90e-13]  A<pi: False  A>pi: True
+sigma = 1.120  A = [3.273860913953 +/- 3.91e-13]  A<pi: False  A>pi: True
+sigma = 1.121  A = [3.264946724997 +/- 3.67e-13]  A<pi: False  A>pi: True
+sigma = 1.122  A = [3.256102223395 +/- 2.64e-13]  A<pi: False  A>pi: True
+sigma = 1.123  A = [3.247326290327 +/- 3.24e-13]  A<pi: False  A>pi: True
+sigma = 1.124  A = [3.238617834085 +/- 6.49e-13]  A<pi: False  A>pi: True
+sigma = 1.125  A = [3.229975789199 +/- 2.29e-13]  A<pi: False  A>pi: True
+sigma = 1.126  A = [3.221399115607 +/- 3.84e-13]  A<pi: False  A>pi: True
+sigma = 1.127  A = [3.212886797846 +/- 4.89e-13]  A<pi: False  A>pi: True
+sigma = 1.128  A = [3.204437844286 +/- 3.75e-13]  A<pi: False  A>pi: True
+sigma = 1.129  A = [3.196051286384 +/- 3.97e-13]  A<pi: False  A>pi: True
+sigma = 1.130  A = [3.187726177974 +/- 6.38e-13]  A<pi: False  A>pi: True
+sigma = 1.131  A = [3.179461594582 +/- 2.58e-13]  A<pi: False  A>pi: True
+sigma = 1.132  A = [3.171256632763 +/- 2.43e-13]  A<pi: False  A>pi: True
+sigma = 1.133  A = [3.163110409471 +/- 2.32e-13]  A<pi: False  A>pi: True
+sigma = 1.134  A = [3.155022061446 +/- 6.01e-13]  A<pi: False  A>pi: True
+sigma = 1.135  A = [3.146990744625 +/- 5.60e-13]  A<pi: False  A>pi: True
+sigma = 1.136  A = [3.139015633578 +/- 4.96e-13]  A<pi: True  A>pi: False
+sigma = 1.137  A = [3.131095920961 +/- 5.93e-13]  A<pi: True  A>pi: False
+sigma = 1.138  A = [3.123230816990 +/- 6.03e-13]  A<pi: True  A>pi: False
+sigma = 1.139  A = [3.115419548934 +/- 5.80e-13]  A<pi: True  A>pi: False
+sigma = 1.140  A = [3.107661360630 +/- 3.68e-13]  A<pi: True  A>pi: False
+sigma = 1.141  A = [3.099955512006 +/- 5.95e-13]  A<pi: True  A>pi: False
+sigma = 1.142  A = [3.092301278628 +/- 1.15e-13]  A<pi: True  A>pi: False
+sigma = 1.143  A = [3.084697951266 +/- 1.64e-13]  A<pi: True  A>pi: False
+sigma = 1.144  A = [3.077144835465 +/- 3.83e-13]  A<pi: True  A>pi: False
+sigma = 1.145  A = [3.069641251138 +/- 1.57e-13]  A<pi: True  A>pi: False
+sigma = 1.146  A = [3.062186532173 +/- 5.23e-13]  A<pi: True  A>pi: False
+sigma = 1.147  A = [3.054780026051 +/- 3.43e-13]  A<pi: True  A>pi: False
+sigma = 1.148  A = [3.0474210934741 +/- 9.02e-14]  A<pi: True  A>pi: False
+sigma = 1.149  A = [3.040109108016 +/- 2.18e-13]  A<pi: True  A>pi: False
+sigma = 1.150  A = [3.0328434557727 +/- 8.72e-14]  A<pi: True  A>pi: False
+sigma = 1.151  A = [3.0256235350330 +/- 7.75e-14]  A<pi: True  A>pi: False
+sigma = 1.152  A = [3.018448755955 +/- 2.47e-13]  A<pi: True  A>pi: False
+sigma = 1.153  A = [3.011318540257 +/- 3.27e-13]  A<pi: True  A>pi: False
+sigma = 1.154  A = [3.0042323209133 +/- 7.43e-14]  A<pi: True  A>pi: False
+sigma = 1.155  A = [2.997189541867 +/- 3.97e-13]  A<pi: True  A>pi: False
+sigma = 1.156  A = [2.990189657746 +/- 5.03e-13]  A<pi: True  A>pi: False
+sigma = 1.157  A = [2.9832321335904 +/- 9.36e-14]  A<pi: True  A>pi: False
+sigma = 1.158  A = [2.9763164445872 +/- 6.44e-14]  A<pi: True  A>pi: False
+sigma = 1.159  A = [2.9694420758168 +/- 7.26e-14]  A<pi: True  A>pi: False
+sigma = 1.160  A = [2.9626085220038 +/- 5.64e-14]  A<pi: True  A>pi: False
+sigma = 1.161  A = [2.9558152872769 +/- 5.96e-14]  A<pi: True  A>pi: False
+sigma = 1.162  A = [2.9490618849365 +/- 7.90e-14]  A<pi: True  A>pi: False
+sigma = 1.163  A = [2.9423478372291 +/- 7.36e-14]  A<pi: True  A>pi: False
+sigma = 1.164  A = [2.9356726751286 +/- 6.58e-14]  A<pi: True  A>pi: False
+sigma = 1.165  A = [2.9290359381244 +/- 5.23e-14]  A<pi: True  A>pi: False
+sigma = 1.166  A = [2.9224371740158 +/- 6.47e-14]  A<pi: True  A>pi: False
+sigma = 1.167  A = [2.9158759387125 +/- 4.48e-14]  A<pi: True  A>pi: False
+sigma = 1.168  A = [2.9093517960414 +/- 6.73e-14]  A<pi: True  A>pi: False
+sigma = 1.169  A = [2.9028643175585 +/- 5.91e-14]  A<pi: True  A>pi: False
+sigma = 1.170  A = [2.8964130823670 +/- 6.53e-14]  A<pi: True  A>pi: False
+sigma = 1.171  A = [2.8899976769405 +/- 4.73e-14]  A<pi: True  A>pi: False
+sigma = 1.172  A = [2.8836176949509 +/- 4.44e-14]  A<pi: True  A>pi: False
+sigma = 1.173  A = [2.8772727371022 +/- 4.05e-14]  A<pi: True  A>pi: False
+sigma = 1.174  A = [2.8709624109682 +/- 4.69e-14]  A<pi: True  A>pi: False
+sigma = 1.175  A = [2.8646863308354 +/- 3.51e-14]  A<pi: True  A>pi: False
+sigma = 1.176  A = [2.8584441175502 +/- 3.03e-14]  A<pi: True  A>pi: False
+sigma = 1.177  A = [2.8522353983704 +/- 6.50e-14]  A<pi: True  A>pi: False
+sigma = 1.178  A = [2.8460598068208 +/- 7.11e-14]  A<pi: True  A>pi: False
+sigma = 1.179  A = [2.8399169825531 +/- 3.12e-14]  A<pi: True  A>pi: False
+sigma = 1.180  A = [2.8338065712096 +/- 2.68e-14]  A<pi: True  A>pi: False
+A(1.1733) = [2.8753760206103 +/- 7.30e-14]
+U_arg = 1.136
+VERDICTS: {"controls_ok": true, "HE1_A(1.1733)_lt_pi": true, "HE2_A(1.15)_lt_pi": true, "monotone_on_grid": true}
+total elapsed 2.4s
+--- [2] F18c: E6/f18_e6.py ---
+C1: {'L(1,chi)': '[0.4304089409640040388894332 +/- 3.30e-26]', 'ok': True}
+C2: {'formula': '[0.1657562215415590029209987 +/- 1.63e-26]', 'direct': '[0.1657562215394757501780964 +/- 2.88e-26]', 'ok': True}
+C4: {'abs_diff': '[1.4910e-12 +/- 1.64e-17]', 'ok': True}
+C5: {'A(3)': '[0.3621878911449593537366 +/- 2.89e-23]', 'direct': '[0.3621878911407928482508 +/- 3.35e-23]', 'ok': True}
+C6: {'max_sampled': 0.6453424859393994, 'bound': 0.6453424859510474, 'ok': True} [0s]
+C3: {'A(1.05)': '[4.15763620627 +/- 6.96e-12]', 'ok': True}
+sigma = 1.120  A = [3.246599811991 +/- 6.54e-13]  A<pi: False  A>pi: True
+sigma = 1.121  A = [3.237818791839 +/- 3.44e-13]  A<pi: False  A>pi: True
+sigma = 1.122  A = [3.229106797715 +/- 5.83e-13]  A<pi: False  A>pi: True
+sigma = 1.123  A = [3.220462714205 +/- 6.47e-13]  A<pi: False  A>pi: True
+sigma = 1.124  A = [3.211885452992 +/- 2.74e-13]  A<pi: False  A>pi: True
+sigma = 1.125  A = [3.203373951977 +/- 5.10e-13]  A<pi: False  A>pi: True
+sigma = 1.126  A = [3.194927174447 +/- 4.56e-13]  A<pi: False  A>pi: True
+sigma = 1.127  A = [3.186544108275 +/- 2.24e-13]  A<pi: False  A>pi: True
+sigma = 1.128  A = [3.178223765143 +/- 2.30e-13]  A<pi: False  A>pi: True
+sigma = 1.129  A = [3.169965179805 +/- 1.66e-13]  A<pi: False  A>pi: True
+sigma = 1.130  A = [3.161767409373 +/- 5.89e-13]  A<pi: False  A>pi: True
+sigma = 1.131  A = [3.153629532630 +/- 2.70e-13]  A<pi: False  A>pi: True
+sigma = 1.132  A = [3.145550649375 +/- 5.65e-13]  A<pi: False  A>pi: True
+sigma = 1.133  A = [3.137529879785 +/- 3.79e-13]  A<pi: True  A>pi: False
+sigma = 1.134  A = [3.129566363805 +/- 4.17e-13]  A<pi: True  A>pi: False
+sigma = 1.135  A = [3.121659260559 +/- 5.75e-13]  A<pi: True  A>pi: False
+sigma = 1.136  A = [3.113807747789 +/- 3.18e-13]  A<pi: True  A>pi: False
+sigma = 1.137  A = [3.106011021302 +/- 5.63e-13]  A<pi: True  A>pi: False
+sigma = 1.138  A = [3.098268294451 +/- 4.12e-13]  A<pi: True  A>pi: False
+sigma = 1.139  A = [3.090578797622 +/- 2.61e-13]  A<pi: True  A>pi: False
+sigma = 1.140  A = [3.082941777752 +/- 5.42e-13]  A<pi: True  A>pi: False
+U_arg = 1.133
+VERDICTS: {"controls_ok": true, "HF1_A(1.133)_lt_pi": true, "HF2_U_arg_lt_1.136": true, "monotone_on_grid": true}
+total elapsed 0.7s
+--- [3] F18d2 controls: E7/f18_e7b.py --dry ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_character: pass [0.4304089409640040388894332 +/- 3.30e-26]
+control C2_Pinert(3): pass [0.16575622154155900292 +/- 9.99e-22]
+control C4_factorisation_and_log: pass [1.4910e-12 +/- 1.64e-17]
+control C5_n_primes: pass {'script': 156, 'second_hand': 156}
+control C5_R(1.5,pi/2): pass {'lo': '[1.68120953639845612 +/- 5.72e-20]', 'hi': '[1.68120953743959340 +/- 3.32e-18]', 'reference': '1.6812095366897376635'}
+control C5_R(1.5,1.2): pass {'lo': '[1.70397485080699233 +/- 4.53e-18]', 'hi': '[1.70397485157612761 +/- 1.90e-18]', 'reference': '1.7039748508276790760'}
+control C5_R(2.0,0.9): pass {'lo': '[0.955109178858855436 +/- 1.15e-19]', 'hi': '[0.955109179802077178 +/- 4.26e-20]', 'reference': '0.95510917891362641711'}
+control C6_matches_round_c_at_3: pass [0.36218789186965446897 +/- 1.49e-21]
+control C7_fails_at_1.10: pass {'max_upper_bound_of_D': '[-0.2971251250 +/- 3.20e-11]', 'tail_lower': '[0.3337707424 +/- 3.04e-11]', 'tail_upper': '[0.3337707573 +/- 4.99e-11]'}
+controls done [49s]
+dry run: controls only
+--- [4] F18e controls timing: E8/f18_e8.py --dry ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C1_character: pass [0.4304089409640040388894332 +/- 3.30e-26]
+control C2_Pinert(3): pass [0.16575622154155900292 +/- 9.99e-22]
+control C4_factorisation_and_log: pass [1.4910e-12 +/- 1.64e-17]
+control C5_n_primes: pass {'script': 156, 'second_hand': 156}
+control C5_R(1.5,pi/2): pass {'lo': '[1.68120953639845612 +/- 5.72e-20]', 'hi': '[1.68120953743959340 +/- 3.32e-18]', 'reference': '1.6812095366897376635'}
+control C5_R(1.5,1.2): pass {'lo': '[1.70397485080699233 +/- 4.53e-18]', 'hi': '[1.70397485157612761 +/- 1.90e-18]', 'reference': '1.7039748508276790760'}
+control C5_R(2.0,0.9): pass {'lo': '[0.955109178858855436 +/- 1.15e-19]', 'hi': '[0.955109179802077178 +/- 4.26e-20]', 'reference': '0.95510917891362641711'}
+control C6_matches_round_c_at_3: pass [0.36218789186965446897 +/- 1.49e-21]
+control C7_fails_at_1.10: pass {'max_upper_bound_of_D': '[-0.2971251250 +/- 3.20e-11]', 'tail_lower': '[0.3337707424 +/- 3.04e-11]', 'tail_upper': '[0.3337707573 +/- 4.99e-11]'}
+controls done [45s]
+dry run: controls only
+UTC_END=2026-12-21T06:18:01Z

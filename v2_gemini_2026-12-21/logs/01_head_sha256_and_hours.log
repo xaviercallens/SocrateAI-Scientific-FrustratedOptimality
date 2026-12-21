@@ -1,0 +1,91 @@
+=== V2 BATCH 2 START & SHA256SUMS CHECK ===
+2026-12-21T05:58:43Z
+96a9fd47657b82c253311ac052dddd04c2692d61
+sha256sum -c: ALL OK (2312 files)
+2312 files listed, 0 difference(s)
+PASS mutant: missing answer rejected
+PASS mutant: empty audit file rejected
+RESULT: 30/30 checks behave as expected
+=== CHRONOLOGY / HOURS AUDIT OF ALL PREREG & RESULT TAGS ===
+2026-12-14 08:00:11 +0100 | fedbb5d | prereg/F1-done | Initial commit: F1 certified Leech zeros (Tier B), D5/D6/U1-U4 statements, agent instructions, paper draft
+2026-12-14 09:23:02 +0100 | 4a26806 | prereg/F5 | F5 preregistered: Rust scan to Im s <= 1000, Arb certificate for every zero
+2026-12-14 09:37:32 +0100 | f6e1813 | prereg/F3 | F3 preregistered: compare Leech to the random-lattice limit law of Stromberg-Sodergren
+2026-12-14 10:08:21 +0100 | ffa9f40 | prereg/F6x | F6x preregistered: Kronecker-torus estimate of sup Re rho (exploratory, Tier C)
+2026-12-15 08:30:45 +0100 | 974192a | v3.3.0 | Programme paper v3.3: Phi_3 > 3e-4 certified, F8/F9 verified results
+2026-12-15 19:29:20 +0100 | 9cae1c7 | v3.4.0 | v3.4.0: F13-T3 verified (Pareto front of (N, N*) in R^3 is the Bain arc, Tier B+C), papers EN+FR updated, C2 marked proved, session entry point in CLAUDE.md
+2026-12-15 20:19:22 +0100 | fa1165f | v3.5.0 | v3.5.0: papers EN+FR with F13-T1 (mcc for all a >= 10.79296875) and F13-T2 (D4 in d=4; d=5 beyond D5), statuses C3 and C6 updated
+2026-12-16 08:39:56 +0100 | 914b623 | v3.6.0 | v3.6.0: fix paper date, bump CITATION/Zenodo metadata
+2026-12-16 12:04:35 +0100 | d757666 | v3.7.0 | v3.7.0: Lean Leech series (identity with tau, zeta form, zero-free Re s >= 27/2, |tau n| <= 6/5 n^6); attribution and PR #7 status corrected — no tier promoted
+2026-12-17 00:17:46 +0100 | ee45c7e | v3.8.0 | v3.8.0: paper with Lean status of the Leech series, physical reading, uses and ranked directions; release metadata — no tier promoted
+2026-12-17 13:56:25 +0100 | e620d90 | prereg/F18 | F18 preregistration: crystallographic restriction for Euler products (1D and Z[i], Z[omega]), hypotheses, metrics and success criteria fixed before any run; pilot reproduced — no tier promoted
+2026-12-18 07:15:37 +0100 | 4aba922 | prereg/F20 | F20 preregistration: global vs local thresholds of m.c.c. for T_a + delta T_b (120 grid points, H-meta, H-scale, controls C1-C4, 30 min budget), script fixed before any run — no tier promoted
+2026-12-18 09:49:11 +0100 | b858d0d | prereg/F20-r2 | F20 round-2 preregistration: certify H-meta failure beyond the grid (Part A) and the crossover a*(b) on [10.8, 200] for 7 values of b (Part B), controls C1, C3 — no tier promoted
+2026-12-18 10:20:41 +0100 | 24068b5 | prereg/F20-r2b | F20 round 2: run timed out after Part A (H-meta failure certified at 4/4 points); addendum 7b replaces the Part B covers by bracket existence + point grid, script f20_e2b.py fixed before re-run — no tier promoted
+2026-12-18 11:03:00 +0100 | 74bfa66 | prereg/F20-r2c | F20 addendum 7c: certify H_a PD and D(a) > 0 at the 379 B2 grid points (answers VERIFY_r2 N1), script fixed before run — no tier promoted
+2026-12-18 11:53:59 +0100 | 608217b | prereg/F21 | F21 preregistration: Niemeier family — certified rebel zeros (h = 2 centres of the Drive document, search for all 19 h) and certified zero-free half-planes U(h) by three monotone criteria; predictions written before any run — no tier promoted
+2026-12-18 12:00:51 +0100 | d9af269 | prereg/F21-b | F21 run 1 void (control C1 failed: certification ladder never refined the boundary segments); addendum 7 fixes the ladder only, script f21_e1b.py frozen before re-run — no tier promoted
+2026-12-18 11:26:01 +0000 | c5cd765 | prereg/FD-M1 | Frozen preregistration for F22 (FD-M1, signed Mertens)
+2026-12-18 11:26:01 +0000 | b115d2a | prereg/FD-M2 | Frozen preregistration for F21b (FD-M2, Mobius twist)
+2026-12-18 11:26:01 +0000 | 908a090 | prereg/FD-O1-PB1 | Frozen preregistration for F26 (FD-O1+FD-PB1, spherical frustration)
+2026-12-18 11:26:01 +0000 | aa426c2 | prereg/FD-O1-PB1-r1b | Addendum r1b for F26 (FD-O1+FD-PB1, SP(h) bracket)
+2026-12-18 11:26:01 +0000 | a5061d4 | prereg/FD-O2 | Frozen preregistration for F25 (FD-O2, minimax duality gap)
+2026-12-18 11:26:01 +0000 | 0a39950 | prereg/FD-PQ4 | Frozen preregistration for F23 (FD-PQ4, open quantum Leech)
+2026-12-18 11:26:01 +0000 | 1ded44f | prereg/FD-PQL3 | Frozen preregistration for F24 (FD-PQL3, spin-liquid zetas)
+2026-12-18 11:26:01 +0000 | fa06bc7 | prereg/FD-PQL3-r1b | Addendum r1b for F24 (FD-PQL3, C0c 1/2 factor)
+2026-12-18 12:28:26 +0100 | 5a1b77a | prereg/F22 | F22 preregistration: independent Arb re-certification (theta constants + rigorous integral, Rouche) of three rebel zeros of the charged-NaCl and diamond zeta functions claimed in another session — no tier promoted
+2026-12-18 12:31:27 +0100 | 5b5e806 | prereg/F22-b | F22 run 1 crashed in the producer's control code (no verdict); addendum 7 fixes two control lines, f22_e1b.py frozen before re-run — no tier promoted
+2026-12-18 12:39:55 +0100 | 86b32d8 | prereg/F21-c | F21c preregistration (PREREG section 8): argument criterion A(sigma) < pi for the Niemeier zeta functions with h >= 4, script frozen before the run — no tier promoted
+2026-12-18 16:29:15 +0100 | db37da4 | prereg/F18-b | F18b preregistration: Arb certification of the zero-free half-plane of the q = 5 function (argument criterion, verifier's note N4), script frozen after a dry run of the controls — no tier promoted
+2026-12-18 18:02:02 +0100 | 5780e36 | prereg/F18-c | F18c preregistration: joint bound for the 5-part of the q = 5 argument criterion, with an assembly control and an archived dry run — no tier promoted
+2026-12-18 20:04:46 +0100 | d6ee142 | prereg/F18-d | F18d preregistration: support-function criterion for the q = 5 function, with a guard module (no verdict and exit 2 on control failure) and second-hand control values — no tier promoted
+2026-12-18 20:07:57 +0100 | 9beced8 | prereg/F18-d2 | F18d run 1: no verdict (control C7 failed, exit 2); addendum d.5 corrects the control before run 2 — no tier promoted
+2026-12-18 21:04:59 +0100 | 0209db0 | prereg/F18-e | F18e preregistration: support-function criterion with directions phi > pi/2; predictions 1.1323 certified, 1.1322 not — no tier promoted
+2026-12-18 22:04:40 +0100 | dc4ca19 | v3.10.0 | v3.10.0: q = 5 zero-free half-plane Re s >= 1.1323, crystal zeros, F20/F21 status
+2026-12-18 23:20:23 +0100 | 9895c88 | prereg/F22c-cert | F22c-cert preregistration: Arb/Rouche certification of the first zero of ZnS and CsCl; guard module, Madelung controls for both crystals, dry run archived — no tier promoted
+2026-12-18 23:29:22 +0100 | aaf100d | prereg/F22c-cert-a1 | F22c-cert addendum 1: tail bound for ZnS and the Z^3 majorant were wrong in the first run (found by first-filter verification); corrected script, control C6, dry run — first-run certificates not claimed — no tier promoted
+2026-12-19 01:04:50 +0100 | f01c70e | v3.11.0 | v3.11.0
+2026-12-19 08:01:31 +0100 | e6c4942 | prereg/F29 | F29 preregistration: hold-out test of the interval rule (first two shells, offset 0 or 1/2) on col, pent2, tri3, pent; pilot t<150 archived — no tier promoted
+2026-12-19 08:25:35 +0100 | 3879030 | v3.12.0 | v3.12.0
+2026-12-19 08:36:26 +0100 | eede6a7 | prereg/F30 | F30 preregistration: Arb/Rouche certification of four zeros of the five-state order pent2; guard, direct-sum controls, dry run archived; HARMONIC literature review added — no tier promoted
+2026-12-19 08:48:55 +0100 | 5daee58 | prereg/F32 | F32 preregistration: dominance half-plane for seven charged orders, controls with second-hand handoff values — no tier promoted
+2026-12-19 08:51:34 +0100 | 80afd14 | prereg/F32-a1 | F32 addendum 1: precision for the PI control and a one-sided second-hand control (post hoc, disclosed); run 1 no verdict archived — no tier promoted
+2026-12-19 09:34:37 +0100 | da99b0e | prereg/F33 | F33 preregistration: Bohr-torus branch-and-bound proposed by Rust, certified by an independent Arb checker (NaCl, col strips) — no tier promoted
+2026-12-19 09:39:38 +0100 | b6190f1 | prereg/F33-a1 | F33 run 1 (col strips certified, nacl not) archived and addendum 1 (pad, planted-zero control, print), before the re-run — no tier promoted
+2026-12-19 09:48:31 +0100 | 191ce26 | prereg/F34 | F34 preregistration: Bohr-torus certificates for CsCl and zinc blende with the F33 checker; failure likely, stated in advance — no tier promoted
+2026-12-19 09:58:45 +0100 | 03f16d6 | prereg/F34-a1 | F34 addendum 1: M=50, pad 0.05, cap 20M after run 1 found nothing certifiable (post hoc, disclosed) — no tier promoted
+2026-12-19 10:56:10 +0100 | 90822eb | prereg/F38 | F38 preregistration: infinitely many zeros of certified charged crystals via Bohr almost periodicity (conditional Lean statement, literature note) — no tier promoted
+2026-12-19 11:18:06 +0100 | 405c53d | prereg/F37p | F37 pilot preregistration: certified zero counts of charged NaCl for t <= 3.1 T2 by the argument principle with Taylor-model pieces (replaces the infeasible draft) — no tier promoted
+2026-12-19 13:42:17 +0100 | 7f90353 | prereg/F37e | F37 extension preregistration: certified zero counts of charged NaCl for t <= 11.1 T2, six zeros predicted in bands k=1,4,5,8,10,11 — no tier promoted
+2026-12-19 14:56:23 +0100 | dfbd3f3 | prereg/F39 | F39 preregistration: certified zero census of the five-state order pent2, five zeros predicted in half-beat bands for |t| <= 3.3 T2, sigma in [1.55, 2.92] — no tier promoted
+2026-12-19 22:49:27 +0100 | 7de04f9 | lean/harmonic-checkerboard-v1 | Harmonic.Checkerboard recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/Checkerboard.lean Harmonic.Checkerboard ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:27 +0100 | 832187d | lean/harmonic-crystaldensity-v1 | Harmonic.CrystalDensity recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/CrystalDensity.lean Harmonic.CrystalDensity ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:27 +0100 | e3e2ac5 | lean/harmonic-infinitezeros-v1 | Harmonic.InfiniteZeros recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/InfiniteZeros.lean Harmonic.InfiniteZeros ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:27 +0100 | d05fae6 | lean/harmonic-r3summable-v1 | Harmonic.R3Summable recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/R3Summable.lean Harmonic.R3Summable ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:27 +0100 | 440004b | lean/harmonic-relativedensity-v1 | Harmonic.RelativeDensity recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/RelativeDensity.lean Harmonic.RelativeDensity ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:27 +0100 | 8b20665 | lean/harmonic-triangular-v1 | Harmonic.Triangular recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/Triangular.lean Harmonic.Triangular ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:28 +0100 | 6fcd171 | lean/harmonic-chi3mathlib-v1 | Harmonic.Chi3Mathlib recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/Chi3Mathlib.lean Harmonic.Chi3Mathlib ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:28 +0100 | 6ace18f | lean/harmonic-zerocount-v1 | Harmonic.ZeroCount recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/ZeroCount.lean Harmonic.ZeroCount ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:28 +0100 | 184affb | lean/harmonic-zerocounttwosided-v1 | Harmonic.ZeroCountTwoSided recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/ZeroCountTwoSided.lean Harmonic.ZeroCountTwoSided ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:28 +0100 | f2ba433 | lean/harmonic-zeroupperbound-v1 | Harmonic.ZeroUpperBound recompiled by the producer; reproduce: VMEM_KB=40000000 bash lean/lc_leech.sh lean/Harmonic/ZeroUpperBound.lean Harmonic.ZeroUpperBound ; axioms printed by #print axioms must be propext, Classical.choice, Quot.sound only. PROPOSED, V2 due.
+2026-12-19 22:49:28 +0100 | de51836 | result/F33 | result commit of experiments/F33_torus_cert/RESULT.md; tier B/A proposed, V2 due
+2026-12-19 22:49:28 +0100 | d5c7c6a | result/F37e | result commit of experiments/F37_harmonic_localisation/RESULT_EXT.md; tier B/A proposed, V2 due
+2026-12-19 22:49:28 +0100 | 6194625 | result/F38 | result commit of experiments/F38_infinite_zeros/RESULT.md; tier B/A proposed, V2 due
+2026-12-20 00:19:44 +0100 | 60b503e | prereg/F40 | F40 preregistration: out-of-sample alignment census of charged NaCl, 11.1 T2 < t <= 16.1 T2, every gap predicted zero-free, no scan of the window read — no tier promoted
+2026-12-20 04:07:47 +0100 | 26530ed | result/F39 | F39 result commit; B proposed, V2 due
+2026-12-20 07:39:05 +0100 | 682988e | prereg/F41 | F41 preregistration: dominance half-plane of the diamond zeta (to cover diamond in F38), fluorite not claimed — no tier promoted
+2026-12-20 07:40:45 +0100 | 9dca1c6 | result/F41 | F41 result commit; B proposed, V2 due
+2026-12-20 10:51:25 +0100 | 8e94d78 | v3.13.0 | v3.13.0: certified zero counts F37/F39, Lean Harmonic zero counts, F38/F41, F42 exploration — no tier promoted
+2026-12-20 11:56:10 +0100 | 1c9e407 | prereg/F42 | F42 preregistration frozen before any claimed strip was searched
+2026-12-20 12:56:38 +0100 | 7944d53 | prereg/F42-a1 | F42 addendum 1 before any claimed strip: exact partition check in C1
+2026-12-20 13:30:40 +0100 | b2d6884 | prereg/F42-a2 | F42 addendum 2 before any claimed strip
+2026-12-20 14:38:37 +0100 | 3fb238c | prereg/F42-a3 | F42 addendum 3 before any claimed strip
+2026-12-20 16:10:51 +0100 | ddd9e66 | prereg/F41-a1 | F41 addendum 1 before the v2 run
+2026-12-20 16:15:45 +0100 | 54f2f9b | prereg/F41-a2 | F41 addendum 2
+2026-12-20 18:50:50 +0100 | 138dd85 | prereg/F35 | F35 method frozen
+2026-12-20 19:22:16 +0100 | 5236e8f | prereg/F41-a3 | F41 addendum 3
+2026-12-20 19:47:26 +0100 | 098f8ec | prereg/F35-pred | F35 prediction frozen before F40 windings
+2026-12-20 23:16:33 +0100 | 42bd5a2 | result/F40 | F40: NO VERDICT (C2 failed)
+2026-12-20 23:21:07 +0100 | 3b36cb6 | prereg/F40-a1 | F40 addendum 1: C2b frozen
+2026-12-20 23:37:48 +0100 | f7586a7 | v3.14.0 | v3.14.0: Q5 arctan form (R9 repaired), F40 no verdict + C2b addendum, F35/F41/F42 rounds
+2026-12-21 00:19:54 +0100 | 381582f | v3.14.0-zenodo | Snapshot deposited on Zenodo as v3.14.0 (tag v3.14.0 + R9 paper correction + DOI)
+2026-12-21 06:21:50 +0100 | f4b792c | result/F42 | F42: CsCl >= 2.310, ZnS >= 2.200

@@ -1,0 +1,3 @@
+=== V2 INDEPENDENT FACTORED-CHARACTER ACB/ARB VERIFIER (workers=4, UTC=2026-12-21T07:08:55Z) ===
+V2_ACB cscl [2.315,2.320] sha256=985518176f66b93eb76ed54ae8010aea9546873798a00eee9fe74c1ffea90d0f M=13 N=20000 terms=528 slack=[0.08794034 +/- 4.76e-10] leaves=238780 first_order=52322 second_order=186458 certified=True worst_lower_bound=[1.6029449e-6 +/- 3.21e-14] elapsed=187.2s
+V2_ACB cscl [2.310,2.315] sha256=295f3ad64e5f5ff34683b5c5814f9f341735180cb7eac2b01b6886a565cbcff8 M=13 N=20000 terms=528 slack=[0.08993498 +/- 2.97e-9] leaves=326808 first_order=57086 second_order=269722 certified=True worst_lower_bound=[1.8546480e-6 +/- 4.53e-14] elapsed=263.0s

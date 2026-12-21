@@ -1,0 +1,46 @@
+=== V2 BLIND STEP 5 BATCH B: F22c INDEPENDENT MPMATH, F34 (cap=20M), F35 (K=20000) ===
+UTC_START=2026-12-21T07:21:47Z
+
+--- [1] Independent 60-dps mpmath q-series + Mellin check of F22c-cert ---
+=== V2 INDEPENDENT MPMATH (60 dps) CHECK OF F22c-cert ===
+UTC_TIMESTAMP=2026-12-21T07:21:47Z
+Madelung CsCl = 1.7626747730709883979 (ref 1.76267477307099...)
+Madelung ZnS  = 1.6380550533887894238 (ref 1.63805505338879...)
+
+[zns] refined root = 1.761731613161768128977 + 12.30443946737519362582i
+       |Z(root)|   = 3.0363e-55
+       24-pt winding on |s-root|=1e-6: 1.000000 (min |Z| on circle = 7.80013e-7)
+
+[cscl] refined root = 1.854884140749011857403 + 45.30971196384433754778i
+       |Z(root)|   = 0.0
+       24-pt winding on |s-root|=1e-6: 1.000000 (min |Z| on circle = 1.02941e-6)
+
+--- [2] VR-13 (F34 cap=20,000,000): cscl [2.35,2.36] (mid=2.355, pad=0.05) + check_cert.py ---
+cscl sigma=2.3550 UNDECIDED nodes=20000001 open=39 min|Ztrunc| centre=0.1206 slack=0.1191 certified_volume=0.000504
+F34 cscl [2.35,2.36] cap=20M: NO CERTIFICATE EMITTED (UNDECIDED)
+
+--- [3] F35 reduced-sample blind check: jessen.py 20000 20000 ---
+c = 0.051486 +/- 0.002091 per unit t (N=20000, K=20000); L2 tail 20000<n<=50000 at s1: 0.0257
+control C1_truncation_stability: pass {'N': [0.04662039941783295, 0.0034505566221843522], '50000': [0.057859692449778684, 0.004365889387632748]}
+control C2_phi_convex: pass [1.831278, 1.803564, 1.798662, 1.797571, 1.796729]
+control C3_phi6_is_log6: pass 1.7920853791388551
+control C4_planted: pass {'inside': (0.10727732241301927, 0.001266910293519183), 'outside': (0.000835975969993911, 0.0005173722125966402), 'expected': 0.1103178000763258}
+{
+ "c": 0.05148624395519304,
+ "se": 0.0020910243573060094,
+ "N": 20000,
+ "K": 20000,
+ "h": 0.01,
+ "pred_F40": 2.333541999535081,
+ "tol_F40": 2,
+ "insample_F37": 5.227134078958581,
+ "phi_grid": [
+  1.8312776880191775,
+  1.8035636641845674,
+  1.7986619161639188,
+  1.7975707898424185,
+  1.7967290307224455
+ ]
+}
+OK
+UTC_END=2026-12-21T07:29:55Z

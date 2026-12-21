@@ -1,0 +1,28 @@
+=== V2 BLIND F42 PART 1: BUILD TORUS, PARTITION SELFTEST, 9/9 MUTANT GATE, TOP & BOTTOM BENCHMARK STRIPS ===
+UTC_START=2026-12-21T06:26:12Z
+RUSTC=rustc 1.100.0 (0ef1bc386 2026-11-09) / CARGO=cargo 1.100.0 (3acc79c0c 2026-11-05)
+   Compiling frustopt v0.1.0 (/home/antigravity/v2_verify/f42_scratch/frustopt)
+    Finished `release` profile [optimized] target(s) in 5.57s
+--- [1] torus_partition_check.py --selftest ---
+selftest: 4 valid trees accepted, 7 invalid trees rejected
+--- [2] Generate dry cert at cscl 2.40 and run 9/9 mutant gate ---
+cscl sigma=2.4000 CERT_NO_ZERO(f64) nodes=60795 open=0 min|Ztrunc| centre=0.1398 slack=0.0687 certified_volume=1.000000
+ef91501dfdd7eeda1712e5327641a595f93c176e2f7c5afc8d06744292ad2449  /home/antigravity/v2_verify/f42_scratch/dry/cert_cscl_2.4000.json
+baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree']  -> OK
+drop_quadratic_remainder     CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+plus_linear_term             CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+drop_first_order_variation   CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+E_not_added_to_slack         CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+E_zero                       CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+nonsmooth_dropped            CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+nonsmooth_zeroed             CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+tail_halved                  CAUGHT (T1 rc=2 FAIL ['C2_tail_formula_exceeds_lower_bound_of_true_tail'])
+partition_bypassed           CAUGHT (T2 rc=0: crafted non-cover accepted)
+mutants caught: 9/9 ALL_CAUGHT
+--- [3] Benchmark top CsCl strip [2.360, 2.365] + controls (--plant, drop_leaf, --sound) ---
+cscl sigma=2.3625 CERT_NO_ZERO(f64) nodes=111911 open=0 min|Ztrunc| centre=0.1293 slack=0.0729 certified_volume=1.000000
+b2593d2441a82a97cfac00743b2d3de884412648f8284bd14b0240c1da179d22  /home/antigravity/v2_verify/f42_scratch/certs/cert_cscl_2.3625.json
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 55956, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}

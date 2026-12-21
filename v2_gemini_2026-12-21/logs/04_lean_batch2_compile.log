@@ -1,0 +1,120 @@
+=== V2 BLIND LEAN COMPILATION (Batch 2: 6 remaining lean_certify.sh modules + AP0076d) ===
+UTC_START=2026-12-21T06:06:57Z
+HEAD=96a9fd47657b82c253311ac052dddd04c2692d61
+MATHLIB_COMMIT=85e3a25e006c35636f0e53b0e9296caca2685bc0
+LEAN_VERSION=Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+--- Compiling ArgCriterion (experiments/F18_beyond_lattices/lean/ArgCriterion.lean) at 2026-12-21T06:06:58Z ---
+'ArgCriterion.exp_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.pi_le_abs_im_of_exp_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_abs_im_lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_termwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT ArgCriterion rc=0 elapsed=111.69s
+--- Compiling ArgBound.OnePrime (lean/ArgBound/OnePrime.lean) at 2026-12-21T06:08:50Z ---
+'ArgBound.abs_im_le_mul_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_log_one_sub_le_arcsin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT ArgBound.OnePrime rc=0 elapsed=11.09s
+--- Compiling ArgBound.Criterion (lean/ArgBound/Criterion.lean) at 2026-12-21T06:09:01Z ---
+'ArgBound.abs_im_log_one_sub_le_arcsin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_sum_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.ne_zero_of_euler_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT ArgBound.Criterion rc=0 elapsed=9.88s
+--- Compiling ArgBound.TailInt (lean/ArgBound/TailInt.lean) at 2026-12-21T06:09:11Z ---
+'ArgBound.sum_range_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.tsum_tail_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT ArgBound.TailInt rc=0 elapsed=10.76s
+--- Compiling ArgBound.Q5 (lean/ArgBound/Q5.lean) at 2026-12-21T06:09:22Z ---
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:123:31: warning: This simp argument is unused:
+  abs_of_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_wv, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:123:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:150:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:150:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:155:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:155:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:160:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:160:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:165:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:165:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:170:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:170:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:215:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:215:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:217:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:217:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:218:12: warning: This simp argument is unused:
+  abs_of_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.rpow_nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:218:27: warning: This simp argument is unused:
+  Real.rpow_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:241:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:241:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:243:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:243:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:254:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:254:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:256:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:256:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:271:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:306:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:306:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:434:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:439:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:483:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'ArgBound.q5_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_log_ratio_le_two_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.q5_ne_zero_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT ArgBound.Q5 rc=0 elapsed=15.87s
+--- Compiling Harmonic.TwoLayer (lean/Harmonic/TwoLayer.lean) at 2026-12-21T06:09:38Z ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/TwoLayer.lean:152:66: warning: Variable name `h₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.two_layer_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.two_layer_zero_iff_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.beat_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.local_factor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_add_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.pythagorean_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.no_pow_three_eq_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_periods_incommensurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.nacl_toy_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT Harmonic.TwoLayer rc=0 elapsed=11.52s
+--- Compiling AP0076d (program/retro_prs/pr63_ap0076d/AP0076d.lean) at 2026-12-21T06:09:50Z ---
+'AP0076d.neg_seven_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.neg_one_four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.doubled_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.doubled_product_nine_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.neg_one_not_three_squares_mod_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.trace_sq_le_rank_mul_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.trace_rank_sharp_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AP0076d.det_dvd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT AP0076d rc=0 elapsed=12.83s
+UTC_END=2026-12-21T06:10:03Z
