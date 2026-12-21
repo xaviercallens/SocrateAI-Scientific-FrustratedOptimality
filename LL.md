@@ -297,3 +297,6 @@ F41 : (1) la porte de mutants attendait que « queue divisée par 2 » soit attr
 
 ## LL-36 (20 déc. 2026) — un témoin planté doit garantir son propre compte
 F40 : le témoin g = Z + ε·1,3^(−s) annule g en s₀, mais rien n'empêchait un second zéro dans le rectangle ; l'enroulement certifié a donné 2 et le run de 16,5 h est resté sans verdict. Avant de geler un témoin planté, prouver le nombre de zéros attendu (Rouché : terme ajouté dominant sur le bord, ou facteur explicite) ; « il a donné 1 dans le pilote » n'est pas une preuve.
+
+## LL-37 (21 déc. 2026) — la recherche non fiable doit viser la marge du vérificateur, pas la sienne
+F42 : pour la blende, la recherche f64 a déclaré six bandes certifiées avec une marge ~1e-4, mais son « slack » omettait une partie de celui du vérificateur Arb (≈ 0,0878 contre 0,0882) ; les six ont échoué en Arb (≈ −2e-5 à −1e-4). Faire calculer à la recherche exactement le slack du vérificateur (même formule, évaluée en s1), et exiger une marge supérieure à l'écart f64/Arb mesuré sur une bande pilote.

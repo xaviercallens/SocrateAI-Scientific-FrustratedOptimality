@@ -1,0 +1,10 @@
+== cscl [2.315,2.320] search at 2.3175, pad 0.006
+cscl sigma=2.3175 CERT_NO_ZERO(f64) nodes=477559 open=0 min|Ztrunc| centre=0.1095 slack=0.0880 certified_volume=1.000000
+985518176f66b93eb76ed54ae8010aea9546873798a00eee9fe74c1ffea90d0f  experiments/F42_smooth_torus/E1/certs/cert_cscl_2.3175.json
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 238780, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+cscl strip [2.315,2.320] M=13 N=20000 terms=528 slack=[0.0879403 +/- 3.96e-8] leaves=238780 first_order=52322 second_order=186458 certified=True worst_lower_bound=[1.6029449e-6 +/- 3.21e-14]
+control STRIP_CERTIFIED: pass 
+rc=0

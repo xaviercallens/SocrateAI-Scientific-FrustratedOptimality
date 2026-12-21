@@ -1,0 +1,11 @@
+== zns [2.175,2.180] search at 2.1775, pad 0.004
+zns sigma=2.1775 CERT_NO_ZERO(f64) nodes=715303 open=0 min|Ztrunc| centre=0.1088 slack=0.0854 certified_volume=1.000000
+7a35805de9864860628ff1602ea83bb7033878b3441f61e9bdd5ccd566a25853  experiments/F42_smooth_torus/E1/certs/cert_zns_2.1775.json
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 357652, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.175,2.180] M=13 N=20000 terms=414 slack=[0.0857439 +/- 2.83e-8] leaves=357652 first_order=92 second_order=80 certified=False worst_lower_bound=[-8.9041865e-5 +/- 2.53e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+rc=2

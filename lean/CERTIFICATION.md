@@ -23,3 +23,6 @@
 | `lean/Harmonic/ZeroCountTwoSided.lean` | domination du terme n=1 ; borne de Jensen uniforme en hauteur (≤ C zéros distincts par tranche de hauteur 1) ; `crystal_zeros_two_sided_r3` : c₁·T ≤ N(T) ≤ c₂·T dans la bande |Re s − Re z₀| < ε | f 1 ≠ 0, ‖f n‖ ≤ r₃(n), zéro z₀ et point w certifiés, 3/2 < Re z₀ − ε (bande dans le demi-plan de sommabilité) ; zéros distincts, sans multiplicité ; T ≥ T₀ | non encore | due |
 
 Non formalisé dans Lean : la factorisation du triangulaire, tout théorème d'existence d'un zéro (Rouché n'est pas dans Mathlib), les certificats numériques Arb (tier B, scripts Python), la queue sur les nombres premiers.
+
+## Run of 2026-12-21 (after F42, hardened script)
+`OUTDIR=/mnt/data/xdev-cache/lean_certify_F42chain bash repro/lean_certify.sh`: 16 files, **ALL OK**, rc 0, standard axioms only (propext, Classical.choice, Quot.sound). This run includes `ArgBound/Q5.lean` with `q5_ne_zero_arctan` and `abs_im_log_ratio_le_two_arctan`. Full output: `experiments/F42_smooth_torus/E1/lean_certify_output.txt`. Producer's run; a cross-family replay is owed.
