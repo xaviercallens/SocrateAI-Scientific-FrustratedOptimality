@@ -39,7 +39,8 @@ We locate these zeros from both sides with certified computations.
 (CsCl) and $\Re s\ge2.200$ (zinc blende). They improve the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
 \item \emph{Alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with $T_2\approx2\pi/\log2$, a certified
 argument-principle count finds seven zeros. All seven lie within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two
-first shells. This was predicted before the computation, for an in-sample window and then for an out-of-sample window.
+first shells. The out-of-sample part of this test contains a single zero ($p=0.2$ under a uniform null), so the alignment is an observation
+in a finite window, not an established property.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
 ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
@@ -152,9 +153,24 @@ reduced set of pieces. The in-sample window used 500 bits and the Mellin integra
 The two first shells alone give $-6+12\cdot2^{-s}$, which vanishes exactly at $s=1+ikT_2$, $k\in\Z$: the beat of the shells $n=1$ and
 $n=2$ fixes the heights $kT_2$. The higher shells move the real parts to the right of $3/2$ for some $k$ and remove the zero for
 others. Theorem~\ref{thm:alignment} says that, in the window, the surviving zeros stay within $0.1\,T_2$ of their beat heights. The theorem is a finite statement in a
-window of height about $146$; it is not a law for all $t$, and the out-of-sample window contains a single zero, so that test has little
-power. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
+window of height about $146$; it says nothing for larger $t$. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
 \end{remark}
+
+\paragraph{How much evidence is this?} The bands $\abs{t-kT_2}\le0.1\,T_2$ cover $20\%$ of each period. If the fractional parts $t/T_2-\lfloor t/T_2\rceil$
+of the zeros were independent and uniform, all seven zeros would fall in the bands with probability $0.2^7\approx1.3\cdot10^{-5}$; for the six
+in-sample zeros alone $0.2^6\approx6.4\cdot10^{-5}$; for the single out-of-sample zero $0.2$. These numbers must be read with three reservations.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{The in-sample prediction is not a test.} It was written from a floating-point scan that had already located these zeros; the certified
+count confirms the scan, it does not test a hypothesis formed beforehand. Only the out-of-sample window is a test, and with one zero it carries no
+evidence ($p=0.2$). Moreover, the floating-point position of that zero ($k=14$) was already in the repository two days before the out-of-sample
+preregistration, which declares that it was not read; the test is therefore blind by declaration only.
+\item \emph{The uniform null is questionable.} At $t=kT_2$ every shell $n=2^j$ has phase $2^{-ijt}=1$, so part of the concentration near $kT_2$ is
+expected from the mechanism of the remark above, not only from chance.
+\item \emph{A narrower band is a posteriori.} Only membership in the bands $\pm0.1\,T_2$ is certified. The floating-point offsets of the seven
+zeros satisfy $\abs{t/T_2-k}\le0.048$ (Table~\ref{tab:zeros}); a band $\pm0.05\,T_2$ would be chosen after seeing the data and is not a prediction.
+The three zeros with $\sigma<1.55$, also close to multiples of $T_2$, come from a scan outside $\mathcal R$ and add no evidence.
+\end{itemize}
+We therefore report the alignment as a certified observation in a finite window, not as an established property.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{@{}rccc|rccc@{}}
@@ -425,8 +441,9 @@ Section~\ref{sec:method} by hand. A French translation is \nolinkurl{paper/artic
 \item \emph{Zinc blende down to $2.17$.} The failed strips had f64 margins of order $10^{-4}$. The search underestimated the checker's slack ($0.0878$ against
 $0.0882$), and the checker found leaves with margins $-2\cdot10^{-5}$ to $-10^{-4}$ (it stops at the first failing leaf). A search that computes exactly the checker's slack, and keeps a margin above the measured
 f64/Arb gap, is the next step.
-\item \emph{Power of the alignment test.} The out-of-sample window holds a single zero. Higher windows ($t\le300$), a negative witness and a statistic
-over many bands are needed before the alignment can be called a law.
+\item \emph{Power of the alignment test.} The out-of-sample window holds a single zero, whose floating-point position was available beforehand
+(Section~\ref{sec:results}); it gives no statistical evidence. A test with power needs a new window or new crystals, preregistered with a
+negative witness (a wrong period) and a statistic over many bands.
 \item \emph{Lean coverage.} The certified zeros enter Theorem~\ref{thm:lean} as hypotheses. A kernel check of the certificates
 themselves is open. Part (c) needs $f(1)\ne0$, so it excludes CsCl and zinc blende; replacing $f(1)$ by the first nonzero coefficient should remove this
 restriction.
