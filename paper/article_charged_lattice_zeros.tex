@@ -4,6 +4,7 @@
 \setmonofont{DejaVu Sans Mono}[Scale=0.8]
 \usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
 \usepackage{xurl}
+\usepackage{tikz}
 \emergencystretch=3em
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
 
@@ -63,8 +64,8 @@ series converges absolutely for $\Re s>3/2$. At $s=1/2$ it gives, after analytic
 for zinc blende.
 
 \paragraph{Zeros beyond absolute convergence.} A Dirichlet series with an Euler product does not vanish where it converges absolutely.
-Without one, it can. Davenport and Heilbronn \cite{DH36} showed that the Epstein zeta function of a binary quadratic form of class
-number greater than one has infinitely many zeros with $\Re s>1$. Saias and Weingartner \cite[Th.~4]{SW09} proved that a Dirichlet series with
+Without one, it can. Davenport and Heilbronn \cite{DH36} showed that the Hurwitz zeta function $\zeta(s,a)$ (for rational $a\ne\frac12,1$, and for transcendental $a$) and the
+Epstein zeta function of a positive binary quadratic form of class number greater than one have infinitely many zeros with $\Re s>1$. Saias and Weingartner \cite[Th.~4]{SW09} proved that a Dirichlet series with
 periodic coefficients has infinitely many zeros in $1<\Re s<1+\eta$ unless it is of the form $P(s)L(s,\chi)$. The tool behind such
 results is the almost periodicity of Dirichlet series and the value-distribution theory of Bohr and Jessen \cite{BJ30}. On a vertical
 line, $Z(\sigma+it)$ is the restriction, to the line $\theta_p=t\log p$, of a continuous function $F_\sigma$ on an infinite-dimensional torus.
@@ -100,6 +101,21 @@ The charged lattice sums have no zero in the following half-planes:
 floating-point search had accepted them (Section~\ref{sec:limits}).
 \end{itemize}
 
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Crystal & dominance & certified strips & width & torus, bound & least margin\\
+\midrule
+NaCl & $2.29$ & $[2.24,2.29]$, 5 strips & $0.01$ & $\T^{10}$, $B_1$ & --- \\
+CsCl & $2.363$ & $[2.310,2.365]$, 11 strips & $0.005$ & $\T^{6}$, $B_1,B_2$ & $4.7\cdot10^{-7}$\\
+ZnS & $2.2065$ & $[2.200,2.210]$, 2 strips & $0.005$ & $\T^{6}$, $B_1,B_2$ & $3.5\cdot10^{-7}$\\
+ZnS (failed) & & $[2.170,2.200]$, 6 strips & $0.005$ & idem & $-2\cdot10^{-5}$ to $-1\cdot10^{-4}$\\
+\bottomrule
+\end{tabular}
+\caption{Strips of Theorem~\ref{thm:halfplanes}. The margin is $\min_{\text{leaves}}\max(B_1,B_2)-\mathrm{slack}$ (Lemmas~\ref{lem:slack}--\ref{lem:box}); trees have
+$55\,956$ to $326\,808$ leaves for CsCl. NaCl uses $M=30$, $N=4000$ and $B_1$ only.}\label{tab:strips}
+\end{table}
+
 \begin{theorem}[certified zeros]\label{thm:zeros}
 The open disc of radius $10^{-8}$ around each of the following points contains exactly one zero of the stated sum:
 \[ \begin{array}{ll}
@@ -131,6 +147,39 @@ window of height about $146$; it is not a law for all $t$, and the out-of-sample
 power. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
 \end{remark}
 
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}rccc|rccc@{}}
+\toprule
+$k$ & $\sigma$ & $t$ & $t/T_2-k$ & $k$ & $\sigma$ & $t$ & $t/T_2-k$\\
+\midrule
+1 & 1.7521 & 9.4165 & $+0.039$ & 11 & 1.6384 & 99.8366 & $+0.014$\\
+4 & 1.6377 & 36.2358 & $-0.003$ & 14 & 1.6498 & 126.8904 & $-0.002$\\
+5 & 1.7018 & 45.2833 & $-0.004$ & \emph{17} & \emph{1.6474} & \emph{154.1457} & $+0.005$\\
+8 & 1.6311 & 72.0795 & $-0.048$ & \emph{20} & \emph{1.7503} & \emph{181.3263} & $+0.003$\\
+10 & 1.6539 & 90.6638 & $+0.002$ & \emph{21} & \emph{1.6772} & \emph{190.1613} & $-0.022$\\
+\bottomrule
+\end{tabular}
+\caption{Zeros of $Z_{\mathrm{NaCl}}$ with $\sigma>1.52$, $0<t\le200$, located by a floating-point scan with Newton refinement ($\abs Z<10^{-13}$). Theorem~\ref{thm:alignment}
+certifies that $R$ contains exactly one zero in each band $k=1,4,5,8,10,11,14$ and none elsewhere. Only the zero at $k=1$ is certified to $10^{-8}$
+(Theorem~\ref{thm:zeros}). The three rows in italics lie above $R$ and are not certified.}\label{tab:zeros}
+\end{table}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=0.62cm,y=3.2cm]
+\foreach \k in {0,...,21} { \fill[blue!8] (\k-0.1,1.55) rectangle (\k+0.1,2.30); }
+\draw[->] (-0.4,1.55) -- (22.2,1.55) node[below left] {$t/T_2$};
+\draw[->] (-0.4,1.55) -- (-0.4,2.35) node[left] {$\sigma$};
+\foreach \x in {0,2,...,20} { \draw (\x,1.55) -- (\x,1.53) node[below] {\scriptsize\x}; }
+\foreach \y in {1.6,1.8,2.0,2.2} { \draw (-0.4,\y) -- (-0.5,\y) node[left] {\scriptsize\y}; }
+\draw[dashed] (16.1,1.55) -- (16.1,2.30); \draw[dashed] (11.1,1.55) -- (11.1,2.30);
+\node[above] at (5.5,2.30) {\scriptsize in sample}; \node[above] at (13.6,2.30) {\scriptsize out of sample};
+\foreach \t/\s in {1.039/1.7521,3.997/1.6377,4.996/1.7018,7.952/1.6311,10.002/1.6539,11.014/1.6384,13.998/1.6498} { \fill (\t,\s) circle (2.2pt); }
+\foreach \t/\s in {17.005/1.6474,20.003/1.7503,20.978/1.6772} { \draw (\t,\s) circle (2.2pt); }
+\end{tikzpicture}
+\caption{Zeros of $Z_{\mathrm{NaCl}}$ (Table~\ref{tab:zeros}) against the beat bands $\abs{t-kT_2}\le0.1T_2$ (shaded). Filled: counted by Theorem~\ref{thm:alignment}
+(in-sample $t\le11.1T_2$, out of sample $11.1T_2<t\le16.1T_2$). Open: floating point only.}\label{fig:zeros}
+\end{figure}
+
 \begin{theorem}[kernel-checked consequences; Lean~4, Mathlib]\label{thm:lean}
 Let $f:\mathbb{N}\to\C$ with $\abs{f(n)}\le r_3(n)$. Suppose $\sum f(n)n^{-z_0}=0$ and $\sum f(n)n^{-w}\ne0$ for some $z_0,w$ with
 $\Re z_0,\Re w>3/2$. Then for every $\varepsilon>0$ with $\Re z_0-\varepsilon>3/2$:
@@ -154,28 +203,108 @@ How the theorem applies to the three crystals:
 \item The constants are not explicit. Parts (a) and (b) follow from Bohr's almost periodicity and are classical in substance; the contribution is the formal proof.
 \end{itemize}
 
-\section{Methods}\label{sec:method}
+\section{Methods and proofs of the reductions}\label{sec:method}
+Throughout, $Z(s)=\sum_{n\ge1}a(n)n^{-s}$ with integer coefficients, $\abs{a(n)}\le r_3(n)$, $\sigma=\Re s$. Every inequality below is evaluated in ball
+arithmetic (Arb \cite{Arb}, through python-flint) with exact integer coefficients $a(n)$ for $n\le N=20000$. We first bound the tail.
 
-\paragraph{Dominance.} If $\abs{a(n_1)}n_1^{-\sigma}>\sum_{n>n_1}\abs{a(n)}n^{-\sigma}$, then $Z(s)\ne0$ for $\Re s\ge\sigma$, since the ratio
-decreases in $\sigma$. We use exact coefficients for $n\le20000$ and an explicit bound for the $\Z^3$ tail, comparing with the unit cube. The
-dominance thresholds are certified in Arb on the rational grid $\sigma\in\frac1{2000}\Z$.
+\begin{lemma}[tail]\label{lem:tail}
+For $\sigma>3/2$, $N\ge1$ and $R=\sqrt N>\sqrt3/2$,
+\[ \sum_{n>N}\abs{a(n)}n^{-\sigma}\ \le\ \sum_{x\in\Z^3,\ \abs x^2>N}\abs x^{-2\sigma}\ \le\ \Big(\frac{R}{R-\sqrt3/2}\Big)^{2\sigma}\frac{4\pi\,(R-\sqrt3/2)^{3-2\sigma}}{2\sigma-3}=:\tau(\sigma,N). \]
+\end{lemma}
+\begin{proof}
+The first inequality is $\abs{a(n)}\le r_3(n)$. For the second, attach to each $x$ the unit cube $x+[-\frac12,\frac12]^3$. Every point $y$ of that cube satisfies
+$\abs y\ge\abs x-\sqrt3/2\ge R-\sqrt3/2$, and $\abs x\le\abs y\,R/(R-\sqrt3/2)$ because $\abs y\ge\abs x(R-\sqrt3/2)/R$ when $\abs x\ge R$. Hence $\abs x^{-2\sigma}\le\big(R/(R-\sqrt3/2)\big)^{2\sigma}\int_{\text{cube}}\abs y^{-2\sigma}dy$.
+Summing over $x$ and integrating over $\abs y\ge R-\sqrt3/2$ in spherical coordinates gives the bound.
+\end{proof}
 
-\paragraph{Bohr-torus certificates.} For $\Re s=\sigma$, write $n=\prod_pp^{k_p(n)}$. Then $Z(\sigma+it)=F_\sigma(\theta)$ at $\theta_p=t\log p$, where
-$F_\sigma(\theta)=\sum a(n)n^{-\sigma}e^{-i\langle k(n),\theta\rangle}$. A positive lower bound for $\abs{F_\sigma}$ on the whole torus therefore excludes
-zeros on the line. We proceed in four steps.
-\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt]
-\item Keep the $M$-smooth terms $n\le N$ (here $M=13$, a 6-dimensional torus, and $N=20000$) and move the remaining terms into a margin (the \emph{slack}). The
-slack also contains the $\Z^3$ tail and a mean-value term $E$ that covers a strip $[\sigma_1,\sigma_2]$ of width $0.005$.
-\item An untrusted Rust search, in floating point, builds a complete binary tree of boxes on $\T^6$.
-\item On each leaf, an independent checker in Arb (python-flint, exact integer coefficients, exact dyadic geometry) proves
-$\max(B_1,B_2)>\text{slack}$. Here $B_1$ is a first-order bound and $B_2$ a second-order bound along a rational direction.
-\item The checker verifies that the leaves form an exact partition of the torus. A variant that only checked the Kraft equality was shown by the verifier to accept non-covering trees, and was replaced.
-\end{enumerate}
+\begin{lemma}[dominance]\label{lem:dom}
+Let $n_1$ be the least $n$ with $a(n)\ne0$. If $\abs{a(n_1)}n_1^{-\sigma_0}>\sum_{n>n_1}\abs{a(n)}n^{-\sigma_0}$, then $Z(s)\ne0$ for $\Re s\ge\sigma_0$.
+\end{lemma}
+\begin{proof}
+For $\sigma\ge\sigma_0$,
+\[ \frac{\abs{Z(s)}}{\abs{a(n_1)}n_1^{-\sigma}}\ \ge\ 1-\sum_{n>n_1}\frac{\abs{a(n)}}{\abs{a(n_1)}}\Big(\frac{n_1}{n}\Big)^{\sigma}. \]
+Each ratio $(n_1/n)^\sigma$ decreases in $\sigma$, so the right side is at least its value at $\sigma_0$, which is positive.
+\end{proof}
+\noindent The thresholds $2.29$ (NaCl), $2.363$ (CsCl) and $2.2065$ (ZnS) are the least points of the grid $\frac1{2000}\Z$ where this inequality is certified,
+with exact coefficients for $n\le N$ and Lemma~\ref{lem:tail} beyond.
 
-\paragraph{Argument principle with Taylor models.} Write $Z_{\mathrm{NaCl}}=\pi^s\Gamma(s)^{-1}\Lambda(s)$, with $\Lambda$ given by a theta integral
-truncated at $T=240$ with an explicit tail. On each boundary piece of a rectangle, the Taylor polynomial of degree $16$ at the piece centre is
-computed in Arb at 1000 bits. The truncation error is bounded by Cauchy's estimate with $\sup\abs{Z}\le\zeta_{\Z^3}(1.51)$ on $\sigma\ge1.51$. A piece
-is accepted only if the polynomial is bounded away from zero by four times that error. The change of argument is then certified.
+\paragraph{Bohr-torus certificates.} Fix a strip $\sigma\in[\sigma_1,\sigma_2]$ with midpoint $\sigma_m$, a bound $M$, and the set $S$ of $M$-smooth $n\le N$ with
+$a(n)\ne0$. Let $p_1,\dots,p_d$ be the primes $\le M$ (for $M=13$, $d=6$), and write $k(n)\in\mathbb{N}^d$ for the exponent vector of $n\in S$. Put $w_n=a(n)n^{-\sigma_m}$ and
+\[ F(\theta)=\sum_{n\in S}w_n\,e^{-i\langle k(n),\theta\rangle},\qquad \theta\in\T^d=(\R/2\pi\Z)^d. \]
+
+\begin{lemma}[slack]\label{lem:slack}
+For $\sigma\in[\sigma_1,\sigma_2]$ and $t\in\R$, with $\theta(t)=(t\log p_j)_j$,
+\begin{gather*} \abs{Z(\sigma+it)}\ \ge\ \abs{F(\theta(t))}-\mathrm{slack},\qquad \mathrm{slack}=\sum_{n\le N,\ n\notin S}\abs{a(n)}n^{-\sigma_1}+\tau(\sigma_1,N)+E,\\
+E=\frac{\sigma_2-\sigma_1}{2}\sum_{n\in S}\abs{a(n)}n^{-\sigma_1}\log n. \end{gather*}
+\end{lemma}
+\begin{proof}
+For $n\in S$, $n^{-it}=e^{-i\langle k(n),\theta(t)\rangle}$. Hence $Z(\sigma+it)-F(\theta(t))$ consists of three parts:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item the terms $n\notin S$, $n\le N$, each bounded by $\abs{a(n)}n^{-\sigma}\le\abs{a(n)}n^{-\sigma_1}$;
+\item the tail $n>N$, bounded by Lemma~\ref{lem:tail} at $\sigma_1$;
+\item the differences $a(n)(n^{-\sigma}-n^{-\sigma_m})n^{-it}$ for $n\in S$.
+\end{itemize}
+By the mean value theorem, the last ones are bounded by $\abs{a(n)}\abs{\sigma-\sigma_m}(\log n)n^{-\sigma_1}$, and $\abs{\sigma-\sigma_m}\le(\sigma_2-\sigma_1)/2$.
+\end{proof}
+So it suffices to prove $\abs{F}>\mathrm{slack}$ on the whole torus, which contains every $\theta(t)$. Let $B=c+\prod_j[-h_j,h_j]$ be a box. Write
+$K_n=(k_j(n))_j$ and $\langle K_n,h\rangle=\sum_jk_j(n)h_j$.
+
+\begin{lemma}[box bounds]\label{lem:box}
+For every $\theta\in B$ and every real $\varphi$, $\abs{F(\theta)}\ge\max(B_1,B_2)$, where
+\begin{align*} B_1&=\abs{F(c)}-\sum_{n\in S}\abs{w_n}\langle K_n,h\rangle,\\
+B_2&=\Re\big(e^{-i\varphi}F(c)\big)-\sum_j\abs{\Re\big(e^{-i\varphi}\partial_jF(c)\big)}h_j-\tfrac12\sum_{n\in S}\abs{w_n}\langle K_n,h\rangle^2. \end{align*}
+\end{lemma}
+\begin{proof}
+For $B_1$, use $\abs{e^{-ia}-e^{-ib}}\le\abs{a-b}$ term by term. For $B_2$, use $\abs F\ge\Re(e^{-i\varphi}F)$ and apply Taylor's formula with remainder to
+the real function $g(u)=\Re\big(e^{-i\varphi}F(c+u(\theta-c))\big)$. Its second derivative is bounded by $\sum\abs{w_n}\langle K_n,\theta-c\rangle^2$.
+\end{proof}
+An untrusted floating-point search (Rust) splits the torus into a binary tree of boxes until one of the bounds exceeds the slack on each leaf. It
+uses a rational $\varphi$ close to $\arg F(c)$. The checker, written in python-flint, receives only the tree. It verifies three things:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item the leaves form an exact partition of $\T^d$, checked by recursive splitting, not by a Kraft sum;
+\item $\max(B_1,B_2)>\mathrm{slack}$ on every leaf, in ball arithmetic;
+\item a lower bound of the true tail stays below $\tau$.
+\end{itemize}
+Lemmas~\ref{lem:slack} and~\ref{lem:box} then give $Z\ne0$ on the strip.
+\emph{Smoothing.} An earlier round failed because the slack of the non-smooth terms equalled the minimum of $\abs F$. The remedy was to keep only $M$-smooth
+terms, so the torus has dimension $\pi(M)$ instead of $\pi(N)$, and to add the second-order bound $B_2$.
+
+\paragraph{Argument principle with Taylor models.} For rock salt, $Z(s)=\pi^{s}\Gamma(s)^{-1}\Lambda(s)$, where $\Lambda$ is given by the Mellin integral
+of the theta function $\theta_3^3$ (and $\theta_2^3$, $\theta_4^3$). The integral is computed over $[1,240]$, and the remainder is bounded explicitly. Every boundary piece of a rectangle is a segment
+of half-length $\rho\le0.01$ centred at $c$, with $\Re c\ge1.55$.
+
+\begin{lemma}[pieces]\label{lem:piece}
+Let $P$ be the Taylor polynomial of degree $J$ of $Z$ at $c$. Let $R_0=0.04$, $q=\rho/R_0$, and let $\mathcal M\ge\sup_{\abs{s-c}\le R_0}\abs{Z(s)}$. Put
+$\varepsilon=\mathcal Mq^{J+1}/(1-q)$. Let $D$ be a disc that contains $P(c+u\tau)$ for all $\abs\tau\le\rho$, with centre $m$ and radius $r<\abs m/2$, and suppose that
+$L=\abs m-r>4\varepsilon$. Then $Z$ has no zero on the segment, and its change of argument along it is $\arg\big(P(b)/P(a)\big)$ up to $4\varepsilon/L$, where $a,b$ are the
+endpoints.
+\end{lemma}
+\begin{proof}
+\emph{Cauchy's estimates} give $\abs{Z-P}\le\varepsilon$ on the segment.
+\emph{Sector.} Since $r<\abs m/2$, the values of $P$ lie in a sector of half-angle $\arcsin(r/\abs m)<\pi/6$ about $m$, so the continuous change of argument of
+$P$ along the segment is the principal value $\arg(P(b)/P(a))$.
+\emph{Comparison.} $\abs{Z/P-1}\le\varepsilon/L<1/4$, so $\abs{\arg(Z/P)}\le\arcsin(\varepsilon/L)\le2\varepsilon/L$ at each endpoint, and $Z$ does not vanish.
+\end{proof}
+We take $J=16$ and work at 1000 bits. For $\mathcal M$ we use $\zeta_{\Z^3}(1.51)$, the value of $\sum r_3(n)n^{-\sigma}$ at $\sigma=1.51$, which bounds $\abs Z$ for $\sigma\ge1.51$.
+A segment that fails the test is halved, up to depth~14. The winding number of a rectangle is the sum over its pieces divided by $2\pi$. It is accepted
+only if it lies within $0.1$ of an integer. The rectangles are the bands $\abs{t-kT_2}\le0.1T_2$ and the gaps between them.
+
+\paragraph{Zeros by Rouch\'e.} For Theorem~\ref{thm:zeros}, $Z$ is evaluated through Jacobi theta constants and a rigorous integral, a route that
+shares no code with the shell enumeration.
+\begin{lemma}[one zero]\label{lem:rouche}
+Let $R=0.2$, $r=10^{-8}$, $e=10^{-10}$. Let $\mathcal M\ge\abs Z$ on $\abs{s-c}\le R$, for instance $\mathcal M=\zeta_{\Z^3}(\Re c-R)$ when $\Re c-R>3/2$. Put
+$D=(Z(c+e)-Z(c-e))/(2e)$ and $\delta=e^2\mathcal M/(R-e)^3$. If
+\[ \abs{Z(c)}+\frac{\mathcal Mr^2}{R(R-r)}+r\delta\ <\ (\abs D-\delta)\,r, \]
+then $Z$ has exactly one zero in $\abs{s-c}<r$.
+\end{lemma}
+\begin{proof}
+By Cauchy's estimates, $\abs{Z'(c)-D}\le\delta$, and on $\abs{s-c}=r$ the linearisation satisfies
+\[ \abs{Z(s)-Z(c)-Z'(c)(s-c)}\le\frac{\mathcal Mr^2}{R(R-r)}. \]
+The hypothesis therefore gives $\abs{Z(s)-Z'(c)(s-c)}<\abs{Z'(c)(s-c)}$ on that circle. By Rouch\'e's theorem, $Z$ has as many zeros in the disc as the linear
+function $Z'(c)(s-c)$, which has exactly one.
+\end{proof}
+\noindent For rock salt the certified inequality reads $3.4\cdot10^{-13}<6.6\cdot10^{-8}$. The two other zeros have margins of the same order. A negative control at a
+point that is not a zero (for example $1.9+9.4i$ for rock salt) must fail the test, and does.
 
 \paragraph{Protocol.} Each round was preregistered before any computation of the claimed region. The preregistration fixes the
 prediction, the parameters and the success rule, and gives each a git tag. Each round has positive and negative controls:
@@ -258,11 +387,11 @@ family (Gemini, Google), under the author's direction. The author is responsible
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
 \bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math.\ Surveys 66 (2011) 221--270.
 \bibitem{BGMWZ13} J.~M.~Borwein, M.~L.~Glasser, R.~C.~McPhedran, J.~G.~Wan, I.~J.~Zucker, \emph{Lattice Sums Then and Now}, Cambridge Univ.\ Press, 2013.$^\dagger$
-\bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35; 58 (1932) 1--55.$^\dagger$
+\bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
-\bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ 355 (2013).$^\dagger$
+\bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ (2018), doi:10.1007/s00208-017-1589-0; arXiv:1305.1333 (abstract read).
 \bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
 \end{thebibliography}
 \noindent\footnotesize $^\dagger$ Cited from bibliographic data; to be re-read before submission.
