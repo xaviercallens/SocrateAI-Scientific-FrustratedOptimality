@@ -1,8 +1,10 @@
 /-
 ArgBound.Q5 — the real q = 5 function  F(s) = 1/2 (1 + 3·5^{-s}) ζ(s) + 1/2 L(s, (·/5))  has no zero in
 Re s > 1 as soon as the numerical hypothesis `hA` (a sum over the inert primes of arcsin p^{-σ}) holds
-(`q5_ne_zero`), and also under F18's weaker, Arb-certified hypothesis with arctan (`q5_ne_zero_arctan`, added
-2026-12-20 after R9: the inert pair (1 − w)/(1 + w) has |arg| ≤ 2 arctan |w|).
+(`q5_ne_zero`), and also under the weaker arctan hypothesis (`q5_ne_zero_arctan`, added 2026-12-20 after R9: the
+inert pair (1 − w)/(1 + w) has |arg| ≤ 2 arctan |w|). The arctan hypothesis is the one F18b certified (Re s ≥ 1.136;
+it holds exactly from σ ≈ 1.13568) but NOT the bounds of F18c (joint Möbius bound at p = 5) or F18e (tilted support
+function), at 1.133 and 1.1323, where it is false (R10, found by the cross-family verifier).
 Hand proof: b.1 of experiments/F18_beyond_lattices/PREREG.md.  hA stays a hypothesis; nothing numerical is proved here.
 
 Proof scheme.  With w_p = p^{-s}, a_p = w_p (p inert or p = 5) else 0, b_p = -w_p (p inert), -3 w_5 (p = 5), else 0:
@@ -357,7 +359,7 @@ theorem q5_ne_zero (s : ℂ) (hs : 1 < s.re)
   rw [← hzero]
   field_simp
 
-/-! ### The arctan bound of F18 (added 2026-12-20, R9): the inert factor pair `(1 − w)/(1 + w)` -/
+/-! ### The arctan bound of F18b (added 2026-12-20, R9; scope corrected by R10): the inert factor pair `(1 − w)/(1 + w)` -/
 
 lemma arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : Complex.arg z = Real.arctan (z.im / z.re) := by
   have hb := Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
@@ -487,7 +489,8 @@ lemma tsum_g5 {s : ℂ} (hs : 1 < s.re) : ∑' p, g5 s p =
   ring
 
 open Complex in
-/-- **Main theorem, arctan form (the inequality A(σ) < π certified by F18b/c/e in Arb).** -/
+/-- **Main theorem, arctan form.** Its `hA` is the inequality F18b certified in Arb (Re s ≥ 1.136); it is false at the
+F18c/F18e thresholds, which use other bounds (R10). -/
 theorem q5_ne_zero_arctan (s : ℂ) (hs : 1 < s.re)
     (hA : 2 * ∑' p : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)}, Real.arctan ((p : ℝ) ^ (-s.re))
           + Real.arcsin ((5 : ℝ) ^ (-s.re)) + Real.arcsin (3 * (5 : ℝ) ^ (-s.re)) < Real.pi) :
