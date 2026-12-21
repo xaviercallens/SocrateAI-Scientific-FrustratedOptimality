@@ -1,0 +1,3 @@
+cs   shells (1,6) (2,12) same sign -> phase (k+1/2)T, T=2pi/ln(2/1)=9.0647202837 ; dominance sigma*=2.289517 ; Z(2)=16.532315959762
+fcc  shells (2,12) (4,6) same sign -> phase (k+1/2)T, T=2pi/ln(4/2)=9.0647202837 ; dominance sigma*=2.042242 ; Z(2)=6.334576076283
+bcc  shells (3,8) (4,6) same sign -> phase (k+1/2)T, T=2pi/ln(4/3)=21.8407259571 ; dominance sigma*=2.361469 ; Z(2)=2.515413515977
