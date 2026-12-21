@@ -16,7 +16,7 @@
 \newtheorem{observation}[theorem]{Observation}
 \newtheorem{problem}[theorem]{Problem}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 \newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}\newcommand{\T}{\mathbb{T}}
 \newcommand{\abs}[1]{\left\lvert #1\right\rvert}
 
@@ -37,13 +37,14 @@ We locate these zeros from both sides with certified computations.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
 \item \emph{Half-planes.} Arb-checked certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$
 (CsCl) and $\Re s\ge2.200$ (zinc blende). They improve the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
-\item \emph{Alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with $T_2=2\pi/\log2$, a certified
+\item \emph{Alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with $T_2\approx2\pi/\log2$, a certified
 argument-principle count finds seven zeros. All seven lie within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two
 first shells. This was predicted before the computation, for an in-sample window and then for an out-of-sample window.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
-ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered and replayed by an
-independent AI verifier of a second model family. No human has yet reviewed them; we state this status for each result.
+ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. All except one
+(the rock-salt zero of Theorem~\ref{thm:zeros}) were replayed by an independent AI verifier of a second model family. No human has yet
+reviewed them; we state this status for each result.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -59,16 +60,18 @@ $q(x)=-1$ on its translate by $(1,1,1)$, and $0$ otherwise.
 We study
 \[ Z_X(s)=\sum_{x\in\Z^3\setminus0}\frac{q(x)}{\abs{x}^{2s}}=\sum_{n\ge1}\frac{a_X(n)}{n^{s}},\qquad a_X(n)=\sum_{\abs{x}^2=n}q(x). \]
 For rock salt $a(n)=(-1)^nr_3(n)$, where $r_3$ counts representations as sums of three squares. In all three cases $\abs{a_X(n)}\le r_3(n)$, so the
-series converges absolutely for $\Re s>3/2$. At $s=1/2$ it gives, after analytic continuation, the Madelung constants of the crystals
-\cite{BGMWZ13}. The first two nonzero coefficients are $a(1)=-6$, $a(2)=+12$ for NaCl; $a(3)=-8$, $a(4)=+6$ for CsCl; and $a(3)=-4$, $a(8)=+12$
-for zinc blende.
+series converges absolutely for $\Re s>3/2$; we write $\zeta_{\Z^3}(\sigma)=\sum_{n\ge1}r_3(n)n^{-\sigma}$ for the majorant. After analytic
+continuation, $-Z_{\mathrm{NaCl}}(1/2)$ is the Madelung constant of rock salt, and $-\sqrt3\,Z_X(1/2)$ that of CsCl and zinc blende, whose
+nearest-neighbour distance is $\sqrt3$ in doubled coordinates \cite{BGMWZ13}. The first two nonzero coefficients are $a(1)=-6$, $a(2)=+12$ for NaCl; $a(3)=-8$, $a(4)=+6$ for CsCl; and $a(3)=-4$, $a(8)=+12$
+for zinc blende. The sums have no Euler product, that is, $a(n)/a(1)$ is not multiplicative. For rock salt, $b(n)=a(n)/a(1)$ gives $b(2)b(3)=(-2)\cdot\tfrac43\ne-4=b(6)$.
+For CsCl and zinc blende, $a(1)=0$.
 
 \paragraph{Zeros beyond absolute convergence.} A Dirichlet series with an Euler product does not vanish where it converges absolutely.
-Without one, it can. Davenport and Heilbronn \cite{DH36} showed that the Hurwitz zeta function $\zeta(s,a)$ (for rational $a\ne\frac12,1$, and for transcendental $a$) and the
-Epstein zeta function of a positive binary quadratic form of class number greater than one have infinitely many zeros with $\Re s>1$. Saias and Weingartner \cite[Th.~4]{SW09} proved that a Dirichlet series with
-periodic coefficients has infinitely many zeros in $1<\Re s<1+\eta$ unless it is of the form $P(s)L(s,\chi)$. The tool behind such
-results is the almost periodicity of Dirichlet series and the value-distribution theory of Bohr and Jessen \cite{BJ30}. On a vertical
-line, $Z(\sigma+it)$ is the restriction, to the line $\theta_p=t\log p$, of a continuous function $F_\sigma$ on an infinite-dimensional torus.
+Without one, it can. Davenport and Heilbronn \cite{DH36} showed that the Hurwitz zeta function $\zeta(s,a)$ (for rational $0<a<1$, $a\ne\frac12$, and for transcendental $a$) and the
+Epstein zeta function of a positive definite integral binary quadratic form of class number greater than one have infinitely many zeros with $\Re s>1$. Saias and Weingartner \cite[Th.~4]{SW09} proved that a Dirichlet series with
+periodic coefficients has infinitely many zeros in $1<\Re s<1+\eta$ unless it is of the form $P(s)L(s,\chi)$, with $P$ a Dirichlet polynomial and $\chi$ a Dirichlet character. The tool behind such
+results is Bohr's theory of almost periodic Dirichlet series and the value-distribution theory of Bohr and Jessen \cite{BJ30}. On a vertical
+line inside the half-plane of absolute convergence, $Z(\sigma+it)$ is the restriction, to the line $\theta_p=t\log p$, of a continuous function $F_\sigma$ on an infinite-dimensional torus.
 The density of zeros is governed by the Jessen function $\varphi(\sigma)$, the mean of $\log\abs{F_\sigma}$ \cite{JT45}.
 The charged sums $Z_X$ have no Euler product, and the numerical scans of our earlier rounds show zeros with $\Re s$ up to about $2.0$.
 
@@ -95,6 +98,7 @@ The charged lattice sums have no zero in the following half-planes:
 \noindent\emph{Status.} The proof is computer-assisted, in ball arithmetic (Section~\ref{sec:method}).
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item Every certificate was replayed by an independent verifier of another AI family, with an independently written checker for CsCl and zinc blende.
+The dominance thresholds were also recomputed with exact integer coefficients and exact rational $\sigma$ (Section~\ref{sec:method}).
 \item No human has checked the proofs.
 \item The first-shell dominance bounds $2.29$, $2.363$ and $2.2065$ cover the half-planes beyond the certified strips.
 \item The zinc blende target $2.17$ was not reached. The six strips between $2.170$ and $2.200$ failed the ball-arithmetic check, although the
@@ -106,18 +110,20 @@ floating-point search had accepted them (Section~\ref{sec:limits}).
 \toprule
 Crystal & dominance & certified strips & width & torus, bound & least margin\\
 \midrule
-NaCl & $2.29$ & $[2.24,2.29]$, 5 strips & $0.01$ & $\T^{10}$, $B_1$ & --- \\
+NaCl & $2.29$ & $[2.24,2.29]$, 5 strips & $0.01$ & $\T^{10}$, $B_1$ & $0.106$ \\
 CsCl & $2.363$ & $[2.310,2.365]$, 11 strips & $0.005$ & $\T^{6}$, $B_1,B_2$ & $4.7\cdot10^{-7}$\\
 ZnS & $2.2065$ & $[2.200,2.210]$, 2 strips & $0.005$ & $\T^{6}$, $B_1,B_2$ & $3.5\cdot10^{-7}$\\
-ZnS (failed) & & $[2.170,2.200]$, 6 strips & $0.005$ & idem & $-2\cdot10^{-5}$ to $-1\cdot10^{-4}$\\
+ZnS (failed) & & $[2.170,2.200]$, 6 strips & $0.005$ & idem & first failure $-2\cdot10^{-5}$ to $-1\cdot10^{-4}$\\
 \bottomrule
 \end{tabular}
-\caption{Strips of Theorem~\ref{thm:halfplanes}. The margin is $\min_{\text{leaves}}\max(B_1,B_2)-\mathrm{slack}$ (Lemmas~\ref{lem:slack}--\ref{lem:box}); trees have
-$55\,956$ to $326\,808$ leaves for CsCl. NaCl uses $M=30$, $N=4000$ and $B_1$ only.}\label{tab:strips}
+\caption{Strips of Theorem~\ref{thm:halfplanes}. For certified strips the margin is a lower bound for $\min_{\text{leaves}}\max(B_1,B_2)-\mathrm{slack}$
+(Lemmas~\ref{lem:slack}--\ref{lem:box}): on each leaf the checker records $B_1-\mathrm{slack}$ when it is positive, else $B_2-\mathrm{slack}$. Trees have
+$55\,956$ to $326\,808$ leaves for CsCl. NaCl uses the variant of Section~\ref{sec:method} ($n\le M=30$, $N=4000$, $B_1$ only). For the failed strips the
+checker stops at the first leaf that fails, after 47 to 645 leaves; the number shown is the bound on that leaf, not a minimum over the tree.}\label{tab:strips}
 \end{table}
 
 \begin{theorem}[certified zeros]\label{thm:zeros}
-The open disc of radius $10^{-8}$ around each of the following points contains exactly one zero of the stated sum:
+Each of the following points $p$ lies within $5\cdot10^{-14}$ of a centre $c$ such that the open disc $\abs{s-c}<10^{-8}$ contains exactly one zero of the stated sum:
 \[ \begin{array}{ll}
 Z_{\mathrm{NaCl}}: & 1.75209738616538+9.41645709877172\,i,\\
 Z_{\mathrm{ZnS}}: & 1.76173161316177+12.3044394673752\,i,\\
@@ -125,19 +131,21 @@ Z_{\mathrm{CsCl}}: & 1.85488414074901+45.3097119638443\,i.
 \end{array} \]
 All three lie to the right of the abscissa of absolute convergence $3/2$.
 \end{theorem}
-\noindent\emph{Status.} Proved by Rouch\'e's theorem in Arb, through the theta-function representation of $Z_X$. The verifier replayed the
-ZnS and CsCl certificates.
+\noindent\emph{Status.} Proved by Rouch\'e's theorem in Arb, through the theta-function representation of $Z_X$ (Lemmas~\ref{lem:mellin}
+and~\ref{lem:rouche}); for NaCl, $c=p$. The cross-family verifier replayed the ZnS and CsCl certificates. The NaCl certificate was checked only in
+an earlier round by a verifier of the same model family as the producer.
 
 \begin{theorem}[beat alignment of the rock-salt zeros]\label{thm:alignment}
-Let $T_2=2\pi/\log2$ and $R=\{1.55\le\sigma\le2.30,\ 0\le t\le16.1\,T_2\}$. Then $Z_{\mathrm{NaCl}}$ has exactly seven zeros in $R$, counted with
+Let $T_2=9.0647202836$, the rational approximation of $2\pi/\log2$ used by the proof ($0<2\pi/\log2-T_2<5.5\cdot10^{-11}$), and
+$\mathcal R=\{1.55\le\sigma\le2.30,\ 0\le t\le16.1\,T_2\}$. Then $Z_{\mathrm{NaCl}}$ has exactly seven zeros in $\mathcal R$, counted with
 multiplicity. Each lies within $0.1\,T_2$ of $kT_2$ for some
 \[ k\in\{1,4,5,8,10,11,14\},\]
-one zero for each listed~$k$. The complement of the bands $\abs{t-kT_2}\le0.1\,T_2$ in $R$ is zero-free.
+one zero for each listed~$k$. The complement of the bands $\abs{t-kT_2}\le0.1\,T_2$ in $\mathcal R$ is zero-free.
 \end{theorem}
 \noindent\emph{Status.} Computer-assisted: the argument principle on Taylor models in Arb (Section~\ref{sec:method}). The prediction ``every zero in a
 band, every gap empty'' was frozen before each computation, first for $t\le11.1\,T_2$, then out of sample for $11.1\,T_2<t\le16.1\,T_2$. The
 verifier recounted the out-of-sample window with an independent adaptive argument principle at 550 bits. It replayed the in-sample window only on a
-reduced set of pieces.
+reduced set of pieces. The in-sample window used 500 bits and the Mellin integral on $[1,120]$; the out-of-sample window used 1000 bits and $[1,240]$.
 
 \begin{remark}[what Theorem~\ref{thm:alignment} does and does not show]
 The two first shells alone give $-6+12\cdot2^{-s}$, which vanishes exactly at $s=1+ikT_2$, $k\in\Z$: the beat of the shells $n=1$ and
@@ -152,60 +160,70 @@ power. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
 \toprule
 $k$ & $\sigma$ & $t$ & $t/T_2-k$ & $k$ & $\sigma$ & $t$ & $t/T_2-k$\\
 \midrule
-1 & 1.7521 & 9.4165 & $+0.039$ & 11 & 1.6384 & 99.8366 & $+0.014$\\
-4 & 1.6377 & 36.2358 & $-0.003$ & 14 & 1.6498 & 126.8904 & $-0.002$\\
+1 & 1.7521 & 9.4165 & $+0.039$ & 14 & 1.6498 & 126.8904 & $-0.002$\\
+4 & 1.6377 & 36.2358 & $-0.003$ & 16$^\ast$ & 1.5358 & 145.0871 & $+0.006$\\
 5 & 1.7018 & 45.2833 & $-0.004$ & \emph{17} & \emph{1.6474} & \emph{154.1457} & $+0.005$\\
-8 & 1.6311 & 72.0795 & $-0.048$ & \emph{20} & \emph{1.7503} & \emph{181.3263} & $+0.003$\\
+8 & 1.6311 & 72.0795 & $-0.048$ & 19$^\ast$ & 1.5391 & 172.1294 & $-0.011$\\
+9$^\ast$ & 1.5397 & 81.2624 & $-0.035$ & \emph{20} & \emph{1.7503} & \emph{181.3263} & $+0.004$\\
 10 & 1.6539 & 90.6638 & $+0.002$ & \emph{21} & \emph{1.6772} & \emph{190.1613} & $-0.022$\\
+11 & 1.6384 & 99.8366 & $+0.014$ & & & & \\
 \bottomrule
 \end{tabular}
-\caption{Zeros of $Z_{\mathrm{NaCl}}$ with $\sigma>1.52$, $0<t\le200$, located by a floating-point scan with Newton refinement ($\abs Z<10^{-13}$). Theorem~\ref{thm:alignment}
-certifies that $R$ contains exactly one zero in each band $k=1,4,5,8,10,11,14$ and none elsewhere. Only the zero at $k=1$ is certified to $10^{-8}$
-(Theorem~\ref{thm:zeros}). The three rows in italics lie above $R$ and are not certified.}\label{tab:zeros}
+\caption{Zeros of $Z_{\mathrm{NaCl}}$ with $1.52<\sigma\le2.30$, $0<t\le200$, found by floating-point scans (values rounded to four decimals). Rows
+without mark come from a scan of $1.55\le\sigma\le2.30$ in which a truncated Dirichlet sum was minimised and refined by Newton's method; at the rows $k=14$ and $k=20$ the
+referee's independent 165-digit computation with analytic continuation agrees to four decimals. Rows marked $^\ast$ ($\sigma<1.55$, outside $\mathcal R$) come from a second scan
+(\nolinkurl{experiments/F29_harmonic_holdout}); the referee confirmed them by an independent 165-digit computation. Theorem~\ref{thm:alignment}
+certifies that $\mathcal R$ contains exactly one zero in each band $k=1,4,5,8,10,11,14$ and none elsewhere. Only the zero at $k=1$ is certified to
+$10^{-8}$ (Theorem~\ref{thm:zeros}). Rows in italics lie above $\mathcal R$. No row outside $\mathcal R$ is certified.}\label{tab:zeros}
 \end{table}
 
 \begin{figure}[h]\centering
 \begin{tikzpicture}[x=0.62cm,y=3.2cm]
-\foreach \k in {0,...,21} { \fill[blue!8] (\k-0.1,1.55) rectangle (\k+0.1,2.30); }
-\draw[->] (-0.4,1.55) -- (22.2,1.55) node[below left] {$t/T_2$};
-\draw[->] (-0.4,1.55) -- (-0.4,2.35) node[left] {$\sigma$};
-\foreach \x in {0,2,...,20} { \draw (\x,1.55) -- (\x,1.53) node[below] {\scriptsize\x}; }
+\foreach \k in {0,...,21} { \fill[blue!8] (\k-0.1,1.50) rectangle (\k+0.1,2.30); }
+\draw[gray] (0,1.55) rectangle (16.1,2.30);
+\draw[->] (-0.4,1.50) -- (22.2,1.50) node[below left] {$t/T_2$};
+\draw[->] (-0.4,1.50) -- (-0.4,2.35) node[left] {$\sigma$};
+\foreach \x in {0,2,...,20} { \draw (\x,1.50) -- (\x,1.48) node[below] {\scriptsize\x}; }
 \foreach \y in {1.6,1.8,2.0,2.2} { \draw (-0.4,\y) -- (-0.5,\y) node[left] {\scriptsize\y}; }
-\draw[dashed] (16.1,1.55) -- (16.1,2.30); \draw[dashed] (11.1,1.55) -- (11.1,2.30);
+\draw[dashed] (11.1,1.55) -- (11.1,2.30);
 \node[above] at (5.5,2.30) {\scriptsize in sample}; \node[above] at (13.6,2.30) {\scriptsize out of sample};
 \foreach \t/\s in {1.039/1.7521,3.997/1.6377,4.996/1.7018,7.952/1.6311,10.002/1.6539,11.014/1.6384,13.998/1.6498} { \fill (\t,\s) circle (2.2pt); }
-\foreach \t/\s in {17.005/1.6474,20.003/1.7503,20.978/1.6772} { \draw (\t,\s) circle (2.2pt); }
+\foreach \t/\s in {17.005/1.6474,20.004/1.7503,20.978/1.6772} { \draw (\t,\s) circle (2.2pt); }
+\foreach \t/\s in {8.965/1.5397,16.006/1.5358,18.989/1.5391} { \draw (\t-0.12,\s-0.012) rectangle (\t+0.12,\s+0.012); }
 \end{tikzpicture}
-\caption{Zeros of $Z_{\mathrm{NaCl}}$ (Table~\ref{tab:zeros}) against the beat bands $\abs{t-kT_2}\le0.1T_2$ (shaded). Filled: counted by Theorem~\ref{thm:alignment}
-(in-sample $t\le11.1T_2$, out of sample $11.1T_2<t\le16.1T_2$). Open: floating point only.}\label{fig:zeros}
+\caption{Zeros of $Z_{\mathrm{NaCl}}$ (Table~\ref{tab:zeros}) against the beat bands $\abs{t-kT_2}\le0.1T_2$ (shaded). The grey box is $\mathcal R$. Filled:
+counted by Theorem~\ref{thm:alignment} (in sample $t\le11.1T_2$, out of sample $11.1T_2<t\le16.1T_2$). Open circles ($t>16.1T_2$) and squares
+($\sigma<1.55$): floating point only.}\label{fig:zeros}
 \end{figure}
 
 \begin{theorem}[kernel-checked consequences; Lean~4, Mathlib]\label{thm:lean}
-Let $f:\mathbb{N}\to\C$ with $\abs{f(n)}\le r_3(n)$. Suppose $\sum f(n)n^{-z_0}=0$ and $\sum f(n)n^{-w}\ne0$ for some $z_0,w$ with
-$\Re z_0,\Re w>3/2$. Then for every $\varepsilon>0$ with $\Re z_0-\varepsilon>3/2$:
+Let $f:\Z_{\ge0}\to\C$ with $\abs{f(n)}\le r_3(n)$ for all $n$, and let $L_f(s)=\sum_{n\ge1}f(n)n^{-s}$. Suppose $L_f(z_0)=0$ and $L_f(w)\ne0$
+for some $z_0,w$ with $\Re z_0,\Re w>3/2$. Let $\varepsilon>0$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
-\item there are zeros $s$ with $\abs{\Re s-\Re z_0}<\varepsilon$ and $\Im s$ arbitrarily large;
-\item their ordinates are relatively dense: every interval $[T,T+L]$ contains one, for some $L$;
-\item if moreover $f(1)\ne0$, the number $N(T)$ of distinct such zeros with $0\le\Im s\le T$ satisfies $c_1T\le N(T)\le c_2T$ for $T\ge T_0$,
-with constants $0<c_1\le c_2$.
+\item For every $T$ there is a zero $s$ of $L_f$ with $\abs{\Re s-\Re z_0}<\varepsilon$ and $\Im s>T$.
+\item There is $L>0$ such that every interval $[T,T+L]$ contains the ordinate of such a zero.
+\item If moreover $f(1)\ne0$ and $\Re z_0-\varepsilon>3/2$, there are $c_1>0$, $c_2\ge0$ and $T_0\ge1$ such that, for $T\ge T_0$, the zeros $s$ with
+$\abs{\Re s-\Re z_0}<\varepsilon$ and $0\le\Im s\le T$ form a finite set of cardinality $N(T)$ with $c_1T\le N(T)\le c_2T$.
 \end{enumerate}
 \end{theorem}
 \noindent\emph{Status.} The theorem is proved in Lean~4 (Mathlib \texttt{85e3a25e}), with only the standard axioms (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}), in the modules \texttt{Harmonic.R3Summable}, \texttt{InfiniteZeros}, \texttt{RelativeDensity} and \texttt{ZeroCountTwoSided}.
-The verifier recompiled it.
+\texttt{Quot.sound}), in the modules \texttt{Harmonic.R3Summable} (a), \texttt{CrystalDensity} (b) and \texttt{ZeroCountTwoSided} (c), which use \texttt{InfiniteZeros},
+\texttt{RelativeDensity}, \texttt{ZeroCount} and \texttt{ZeroUpperBound}. In Lean, (c) says that some finite set of such zeros has at least $c_1T$
+elements and every finite set of them has at most $c_2T$; the form above follows at once. The verifier recompiled all modules.
 
 How the theorem applies to the three crystals:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-\item The zero $z_0$ is taken from Theorem~\ref{thm:zeros}, and the point $w$ from Theorem~\ref{thm:halfplanes}. These numerical inputs enter as
+\item The zero $z_0$ is the zero inside a disc of Theorem~\ref{thm:zeros}; for $w$ any point beyond dominance will do (Lemma~\ref{lem:dom}), for example $w=3$. These numerical inputs enter as
 \emph{hypotheses}: Lean does not check the ball-arithmetic computations.
 \item Parts (a) and (b) apply to all three crystals.
 \item Part (c) applies to rock salt, since $a(1)=-6\ne0$. It does not apply to CsCl or zinc blende, whose first coefficient is $a(1)=0$.
-\item The constants are not explicit. Parts (a) and (b) follow from Bohr's almost periodicity and are classical in substance; the contribution is the formal proof.
+\item The constants are not explicit. Parts (a) and (b) follow from Bohr's almost periodicity, and (c) from it together with Jensen's formula, as in
+\cite{JT45}. All three are classical in substance; the contribution is the formal proof.
 \end{itemize}
 
 \section{Methods and proofs of the reductions}\label{sec:method}
 Throughout, $Z(s)=\sum_{n\ge1}a(n)n^{-s}$ with integer coefficients, $\abs{a(n)}\le r_3(n)$, $\sigma=\Re s$. Every inequality below is evaluated in ball
-arithmetic (Arb \cite{Arb}, through python-flint) with exact integer coefficients $a(n)$ for $n\le N=20000$. We first bound the tail.
+arithmetic (Arb \cite{Arb}, through python-flint). We first bound the tail.
 
 \begin{lemma}[tail]\label{lem:tail}
 For $\sigma>3/2$, $N\ge1$ and $R=\sqrt N>\sqrt3/2$,
@@ -225,20 +243,23 @@ For $\sigma\ge\sigma_0$,
 \[ \frac{\abs{Z(s)}}{\abs{a(n_1)}n_1^{-\sigma}}\ \ge\ 1-\sum_{n>n_1}\frac{\abs{a(n)}}{\abs{a(n_1)}}\Big(\frac{n_1}{n}\Big)^{\sigma}. \]
 Each ratio $(n_1/n)^\sigma$ decreases in $\sigma$, so the right side is at least its value at $\sigma_0$, which is positive.
 \end{proof}
-\noindent The thresholds $2.29$ (NaCl), $2.363$ (CsCl) and $2.2065$ (ZnS) are the least points of the grid $\frac1{2000}\Z$ where this inequality is certified,
-with exact coefficients for $n\le N$ and Lemma~\ref{lem:tail} beyond.
+\noindent The thresholds $2.29$ (NaCl), $2.363$ (CsCl) and $2.2065$ (ZnS) are the least points of the grid $\frac1{2000}\Z$ where the inequality holds,
+with exact integer coefficients for $n\le N=20000$, exact rational $\sigma$, and Lemma~\ref{lem:tail} beyond $N$. The margins are $4.6\cdot10^{-3}$,
+$7.6\cdot10^{-5}$ and $3.4\cdot10^{-4}$, and they are negative one grid step lower. (The first computation added $10^{-8}$ to every $\abs{a(n)}$, including
+the leading one, and used binary grid points. A recomputation without these shortcuts, \nolinkurl{experiments/F32_dominance/E2_exact}, gives the
+same thresholds; so does the referee's.)
 
 \paragraph{Bohr-torus certificates.} Fix a strip $\sigma\in[\sigma_1,\sigma_2]$ with midpoint $\sigma_m$, a bound $M$, and the set $S$ of $M$-smooth $n\le N$ with
-$a(n)\ne0$. Let $p_1,\dots,p_d$ be the primes $\le M$ (for $M=13$, $d=6$), and write $k(n)\in\mathbb{N}^d$ for the exponent vector of $n\in S$. Put $w_n=a(n)n^{-\sigma_m}$ and
-\[ F(\theta)=\sum_{n\in S}w_n\,e^{-i\langle k(n),\theta\rangle},\qquad \theta\in\T^d=(\R/2\pi\Z)^d. \]
+$a(n)\ne0$. Let $p_1,\dots,p_d$ be the primes $\le M$ (for $M=13$, $d=6$), and write $K_n\in\Z_{\ge0}^d$ for the exponent vector of $n\in S$. Put $w_n=a(n)n^{-\sigma_m}$ and
+\[ F(\theta)=\sum_{n\in S}w_n\,e^{-i\langle K_n,\theta\rangle},\qquad \theta\in\T^d=(\R/2\pi\Z)^d. \]
 
 \begin{lemma}[slack]\label{lem:slack}
-For $\sigma\in[\sigma_1,\sigma_2]$ and $t\in\R$, with $\theta(t)=(t\log p_j)_j$,
+Let $3/2<\sigma_1<\sigma_2$. For $\sigma\in[\sigma_1,\sigma_2]$ and $t\in\R$, with $\theta(t)=(t\log p_j)_j$,
 \begin{gather*} \abs{Z(\sigma+it)}\ \ge\ \abs{F(\theta(t))}-\mathrm{slack},\qquad \mathrm{slack}=\sum_{n\le N,\ n\notin S}\abs{a(n)}n^{-\sigma_1}+\tau(\sigma_1,N)+E,\\
 E=\frac{\sigma_2-\sigma_1}{2}\sum_{n\in S}\abs{a(n)}n^{-\sigma_1}\log n. \end{gather*}
 \end{lemma}
 \begin{proof}
-For $n\in S$, $n^{-it}=e^{-i\langle k(n),\theta(t)\rangle}$. Hence $Z(\sigma+it)-F(\theta(t))$ consists of three parts:
+For $n\in S$, $n^{-it}=e^{-i\langle K_n,\theta(t)\rangle}$. Hence $Z(\sigma+it)-F(\theta(t))$ consists of three parts:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item the terms $n\notin S$, $n\le N$, each bounded by $\abs{a(n)}n^{-\sigma}\le\abs{a(n)}n^{-\sigma_1}$;
 \item the tail $n>N$, bounded by Lemma~\ref{lem:tail} at $\sigma_1$;
@@ -246,8 +267,7 @@ For $n\in S$, $n^{-it}=e^{-i\langle k(n),\theta(t)\rangle}$. Hence $Z(\sigma+it)
 \end{itemize}
 By the mean value theorem, the last ones are bounded by $\abs{a(n)}\abs{\sigma-\sigma_m}(\log n)n^{-\sigma_1}$, and $\abs{\sigma-\sigma_m}\le(\sigma_2-\sigma_1)/2$.
 \end{proof}
-So it suffices to prove $\abs{F}>\mathrm{slack}$ on the whole torus, which contains every $\theta(t)$. Let $B=c+\prod_j[-h_j,h_j]$ be a box. Write
-$K_n=(k_j(n))_j$ and $\langle K_n,h\rangle=\sum_jk_j(n)h_j$.
+So it suffices to prove $\abs{F}>\mathrm{slack}$ on the whole torus, which contains every $\theta(t)$. Let $B=c+\prod_j[-h_j,h_j]$ be a box, with $h_j\ge0$, and write $\langle K_n,h\rangle=\sum_jK_{n,j}h_j$.
 
 \begin{lemma}[box bounds]\label{lem:box}
 For every $\theta\in B$ and every real $\varphi$, $\abs{F(\theta)}\ge\max(B_1,B_2)$, where
@@ -265,54 +285,81 @@ uses a rational $\varphi$ close to $\arg F(c)$. The checker, written in python-f
 \item $\max(B_1,B_2)>\mathrm{slack}$ on every leaf, in ball arithmetic;
 \item a lower bound of the true tail stays below $\tau$.
 \end{itemize}
-Lemmas~\ref{lem:slack} and~\ref{lem:box} then give $Z\ne0$ on the strip.
+Lemmas~\ref{lem:slack} and~\ref{lem:box} then give $Z\ne0$ on the strip. This describes the checker used for CsCl and zinc blende
+($M=13$, $N=20000$). The earlier rock-salt certificates use a simpler variant: $S=\{n\le M=30\}$ (all such $n$, so $d=10$), weights $a(n)n^{-\sigma}$
+enclosed as balls over the whole interval $[\sigma_1,\sigma_2]$ instead of the term $E$, $N=4000$, and $B_1$ only. That checker tests the tree by prefix-freeness and
+a Kraft sum, which does not prove coverage. Coverage of the five rock-salt trees was therefore checked separately by recursive splitting
+(\nolinkurl{repro/torus_partition_check.py}): all are exact partitions.
 \emph{Smoothing.} An earlier round failed because the slack of the non-smooth terms equalled the minimum of $\abs F$. The remedy was to keep only $M$-smooth
 terms, so the torus has dimension $\pi(M)$ instead of $\pi(N)$, and to add the second-order bound $B_2$.
 
-\paragraph{Argument principle with Taylor models.} For rock salt, $Z(s)=\pi^{s}\Gamma(s)^{-1}\Lambda(s)$, where $\Lambda$ is given by the Mellin integral
-of the theta function $\theta_3^3$ (and $\theta_2^3$, $\theta_4^3$). The integral is computed over $[1,240]$, and the remainder is bounded explicitly. Every boundary piece of a rectangle is a segment
-of half-length $\rho\le0.01$ centred at $c$, with $\Re c\ge1.55$.
+\paragraph{Analytic continuation.} Let $\theta_2(\tau)=\sum_{n\in\Z}e^{-\pi(n+\frac12)^2\tau}$ and $\theta_4(\tau)=\sum_{n\in\Z}(-1)^ne^{-\pi n^2\tau}$ for $\tau>0$.
+
+\begin{lemma}[Mellin representation]\label{lem:mellin}
+Let $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Then $\Lambda$ is entire and
+\[ \Lambda(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\theta_4(\tau)^3-1\big)+\tau^{\frac12-s}\theta_2(\tau)^3\Big)\,d\tau. \]
+For $T\ge40$ and $\frac12\le\Re c\le\frac52$, the $j$-th Taylor coefficient at $c$ of the part of the integral over $[T,\infty)$ is at most $32e^{-0.7\pi T}$ in modulus.
+\end{lemma}
+\begin{proof}
+For $\Re s>3/2$, $\Lambda(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$, since $\theta_4(\tau)^3=\sum_xq(x)e^{-\pi\abs x^2\tau}$. On $(0,1)$ substitute
+$\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the result converges for all $s$. For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
+$\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficient of $\tau^{s-1}$ at $c$ is $\tau^{c-1}(\log\tau)^j/j!$, with $(\log\tau)^j/j!\le\tau$.
+So the coefficient is at most $\int_T^\infty(6.01\tau^{5/2}e^{-\pi\tau}+8.05\,\tau e^{-3\pi\tau/4})\,d\tau$, which is below $32e^{-0.7\pi T}$ for $T\ge40$ (the ratio
+is $8\cdot10^{-3}$ at $T=40$ and decreases).
+\end{proof}
+The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
+blende, with their tail bounds, are in \nolinkurl{experiments/F22c_crystals_why}.
+
+\paragraph{Argument principle with Taylor models.} Every boundary piece of a rectangle is a segment $\{c+u\tau:\abs\tau\le\rho\}$ with $\abs u=1$
+(horizontal or vertical), $0<\rho\le0.01$ and $\Re c\ge1.55$; its endpoints are $a=c-u\rho$ and $b=c+u\rho$.
 
 \begin{lemma}[pieces]\label{lem:piece}
-Let $P$ be the Taylor polynomial of degree $J$ of $Z$ at $c$. Let $R_0=0.04$, $q=\rho/R_0$, and let $\mathcal M\ge\sup_{\abs{s-c}\le R_0}\abs{Z(s)}$. Put
+Let $Z$ be analytic on $\abs{s-c}\le R_0=0.04$ and $0<\rho<R_0$. Let $P$ be the Taylor polynomial of degree $J$ of $Z$ at $c$, $q=\rho/R_0$, and let $\mathcal M\ge\sup_{\abs{s-c}\le R_0}\abs{Z(s)}$. Put
 $\varepsilon=\mathcal Mq^{J+1}/(1-q)$. Let $D$ be a disc that contains $P(c+u\tau)$ for all $\abs\tau\le\rho$, with centre $m$ and radius $r<\abs m/2$, and suppose that
-$L=\abs m-r>4\varepsilon$. Then $Z$ has no zero on the segment, and its change of argument along it is $\arg\big(P(b)/P(a)\big)$ up to $4\varepsilon/L$, where $a,b$ are the
-endpoints.
+$L=\abs m-r>4\varepsilon$. Then $Z$ has no zero on the segment, and its continuous change of argument from $a$ to $b$ is $\mathrm{Arg}\big(P(b)/P(a)\big)$ up to $4\varepsilon/L$, where $\mathrm{Arg}$ is the principal value.
 \end{lemma}
 \begin{proof}
 \emph{Cauchy's estimates} give $\abs{Z-P}\le\varepsilon$ on the segment.
 \emph{Sector.} Since $r<\abs m/2$, the values of $P$ lie in a sector of half-angle $\arcsin(r/\abs m)<\pi/6$ about $m$, so the continuous change of argument of
 $P$ along the segment is the principal value $\arg(P(b)/P(a))$.
-\emph{Comparison.} $\abs{Z/P-1}\le\varepsilon/L<1/4$, so $\abs{\arg(Z/P)}\le\arcsin(\varepsilon/L)\le2\varepsilon/L$ at each endpoint, and $Z$ does not vanish.
+\emph{Comparison.} $\abs P\ge L$ on the segment, so $\abs{Z/P-1}\le\varepsilon/L<1/4$. Hence $Z$ does not vanish, $\arg(Z/P)$ has a continuous branch with values in
+$\abs{\arg}\le\arcsin(\varepsilon/L)\le2\varepsilon/L$, and the changes of argument of $Z$ and $P$ differ by at most twice this.
 \end{proof}
-We take $J=16$ and work at 1000 bits. For $\mathcal M$ we use $\zeta_{\Z^3}(1.51)$, the value of $\sum r_3(n)n^{-\sigma}$ at $\sigma=1.51$, which bounds $\abs Z$ for $\sigma\ge1.51$.
+We take $J=16$; the working precision is 500 bits with the integral on $[1,120]$ for $t\le11.1\,T_2$, and 1000 bits with $[1,240]$ above. For $\mathcal M$ we use $\zeta_{\Z^3}(1.51)=632.14\ldots$,
+which bounds $\abs Z$ for $\sigma\ge1.51$, hence on every disc $\abs{s-c}\le R_0$.
 A segment that fails the test is halved, up to depth~14. The winding number of a rectangle is the sum over its pieces divided by $2\pi$. It is accepted
-only if it lies within $0.1$ of an integer. The rectangles are the bands $\abs{t-kT_2}\le0.1T_2$ and the gaps between them.
+only if it lies within $0.1$ of an integer. The rectangles are the bands $\abs{t-kT_2}\le0.1T_2$ and the gaps between them, with the rational $T_2$ of
+Theorem~\ref{thm:alignment}. (With $2\pi/\log2$ instead, the band edges move by less than $10^{-9}$; the referee checked that $\abs{Z}>2$ on the top edge of
+$\mathcal R$, far above the possible change, but the theorem is stated with the rational value actually used.)
 
 \paragraph{Zeros by Rouch\'e.} For Theorem~\ref{thm:zeros}, $Z$ is evaluated through Jacobi theta constants and a rigorous integral, a route that
 shares no code with the shell enumeration.
 \begin{lemma}[one zero]\label{lem:rouche}
-Let $R=0.2$, $r=10^{-8}$, $e=10^{-10}$. Let $\mathcal M\ge\abs Z$ on $\abs{s-c}\le R$, for instance $\mathcal M=\zeta_{\Z^3}(\Re c-R)$ when $\Re c-R>3/2$. Put
-$D=(Z(c+e)-Z(c-e))/(2e)$ and $\delta=e^2\mathcal M/(R-e)^3$. If
-\[ \abs{Z(c)}+\frac{\mathcal Mr^2}{R(R-r)}+r\delta\ <\ (\abs D-\delta)\,r, \]
+Let $R_1=0.2$, $r=10^{-8}$, $e=10^{-10}$. Let $\mathcal M\ge\abs Z$ on $\abs{s-c}\le R_1$, for instance $\mathcal M=\zeta_{\Z^3}(\Re c-R_1)$ when $\Re c-R_1>3/2$. Put
+$\Delta=(Z(c+e)-Z(c-e))/(2e)$ and $\delta=e^2\mathcal M/(R_1-e)^3$. If
+\[ \abs{Z(c)}+\frac{\mathcal Mr^2}{R_1(R_1-r)}+r\delta\ <\ (\abs\Delta-\delta)\,r, \]
 then $Z$ has exactly one zero in $\abs{s-c}<r$.
 \end{lemma}
 \begin{proof}
-By Cauchy's estimates, $\abs{Z'(c)-D}\le\delta$, and on $\abs{s-c}=r$ the linearisation satisfies
-\[ \abs{Z(s)-Z(c)-Z'(c)(s-c)}\le\frac{\mathcal Mr^2}{R(R-r)}. \]
+By Cauchy's estimates, $\abs{Z'(c)-\Delta}\le\delta$, and on $\abs{s-c}=r$ the linearisation satisfies
+\[ \abs{Z(s)-Z(c)-Z'(c)(s-c)}\le\frac{\mathcal Mr^2}{R_1(R_1-r)}. \]
 The hypothesis therefore gives $\abs{Z(s)-Z'(c)(s-c)}<\abs{Z'(c)(s-c)}$ on that circle. By Rouch\'e's theorem, $Z$ has as many zeros in the disc as the linear
 function $Z'(c)(s-c)$, which has exactly one.
 \end{proof}
-\noindent For rock salt the certified inequality reads $3.4\cdot10^{-13}<6.6\cdot10^{-8}$. The two other zeros have margins of the same order. A negative control at a
+\noindent The certified inequalities read $3.4\cdot10^{-13}<6.6\cdot10^{-8}$ (rock salt), $2.6\cdot10^{-13}<7.8\cdot10^{-9}$ (zinc blende) and
+$2.0\cdot10^{-13}<1.0\cdot10^{-8}$ (CsCl). For zinc blende and CsCl the centre $c$ is a 300-bit Newton iterate, within $4\cdot10^{-14}$ of the printed
+point; the referee also checked the inequality at the printed points. A negative control at a
 point that is not a zero (for example $1.9+9.4i$ for rock salt) must fail the test, and does.
 
 \paragraph{Protocol.} Each round was preregistered before any computation of the claimed region. The preregistration fixes the
-prediction, the parameters and the success rule, and gives each a git tag. Each round has positive and negative controls:
+prediction, the parameters and the success rule, and gives each a git tag. The rounds carry the following controls:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-\item a planted zero that must be detected;
-\item a deleted leaf that must be rejected;
-\item a gate of deliberately unsound mutants of each checker, all of which must be caught.
+\item argument-principle rounds: a planted zero whose count must be found, and the known zero at $k=1$;
+\item Rouch\'e: a negative control at a point that is not a zero;
+\item torus rounds: a deleted leaf that must be rejected; in the first, a series with $a(1)$ set to $0$ that must not certify; in the smooth-torus
+round, a gate of nine deliberately unsound mutants of the checker, all caught before any strip was run.
 \end{itemize}
+The first dominance computation had no such control; it is superseded by the exact recomputation above.
 Changes after a failure were made only by dated addenda frozen before the rerun.
 
 One planted control failed, for a reason worth reporting. The witness $Z+\varepsilon\cdot1.3^{-s}$ vanished at the planted point, but it also had a
@@ -334,39 +381,47 @@ Result & What was replayed & Verdict \\
 Thm~\ref{thm:halfplanes}, CsCl, ZnS & 19/19 strips (11 certified CsCl, 2 certified ZnS, 6 ZnS failures reproduced), independent Arb/Acb checker, 9/9 mutants & confirmed\\
 Thm~\ref{thm:halfplanes}, NaCl & checker and certificates of the strips $[2.24,2.29]$ & confirmed\\
 dominance bounds & all thresholds recomputed in pure Arb on the exact grid & confirmed (one margin sign noted)\\
-Thm~\ref{thm:zeros} & ZnS, CsCl: Arb at 300 bits and mpmath; NaCl: earlier round & confirmed\\
+Thm~\ref{thm:zeros}, ZnS, CsCl & Arb at 300 bits and mpmath & confirmed\\
+Thm~\ref{thm:zeros}, NaCl & not replayed by the other family (earlier same-family check only) & ---\\
 Thm~\ref{thm:alignment}, $t>11.1T_2$ & independent adaptive argument principle (550 bits), planted control & confirmed\\
 Thm~\ref{thm:alignment}, $t\le11.1T_2$ & reduced set of pieces & partially confirmed\\
 Thm~\ref{thm:lean} & recompilation, axiom audit of every constant & confirmed\\
 \bottomrule
 \end{tabularx}
-\caption{Cross-family verification (reports \texttt{v2\_gemini\_2026-12-20/} and \texttt{v2\_gemini\_2026-12-21/}).}\label{tab:status}
+\caption{Cross-family verification (reports \texttt{v2\_gemini\_2026-12-20/} and \texttt{v2\_gemini\_2026-12-21/}). A third report by the same
+family, a referee report on a draft of this article (\texttt{v2\_gemini\_2026-12-21/article\_review/}), recomputed the dominance thresholds, the three
+Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independent mpmath code; its corrections are included here.}\label{tab:status}
 \end{table}
 
 \section{Related work}\label{sec:lit}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{Lattice sums.} Epstein introduced zeta functions of quadratic forms \cite{Epstein03}. Charged lattice sums and Madelung constants are surveyed
-in \cite{BGMWZ13}.
+in \cite{BGMWZ13}. Zeros of certain Epstein zeta functions are studied in \cite{BM08}, and infinite series of off-critical zeros of
+one-dimensional lattice energies near the Riemann zeta function in \cite{BST23}.
 \item \emph{Zeros beyond absolute convergence.} The prototype is Davenport--Heilbronn \cite{DH36}. Saias and Weingartner \cite{SW09} treat periodic
 coefficients; Bombieri and Ghosh survey the Davenport--Heilbronn function \cite{BG11}.
 \item \emph{Almost periodicity and density.} Bohr--Jessen \cite{BJ30} give the value distribution. Jessen--Tornehave \cite{JT45} relate the density of
 zeros in a strip to the Jessen function. A Monte Carlo estimate of this density for rock salt predicted $2.33$ zeros in the out-of-sample window of
 Theorem~\ref{thm:alignment}, against $1$ observed; that agreement is weak and is not used here.
-\item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS13}.
+\item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS18}.
 \item \emph{What we did not find.} We found neither a zero-free region beyond dominance for these charged sums nor a test of beat alignment. Our
 search is recorded in the repository and is not systematic.
 \end{itemize}
 
 \section{Limits and open problems}\label{sec:limits}
 \begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
-\item \emph{Human review.} Every check so far was made by AI models. The proofs need a mathematician's reading before any tier is set.
+\item \emph{Human review.} Every check so far was made by AI models. The proofs need a mathematician's reading before any tier is set, and the references
+marked $\dagger$ must be read before submission.
 \item \emph{Zinc blende down to $2.17$.} The failed strips had f64 margins of order $10^{-4}$. The search underestimated the checker's slack ($0.0878$ against
-$0.0882$), and the true margins were $-2\cdot10^{-5}$ to $-10^{-4}$. A search that computes exactly the checker's slack, and keeps a margin above the measured
+$0.0882$), and the checker found leaves with margins $-2\cdot10^{-5}$ to $-10^{-4}$ (it stops at the first failing leaf). A search that computes exactly the checker's slack, and keeps a margin above the measured
 f64/Arb gap, is the next step.
 \item \emph{Power of the alignment test.} The out-of-sample window holds a single zero. Higher windows ($t\le300$), a negative witness and a statistic
 over many bands are needed before the alignment can be called a law.
-\item \emph{Lean coverage.} The certified half-planes and zeros enter Theorem~\ref{thm:lean} as hypotheses. A kernel check of the certificates
-themselves is open. Part (c) needs $f(1)\ne0$, so it excludes CsCl and zinc blende.
+\item \emph{Lean coverage.} The certified zeros enter Theorem~\ref{thm:lean} as hypotheses. A kernel check of the certificates
+themselves is open. Part (c) needs $f(1)\ne0$, so it excludes CsCl and zinc blende; replacing $f(1)$ by the first nonzero coefficient should remove this
+restriction.
+\item \emph{Below $\sigma=1.55$.} Table~\ref{tab:zeros} shows three zeros with $1.52<\sigma<1.55$, also near multiples of $T_2$. The alignment statement
+says nothing about them; extending $\mathcal R$ to the left is open.
 \item \emph{Why these zeros, why there.} No theory we know predicts the supremum $\sigma_X$ of the real parts of the zeros. Floating-point scans find zeros up to $\Re s\approx2.01$ (CsCl), against the certified $2.310$; the gap between the largest zero found and the certified half-plane is open for all three crystals.
 \end{enumerate}
 
@@ -385,13 +440,16 @@ family (Gemini, Google), under the author's direction. The author is responsible
 
 \begin{thebibliography}{99}\small
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
-\bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math.\ Surveys 66 (2011) 221--270.
+\bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math.\ Surveys 66 (2011) 221--270.$^\dagger$
 \bibitem{BGMWZ13} J.~M.~Borwein, M.~L.~Glasser, R.~C.~McPhedran, J.~G.~Wan, I.~J.~Zucker, \emph{Lattice Sums Then and Now}, Cambridge Univ.\ Press, 2013.$^\dagger$
+\bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
+\bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
+preprint, arXiv:2307.06002 (2023) (abstract read).
 \bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
-\bibitem{SS13} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ (2018), doi:10.1007/s00208-017-1589-0; arXiv:1305.1333 (abstract read).
+\bibitem{SS18} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227, doi:10.1007/s00208-017-1589-0; arXiv:1305.1333 (abstract read).
 \bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
 \end{thebibliography}
 \noindent\footnotesize $^\dagger$ Cited from bibliographic data; to be re-read before submission.

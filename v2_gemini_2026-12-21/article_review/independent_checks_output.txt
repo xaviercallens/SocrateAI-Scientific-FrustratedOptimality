@@ -1,0 +1,71 @@
+=== 1. TWO-SHELL TOY, T2 VS T2_CODE, AND TABLE 2 / FIGURE 1 OFFSETS ===
+T2 = 2*pi/log(2) = 9.06472028365438761925536589143
+T2_code (f37c/f40)= 9.0647202836
+T2 - T2_code      = 5.43876192554e-11
+16.1*(T2-T2_code) = 8.75640670011e-10
+  toy k=-1: s = 1 + -1*i*T2 -> |-6 + 12*2^(-s)| = 6.53303e-61
+  toy k= 0: s = 1 + 0*i*T2 -> |-6 + 12*2^(-s)| = 0.0
+  toy k= 1: s = 1 + 1*i*T2 -> |-6 + 12*2^(-s)| = 6.53303e-61
+  toy k= 5: s = 1 + 5*i*T2 -> |-6 + 12*2^(-s)| = 3.27016e-60
+  toy k=14: s = 1 + 14*i*T2 -> |-6 + 12*2^(-s)| = 9.16812e-60
+
+Table 2 & Figure 1 offset audit:
+  k= 1: exact t/T2-k = 0.03880283397 -> +0.039 (paper +0.039), fig 1.039 (paper 1.039)
+  k= 4: exact t/T2-k = -0.002549518815 -> -0.003 (paper -0.003), fig 3.997 (paper 3.997)
+  k= 5: exact t/T2-k = -0.004450876939 -> -0.004 (paper -0.004), fig 4.996 (paper 4.996)
+  k= 8: exact t/T2-k = -0.04834400483 -> -0.048 (paper -0.048), fig 7.952 (paper 7.952)
+  k=10: exact t/T2-k = 0.001828328656 -> +0.002 (paper +0.002), fig 10.002 (paper 10.002)
+  k=11: exact t/T2-k =  0.0137548832 -> +0.014 (paper +0.014), fig 11.014 (paper 11.014)
+  k=14: exact t/T2-k = -0.001725394196 -> -0.002 (paper -0.002), fig 13.998 (paper 13.998)
+  k=17: exact t/T2-k = 0.005016392713 -> +0.005 (paper +0.005), fig 17.005 (paper 17.005)
+  k=20: exact t/T2-k = 0.003516215792 -> +0.004 (paper +0.003), fig 20.004 (paper 20.003) <-- MISMATCH!
+  k=21: exact t/T2-k = -0.02182889137 -> -0.022 (paper -0.022), fig 20.978 (paper 20.978)
+
+=== 2. SHELL COEFFICIENTS AND DOMINANCE THRESHOLDS (N = 20000, 50 dps) ===
+  nacl: a(1)=-6, first nonzero shells (n<20)=[(1, -6), (2, 12), (3, -8), (4, 6), (5, -24)], max(|a(n)|-r3(n))=0
+  cscl: a(1)=0, first nonzero shells (n<20)=[(3, -8), (4, 6), (8, 12), (11, -24), (12, 8)], max(|a(n)|-r3(n))=0
+  zns: a(1)=0, first nonzero shells (n<20)=[(3, -4), (8, 12), (11, -12), (16, 6), (19, -12)], max(|a(n)|-r3(n))=0
+  NaCl normalized tilde_a(2)*tilde_a(3) = -2.6666666666666666666666666666666666666666666666667 vs tilde_a(6) = -4.0 (non-multiplicative)
+  nacl:
+    at (k-1)/2000 = 2.2895: exact margin = -0.0002872676647
+    at     k/2000 = 2.2900: exact margin = 0.004623145946 (with +1e-8 inflation: 0.004623151733)
+  cscl:
+    at (k-1)/2000 = 2.3625: exact margin = -0.0003192376678
+    at     k/2000 = 2.3630: exact margin = 7.553963596e-5 (with +1e-8 inflation: 7.553980098e-5)
+  zns:
+    at (k-1)/2000 = 2.2060: exact margin = -4.651826605e-5
+    at     k/2000 = 2.2065: exact margin = 0.0003394572694 (with +1e-8 inflation: 0.0003394579156)
+
+=== 3. MELLIN-THETA VS EWALD CROSS-CHECK, MADELUNG, THEOREM 2 ROUCHE ===
+  cross-check nacl at 1.8+3.5i: |Ewald - MellinQuad| = 1.011e-27
+  cross-check cscl at 1.8+3.5i: |Ewald - MellinQuad| = 9.3427e-28
+  cross-check zns  at 1.8+3.5i: |Ewald - MellinQuad| = 4.6121e-28
+  cross-check z3   at 1.8+3.5i: |Ewald - MellinQuad| = 3.4335e-28
+  Z_NaCl(1/2) = -1.747564594633182190636  (-Z = 1.747564594633182190636)
+  Z_CsCl(1/2) = -1.017680754726297659069  (-sqrt(3)*Z = 1.762674773070988397936)
+  Z_ZnS(1/2)  = -0.9457315260214443771934  (-sqrt(3)*Z = 1.63805505338878942375)
+
+Rouche Lemma 11 evaluated directly at the EXACT 15-digit decimal centres printed in Theorem 2:
+  nacl at 1.75209738616538 + 9.41645709877172i:
+    |Z(c_printed)| = 3.1068659e-14, |root - c_printed| = 4.68551e-15, |D| = 6.63079544, M = 124.44253
+    Lemma 11 at c_printed: lhs = 3.42175e-13 < rhs = 6.6307954e-8 -> True
+  zns  at 1.76173161316177 + 12.3044394673752i:
+    |Z(c_printed)| = 5.1817224e-15, |root - c_printed| = 6.64311e-15, |D| = 0.7800141428, M = 105.62314
+    Lemma 11 at c_printed: lhs = 2.6923957e-13 < rhs = 7.8001414e-9 -> True
+  cscl at 1.85488414074901 + 45.3097119638443i:
+    |Z(c_printed)| = 3.8699493e-14, |root - c_printed| = 3.75937e-14, |D| = 1.029414474, M = 44.435714
+    Lemma 11 at c_printed: lhs = 1.4978878e-13 < rhs = 1.0294145e-8 -> True
+
+=== 4. TABLE 2 UNCERTIFIED ZEROS AND OMITTED ZEROS IN 1.52 < sigma < 1.55 (165 dps) ===
+  k=14 (in R, out-of-sample): |Z(scan_pt)| = 1.54047e-6; true root = 1.64984126850362464 + 126.890443495542925i, t/T2-k = -0.0017254229, |Z|=1.633e-56
+  k=20 (above R, uncertified): |Z(scan_pt)| = 4.37756e-7; true root = 1.75026530019379609 + 181.326279181151003i, t/T2-k = 0.0035162153, |Z|=4.705e-47
+
+Genuine zeros of Z_NaCl with 1.52 < sigma < 1.55 and 0 < t <= 200 omitted from Table 2:
+  k= 9: TRUE ZERO at sigma = 1.539746170800285, t = 81.26235817742105, t/T2-9 = -0.0353154, |Z| = 3.343e-53
+  k=16: TRUE ZERO at sigma = 1.535784947955386, t = 145.0871431796926, t/T2-16 = 0.00569445, |Z| = 2.604e-52
+  k=19: TRUE ZERO at sigma = 1.539113964453353, t = 172.1293819506953, t/T2-19 = -0.0110653, |Z| = 8.742e-52
+
+=== 5. TOP EDGE COLLAR CHECK AT t = 16.1 * T2_code (sigma in [1.55, 2.30]) ===
+  min |Z_NaCl(sigma + i*16.1*T2_code)| on 0.05 grid = 2.1455261 vs Cauchy drift bound <= 1.3838e-05
+
+Elapsed: 818.76 s
