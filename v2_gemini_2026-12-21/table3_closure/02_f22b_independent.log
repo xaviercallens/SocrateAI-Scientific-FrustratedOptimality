@@ -1,0 +1,16 @@
+UTC_START=2026-12-21T20:49:42Z
+=== Independent V2 F22b Certification (Arb 500-bit, T=100, exact F'(c) + 24-arc winding) ===
+C1 Madelung -Z_NaCl(1/2) = [1.74756459463318219063621203554 +/- 4.40e-30]
+C2 Z_NaCl(4): direct(|x|^2<=1600)=[-5.34556577326462 +/- 3.95e-15]  Mellin=[-5.34556577330410 +/- 3.06e-15]  diff=[3.9487e-11 +/- 1.80e-18]
+ZERO nacl (1.75209738616538 + 9.41645709877172i):
+  r=1e-8 : rouche=True  lhs=[3.421751e-13 +/- 4.65e-20] < rhs=[6.630795e-8 +/- 4.41e-15]  winding=[1.00000000000 +/- 3e-17]
+  r=1e-11: rouche=True  lhs=[3.106897e-14 +/- 3.38e-23] < rhs=[6.630795e-11 +/- 4.41e-18]  winding=[1.00000000000 +/- 3e-17]
+ZERO diam (1.73678582972512 + 16.3484202187122i):
+  r=1e-8 : rouche=True  lhs=[6.570942e-13 +/- 4.50e-20] < rhs=[9.006296e-8 +/- 3.94e-15]  winding=[1.00000000000 +/- 3e-17]
+  r=1e-11: rouche=True  lhs=[2.180068e-13 +/- 4.43e-20] < rhs=[9.006296e-11 +/- 3.94e-18]  winding=[1.00000000000 +/- 3e-17]
+ZERO diam (1.77530332831049 + 22.2175771310805i):
+  r=1e-8 : rouche=True  lhs=[3.089063e-13 +/- 1.53e-20] < rhs=[9.358865e-8 +/- 4.76e-15]  winding=[1.00000000000 +/- 3e-17]
+  r=1e-11: rouche=True  lhs=[8.808457e-14 +/- 3.02e-21] < rhs=[9.358865e-11 +/- 4.76e-18]  winding=[1.00000000000 +/- 3e-17]
+C3 NEGATIVE (1.9 + 9.4i): rouche=False  winding=[+/- 1.33e-60]
+ALL F22b INDEPENDENT CHECKS PASS in 18.34s
+UTC_END=2026-12-21T20:50:00Z

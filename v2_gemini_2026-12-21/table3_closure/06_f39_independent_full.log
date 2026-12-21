@@ -1,0 +1,56 @@
+=== Independent V2 Rigorous Ball-Arithmetic Certification: F39 pent2 FULL 7/7 + G1 Planted Control ===
+UTC_START=2026-12-21T20:56:36Z | workers=4 | prec=240b | T_cut=180 | Cheb-Lobatto D=8
+
+--- [1] Precomputed Rigorous Upper Bounds M(sigma_lo) = zeta_{Z^3}(sigma_lo) ---
+  sigma_lo=1.51: M <= [632.1435436 +/- 4.88e-8]
+  sigma_lo=1.55: M <= [129.5009790 +/- 2.30e-8]
+  sigma_lo=1.65: M <= [45.75517132 +/- 6.31e-10]
+  sigma_lo=1.80: M <= [24.85461642 +/- 2.76e-9]
+  sigma_lo=2.00: M <= [16.53231596 +/- 2.39e-10]
+  sigma_lo=2.30: M <= [11.89837864 +/- 4.00e-9]
+
+--- [2] Evaluator Cross-Check: 240-bit Arb (modular_theta, T=180) vs pure 80-dps mpmath ---
+  s=2.3609096841+3.8895047199i: Arb=(-0.000000000006+0.000000000012i, rad=1.41e-47) | |Arb-mpmath|=6.99e-17
+  s=1.9+14.0i: Arb=(-0.234237898572-0.069590897189i, rad=1.29e-49) | |Arb-mpmath|=3.10e-17
+  s=1.55+29.9i: Arb=(-0.095242760674+0.791625767780i, rad=9.73e-39) | |Arb-mpmath|=1.44e-15
+
+--- [3] Planted Control Geometry on G1 = [1.55, 2.92] x [6.3453, 11.7841] ---
+  s0 = 2.0 + 9.0i (strictly inside G1) | s1 = 4.5 + 9.0i (strictly outside G1)
+
+--- [4] Running Parallel 4-Core Rigorous Certification (46 edge tasks) ---
+  done V0_R  : pieces=   9 evals=   73 max_d=0 min|f|=0.3544 sec=5.0
+  done V1_R  : pieces=   9 evals=   73 max_d=0 min|f|=0.1555 sec=5.4
+  done V2_R  : pieces=  13 evals=  105 max_d=0 min|f|=0.3414 sec=8.1
+  done V0_L  : pieces= 135 evals= 1081 max_d=0 min|f|=0.8537 sec=71.2
+  done V1_L  : pieces= 135 evals= 1081 max_d=0 min|f|=0.2128 sec=74.1
+  done V3_R  : pieces=   9 evals=   73 max_d=0 min|f|=0.2143 sec=5.8
+  done V4_R  : pieces=  13 evals=  105 max_d=0 min|f|=0.2982 sec=8.4
+  done V3_L  : pieces= 135 evals= 1081 max_d=0 min|f|=0.1648 sec=86.9
+  done V5_R  : pieces=   9 evals=   73 max_d=0 min|f|=0.2195 sec=6.0
+  done V2_L  : pieces= 202 evals= 1617 max_d=0 min|f|=0.0854 sec=129.6
+  done V6_R  : pieces=  13 evals=  105 max_d=0 min|f|=0.3042 sec=9.7
+  done P_R   : pieces=  16 evals=  129 max_d=0 min|f|=0.3105 sec=9.7
+  done V5_L  : pieces= 135 evals= 1081 max_d=0 min|f|=0.2855 sec=95.8
+  done V4_L  : pieces= 202 evals= 1617 max_d=0 min|f|=0.4608 sec=135.9
+  done V6_L  : pieces= 202 evals= 1617 max_d=0 min|f|=0.0619 sec=129.2
+  done P_L   : pieces= 202 evals= 1617 max_d=0 min|f|=0.0536 sec=102.2
+
+Sweep complete in 283.9s | total pieces=1549 | total Z evals=12438 | max_depth=0 | min|Z/g|=0.053554
+
+--- [5] Rigorous Arb Winding Numbers for ALL 7/7 Rectangles (F39 pent2: G0..G3) ---
+  G0    t in [ -0.9065,   2.7194] : N = 0  (Arb = [+/- 1.32e-45])
+  B0    t in [  2.7194,   6.3453] : N = 1  (Arb = [1.00000000000000000 +/- 3e-23])
+  G1    t in [  6.3453,  11.7841] : N = 0  (Arb = [+/- 2.37e-41])
+  B1    t in [ 11.7841,  15.4100] : N = 2  (Arb = [2.00000000000000000 +/- 3e-22])
+  G2    t in [ 15.4100,  20.8489] : N = 0  (Arb = [+/- 3.40e-42])
+  B2    t in [ 20.8489,  24.4747] : N = 2  (Arb = [2.00000000000000000 +/- 3e-22])
+  G3    t in [ 24.4747,  29.9136] : N = 0  (Arb = [+/- 3.19e-37])
+  TOTAL (7/7 rectangles): sum_int = 5 | sum_Arb = [5.00000000000000000 +/- 3e-22] | big_rect_Arb = [5.00000000000000000 +/- 3e-22]
+
+--- [6] Planted Zero Control on G1 (s0=2+9i, s1=4.5+9i) ---
+  winding(Z, G1) = [+/- 2.37e-41]
+  winding(g, G1) = [1.00000000000000000 +/- 3e-23]
+  diff (g - Z)   = [1.00000000000000000 +/- 3e-23]  (CERTIFIED +1!)
+
+ALL F39 FULL 7/7 INDEPENDENT CERTIFICATIONS PASS in 320.0s -> /home/antigravity/wt_table3_closure/v2_gemini_2026-12-21/table3_closure/v2_independent_f39_full_results.json
+UTC_END=2026-12-21T21:01:56Z

@@ -1,0 +1,9 @@
+UTC_START=2026-12-21T20:50:18Z
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = [632.14354 +/- 3.65e-6]
+taylor centre t=99.8 sec 1.06 Z(c) [-0.67196377 +/- 3.18e-9] + [-0.020426587 +/- 3.91e-10]j
+control C0_taylor_coefficient0_matches_point_eval_t99.8: pass [4.1196e-47 +/- 3.38e-52]
+short segment arg change [0.036787658 +/- 2.04e-10] pieces 1 sec 2.2
+OK test sec 2
+f37c_test_rc=0
+UTC_END=2026-12-21T20:50:21Z
