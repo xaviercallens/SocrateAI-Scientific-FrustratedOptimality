@@ -154,6 +154,10 @@ fn main() {
     match mode {
         "coef" => { for i in 0..s.coef.len().min(8) { println!("n={:.0} a={}", s.logn[i].exp(), s.coef[i]); } }
         "eval" => { let z = eval(&s, a[4].parse().unwrap(), a[5].parse().unwrap()); println!("{:.12} {:+.12}i  |Z|={:.3e}", z.re, z.im, z.abs()); }
+        "evalmany" => { // F44: points "sigma t" on stdin, one |Z| per line (series built once)
+            use std::io::BufRead;
+            for l in std::io::stdin().lock().lines() { let l = l.unwrap(); let v: Vec<f64> = l.split_whitespace().map(|x| x.parse().unwrap()).collect();
+                if v.len() == 2 { println!("{:.3e}", eval(&s, v[0], v[1]).abs()); } } }
         "newton" => { let (z, v) = newton(&s, C { re: a[4].parse().unwrap(), im: a[5].parse().unwrap() }); println!("zero {:.12} {:.12} |Z|={:.2e}", z.re, z.im, v); }
         "scan" => {
             // scan smin smax ds tmax dt

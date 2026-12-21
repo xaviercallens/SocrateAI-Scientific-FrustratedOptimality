@@ -1,0 +1,5 @@
+opposite signs (seeds [2, 4, 5]) kept         n=19  |off|<=0.1: 17   |off|>=0.4 (near (k+1/2)T2):  0
+opposite signs (seeds [2, 4, 5]) kept+dropped n=35  |off|<=0.1: 30   |off|>=0.4 (near (k+1/2)T2):  0
+equal    signs (seeds [1, 3]) kept         n=10  |off|<=0.1:  0   |off|>=0.4 (near (k+1/2)T2): 10
+equal    signs (seeds [1, 3]) kept+dropped n=22  |off|<=0.1:  0   |off|>=0.4 (near (k+1/2)T2): 21
+pooled kept n=29 in band 17 ; pooled kept+dropped n=57 in band 30
