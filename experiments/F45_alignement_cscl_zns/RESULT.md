@@ -26,3 +26,12 @@ CsCl offsets: +0.027, +0.164, +0.079, −0.047, +0.006, −0.128, +0.084, +0.117
 Not done. Cost probe `B/probe_cost.py` (dry run): the Mellin–theta evaluator reproduces Z_CsCl(2) and |Z| at t ≈ 45, but returns
 absurd magnitudes at t = 200 and 500 (|Z| ≈ 10⁷⁶, 10²⁸⁰): truncation/cancellation not handled. The evaluator has to be fixed
 before any cost estimate; the verdicts above stay X, provisional.
+
+## Addendum (21 Dec 2026, later) — stage-B evaluator fixed, cost gate
+Cause of the absurd values: integrals cut at τ = 40 with no tail, while Λ(s) ~ e^{−πt/2}; cutting at t/2 + 30 fixes it
+(`B/probe_cost.py`). Check against zetascan (N = 4·10⁵): |Z_CsCl(1.8 + 200i)| = 1.2013 (Arb) vs 1.201; at t = 500: 0.34351 vs 0.3435;
+at t = 45.31: 0.062340 vs 0.06234. Rigorous tail balls are still to be added. Cost: 0.6 s per value at t = 200 (600 bits), 4.4 s at
+t = 500 (1300 bits). Rough projection with F40-type Taylor pieces (17 coefficients per piece, piece count scaled from F40's 802 for a
+height of 46): about 5000 pieces for CsCl and 2800 for ZnS, i.e. of the order of 10⁵ s per crystal (≈ 100 h in total).
+**This exceeds the preregistered 72 h gate: stage B is deferred, the verdicts stay "X, provisional".** Cheaper options to decide
+(Xav): certify ZnS only (≈ 1/3 of the cost), or the zeros' neighbourhoods by Rouché plus the empty bands only.

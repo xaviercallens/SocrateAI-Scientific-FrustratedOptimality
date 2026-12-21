@@ -4,7 +4,7 @@ import sys, time
 from flint import acb, arb, ctx
 def th(k, a):      # theta_k(nome exp(-pi a)) as acb, a real positive acb
     q = acb(0).modular_theta(acb(0, 1) * a); return q[{1: 0, 2: 1, 3: 2, 4: 3}[k] if False else {2: 1, 3: 2, 4: 3}[k]]
-def Z(s, prec, Tc):
+def Z(s, prec, Tc):   # Tc >= t/2 + 30 so the dropped tails (~e^{-pi Tc}) are far below e^{-pi t/2}; rigorous tail balls still to add
     ctx.prec = prec; s = acb(s)
     f1 = lambda v, an: (acb(0.5) - s).__rpow__(v) if False else (v ** (acb(0.5) - s)) * (th(3, v) ** 3 - th(4, v) ** 3)
     f2 = lambda t, an: (t ** (s - 1)) * (th(3, 4 * t) ** 3 - th(2, 4 * t) ** 3 - 1)
@@ -14,4 +14,4 @@ def Z(s, prec, Tc):
 t0 = time.time(); ctx.prec = 100
 v = Z(acb(2), 100, 40); print("Z_CsCl(2) =", v, " (EpsteinLib -0.44887402100684759)", "%.1fs" % (time.time() - t0), flush=True)
 for t, prec in ((45.3097, 250), (200, 600), (500, 1300)):
-    t0 = time.time(); v = Z(acb(1.8, t), prec, 40); print("t=%g prec=%d |Z|=%s  time %.1fs" % (t, prec, abs(v).str(5), time.time() - t0), flush=True)
+    t0 = time.time(); v = Z(acb(1.8, t), prec, int(t / 2) + 30); print("t=%g prec=%d |Z|=%s  time %.1fs" % (t, prec, abs(v).str(5), time.time() - t0), flush=True)
