@@ -423,14 +423,27 @@ Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independen
 \item \emph{Lattice sums.} Epstein introduced zeta functions of quadratic forms \cite{Epstein03}. Charged lattice sums and Madelung constants are surveyed
 in \cite{BGMWZ13}. Zeros of certain Epstein zeta functions are studied in \cite{BM08}, and infinite series of off-critical zeros of
 one-dimensional lattice energies near the Riemann zeta function in \cite{BST23}.
+\item \emph{Off-critical zeros of Epstein zeta functions.} Zeros of Epstein zeta functions off their critical line go back to Potter and
+Titchmarsh \cite{PT35}; see also Bateman--Grosswald \cite{BG64}. McPhedran follows the trajectory of such a zero as the form varies \cite{McP16}.
+Trav\v{e}nec and \v{S}amaj generate off-critical zeros, including pairs of real zeros, for hypercubic Epstein functions in high dimension
+\cite{ST22}; B\'etermin, \v{S}amaj and Trav\v{e}nec describe curves of off-critical zeros for rectangular lattices in dimension two \cite{BST22}.
+Ribeiro and Yakubovich study zeros of a class of Dirichlet series through a Selberg--Chowla continuation of Epstein functions \cite{RY24}.
+Robles-Navarro and Schwerdtfeger expand inhomogeneous Epstein functions, which include the rock-salt Madelung sum, in Bessel functions and discuss
+their trivial zeros only \cite{RS26}. All these zeros lie in or near the critical strip of uncharged forms; none of these works, as far as we read
+them, considers charged sums to the right of their abscissa of absolute convergence.
 \item \emph{Zeros beyond absolute convergence.} The prototype is Davenport--Heilbronn \cite{DH36}. Saias and Weingartner \cite{SW09} treat periodic
 coefficients; Bombieri and Ghosh survey the Davenport--Heilbronn function \cite{BG11}.
 \item \emph{Almost periodicity and density.} Bohr--Jessen \cite{BJ30} give the value distribution. Jessen--Tornehave \cite{JT45} relate the density of
 zeros in a strip to the Jessen function. A Monte Carlo estimate of this density for rock salt predicted $2.33$ zeros in the out-of-sample window of
 Theorem~\ref{thm:alignment}, against $1$ observed; that agreement is weak and is not used here.
 \item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS18}.
-\item \emph{What we did not find.} We found neither a zero-free region beyond dominance for these charged sums nor a test of beat alignment. Our
-search is recorded in the repository and is not systematic.
+\item \emph{What we did not find, and how we searched.} On 21 December 2026 we ran six arXiv queries (alphaXiv) on zeros of charged lattice
+sums, off-critical Epstein zeros, zeros in the half-plane of absolute convergence, zero-free half-planes, almost-periodic zeros and certified
+computation of Epstein functions, and followed the citations of \cite{RS26,McP16}. We found
+neither a zero-free region beyond dominance for charged sums nor a test of beat alignment. The search has clear limits: zbMATH, MathSciNet and
+Google Scholar were not consulted; Fujii (1996), Stark (1967), Voronin (1976) and the papers of Davenport--Heilbronn were not read; references
+marked $^\dagger$ were not read. Our claim of novelty is therefore weak: we know of no earlier certified zero of these three charged sums, not
+that none exists. The search is recorded in \nolinkurl{experiments/LIT_REVIEW_2026-12/EPSTEIN_ZEROS.md}.
 \end{itemize}
 
 \section{Limits and open problems}\label{sec:limits}
@@ -474,11 +487,23 @@ family (Gemini, Google), under the author's direction. The author is responsible
 \bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
 \bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
 preprint, arXiv:2307.06002 (2023) (abstract read).
+\bibitem{BG64} P.~T.~Bateman, E.~Grosswald, \emph{On Epstein's zeta function}, Acta Arith.\ 9 (1964) 365--373, doi:10.4064/aa-9-4-365-373.$^\dagger$
+\bibitem{BST22} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions},
+preprint, arXiv:2110.09368 (2021) (abstract read).
 \bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
+\bibitem{McP16} R.~C.~McPhedran, \emph{Zeros of lattice sums: 1. Zeros off the critical line}, preprint, arXiv:1601.01724 (2016) (abstract read).
+\bibitem{PT35} H.~S.~A.~Potter, E.~C.~Titchmarsh, \emph{The zeros of Epstein's zeta-functions}, Proc.\ London Math.\ Soc.\ (2) 39 (1935) 372--384,
+doi:10.1112/plms/s2-39.1.372.$^\dagger$
+\bibitem{RS26} A.~Robles-Navarro, P.~Schwerdtfeger, \emph{Bessel-function expansions and Terras decomposition of the inhomogeneous Epstein zeta function
+with applications to lattice theory}, preprint, arXiv:2612.10574 (2026) (partly read).
+\bibitem{RY24} P.~Ribeiro, S.~Yakubovich, \emph{On the Epstein zeta function and the zeros of a class of Dirichlet series}, J.~Math.\ Anal.\ Appl.\ 530 (2024)
+127590, doi:10.1016/j.jmaa.2023.127590; arXiv:2112.10561 (abstract read).
 \bibitem{SS18} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227, doi:10.1007/s00208-017-1589-0; arXiv:1305.1333 (abstract read).
+\bibitem{ST22} I.~Trav\v{e}nec, L.~\v{S}amaj, \emph{Generation of off-critical zeros for hypercubic Epstein zeta-functions}, Appl.\ Math.\ Comput.\ 413 (2022)
+126611; arXiv:1909.07112 (abstract read).
 \bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
 \end{thebibliography}
 \noindent\footnotesize $^\dagger$ Cited from bibliographic data; to be re-read before submission.
