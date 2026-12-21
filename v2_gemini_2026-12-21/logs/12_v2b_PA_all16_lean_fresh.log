@@ -1,0 +1,269 @@
+=== V2b P-A: FRESH 16-FILE LEAN CERTIFICATION ON MANIFEST-PINNED MATHLIB ===
+UTC_START=2026-12-21T10:19:20Z
+HEAD=de4ce18b79c75faff012ccd3dd60ba8e8b60f4a8
+MATHLIB_REV=85e3a25e006c35636f0e53b0e9296caca2685bc0
+LEAN_VERSION=Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+--- [ArgCriterion] experiments/F18_beyond_lattices/lean/ArgCriterion.lean (UTC=2026-12-21T10:19:20Z) ---
+'ArgCriterion.exp_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.pi_le_abs_im_of_exp_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_abs_im_lt_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_termwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgCriterion.ne_zero_of_support_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ArgCriterion rc=0 elapsed=117.85s
+--- [ArgBound.OnePrime] lean/ArgBound/OnePrime.lean (UTC=2026-12-21T10:21:18Z) ---
+'ArgBound.abs_im_le_mul_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_log_one_sub_le_arcsin' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ArgBound.OnePrime rc=0 elapsed=13.03s
+--- [ArgBound.Criterion] lean/ArgBound/Criterion.lean (UTC=2026-12-21T10:21:31Z) ---
+'ArgBound.abs_im_log_one_sub_le_arcsin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_sum_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.ne_zero_of_euler_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ArgBound.Criterion rc=0 elapsed=11.41s
+--- [ArgBound.TailInt] lean/ArgBound/TailInt.lean (UTC=2026-12-21T10:21:43Z) ---
+'ArgBound.sum_range_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.tsum_tail_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ArgBound.TailInt rc=0 elapsed=12.47s
+--- [ArgBound.Q5] lean/ArgBound/Q5.lean (UTC=2026-12-21T10:21:56Z) ---
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:123:31: warning: This simp argument is unused:
+  abs_of_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_wv, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:123:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:150:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:150:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:155:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:155:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:160:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:160:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:165:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:165:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:170:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:170:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:215:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:215:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:217:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:217:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:218:12: warning: This simp argument is unused:
+  abs_of_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.rpow_nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:218:27: warning: This simp argument is unused:
+  Real.rpow_nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:241:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:241:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:243:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:243:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:254:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:254:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:256:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:256:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:271:44: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:306:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:306:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:434:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:439:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/ArgBound/Q5.lean:483:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'ArgBound.q5_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.χ5_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.abs_im_log_ratio_le_two_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArgBound.q5_ne_zero_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED ArgBound.Q5 rc=0 elapsed=17.75s
+--- [Harmonic.TwoLayer] lean/Harmonic/TwoLayer.lean (UTC=2026-12-21T10:22:14Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/TwoLayer.lean:152:66: warning: Variable name `h₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.two_layer_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.two_layer_zero_iff_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.beat_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.local_factor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_add_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.pythagorean_comma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.no_pow_three_eq_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.octave_periods_incommensurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.naclCoef_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.nacl_toy_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.TwoLayer rc=0 elapsed=13.55s
+--- [Harmonic.Checkerboard] lean/Harmonic/Checkerboard.lean (UTC=2026-12-21T10:22:28Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/Checkerboard.lean:84:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/Checkerboard.lean:84:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/Checkerboard.lean:92:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Checkerboard.c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.g_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.alt_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Checkerboard.checkerboard_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.Checkerboard rc=0 elapsed=12.48s
+--- [Harmonic.Triangular] lean/Harmonic/Triangular.lean (UTC=2026-12-21T10:22:41Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/Triangular.lean:33:25: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.Triangular.L_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Triangular.triangular_factorisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.Triangular rc=0 elapsed=13.82s
+--- [Harmonic.InfiniteZeros] lean/Harmonic/InfiniteZeros.lean (UTC=2026-12-21T10:22:55Z) ---
+'Harmonic.InfiniteZeros.analytic_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.infinite_zeros_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.InfiniteZeros.crystal_infinitely_many_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.InfiniteZeros rc=0 elapsed=11.37s
+--- [Harmonic.R3Summable] lean/Harmonic/R3Summable.lean (UTC=2026-12-21T10:23:07Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/R3Summable.lean:88:25: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/R3Summable.lean:146:9: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/R3Summable.lean:146:38: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.R3Summable.F_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_lseries_summable_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.r3_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.R3Summable.crystal_infinitely_many_zeros_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.R3Summable rc=0 elapsed=14.95s
+--- [Harmonic.RelativeDensity] lean/Harmonic/RelativeDensity.lean (UTC=2026-12-21T10:23:22Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/RelativeDensity.lean:52:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'Harmonic.RelativeDensity.exists_height_near_one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.exists_near_one_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_almost_period_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.LSeries_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.zeros_relatively_dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.RelativeDensity.leech_zeros_relatively_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.RelativeDensity rc=0 elapsed=26.33s
+--- [Harmonic.CrystalDensity] lean/Harmonic/CrystalDensity.lean (UTC=2026-12-21T10:23:49Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/CrystalDensity.lean:26:11: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/CrystalDensity.lean:26:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.CrystalDensity.crystal_zeros_relatively_dense_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.CrystalDensity rc=0 elapsed=11.30s
+--- [Harmonic.Chi3Mathlib] lean/Harmonic/Chi3Mathlib.lean (UTC=2026-12-21T10:24:00Z) ---
+'Harmonic.Chi3Mathlib.chi3_eq_chi3D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.chi3_funext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.LSeries_chi3_eq_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Chi3Mathlib.triangular_factorisation_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.Chi3Mathlib rc=0 elapsed=11.29s
+--- [Harmonic.ZeroCount] lean/Harmonic/ZeroCount.lean (UTC=2026-12-21T10:24:12Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCount.lean:101:11: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCount.lean:101:40: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCount.count_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.zeros_linear_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCount.crystal_zeros_linear_lower_bound_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.ZeroCount rc=0 elapsed=15.50s
+--- [Harmonic.ZeroUpperBound] lean/Harmonic/ZeroUpperBound.lean (UTC=2026-12-21T10:24:28Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroUpperBound.lean:33:36: warning: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+'Harmonic.ZeroUpperBound.norm_LSeries_le_of_re_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroUpperBound.LSeries_zero_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.ZeroUpperBound rc=0 elapsed=12.05s
+--- [Harmonic.ZeroCountTwoSided] lean/Harmonic/ZeroCountTwoSided.lean (UTC=2026-12-21T10:24:40Z) ---
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:44:25: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:62:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:63:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:90:10: warning: This simp argument is unused:
+  LSeries.term_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: `ENat.some_eq_coe` has been deprecated: Use `ENat.some_eq_natCast` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:120:35: warning: `ENat.map_coe` has been deprecated: Use `ENat.map_natCast` instead
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:120:17: warning: This simp argument is unused:
+  ENat.some_eq_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ENat.map_coe, WithTop.untop₀_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:133:10: warning: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/antigravity/v2_verify/repo/lean/Harmonic/ZeroCountTwoSided.lean:139:38: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Harmonic.ZeroCountTwoSided.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_in_unit_rectangle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_card_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.zeros_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.ZeroCountTwoSided.crystal_zeros_two_sided_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED Harmonic.ZeroCountTwoSided rc=0 elapsed=37.02s
+--- EXHAUSTIVE Lean.collectAxioms ACROSS ALL 16 MODULES ---
+MODULE ArgCriterion: constants=10, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE ArgBound.OnePrime: constants=2, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE ArgBound.Criterion: constants=3, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE ArgBound.TailInt: constants=2, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE ArgBound.Q5: constants=114, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.TwoLayer: constants=42, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.Checkerboard: constants=35, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.Triangular: constants=9, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.InfiniteZeros: constants=5, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.R3Summable: constants=29, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.RelativeDensity: constants=10, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.CrystalDensity: constants=1, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.Chi3Mathlib: constants=12, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.ZeroCount: constants=11, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.ZeroUpperBound: constants=5, raw_axiom_decls=0, nonstandard_axiom_deps=0
+MODULE Harmonic.ZeroCountTwoSided: constants=16, raw_axiom_decls=0, nonstandard_axiom_deps=0
+SUMMARY_16: audited_modules=16, total_constants=306, violations=0
+UTC_END=2026-12-21T10:25:33Z

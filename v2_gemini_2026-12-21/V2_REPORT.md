@@ -1,179 +1,262 @@
-# Rapport de vérification croisée V2 indépendante — Lot 2 (2026-12-21)
+# Rapport de vérification V2b indépendante — F42, F40-a1/F35 et Lean Q5 (2026-12-21)
 
 **Dépôt :** `xaviercallens/SocrateAI-Scientific-FrustratedOptimality`
-**Rôle :** Vérificateur indépendant V2 (autre famille de modèles : Gemini, autre machine : VM Linux isolée, protocole en ordre aveugle, suivi horaire de `origin/main`).
-**Précédent lot V2 :** Lot 1 fusionné via PR #9 (`5b0f7f9`, `v2_gemini_2026-12-20/`). Ce Lot 2 couvre l'ensemble des nouvelles rondes, correctifs et demandes `V2 due` arrivés entre `fc0d67d` et `53f90c2269f2e8445fa2bc0381f233c0b90bdbbd` (`result/F40-a1`, capté en direct lors de la passe horaire de `06:51:57Z`).
-**Politique de palier :** **Aucun palier promu.** Tous les paliers restent `proposé` (décision réservée à Xavier « Xav » Callens).
+**Consigne exécutée :** *Consigne Antigravity (Gemini) — vérification V2b : résultats F42, F40-a1/F35 et Lean Q5* (version 1, 21 décembre 2026), complétant le Lot 1 fusionné (`PR #9`, `5b0f7f9`, `v2_gemini_2026-12-20/`) et conservant les journaux complémentaires du Lot 2 (`F22c-cert`, `F41-a3`, `F29`, `F34`, `AP0076d`).
+**Rôle :** Vérificateur indépendant V2 (famille de modèles Gemini, distincte de la famille Claude productrice/V1, sur une autre machine Linux isolée).
+**Politique de palier :** **Aucun palier promu.** Tous les paliers (A, B, C, X) restent `proposé` ; seul Xavier « Xav » Callens les pose. Aucune écriture sur `main`, aucun contact extérieur, aucune publication.
 
 ---
 
-## 1. Tableau récapitulatif des verdicts V2 (Lot 2)
+## 1. Tableau récapitulatif des verdicts V2b (périmètre P-A, P-B, P-C)
 
-| Identifiant | Périmètre vérifié | Verdict V2 | Fenêtre exécutée | Durée V2 | Commit / Tag audité | Journal brut & SHA-256 |
+| Identifiant | Périmètre vérifié | Verdict V2b | Fenêtre exécutée | Durée V2b | Commit / Tag | Fichier de sortie & SHA-256 |
 |---|---|---|---|---|---|---|
-| **Intégrité & Chronologie** | `SHA256SUMS` (2 312 puis 2 313 fichiers), `repro/test_controls.py` (30/30), audit UTC de tous les tags `prereg/*` vs `start*.txt` vs `result/*` | **confirmé** | Dépôt complet (`96a9fd4` puis `53f90c2`), 82 tags git + artefacts horaires | 8 s | `96a9fd4` → `53f90c2` | `logs/02_chronology_audit.log` (`ed153d81a689b0326e1b139ac973020dc0ab3e9233e4454c2dc302aa21c32ce7`) |
-| **Correctif R-1 (`repro/lean_certify.sh`)** | Rejeu non modifié sur VM sans `/mnt/data/home/xavkal/.elan` (`0d84935`) | **confirmé** | Test d'échec fermé (`rc=127` → `FAIL`, `exit 1`) | 1 s | `0d84935` / `96a9fd4` | `logs/03_lean_certify_r1_retest.log` (`3e6ac760a6b9049f0a6be07ccca5928e52e18a0cc254ef4a33f4f34a384926ca`) |
-| **VR-01 / Lean `ArgCriterion`** | `experiments/F18_beyond_lattices/lean/ArgCriterion.lean` (`ne_zero_of_support`, 10 constantes) | **confirmé** | Compilation complète sur Mathlib épinglé + `Lean.collectAxioms` | 111.69 s | `96a9fd4` | `logs/04_lean_batch2_compile.log` (`cc85648f1e713ba44fedffa324d6ff10bcc13e4e2eff1a5070511e1c9da28d99`) |
-| **VR-01 / Lean `ArgBound.{OnePrime,Criterion,TailInt}`** | `lean/ArgBound/OnePrime.lean` (2 const.), `Criterion.lean` (3 const.), `TailInt.lean` (2 const.) | **confirmé** | Compilation complète sur Mathlib épinglé + `Lean.collectAxioms` | 31.73 s | `96a9fd4` | `logs/05_lean_batch2_axiom_audit.log` (`2101a053e14e59d958f3a9ef371d283cfed6987c0331fcee4d57223337a59213`) |
-| **VR-01 + R9 / Lean `ArgBound.Q5`** | `lean/ArgBound/Q5.lean` (`q5_ne_zero`, `abs_im_log_ratio_le_two_arctan`, `q5_ne_zero_arctan`, 114 const.) | **confirmé** *(avec réserve R2-1 sur la docstring)* | Compilation complète sur Mathlib épinglé + `Lean.collectAxioms` + audit de domaine Arb/`mpmath` | 15.87 s | `96a9fd4` | `logs/04_lean_batch2_compile.log` (`cc85648f1e713ba44fedffa324d6ff10bcc13e4e2eff1a5070511e1c9da28d99`) |
-| **VR-01 / Lean `Harmonic.TwoLayer`** | `lean/Harmonic/TwoLayer.lean` (`two_layer_zero_iff`, `nacl_toy_zeros`, `decide +kernel`, 42 const.) | **confirmé** | Compilation complète sur Mathlib épinglé + `Lean.collectAxioms` (aucun `Lean.ofReduceBool`) | 11.52 s | `96a9fd4` | `logs/05_lean_batch2_axiom_audit.log` (`2101a053e14e59d958f3a9ef371d283cfed6987c0331fcee4d57223337a59213`) |
-| **Rétro-PR #63 / Lean `AP0076d`** | `program/retro_prs/pr63_ap0076d/AP0076d.lean` (9 théorèmes `#print axioms`, 17 const.) | **confirmé** | Compilation complète sur Mathlib épinglé + `Lean.collectAxioms` | 12.83 s | `96a9fd4` | `logs/05_lean_batch2_axiom_audit.log` (`2101a053e14e59d958f3a9ef371d283cfed6987c0331fcee4d57223337a59213`) |
-| **VR-06 (`F18b–e`)** | Demi-plan sans zéro de $Z_{5\mathbb{Z}\cup(5\mathbb{Z}+1)}$ (`1.136` → `1.133` → `1.1323`) | **confirmé** *(avec réserve R2-1/R2-2)* | Rejeu Arb complet `E5`, `E6`, `E7b --dry`, `E8` (`1.1320..1.1326`) + **réimplémentation P-C `mpmath` 80 dps** | 501 s (Arb) + 246 s (`mpmath`) | `prereg/F18-b..e` → `96a9fd4` | `logs/07b_f18e_full_arb_replay.log` (`82979f8d994b791afe89d5e0707aa2a4e1096ad983e439c80f7e04c9160edd9a`), `logs/06_f18_q5_independent_mpmath.log` (`e6b0410f9528d5d9ec5008e750e0124b21ed11f40d50914b0cc5713493ada3f3`) |
-| **`F42` (`result/F42`)** | Certificats dyadiques friables ($M=13, N=20000$, ordre 2 sur $\mathbb{T}^6$) pour CsCl (`[2.310, 2.365]`) et ZnS (`[2.170, 2.210]`) | **confirmé** *(avec réserve R2-3)* | **100 % des 19 bandes** : recompilation Rust `torus` (19/19 SHA-256 identiques), selftest partition, **9/9 mutants**, contrôles `--plant`/`drop_leaf`/`--sound`, certification Arb/Acb 96 bits de **1 791 948 feuilles** via réimplémentation factorisée multi-cœurs + `check_cert42.py` sur falaise ZnS `[2.195,2.200]` | ~1 890 s cumulés | `prereg/F42..a3` → `result/F42` (`96a9fd4`) | `logs/08d_f42_v2_acb_cscl_hi.log` (`466a4ee3c1d2ba278b4b052935b52cb9408cb4b786389d0f4456a887ec7db99f`), `logs/08e_f42_v2_acb_cscl_lo1_zns.log` (`9b784a2138893e6c426fcbe2dda8e7e5e63f77b861084372a015428a345e2195`), `logs/08f_f42_v2_acb_cscl_lo2.log` (`2f18a4949a4e3f9515ef0ce500284b6b17d035f2dba6d29663c006cd4aacc6d8`) |
-| **VR-03 (`F22c-cert`)** | Certification Arb/Rouché (300 bits) du premier zéro rebelle de ZnS et de CsCl | **confirmé** | Rejeu complet `f22c_e1.py` + **réimplémentation P-C `mpmath` 60 dps** ($q$-séries thêta + quadrature de Mellin + enroulement discret) | 7.1 s (Arb) + ~25 s (`mpmath`) | `prereg/F22c-cert-a1` → `53f90c2` | `logs/10a_step5_batchA_blind.log` (`908afa3d46860f07e0f27669fcadd732e38b8ac79ef836ec3c92992aab547718`), `logs/10b_step5_batchB_blind.log` (`cee0ba1d4e757ebc5932803dc46de74f268b36b9d7a7459486b047a3bce7565e`) |
-| **`F41-a3` (`prereg/F41-a3`)** | Abscisse de dominance du diamant `dom_diamond_v3.py` (`4413/2000 = 2.2065`) + barrière des 5 mutants (`tail_div15` inclus) | **confirmé** | Exécution complète `dom_diamond_v3.py` + `mutants_f41.py` (`5/5 ALL_CAUGHT`) | ~18 s | `prereg/F41-a3` → `53f90c2` | `logs/10a_step5_batchA_blind.log` (`908afa3d46860f07e0f27669fcadd732e38b8ac79ef836ec3c92992aab547718`) |
-| **VR-05 (`F29`)** | Test hors échantillon $t \in [150, 400]$ de la règle d'intervalle sur 5 matériaux (palier X) | **confirmé** *(avec réserve R2-4 déjà notée en V1)* | Rejeu complet `analyse29.py` sur `hold_<mat>.json` (`P0` ok, `P1` échoue sur `col`, `P2` et `P3` tiennent) | 3 s | `prereg/F29` → `53f90c2` | `logs/10a_step5_batchA_blind.log` (`908afa3d46860f07e0f27669fcadd732e38b8ac79ef836ec3c92992aab547718`) |
-| **VR-13 (`F34`)** | Échec pré-enregistré de la troncature non friable ($M=50, N=20000$, CsCl/ZnS) | **confirmé** | Rejeu Rust `torus` sur `cscl [2.35, 2.36]` jusqu'au plafond `20 000 000` nœuds (`UNDECIDED`, `open=39`) + `2 000 000` sur 3 bandes | ~75 s | `prereg/F34-a1` → `53f90c2` | `logs/10b_step5_batchB_blind.log` (`cee0ba1d4e757ebc5932803dc46de74f268b36b9d7a7459486b047a3bce7565e`) |
-| **`F35` (`prereg/F35-pred`)** | Densité de Jessen Monte Carlo de NaCl chargé (`c ≈ 0.05141`) et prédiction hors échantillon pour `F40` (`W ∈ {1,2,3,4}`) | **confirmé partiel** *(échantillon Monte Carlo réduit `K = 20 000` au lieu de `200 000`)* | Rejeu aveugle `jessen.py 20000 20000` (tous les contrôles `C1–C4` passent, `c = 0.051486 ± 0.002091`, `pred_F40 = 2.334`) + audit code (`R2-5`) | ~390 s | `prereg/F35`, `prereg/F35-pred` → `53f90c2` | `logs/10b_step5_batchB_blind.log` (`cee0ba1d4e757ebc5932803dc46de74f268b36b9d7a7459486b047a3bce7565e`) |
-| **`F40` + `F40-a1` (`result/F40-a1`)** | Recensement hors échantillon de NaCl chargé ($11.1 T_2 \le t \le 16.1 T_2$) + contrôle remplacé `C2b` sur `G13` | **confirmé partiel sur `F40`** *(recalcul Arb 1000 bits complet de `B14` + `H4` + audit des 10 rectangles)* / **confirmé sur `F40-a1` (`C2b`)** *(100 % des `802` segments de `G13` recalculés en Arb 1000 bits)* | `B14` complet (`258` pièces, `299.3 s`) + `H4` (`38` pièces, `47.3 s`) + **`G13` `C2b` complet (`802/802` segments, `913.3 s` sur 4 cœurs)** | 1 260 s | `prereg/F40`, `prereg/F40-a1` → `result/F40-a1` (`53f90c2`) | `logs/10c_f40_fresh_b14_arb.log` (`29e6b9e60768ae35f878babda7887ad84d3a4d5def23d2ee5ec2fcc7e4299942`), `logs/10f_f40_c2b_g13_slice3_final.log` (`6ec0173573ebb968d652761a631e35f11a2650726dd6f1b97d01027f5c9cba2c`) |
+| **Mise en place & PREREG** | `SHA256SUMS` (`2 317` fichiers), `test_controls.py` (`30/30`), empreintes `prereg/F42*`, `prereg/F40*`, `prereg/F35*`, `prereg/F18*`, chronologie UTC de 82 tags | **confirmé** | Dépôt complet + 82 tags git + artefacts `start*.txt` | 9 s | `de4ce18` / `e722183` | `logs/11_v2b_setup_and_prereg_shas.log` (`f4ba8ea5c0affbf0259221bea5a3dcc144ef157e2dad9e016b7ef333217b4dc4`) |
+| **P-A1 : `repro/lean_certify.sh` & 16 modules Lean** | Rejeu non modifié de `lean_certify.sh` (test échec fermé R-1) + compilation fraîche des **16 fichiers** sur Mathlib épinglé (`85e3a25e...`) + audit `Lean.collectAxioms` (**306 constantes**) | **confirmé** *(avec réserve R2b-2 sur le chemin absolu `/mnt/data/home/xavkal/...`)* | 16/16 modules de `lean_certify.sh` (`rc=0`, `0` axiome utilisateur, `{propext, Classical.choice, Quot.sound}`) | 373 s | `de4ce18` (= `e722183` sur tous les `.lean`) | `logs/12_v2b_PA_all16_lean_fresh.log` (`913bacbeb701afcc5dc554839bcef9bb16c552d29d67db593befa250dc649929`) |
+| **P-A2 : `ArgBound.Q5` (`q5_ne_zero_arctan`) — test de non-vacuité** | Fidélité de l'énoncé et évaluation indépendante Arb (200 bits) + `mpmath` (80 dps) de l'hypothèse `hA` ($A_b(\sigma) < \pi$) aux seuils F18 (`1.136`, `1.133`, `1.1323`) | **écart** *(écart majeur de portée/non-vacuité sur F18c `1.133` et F18e `1.1323` ; **confirmé** pour F18b `1.136` et le noyau Lean seul)* | Seuils exacts $\sigma_0^*, \sigma_b^*, \sigma_c^*$ + encadrement Arb 200 bits de $A_b(\sigma) - \pi$ | 204 s | `e722183` / `de4ce18` | `logs/13_v2b_PA_q5_nonvacuity_threshold.log` (`4d5b1cef3db3710469fc9c060951b8db70b9d081d29500bb0b6de01ed928f967`) |
+| **P-B1 : `F42` — certificats, mutants, contrôles, 19/19 bandes** | Recompilation Rust `torus` dans dossier vierge (**Piège R-4**), selftest partition, **9/9 mutants**, contrôles `--plant`/`drop_leaf`/`--sound`, **19/19 bandes** (`1 791 948` feuilles) certifiées en Arb/Acb 96 bits via réimplémentation factorisée multi-cœurs + rejeu direct de `check_cert42.py` non modifié sur `cscl [2.360,2.365]` et **6/6 échecs ZnS `[2.170,2.200]`** | **confirmé** *(19/19 bandes via vérificateur Arb/Acb indépendant)* / **confirmé partiel** *(fenêtre réduite 7/19 bandes pour `check_cert42.py` non modifié ; réserve R2b-3 `F41` vs `F32`)* | 19/19 bandes `torus` + `v2_f42_parallel_arb_check.py` ; 7/19 bandes `check_cert42.py` non modifié (`cscl [2.360,2.365]` + 6 échecs `zns [2.170,2.200]`) | ~2 360 s cumulés | `prereg/F42`…`-a3` → `result/F42` (`96a9fd4`) | `logs/16_v2b_PB_unmodified_check_cert42_top.log` (`7327ecf0a9f3741ef758f72a067f244dcb2b27fa2f11cb8f83567f7147bac294`), `logs/17_v2b_PB_unmodified_check_cert42_zns_fails.log` (`78b5daf9c2d6ea99ddbaf713d2f6a9009c14f63cb81ea86b2a0ae41caea79049`), `logs/08d..08f_*.log` |
+| **P-B2 : `F42` — réimplémentation partielle `mpmath` & grille dense `Z_CsCl`** | Calcul indépendant `mpmath` 50 dps du slack (`cscl [2.360,2.365]`), 250 points aléatoires sur $\mathbb{T}^6 \times 3$ valeurs de $\sigma$, grille dense `24 012` points de $Z_{\text{CsCl}}(s)$ ($N=100\,000$, $\sigma \in [2.31,2.365]$, $t \in [0,100]$) + contrôle Mellin exact à 95 dps | **confirmé** *(l'échantillonnage ne certifie rien)* | `cscl [2.360,2.365]` (`NS`, `tail`, `E`), `750` pts tore, `24 012` pts grille $N=100\,000$ | 75.7 s | `result/F42` (`96a9fd4`) | `logs/14_v2b_PB_f42_mpmath_and_grid.log` (`c00aa64a2908ca2147092e9a86314c0077413af0cb24961b52751e27f5706f80`) |
+| **P-C1 : `F40` + `F40-a1` (`C2b`)** | Géométrie exacte $s_0 \in G_{13}, s_1 \notin G_{13}$ ; **comptage indépendant par principe de l'argument adaptatif (Acb 550 bits sans Taylor, croisé `mpmath` 140 dps) sur 10/10 bandes `G11..B16` + `C2b`** ; localisation du zéro de `B14` ; recalcul Arb 1000 bits de `B14` (`258` pièces) et `G13` `C2b` (`802/802` pièces) | **confirmé** *(sur `C2b` et comptage adaptatif 10/10 bandes)* / **confirmé partiel** *(rejeu Arb 1000 bits Taylor sur `B14` + `H4` + `G13 C2b` uniquement ; fenêtre à 1 seul zéro, prédiction non réfutée ≠ confirmée)* | 10/10 bandes `G11..B16` ($11.1 T_2 < t \le 16.1 T_2$, $\sigma \in [1.55, 2.30]$) + `C2b` sur `G13` | 57.7 s (adaptatif) + 1 260 s (Arb 1000 bits) | `prereg/F40`, `prereg/F40-a1` → `result/F40-a1` (`53f90c2`) | `logs/15_v2b_PC_f40_independent_arg_principle.log` (`9bd046b3049319e6ab222fe76ab40fa22c5a2061e6e6a3ef11f2b0282aba7c89`), `logs/10f_f40_c2b_g13_slice3_final.log` (`6ec0173573ebb968d652761a631e35f11a2650726dd6f1b97d01027f5c9cba2c`) |
+| **P-C2 : `F35` (`prereg/F35-pred`)** | Lecture directe du tag gelé `prereg/F35-pred` (`n̂ = 2.33`, règle `W ∈ {1..4}`) + rejeu aveugle `jessen.py 20000 20000` (`C1–C4`) | **confirmé partiel** *(fenêtre Monte Carlo réduite `K = 20 000` au lieu de `200 000` ; `W = 1` au bord bas)* | `K = 20 000`, `N = 20 000`, `C1–C4` | ~390 s | `prereg/F35`, `prereg/F35-pred` → `53f90c2` | `logs/10b_step5_batchB_blind.log` (`cee0ba1d4e757ebc5932803dc46de74f268b36b9d7a7459486b047a3bce7565e`) |
+
+*Annexe (vérifications complémentaires du Lot 2 archivées dans le même dossier `v2_gemini_2026-12-21/logs/` : `VR-06` F18b–e **confirmé** [Arb + `mpmath` 80 dps], `VR-03` F22c-cert **confirmé** [Arb 300 bits + `mpmath` 60 dps sur 20 chiffres], `F41-a3` **confirmé** [`4413/2000`, 5/5 mutants], `VR-05` F29 **confirmé** [palier X, `P1` échoue], `VR-13` F34 **confirmé** [échec à `20M` nœuds], `AP0076d` **confirmé** [`rc=0`, axiomes standard]).*
 
 ---
 
-## 2. Machine, modèle et journal horaire du protocole aveugle
+## 2. Machine, modèle, versions et transparence sur l'ordre aveugle
 
-- **Modèle IA vérificateur :** Google Gemini (famille Gemini, distincte de la famille Claude productrice/V1), exécuté via **Antigravity** (`SocrateAI Lab`, assistance IA déclarée).
-- **Machine de vérification :** VM Linux dédiée isolée (`Linux 6.18.65 x86_64 GNU/Linux`, Ubuntu 24.04), CPU `Intel(R) Xeon(R) CPU @ 2.30GHz` (`4` vCPUs), `15 GiB` RAM.
-- **Chaîne logicielle vérifiée :**
-  - Lean : `Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)`
-  - Mathlib épinglé (`lean/lake-manifest.json`) : `85e3a25e006c35636f0e53b0e9296caca2685bc0`
-  - Python Arb/mpmath : `Python 3.12.16`, `python-flint 0.9.0` (FLINT `3.6.0` / Arb), `mpmath 1.4.1`
-  - Python NumPy (pour `F29` / `F35`) : `Python 3.12.3` (`/usr/bin/python3`), `numpy 1.26.4`
-  - Rust : `rustc 1.100.0 (0ef1bc386 2026-11-09)`, `cargo 1.100.0 (3acc79c0c 2026-11-05)`
-- **Commits de `origin/main` audités et passes horaires :**
-  - `2026-12-21T05:58:43Z` (passe horaire #0) : `HEAD = 96a9fd47657b82c253311ac052dddd04c2692d61` (`result/F42`) — `2 312` fichiers `SHA256SUMS` OK (`0` écart), `30/30` contrôles `repro/test_controls.py` OK.
-  - `2026-12-21T06:04:56Z` : audit chronologique complet de tous les tags `prereg/*`, fichiers `start*.txt` et tags `result/*` (`0` inversion temporelle `result < prereg`).
-  - `2026-12-21T06:51:57Z` (passe horaire #1) : détection en direct sur `origin/main` du commit `53f90c2269f2e8445fa2bc0381f233c0b90bdbbd` et du tag `result/F40-a1` (`2 313` fichiers `SHA256SUMS` OK, `30/30` contrôles OK).
-  - `2026-12-21T07:53:38Z` (passe horaire #2) : `origin/main` stable sur `53f90c2269f2e8445fa2bc0381f233c0b90bdbbd`.
-- **Chronologie stricte d'exécution aveugle (UTC) :**
-  1. **Lean (7 modules) :** compilation aveugle `06:06:57Z → 06:10:03Z`, audit métaprogrammé `Lean.collectAxioms` `06:10:42Z → 06:10:52Z`, ouverture comparative de `lean_certify_output.txt` et `AP0076d/compile_output.txt` à `06:10:54Z`.
-  2. **`VR-06` (`F18b–e`) :** réimplémentation aveugle `mpmath` 80 dps `06:11:44Z → 06:15:50Z`, rejeu aveugle Arb `E5`/`E6`/`E7b --dry`/`E8 --dry` `06:16:23Z → 06:18:01Z`, rejeu aveugle Arb complet `E8` (`F18e`) `06:18:15Z → 06:25:43Z`, ouverture comparative de `E8/e8_output.txt` et `F18/RESULT.md` à `06:26:00Z`.
-  3. **`F42` (CsCl & ZnS, 19 bandes) :** compilation Rust `torus` + selftest partition + `9/9` mutants `06:26:12Z → 06:28:00Z`, contrôles `--plant`/`drop_leaf`/`--sound` + génération des 19 certificats `torus` + test `check_cert42.py` sur `zns [2.195,2.200]` `06:37:05Z → 06:51:03Z`, certification Arb/Acb 96 bits complète des 19 bandes via `v2_f42_parallel_arb_check.py` `06:52:18Z → 07:16:26Z`, ouverture comparative de `F42/RESULT.md` et `E1/verdicts/*.txt` à `07:16:41Z`.
-  4. **`F22c-cert`, `F41-a3`, `F29`, `F34` :** exécutions aveugles Lot 5A `07:18:19Z → 07:21:15Z` et Lot 5B (réimplémentation `mpmath` 60 dps de `F22c`, `F34` à `20M` nœuds, `F35` à `K=20000`) `07:21:47Z → 07:29:55Z`, ouverture comparative de `F22c/RESULT.md`, `F29/RESULT.md`, `F34/RESULT.md`, `F41/RESULT.md` à `07:30:40Z`.
-  5. **`F40` et `F40-a1` (`C2b`) :** audit aveugle des 10 rectangles + recalcul Arb 1000 bits de `H4` (`07:30:22Z`) et des 4 côtés complets de `B14` (`07:32:14Z → 07:37:14Z`), recalcul Arb 1000 bits complet des `802` segments de `G13` (`C2b`) en 3 tranches `07:37:39Z → 07:53:19Z`, ouverture comparative de `c2b_output.txt`, `F40/RESULT.md` et `F35/RESULT.md` à `07:53:32Z`.
+- **Modèle IA & outil :** Google Gemini (famille Gemini, distincte de la famille Claude productrice/V1), exécuté via **Antigravity** (`SocrateAI Lab`, assistance IA déclarée).
+- **Matériel & OS :** VM Linux isolée (`Linux 6.18.65 x86_64 GNU/Linux`, Ubuntu 24.04), `Intel(R) Xeon(R) CPU @ 2.30GHz` (`4` vCPUs), `15 GiB` RAM.
+- **Versions exactes :**
+  - **Lean :** `Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)`
+  - **Mathlib épinglé (`lean/lake-manifest.json`) :** `85e3a25e006c35636f0e53b0e9296caca2685bc0`
+  - **Rust :** `rustc 1.100.0 (0ef1bc386 2026-11-09)`, `cargo 1.100.0 (3acc79c0c 2026-11-05)`
+  - **Python (Arb/mpmath venv) :** `Python 3.12.16`, `python-flint 0.9.0` (FLINT `3.6.0` / Arb), `mpmath 1.4.1`
+  - **Python système (NumPy + mpmath pour P-B grille et F29/F35) :** `Python 3.12.3` (`/usr/bin/python3`), `numpy 1.26.4`, `python3-mpmath`
+- **Commits audités :**
+  - Passe Lot 2 aveugle : `2026-12-21T05:58:43Z → 07:58:44Z`, sur `96a9fd47657b82c253311ac052dddd04c2692d61` (`result/F42`) puis `53f90c2269f2e8445fa2bc0381f233c0b90bdbbd` (`result/F40-a1`).
+  - Passe Consigne V2b dédiée : `2026-12-21T10:18:06Z → 10:40:04Z`, sur **`HEAD = de4ce18b79c75faff012ccd3dd60ba8e8b60f4a8`** (`SHA256SUMS` : `2 317` fichiers, `0` écart). Différence entre `e722183` et `de4ce18` sur `lean/` et `experiments/F18_beyond_lattices/lean/` : **0 octet modifié dans les fichiers `.lean`** (seules 3 lignes ajoutées à `lean/CERTIFICATION.md`).
+- **Transparence stricte sur l'ordre aveugle et Piège R-4 :**
+  - Lors de la première passe (`05:58Z–07:56Z`), chaque résultat (`Lean`, `F18b–e`, `F42`, `F22c`, `F29`, `F34`, `F35`, `F40/F40-a1`) a été calculé et journalisé en **ordre strictement aveugle** avant l'ouverture de tout `RESULT.md` ou `c2b_output.txt` (horodatages UTC dans `logs/04..10f`).
+  - Lors de la seconde passe dédiée à la Consigne V2b (`10:18Z–10:40Z`), les résultats producteur avaient déjà été consultés lors de la comparaison post-aveugle de la première passe ; par honnêteté épistémique, nous le divulguons explicitement. Les trois nouveaux scripts indépendants V2b (`v2b_PA_q5_exact_threshold.py`, `v2b_PB_f42_independent_mpmath_and_grid.py`, `v2b_PC_f40_independent_arg_principle.py`) ont néanmoins été écrits uniquement à partir des définitions mathématiques des `PREREG.md` (sans copier ni importer de code producteur).
+  - **Piège R-4 :** toutes les régénérations `torus` et vérifications `F42` ont été exécutées dans un dossier de travail vierge (`/home/antigravity/v2_verify/f42_scratch/`, recréé par `rm -rf` sans aucun sous-dossier `verdicts/` ni `certs/` préexistant).
 
 ---
 
-## 3. Résultats détaillés : chiffres V2 (avant lecture) vs chiffres du producteur
+## 3. Résultats détaillés par périmètre (chiffres V2b vs producteur)
 
-### 3.1 Audit chronologique (« vérifier toutes les heures »)
+### 3.1 Mise en place et empreintes SHA-256 des PREREG (`logs/11_v2b_setup_and_prereg_shas.log`)
 
-L'audit automatisé (`logs/02_chronology_audit.log`) de l'ensemble des 82 tags git et des journaux `start*.txt` confirme l'absence totale d'inversion `result/* < prereg/*` (`0` anomalie). En particulier, la chaîne causale critique entre `F35`, `F40` et `F40-a1` est strictement ordonnée en UTC :
+Aucun écart SHA-256 : le dépôt `de4ce18` vérifie `sha256sum -c SHA256SUMS` (`2 317 / 2 317` OK), et chaque `PREREG.md` sur `HEAD` est bit-à-bit identique à son dernier tag gelé :
 
-| Étape | Horodatage UTC vérifié | Source | Écart par rapport à l'étape précédente |
+| Tag / Ref | Fichier | SHA-256 | Horodatage du commit (UTC) |
 |---|---|---|---|
-| Tag `prereg/F40` | `2026-12-19T23:19:44Z` | commit `60b503e` | — |
-| Début `F40` (`E1/start.txt`) | `2026-12-19T23:19:46Z` | `2026-12-20T00:19:46+01:00` | `+2 s` après `prereg/F40` |
-| Tag `prereg/F35` | `2026-12-20T17:50:50Z` | commit `a333502` | pendant le calcul des bords de `F40` |
-| Exécution `F35` (`E1/start.txt`) | `2026-12-20T17:52:01Z → 18:41:36Z` | `18:52:01+01:00 → 19:41:36+01:00` | `+71 s` après `prereg/F35` |
-| Tag `prereg/F35-pred` | `2026-12-20T18:47:26Z` | commit `22fdc95` | **3 h 29 m avant `result/F40`** |
-| Tag `result/F40` (`C2` échoue à 2) | `2026-12-20T22:16:33Z` | commit `edc83ab` | `+3 h 29 m 07 s` après `prereg/F35-pred` |
-| Tag `prereg/F40-a1` (`C2b` figé) | `2026-12-20T22:21:07Z` | commit `c9d5856` | `+4 m 34 s` après `result/F40` |
-| Tag `result/F42` | `2026-12-21T05:21:50Z` | commit `96a9fd4` (`F42` fin `03:58:52Z`) | libère le verrou partagé |
-| Exécution `F40-a1` (`c2b_output.txt`) | `2026-12-21T04:07:23Z → 06:08:22Z` | `05:07:23+01:00 → 07:08:22+01:00` | **+5 h 46 m après `prereg/F40-a1`** |
-| Tag `result/F40-a1` | `2026-12-21T06:09:35Z` | commit `53f90c2` | `+73 s` après la fin de `c2b` |
+| `prereg/F42` | `experiments/F42_smooth_torus/PREREG.md` | `3830c011c5cd232e846bdbc6004fdc66d738533e5918e54da99a4bcb72efbbdc` | `2026-12-20T10:56:10Z` |
+| `prereg/F42-a1` | `experiments/F42_smooth_torus/PREREG.md` | `3fa4419f0b0a98035f6eef2dbc85c8f8867838c0c917eb7cab8a7531f8496178` | `2026-12-20T11:56:38Z` |
+| `prereg/F42-a2` | `experiments/F42_smooth_torus/PREREG.md` | `5dd7210c02eaea3ee6f7da4ed4c6baade33d9e49a505ed50f5cace7a51e6f75c` | `2026-12-20T12:30:40Z` |
+| `prereg/F42-a3` (= `HEAD`) | `experiments/F42_smooth_torus/PREREG.md` | `49361da2d60ddb717174a675ef6872cba1ca3b8d3467343773be2ed66f4a9c9c` | `2026-12-20T13:38:37Z` |
+| `prereg/F40` | `experiments/F40_beat_outofsample/PREREG.md` | `852b7176175e28a49e834e69970379370e3c6fa7b09390c4132074cfd0ff8660` | `2026-12-19T23:19:44Z` |
+| `prereg/F40-a1` (= `HEAD`) | `experiments/F40_beat_outofsample/PREREG.md` | `e8974473338cfba10429b73d9cc4a00fa7069dff9d13bf2817dd871e276839df` | `2026-12-20T22:21:07Z` |
+| `prereg/F35` | `experiments/F35_jessen_density/PREREG.md` | `8586276eb6bfb76298b7abba10826f9294c3751d98770d78e255bc5ba23cff3f` | `2026-12-20T17:50:50Z` |
+| `prereg/F35-pred` (= `HEAD`) | `experiments/F35_jessen_density/PREREG.md` | `e89adf7fa35b35974b5c25310d2f004138cc38cf346ed089292fc79b99b9d02f` | `2026-12-20T18:47:26Z` |
 
-### 3.2 Suite Lean complète (16 modules `repro/lean_certify.sh` + `AP0076d.lean`)
-
-1. **Non-régression sur les 10 modules `Harmonic.*` du Lot 1 :** `git diff fc0d67d..53f90c2` sur les 10 fichiers `Harmonic/{Checkerboard,Triangular,InfiniteZeros,R3Summable,RelativeDensity,CrystalDensity,Chi3Mathlib,ZeroCount,ZeroUpperBound,ZeroCountTwoSided}.lean` est **vide** (`0` octet modifié).
-2. **Test d'échec fermé de `repro/lean_certify.sh` (`0d84935`) :** exécuté sans modification sur cette VM où `/mnt/data/home/xavkal/.elan` n'existe pas, le script retourne désormais `exit_code = 1` avec `FAIL ... rc=127 ... FAILED` (`logs/03_lean_certify_r1_retest.log`), corrigeant effectivement le faux positif `R-1` signalé au Lot 1.
-3. **Compilation sur Mathlib épinglé (`85e3a25e006c35636f0e53b0e9296caca2685bc0`) et audit métaprogrammé `Lean.collectAxioms` des 7 nouveaux modules (`190` constantes auditées au total) :**
-
-| Module Lean | `rc` | Durée V2 | Constantes auditées (`collectAxioms`) | Axiomes bruts déclarés | Dépendances axiomatiques observées | Fidélité de l'énoncé |
-|---|---|---|---|---|---|---|
-| `ArgCriterion` | `0` | 111.69 s | 10 | 0 | sous-ensemble de `{propext, Classical.choice, Quot.sound}` | `ne_zero_of_support` prouve la séparation convexe abstraite ($1 + e^w \neq 0$ si $\operatorname{Re}(e^{-i\varphi} w) < \pi\sin\varphi$, $\varphi \in (0,\pi)$) ; ne formalise pas le produit d'Euler de $Q_5$ ni le principe du maximum harmonique. |
-| `ArgBound.OnePrime` | `0` | 11.09 s | 2 | 0 | `{propext, Classical.choice, Quot.sound}` | `abs_im_log_one_sub_le_arcsin` borne $|\operatorname{Im}\operatorname{Log}(1-z)| \le \arcsin\|z\|$ pour $\|z\| < 1$. Conforme. |
-| `ArgBound.Criterion` | `0` | 9.88 s | 3 | 0 | `{propext, Classical.choice, Quot.sound}` | `ne_zero_of_euler_ratio` prouve $1 + \prod_i (1-u_i)/(1-v_i) \neq 0$ lorsque $\sum (\arcsin\|u_i\| + \arcsin\|v_i\|) < \pi$. Conforme. |
-| `ArgBound.TailInt` | `0` | 10.76 s | 2 | 0 | `{propext, Classical.choice, Quot.sound}` | `tsum_tail_rpow_le` borne $\sum_{n > N} n^{-\alpha} \le N^{1-\alpha}/(\alpha - 1)$ pour $\alpha > 1, N \ge 1$. Conforme. |
-| `ArgBound.Q5` | `0` | 15.87 s | 114 | 0 | `{propext, Classical.choice, Quot.sound}` | `q5_ne_zero` et `q5_ne_zero_arctan` prouvent l'absence de zéro de la fonction $q=5$ sous leur hypothèse respective $A_0(\sigma) < \pi$ ou $A_b(\sigma) < \pi$. **Voir réserve R2-1** : `q5_ne_zero_arctan` couvre `F18b` ($\sigma \ge 1.136$), mais **pas** `F18c` ($\sigma = 1.133$) ni `F18e` ($\sigma = 1.1323$). |
-| `Harmonic.TwoLayer` | `0` | 11.52 s | 42 | 0 | `{propext, Classical.choice, Quot.sound}` | Modèle jouet à deux couches de Dirichlet (`two_layer_zero_iff`, `two_layer_zero_iff_same`, `nacl_toy_zeros`). Les preuves `decide +kernel` n'introduisent pas `Lean.ofReduceBool`. Conforme. |
-| `AP0076d` (Rétro-PR #63) | `0` | 12.83 s | 17 | 0 | `{propext, Classical.choice, Quot.sound}` | 9 théorèmes arithmétiques et matriciels (sommes de carrés mod 8, Cauchy–Schwarz sur la trace/rang, divisibilité du déterminant). Conforme à `compile_output.txt`. |
-
-### 3.3 `VR-06` (`F18b–e`) et le pont Lean `Q5.lean`
-
-Notre réimplémentation indépendante `mpmath` à 80 chiffres (`v2_f18_q5_independent_check.py`, exécutée à `06:11:44Z` avant lecture de `RESULT.md`) et le rejeu Arb 160/200 bits (`E5`, `E6`, `E8`) concordent intégralement :
-
-| Niveau analytique | Seuil $\sigma$ testé | Réimplémentation V2 `mpmath` (80 dps, encadrement rigoureux) | Rejeu V2 Arb (`python-flint`) | Valeur producteur (`RESULT.md` / `e*_output.txt`) | Comparaison |
-|---|---|---|---|---|---|
-| `A0` (`Q5.lean` `q5_ne_zero`, `arcsin` seul) | `1.1510` / `1.1504` | `3.137179931 < π` / `3.141663263 > π` | — | Seuil ~`1.1504` | Concordant |
-| `Ab` (`Q5.lean` `q5_ne_zero_arctan` / `F18b`) | `1.1360` / `1.1350` | `3.139015634 < π` / `3.146990745 > π` | `[3.139015633578 ± 4.96e-13]` / `[3.146990744625 ± 5.60e-13]` | `U_arg = 1.136` | **Identique chiffre pour chiffre** |
-| `Ac` (`F18c`, borne jointe de Möbius en $p=5$) | `1.1330` / `1.1325` / `1.1323` | `3.137529880 < π` / `3.141533055 < π` / `3.143138356 > π` | `[3.137529879785 ± 3.79e-13]` à `1.133` | `U_arg = 1.133` | **Identique chiffre pour chiffre** |
-| `D(σ, φ)` (`F18e`, fonction d'appui à $\varphi = \frac{\pi}{2} + 0.035$) | `1.1323` | `D ∈ [+0.0002112007, +0.0004811665] > 0` (**certifié**) | `[+0.000467271152860 ± 2.54e-16]` (**certifié**) | `+0.000467271152860` (`certified: True`) | **Identique bit-à-bit** (inclus dans notre encadrement `mpmath`) |
-| `D(σ, φ)` (`F18e`, fonction d'appui à $\varphi = \frac{\pi}{2} + 0.035$) | `1.1322` | `D ∈ [-0.0005909463, -0.0003208662] < 0` (**échoue**) | `[-0.000334759923363 ± 2.71e-16]` (**échoue**) | `-0.000334759923363` (`certified: False`) | **Identique bit-à-bit** (inclus dans notre encadrement `mpmath`) |
-
-### 3.4 `F42` (`result/F42`) — Recertification complète des 19 bandes (CsCl et ZnS)
-
-- **Barrières préalables :** `torus_partition_check.py --selftest` (`4` arbres valides acceptés, `7` invalides rejetés), barrière des mutants sur `cert_cscl_2.4000.json` (`9/9 ALL_CAUGHT`), contrôles sur `cert_cscl_2.3625.json` (`--plant` : non certifié, `rc=0` ; `drop_leaf` : rejeté par `C1` avec Kraft `262143/262144`, `rc=2` ; `--sound` : `0` violation sur 70 boîtes et 40 points, `rc=0`).
-- **Comparaison ligne à ligne des 19 bandes** (certificats régénérés par `torus` fraîchement compilé avec `rustc 1.100.0`, puis vérifiés à l'aveugle par notre vérificateur indépendant `v2_f42_parallel_arb_check.py` en boules `flint.acb`/`flint.arb` 96 bits factorisées sur les 6 caractères premiers, et par `check_cert42.py` sur la falaise `zns [2.195, 2.200]`) :
-
-| Matériau & Bande | SHA-256 V2 vs Producteur (`E1/verdicts/*.txt`) | Feuilles | `o1` / `o2` V2 (`Acb`) | `worst_lower_bound` V2 (`Acb`/`Arb`) | `worst_lower_bound` Producteur | Verdict |
-|---|---|---|---|---|---|---|
-| `cscl [2.360,2.365]` | `b2593d2441a82a97...` (**identique 64/64 hex**) | 55 956 | 32 964 / 22 992 | `[+8.2371393e-6 ± 6.08e-15]` | `[+8.2371393e-6 ± 6.09e-15]` | **Certifié (`True`)** |
-| `cscl [2.355,2.360]` | `e58e38e090694c8c...` (**identique 64/64 hex**) | 64 258 | 36 220 / 28 038 | `[+4.7042008e-7 ± 2.61e-15]` | `[+4.7042008e-7 ± 2.61e-15]` | **Certifié (`True`)** |
-| `cscl [2.350,2.355]` | `38771a711e4fa590...` (**identique 64/64 hex**) | 74 522 | 40 020 / 34 502 | `[+1.8649595e-6 ± 1.74e-14]` | `[+1.8649595e-6 ± 1.74e-14]` | **Certifié (`True`)** |
-| `cscl [2.345,2.350]` | `827fadce7b7645bc...` (**identique 64/64 hex**) | 86 356 | 44 188 / 42 168 | `[+4.3041332e-6 ± 1.50e-15]` | `[+4.3041332e-6 ± 1.50e-15]` | **Certifié (`True`)** |
-| `cscl [2.340,2.345]` | `98d42ce0715a64f1...` (**identique 64/64 hex**) | 100 394 | 48 526 / 51 868 | `[+1.3019123e-6 ± 3.15e-14]` | `[+1.3019123e-6 ± 3.15e-14]` | **Certifié (`True`)** |
-| `cscl [2.335,2.340]` | `97fb072df86c4796...` (**identique 64/64 hex**) | 117 100 | 52 766 / 64 334 | `[+3.7133517e-6 ± 2.55e-14]` | `[+3.7133517e-6 ± 2.55e-14]` | **Certifié (`True`)** |
-| `cscl [2.330,2.335]` | `dde88d3ad7c67e28...` (**identique 64/64 hex**) | 139 766 | 57 436 / 82 330 | `[+1.7239954e-6 ± 9.21e-15]` | `[+1.7239954e-6 ± 9.21e-15]` | **Certifié (`True`)** |
-| `cscl [2.325,2.330]` | `ddccd1a39086248d...` (**identique 64/64 hex**) | 148 872 | 43 780 / 105 092 | `[+2.3495295e-6 ± 1.25e-14]` | `[+2.3495295e-6 ± 1.25e-14]` | **Certifié (`True`)** |
-| `cscl [2.320,2.325]` | `ad4d2200460b4993...` (**identique 64/64 hex**) | 183 740 | 47 672 / 136 068 | `[+8.3223783e-7 ± 2.31e-15]` | `[+8.3223783e-7 ± 2.31e-15]` | **Certifié (`True`)** |
-| `cscl [2.315,2.320]` | `985518176f66b93e...` (**identique 64/64 hex**) | 238 780 | 52 322 / 186 458 | `[+1.6029449e-6 ± 3.21e-14]` | `[+1.6029449e-6 ± 3.21e-14]` | **Certifié (`True`)** |
-| `cscl [2.310,2.315]` | `295f3ad64e5f5ff3...` (**identique 64/64 hex**) | 326 808 | 57 086 / 269 722 | `[+1.8546480e-6 ± 4.53e-14]` | `[+1.8546480e-6 ± 4.53e-14]` | **Certifié (`True`)** |
-| `zns [2.205,2.210]` | `532bbb98470da6ac...` (**identique 64/64 hex**) | 114 668 | 57 694 / 56 974 | `[+3.5306813e-7 ± 4.13e-15]` | `[+3.5306813e-7 ± 4.08e-15]` | **Certifié (`True`)** |
-| `zns [2.200,2.205]` | `784888ffba1bc650...` (**identique 64/64 hex**) | 140 728 | 66 554 / 74 174 | `[+1.3675413e-6 ± 2.33e-14]` | `[+1.3675413e-6 ± 2.28e-14]` | **Certifié (`True`)** |
-| `zns [2.195,2.200]` | `149c8d7bdb6d7e50...` (**identique 64/64 hex**) | 172 764 | 66 / 38 (`check_cert42.py`) | `[-2.3194052e-5 ± 4.67e-13]` (`check_cert42.py`) | `[-2.3194052e-5 ± 4.67e-13]` | **Rejeté (`False`, `rc=2`)** |
-| `zns [2.170..2.195]` (5 bandes) | **5/5 SHA-256 identiques** | 211k–465k | arrêt dès feuille < 0 | `< 0` sur chacune des 5 bandes | `< 0` (`rc=2`) sur chacune des 5 bandes | **Rejeté (`False`)** |
-
-### 3.5 `VR-03` (`F22c-cert`), `F41-a3`, `VR-05` (`F29`), `VR-13` (`F34`), `F35` et `F40` / `F40-a1` (`C2b`)
-
-1. **`VR-03` (`F22c-cert`, zéros rebelles de ZnS et CsCl) :**
-   - **Rejeu Arb 300 bits (`f22c_e1.py`) :** constantes de Madelung `CsCl = 1.76267477307099 ± 1.61e-15` et `ZnS = 1.63805505338879 ± 5.77e-16` ; identités modulaires thêta à `6e-89` ; majorants vrais $Z_{\mathbb{Z}^3}$ `M = 105.623` (ZnS) et `44.4357` (CsCl) ; Rouché `2.64058e-13 < 7.80014e-9` (ZnS) et `2e-13 < 1.03e-8` (CsCl) ; témoin négatif `C5` rejeté (`7.80e-7 > 7.80e-9`).
-   - **Réimplémentation indépendante `mpmath` 60 dps (`v2_f22c_independent_mpmath.py`, sans FLINT) :**
-     - `ZnS` : racine raffinée `1.761731613161768128977 + 12.30443946737519362582i` (`|Z| = 3.04e-55`), enroulement discret à 24 points sur $|s - s_*| = 10^{-6}$ égal à `1.000000` ($\min |Z| = 7.80013 \times 10^{-7}$) — **accord sur les 20 chiffres significatifs** avec le centre Arb `[1.7617316131617681290, 12.304439467375193626]`.
-     - `CsCl` : racine raffinée `1.854884140749011857403 + 45.30971196384433754778i` (`|Z| = 0.0` à 60 dps), enroulement discret sur $|s - s_*| = 10^{-6}$ égal à `1.000000` ($\min |Z| = 1.02941 \times 10^{-6}$) — **accord sur les 20 chiffres significatifs** avec le centre Arb `[1.8548841407490118574, 45.309711963844337548]`.
-2. **`F41-a3` (dominance du diamant, v3) :**
-   - `dom_diamond_v3.py` : tous les contrôles (`PI, C1–C6, B0, B1, PRED`) passent avant affichage ; `sigma_dom = 4413/2000 = 2.2065`, marge `[0.007231534864 ± 9.44e-15]`.
-   - `mutants_f41.py` : **`caught 5/5 ALL_CAUGHT`** (`tail_dropped_from_margin`, `tail_without_4_power`, `tail_div20`, `tail_div15`, `wrong_lattice`, chacun `rc=2, wrote=False`).
-3. **`VR-05` (`F29`, holdout $t \in [150, 400]$, palier X) :**
-   - Rejeu `analyse29.py` identique au tableau de `RESULT.md` : `nacl` 18 zéros (`mean=0.021`, `P0` tient), `col` 33 zéros (`A: 0.126` vs `B: 0.124`, **`P1` échoue**), `pent2` 59 zéros (`A: 0.131`, `P2` tient), `tri3` `0` et `pent` `0` (`P3` tient).
-4. **`VR-13` (`F34`, échec de la troncature non friable) :**
-   - Rejeu `torus` à `M=50, N=20000, cap=20 000 000, pad=0.05` sur `cscl 2.3550` : `UNDECIDED nodes=20000001 open=39 min|Ztrunc| centre=0.1206 slack=0.1191`, reproduisant exactement le mur de slack documenté dans `F34/RESULT.md`.
-5. **`F35` (densité de Jessen Monte Carlo, fenêtre réduite `K = 20 000`) :**
-   - Rejeu aveugle `jessen.py 20000 20000` : contrôles `C1–C4` tous validés ; `c = 0.051486 ± 0.002091` (`pred_F40 = 2.3335`, `tol_F40 = 2`, `insample_F37 = 5.227`), cohérent à `0.04 σ` avec l'exécution figée `K = 200 000` du producteur (`c = 0.051410 ± 0.000685`, `pred_F40 = 2.33`).
-6. **`F40` et `F40-a1` (`C2b`, Arb 1000 bits) :**
-   - Audit des 10 rectangles depuis `align_checkpoint.json` : les 5 intervalles `G11–G15` ont un enroulement `[± 3.9e-6]` (`0`), les bandes `B12, B13, B15, B16` valent `0`, et `B14` vaut `[1.00000 ± 2.77e-6]` (`TOTAL = [1.0000 ± 3.28e-5]`, compatible avec `W ∈ {1, 2, 3, 4}` de `F35`).
-   - Recalcul complet de zéro en Arb 1000 bits de la bande `B14` entière (`258` segments, `299.3 s`) : `[1.00000 ± 2.77e-6]`, **`mid_diff = 0`** par rapport au checkpoint archivé.
-   - **Recalcul complet de zéro en Arb 1000 bits des `802/802` segments de `G13` pour `C2b` (`F40-a1`) :**
-     - Chiffres V2 aveugles (`07:53:19Z`) : `winding(g, G13) = [1.0000 ± 2.77e-5] (pieces=802)`, `difference (g - Z) = [1.0000 ± 3.15e-5]`, `C2b PASS = True`.
-     - Chiffres producteur (`c2b_output.txt`, ouvert à `07:53:32Z`) : `C2b winding of g on G13 [1.0000 +/- 2.77e-5] pieces 802`, `pass [1.0000 +/- 3.15e-5]`. **Concordance bit-à-bit exacte.**
+Chronologie vérifiée (`logs/02_chronology_audit.log`) : `0` inversion `result < prereg`. En particulier `prereg/F35-pred` (`18:47:26Z`) précède `result/F40` (`22:16:33Z`) de **3 h 29 m**, et `prereg/F40-a1` (`22:21:07Z`) précède le lancement de `C2b` (`04:07:23Z` le 21 déc.) de **5 h 46 m**.
 
 ---
 
-## 4. Écarts, réserves techniques et points d'attention (R2-1 à R2-6)
+### 3.2 P-A — Lean : `Q5.lean` (`q5_ne_zero_arctan`) et certification complète des 16 fichiers
 
-- **R2-1 (Écart de domaine dans la docstring de `lean/ArgBound/Q5.lean` et `lean/ArgBound/README.md`) :**
-  À la ligne 490 de `lean/ArgBound/Q5.lean`, la docstring de `q5_ne_zero_arctan` indique : *« Main theorem, arctan form (the inequality A(σ) < π certified by F18b/c/e in Arb) »*, et `lean/ArgBound/README.md` (lignes 28–30) n'a pas été mis à jour après R9. Or l'hypothèse `hA` de `q5_ne_zero_arctan` est :
-  $$A_b(\sigma) := 2\sum_{p \equiv 2,3 \pmod 5} \arctan(p^{-\sigma}) + \arcsin(5^{-\sigma}) + \arcsin(3\cdot 5^{-\sigma}) < \pi.$$
-  Cette hypothèse est vraie pour **`F18b` ($\sigma \ge 1.136$, $A_b(1.136) = 3.1390156 < \pi$)**, mais elle est **strictement fausse pour `F18c` ($\sigma = 1.133$, $A_b(1.133) = 3.1631104 > \pi$)** — qui utilise la borne circulaire jointe de Möbius $\arcsin(4r/(1+3r^2))$ en $p=5$, non formalisée dans `Q5.lean` — et **strictement fausse pour `F18e` ($\sigma = 1.1323$, $A_b(1.1323) = 3.1688066 > \pi$ et $A_c(1.1323) = 3.1431384 > \pi$)** — qui repose sur la fonction d'appui inclinée à $\varphi = \pi/2 + 0.035$. Le noyau Lean de `q5_ne_zero_arctan` ferme donc le pont analytique jusqu'à **`1.136` (`F18b`) uniquement**, tandis que `1.133` (`F18c`) et `1.1323` (`F18e`) restent appuyés sur les preuves à la main `c.1` et `d.1` (avec le lemme abstrait `ArgCriterion.ne_zero_of_support` pour la seule étape de séparation convexe).
-- **R2-2 (Contrôles de `F18e` sur le terme cible $\pi\sin\varphi$) :**
-  Nous confirmons la réserve déjà notée dans `VERIFY_de.md` : les points de contrôle `C5` (`second_hand_values.json`) ne testent que $R(\sigma, \varphi)$ à $\varphi \le \pi/2$ et aucun contrôle ne teste directement $\pi\sin\varphi$ pour $\varphi > \pi/2$. Notre réimplémentation indépendante `mpmath` 80 dps (`v2_f18_q5_independent_check.py`) élimine toutefois tout risque de bug dans `f18_e8.py` sur ce terme.
-- **R2-3 (Référence croisée `F41` vs `F32` dans `experiments/F42_smooth_torus/RESULT.md`, ligne 11) :**
-  `F42/RESULT.md` écrit pour la blende (ZnS) : *« Re s ≥ 2.200, with zinc blende dominance from F41, σ = 2.2065 »*. `F41` porte sur le **diamant** (poids tous $+1$), tandis que la dominance de la **blende (ZnS)** ($\sigma_{\text{dom}} = 2.2065$) provient de **`F32`** (`F32_dominance/E1/dom_arb.py`). Numériquement les deux seuils coïncident car $|a_{\text{ZnS}}(n)| = a_{\text{diamant}}(n)$ couche par couche (les sous-réseaux pair $0 \pmod 4$ et impair $3 \pmod 8$ étant disjoints), mais la citation exacte pour ZnS est `F32` (déjà vérifié en V2 au Lot 1).
-- **R2-4 (Fenêtre du scanner `harm.py` dans `F29`) :**
-  Comme déjà documenté dans la section de correction de `F29/RESULT.md`, `harm.py` a enregistré des candidats dans $\sigma \in [1.5, 2.6]$ au lieu de $[1.55, 2.25]$, et `nacl` présente 18 zéros (10 dans la fenêtre stricte) contre l'estimation $\ge 20$ mentionnée entre parenthèses dans `PREREG.md`. Aucun des quatre verdicts `P0–P3` n'est affecté, et `F29` demeure au palier exploratoire X (flottant non certifié).
-- **R2-5 (Indépendance des tirages `C1` dans `F35/E1/jessen.py`, ligne 63) :**
-  Le commentaire de `C1` indique *« same seed »* entre `N = 20000` (`block = 500`) et `N = 50000` (`block = 200`), mais `rng.uniform(0, 2*pi, size=(kb, N+1))` tire des tableaux de largeurs différentes (`20001` vs `50001`), de sorte que `La` et `Lb` ne partagent pas les mêmes phases $\theta_p$ (alors que `La` réutilise les `K/4` premiers échantillons de `L`). La formule `3 * math.hypot(sa, sb)` utilisée à la ligne 65 est néanmoins statistiquement valide pour deux tirages indépendants.
-- **R2-6 (Regex `^axiom ` dans `repro/lean_certify.sh` et avertissements Lean bénins) :**
-  Dans `repro/lean_certify.sh` ligne 31, `grep -nE "^axiom "` ne détecterait pas un `  axiom` indenté à l'intérieur d'un `namespace` s'il n'était pas atteint par les `#print axioms` listés. Notre audit métaprogrammé `Lean.collectAxioms` inspecte toutes les constantes du `.olean` compilé et garantit `0` axiome utilisateur dans les 16 modules + `AP0076d`. Par ailleurs, `Q5.lean` émet 26 avertissements bénins de dépréciation Mathlib (`if_pos`/`if_neg`/`Set.mem_setOf_eq`) et `TwoLayer.lean` un avertissement de variable inutilisée (`h₂` ligne 152), sans impact logique.
+#### (1) Rejeu de `bash repro/lean_certify.sh` et compilation des 16 fichiers sur Mathlib épinglé
+
+- **Commande non modifiée `bash repro/lean_certify.sh`** (`logs/03_lean_certify_r1_retest.log`) : retourne **`rc = 1` (`FAIL ... rc=127 ... FAILED`)** sur cette VM, car le script code en dur `/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean` et `/mnt/data/xdev-cache/leech-olean`. Cela prouve deux choses : (i) le **correctif R-1 (`0d84935`) fonctionne** (plus de faux vert `ALL OK` sur `rc=127`), et (ii) le script reste **non reproductible tel quel hors de la machine du producteur** sans variable d'environnement de surdéfinition.
+- **Compilation fraîche des 16 fichiers sur le Mathlib épinglé du manifeste** (`85e3a25e006c35636f0e53b0e9296caca2685bc0`, `logs/12_v2b_PA_all16_lean_fresh.log`) + **audit métaprogrammé `Lean.collectAxioms` sur les 306 constantes** :
+
+| # | Module Lean (`repro/lean_certify.sh`) | `rc` | Durée V2b | Durée prod. (`lean_certify_output.txt`) | `#print axioms` | Constantes `collectAxioms` | Axiomes bruts / hors standard | Hypothèses explicites du théorème principal (toutes en hypothèses, `0` axiome) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `ArgCriterion` | `0` | 117.85 s | 92 s | 6 | 10 | 0 / 0 | `ne_zero_of_support` : `hc : c ≠ 0`, `hφ : 0 < φ ∧ φ < π`, `hsum`, `hbd`, `hlt : ∑' k < π sin φ` |
+| 2 | `ArgBound.OnePrime` | `0` | 13.03 s | 17 s | 2 | 2 | 0 / 0 | `abs_im_log_one_sub_le_arcsin` : `hz : ‖z‖ < 1` |
+| 3 | `ArgBound.Criterion` | `0` | 11.41 s | 15 s | 3 | 3 | 0 / 0 | `ne_zero_of_euler_ratio` : `hc : c ≠ 0`, `hu/hv : ‖·‖ < 1`, sommabilités, `hlt : ∑ (arcsin‖u‖+arcsin‖v‖) < π` |
+| 4 | `ArgBound.TailInt` | `0` | 12.47 s | 16 s | 2 | 2 | 0 / 0 | `tsum_tail_rpow_le` : `hα : 1 < α`, `hN : 1 ≤ N` |
+| 5 | `ArgBound.Q5` | `0` | 17.75 s | 39 s | 8 | 114 | 0 / 0 | `q5_ne_zero` : `hs : 1 < s.re`, `hA` (`arcsin`) ; **`q5_ne_zero_arctan`** : `hs : 1 < s.re`, `hA` (`arctan` + `arcsin(5^-σ) + arcsin(3·5^-σ) < π`) |
+| 6 | `Harmonic.TwoLayer` | `0` | 13.55 s | 25 s | 12 | 42 | 0 / 0 | `two_layer_zero_iff` / `two_layer_zero_iff_same` : `ha, hb, hn1, hn2 > 0`, `n1 ≠ n2` (`decide +kernel` sans `Lean.ofReduceBool`) |
+| 7 | `Harmonic.Checkerboard` | `0` | 12.48 s | 19 s | 5 | 35 | 0 / 0 | `checkerboard_factorisation` : hypothèse explicite `jacobi` (deux carrés) et `1 < s.re` |
+| 8 | `Harmonic.Triangular` | `0` | 13.82 s | 14 s | 2 | 9 | 0 / 0 | `triangular_factorisation` : hypothèse explicite `eisenstein` et `1 < s.re` |
+| 9 | `Harmonic.InfiniteZeros` | `0` | 11.37 s | 14 s | 4 | 5 | 0 / 0 | `crystal_infinitely_many_zeros` : `‖f n‖ ≤ g n`, sommabilité de `g` sur `> 3/2`, zéro `z0`, point `w` (`LSeries f w ≠ 0`) |
+| 10 | `Harmonic.R3Summable` | `0` | 14.95 s | 26 s | 4 | 29 | 0 / 0 | `r3_LSeriesSummable` : `3/2 < σ` (sans hypothèse externe) ; corollaire sous `‖f n‖ ≤ r3 n`, `z0`, `w` |
+| 11 | `Harmonic.RelativeDensity` | `0` | 26.33 s | 50 s | 6 | 10 | 0 / 0 | `zeros_relatively_dense_generic` : sommabilité `> σ1`, zéro `z0`, point `w` non nul, `ε > 0` |
+| 12 | `Harmonic.CrystalDensity` | `0` | 11.30 s | 12 s | 1 | 1 | 0 / 0 | `crystal_zeros_relatively_dense_r3` : `‖f n‖ ≤ r3 n`, `z0`, `w` dans `Re > 3/2`, `ε > 0` |
+| 13 | `Harmonic.Chi3Mathlib` | `0` | 11.29 s | 13 s | 5 | 12 | 0 / 0 | `triangular_factorisation_LFunction` : hypothèse explicite `eisenstein` et `1 < s.re` |
+| 14 | `Harmonic.ZeroCount` | `0` | 15.50 s | 18 s | 3 | 11 | 0 / 0 | `crystal_zeros_linear_lower_bound_r3` : `‖f n‖ ≤ r3 n`, `z0`, `w` dans `Re > 3/2`, `ε > 0` |
+| 15 | `Harmonic.ZeroUpperBound` | `0` | 12.05 s | 22 s | 2 | 5 | 0 / 0 | `LSeries_zero_count_le` : sommabilité, `‖f n‖ ≤ g n`, `0 < r < R`, `σ1 < c.re - R`, `LSeries f c ≠ 0` |
+| 16 | `Harmonic.ZeroCountTwoSided` | `0` | 37.02 s | 71 s | 5 | 16 | 0 / 0 | `crystal_zeros_two_sided_r3` : `‖f n‖ ≤ r3 n`, **`hf1 : f 1 ≠ 0`** (exclut le diamant), `z0`, `w` dans `Re > 3/2`, `ε > 0` |
+
+Chaque constante parmi les **306 constantes** compilées dépend exclusivement d'un sous-ensemble de `{propext, Classical.choice, Quot.sound}` (`0` `sorryAx`, `0` `Lean.ofReduceBool`, `0` `axiom` utilisateur).
+
+#### (2) Audit de fidélité de `q5_ne_zero_arctan` (copie littérale de `lean/ArgBound/Q5.lean`, lignes 490–495)
+
+```lean
+/-- **Main theorem, arctan form (the inequality A(σ) < π certified by F18b/c/e in Arb).** -/
+theorem q5_ne_zero_arctan (s : ℂ) (hs : 1 < s.re)
+    (hA : 2 * ∑' p : {p : ℕ // p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3)}, Real.arctan ((p : ℝ) ^ (-s.re))
+          + Real.arcsin ((5 : ℝ) ^ (-s.re)) + Real.arcsin (3 * (5 : ℝ) ^ (-s.re)) < Real.pi) :
+    (1 / 2 : ℂ) * (1 + 3 * (5 : ℂ) ^ (-s)) * riemannZeta s
+      + (1 / 2 : ℂ) * LSeries (fun n => (χ5 n : ℂ)) s ≠ 0 := by
+```
+
+**Fidélité en une phrase :** L'énoncé Lean prouve bien que $\frac{1}{2}(1 + 3\cdot 5^{-s})\zeta(s) + \frac{1}{2} L(\chi_5, s) \neq 0$ pour $\operatorname{Re}(s) > 1$ sous l'hypothèse explicite $A_b(\sigma) := 2 \sum_{p \equiv 2,3 \pmod 5} \arctan(p^{-\sigma}) + \arcsin(5^{-\sigma}) + \arcsin(3 \cdot 5^{-\sigma}) < \pi$, mais **contrairement à sa docstring (`F18b/c/e`) et à la formulation du journal, cette inégalité est celle de `F18b` uniquement, pas celle de `F18c` ni celle de `F18e`**.
+
+#### (3) Test de non-vacuité (leçon VR-02 / R9) — **ÉCART MAJEUR SUR F18c ET F18e**
+
+Notre script indépendant [`v2b_PA_q5_exact_threshold.py`](file:///home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/v2_gemini_2026-12-21/v2b_PA_q5_exact_threshold.py) (`logs/13_v2b_PA_q5_nonvacuity_threshold.log`) évalue l'hypothèse exacte `hA` ($A_b(\sigma) < \pi$) en **Arb 200 bits** et calcule les racines exactes $A(\sigma^*) = \pi$ en **`mpmath` 80 dps** :
+
+| Seuil $\sigma$ | Rôle dans F18 / Lean | $A_b(\sigma)$ (Arb 200 bits) — hypothèse `hA` de `q5_ne_zero_arctan` | $A_b(\sigma) - \pi$ (Arb 200 bits) | Statut de `hA` (`A_b < π`) | $A_c(\sigma)$ (`F18c`, borne jointe $p=5$) |
+|---|---|---|---|---|---|
+| `1.15040943246` | Seuil exact $\sigma_0^*$ de `q5_ne_zero` (`arcsin`) | `3.02988... < π` | `< 0` | **VRAIE** | `< π` |
+| **`1.1360`** | **Seuil certifié `F18b`** (`E5`) | `[3.139015633578 ± 4.96e-13]` | `[-0.0025770200 ± 1.23e-11]` | **VRAIE (non vacante)** | `[3.113807747789 ± 3.18e-13]` (`< π`) |
+| **`1.13567610176`** | **Seuil exact $\sigma_b^*$ de `q5_ne_zero_arctan`** | Encadré en Arb : $A_b(1.135676002) > \pi$ et $A_b(1.135676202) < \pi$ | `0` | **FRONTIÈRE EXACTE** | `< π` |
+| `1.1350` | Juste sous `F18b` | `[3.146990744625 ± 5.60e-13]` | `[+0.0053980910 ± 3.50e-11]` | **FAUSSE** | `[3.121659260559 ± 5.75e-13]` (`< π`) |
+| **`1.1330`** | **Seuil certifié `F18c`** (`E6`) | `[3.163110409471 ± 2.32e-13]` | **`[+0.021517756 ± 1.20e-10]`** | **STRICTEMENT FAUSSE** | `[3.137529879785 ± 3.79e-13]` (`< π`, seuil $\sigma_c^* = 1.13249257$) |
+| **`1.1323`** | **Seuil certifié `F18e`** (`E8`, titre `RESULTS_LOG`) | `[3.168806637886 ± 5.31e-13]` | **`[+0.027213984 ± 2.96e-10]`** | **STRICTEMENT FAUSSE** | `[3.143138356073 ± 1.83e-13]` (**FAUSSE aussi**, $> \pi$) |
+
+**Verdict P-A sur `q5_ne_zero_arctan` : `écart` (écart majeur de portée / non-vacuité par rapport à la docstring `F18b/c/e` et au seuil F18 `Re s ≥ 1,1323`).**
+- Pour **`F18b` ($\operatorname{Re}(s) \ge 1.136$)** : `q5_ne_zero_arctan` est **confirmé et non vacant** (marge $2.58 \times 10^{-3}$ sous $\pi$).
+- Pour **`F18c` ($\sigma = 1.133$)** : l'hypothèse `hA` est fausse de `+0.02152` ; il manque en Lean la borne circulaire jointe de Möbius $\arcsin(4r/(1+3r^2))$ pour $p=5$.
+- Pour **`F18e` ($\sigma = 1.1323$)** : les deux bornes `A_b` et `A_c` sont fausses ; `F18e` utilise la fonction d'appui inclinée ($\varphi = \pi/2 + 0.035$), dont seule l'étape abstraite finale est dans `ArgCriterion.ne_zero_of_support` (non reliée au produit d'Euler de `Q5.lean`).
+
+---
+
+### 3.3 P-B — `F42` (tore friable $M=13, N=20\,000$, ordre 2, CsCl & ZnS)
+
+#### (1) Porte des 9 mutants, selftest partition et 3 contrôles (bande haute `cscl [2.360, 2.365]`)
+
+Exécutés dans le dossier vierge `/home/antigravity/v2_verify/f42_scratch/` (`logs/08a_f42_build_mutants_and_top.log`, `logs/08b_f42_all_torus_and_controls.log`) :
+- `torus_partition_check.py --selftest` : `4 valid trees accepted, 7 invalid trees rejected`.
+- `mutants.py` sur `cert_cscl_2.4000.json` (SHA-256 `ef91501dfdd7eeda1712e5327641a595f93c176e2f7c5afc8d06744292ad2449`) :
+  - `baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree'] -> OK`
+  - `drop_quadratic_remainder     CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])`
+  - `plus_linear_term             CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])`
+  - `drop_first_order_variation   CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])`
+  - `E_not_added_to_slack         CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])`
+  - `E_zero                       CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])`
+  - `nonsmooth_dropped            CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])`
+  - `nonsmooth_zeroed             CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])`
+  - `tail_halved                  CAUGHT (T1 rc=2 FAIL ['C2_tail_formula_exceeds_lower_bound_of_true_tail'])`
+  - `partition_bypassed           CAUGHT (T2 rc=0: crafted non-cover accepted)`
+  - **`mutants caught: 9/9 ALL_CAUGHT`**
+- Contrôles sur `cert_cscl_2.3625.json` (`b2593d2441a82a97cfac00743b2d3de884412648f8284bd14b0240c1da179d22`) :
+  - `--plant` : `certified=False worst_lower_bound=[-0.10434448 +/- 6.11e-10]` → `C3_planted_zero_not_certified: pass`, `rc = 0` (`18 s`).
+  - `drop_leaf` : `C1_complete_tree_drop_leaf: FAIL {'kraft': '262143/262144', 'leaves': 55955, 'exact_partition': False}`, `rc = 2` (`2 s`).
+  - `--sound` : `C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}`, `C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00453056 +/- 4.65e-9]', 'slack_decomposition': True}`, `rc = 0` (`31 s`).
+
+#### (2) Comparaison ligne à ligne des 19 bandes (dont les 5 bandes prioritaires V2b)
+
+Les **19 certificats** régénérés par `torus` (`rustc 1.100.0`) dans le dossier vierge produisent **19/19 empreintes SHA-256 identiques bit-à-bit** aux fichiers `E1/verdicts/*.txt` du producteur. Les 19 bandes ont toutes été vérifiées en boules Arb/Acb 96 bits par notre vérificateur multi-cœurs indépendant [`v2_f42_parallel_arb_check.py`](file:///home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/v2_gemini_2026-12-21/v2_f42_parallel_arb_check.py), et `check_cert42.py` **non modifié** a en outre été exécuté directement sur `cscl [2.360, 2.365]` (`314 s`, `rc=0`) et sur **les 6 bandes ZnS en échec `[2.170, 2.200]`** (`logs/16` et `logs/17`) :
+
+| Bande (★ = fenêtre min. V2b) | SHA-256 V2b vs Producteur | Feuilles | `v2_f42_parallel_arb_check.py` (Acb/Arb 96 bits) | `check_cert42.py` non modifié (V2b) | Producteur (`E1/verdicts/*.txt`) | Statut |
+|---|---|---|---|---|---|---|
+| ★ `cscl [2.360, 2.365]` | `b2593d24...` (**64/64 hex**) | 55 956 | `[+8.2371393e-6 ± 6.08e-15]` (`o1=32964, o2=22992`, `40.2 s`) | **`[+8.2371393e-6 ± 6.09e-15]`** (`rc=0`, `314 s`) | `[+8.2371393e-6 ± 6.09e-15]` (`rc=0`) | **Certifiée** |
+| `cscl [2.355, 2.360]` | `e58e38e0...` (**64/64 hex**) | 64 258 | `[+4.7042008e-7 ± 2.61e-15]` (`45.4 s`) | non exécuté *(est. ~360 s)* | `[+4.7042008e-7 ± 2.61e-15]` (`rc=0`) | **Certifiée** |
+| `cscl [2.350, 2.355]` | `38771a71...` (**64/64 hex**) | 74 522 | `[+1.8649595e-6 ± 1.74e-14]` (`54.2 s`) | non exécuté *(est. ~420 s)* | `[+1.8649595e-6 ± 1.74e-14]` (`rc=0`) | **Certifiée** |
+| `cscl [2.345, 2.350]` | `827fadce...` (**64/64 hex**) | 86 356 | `[+4.3041332e-6 ± 1.50e-15]` (`62.9 s`) | non exécuté *(est. ~490 s)* | `[+4.3041332e-6 ± 1.50e-15]` (`rc=0`) | **Certifiée** |
+| `cscl [2.340, 2.345]` | `98d42ce0...` (**64/64 hex**) | 100 394 | `[+1.3019123e-6 ± 3.15e-14]` (`73.8 s`) | non exécuté *(est. ~580 s)* | `[+1.3019123e-6 ± 3.15e-14]` (`rc=0`) | **Certifiée** |
+| ★ `cscl [2.335, 2.340]` | `97fb072d...` (**64/64 hex**) | 117 100 | **`[+3.7133517e-6 ± 2.55e-14]`** (`o1=52766, o2=64334`, `86.5 s`) | non exécuté *(est. ~680 s > 600 s)* | `[+3.7133517e-6 ± 2.55e-14]` (`rc=0`) | **Certifiée** |
+| `cscl [2.330, 2.335]` | `dde88d3a...` (**64/64 hex**) | 139 766 | `[+1.7239954e-6 ± 9.21e-15]` (`105.2 s`) | non exécuté *(est. ~820 s)* | `[+1.7239954e-6 ± 9.21e-15]` (`rc=0`) | **Certifiée** |
+| `cscl [2.325, 2.330]` | `ddccd1a3...` (**64/64 hex**) | 148 872 | `[+2.3495295e-6 ± 1.25e-14]` (`117.3 s`) | non exécuté *(est. ~910 s)* | `[+2.3495295e-6 ± 1.25e-14]` (`rc=0`) | **Certifiée** |
+| `cscl [2.320, 2.325]` | `ad4d2200...` (**64/64 hex**) | 183 740 | `[+8.3223783e-7 ± 2.31e-15]` (`143.7 s`) | non exécuté *(est. ~1 130 s)* | `[+8.3223783e-7 ± 2.31e-15]` (`rc=0`) | **Certifiée** |
+| `cscl [2.315, 2.320]` | `98551817...` (**64/64 hex**) | 238 780 | `[+1.6029449e-6 ± 3.21e-14]` (`187.2 s`) | non exécuté *(est. ~1 480 s)* | `[+1.6029449e-6 ± 3.21e-14]` (`rc=0`) | **Certifiée** |
+| ★ `cscl [2.310, 2.315]` | `295f3ad6...` (**64/64 hex**) | 326 808 | **`[+1.8546480e-6 ± 4.53e-14]`** (`o1=57086, o2=269722`, `263.0 s`) | non exécuté *(est. ~2 050 s > 600 s)* | `[+1.8546480e-6 ± 4.53e-14]` (`rc=0`) | **Certifiée** |
+| ★ `zns [2.205, 2.210]` | `532bbb98...` (**64/64 hex**) | 114 668 | **`[+3.5306813e-7 ± 4.13e-15]`** (`o1=57694, o2=56974`, `63.2 s`) | non exécuté *(est. ~510 s)* | `[+3.5306813e-7 ± 4.08e-15]` (`rc=0`) | **Certifiée** |
+| `zns [2.200, 2.205]` | `784888ff...` (**64/64 hex**) | 140 728 | `[+1.3675413e-6 ± 2.33e-14]` (`o1=66554, o2=74174`, `78.3 s`) | non exécuté *(est. ~630 s)* | `[+1.3675413e-6 ± 2.28e-14]` (`rc=0`) | **Certifiée** |
+| ★ `zns [2.195, 2.200]` | `149c8d7b...` (**64/64 hex**) | 172 764 | `certified=False` (`< 0`) | **`[-2.3194052e-5 ± 4.67e-13]`** (`o1=66, o2=38`, `rc=2`) | `[-2.3194052e-5 ± 4.67e-13]` (`rc=2`) | **Échec reproduit** |
+| `zns [2.190, 2.195]` | `e9ffd8ad...` (**64/64 hex**) | 211 452 | `certified=False` (`< 0`) | **`[-7.2393480e-5 ± 3.65e-13]`** (`o1=138, o2=506`, `rc=2`) | `[-7.2393480e-5 ± 3.65e-13]` (`rc=2`) | **Échec reproduit** |
+| `zns [2.185, 2.190]` | `83f60688...` (**64/64 hex**) | 236 948 | `certified=False` (`< 0`) | **`[-7.9166076e-5 ± 2.01e-13]`** (`o1=75, o2=35`, `rc=2`) | `[-7.9166076e-5 ± 2.01e-13]` (`rc=2`) | **Échec reproduit** |
+| `zns [2.180, 2.185]` | `daf6f15f...` (**64/64 hex**) | 287 288 | `certified=False` (`< 0`) | **`[-9.9099931e-5 ± 4.13e-13]`** (`o1=32, o2=14`, `rc=2`) | `[-9.9099931e-5 ± 4.13e-13]` (`rc=2`) | **Échec reproduit** |
+| `zns [2.175, 2.180]` | `7a35805d...` (**64/64 hex**) | 357 652 | `certified=False` (`< 0`) | **`[-8.9041865e-5 ± 2.53e-13]`** (`o1=92, o2=80`, `rc=2`) | `[-8.9041865e-5 ± 2.53e-13]` (`rc=2`) | **Échec reproduit** |
+| `zns [2.170, 2.175]` | `ac9a072a...` (**64/64 hex**) | 465 738 | `certified=False` (`< 0`) | **`[-2.0095054e-5 ± 2.65e-13]`** (`o1=27, o2=22`, `rc=2`) | `[-2.0095054e-5 ± 2.65e-13]` (`rc=2`) | **Échec reproduit** |
+
+#### (3) Réimplémentation indépendante partielle (`v2b_PB_f42_independent_mpmath_and_grid.py`, `logs/14`)
+
+1. **Calcul indépendant du `slack` de `cscl [2.360, 2.365]` en `mpmath` 50 dps** (`528` termes $13$-friables) :
+   - Partie non friable `NS(2.360)` : `0.0660993042362332`
+   - Queue géométrique $\mathbb{Z}^3$ (`N = 20 000`) : `0.00152046159554935`
+   - Terme de variation en $\sigma$ (`E`) : `0.00453056464596516`
+   - **Total `slack` (`mpmath` 50 dps) = `0.0721503304777478`** (contre `0.0721503` annoncé — écart `3.05e-8`, identique sur tous les chiffres imprimés).
+2. **Contrôle sur `250` points aléatoires du tore $\mathbb{T}^6$ × `{2.360, 2.3625, 2.365}` (`750` évaluations `mpmath` 50 dps) :**
+   - `σ = 2.3600` : $\min |Z_S| = 0.2270055311$ (marge `+0.154855`, **`0` violation**)
+   - `σ = 2.3625` : $\min |Z_S| = 0.2269202451$ (marge `+0.154770`, **`0` violation**)
+   - `σ = 2.3650` : $\min |Z_S| = 0.2268330085$ (marge `+0.154683`, **`0` violation**)
+3. **Échantillonnage dense de la fonction complète $Z_{\text{CsCl}}(s)$ (`N = 100 000`, `33 336` couches non nulles, `24 012` points sur $\sigma \in [2.310, 2.365]$ pas `0.005`, $t \in [0, 100]$ pas `0.05`) :**
+   - Minimum global sur la grille : **`|Z_100k| = 0.21214774`** en `s = 2.3100 + 45.30i` (aucun zéro approché).
+   - Recroisement des 5 minima de grille par quadrature **Mellin-thêta exacte non tronquée en `mpmath` 95 dps** : `2.3100 + 45.30i` (`0.2121477401`), `2.3100 + 89.60i` (`0.232760131`), `2.3650 + 44.95i` (`0.2527362891`), `2.3650 + 90.00i` (`0.2920205293`), `2.3650 + 65.20i` (`0.2959873777`) — accord sur 8 chiffres significatifs.
+   - **Avertissement explicite :** un échantillonnage sur grille ne certifie rien. De plus, comme le divulgue le journal (`EXPLORATION.md`), les bandes de `F42` ont été choisies après une exploration en flottant (non à l'aveugle).
+
+---
+
+### 3.4 P-C — `F40` (addendum 1, `C2b`) et `F35` (`prereg/F35-pred`)
+
+- **Changement de conception post-échec (divulgué) :** `F40` initial avait rendu **NO VERDICT** parce que le témoin planté `C2` ($g = Z + \varepsilon \cdot 1.3^{-s}$) donnait un enroulement de `2.0000` au lieu de `1` (terme ajouté de taille comparable à $|Z|$). L'addendum `prereg/F40-a1` (gelé `5 h 46 m` avant l'exécution de `C2b`) remplace `C2` par `C2b` sans relancer le recensement de `Z`.
+- **Vérification géométrique et analytique de `C2b` ($g(s) = Z(s)\cdot (s - s_0)/(s - s_1)$ sur `G13`) :**
+  - `G13 = [1.55, 2.30] × [118.7478357152, 125.9996119420]`.
+  - $s_0 = 2 + 122.4i$ est **strictement intérieur à `G13`** (distance minimale au bord : `0.300000`).
+  - $s_1 = 3 + 122.4i$ est **strictement extérieur à `G13`** (distance horizontale au bord droit : `0.700000` ; hors du voisinage $R_0 = 0.04$ de tous les disques de Taylor avec marge `0.660000 > 0`).
+  - Par le principe de l'argument, $g$ ajoute exactement **1 zéro simple** et **0 pôle** dans `G13`, donc $\text{winding}(g, G_{13}) - \text{winding}(Z, G_{13}) = +1$ exactement.
+- **Comptage indépendant de toutes les 10 bandes `G11..B16` par méthode différente (`v2b_PC_f40_independent_arg_principle.py`, `logs/15`) :**
+  - **Méthode indépendante :** aucun modèle de Taylor (`acb_series`), aucun import de `f40.py` ; évaluation ponctuelle Acb 550 bits de l'intégrale de Mellin-thêta sur `[1, 180]` (vérifiée contre `mpmath` 140 dps pur sans FLINT à `1.43e-14` sur 3 points) + **subdivision adaptative du pas** le long des 35 arêtes (`891` évaluations, `17.3 s`, $\min |Z| = 0.112909$ sur toutes les frontières) :
+
+| Bande (`σ ∈ [1.55, 2.30]`) | Intervalle de $t$ | Comptage indépendant V2b (adaptatif Acb 550 bits) | Recalcul V2 Arb 1000 bits (modèle Taylor) | Chiffre producteur (`F40/RESULT.md` / `c2b_output.txt`) | Comparaison |
+|---|---|---|---|---|---|
+| `G11` | `[100.6184, 107.8702]` | `-0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.68e-6]`) | `0 ± 4e-6` | Identique |
+| `B12` | `[107.8702, 109.6831]` | `-0.0000000000` (**0**) | `0` (audit checkpoint `[± 2.10e-6]`) | `0` | Identique |
+| `G12` | `[109.6831, 116.9349]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.92e-6]`) | `0 ± 4e-6` | Identique |
+| `B13` | `[116.9349, 118.7478]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.72e-6]`) | `0` | Identique |
+| `G13` (`Z`) | `[118.7478, 125.9996]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.76e-6]`) | `0 ± 4e-6` | Identique |
+| **`B14`** | **`[125.9996, 127.8126]`** | **`+1.0000000000` (1)** | **`[1.00000 ± 2.77e-6]`** (`258` pièces, `mid_diff = 0`) | `1.00000 ± 2.8e-6` | **Identique bit-à-bit** |
+| `G14` | `[127.8126, 135.0643]` | `-0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.77e-6]`) | `0 ± 4e-6` | Identique |
+| `B15` | `[135.0643, 136.8773]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 2.68e-6]`) | `0` | Identique |
+| `G15` | `[136.8773, 144.1291]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 3.44e-6]`) | `0 ± 4e-6` | Identique |
+| `B16` | `[144.1291, 145.9420]` | `+0.0000000000` (**0**) | `0` (audit checkpoint `[± 2.96e-6]`) | `0` | Identique |
+| **Total `W`** | `[100.6184, 145.9420]` | **`+1.0000000000` (1)** | `[1.0000 ± 3.28e-5]` | `1.0000 ± 2.9e-5` | Identique |
+| **`G13` `C2b` (`g - Z`)** | `[118.7478, 125.9996]` | **`+1.0000000000` (+1)** | **`[1.0000 ± 3.15e-5]`** (`802/802` pièces, `913 s`) | `[1.0000 ± 3.15e-5]` (`802` pièces) | **Identique bit-à-bit** |
+
+- **Localisation indépendante du seul zéro de `B14` (`logs/15`) :**
+  $s^* = [1.649841268503624638040 \pm 1.63\times 10^{-22}] + [126.8904434955429253957 \pm 3.44\times 10^{-21}]i$, $|Z(s^*)| = [1.38 \times 10^{-57} \pm 2.3\times 10^{-65}]$, enroulement à 16 points sur $|s - s^*| = 10^{-4}$ égal à `1.000000`, et $t^*/T_2 = 13.99827458$ (écart `-0.001725` par rapport à $14\cdot T_2$).
+- **Audit de `F35` (`prereg/F35-pred`) :** la lecture directe du commit figé `prereg/F35-pred` (`logs/11`) confirme les chiffres inscrits avant `result/F40` : $c = 0.051410 \pm 0.000685$, $\hat{n} = c \cdot 45.3236 = \mathbf{2.33}$, tolérance `2`, règle de succès **`W ∈ {1, 2, 3, 4}`**. Avec $W = 1$, la règle est satisfaite au bord inférieur. Notre rejeu aveugle à échantillon réduit `jessen.py 20000 20000` (`logs/10b`) passe `C1–C4` et donne `c = 0.051486 ± 0.002091`, `pred_F40 = 2.3335` (`confirmé partiel` car `K = 20 000 < 200 000`).
+- **Rappel épistémique obligatoire :** *« prédiction non réfutée »* ne signifie pas *« loi confirmée »* ; la fenêtre de `F40` ne contient qu'**un seul zéro** (`B14`), ce qui donne une faible puissance statistique tant à l'alignement qu'au test de densité `F35` ($P(\text{Poisson}(2.33)=1) \approx 0.23$).
+
+---
+
+### 3.5 P-D — Hors périmètre (non vérifié et non cité comme vérifié)
+
+Conformément à P-D, aucun des éléments suivants n'a été vérifié ni cité comme vérifié : affirmations sur `691 / R₁ / H-F / échelle Planck–Hubble`, flâneries (`L1`, `ADM`, `ADM_HD.lean`), dépôt amont de rétro-ingénierie des chtoucas absolus, ni le moteur Rust `torus` pris comme preuve (il ne fournit qu'un arbre candidat ; seul le vérificateur Arb compte).
+
+---
+
+## 4. Écarts et réserves (R2b-1 à R2b-6)
+
+1. **`R2b-1` (ÉCART MAJEUR — non-vacuité / domaine de `lean/ArgBound/Q5.lean` `q5_ne_zero_arctan` et `lean/ArgBound/README.md`) :**
+   La docstring ligne 490 (*« the inequality A(σ) < π certified by F18b/c/e in Arb »*) et l'entrée `RESULTS_LOG.md` ligne 13 (*« l'inégalité que F18 certifie en Arb »*) surestiment la portée de `q5_ne_zero_arctan`. Nos calculs Arb 200 bits et `mpmath` 80 dps établissent le seuil exact $\sigma_b^* = 1.13567610176...$ : l'hypothèse `hA` est vraie pour **`F18b` (`1.136`)**, mais **strictement fausse pour `F18c` (`1.133`, $A_b - \pi = +0.02152$)** et **strictement fausse pour `F18e` (`1.1323`, $A_b - \pi = +0.02721$)**. Le demi-plan `Re s ≥ 1.1323` ne repose donc pas sur `q5_ne_zero_arctan`, mais sur la preuve manuelle `d.1` + `ArgCriterion.ne_zero_of_support` (non connecté au produit d'Euler de `Q5.lean`).
+2. **`R2b-2` (Portabilité de `repro/lean_certify.sh` et avertissements Lean) :**
+   Bien que R-1 soit corrigé (`FAIL`, `exit 1` sur `rc=127`), `repro/lean_certify.sh` code en dur `/mnt/data/home/xavkal/.elan/...` et `/mnt/data/xdev-cache/leech-olean` (`non reproductible tel quel` sur une autre machine sans surdéfinition). En outre, `grep -nE "^axiom "` (ligne 31) ne capterait pas un `  axiom` indenté non atteint par `#print axioms` (couvert ici par notre audit métaprogrammé `Lean.collectAxioms` sur 306 constantes). Avertissements bénins du compilateur : 26 dépréciations Mathlib dans `Q5.lean` (`if_pos`/`if_neg`/`Set.mem_setOf_eq`) et 1 variable inutilisée `h₂` ligne 152 de `TwoLayer.lean`.
+3. **`R2b-3` (Citation `F41` au lieu de `F32` dans `experiments/F42_smooth_torus/RESULT.md`, ligne 11) :**
+   Le texte attribue l'abscisse de dominance `2.2065` de la blende (ZnS) à `F41` (diamant non chargé) au lieu de `F32` (blende chargée). Les deux valeurs coïncident numériquement car $|a_{\text{ZnS}}(n)| = a_{\text{diamant}}(n)$, mais la référence exacte pour ZnS est `F32`.
+4. **`R2b-4` (Fenêtre de rejeu direct de `check_cert42.py` non modifié) :**
+   À cause de la limite de `600 s` par commande sur la VM distante, `check_cert42.py` non modifié (mono-cœur, `528` appels trigonométriques par feuille) a été exécuté directement sur **`cscl [2.360, 2.365]` (`314 s`, `rc=0`)** et sur **toutes les 6 bandes ZnS en échec `[2.170, 2.200]` (`rc=2`)**, tandis que les **19/19 bandes (`1 791 948` feuilles)** ont été intégralement certifiées en boules Arb/Acb 96 bits par notre vérificateur multi-cœurs indépendant (`v2_f42_parallel_arb_check.py`), reproduisant exactement les décomptes `o1`/`o2` et les 8 chiffres significatifs de `worst_lower_bound`.
+5. **`R2b-5` (Tirages indépendants dans `C1` de `F35/E1/jessen.py`, ligne 63) :**
+   Bien que le commentaire mentionne *« same seed »*, `La` (`N=20000, block=500`) et `Lb` (`N=50000, block=200`) tirent des matrices `rng.uniform` de largeurs différentes (`20001` vs `50001`) et ne partagent donc pas les mêmes phases $\theta_p$ (`3 * hypot(sa, sb)` reste valide pour des tirages indépendants).
+6. **`R2b-6` (Limites structurelles de `F40` / `F40-a1`) :**
+   Le comptage adaptatif indépendant (`v2b_PC_f40_independent_arg_principle.py`) vérifie les 10 bandes `G11..B16` en 550 bits avec contrôle de cohérence pas/demi-pas (`< 1e-4`), ce qui est une validation numérique très forte mais non un certificat d'enveloppe d'intervalle sur segment continu ; le certificat Arb 1000 bits rigoureux à modèles de Taylor a été rejoué de zéro sur `B14` (`258` pièces), `H4` (`38` pièces) et `G13 C2b` (`802/802` pièces), tandis que les autres arêtes des 9 bandes vides ont été vérifiées depuis `align_checkpoint.json`.
 
 ---
 
 ## 5. Ce que ce rapport ne montre pas
 
-1. **Un rejeu (et même une réimplémentation du vérificateur) ne prouve pas la puissance statistique d'un pré-enregistrement :** dans `F40` / `F40-a1`, la fenêtre hors échantillon ne contient qu'un seul zéro (`B14`), et le contrôle `C2b` a été redéfini par addendum (`prereg/F40-a1`) après l'échec de conception de `C2`, sans témoin négatif dédié dans `f40_c2b.py`. De même, dans `F18e`, la grille $\varphi > \pi/2$ provenait d'une exploration flottante post-`F18d` (explicitement déclarée *« Not a blind test »* dans `PREREG.md`).
-2. **Fenêtres partielles clairement délimitées :** pour `F35`, notre rejeu Monte Carlo a été exécuté à `K = 20 000` (1/10 de `K = 200 000`), d'où le verdict `confirmé partiel` ; pour `F40`, nous avons recalculé de zéro en Arb 1000 bits l'intégralité de la bande contenant le zéro (`B14`, `258` pièces), le bord `H4` (`38` pièces) et **100 % des `802` pièces de `G13` pour `F40-a1` (`C2b`)**, mais les autres bords des 9 bandes vides de `F40` ont été audités à partir de `align_checkpoint.json` (`confirmé partiel` sur le recensement complet `F40`, `confirmé` sur `F40-a1` `C2b`).
-3. **Portée exacte des théorèmes Lean :** les modules Lean vérifiés ne portent que sur leurs énoncés mathématiques précis (modèle jouet à deux couches dans `TwoLayer.lean`, borne `arctan` jusqu'à `1.136` dans `Q5.lean`, séparation convexe abstraite dans `ArgCriterion.lean`), sans couvrir la blende en dessous de `2.200`, ni la fluorite dans `F38`, ni aucune interprétation physique.
+- **(a)** Un rejeu (et même une réimplémentation indépendante) ne prouve pas que le pré-enregistrement (`PREREG`) était bien posé ni statistiquement puissant.
+- **(b)** Les bandes de `F42` ont été choisies après une exploration en flottant (`EXPLORATION.md`) et ne constituent pas un test à l'aveugle ; par ailleurs le moteur Rust `torus` ne constitue pas une preuve.
+- **(c)** L'échantillonnage de $Z_{\text{CsCl}}(s)$ sur grille (`24 012` points à `N = 100 000`) et les `250` points aléatoires sur $\mathbb{T}^6$ ne certifient rien.
+- **(d)** « `F40` non réfutée » ne signifie pas « loi d'alignement confirmée » (fenêtre courte à **un seul zéro** en `B14`), et le contrôle `C2b` est un **changement de conception après l'échec de `C2`**, sans témoin négatif dédié.
+- **(e)** Les énoncés Lean ne couvrent que ce qu'ils disent formellement (en particulier `q5_ne_zero_arctan` couvre `F18b` $\sigma \ge 1.136$ mais **pas** `F18c` `1.133` ni `F18e` `1.1323` ; `ZeroCountTwoSided` exige `f 1 ≠ 0` et exclut le diamant ; aucune affirmation physique n'est formalisée).
 
 ---
 
 **Signature :**
-*Vérification V2 réalisée par Google Gemini (via Antigravity) sur machine virtuelle Linux isolée (`x86_64`, `Intel Xeon @ 2.30GHz`, 4 vCPUs, 15 GiB RAM) le 2026-12-21 (05:58Z–07:56Z), assistance IA déclarée. Aucun palier promu.*
+Vérification V2b réalisée par Google Gemini (via Antigravity) sur machine virtuelle Linux isolée (`x86_64`, `Intel Xeon @ 2.30GHz`, 4 vCPUs, 15 GiB RAM), assistance IA déclarée. Aucun palier promu.

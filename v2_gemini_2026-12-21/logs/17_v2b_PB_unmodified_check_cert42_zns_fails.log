@@ -1,0 +1,57 @@
+=== V2b P-B: UNMODIFIED check_cert42.py ON ALL 6 EXPECTED-FAILING ZNS STRIPS [2.170, 2.200] ===
+UTC_START=2026-12-21T10:37:27Z
+--- zns [2.195,2.200] mid=2.1975 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 172764, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.195,2.200] M=13 N=20000 terms=414 slack=[0.0767976 +/- 7.59e-9] leaves=172764 first_order=66 second_order=38 certified=False worst_lower_bound=[-2.3194052e-5 +/- 4.67e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.195,2.200] rc=2
+--- zns [2.190,2.195] mid=2.1925 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 211452, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.190,2.195] M=13 N=20000 terms=414 slack=[0.0789192 +/- 3.58e-8] leaves=211452 first_order=138 second_order=506 certified=False worst_lower_bound=[-7.2393480e-5 +/- 3.65e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.190,2.195] rc=2
+--- zns [2.185,2.190] mid=2.1875 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 236948, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.185,2.190] M=13 N=20000 terms=414 slack=[0.0811152 +/- 2.11e-8] leaves=236948 first_order=75 second_order=35 certified=False worst_lower_bound=[-7.9166076e-5 +/- 2.01e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.185,2.190] rc=2
+--- zns [2.180,2.185] mid=2.1825 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 287288, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.180,2.185] M=13 N=20000 terms=414 slack=[0.0833890 +/- 1.01e-8] leaves=287288 first_order=32 second_order=14 certified=False worst_lower_bound=[-9.9099931e-5 +/- 4.13e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.180,2.185] rc=2
+--- zns [2.175,2.180] mid=2.1775 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 357652, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.175,2.180] M=13 N=20000 terms=414 slack=[0.0857439 +/- 2.83e-8] leaves=357652 first_order=92 second_order=80 certified=False worst_lower_bound=[-8.9041865e-5 +/- 2.53e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.175,2.180] rc=2
+--- zns [2.170,2.175] mid=2.1725 ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 465738, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.170,2.175] M=13 N=20000 terms=414 slack=[0.0881835 +/- 4.62e-8] leaves=465738 first_order=27 second_order=22 certified=False worst_lower_bound=[-2.0095054e-5 +/- 2.65e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+UNMODIFIED check_cert42.py zns [2.170,2.175] rc=2
+UTC_END=2026-12-21T10:40:03Z

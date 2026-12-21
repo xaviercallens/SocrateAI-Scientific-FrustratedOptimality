@@ -1,0 +1,60 @@
+=== V2b SETUP & PREREG SHA-256 VERIFICATION (2026-12-21T10:18:35Z) ===
+HEAD: de4ce18b79c75faff012ccd3dd60ba8e8b60f4a8
+e722183: e722183c5f5ba1d7d30fa50793850dddc50d55ef
+
+--- PREREG SHA-256 AT FROZEN TAGS vs HEAD ---
+  3830c011c5cd232e846bdbc6004fdc66d738533e5918e54da99a4bcb72efbbdc  prereg/F42:experiments/F42_smooth_torus/PREREG.md  (2026-12-20T11:56:10+01:00)
+  3fa4419f0b0a98035f6eef2dbc85c8f8867838c0c917eb7cab8a7531f8496178  prereg/F42-a1:experiments/F42_smooth_torus/PREREG.md  (2026-12-20T12:56:38+01:00)
+  5dd7210c02eaea3ee6f7da4ed4c6baade33d9e49a505ed50f5cace7a51e6f75c  prereg/F42-a2:experiments/F42_smooth_torus/PREREG.md  (2026-12-20T13:30:40+01:00)
+  49361da2d60ddb717174a675ef6872cba1ca3b8d3467343773be2ed66f4a9c9c  prereg/F42-a3:experiments/F42_smooth_torus/PREREG.md  (2026-12-20T14:38:37+01:00)
+  49361da2d60ddb717174a675ef6872cba1ca3b8d3467343773be2ed66f4a9c9c  HEAD:experiments/F42_smooth_torus/PREREG.md  (2026-12-21T11:13:32+01:00)
+  852b7176175e28a49e834e69970379370e3c6fa7b09390c4132074cfd0ff8660  prereg/F40:experiments/F40_beat_outofsample/PREREG.md  (2026-12-20T00:19:44+01:00)
+  e8974473338cfba10429b73d9cc4a00fa7069dff9d13bf2817dd871e276839df  prereg/F40-a1:experiments/F40_beat_outofsample/PREREG.md  (2026-12-20T23:21:07+01:00)
+  e8974473338cfba10429b73d9cc4a00fa7069dff9d13bf2817dd871e276839df  HEAD:experiments/F40_beat_outofsample/PREREG.md  (2026-12-21T11:13:32+01:00)
+  8586276eb6bfb76298b7abba10826f9294c3751d98770d78e255bc5ba23cff3f  prereg/F35:experiments/F35_jessen_density/PREREG.md  (2026-12-20T18:50:50+01:00)
+  e89adf7fa35b35974b5c25310d2f004138cc38cf346ed089292fc79b99b9d02f  prereg/F35-pred:experiments/F35_jessen_density/PREREG.md  (2026-12-20T19:47:26+01:00)
+  e89adf7fa35b35974b5c25310d2f004138cc38cf346ed089292fc79b99b9d02f  HEAD:experiments/F35_jessen_density/PREREG.md  (2026-12-21T11:13:32+01:00)
+  2b2a5d2a8f8ceaf5f9a3230303129ef3da07fc20eeab9f368fbb07753676b06e  prereg/F18-b:experiments/F18_beyond_lattices/PREREG.md  (2026-12-18T16:29:15+01:00)
+  6e67427e5d97080a9723bd3611e6936f483f5d5cda8fb6df99f3b9170d18819c  prereg/F18-c:experiments/F18_beyond_lattices/PREREG.md  (2026-12-18T18:02:02+01:00)
+  d4481845a771f81144dbfeb3dd3ce774bd8c29188d31e8df3d6cf54924f416a5  prereg/F18-e:experiments/F18_beyond_lattices/PREREG.md  (2026-12-18T21:04:59+01:00)
+  d4481845a771f81144dbfeb3dd3ce774bd8c29188d31e8df3d6cf54924f416a5  HEAD:experiments/F18_beyond_lattices/PREREG.md  (2026-12-21T11:13:32+01:00)
+
+--- CHECK FROZEN F35-pred PREDICTION CONTENT ---
+- C3: far right, at σ = 6 the n = 1 term dominates and φ(6) lies within 1e-3 of log 6 (an exact consequence of Jensen's formula when |a(1)| > Σ_{n≥2}|a(n)|n^(−6)).
+- C4, planted controls of the estimator, same code: f(s) = 1 + b·2^(−s) has all its zeros on σ₀ = log₂ b, with density log 2/(2π) = 0.110318 per unit t. With b = 2^1.9 (σ₀ inside the strip), the estimate must be within 3 standard errors of 0.110318. With b = 2^2.6 (outside), it must be within 3 standard errors of 0.
+**Not claimed.** Nothing about where the zeros lie (beat alignment is F40's question), and nothing for σ < 1.55. o(T) is not quantified: a count off by more than the tolerance would show that the window is too short for the asymptotic, not that Jessen is wrong.
+
+## Frozen prediction (2026-12-20, tag `prereg/F35-pred`, before F40 reported any winding)
+Run `E1/jessen.py 200000 20000` (`E1/run_output.txt`, `E1/jessen_results.json`, 75 min on one core), every control passed:
+- C1: c is 0.05301 ± 0.00145 at N = 20000 and 0.05292 ± 0.00155 at N = 50000 (K = 50,000).
+- C2: φ is convex.
+- C3: φ(6) − log 6 = −4e-6.
+- C4: the planted case inside the strip gives 0.10984 ± 0.00047 (expected 0.110318), outside 0.00016 ± 0.00020.
+
+**c = 0.051410 ± 0.000685 per unit t.**
+- F40 prediction: n̂ = c·45.3236 = **2.33**, tolerance 2. **Success iff F40's certified total winding W ∈ {1, 2, 3, 4}.** W = 0 or W ≥ 5 refutes.
+- In-sample check (not the test): c·101.52 = 5.22 against the 6 zeros certified by F37.
+
+At the time of this freeze, F40's output contained only vertical boundary pieces (V0 … V8), and no winding had been computed.
+
+--- CHECK FROZEN F40-a1 ADDENDUM CONTENT ---
+# F40 — out-of-sample alignment census of charged NaCl, 11.1·T₂ < t ≤ 16.1·T₂ (frozen 2026-12-20, tag `prereg/F40`)
+Producer: Claude (Sonnet 5.5). Tier B proposed after a verifier other than the producer; nothing set. Not the F37 prediction repeated: **no floating scan of this window was read to write this file.** (A floating hold-out scan from F29, `F29_harmonic_holdout/hold_nacl.json`, exists for t in [150, 400]; I did not open it, and the window here stops at t ≈ 146.)
+**Object, method, pieces:** exactly those of `F37_harmonic_localisation/PREREG3.md` and `E1/f37c.py` (Taylor model + argument principle, J = 16, r = 0.04, |Z| ≤ ζ_{Z³}(1.51)); `E1/f40.py` differs only in precision 1000 bits, cutoff T = 240 for Λ, the region and the names. Reason: Λ cancels by e^{πt/2}, about 1e136 at t = 200 (LL-27).
+**Region:** 1.55 ≤ σ ≤ 2.30, t from 11.1·T₂ to 16.1·T₂ (T₂ = 9.0647202836). Edges (units of T₂): 11.1, 11.9, 12.1, 12.9, 13.1, 13.9, 14.1, 14.9, 15.1, 15.9, 16.1. Rectangles G11, B12, G12, B13, G13, B14, G14, B15, G15, B16, with B_k = |t − kT₂| ≤ 0.1·T₂ and G the gaps.
+**Frozen prediction (alignment only):** winding of every gap rectangle G11 … G15 is 0, i.e. every certified zero in the window lies within 0.1·T₂ of a multiple of T₂. The number of zeros in bands B12 … B16 is **not predicted**; it is reported (no explicit counting form is available; the Lean bounds of `Harmonic.ZeroCountTwoSided` give only c₁·T ≤ N ≤ c₂·T with non-explicit constants).
+**Refutation:** any gap with winding different from 0 by more than 0.1, i.e. a certified zero farther than 0.1·T₂ from every beat; a failed piece makes the run inconclusive, not refuted.
+**Controls (failure ⇒ NO VERDICT):** PI; C0, coefficient 0 of the Taylor series at 1.75 + 199.8i equals an independent point evaluation (`E1/f40alt.py`, direct integral to 300, other tolerances) within 1e-25 — passed in the dry run at 2.7e-93; C2, a planted zero at 2 + 122.4i in G13 (term ε·1.3^(−s)): the winding of G13 must be 1 (`f40.py planted`).
+**Not claimed:** nothing for t > 146, σ < 1.55 or other crystals; a null result in the gaps would certify alignment only in this window and would not prove the beat law for all t. The empty bands are expected to be empty or not; the run says which.
+**Cost and order:** estimated 20 to 25 h on one core (about 4500 vertical pieces at about 15 to 20 s, plus horizontals and C2), resumable (`align_checkpoint.json`), started after F39 through the shared lock. Later rounds (16.1·T₂ to 22.1·T₂ ≈ 200) are a separate preregistration.
+
+## Addendum 1 (2026-12-20, written after the census and the failed C2, before any C2b run; tag `prereg/F40-a1`)
+**Why.** C2 (g = Z + ε·1.3^(−s)) failed with winding 2.0000 ± 1.15e-5 instead of 1: its expected count was not guaranteed, because the added term is as large as Z on G13 (LL-36). F40 stands at NO VERDICT; this addendum defines the only way it can leave that state.
+**Replacement control C2b** (`E1/f40_c2b.py`, which loads the frozen `f40.py` without changing it and prints its sha256): g(s) = Z(s)·(s − s₀)/(s − s₁), with s₀ = 2 + 122.4i inside G13 and s₁ = 3 + 122.4i, at distance ≥ 0.66 from every Taylor disc of the G13 boundary. g has the zeros of Z in G13 plus s₀ and no pole there, so **winding(g, G13) − winding(Z, G13) = 1 exactly** (argument principle), whatever the size of Z. Same pieces, J, r and precision as the census. The Cauchy bound is M·K, with K = 5.6432… a rigorous upper bound of |(s − s₀)/(s − s₁)| on the discs. winding(Z, G13) is read from the census checkpoint, not recomputed.
+**Pass:** |winding(g) − winding(Z) − 1| < 0.1. Self-test before the run (`test`, done 2026-12-20, cores 4 and 5, 36 s): coefficient 0 of g's series equals Z(c)·(c − s₀)/(c − s₁) within 1e-40 (got 1.1e-147).
+**Verdict rule after C2b.**
+- C2b passes: C2 is replaced by C2b. F40 is then judged by its frozen rule on the census already computed (gaps G11–G15: 0 ± 4e-6, so the alignment prediction would hold). F35 is then judged on W = 1.
+- C2b fails: F40 stays NO VERDICT and F35 stays inconclusive.
+- The census is not rerun and nothing in it is changed.
+**What this does not test** (known before the run): C2b checks that the instrument detects one extra simple zero in G13 in the presence of Z. It is not a negative witness. The census is unchanged, and a single positive control is weaker than the pair originally intended.
+**Cost:** about 3 h on one core, queued behind F42 and its Lean certification on the shared lock.

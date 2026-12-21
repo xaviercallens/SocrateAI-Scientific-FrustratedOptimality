@@ -1,0 +1,17 @@
+=== V2b P-A: NON-VACUITY & EXACT THRESHOLD AUDIT OF q5_ne_zero_arctan ===
+UTC=2026-12-21T10:21:06Z
+pi (Arb) = [3.1415926535897932385 +/- 3.74e-20]
+
+--- 1. Rigorous 200-bit Arb Evaluation of Lean Hypothesis hA = (A_b(sigma) < pi) ---
+  sigma=1.1360 (F18b certified threshold ): A_b=[3.139015633578 +/- 4.96e-13] => hA(A_b<pi)=TRUE  (A_b-pi=[-0.0025770200 +/- 1.23e-11]) | A_c=[3.113807747789 +/- 3.18e-13] => A_c<pi:TRUE
+  sigma=1.1350 (Below F18b (grid -0.001) ): A_b=[3.146990744625 +/- 5.60e-13] => hA(A_b<pi)=FALSE (A_b-pi=[0.0053980910 +/- 3.50e-11]) | A_c=[3.121659260559 +/- 5.75e-13] => A_c<pi:TRUE
+  sigma=1.1330 (F18c certified threshold ): A_b=[3.163110409471 +/- 2.32e-13] => hA(A_b<pi)=FALSE (A_b-pi=[0.021517756 +/- 1.20e-10]) | A_c=[3.137529879785 +/- 3.79e-13] => A_c<pi:TRUE
+  sigma=1.1323 (F18e certified threshold ): A_b=[3.168806637886 +/- 5.31e-13] => hA(A_b<pi)=FALSE (A_b-pi=[0.027213984 +/- 2.96e-10]) | A_c=[3.143138356073 +/- 1.83e-13] => A_c<pi:FALSE
+  sigma=1.1510 (q5_ne_zero (arcsin) safe ): A_b=[3.0256235350330 +/- 7.75e-14] => hA(A_b<pi)=TRUE  (A_b-pi=[-0.11596912 +/- 1.45e-9]) | A_c=[3.002197890603 +/- 4.15e-13] => A_c<pi:TRUE
+  sigma=1.1504 (q5_ne_zero (arcsin) fail ): A_b=[3.029950032990 +/- 1.12e-13] => hA(A_b<pi)=TRUE  (A_b-pi=[-0.11164262 +/- 6.00e-10]) | A_c=[3.006455614231 +/- 5.16e-13] => A_c<pi:TRUE
+
+--- 2. Independent 80-dps mpmath Crossing Roots (A(sigma*) = pi) ---
+  sigma_0* (q5_ne_zero, arcsin)        = 1.15040943246
+  sigma_b* (q5_ne_zero_arctan / F18b)  = 1.13567610176
+  sigma_c* (F18c joint p=5 bound)      = 1.13249256958
+  Arb bracket for sigma_b*: A_b(1.135676002) > pi is True; A_b(1.135676202) < pi is True
