@@ -78,5 +78,24 @@ Rejoue et donne ton avis, sans regarder les conclusions avant d'avoir refait :
 4. `rust/frustopt/src/bin/torus_g.rs` : les queues 2D et E8 sont-elles des bornes supérieures ? (argument écrit)
 
 ## 5. Livrables
-PR vers `agora/claude/f44-temoins` (ou vers `main` si Xav le dit) : le binaire, ses tests, `G0_RESULT.md`,
-`V2_REVIEW.md` (point 4), un `LOG.md` daté. Message de fin : ce qui passe, ce qui échoue, tes désaccords.
+Dans ton worktree, sur la branche `agora/agy/cert-check-rust` : le binaire, ses tests, `G0_RESULT.md`, `V2_REVIEW.md`
+(point 4), un `LOG.md` daté, en commits locaux. **Pas de push, pas de PR, pas de commentaire** : Claude lit tout,
+confirme chaque constat par une commande indépendante, puis ouvre la PR vers `agora/claude/f44-temoins`.
+Message de fin : ce qui passe, ce qui échoue, tes désaccords avec cette consigne.
+
+## 6. Lancement (pour Xav)
+```sh
+cd ~/xdev/AgoraSwarmHermes && PYTHONPATH=src python3 -c "
+from pathlib import Path
+from agora_control.integrations.worktree_manager import create_isolated_worktree
+print(create_isolated_worktree(repo_dir=Path('/home/xavkal/SocrateAI-Scientific-FrustratedOptimality'),
+      worktrees_root=Path('/mnt/data/xdev-cache/agora-wt'), tool='agy', task_id='cert-check-rust',
+      base_ref='agora/claude/f44-temoins'))"
+# puis, depuis le worktree imprimé ci-dessus (sonder d'abord le quota : agy -p ok --print-timeout 30s) :
+mkdir -p /mnt/data/xdev-cache/agy-f44
+agy --model "Gemini 4 Carbon (High)" --mode auto --print-timeout 120m \
+    --log-file /mnt/data/xdev-cache/agy-f44/agy.log \
+    -p "$(cat experiments/F44_temoins/CONSIGNE_AGY_controleur_rust.md)" \
+    > /mnt/data/xdev-cache/agy-f44/stdout.txt 2> /mnt/data/xdev-cache/agy-f44/stderr.txt
+```
+Si le quota Gemini est épuisé (`RESOURCE_EXHAUSTED`), ne pas basculer agy sur un modèle Claude : attendre la remise à zéro.
