@@ -1,0 +1,64 @@
+Compiler: Lean v4.34.0-rc2, Mathlib 85e3a25e (standalone 'lean' on each file, option autoImplicit=false, no lakefile), upstream head 5804a02.
+
+== ComplementaryQuarter
+'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408Quarter.both_kept' depends on axioms: [propext]
+'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]
+'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]
+'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]
+'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408Quarter.tag_sum' depends on axioms: [propext]
+'CP408Quarter.upper_singleton_seal' does not depend on any axioms
+'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]
+rc=0 seconds=23
+
+== DisjointSwapHalfSum
+'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=22
+
+== RootedRecord
+'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]
+'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=5
+
+== SealedOperandGluing
+'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=7
+
+== CubicCoveringArithmetic
+'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=13
+
+== EndpointHeightBudget
+'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=20
+
+== W409 (assemble.sh output: both CP-409 files + Witnesses409.lean)
+'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=34
