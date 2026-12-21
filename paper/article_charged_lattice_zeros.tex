@@ -30,20 +30,23 @@
 \maketitle
 
 \begin{abstract}
-The charged lattice sum $Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ of an ionic crystal $X$ (rock salt, caesium chloride, zinc
-blende) is a Dirichlet series, absolutely convergent for $\Re s>3/2$, with signed coefficients and no Euler product.
-Such series can vanish to the right of their abscissa of absolute convergence, as in the classical examples of Davenport and Heilbronn.
-We locate these zeros from both sides with certified computations.
+We describe a certified method for locating zeros of Dirichlet series with signed coefficients, and apply it to the charged lattice sum
+$Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ of three ionic crystals $X$ (rock salt, caesium chloride, zinc blende), absolutely convergent for $\Re s>3/2$
+and without Euler product. The method covers the Bohr torus of the series by boxes and checks each box in ball arithmetic (Arb); zeros are
+certified by Rouch\'e's theorem or by an argument-principle count. Such series can vanish to the right of their abscissa of absolute
+convergence, as in the classical examples of Davenport and Heilbronn.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
-\item \emph{Half-planes.} Arb-checked certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$
-(CsCl) and $\Re s\ge2.200$ (zinc blende). They improve the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
-\item \emph{Alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with $T_2\approx2\pi/\log2$, a certified
-argument-principle count finds seven zeros. All seven lie within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two
-first shells. The out-of-sample part of this test contains a single zero ($p=0.2$ under a uniform null), so the alignment is an observation
-in a finite window, not an established property.
+\item \emph{Half-planes.} Certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$ (CsCl) and
+$\Re s\ge2.200$ (zinc blende), improving the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
+\item \emph{Zeros.} A zero of each sum is certified to the right of $\Re s=3/2$.
+\item \emph{An observation on alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with
+$T_2=2\pi/\log2$, a certified count finds seven zeros, all within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two first shells.
+The out-of-sample part of this test holds a single zero ($p=0.2$ under a uniform null); we report the alignment as an observation in a
+finite window, not as an established property.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
-ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
+ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$; these consequences are classical in substance (Bohr,
+Jessen--Tornehave), and only their formal statement is new here. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
 of Theorem~\ref{thm:zeros}, which it did not replay; the in-sample part of the alignment count ($t\le11.1\,T_2$) it replayed only on a reduced
 set of pieces. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
 \end{abstract}
@@ -81,11 +84,13 @@ The charged sums $Z_X$ have no Euler product, and the numerical scans of our ear
 \item \emph{Certified half-planes beyond dominance} (Theorem~\ref{thm:halfplanes}). The trivial bound comes from the dominance of the first shell. We improve it by a
 certificate on the Bohr torus. An untrusted search proposes a finite tree of boxes covering the torus, and an independent ball-arithmetic checker
 proves a positive lower bound on every box, with every truncation error in the margin.
-\item \emph{Beat alignment, tested out of sample} (Theorem~\ref{thm:alignment}). For rock salt the zeros cluster at heights
-$kT_2$, multiples of the beat period of the two first shells. We state this as a preregistered prediction. We test it by a certified
-argument-principle count, in which every window without a predicted zero must have winding number~$0$.
+\item \emph{An observation on beat alignment} (Theorem~\ref{thm:alignment}). In a finite window, the rock-salt zeros lie near heights
+$kT_2$, multiples of the beat period of the two first shells. A certified argument-principle count, in which every window without a
+predicted zero must have winding number~$0$, confirms this in the window. The out-of-sample part holds one zero and gives no statistical
+evidence; Section~\ref{sec:results} states the limits.
 \item \emph{Kernel-checked consequences} (Theorem~\ref{thm:lean}). In Lean~4 with Mathlib, a single certified zero gives infinitely many
-zeros nearby, relatively dense in height, with a two-sided linear count for rock salt.
+zeros nearby, relatively dense in height, with a two-sided linear count for rock salt. These consequences are classical in substance
+(Bohr, Jessen--Tornehave); what is new is only their formal, kernel-checked statement.
 \end{enumerate}
 We know of no certified zero-free half-plane beyond dominance, and no certified test of beat alignment, for these sums. Our literature search was
 limited (Section~\ref{sec:lit}); novelty is therefore claimed only in this weak sense.
