@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- article de programme, document de travail,\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.13, 19 décembre 2026 --- non relu par des pairs}
+\date{Version 3.15, 21 décembre 2026 --- non relu par des pairs}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ matériau n'est revendiqué. Nous terminons par des usages possibles et des pist
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
 fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
-de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré.
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -1106,6 +1106,17 @@ de queue sur les nombres premiers manque encore.
 
 \paragraph{Version 3.13 : demi-plans sans zéro pour des ordres chargés (proposé, non vérifié hors de la famille de modèles du producteur ; contrôle inter-familles dû).}
 Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé)}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
+
+\paragraph{Version 3.15 : demi-plans certifiés pour CsCl et la blende, recensement hors échantillon de l'alignement (rejoués par une seconde famille de modèles ; tiers proposés, posés par l'auteur seul).}
+\emph{Demi-plans} (\nolinkurl{experiments/F42_smooth_torus}). Certificats lissés sur le tore de Bohr avec une borne d'ordre deux, vérifiés par un programme Arb indépendant ; les neuf mutants défaillants du vérificateur sont tous attrapés. Pour CsCl, les onze bandes $2{,}310\le\sigma\le2{,}365$ sont certifiées ; avec la borne de dominance $2{,}363$, la somme chargée de CsCl n'a aucun zéro pour $\Re s\ge2{,}310$. Pour la blende, seules les deux bandes du haut sont certifiées : les six bandes sous $2{,}200$ échouent en Arb alors qu'une recherche flottante non fiable les avait acceptées. Le demi-plan est donc $\Re s\ge2{,}200$ (avec la borne de dominance $2{,}2065$), et non la cible $2{,}17$.
+\emph{Recensement de l'alignement} (\nolinkurl{experiments/F40_beat_outofsample}). Avec $T_2=2\pi/\log2$, le principe de l'argument sur des modèles de Taylor en Arb compte les zéros du sel chargé dans $1{,}55\le\sigma\le2{,}30$, $11{,}1\,T_2<t\le16{,}1\,T_2$. La prédiction préenregistrée (tout zéro à moins de $0{,}1\,T_2$ d'un multiple de $T_2$) y tient : les cinq rectangles d'intervalle ont un enroulement nul, et la fenêtre contient un seul zéro, près de $14\,T_2$. Le premier témoin planté a échoué parce que son compte attendu n'était pas garanti. Il a été remplacé, avant tout calcul, par $Z(s)(s-s_0)/(s-s_1)$, dont le principe de l'argument fixe le compte, et ce témoin a passé. Avec un seul zéro, le test a peu de puissance. Une prédiction de densité de Jessen par Monte Carlo (F35) annonçait $2{,}33$ zéros pour $1$ observé : c'est un succès seulement dans sa large tolérance.
+\emph{Rejeu inter-familles.} Un modèle d'une autre famille (Gemini) a rejoué les deux résultats :
+\begin{itemize}
+\item F42 : les 19 bandes, avec un vérificateur Arb/Acb indépendant ;
+\item F40 : un principe de l'argument adaptatif indépendant à 550 bits ;
+\item les seize fichiers Lean.
+\end{itemize}
+Il a aussi trouvé que \texttt{q5\_ne\_zero\_arctan} ne couvre que $\Re s\ge1{,}136$ (rétractation R10). Aucun humain n'a relu ces résultats.
 
 \paragraph{Questions ouvertes sans calendrier.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}

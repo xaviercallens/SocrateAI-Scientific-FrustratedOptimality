@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- programme paper, working draft, prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.13, 19 December 2026 --- not peer reviewed}
+\date{Version 3.15, 21 December 2026 --- not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,7 @@ material is claimed. We end with possible uses and ranked directions. Language m
 symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
 novelty is not confirmed. Version 3.10 adds a zero-free half-plane $\Re s\ge1.1323$ for a non-lattice
 zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}). Version 3.11 adds
-certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}). Version 3.12 adds a harmonic reading of crystal zeros (beating partials, musical intervals) with Lean~4 theorems on the two-partial toy and a preregistered hold-out test.
+certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}). Version 3.12 adds a harmonic reading of crystal zeros (beating partials, musical intervals) with Lean~4 theorems on the two-partial toy and a preregistered hold-out test. Version 3.15 adds Arb-certified zero-free half-planes for CsCl and zinc blende and an out-of-sample census of charged NaCl zeros, both replayed by a second model family (Sect.~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -1046,6 +1046,17 @@ verification (retraction R10). The inequality itself is not proved in Lean; a ta
 
 \paragraph{Version 3.13: zero-free half-planes for charged orders (proposed, not verified by anyone but the producer's model family; cross-family check owed).}
 For the NaCl and column orders the first-shell dominance inequality gives, in Arb with an explicit $\mathbb{Z}^3$ tail, zero-free half-planes $\mathrm{Re}\,s\ge2.29$ (NaCl), $2.531$ (column), $2.363$ (CsCl), $2.2065$ (zinc blende) \emph{(tier B proposed; a same-family reader accepted NaCl and pent2 with notes)}. A Rust branch-and-bound on the Bohr torus proposes box trees and an independent Arb checker re-derives them: NaCl has no zero for $\mathrm{Re}\,s\ge2.24$ and the column order for $\mathrm{Re}\,s\ge2.48$ \emph{(tier B proposed)}. The first NaCl run was not certified because the preregistered padding was too small; a post hoc, disclosed addendum fixed it. For CsCl and zinc blende the same method certified nothing (two preregistered runs). These are upper bounds on the abscissa of the last rebel zero (observed at $\mathrm{Re}\,s\approx1.77$ for NaCl and $2.27$ for the column order); the gap is open. Four zeros of the five-state order \texttt{pent2} are certified by Rouch\'e (tier B proposed, same-family accept with notes). Lean~4 files $\mathrm{Checkerboard}$ and $\mathrm{Triangular}$ prove the factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ and $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ for $\mathrm{Re}\,s>1$ under the classical two-square and Eisenstein identities as explicit hypotheses (standard axioms). No novelty is claimed; see \nolinkurl{experiments/LIT_REVIEW_2026-12}. Details and failures: \nolinkurl{RESULTS_LOG.md}.
+
+\paragraph{Version 3.15: certified half-planes for CsCl and zinc blende, an out-of-sample alignment census (replayed by a second model family; tiers proposed, set by the author only).}
+\emph{Half-planes} (\nolinkurl{experiments/F42_smooth_torus}). Smoothed Bohr-torus certificates with a second-order bound, checked by an independent Arb program; all nine unsound mutants of the checker are caught. For CsCl all eleven strips $2.310\le\sigma\le2.365$ are certified; with the dominance bound $2.363$, the charged CsCl sum has no zero for $\Re s\ge2.310$. For zinc blende only the two top strips are certified: the six strips below $2.200$ fail in Arb although an untrusted floating-point search had accepted them, so the half-plane is $\Re s\ge2.200$ (with the dominance bound $2.2065$), not the target $2.17$.
+\emph{Alignment census} (\nolinkurl{experiments/F40_beat_outofsample}). With $T_2=2\pi/\log2$, the argument principle on Taylor models in Arb counts the zeros of charged NaCl in $1.55\le\sigma\le2.30$, $11.1\,T_2<t\le16.1\,T_2$. The preregistered prediction (every zero within $0.1\,T_2$ of a multiple of $T_2$) holds there: the five gap rectangles have winding~$0$, and the window has one zero, near $14\,T_2$. The first planted control failed because its expected count was not guaranteed; it was replaced, before running, by $Z(s)(s-s_0)/(s-s_1)$, whose count the argument principle fixes, and that control passed. With a single zero, the test has little power. A Monte Carlo Jessen-density prediction (F35) of $2.33$ zeros against $1$ observed is a success only within its wide tolerance.
+\emph{Cross-family replay.} A model of another family (Gemini) replayed both results:
+\begin{itemize}
+\item F42: 19 of 19 strips, with an independent Arb/Acb checker.
+\item F40: an independent adaptive argument principle at 550 bits.
+\item The sixteen Lean files.
+\end{itemize}
+It also found that \texttt{q5\_ne\_zero\_arctan} covers only $\Re s\ge1.136$ (retraction R10). No human has reviewed these results.
 
 \paragraph{Open questions without a schedule.}
 \begin{conjecture}[\tier{C}]\label{conj:mcc}
