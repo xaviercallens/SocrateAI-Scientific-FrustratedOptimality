@@ -1,0 +1,14 @@
+start 2026-12-21T05:07:23+01:00
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+f40.py sha256 ebfee87cafde9185ed120081a76e41eb5454b8b98350dfb783af7c6a55e7d202
+M = [632.14354 +/- 3.65e-6] factor bound = [5.6432381 +/- 3.14e-8] Mg = [3567.3366 +/- 5.00e-5] G13 = 118.74783571516 125.99961194204
+census winding of Z on G13 (checkpoint) [+/- 3.76e-6]
+side done (Fraction(31, 20), Fraction(2968695892879, 25000000000)) (Fraction(23, 10), Fraction(2968695892879, 25000000000)) pieces 38 sec 349
+side done (Fraction(23, 10), Fraction(2968695892879, 25000000000)) (Fraction(23, 10), Fraction(3149990298551, 25000000000)) pieces 401 sec 3612
+side done (Fraction(23, 10), Fraction(3149990298551, 25000000000)) (Fraction(31, 20), Fraction(3149990298551, 25000000000)) pieces 439 sec 3951
+side done (Fraction(31, 20), Fraction(3149990298551, 25000000000)) (Fraction(31, 20), Fraction(2968695892879, 25000000000)) pieces 802 sec 7259
+C2b winding of g on G13 [1.0000 +/- 2.77e-5] pieces 802
+control C2b_winding_g_minus_census_equals_1: pass [1.0000 +/- 3.15e-5]
+OK run sec 7259
+c2b rc=0 2026-12-21T07:08:22+01:00
+ALLDONE
