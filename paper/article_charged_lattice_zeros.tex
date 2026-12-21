@@ -32,7 +32,7 @@
 \begin{abstract}
 The charged lattice sum $Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ of an ionic crystal $X$ (rock salt, caesium chloride, zinc
 blende) is a Dirichlet series, absolutely convergent for $\Re s>3/2$, with signed coefficients and no Euler product.
-Such series vanish to the right of their abscissa of absolute convergence, as in the classical examples of Davenport and Heilbronn.
+Such series can vanish to the right of their abscissa of absolute convergence, as in the classical examples of Davenport and Heilbronn.
 We locate these zeros from both sides with certified computations.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
 \item \emph{Half-planes.} Arb-checked certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$
@@ -42,9 +42,9 @@ argument-principle count finds seven zeros. All seven lie within $0.1\,T_2$ of a
 first shells. This was predicted before the computation, for an in-sample window and then for an out-of-sample window.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
-ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. All except one
-(the rock-salt zero of Theorem~\ref{thm:zeros}) were replayed by an independent AI verifier of a second model family. No human has yet
-reviewed them; we state this status for each result.
+ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
+of Theorem~\ref{thm:zeros}, which it did not replay; the in-sample part of the alignment count ($t\le11.1\,T_2$) it replayed only on a reduced
+set of pieces. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
