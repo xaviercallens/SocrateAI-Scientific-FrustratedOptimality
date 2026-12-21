@@ -30,21 +30,25 @@
 \maketitle
 
 \begin{abstract}
-The charged lattice sum $Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ of an ionic crystal $X$ (rock salt, caesium chloride, zinc
-blende) is a Dirichlet series, absolutely convergent for $\Re s>3/2$, with signed coefficients and no Euler product.
-Such series vanish to the right of their abscissa of absolute convergence, as in the classical examples of Davenport and Heilbronn.
-We locate these zeros from both sides with certified computations.
+We describe a certified method for locating zeros of Dirichlet series with signed coefficients, and apply it to the charged lattice sum
+$Z_X(s)=\sum_{x\ne0}q(x)\abs{x}^{-2s}$ of three ionic crystals $X$ (rock salt, caesium chloride, zinc blende), absolutely convergent for $\Re s>3/2$
+and without Euler product. The method covers the Bohr torus of the series by boxes and checks each box in ball arithmetic (Arb); zeros are
+certified by Rouch\'e's theorem or by an argument-principle count. Such series can vanish to the right of their abscissa of absolute
+convergence, as in the classical examples of Davenport and Heilbronn.
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
-\item \emph{Half-planes.} Arb-checked certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$
-(CsCl) and $\Re s\ge2.200$ (zinc blende). They improve the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
-\item \emph{Alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with $T_2\approx2\pi/\log2$, a certified
-argument-principle count finds seven zeros. All seven lie within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two
-first shells. This was predicted before the computation, for an in-sample window and then for an out-of-sample window.
+\item \emph{Half-planes.} Certificates on the Bohr torus give zero-free half-planes $\Re s\ge2.24$ (NaCl), $\Re s\ge2.310$ (CsCl) and
+$\Re s\ge2.200$ (zinc blende), improving the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
+\item \emph{Zeros.} A zero of each sum is certified to the right of $\Re s=3/2$.
+\item \emph{An observation on alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with
+$T_2=2\pi/\log2$, a certified count finds seven zeros, all within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two first shells.
+The out-of-sample part of this test holds a single zero ($p=0.2$ under a uniform null); we report the alignment as an observation in a
+finite window, not as an established property.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
-ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$. All computations were preregistered. All except one
-(the rock-salt zero of Theorem~\ref{thm:zeros}) were replayed by an independent AI verifier of a second model family. No human has yet
-reviewed them; we state this status for each result.
+ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$; these consequences are classical in substance (Bohr,
+Jessen--Tornehave), and only their formal statement is new here. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
+of Theorem~\ref{thm:zeros}, which it did not replay; the in-sample part of the alignment count ($t\le11.1\,T_2$) it replayed only on a reduced
+set of pieces. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -80,11 +84,13 @@ The charged sums $Z_X$ have no Euler product, and the numerical scans of our ear
 \item \emph{Certified half-planes beyond dominance} (Theorem~\ref{thm:halfplanes}). The trivial bound comes from the dominance of the first shell. We improve it by a
 certificate on the Bohr torus. An untrusted search proposes a finite tree of boxes covering the torus, and an independent ball-arithmetic checker
 proves a positive lower bound on every box, with every truncation error in the margin.
-\item \emph{Beat alignment, tested out of sample} (Theorem~\ref{thm:alignment}). For rock salt the zeros cluster at heights
-$kT_2$, multiples of the beat period of the two first shells. We state this as a preregistered prediction. We test it by a certified
-argument-principle count, in which every window without a predicted zero must have winding number~$0$.
+\item \emph{An observation on beat alignment} (Theorem~\ref{thm:alignment}). In a finite window, the rock-salt zeros lie near heights
+$kT_2$, multiples of the beat period of the two first shells. A certified argument-principle count, in which every window without a
+predicted zero must have winding number~$0$, confirms this in the window. The out-of-sample part holds one zero and gives no statistical
+evidence; Section~\ref{sec:results} states the limits.
 \item \emph{Kernel-checked consequences} (Theorem~\ref{thm:lean}). In Lean~4 with Mathlib, a single certified zero gives infinitely many
-zeros nearby, relatively dense in height, with a two-sided linear count for rock salt.
+zeros nearby, relatively dense in height, with a two-sided linear count for rock salt. These consequences are classical in substance
+(Bohr, Jessen--Tornehave); what is new is only their formal, kernel-checked statement.
 \end{enumerate}
 We know of no certified zero-free half-plane beyond dominance, and no certified test of beat alignment, for these sums. Our literature search was
 limited (Section~\ref{sec:lit}); novelty is therefore claimed only in this weak sense.
@@ -119,7 +125,8 @@ ZnS (failed) & & $[2.170,2.200]$, 6 strips & $0.005$ & idem & first failure $-2\
 \caption{Strips of Theorem~\ref{thm:halfplanes}. For certified strips the margin is a lower bound for $\min_{\text{leaves}}\max(B_1,B_2)-\mathrm{slack}$
 (Lemmas~\ref{lem:slack}--\ref{lem:box}): on each leaf the checker records $B_1-\mathrm{slack}$ when it is positive, else $B_2-\mathrm{slack}$. Trees have
 $55\,956$ to $326\,808$ leaves for CsCl. NaCl uses the variant of Section~\ref{sec:method} ($n\le M=30$, $N=4000$, $B_1$ only). For the failed strips the
-checker stops at the first leaf that fails, after 47 to 645 leaves; the number shown is the bound on that leaf, not a minimum over the tree.}\label{tab:strips}
+checker stops at the first leaf that fails, after 47 to 645 leaves; the number shown is the bound on that leaf, not a minimum over the tree.
+All margins are rigorous lower bounds computed in ball arithmetic (Arb), not floating-point margins.}\label{tab:strips}
 \end{table}
 
 \begin{theorem}[certified zeros]\label{thm:zeros}
@@ -151,9 +158,24 @@ reduced set of pieces. The in-sample window used 500 bits and the Mellin integra
 The two first shells alone give $-6+12\cdot2^{-s}$, which vanishes exactly at $s=1+ikT_2$, $k\in\Z$: the beat of the shells $n=1$ and
 $n=2$ fixes the heights $kT_2$. The higher shells move the real parts to the right of $3/2$ for some $k$ and remove the zero for
 others. Theorem~\ref{thm:alignment} says that, in the window, the surviving zeros stay within $0.1\,T_2$ of their beat heights. The theorem is a finite statement in a
-window of height about $146$; it is not a law for all $t$, and the out-of-sample window contains a single zero, so that test has little
-power. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
+window of height about $146$; it says nothing for larger $t$. Which bands are occupied ($k=1,4,5,8,\dots$) is not predicted.
 \end{remark}
+
+\paragraph{How much evidence is this?} The bands $\abs{t-kT_2}\le0.1\,T_2$ cover $20\%$ of each period. If the fractional parts $t/T_2-\lfloor t/T_2\rceil$
+of the zeros were independent and uniform, all seven zeros would fall in the bands with probability $0.2^7\approx1.3\cdot10^{-5}$; for the six
+in-sample zeros alone $0.2^6\approx6.4\cdot10^{-5}$; for the single out-of-sample zero $0.2$. These numbers must be read with three reservations.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{The in-sample prediction is not a test.} It was written from a floating-point scan that had already located these zeros; the certified
+count confirms the scan, it does not test a hypothesis formed beforehand. Only the out-of-sample window is a test, and with one zero it carries no
+evidence ($p=0.2$). Moreover, the floating-point position of that zero ($k=14$) was already in the repository two days before the out-of-sample
+preregistration, which declares that it was not read; the test is therefore blind by declaration only.
+\item \emph{The uniform null is questionable.} At $t=kT_2$ every shell $n=2^j$ has phase $2^{-ijt}=1$, so part of the concentration near $kT_2$ is
+expected from the mechanism of the remark above, not only from chance.
+\item \emph{A narrower band is a posteriori.} Only membership in the bands $\pm0.1\,T_2$ is certified. The floating-point offsets of the seven
+zeros satisfy $\abs{t/T_2-k}\le0.048$ (Table~\ref{tab:zeros}); a band $\pm0.05\,T_2$ would be chosen after seeing the data and is not a prediction.
+The three zeros with $\sigma<1.55$, also close to multiples of $T_2$, come from a scan outside $\mathcal R$ and add no evidence.
+\end{itemize}
+We therefore report the alignment as a certified observation in a finite window, not as an established property.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{@{}rccc|rccc@{}}
@@ -202,14 +224,15 @@ for some $z_0,w$ with $\Re z_0,\Re w>3/2$. Let $\varepsilon>0$.
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
 \item For every $T$ there is a zero $s$ of $L_f$ with $\abs{\Re s-\Re z_0}<\varepsilon$ and $\Im s>T$.
 \item There is $L>0$ such that every interval $[T,T+L]$ contains the ordinate of such a zero.
-\item If moreover $f(1)\ne0$ and $\Re z_0-\varepsilon>3/2$, there are $c_1>0$, $c_2\ge0$ and $T_0\ge1$ such that, for $T\ge T_0$, the zeros $s$ with
+\item If moreover $f(1)\ne0$ and $\Re z_0-\varepsilon>3/2$, there are $c_1>0$, $c_2>0$ and $T_0\ge1$ such that, for $T\ge T_0$, the zeros $s$ with
 $\abs{\Re s-\Re z_0}<\varepsilon$ and $0\le\Im s\le T$ form a finite set of cardinality $N(T)$ with $c_1T\le N(T)\le c_2T$.
 \end{enumerate}
 \end{theorem}
 \noindent\emph{Status.} The theorem is proved in Lean~4 (Mathlib \texttt{85e3a25e}), with only the standard axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}), in the modules \texttt{Harmonic.R3Summable} (a), \texttt{CrystalDensity} (b) and \texttt{ZeroCountTwoSided} (c), which use \texttt{InfiniteZeros},
 \texttt{RelativeDensity}, \texttt{ZeroCount} and \texttt{ZeroUpperBound}. In Lean, (c) says that some finite set of such zeros has at least $c_1T$
-elements and every finite set of them has at most $c_2T$; the form above follows at once. The verifier recompiled all modules.
+elements and every finite set of them has at most $c_2T$, with $c_2\ge0$; the form above follows at once, and $c_2\ge c_1>0$ because
+$c_1T\le N(T)\le c_2T$ with $T\ge T_0\ge1$. The verifier recompiled all modules.
 
 How the theorem applies to the three crystals:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
@@ -296,18 +319,23 @@ terms, so the torus has dimension $\pi(M)$ instead of $\pi(N)$, and to add the s
 \paragraph{Analytic continuation.} Let $\theta_2(\tau)=\sum_{n\in\Z}e^{-\pi(n+\frac12)^2\tau}$ and $\theta_4(\tau)=\sum_{n\in\Z}(-1)^ne^{-\pi n^2\tau}$ for $\tau>0$.
 
 \begin{lemma}[Mellin representation]\label{lem:mellin}
-Let $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Then $\Lambda$ extends to a holomorphic function on $\C\setminus\{0\}$ and
+Let $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Then $\Lambda$ is meromorphic on $\C$ with a single simple pole at $s=0$, of residue $-1$, and
 \[ \Lambda(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\theta_4(\tau)^3-1\big)+\tau^{\frac12-s}\theta_2(\tau)^3\Big)\,d\tau. \]
 For $T\ge40$ and $\frac12\le\Re c\le\frac52$, the $j$-th Taylor coefficient at $c$ of the part of the integral over $[T,\infty)$ is at most $32e^{-0.7\pi T}$ in modulus.
 \end{lemma}
 \begin{proof}
 For $\Re s>3/2$, $\Lambda(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$, since $\theta_4(\tau)^3=\sum_xq(x)e^{-\pi\abs x^2\tau}$. On $(0,1)$ substitute
-$\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the result converges for all $s\ne0$. For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
-$\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficient of $\tau^{s-1}$ at $c$ is $\tau^{c-1}(\log\tau)^j/j!$, with $(\log\tau)^j/j!\le\tau$.
+$\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the integral converges for all $s$ and defines an entire function, so the only
+singularity is the term $-1/s$. The pole comes from $\Gamma(s)$: since $1/\Gamma$ is an entire function with a simple zero at $0$, $Z_{\mathrm{NaCl}}=\pi^s\Lambda/\Gamma$ is
+entire and $Z_{\mathrm{NaCl}}(0)=-1$ (the origin, where $q(0)=1$, is excluded from the sum). For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
+$\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficients at $c$ of $\tau^{s-1}$ and $\tau^{\frac12-s}$ are $\tau^{c-1}(\log\tau)^j/j!$ and $\tau^{\frac12-c}(-\log\tau)^j/j!$.
+For $\tau\ge1$, $(\log\tau)^j/j!\le\sum_k(\log\tau)^k/k!=\tau$, $\abs{\tau^{c-1}}=\tau^{\Re c-1}\le\tau^{3/2}$ and $\abs{\tau^{\frac12-c}}=\tau^{\frac12-\Re c}\le1$, since
+$\frac12\le\Re c\le\frac52$.
 So the coefficient is at most $\int_T^\infty(6.01\tau^{5/2}e^{-\pi\tau}+8.05\,\tau e^{-3\pi\tau/4})\,d\tau$, which is below $32e^{-0.7\pi T}$ for $T\ge40$ (the ratio
 is $8\cdot10^{-3}$ at $T=40$ and decreases).
 \end{proof}
-The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
+All points used below have $\Re c\ge1/2$, where $\Lambda$ is holomorphic. An independent check of the lemma ($s\Lambda(s)\to-1$, $Z(0)=-1$, $Z(3)$
+against the direct sum, $-Z(1/2)$ equal to the Madelung constant) is \nolinkurl{repro/check_mellin_lemma.py}. The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
 blende, with their tail bounds, are in \nolinkurl{experiments/F22c_crystals_why}.
 
 \paragraph{Argument principle with Taylor models.} Every boundary piece of a rectangle is a segment $\{c+u\tau:\abs\tau\le\rho\}$ with $\abs u=1$
@@ -346,7 +374,9 @@ By Cauchy's estimates, $\abs{Z'(c)-\Delta}\le\delta$, and on $\abs{s-c}=r$ the l
 The hypothesis therefore gives $\abs{Z(s)-Z'(c)(s-c)}<\abs{Z'(c)(s-c)}$ on that circle. By Rouch\'e's theorem, $Z$ has as many zeros in the disc as the linear
 function $Z'(c)(s-c)$, which has exactly one.
 \end{proof}
-\noindent The certified inequalities read $3.4\cdot10^{-13}<6.6\cdot10^{-8}$ (rock salt), $2.6\cdot10^{-13}<7.8\cdot10^{-9}$ (zinc blende) and
+\noindent The term $r\delta$ on the left is not needed by the proof, which uses only $\abs{Z(c)}+\mathcal Mr^2/(R_1(R_1-r))<(\abs\Delta-\delta)r$; the hypothesis
+is deliberately stronger, as implemented in the certificates, and $r\delta<2\cdot10^{-24}$ changes none of the numbers below.
+The certified inequalities read $3.4\cdot10^{-13}<6.6\cdot10^{-8}$ (rock salt), $2.6\cdot10^{-13}<7.8\cdot10^{-9}$ (zinc blende) and
 $2.0\cdot10^{-13}<1.0\cdot10^{-8}$ (CsCl). For zinc blende and CsCl the centre $c$ is a 300-bit Newton iterate, within $4\cdot10^{-14}$ of the printed
 point; the referee also checked the inequality at the printed points. A negative control at a
 point that is not a zero (for example $1.9+9.4i$ for rock salt) must fail the test, and does.
@@ -398,14 +428,27 @@ Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independen
 \item \emph{Lattice sums.} Epstein introduced zeta functions of quadratic forms \cite{Epstein03}. Charged lattice sums and Madelung constants are surveyed
 in \cite{BGMWZ13}. Zeros of certain Epstein zeta functions are studied in \cite{BM08}, and infinite series of off-critical zeros of
 one-dimensional lattice energies near the Riemann zeta function in \cite{BST23}.
+\item \emph{Off-critical zeros of Epstein zeta functions.} Zeros of Epstein zeta functions off their critical line go back to Potter and
+Titchmarsh \cite{PT35}; see also Bateman--Grosswald \cite{BG64}. McPhedran follows the trajectory of such a zero as the form varies \cite{McP16}.
+Trav\v{e}nec and \v{S}amaj generate off-critical zeros, including pairs of real zeros, for hypercubic Epstein functions in high dimension
+\cite{ST22}; B\'etermin, \v{S}amaj and Trav\v{e}nec describe curves of off-critical zeros for rectangular lattices in dimension two \cite{BST22}.
+Ribeiro and Yakubovich study zeros of a class of Dirichlet series through a Selberg--Chowla continuation of Epstein functions \cite{RY24}.
+Robles-Navarro and Schwerdtfeger expand inhomogeneous Epstein functions, which include the rock-salt Madelung sum, in Bessel functions and discuss
+their trivial zeros only \cite{RS26}. All these zeros lie in or near the critical strip of uncharged forms; none of these works, as far as we read
+them, considers charged sums to the right of their abscissa of absolute convergence.
 \item \emph{Zeros beyond absolute convergence.} The prototype is Davenport--Heilbronn \cite{DH36}. Saias and Weingartner \cite{SW09} treat periodic
 coefficients; Bombieri and Ghosh survey the Davenport--Heilbronn function \cite{BG11}.
 \item \emph{Almost periodicity and density.} Bohr--Jessen \cite{BJ30} give the value distribution. Jessen--Tornehave \cite{JT45} relate the density of
 zeros in a strip to the Jessen function. A Monte Carlo estimate of this density for rock salt predicted $2.33$ zeros in the out-of-sample window of
 Theorem~\ref{thm:alignment}, against $1$ observed; that agreement is weak and is not used here.
 \item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS18}.
-\item \emph{What we did not find.} We found neither a zero-free region beyond dominance for these charged sums nor a test of beat alignment. Our
-search is recorded in the repository and is not systematic.
+\item \emph{What we did not find, and how we searched.} On 21 December 2026 we ran six arXiv queries (alphaXiv) on zeros of charged lattice
+sums, off-critical Epstein zeros, zeros in the half-plane of absolute convergence, zero-free half-planes, almost-periodic zeros and certified
+computation of Epstein functions, and followed the citations of \cite{RS26,McP16}. We found
+neither a zero-free region beyond dominance for charged sums nor a test of beat alignment. The search has clear limits: zbMATH, MathSciNet and
+Google Scholar were not consulted; Fujii (1996), Stark (1967), Voronin (1976) and the papers of Davenport--Heilbronn were not read; references
+marked $^\dagger$ were not read. Our claim of novelty is therefore weak: we know of no earlier certified zero of these three charged sums, not
+that none exists. The search is recorded in \nolinkurl{experiments/LIT_REVIEW_2026-12/EPSTEIN_ZEROS.md}.
 \end{itemize}
 
 \section{Limits and open problems}\label{sec:limits}
@@ -416,8 +459,9 @@ Section~\ref{sec:method} by hand. A French translation is \nolinkurl{paper/artic
 \item \emph{Zinc blende down to $2.17$.} The failed strips had f64 margins of order $10^{-4}$. The search underestimated the checker's slack ($0.0878$ against
 $0.0882$), and the checker found leaves with margins $-2\cdot10^{-5}$ to $-10^{-4}$ (it stops at the first failing leaf). A search that computes exactly the checker's slack, and keeps a margin above the measured
 f64/Arb gap, is the next step.
-\item \emph{Power of the alignment test.} The out-of-sample window holds a single zero. Higher windows ($t\le300$), a negative witness and a statistic
-over many bands are needed before the alignment can be called a law.
+\item \emph{Power of the alignment test.} The out-of-sample window holds a single zero, whose floating-point position was available beforehand
+(Section~\ref{sec:results}); it gives no statistical evidence. A test with power needs a new window or new crystals, preregistered with a
+negative witness (a wrong period) and a statistic over many bands.
 \item \emph{Lean coverage.} The certified zeros enter Theorem~\ref{thm:lean} as hypotheses. A kernel check of the certificates
 themselves is open. Part (c) needs $f(1)\ne0$, so it excludes CsCl and zinc blende; replacing $f(1)$ by the first nonzero coefficient should remove this
 restriction.
@@ -428,8 +472,10 @@ says nothing about them; extending $\mathcal R$ to the left is open.
 
 \section{Data, code and disclosure}\label{sec:disclosure}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality}, version~3.15.0 (Zenodo concept DOI
-\href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}).
+\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality} [version of reference to be fixed
+before submission]. Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}; the latest published version,
+3.14.0 (\href{https://doi.org/10.5281/zenodo.25466128}{10.5281/zenodo.25466128}), does not yet contain the CsCl and zinc-blende half-planes
+nor this article.
 \item \emph{Where to look.} Half-planes: \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} and \nolinkurl{F42_smooth_torus}. Zeros:
 \nolinkurl{F22b_crystal_zeros} and \nolinkurl{F22c_crystals_why}. Alignment: \nolinkurl{F37_harmonic_localisation} and \nolinkurl{F40_beat_outofsample}. Lean:
 \nolinkurl{lean/Harmonic}. The full dated record of the programme, including failed rounds and retractions, is the lab journal
@@ -446,11 +492,23 @@ family (Gemini, Google), under the author's direction. The author is responsible
 \bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
 \bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
 preprint, arXiv:2307.06002 (2023) (abstract read).
+\bibitem{BG64} P.~T.~Bateman, E.~Grosswald, \emph{On Epstein's zeta function}, Acta Arith.\ 9 (1964) 365--373, doi:10.4064/aa-9-4-365-373.$^\dagger$
+\bibitem{BST22} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions},
+preprint, arXiv:2110.09368 (2021) (abstract read).
 \bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
+\bibitem{McP16} R.~C.~McPhedran, \emph{Zeros of lattice sums: 1. Zeros off the critical line}, preprint, arXiv:1601.01724 (2016) (abstract read).
+\bibitem{PT35} H.~S.~A.~Potter, E.~C.~Titchmarsh, \emph{The zeros of Epstein's zeta-functions}, Proc.\ London Math.\ Soc.\ (2) 39 (1935) 372--384,
+doi:10.1112/plms/s2-39.1.372.$^\dagger$
+\bibitem{RS26} A.~Robles-Navarro, P.~Schwerdtfeger, \emph{Bessel-function expansions and Terras decomposition of the inhomogeneous Epstein zeta function
+with applications to lattice theory}, preprint, arXiv:2612.10574 (2026) (partly read).
+\bibitem{RY24} P.~Ribeiro, S.~Yakubovich, \emph{On the Epstein zeta function and the zeros of a class of Dirichlet series}, J.~Math.\ Anal.\ Appl.\ 530 (2024)
+127590, doi:10.1016/j.jmaa.2023.127590; arXiv:2112.10561 (abstract read).
 \bibitem{SS18} A.~Str\"ombergsson, A.~S\"odergren, \emph{On the location of the zero-free half-plane of a random Epstein zeta function}, Math.\ Ann.\ 371 (2018) 1191--1227, doi:10.1007/s00208-017-1589-0; arXiv:1305.1333 (abstract read).
+\bibitem{ST22} I.~Trav\v{e}nec, L.~\v{S}amaj, \emph{Generation of off-critical zeros for hypercubic Epstein zeta-functions}, Appl.\ Math.\ Comput.\ 413 (2022)
+126611; arXiv:1909.07112 (abstract read).
 \bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
 \end{thebibliography}
 \noindent\footnotesize $^\dagger$ Cited from bibliographic data; to be re-read before submission.
