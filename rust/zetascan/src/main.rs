@@ -9,6 +9,10 @@
 //! the truncation error is ~ |s| N^{1/2 - sigma} (heuristic, not a bound).
 //! fibo : Fibonacci chain pair zeta Z/2 = sum_k [(1-{k/tau}) d0^-s + {k/tau} d1^-s], tail rho X^{1-s}/(s-1), |E| <= 3.
 //! zeta : 1D control (alpha = 0), Z/2 = zeta(s).
+//! F44 additions (21 Dec 2026; existing kinds unchanged):
+//!   naclscr:SEED   NaCl with the sign of every shell n flipped by eps(SEED, n) = top bit of splitmix64(SEED * 2^32 + n) (|a(n)| kept);
+//!   naclscrk:SEED  same, shells n = 1 and n = 2 kept (a(1) = -6, a(2) = 12);
+//!   cb2dshift      2D: a(n) = r2(n) (n odd), -3 r2(n) (n even), i.e. (1 - 2^{2-s}) 4 zeta(s) beta(s), zeros exactly at 2 + i k 2pi/ln 2.
 use std::env;
 use std::thread;
 
@@ -25,7 +29,24 @@ impl C {
 
 struct Series { coef: Vec<f64>, logn: Vec<f64>, tail: Option<(f64, f64)> } // tail: (rho, X) for the Fibonacci chain
 
+fn splitmix64(mut z: u64) -> u64 { z = z.wrapping_add(0x9E3779B97F4A7C15); z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9); z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB); z ^ (z >> 31) }
+pub fn eps(seed: u64, n: u64) -> i64 { if splitmix64((seed << 32) + n) >> 63 == 1 { -1 } else { 1 } }
 fn crystal(kind: &str, nmax: i64) -> Series {
+    if let Some(rest) = kind.strip_prefix("naclscr") {
+        let (keep, seed) = if let Some(sd) = rest.strip_prefix("k:") { (true, sd) } else { (false, rest.trim_start_matches(':')) };
+        let seed: u64 = seed.parse().expect("seed");
+        let base = crystal("nacl", nmax); let mut coef = vec![]; let mut logn = vec![];
+        for (c, l) in base.coef.iter().zip(&base.logn) { let n = l.exp().round() as u64;
+            let e = if keep && n <= 2 { 1 } else { eps(seed, n) }; coef.push(c * e as f64); logn.push(*l); }
+        return Series { coef, logn, tail: None };
+    }
+    if kind == "cb2dshift" {
+        let r = (nmax as f64).sqrt() as i64 + 1; let mut a = vec![0i64; (nmax + 1) as usize];
+        for x in -r..=r { for y in -r..=r { let n = x * x + y * y; if n == 0 || n > nmax { continue; } a[n as usize] += if n % 2 == 0 { -3 } else { 1 }; } }
+        let mut coef = vec![]; let mut logn = vec![];
+        for (n, &v) in a.iter().enumerate() { if v != 0 { coef.push(v as f64); logn.push((n as f64).ln()); } }
+        return Series { coef, logn, tail: None };
+    }
     let r = (nmax as f64).sqrt() as i64 + 1;
     let mut a = vec![0i64; (nmax + 1) as usize];
     for x in -r..=r {
@@ -188,6 +209,18 @@ mod tests {
         assert!((z.re - std::f64::consts::PI.powi(2) / 6.0).abs() < 1e-10, "{}", z.re);
         let w = eval(&s, 1.3, 7.0);
         assert!((w.re - 1.02600727003).abs() < 1e-6 && (w.im - 0.257655670472).abs() < 1e-6, "{} {}", w.re, w.im);
+    }
+
+    /// F44: scrambled NaCl keeps |a(n)|; naclscrk keeps a(1), a(2); cb2dshift vanishes at 2 + i 2pi/ln2 (truncation 1e-3).
+    #[test]
+    fn f44_kinds() {
+        let b = crystal("nacl", 2000); let s = crystal("naclscr:1", 2000); let k = crystal("naclscrk:1", 2000);
+        assert!(b.coef.iter().zip(&s.coef).all(|(x, y)| x.abs() == y.abs()));
+        assert_eq!((k.coef[0], k.coef[1]), (-6.0, 12.0));
+        assert!(b.coef.iter().zip(&s.coef).filter(|(x, y)| x != y).count() > 10);
+        let c = crystal("cb2dshift", 400_000); let t2 = 2.0 * std::f64::consts::PI / 2f64.ln();
+        let z = eval(&c, 2.0, t2); assert!(z.abs() < 2e-3, "{}", z.abs());
+        let w = eval(&c, 2.0, 0.5 * t2); assert!(w.abs() > 0.5, "{}", w.abs());
     }
 
     /// The Rouche-certified zero of charged NaCl (F22b), 1.75209738616538 + 9.41645709877172 i, found by Newton to 1e-6.
