@@ -1,0 +1,26 @@
+=== V2 F40 / F40-a1 1000-BIT ARB VERIFIER (mode=h4h5_z, workers=4, UTC=2026-12-21T07:30:22Z) ===
+f40.py sha256 = ebfee87cafde9185ed120081a76e41eb5454b8b98350dfb783af7c6a55e7d202
+M = [632.1435436 +/- 4.88e-8], K = [5.643238131 +/- 3.88e-10], Mg = [3567.336550 +/- 2.90e-8], G13 = [118.74783571516, 125.99961194204]
+
+--- [A] Independent 10-rectangle winding audit from align_checkpoint.json ---
+  G11  ([100.6184, 107.8702]): winding = [+/- 3.68e-6]
+  B12  ([107.8702, 109.6831]): winding = [+/- 2.10e-6]
+  G12  ([109.6831, 116.9349]): winding = [+/- 3.92e-6]
+  B13  ([116.9349, 118.7478]): winding = [+/- 3.72e-6]
+  G13  ([118.7478, 125.9996]): winding = [+/- 3.76e-6]
+  B14  ([125.9996, 127.8126]): winding = [1.00000 +/- 2.77e-6]
+  G14  ([127.8126, 135.0643]): winding = [+/- 3.77e-6]
+  B15  ([135.0643, 136.8773]): winding = [+/- 2.68e-6]
+  G15  ([136.8773, 144.1291]): winding = [+/- 3.44e-6]
+  B16  ([144.1291, 145.9420]): winding = [+/- 2.96e-6]
+  TOTAL WINDING across G11..B16 = [1.0000 +/- 3.28e-5]
+
+--- [B] Fresh 1000-bit Arb recomputation of Z(s) on H4 and H5 vs checkpoint ---
+  H4: V2=[-1.56167 +/- 6.52e-6] (pieces=38, 47.3s) | CK=[-1.56167 +/- 6.52e-6] | overlaps=True | |diff|<=[5.9806e-6 +/- 3.34e-11]
+Traceback (most recent call last):
+  File "/home/antigravity/v2_gemini_2026-12-21/v2_f40_c2b_parallel_arb.py", line 176, in <module>
+    main()
+  File "/home/antigravity/v2_gemini_2026-12-21/v2_f40_c2b_parallel_arb.py", line 136, in main
+    assert overlap and diff < F.arb("1e-6"), f"Mismatch on {label}!"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Mismatch on H4!

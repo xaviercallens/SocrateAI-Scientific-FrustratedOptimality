@@ -1,0 +1,29 @@
+=== V2b P-B: INDEPENDENT MPMATH (50 dps) SLACK, 250-POINT TORUS CHECK & N=100,000 DENSE GRID ===
+UTC_START=2026-12-21T10:26:20Z
+
+--- [1] Independent 50-dps mpmath Slack Breakdown for cscl [2.360, 2.365] (M=13, N=20,000) ---
+  Smooth terms count  = 528
+  Non-smooth NS(2.36) = 0.0660993042362332
+  Z^3 tail(2.36, 20k) = 0.00152046159554935
+  Strip term E        = 0.00453056464596516
+  TOTAL SLACK (mpmath)= 0.0721503304777478
+  Reference announced = 0.0721503  (diff = 3.04777e-8)
+
+--- [2] 50-dps mpmath Torus Sampling: 250 random points in T^6 x {2.360, 2.3625, 2.365} ---
+  sigma=2.36: min |Z_S| over 250 random T^6 pts = 0.2270055311 (min margin over slack = 0.1548552, violations <= slack: 0)
+  sigma=2.3625: min |Z_S| over 250 random T^6 pts = 0.2269202451 (min margin over slack = 0.15476991, violations <= slack: 0)
+  sigma=2.365: min |Z_S| over 250 random T^6 pts = 0.2268330085 (min margin over slack = 0.15468268, violations <= slack: 0)
+
+--- [3] Dense Grid Sampling of FULL Z_CsCl(s) (N=100,000; sigma in [2.31, 2.365], t in [0, 100]) ---
+  DISCLAIMER: Numerical grid sampling checks for apparent zeros only and CERTIFIES NOTHING.
+  Evaluated 24012 grid points (12 sigmas x 2001 t-values) with N=100000 (33336 nonzero shells).
+  Global minimum |Z_N(s)| on grid = 0.21214774 at s = 2.3100 + 45.30i (no approximate zero found).
+  Top 5 lowest-|Z_N| grid points cross-checked with exact untruncated Mellin-theta (mpmath 95 dps):
+    s = 2.3100 +  45.30i : |Z_100k| = 0.21214774 | exact |Z_Mellin| = 0.2121477401
+    s = 2.3100 +  89.60i : |Z_100k| = 0.23276013 | exact |Z_Mellin| = 0.232760131
+    s = 2.3650 +  44.95i : |Z_100k| = 0.25273629 | exact |Z_Mellin| = 0.2527362891
+    s = 2.3650 +  90.00i : |Z_100k| = 0.29202053 | exact |Z_Mellin| = 0.2920205293
+    s = 2.3650 +  65.20i : |Z_100k| = 0.29598738 | exact |Z_Mellin| = 0.2959873777
+
+Elapsed: 75.7s
+UTC_END=2026-12-21T10:27:36Z

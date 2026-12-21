@@ -1,0 +1,4 @@
+=== V2 F40 / F40-a1 1000-BIT ARB VERIFIER (mode=g13_chunk, workers=4, UTC=2026-12-21T07:37:39Z) ===
+f40.py sha256 = ebfee87cafde9185ed120081a76e41eb5454b8b98350dfb783af7c6a55e7d202
+G13 total segments=802; running slice [0:270] (270 segments), Mg=[3567.336550 +/- 2.90e-8]
+Saved slice [0:270] in 300.4s; completed=270/802

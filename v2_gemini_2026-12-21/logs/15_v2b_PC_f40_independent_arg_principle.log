@@ -1,0 +1,38 @@
+=== V2b P-C: INDEPENDENT ADAPTIVE ARGUMENT PRINCIPLE FOR F40 (ALL 10 BANDS) + C2b ===
+UTC_START=2026-12-21T10:31:54Z | workers=4
+
+--- [1] Exact Rational Geometry Check of C2b: g(s) = Z(s)*(s - s0)/(s - s1) on G13 ---
+  G13 = [1.55, 2.3] x [118.7478357152, 125.9996119420]
+  s0  = 2.0 + 122.4i  -> strictly inside G13: True (min dist to boundary = 0.300000)
+  s1  = 3.0 + 122.4i  -> strictly outside G13: True (horizontal clearance = 0.700000, minus R0=0.04 => 0.660000 > 0)
+
+--- [2] Independent Evaluator Cross-Check (550-bit Acb vs 140-dps pure mpmath) ---
+  s=1.75+105.0i: Acb=(-8.568195037219+1.405636476040i) | mpmath=(-8.568195037219+1.405636476040i) | |diff|=0.00e+00
+  s=2.0+122.4i: Acb=(-7.303501338100+1.518938236109i) | mpmath=(-7.303501338100+1.518938236109i) | |diff|=1.43e-14
+  s=1.8+145.0i: Acb=(-1.513426252569+0.792096697755i) | mpmath=(-1.513426252569+0.792096697755i) | |diff|=2.22e-16
+
+--- [3] Adaptive Argument Principle Sweep across ALL 10 Bands (G11..B16) + G13 C2b (35 edges) ---
+  Sweep completed in 17.3s | total Z/g evaluations = 891 | min |Z| on all boundaries = 0.112909
+
+  Band-by-band independent zero count (1.55 <= sigma <= 2.30, 11.1*T2 < t <= 16.1*T2):
+    G11   t in [100.6184, 107.8702] : winding = -0.0000000000  (nearest int = 0, boundary_evals=108)
+    B12   t in [107.8702, 109.6831] : winding = -0.0000000000  (nearest int = 0, boundary_evals=50)
+    G12   t in [109.6831, 116.9349] : winding = +0.0000000000  (nearest int = 0, boundary_evals=112)
+    B13   t in [116.9349, 118.7478] : winding = +0.0000000000  (nearest int = 0, boundary_evals=68)
+    G13   t in [118.7478, 125.9996] : winding = +0.0000000000  (nearest int = 0, boundary_evals=114)
+    B14   t in [125.9996, 127.8126] : winding = +1.0000000000  (nearest int = 1, boundary_evals=56)
+    G14   t in [127.8126, 135.0643] : winding = -0.0000000000  (nearest int = 0, boundary_evals=108)
+    B15   t in [135.0643, 136.8773] : winding = +0.0000000000  (nearest int = 0, boundary_evals=54)
+    G15   t in [136.8773, 144.1291] : winding = +0.0000000000  (nearest int = 0, boundary_evals=108)
+    B16   t in [144.1291, 145.9420] : winding = +0.0000000000  (nearest int = 0, boundary_evals=66)
+  TOTAL INDEPENDENT WINDING W (G11..B16) = +1.0000000000  (nearest int = 1)
+
+  INDEPENDENT C2b ON G13: winding(Z, G13) = +0.0000000000 | winding(g, G13) = +1.0000000000 | diff = +1.0000000000
+
+--- [4] Locating the Single Zero Inside Beat Band B14 ([1.55, 2.30] x [125.9996, 127.8126]) ---
+  B14 zero located at s* = [1.649841268503624638040 +/- 1.63e-22] + [126.8904434955429253957 +/- 3.44e-21]i
+  |Z(s*)| = [1.3759281e-57 +/- 2.25e-65] | 16-pt winding on |s - s*| = 1e-4 : 1.000000
+  t*/T2   = 13.99827458  (offset from 14*T2 = -0.001725)
+
+Total elapsed: 57.7s
+UTC_END=2026-12-21T10:32:51Z

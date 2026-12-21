@@ -1,0 +1,67 @@
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+FAIL  experiments/F18_beyond_lattices/lean/ArgCriterion.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/ArgBound/OnePrime.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/ArgBound/Criterion.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/ArgBound/TailInt.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/ArgBound/Q5.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/TwoLayer.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/Checkerboard.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/Triangular.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/InfiniteZeros.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/R3Summable.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/RelativeDensity.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/CrystalDensity.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/Chi3Mathlib.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/ZeroCount.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/ZeroUpperBound.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAIL  lean/Harmonic/ZeroCountTwoSided.lean: rc=127
+mkdir: cannot create directory ‘/mnt/data’: Permission denied
+nice: ‘/mnt/data/home/xavkal/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean’: No such file or directory
+rc=127 seconds=0
+FAILED

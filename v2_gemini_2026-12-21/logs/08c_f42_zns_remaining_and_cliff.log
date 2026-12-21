@@ -1,0 +1,18 @@
+=== V2 BLIND F42 PART 3: REMAINING 3 ZNS TORUS SEARCHES (k=2,1,0) + ZNS BOUNDARY CHECK ===
+UTC_START=2026-12-21T06:47:19Z
+zns sigma=2.1825 CERT_NO_ZERO(f64) nodes=574575 open=0 min|Ztrunc| centre=0.1112 slack=0.0831 certified_volume=1.000000
+TORUS_CERT zns [2.180,2.185] mid=2.1825 leaves=287288 elapsed=49s sha256=daf6f15f09e769165edce3dd3e6390af1ba684a21624590b125dfa6d4ee112dd
+zns sigma=2.1775 CERT_NO_ZERO(f64) nodes=715303 open=0 min|Ztrunc| centre=0.1088 slack=0.0854 certified_volume=1.000000
+TORUS_CERT zns [2.175,2.180] mid=2.1775 leaves=357652 elapsed=61s sha256=7a35805de9864860628ff1602ea83bb7033878b3441f61e9bdd5ccd566a25853
+zns sigma=2.1725 CERT_NO_ZERO(f64) nodes=931475 open=0 min|Ztrunc| centre=0.1070 slack=0.0878 certified_volume=1.000000
+TORUS_CERT zns [2.170,2.175] mid=2.1725 leaves=465738 elapsed=79s sha256=ac9a072a838e4d8704a5fa13e63cd18618d25c0cbd936826a31257e688fec095
+--- Check unmodified check_cert42.py on zns [2.195, 2.200] (pad cliff check) ---
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 172764, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+zns strip [2.195,2.200] M=13 N=20000 terms=414 slack=[0.0767976 +/- 7.59e-9] leaves=172764 first_order=66 second_order=38 certified=False worst_lower_bound=[-2.3194052e-5 +/- 4.67e-13]
+control STRIP_CERTIFIED: FAIL 
+NO VERDICT: control failure in STRIP_CERTIFIED
+zns [2.195,2.200] unmodified check_cert42.py rc=2
+UTC_END=2026-12-21T06:51:03Z

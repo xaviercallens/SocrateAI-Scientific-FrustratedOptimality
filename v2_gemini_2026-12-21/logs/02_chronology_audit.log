@@ -1,0 +1,214 @@
+=== V2 CHRONOLOGY & TIMESTAMP AUDIT (2026-12-21T06:04:56.044597+00:00) ===
+HEAD: 96a9fd47657b82c253311ac052dddd04c2692d61
+
+--- ALL GIT TAGS (SORTED BY CREATORDATE, NORMALIZED TO UTC) ---
+  prereg/F1-done                     | commit | tag=2026-12-14T07:00:11Z | commit=2026-12-14T07:00:11Z (fedbb5d) | d=+0s
+  prereg/F5                          | commit | tag=2026-12-14T08:23:02Z | commit=2026-12-14T08:23:02Z (4a26806) | d=+0s
+  prereg/F3                          | commit | tag=2026-12-14T08:37:32Z | commit=2026-12-14T08:37:32Z (f6e1813) | d=+0s
+  prereg/F6x                         | commit | tag=2026-12-14T09:08:21Z | commit=2026-12-14T09:08:21Z (ffa9f40) | d=+0s
+  v3.3.0                             | tag    | tag=2026-12-15T07:30:45Z | commit=2026-12-15T07:30:32Z (b874e7b) | d=+13s
+  v3.4.0                             | commit | tag=2026-12-15T18:29:20Z | commit=2026-12-15T18:29:20Z (9cae1c7) | d=+0s
+  v3.5.0                             | commit | tag=2026-12-15T19:19:22Z | commit=2026-12-15T19:19:22Z (fa1165f) | d=+0s
+  v3.6.0                             | commit | tag=2026-12-16T07:39:56Z | commit=2026-12-16T07:39:56Z (914b623) | d=+0s
+  v3.7.0                             | commit | tag=2026-12-16T11:04:35Z | commit=2026-12-16T11:04:35Z (d757666) | d=+0s
+  v3.8.0                             | commit | tag=2026-12-16T23:17:46Z | commit=2026-12-16T23:17:46Z (ee45c7e) | d=+0s
+  prereg/F18                         | commit | tag=2026-12-17T12:56:25Z | commit=2026-12-17T12:56:25Z (e620d90) | d=+0s
+  prereg/F20                         | commit | tag=2026-12-18T06:15:37Z | commit=2026-12-18T06:15:37Z (4aba922) | d=+0s
+  prereg/F20-r2                      | commit | tag=2026-12-18T08:49:11Z | commit=2026-12-18T08:49:11Z (b858d0d) | d=+0s
+  prereg/F20-r2b                     | commit | tag=2026-12-18T09:20:41Z | commit=2026-12-18T09:20:41Z (24068b5) | d=+0s
+  prereg/F20-r2c                     | commit | tag=2026-12-18T10:03:00Z | commit=2026-12-18T10:03:00Z (74bfa66) | d=+0s
+  prereg/F21                         | commit | tag=2026-12-18T10:53:59Z | commit=2026-12-18T10:53:59Z (608217b) | d=+0s
+  prereg/F21-b                       | commit | tag=2026-12-18T11:00:51Z | commit=2026-12-18T11:00:51Z (d9af269) | d=+0s
+  prereg/FD-M1                       | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:07:59Z (c5bc11e) | d=+1082s
+  prereg/FD-M2                       | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:04:13Z (b90a075) | d=+1308s
+  prereg/FD-O1-PB1                   | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:22:29Z (ff3319d) | d=+212s
+  prereg/FD-O1-PB1-r1b               | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:22:53Z (b61762a) | d=+188s
+  prereg/FD-O2                       | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:19:39Z (889c0b2) | d=+382s
+  prereg/FD-PQ4                      | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:11:05Z (32e8a8d) | d=+896s
+  prereg/FD-PQL3                     | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:15:34Z (0238fc2) | d=+627s
+  prereg/FD-PQL3-r1b                 | tag    | tag=2026-12-18T11:26:01Z | commit=2026-12-18T11:16:01Z (c6d9d97) | d=+600s
+  prereg/F22                         | commit | tag=2026-12-18T11:28:26Z | commit=2026-12-18T11:28:26Z (5a1b77a) | d=+0s
+  prereg/F22-b                       | commit | tag=2026-12-18T11:31:27Z | commit=2026-12-18T11:31:27Z (5b5e806) | d=+0s
+  prereg/F21-c                       | commit | tag=2026-12-18T11:39:55Z | commit=2026-12-18T11:39:55Z (86b32d8) | d=+0s
+  prereg/F18-b                       | commit | tag=2026-12-18T15:29:15Z | commit=2026-12-18T15:29:15Z (db37da4) | d=+0s
+  prereg/F18-c                       | commit | tag=2026-12-18T17:02:02Z | commit=2026-12-18T17:02:02Z (5780e36) | d=+0s
+  prereg/F18-d                       | commit | tag=2026-12-18T19:04:46Z | commit=2026-12-18T19:04:46Z (d6ee142) | d=+0s
+  prereg/F18-d2                      | commit | tag=2026-12-18T19:07:57Z | commit=2026-12-18T19:07:57Z (9beced8) | d=+0s
+  prereg/F18-e                       | commit | tag=2026-12-18T20:04:59Z | commit=2026-12-18T20:04:59Z (0209db0) | d=+0s
+  v3.10.0                            | tag    | tag=2026-12-18T21:04:40Z | commit=2026-12-18T21:04:39Z (0316ba0) | d=+1s
+  prereg/F22c-cert                   | commit | tag=2026-12-18T22:20:23Z | commit=2026-12-18T22:20:23Z (9895c88) | d=+0s
+  prereg/F22c-cert-a1                | commit | tag=2026-12-18T22:29:22Z | commit=2026-12-18T22:29:22Z (aaf100d) | d=+0s
+  v3.11.0                            | tag    | tag=2026-12-19T00:04:50Z | commit=2026-12-19T00:04:50Z (8008036) | d=+0s
+  prereg/F29                         | commit | tag=2026-12-19T07:01:31Z | commit=2026-12-19T07:01:31Z (e6c4942) | d=+0s
+  v3.12.0                            | tag    | tag=2026-12-19T07:25:35Z | commit=2026-12-19T07:25:35Z (1f260ac) | d=+0s
+  prereg/F30                         | commit | tag=2026-12-19T07:36:26Z | commit=2026-12-19T07:36:26Z (eede6a7) | d=+0s
+  prereg/F32                         | commit | tag=2026-12-19T07:48:55Z | commit=2026-12-19T07:48:55Z (5daee58) | d=+0s
+  prereg/F32-a1                      | commit | tag=2026-12-19T07:51:34Z | commit=2026-12-19T07:51:34Z (80afd14) | d=+0s
+  prereg/F33                         | commit | tag=2026-12-19T08:34:37Z | commit=2026-12-19T08:34:37Z (da99b0e) | d=+0s
+  prereg/F33-a1                      | commit | tag=2026-12-19T08:39:38Z | commit=2026-12-19T08:39:38Z (b6190f1) | d=+0s
+  prereg/F34                         | commit | tag=2026-12-19T08:48:31Z | commit=2026-12-19T08:48:31Z (191ce26) | d=+0s
+  prereg/F34-a1                      | commit | tag=2026-12-19T08:58:45Z | commit=2026-12-19T08:58:45Z (03f16d6) | d=+0s
+  prereg/F38                         | commit | tag=2026-12-19T09:56:10Z | commit=2026-12-19T09:56:10Z (90822eb) | d=+0s
+  prereg/F37p                        | commit | tag=2026-12-19T10:18:06Z | commit=2026-12-19T10:18:06Z (405c53d) | d=+0s
+  prereg/F37e                        | commit | tag=2026-12-19T12:42:17Z | commit=2026-12-19T12:42:17Z (7f90353) | d=+0s
+  prereg/F39                         | commit | tag=2026-12-19T13:56:23Z | commit=2026-12-19T13:56:23Z (dfbd3f3) | d=+0s
+  lean/harmonic-checkerboard-v1      | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T08:02:26Z (a564aa3) | d=+49621s
+  lean/harmonic-crystaldensity-v1    | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T15:37:42Z (0fbcb20) | d=+22305s
+  lean/harmonic-infinitezeros-v1     | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T09:56:10Z (90822eb) | d=+42797s
+  lean/harmonic-r3summable-v1        | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T13:23:31Z (056fca3) | d=+30356s
+  lean/harmonic-relativedensity-v1   | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T13:28:49Z (fdef1fd) | d=+30038s
+  lean/harmonic-triangular-v1        | tag    | tag=2026-12-19T21:49:27Z | commit=2026-12-19T08:31:27Z (53eea19) | d=+47880s
+  lean/harmonic-chi3mathlib-v1       | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T15:48:19Z (9aa6956) | d=+21669s
+  lean/harmonic-zerocount-v1         | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T15:48:19Z (9aa6956) | d=+21669s
+  lean/harmonic-zerocounttwosided-v1 | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T16:38:18Z (5030ee7) | d=+18670s
+  lean/harmonic-zeroupperbound-v1    | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T15:48:19Z (9aa6956) | d=+21669s
+  result/F33                         | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T08:41:00Z (2bbc279) | d=+47308s
+  result/F37e                        | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T21:01:21Z (aa66322) | d=+2887s
+  result/F38                         | tag    | tag=2026-12-19T21:49:28Z | commit=2026-12-19T13:28:49Z (fdef1fd) | d=+30039s
+  prereg/F40                         | commit | tag=2026-12-19T23:19:44Z | commit=2026-12-19T23:19:44Z (60b503e) | d=+0s
+  result/F39                         | tag    | tag=2026-12-20T03:07:47Z | commit=2026-12-20T03:07:47Z (af99ff4) | d=+0s
+  prereg/F41                         | commit | tag=2026-12-20T06:39:05Z | commit=2026-12-20T06:39:05Z (682988e) | d=+0s
+  result/F41                         | tag    | tag=2026-12-20T06:40:45Z | commit=2026-12-20T06:40:45Z (3e8e319) | d=+0s
+  v3.13.0                            | tag    | tag=2026-12-20T09:51:25Z | commit=2026-12-20T09:51:12Z (67e46da) | d=+13s
+  prereg/F42                         | tag    | tag=2026-12-20T10:56:10Z | commit=2026-12-20T10:56:10Z (b02fa12) | d=+0s
+  prereg/F42-a1                      | tag    | tag=2026-12-20T11:56:38Z | commit=2026-12-20T11:56:38Z (d0483fb) | d=+0s
+  prereg/F42-a2                      | tag    | tag=2026-12-20T12:30:40Z | commit=2026-12-20T12:30:40Z (e3fe874) | d=+0s
+  prereg/F42-a3                      | tag    | tag=2026-12-20T13:38:37Z | commit=2026-12-20T13:38:37Z (0f21b88) | d=+0s
+  prereg/F41-a1                      | tag    | tag=2026-12-20T15:10:51Z | commit=2026-12-20T15:10:51Z (4aef074) | d=+0s
+  prereg/F41-a2                      | tag    | tag=2026-12-20T15:15:45Z | commit=2026-12-20T15:15:45Z (0fd17d2) | d=+0s
+  prereg/F35                         | tag    | tag=2026-12-20T17:50:50Z | commit=2026-12-20T17:50:50Z (a333502) | d=+0s
+  prereg/F41-a3                      | tag    | tag=2026-12-20T18:22:16Z | commit=2026-12-20T18:22:16Z (fbb3b58) | d=+0s
+  prereg/F35-pred                    | tag    | tag=2026-12-20T18:47:26Z | commit=2026-12-20T18:47:26Z (22fdc95) | d=+0s
+  result/F40                         | tag    | tag=2026-12-20T22:16:33Z | commit=2026-12-20T22:16:33Z (edc83ab) | d=+0s
+  prereg/F40-a1                      | tag    | tag=2026-12-20T22:21:07Z | commit=2026-12-20T22:21:07Z (c9d5856) | d=+0s
+  v3.14.0                            | tag    | tag=2026-12-20T22:37:48Z | commit=2026-12-20T22:37:27Z (f6ac540) | d=+21s
+  v3.14.0-zenodo                     | tag    | tag=2026-12-20T23:19:54Z | commit=2026-12-20T23:19:54Z (e722183) | d=+0s
+  result/F42                         | tag    | tag=2026-12-21T05:21:50Z | commit=2026-12-21T05:21:50Z (96a9fd4) | d=+0s
+
+--- PREREG vs RUN START FILES vs RESULT TAGS ---
+  prereg/F1-done           (2026-12-14T07:00:11Z) -> (no matching result/* tag)
+  prereg/F5                (2026-12-14T08:23:02Z) -> (no matching result/* tag)
+  prereg/F3                (2026-12-14T08:37:32Z) -> result/F33@2026-12-19T08:41:00Z (dt=+432208s), result/F37e@2026-12-19T21:01:21Z (dt=+476629s), result/F38@2026-12-19T13:28:49Z (dt=+449477s), result/F39@2026-12-20T03:07:47Z (dt=+498615s)
+  prereg/F6x               (2026-12-14T09:08:21Z) -> (no matching result/* tag)
+  prereg/F18               (2026-12-17T12:56:25Z) -> (no matching result/* tag)
+  prereg/F20               (2026-12-18T06:15:37Z) -> (no matching result/* tag)
+  prereg/F20-r2            (2026-12-18T08:49:11Z) -> (no matching result/* tag)
+  prereg/F20-r2b           (2026-12-18T09:20:41Z) -> (no matching result/* tag)
+  prereg/F20-r2c           (2026-12-18T10:03:00Z) -> (no matching result/* tag)
+  prereg/F21               (2026-12-18T10:53:59Z) -> (no matching result/* tag)
+  prereg/F21-b             (2026-12-18T11:00:51Z) -> (no matching result/* tag)
+  prereg/FD-M1             (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-M2             (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-O1-PB1         (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-O1-PB1-r1b     (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-O2             (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-PQ4            (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-PQL3           (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/FD-PQL3-r1b       (2026-12-18T11:26:01Z) -> (no matching result/* tag)
+  prereg/F22               (2026-12-18T11:28:26Z) -> (no matching result/* tag)
+  prereg/F22-b             (2026-12-18T11:31:27Z) -> (no matching result/* tag)
+  prereg/F21-c             (2026-12-18T11:39:55Z) -> (no matching result/* tag)
+  prereg/F18-b             (2026-12-18T15:29:15Z) -> (no matching result/* tag)
+  prereg/F18-c             (2026-12-18T17:02:02Z) -> (no matching result/* tag)
+  prereg/F18-d             (2026-12-18T19:04:46Z) -> (no matching result/* tag)
+  prereg/F18-d2            (2026-12-18T19:07:57Z) -> (no matching result/* tag)
+  prereg/F18-e             (2026-12-18T20:04:59Z) -> (no matching result/* tag)
+  prereg/F22c-cert         (2026-12-18T22:20:23Z) -> (no matching result/* tag)
+  prereg/F22c-cert-a1      (2026-12-18T22:29:22Z) -> (no matching result/* tag)
+  prereg/F29               (2026-12-19T07:01:31Z) -> (no matching result/* tag)
+  prereg/F30               (2026-12-19T07:36:26Z) -> (no matching result/* tag)
+  prereg/F32               (2026-12-19T07:48:55Z) -> (no matching result/* tag)
+  prereg/F32-a1            (2026-12-19T07:51:34Z) -> (no matching result/* tag)
+  prereg/F33               (2026-12-19T08:34:37Z) -> result/F33@2026-12-19T08:41:00Z (dt=+383s)
+  prereg/F33-a1            (2026-12-19T08:39:38Z) -> (no matching result/* tag)
+  prereg/F34               (2026-12-19T08:48:31Z) -> (no matching result/* tag)
+  prereg/F34-a1            (2026-12-19T08:58:45Z) -> (no matching result/* tag)
+  prereg/F38               (2026-12-19T09:56:10Z) -> result/F38@2026-12-19T13:28:49Z (dt=+12759s)
+  prereg/F37p              (2026-12-19T10:18:06Z) -> result/F37e@2026-12-19T21:01:21Z (dt=+38595s)
+  prereg/F37e              (2026-12-19T12:42:17Z) -> result/F37e@2026-12-19T21:01:21Z (dt=+29944s)
+  prereg/F39               (2026-12-19T13:56:23Z) -> result/F39@2026-12-20T03:07:47Z (dt=+47484s)
+  prereg/F40               (2026-12-19T23:19:44Z) -> result/F40@2026-12-20T22:16:33Z (dt=+82609s)
+  prereg/F41               (2026-12-20T06:39:05Z) -> result/F41@2026-12-20T06:40:45Z (dt=+100s)
+  prereg/F42               (2026-12-20T10:56:10Z) -> result/F42@2026-12-21T05:21:50Z (dt=+66340s)
+  prereg/F42-a1            (2026-12-20T11:56:38Z) -> (no matching result/* tag)
+  prereg/F42-a2            (2026-12-20T12:30:40Z) -> (no matching result/* tag)
+  prereg/F42-a3            (2026-12-20T13:38:37Z) -> (no matching result/* tag)
+  prereg/F41-a1            (2026-12-20T15:10:51Z) -> (no matching result/* tag)
+  prereg/F41-a2            (2026-12-20T15:15:45Z) -> (no matching result/* tag)
+  prereg/F35               (2026-12-20T17:50:50Z) -> (no matching result/* tag)
+  prereg/F41-a3            (2026-12-20T18:22:16Z) -> (no matching result/* tag)
+  prereg/F35-pred          (2026-12-20T18:47:26Z) -> (no matching result/* tag)
+  prereg/F40-a1            (2026-12-20T22:21:07Z) -> (no matching result/* tag)
+
+--- ARCHIVED RUN TIMESTAMP ARTIFACTS IN experiments/ ---
+  experiments/F18_beyond_lattices/E5/start.txt                   | parsed_utc=2026-12-18T15:29:17Z | raw=2026-12-18T16:29:17+01:00
+  experiments/F18_beyond_lattices/E6/start.txt                   | parsed_utc=2026-12-18T17:02:04Z | raw=2026-12-18T18:02:04+01:00
+  experiments/F18_beyond_lattices/E7/start.txt                   | parsed_utc=2026-12-18T19:04:48Z | raw=2026-12-18T20:04:48+01:00
+  experiments/F18_beyond_lattices/E7/start2.txt                  | parsed_utc=2026-12-18T19:07:59Z | raw=2026-12-18T20:07:59+01:00
+  experiments/F18_beyond_lattices/E8/start.txt                   | parsed_utc=2026-12-18T20:05:04Z | raw=2026-12-18T21:05:04+01:00
+  experiments/F18_beyond_lattices/verify_de/rerun/start.txt      | parsed_utc=2026-12-18T20:16:45Z | raw=2026-12-18T21:16:45+01:00 // 2026-12-18T21:30:29+01:00
+  experiments/F20_mcc_robustness/E1/start.txt                    | parsed_utc=2026-12-18T06:15:42Z | raw=2026-12-18T07:15:42+01:00
+  experiments/F20_mcc_robustness/E2/start.txt                    | parsed_utc=2026-12-18T08:49:16Z | raw=2026-12-18T09:49:16+01:00
+  experiments/F20_mcc_robustness/E2/start_e2b.txt                | parsed_utc=2026-12-18T09:20:41Z | raw=2026-12-18T10:20:41+01:00
+  experiments/F20_mcc_robustness/E2/start_e2c.txt                | parsed_utc=2026-12-18T10:03:00Z | raw=2026-12-18T11:03:00+01:00
+  experiments/F21_niemeier/E1/start.txt                          | parsed_utc=2026-12-18T10:53:59Z | raw=2026-12-18T11:53:59+01:00
+  experiments/F21_niemeier/E1/start_e1b.txt                      | parsed_utc=2026-12-18T11:00:51Z | raw=2026-12-18T12:00:51+01:00
+  experiments/F21_niemeier/E2/start.txt                          | parsed_utc=2026-12-18T11:39:55Z | raw=2026-12-18T12:39:55+01:00
+  experiments/F21_niemeier/verify/rerun_start.txt                | parsed_utc=2026-12-18T11:09:53Z | raw=2026-12-18T12:09:53+01:00 // rc=0 // 2026-12-18T12:18:12+01:00
+  experiments/F22b_crystal_zeros/E1/start.txt                    | parsed_utc=2026-12-18T11:28:26Z | raw=2026-12-18T12:28:26+01:00
+  experiments/F22b_crystal_zeros/E1/start_e1b.txt                | parsed_utc=2026-12-18T11:31:27Z | raw=2026-12-18T12:31:27+01:00
+  experiments/F22c_crystals_why/E1/start.txt                     | parsed_utc=2026-12-18T22:20:25Z | raw=2026-12-18T23:20:25+01:00
+  experiments/F22c_crystals_why/E1/start2.txt                    | parsed_utc=2026-12-18T22:29:24Z | raw=2026-12-18T23:29:24+01:00
+  experiments/F29_harmonic_holdout/start.txt                     | parsed_utc=2026-12-19T07:01:41Z | raw=2026-12-19T08:01:41+01:00
+  experiments/F30_pent2_cert/E1/start.txt                        | parsed_utc=2026-12-19T07:36:26Z | raw=2026-12-19T08:36:26+01:00
+  experiments/F32_dominance/E1/start.txt                         | parsed_utc=2026-12-19T07:48:55Z | raw=2026-12-19T08:48:55+01:00
+  experiments/F32_dominance/E1/start2.txt                        | parsed_utc=2026-12-19T07:51:34Z | raw=2026-12-19T08:51:34+01:00
+  experiments/F33_torus_cert/E1/start.txt                        | parsed_utc=2026-12-19T08:34:45Z | raw=2026-12-19T09:34:45+01:00
+  experiments/F33_torus_cert/E1/start2.txt                       | parsed_utc=2026-12-19T08:39:38Z | raw=2026-12-19T09:39:38+01:00
+  experiments/F34_ionic_cert/E1/start.txt                        | parsed_utc=2026-12-19T08:48:37Z | raw=2026-12-19T09:48:37+01:00
+  experiments/F34_ionic_cert/E1/start2.txt                       | parsed_utc=2026-12-19T08:58:45Z | raw=2026-12-19T09:58:45+01:00
+  experiments/F35_jessen_density/E1/start.txt                    | parsed_utc=2026-12-20T17:52:01Z | raw=2026-12-20T18:52:01+01:00 // 2026-12-20T19:41:36+01:00
+  experiments/F37_harmonic_localisation/E1/start.txt             | parsed_utc=2026-12-19T10:18:06Z | raw=2026-12-19T11:18:06+01:00
+  experiments/F37_harmonic_localisation/E1/start3.txt            | parsed_utc=2026-12-19T12:42:19Z | raw=2026-12-19T13:42:19+01:00
+  experiments/F39_pent2_halfbeat/E1/start.txt                    | parsed_utc=2026-12-19T13:56:25Z | raw=2026-12-19T14:56:25+01:00
+  experiments/F40_beat_outofsample/E1/start.txt                  | parsed_utc=2026-12-19T23:19:46Z | raw=2026-12-20T00:19:46+01:00
+  experiments/F42_smooth_torus/E1/start.txt                      | parsed_utc=2026-12-20T10:56:19Z | raw=2026-12-20T11:56:19+01:00 // F42 rc=0 2026-12-21T04:58:52+01:00 // lean_certify rc=0 2026-
+  experiments/T691_codes/n24_start.txt                           | parsed_utc=2026-12-20T12:31:36Z | raw=2026-12-20T13:31:36+01:00 // 2026-12-20T13:50:37+01:00
+  experiments/F18_beyond_lattices/E1/e1_time.txt                 | parsed_utc=unparsed             | raw=elapsed 56.65 s, cpu 56.02 s, maxrss 112060 KB
+  experiments/F18_beyond_lattices/E2/e2_time.txt                 | parsed_utc=unparsed             | raw=elapsed 35.09 s, cpu 35.03 s, maxrss 25076 KB
+  experiments/F18_beyond_lattices/E3/e3_time.txt                 | parsed_utc=unparsed             | raw=elapsed 38.78 s, cpu 38.72 s, maxrss 22184 KB
+  experiments/F18_beyond_lattices/E4/e4_time.txt                 | parsed_utc=unparsed             | raw=elapsed 1380.39 s, cpu 1356.43 s, maxrss 28540 KB
+  experiments/F18_beyond_lattices/E5/e5_time.txt                 | parsed_utc=unparsed             | raw=elapsed 4.87 s, cpu 4.82 s, maxrss 29976 KB
+  experiments/F18_beyond_lattices/E6/e6_time.txt                 | parsed_utc=unparsed             | raw=elapsed 1.55 s, cpu 1.51 s, maxrss 30720 KB
+  experiments/F18_beyond_lattices/E7/e7_time.txt                 | parsed_utc=unparsed             | raw=Command exited with non-zero status 2 // elapsed 74.38 s, cpu 74.32 s, maxrss 30388 KB // 
+  experiments/F18_beyond_lattices/E7/e7b_time.txt                | parsed_utc=unparsed             | raw=elapsed 3128.79 s, cpu 3127.76 s, maxrss 30460 KB // rc=0
+  experiments/F18_beyond_lattices/E8/e8_time.txt                 | parsed_utc=unparsed             | raw=elapsed 637.19 s, cpu 637.01 s, maxrss 30340 KB // rc=0
+  experiments/F18_beyond_lattices/pilot/review/checks.time.txt   | parsed_utc=unparsed             | raw=elapsed 3.28 s, cpu 3.24 s
+  experiments/F18_beyond_lattices/pilot/review/oned_basis.time.txt | parsed_utc=unparsed             | raw=elapsed 0.30 s, cpu 0.25 s
+  experiments/F18_beyond_lattices/pilot/review/twod.time.txt     | parsed_utc=unparsed             | raw=elapsed 0.23 s, cpu 0.22 s
+  experiments/F18_beyond_lattices/pilot/review/twod_classify.time.txt | parsed_utc=unparsed             | raw=elapsed 0.25 s, cpu 0.21 s
+  experiments/F18_beyond_lattices/pilot/verifier/oned.time.txt   | parsed_utc=unparsed             | raw=elapsed 4.49 s, cpu 4.46 s
+  experiments/F18_beyond_lattices/pilot/verifier/q5q6.time.txt   | parsed_utc=unparsed             | raw=elapsed 0.44 s, cpu 0.41 s
+  experiments/F18_beyond_lattices/pilot/verifier/twod_check.time.txt | parsed_utc=unparsed             | raw=elapsed 0.37 s, cpu 0.35 s
+  experiments/F18_beyond_lattices/pilot/verifier/units.time.txt  | parsed_utc=unparsed             | raw=elapsed 0.05 s, cpu 0.04 s
+  experiments/F18_beyond_lattices/verify_de/mutants/M13_B_times_0.01.txt | parsed_utc=unparsed             | raw=control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31] // control C1_character: p
+  experiments/F18_beyond_lattices/verify_de/rerun/time.txt       | parsed_utc=unparsed             | raw=Command being timed: "flock /mnt/data/xdev-cache/leech-olean/lean.lock taskset -c 2,3 nice
+  experiments/F20_mcc_robustness/E1/e1_time.txt                  | parsed_utc=unparsed             | raw=elapsed 0.80 s, cpu 0.75 s, maxrss 29412 KB
+  experiments/F20_mcc_robustness/E2/e2_time.txt                  | parsed_utc=unparsed             | raw=Command exited with non-zero status 124 // elapsed 1800.01 s, cpu 1795.97 s, maxrss 27900 
+  experiments/F20_mcc_robustness/E2/e2b_time.txt                 | parsed_utc=unparsed             | raw=elapsed 19.90 s, cpu 19.86 s, maxrss 28884 KB
+  experiments/F20_mcc_robustness/E2/e2c_time.txt                 | parsed_utc=unparsed             | raw=elapsed 3.01 s, cpu 2.98 s, maxrss 27900 KB
+  experiments/F21_niemeier/E1/e1_time.txt                        | parsed_utc=unparsed             | raw=elapsed 313.63 s, cpu 313.33 s, maxrss 40976 KB
+  experiments/F21_niemeier/E1/e1b_time.txt                       | parsed_utc=unparsed             | raw=elapsed 346.36 s, cpu 346.14 s, maxrss 41100 KB
+  experiments/F21_niemeier/E2/e2_time.txt                        | parsed_utc=unparsed             | raw=elapsed 10.39 s, cpu 10.35 s, maxrss 29716 KB
+  experiments/F21b_mobius_twist/E1/f21_time.txt                  | parsed_utc=unparsed             | raw=elapsed=75.267s rc=0
+  experiments/F22_signed_mertens/E1/f22_time.txt                 | parsed_utc=unparsed             | raw=elapsed=32.887s rc=0
+  experiments/F22b_crystal_zeros/E1/e1_time.txt                  | parsed_utc=unparsed             | raw=Traceback (most recent call last): //   File "/home/xavkal/SocrateAI-Scientific-Frustrated
+  experiments/F22b_crystal_zeros/E1/e1b_time.txt                 | parsed_utc=unparsed             | raw=elapsed 10.02 s, cpu 9.98 s, maxrss 29368 KB
+  experiments/F22c_crystals_why/E1/e1_time.txt                   | parsed_utc=unparsed             | raw=elapsed 9.65 s // rc=0
+  experiments/F23_open_quantum_leech/E1/f23_time.txt             | parsed_utc=unparsed             | raw=elapsed=44.133s rc=0
+  experiments/F24_spin_liquid_zeta/E1/f24_time.txt               | parsed_utc=unparsed             | raw=elapsed=5.927s rc=0
+  experiments/F25_minimax_duality_gap/E1/f25_time.txt            | parsed_utc=unparsed             | raw=elapsed=39.846s rc=0
+  experiments/F26_spherical_frustration/E1/f26_time.txt          | parsed_utc=unparsed             | raw=elapsed=55.509s rc=0
+  experiments/F8_decisive/A3_leech_sup/time_v2.txt               | parsed_utc=unparsed             | raw=real	1m33.510s // user	1m31.594s // sys	0m0.145s
+
+Chronology anomalies detected (result tag < prereg tag): 0

@@ -1,0 +1,10 @@
+=== V2b P-B: STANDALONE UNMODIFIED check_cert42.py ON cscl [2.360, 2.365] ===
+UTC_START=2026-12-21T10:31:56Z
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 55956, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+cscl strip [2.360,2.365] M=13 N=20000 terms=528 slack=[0.0721503 +/- 3.05e-8] leaves=55956 first_order=32964 second_order=22992 certified=True worst_lower_bound=[8.2371393e-6 +/- 6.09e-15]
+control STRIP_CERTIFIED: pass 
+UNMODIFIED check_cert42.py cscl [2.360,2.365] rc=0 elapsed=314s
+UTC_END=2026-12-21T10:37:10Z
