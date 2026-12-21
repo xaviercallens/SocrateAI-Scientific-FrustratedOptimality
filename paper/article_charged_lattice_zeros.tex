@@ -296,18 +296,21 @@ terms, so the torus has dimension $\pi(M)$ instead of $\pi(N)$, and to add the s
 \paragraph{Analytic continuation.} Let $\theta_2(\tau)=\sum_{n\in\Z}e^{-\pi(n+\frac12)^2\tau}$ and $\theta_4(\tau)=\sum_{n\in\Z}(-1)^ne^{-\pi n^2\tau}$ for $\tau>0$.
 
 \begin{lemma}[Mellin representation]\label{lem:mellin}
-Let $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Then $\Lambda$ extends to a holomorphic function on $\C\setminus\{0\}$ and
+Let $\Lambda(s)=\pi^{-s}\Gamma(s)Z_{\mathrm{NaCl}}(s)$. Then $\Lambda$ is meromorphic on $\C$ with a single simple pole at $s=0$, of residue $-1$, and
 \[ \Lambda(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\theta_4(\tau)^3-1\big)+\tau^{\frac12-s}\theta_2(\tau)^3\Big)\,d\tau. \]
 For $T\ge40$ and $\frac12\le\Re c\le\frac52$, the $j$-th Taylor coefficient at $c$ of the part of the integral over $[T,\infty)$ is at most $32e^{-0.7\pi T}$ in modulus.
 \end{lemma}
 \begin{proof}
 For $\Re s>3/2$, $\Lambda(s)=\int_0^\infty\tau^{s-1}(\theta_4(\tau)^3-1)\,d\tau$, since $\theta_4(\tau)^3=\sum_xq(x)e^{-\pi\abs x^2\tau}$. On $(0,1)$ substitute
-$\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the result converges for all $s\ne0$. For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
+$\tau\mapsto1/\tau$ and use $\theta_4(1/\tau)=\sqrt\tau\,\theta_2(\tau)$; the integral converges for all $s$ and defines an entire function, so the only
+singularity is the term $-1/s$. The pole comes from $\Gamma(s)$: since $1/\Gamma$ is an entire function with a simple zero at $0$, $Z_{\mathrm{NaCl}}=\pi^s\Lambda/\Gamma$ is
+entire and $Z_{\mathrm{NaCl}}(0)=-1$ (the origin, where $q(0)=1$, is excluded from the sum). For the tail, $\abs{\theta_4(\tau)^3-1}\le6.01e^{-\pi\tau}$ and
 $\theta_2(\tau)^3\le8.05e^{-3\pi\tau/4}$ for $\tau\ge1$, and the $j$-th coefficient of $\tau^{s-1}$ at $c$ is $\tau^{c-1}(\log\tau)^j/j!$, with $(\log\tau)^j/j!\le\tau$.
 So the coefficient is at most $\int_T^\infty(6.01\tau^{5/2}e^{-\pi\tau}+8.05\,\tau e^{-3\pi\tau/4})\,d\tau$, which is below $32e^{-0.7\pi T}$ for $T\ge40$ (the ratio
 is $8\cdot10^{-3}$ at $T=40$ and decreases).
 \end{proof}
-The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
+All points used below have $\Re c\ge1/2$, where $\Lambda$ is holomorphic. An independent check of the lemma ($s\Lambda(s)\to-1$, $Z(0)=-1$, $Z(3)$
+against the direct sum, $-Z(1/2)$ equal to the Madelung constant) is \nolinkurl{repro/check_mellin_lemma.py}. The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
 blende, with their tail bounds, are in \nolinkurl{experiments/F22c_crystals_why}.
 
 \paragraph{Argument principle with Taylor models.} Every boundary piece of a rectangle is a segment $\{c+u\tau:\abs\tau\le\rho\}$ with $\abs u=1$
