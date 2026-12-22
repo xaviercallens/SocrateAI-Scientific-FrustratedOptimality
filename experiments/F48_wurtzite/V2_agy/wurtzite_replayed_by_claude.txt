@@ -1,0 +1,11 @@
+# Replay of agy's wurtzite certificate by the producer (Claude), 22 Dec 2026
+# binary: cert_check_g built by the producer from agy's source, sha256 of the source 5ff0f2bb1c86ffd480b8e3d7a8e57e61b7706001bf5198ee59e5cac52596cbf8
+# certificate: cert_wurtzite_2.1500.json, sha256 f7c9c404d124f6d2c014... (80 MB, kept out of git)
+# command: cert_check_g wurtzite cert_wurtzite_2.1500.json 2.1495 2.1505   (core 2, nice 19, about 17 minutes)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'wurtzite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 1616838, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[5.1128667e-5 +/- 1.67e-18]', 'lower_2.2': '[3.8027918e-5 +/- 3.02e-18]', 'tail_s1': '[9.0131423e-5 +/- 2.98e-18]', 'lower_s1': '[6.7686569e-5 +/- 5.34e-18]'}
+wurtzite strip [2.1495,2.1505] M=13 N=20000 terms=191 slack=[9.018478e-4 +/- 1.51e-16] leaves=1616838 first_order=274054 second_order=1342784 certified=True worst_lower_bound=[3.3114074e-10 +/- 4.48e-16]
+control STRIP_CERTIFIED: pass
+rc=0
