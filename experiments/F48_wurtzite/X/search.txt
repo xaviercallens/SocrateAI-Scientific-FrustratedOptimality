@@ -1,0 +1,1 @@
+wurtzite sigma=2.1500 CERT_NO_ZERO(f64) nodes=2517347 open=0 min|Ztrunc| centre=0.0011 slack=0.0009 certified_volume=1.000000
