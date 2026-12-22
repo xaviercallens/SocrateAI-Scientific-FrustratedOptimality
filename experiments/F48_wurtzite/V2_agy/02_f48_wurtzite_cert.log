@@ -1,0 +1,11 @@
+UTC_START=2026-12-22T13:01:54Z
+=== F48 WURTZITE V2 SEARCH & INTERVAL CERTIFICATION ===
+Note: 4-vCPU VM (<6 cores) -> running sequentially with `nice -n 19` (per CONSIGNE §0).
+
+--- [1] PREREG TARGET: sigma = 2.15 (cap=20,000,000, width=0.001, pad=0.00003) ---
+[SEARCH] sigma=2.1500 w=0.0010 pad=0.000030 cap=20000000 (115.96s): wurtzite sigma=2.1500 CERT_NO_ZERO(f64) nodes=2998299 open=0 min|Ztrunc| centre=0.0011 slack=0.0009 certified_volume=1.000000
+[CHECK ] [2.1495, 2.1505] rc=0 (87.13s) sha256=bc8daf07bf423cbe... | wurtzite strip [2.1495,2.1505] M=13 N=20000 terms=191 slack=[8.957379e-4 +/- 1.51e-16] leaves=1499150 first_order=260292 second_order=1238858 certified=True worst_lower_bound=[2.8206774e-9 +/- 4.17e-16]
+
+--- [2] 2.15 CERTIFIED! Exploring downward (steps -0.01, then -0.005 / -0.001) ---
+[SEARCH] sigma=2.1400 w=0.0010 pad=0.000040 cap=20000000 (195.63s): wurtzite sigma=2.1400 CERT_NO_ZERO(f64) nodes=5170931 open=0 min|Ztrunc| centre=0.0011 slack=0.0010 certified_volume=1.000000
+[CHECK ] [2.1395, 2.1405] rc=0 (154.46s) sha256=3ce122507d1e8b61... | wurtzite strip [2.1395,2.1405] M=13 N=20000 terms=191 slack=[9.623966e-4 +/- 1.53e-16] leaves=2585466 first_order=317412 second_order=2268054 certified=True worst_lower_bound=[2.1824969e-9 +/- 4.50e-16]

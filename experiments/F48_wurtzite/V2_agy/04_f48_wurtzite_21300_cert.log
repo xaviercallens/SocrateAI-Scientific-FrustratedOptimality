@@ -1,0 +1,14 @@
+UTC_START=2026-12-22T13:22:18Z
+-rw-r--r-- 1 antigravity antigravity 267M Dec 22 13:20 /tmp/v2_f48_certs/frontier/cert_wurtzite_2.1300.json
+b4c5561154cc7a8693ad1468654ee1688b74a27e5672c285cb71fcfaac95686d  /tmp/v2_f48_certs/frontier/cert_wurtzite_2.1300.json
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'wurtzite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 4873674, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 1, 'q_max': 1, 'tail_2.2': '[4.7743069e-5 +/- 1.52e-18]', 'lower_2.2': '[3.8027918e-5 +/- 3.33e-18]', 'tail_s1': '[1.0526869e-4 +/- 3.56e-18]', 'lower_s1': '[8.5193832e-5 +/- 7.13e-18]'}
+wurtzite strip [2.1295,2.1305] M=13 N=20000 terms=191 slack=[0.001034381 +/- 1.54e-16] leaves=4873674 first_order=363204 second_order=4510470 certified=True worst_lower_bound=[3.1141070e-10 +/- 4.29e-16]
+control STRIP_CERTIFIED: pass
+check_21300_rc=0 elapsed=324s
+  [2.13 drop_leaf] rc=2 (7s): control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 4873673, 'exact_partition': false} NO VERDICT: control failure in C1_complete_tree_drop_leaf 
+  [2.13 --plant] rc=0 (8s): wurtzite strip [2.1295,2.1305] M=13 N=20000 terms=190 slack=[0.001028481 +/- 1.54e-16] leaves=4873674 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.0010069406 +/- 2.95e-16] control C3_planted_zero_not_certified: pass 
+  [2.13 --sound] rc=0 (8s): control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[1.35231e-5 +/- 5.44e-19]', 'slack_decomposition': true} 
+UTC_END=2026-12-22T13:28:06Z

@@ -1,0 +1,20 @@
+UTC_START=2026-12-22T13:12:09Z
+-rw-r--r-- 1 antigravity antigravity 131M Dec 22 13:08 /tmp/v2_f48_certs/w_2.1400_w0.0010_p4e-05/cert_wurtzite_2.1400.json
+-rw-r--r-- 1 antigravity antigravity  71M Dec 22 13:03 /tmp/v2_f48_certs/w_2.1500_w0.0010_p3e-05/cert_wurtzite_2.1500.json
+3ce122507d1e8b61e31be2fc3181dd99d9acc636bb581902d6423f83b1096eef  /tmp/v2_f48_certs/w_2.1400_w0.0010_p4e-05/cert_wurtzite_2.1400.json
+bc8daf07bf423cbe4b39598b00bc61d792bdd4d404b0edcb94a67c601f8cda6d  /tmp/v2_f48_certs/w_2.1500_w0.0010_p3e-05/cert_wurtzite_2.1500.json
+=== Controls on wurtzite [2.1495, 2.1505] (PREREG target) ===
+  [2.15 drop_leaf] rc=2 (2s): control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 1499149, 'exact_partition': false} NO VERDICT: control failure in C1_complete_tree_drop_leaf 
+  [2.15 --plant] rc=0 (2s): wurtzite strip [2.1495,2.1505] M=13 N=20000 terms=190 slack=[8.902136e-4 +/- 1.51e-16] leaves=1499150 first_order=0 second_order=0 certified=False worst_lower_bound=[-8.4845273e-4 +/- 2.85e-16] control C3_planted_zero_not_certified: pass 
+  [2.15 --sound] rc=0 (1s): control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[1.24163e-5 +/- 5.42e-19]', 'slack_decomposition': true} 
+=== Controls on wurtzite [2.1395, 2.1405] (lowest certified) ===
+  [2.14 drop_leaf] rc=2 (8s): control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 2585465, 'exact_partition': false} NO VERDICT: control failure in C1_complete_tree_drop_leaf 
+  [2.14 --plant] rc=0 (4s): wurtzite strip [2.1395,2.1405] M=13 N=20000 terms=190 slack=[9.566872e-4 +/- 1.53e-16] leaves=2585466 first_order=0 second_order=0 certified=False worst_lower_bound=[-9.2442266e-4 +/- 2.90e-16] control C3_planted_zero_not_certified: pass 
+  [2.14 --sound] rc=0 (4s): control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[1.29570e-5 +/- 5.49e-19]', 'slack_decomposition': true} 
+=== Too-wide rejection check on wurtzite 2.1400 ([2.12, 2.16]) ===
+  [2.14 too_wide] rc=1: wurtzite strip [2.12,2.16] M=13 N=20000 terms=191 slack=[0.001657450 +/- 1.86e-16] leaves=2585466 first_order=0 second_order=0 certified=False worst_lower_bound=[-5.4576679e-4 +/- 4.30e-16] control STRIP_CERTIFIED: FAIL 
+=== Frontier probe at 2.1300 (cap=12_000_000) and 2.1200 (cap=2_000_000) ===
+  [frontier 2.1200 cap=2000000] (71s): wurtzite sigma=2.1200 UNDECIDED nodes=2000001 open=23 min|Ztrunc| centre=0.0012 slack=0.0011 certified_volume=0.005276
+  [frontier 2.1300 cap=10000000] (398s): wurtzite sigma=2.1300 CERT_NO_ZERO(f64) nodes=9747347 open=0 min|Ztrunc| centre=0.0011 slack=0.0010 certified_volume=1.000000
+=== Width-0.005 strip at [2.1500, 2.1550] (mid=2.1525, pad=0.00012) ===
+  [search w005 2.1525] (199s): wurtzite sigma=2.1525 CERT_NO_ZERO(f64) nodes=4942639 open=0 min|Ztrunc| centre=0.0011 slack=0.0010 certified_volume=1.000000
