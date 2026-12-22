@@ -1,0 +1,59 @@
+=== 1. Crystallographic basis enumeration vs producer modulo formulas (N = 20000) ===
+cs       | neutral_sum=+1 | q_max=1 | mean|q|/Z3=   1 | max(|a|/r3)=   1 | eq_shells(<200)=[1, 2, 3, 4] | first_6=[(1, 6), (2, 12), (3, 8), (4, 6), (5, 24), (6, 24)]
+fcc      | neutral_sum=+4 | q_max=1 | mean|q|/Z3= 1/2 | max(|a|/r3)=   1 | eq_shells(<200)=[2, 4, 6, 8] | first_6=[(2, 12), (4, 6), (6, 24), (8, 12), (10, 24), (12, 8)]
+bcc      | neutral_sum=+2 | q_max=1 | mean|q|/Z3= 1/4 | max(|a|/r3)=   1 | eq_shells(<200)=[3, 4, 8, 11] | first_6=[(3, 8), (4, 6), (8, 12), (11, 24), (12, 8), (16, 6)]
+cuprite  | neutral_sum=+0 | q_max=2 | mean|q|/Z3= 1/8 | max(|a|/r3)=   2 | eq_shells(<200)=[12, 16, 32, 44] | first_6=[(3, -4), (11, -12), (12, 16), (16, 12), (19, -12), (27, -16)]
+perovA   | neutral_sum=+0 | q_max=4 | mean|q|/Z3= 3/2 | max(|a|/r3)=   4 | eq_shells(<200)=[3, 11, 19, 27] | first_6=[(2, -24), (3, 32), (4, 12), (6, -48), (8, 24), (10, -48)]
+perovB   | neutral_sum=+0 | q_max=4 | mean|q|/Z3= 3/2 | max(|a|/r3)=   4 | eq_shells(<200)=[4, 8, 12, 16] | first_6=[(1, -12), (3, 16), (4, 24), (5, -48), (8, 48), (9, -60)]
+perovO   | neutral_sum=+0 | q_max=4 | mean|q|/Z3= 3/2 | max(|a|/r3)=   2 | eq_shells(<200)=[] | first_6=[(1, 8), (2, -8), (4, -12), (5, 32), (6, -16), (8, -24)]
+
+=== 2. Symmetry-equivalent origin checks (Cu2O other O(2a); Perovskite all 3 O(3c)) ===
+cuprite O(1/2,1/2,1/2) == O(0,0,0) up to N=2000: PASS
+perovO O_x(0,1/2,1/2) == O_z(1/2,1/2,0) up to N=2000: PASS
+perovO O_y(1/2,0,1/2) == O_z(1/2,1/2,0) up to N=2000: PASS
+
+=== 3. Exact algebraic cross-identities up to N = 20000 ===
+a_nacl(n) == 2*a_fcc(n) - a_cs(n) for 1..20000: PASS
+a_cscl(n) + a_bcc(n) == 2*a_cs(n/4) for 1..20000: PASS
+a_perovA(n) + a_perovB(n) + 3*a_perovO(n) + 3*a_perov3d(n) == 0 for 1..2000: PASS
+
+=== 4. 256-bit Arb Jacobi theta verification (N_trunc = 1600, tail < 10^{-540} at tau >= 0.25) ===
+cs       tau=0.25 | enum=[8.00016739360061019 +/- 2.32e-19] | theta=[8.00016739360061019 +/- 2.32e-19] | |diff|<=[1.99e-73 +/- 4.32e-76] PASS
+fcc      tau=0.25 | enum=[4.00266608136264906 +/- 2.61e-19] | theta=[4.00266608136264906 +/- 2.61e-19] | |diff|<=[5.47e-74 +/- 3.83e-77] PASS
+bcc      tau=0.25 | enum=[2.04486078655801695 +/- 2.95e-18] | theta=[2.04486078655801695 +/- 2.95e-18] | |diff|<=[1.99e-74 +/- 4.12e-77] PASS
+cuprite  tau=0.25 | enum=[1.62008420533204376 +/- 4.16e-18] | theta=[1.62008420533204376 +/- 4.16e-18] | |diff|<=[9.53e-75 +/- 4.77e-78] PASS
+perovA   tau=0.25 | enum=[0.174110983506769669 +/- 2.59e-19] | theta=[0.174110983506769669 +/- 2.59e-19] | |diff|<=[6.86e-75 +/- 9.28e-79] PASS
+perovB   tau=0.25 | enum=[0.184440521756145527 +/- 2.40e-19] | theta=[0.184440521756145527 +/- 2.40e-19] | |diff|<=[6.12e-75 +/- 2.15e-78] PASS
+perovO   tau=0.25 | enum=[-0.0649233533351737952 +/- 4.61e-20] | theta=[-0.0649233533351737952 +/- 4.61e-20] | |diff|<=[2.02e-75 +/- 4.35e-78] PASS
+cs       tau=0.35 | enum=[4.83311676064236170 +/- 4.72e-18] | theta=[4.83311676064236170 +/- 4.72e-18] | |diff|<=[9.77e-74 +/- 3.96e-77] PASS
+fcc      tau=0.35 | enum=[2.43958840112335077 +/- 3.79e-18] | theta=[2.43958840112335077 +/- 3.79e-18] | |diff|<=[2.70e-74 +/- 4.98e-77] PASS
+bcc      tau=0.35 | enum=[1.37121626291020951 +/- 3.77e-18] | theta=[1.37121626291020951 +/- 3.77e-18] | |diff|<=[9.83e-75 +/- 2.41e-78] PASS
+cuprite  tau=0.35 | enum=[1.85223431114495285 +/- 4.30e-18] | theta=[1.85223431114495285 +/- 4.30e-18] | |diff|<=[9.52e-75 +/- 4.01e-78] PASS
+perovA   tau=0.35 | enum=[0.605688249394136493 +/- 4.96e-19] | theta=[0.605688249394136493 +/- 4.96e-19] | |diff|<=[1.34e-74 +/- 3.40e-77] PASS
+perovB   tau=0.35 | enum=[0.697808332602816148 +/- 5.64e-20] | theta=[0.697808332602816148 +/- 5.64e-20] | |diff|<=[1.33e-74 +/- 2.69e-77] PASS
+perovO   tau=0.35 | enum=[-0.263309471937165268 +/- 2.06e-19] | theta=[-0.263309471937165268 +/- 2.06e-19] | |diff|<=[7.13e-75 +/- 2.77e-78] PASS
+cs       tau=0.60 | enum=[2.22109232908267884 +/- 1.12e-18] | theta=[2.22109232908267884 +/- 1.12e-18] | |diff|<=[4.79e-74 +/- 3.72e-77] PASS
+fcc      tau=0.60 | enum=[1.28013590258995075 +/- 5.15e-19] | theta=[1.28013590258995075 +/- 5.15e-19] | |diff|<=[1.33e-74 +/- 4.00e-77] PASS
+bcc      tau=0.60 | enum=[1.03119588205025413 +/- 3.68e-18] | theta=[1.03119588205025413 +/- 3.68e-18] | |diff|<=[9.53e-75 +/- 2.90e-78] PASS
+cuprite  tau=0.60 | enum=[1.98599823295068418 +/- 3.09e-18] | theta=[1.98599823295068418 +/- 3.09e-18] | |diff|<=[9.42e-75 +/- 2.08e-78] PASS
+perovA   tau=0.60 | enum=[1.56451172302111504 +/- 4.26e-18] | theta=[1.56451172302111504 +/- 4.26e-18] | |diff|<=[2.36e-74 +/- 3.90e-77] PASS
+perovB   tau=0.60 | enum=[2.24287067521556035 +/- 1.46e-18] | theta=[2.24287067521556035 +/- 1.46e-18] | |diff|<=[4.70e-74 +/- 3.56e-77] PASS
+perovO   tau=0.60 | enum=[-0.973743209136668556 +/- 2.79e-19] | theta=[-0.973743209136668556 +/- 2.79e-19] | |diff|<=[1.36e-74 +/- 2.27e-77] PASS
+
+=== 5. True partial tail vs unscaled Z^3 tail bound (soundness of q_max scaling) ===
+cs       | sum_(1000<n<=20000)= [0.062543557 +/- 5.22e-11] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[0.74672 +/- 4.08e-6]) | q_max*tail_Z3= [0.083758167 +/- 2.40e-10]
+fcc      | sum_(1000<n<=20000)= [0.031221770 +/- 1.23e-10] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[0.37276 +/- 9.07e-7]) | q_max*tail_Z3= [0.083758167 +/- 2.40e-10]
+bcc      | sum_(1000<n<=20000)= [0.015608401 +/- 2.62e-10] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[0.18635 +/- 7.93e-7]) | q_max*tail_Z3= [0.083758167 +/- 2.40e-10]
+cuprite  | sum_(1000<n<=20000)= [0.0078328602 +/- 2.30e-11] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[0.093518 +/- 4.31e-7]) | q_max*tail_Z3= [0.16751633 +/- 3.53e-9]
+perovA   | sum_(1000<n<=20000)= [0.093712020 +/- 2.96e-10] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[1.1188 +/- 4.04e-5]) | q_max*tail_Z3= [0.33503267 +/- 2.96e-9]
+perovB   | sum_(1000<n<=20000)= [0.093808697 +/- 3.53e-10] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[1.1200 +/- 5.37e-6]) | q_max*tail_Z3= [0.33503267 +/- 2.96e-9]
+perovO   | sum_(1000<n<=20000)= [0.062542444 +/- 1.0e-12] | unscaled_tail_Z3= [0.083758167 +/- 2.40e-10] (true/unscaled=[0.74670 +/- 2.64e-6]) | q_max*tail_Z3= [0.33503267 +/- 2.96e-9]
+
+=== 6. Independent Arb dominance thresholds (N = 20000 + q_max*tail_Z3, zero EpsteinLib) ===
+cs       | n1= 1, a(n1)=  +6 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.2895
+fcc      | n1= 2, a(n1)= +12 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.0422
+bcc      | n1= 3, a(n1)=  +8 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.3615
+cuprite  | n1= 3, a(n1)=  -4 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.1536
+perovA   | n1= 2, a(n1)= -24 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.5009
+perovB   | n1= 1, a(n1)= -12 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.0208
+perovO   | n1= 1, a(n1)=  +8 | sigma_dom(Arb) = [+/- 1.13e+2] | PREREG = 2.0638
