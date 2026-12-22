@@ -15,6 +15,15 @@ fn coefs(kind: &str, n_max: usize) -> Vec<f64> {
             a[n as usize] += if kind == "cb2d" { if n % 2 == 0 { 1.0 } else { -1.0 } } else if n % 2 == 0 { -3.0 } else { 1.0 }; } }
         return a;
     }
+    if kind == "wurtzite" {   // F48: ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8), integer norm n = 8(D1^2-D1D2+D2^2)+3D3^2
+        let r1 = (n_max as f64).sqrt() as i64 / 2 + 3; let r3 = (n_max as f64 / 3.0).sqrt() as i64 / 8 + 3;
+        for m1 in -r1..=r1 { for m2 in -r1..=r1 { for m3 in -r3..=r3 {
+            for (o1, o2, o3, q) in [(0i64, 0i64, 0i64, 1.0f64), (1, 2, 4, 1.0), (0, 0, 3, -1.0), (1, 2, 7, -1.0)] {
+                let (d1, d2, d3) = (3 * m1 + o1, 3 * m2 + o2, 8 * m3 + o3);
+                let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
+                if n > 0 && n as usize <= n_max { a[n as usize] += q; } } } } }
+        return a;
+    }
     if kind == "e8" {
         for n in (2..=n_max).step_by(2) { let m = n / 2; a[n] = 240.0 * (1..=m).filter(|d| m % d == 0).map(|d| (d * d * d) as f64).sum::<f64>(); }
         return a;
@@ -44,6 +53,8 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
         "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595942 * m0.powf(4.0 - sig) / (sig - 4.0) }
+        "wurtzite" => { let r = (n / 72.0).sqrt() - 1.0; let dens = 4.0 / (3f64.sqrt() / 2.0 * (8f64 / 3.0).sqrt());
+            72f64.powf(-sig) * dens * 4.0 * PI * r.powf(3.0 - 2.0 * sig) / (2.0 * sig - 3.0) }
         "cuprite" => 2.0 * tail_z3(sig, n),
         "perovA" | "perovB" | "perovO" => 4.0 * tail_z3(sig, n),
         _ => tail_z3(sig, n),
