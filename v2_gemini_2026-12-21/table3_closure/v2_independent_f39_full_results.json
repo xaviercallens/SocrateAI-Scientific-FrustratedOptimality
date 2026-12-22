@@ -1,0 +1,71 @@
+{
+  "utc_end": "2026-12-21T21:01:56Z",
+  "method": "Independent Chebyshev-Lobatto (D=8) + Cauchy-Hermite + Half-Plane Arb certification (modular_theta, prec=240b, T=180)",
+  "elapsed_sec": 320.02,
+  "sweep_sec": 283.88,
+  "total_pieces": 1549,
+  "total_evals": 12438,
+  "max_depth": 0,
+  "min_abs_on_boundary": 0.05355396279355755,
+  "total_zeros_certified": 5,
+  "big_rect_winding_arb": "[5.0000000000000000000 +/- 3e-24]",
+  "rectangles": {
+    "G0": {
+      "t_lo": -0.90647202836,
+      "t_hi": 2.71941608508,
+      "winding_arb": "[+/- 1.32e-45]",
+      "certified_int": 0,
+      "max_err_from_int": "[1.31666e-45 +/- 1.90e-51]"
+    },
+    "B0": {
+      "t_lo": 2.71941608508,
+      "t_hi": 6.34530419852,
+      "winding_arb": "[1.0000000000000000000 +/- 3e-25]",
+      "certified_int": 1,
+      "max_err_from_int": "[8.57653e-44 +/- 4.46e-51]"
+    },
+    "G1": {
+      "t_lo": 6.34530419852,
+      "t_hi": 11.78413636868,
+      "winding_arb": "[+/- 2.37e-41]",
+      "certified_int": 0,
+      "max_err_from_int": "[2.36155e-41 +/- 2.36e-47]"
+    },
+    "B1": {
+      "t_lo": 11.78413636868,
+      "t_hi": 15.41002448212,
+      "winding_arb": "[2.0000000000000000000 +/- 3e-24]",
+      "certified_int": 2,
+      "max_err_from_int": "[9.23087e-41 +/- 2.01e-47]"
+    },
+    "G2": {
+      "t_lo": 15.41002448212,
+      "t_hi": 20.84885665228,
+      "winding_arb": "[+/- 3.40e-42]",
+      "certified_int": 0,
+      "max_err_from_int": "[3.39368e-42 +/- 4.05e-48]"
+    },
+    "B2": {
+      "t_lo": 20.84885665228,
+      "t_hi": 24.47474476572,
+      "winding_arb": "[2.0000000000000000000 +/- 3e-24]",
+      "certified_int": 2,
+      "max_err_from_int": "[5.04729e-40 +/- 4.41e-46]"
+    },
+    "G3": {
+      "t_lo": 24.47474476572,
+      "t_hi": 29.91357693588,
+      "winding_arb": "[+/- 3.19e-37]",
+      "certified_int": 0,
+      "max_err_from_int": "[3.18091e-37 +/- 1.85e-43]"
+    }
+  },
+  "planted_G1_control": {
+    "s0": "2 + 9i",
+    "s1": "4.5 + 9i",
+    "w_Z_G1": "[+/- 2.37e-41]",
+    "w_g_G1": "[1.0000000000000000000 +/- 3e-25]",
+    "diff": "[1.0000000000000000000 +/- 3e-25]",
+    "pass": true
+  }
+}
