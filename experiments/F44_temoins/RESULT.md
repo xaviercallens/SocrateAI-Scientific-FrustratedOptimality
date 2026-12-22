@@ -36,5 +36,13 @@ with a tail bound; their error is not rigorously bounded (agreement 10⁻¹⁶ w
 (2) E8 not compared: EpsteinLib returned no value within 100 s for one 8-dimensional evaluation. A first run failed on E8 because
 the producer's E8 basis was degenerate (`E5/w5_output_run1_bad_E8_basis.txt`); corrected before any verdict, then dropped for time.
 
+## W1/W2, exact zeros by Rouché: **pass** (22 Dec 2026)
+Output `E12/rouche_closed_output.txt` (script `E12/rouche_closed.py`). The Rouché lemma of the article, applied in Arb to the
+closed forms, certifies exactly one simple zero in the disc of radius 10⁻⁸ around each of 1 + ikT₂ (cb2d) and 2 + ikT₂
+(cb2dshift), k = 1, 2, 3 — six zeros whose position is known exactly — and **fails**, as it must, on a control centre
+0.5 away from a zero, for both series. |Z(c)| comes out below 10⁻⁸⁷ at the true zeros. M is obtained here by one ball
+evaluation on the square containing the disc, so no bound on Dirichlet coefficients is needed; this is the first check
+of the article's Rouché machinery against zeros with an exact closed-form location.
+
 ## Not done
-W1, W2, W3 (need `cert_check_g`, gate G0); W1/W2 Rouché certificates on the closed forms (to do with Arb, independent of G0).
+W1, W2, W3 half-plane certificates (need `cert_check_g`, gate G0).
