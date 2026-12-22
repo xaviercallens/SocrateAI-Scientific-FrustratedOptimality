@@ -1,0 +1,18 @@
+PASS NaCl: a(n) = 2 r_D3(n) - r3(n), n<=1200
+PASS NaCl: a(n) = (-1)^n r3(n)
+PASS CsCl: a(n) = 2 r3(n/4) - r_bcc(n)  [Z = 2*4^-s zeta_Z3 - zeta_bcc]
+PASS ZnS: a(n) = 2 r_D3(n/4) - r_diamond(n)  [Z = 2*4^-s zeta_D3 - zeta_diamond]
+PASS ZnS theta: Theta = (th3^3+th4^3)(4tau)/2 - th2(4tau)^3/2 1.29e-26
+PASS CsCl theta: Theta = th3(4tau)^3 - th2(4tau)^3
+  Z_NaCl(3) truncated n<=1200: -4.78844368577093424 ; 2 zeta_D3 - zeta_Z3: -4.78844368577093424
+PASS 2D: r2(2n) = r2(n), n<=2000
+PASS 2D at s=3: truncated n<=4000 vs closed form -3.4941852116217 vs -3.4941852117029
+PASS 2D zero at s=1+i*1*T2 (|Z|, |Z'|) 2.33e-26 5.07
+PASS 2D zero at s=1+i*2*T2 (|Z|, |Z'|) 3.09e-26 3.3718
+PASS 2D zero at s=1+i*5*T2 (|Z|, |Z'|) 8.21e-25 3.5822
+PASS E8: Theta coefficients a(n) = 240 sigma3(n/2) (n even), 0 otherwise, n<=400 => Z_E8 = 240 2^-s zeta(s) zeta(s-3)
+  NaCl: shells 1,2 coefs -6,12 -> T = 2pi/ln(2/1) = 9.06472028365 ; opposite signs => zeros of 2-term sum at t = 0 mod T
+  CsCl: shells 3,4 coefs -8,6 -> T = 2pi/ln(4/3) = 21.8407259571 ; opposite signs => zeros of 2-term sum at t = 0 mod T
+  ZnS: shells 3,8 coefs -4,12 -> T = 2pi/ln(8/3) = 6.40599297776 ; opposite signs => zeros of 2-term sum at t = 0 mod T
+PASS first coefficients
+ALL OK

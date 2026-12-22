@@ -1,0 +1,8 @@
+# Control C3 of the stage-B addendum: |Z| from zetascan (float, N = 400000, evalmany), 22 Dec 2026. M = zeta_Z3(1.51) <= 632.14354 + 3.65e-6 (F40 run output).
+cscl 1.75 210   1.452e0
+cscl 1.6  300   2.611e0
+cscl 2.0  450   1.331e0
+cscl 1.8  46.0  8.095e-1
+zns  1.75 210   5.693e-1
+zns  1.6  300   1.107e0
+zns  2.0  350   5.224e-1

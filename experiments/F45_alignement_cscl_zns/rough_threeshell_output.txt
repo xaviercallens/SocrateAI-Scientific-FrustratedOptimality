@@ -1,0 +1,21 @@
+cscl 1.8549+45.310i  obs +0.075   P3 zero 21.7475+44.500i pred +0.037
+cscl 1.7965+89.656i  obs +0.105   P3 zero 21.7847+88.840i pred +0.068
+cscl 2.0105+108.937i  obs -0.012   P3 zero 23.0783+109.238i pred +0.002
+cscl 1.6952+152.579i  obs -0.014   P3 zero 21.5164+153.290i pred +0.019
+cscl 1.9054+172.440i  obs -0.105   P3 zero 21.6455+173.228i pred -0.069
+cscl 1.6329+195.879i  P3 Newton: no convergence
+cscl 1.6607+199.019i  P3 Newton: no convergence
+zns 1.7617+12.304i  obs -0.079   P3 zero 1.5229+12.493i pred -0.050
+zns 1.5984+26.348i  obs +0.113   P3 zero 1.4564+26.053i pred +0.067
+zns 1.6974+32.038i  obs +0.001   P3 zero 1.5479+31.766i pred -0.041
+zns 1.8011+45.324i  obs +0.075   P3 zero 1.4139+45.326i pred +0.076
+zns 1.5689+51.367i  obs +0.019   P3 zero 1.5677+51.039i pred -0.033
+zns 1.7415+70.271i  obs -0.030   P3 zero 1.5826+70.313i pred -0.024
+zns 1.5932+83.681i  P3 Newton: no convergence
+zns 1.8494+89.970i  P3 Newton: no convergence
+zns 1.8349+108.893i  obs -0.001   P3 zero 1.5985+108.860i pred -0.007
+zns 1.6098+127.879i  obs -0.038   P3 zero 1.5997+128.134i pred +0.002
+zns 1.5916+147.437i  obs +0.016   P3 zero 1.5963+147.407i pred +0.011
+zns 1.8436+172.306i  P3 Newton: no convergence
+zns 1.6513+199.182i  obs +0.093   P3 zero 21.5610+199.299i pred +0.111
+n=15 Spearman rho=0.764

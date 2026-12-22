@@ -1,0 +1,228 @@
+[gen wurtzite_ok] rc=0 wurtzite sigma=2.2100 CERT_NO_ZERO(f64) nodes=699419 open=0 min|Ztrunc| centre=0.0011 slack=0.0006 certified_volume=1.000000
+
+================ BASELINE CHECKS (PHASE B) ================
+[baseline cs_ok] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cs'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 2390, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0058146559 +/- 1.93e-16]', 'lower_s1': '[0.0055461543 +/- 3.85e-15]'}
+cs strip [2.2395,2.2405] M=13 N=20000 terms=852 slack=[0.5661846 +/- 1.74e-12] leaves=2390 first_order=2306 second_order=84 certified=True worst_lower_bound=[8.7576542e-4 +/- 2.61e-12]
+control STRIP_CERTIFIED: pass
+[baseline bcc_ok] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'bcc'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 71378, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0019072410 +/- 6.70e-17]', 'lower_s1': '[0.0018140159 +/- 1.34e-15]'}
+bcc strip [2.3395,2.3405] M=13 N=20000 terms=528 slack=[0.07511124 +/- 8.61e-14] leaves=71378 first_order=63840 second_order=7538 certified=True worst_lower_bound=[6.3337582e-6 +/- 1.32e-13]
+control STRIP_CERTIFIED: pass
+[baseline cuprite_fast] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 331604, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.036114996 +/- 1.24e-15]', 'lower_s1': '[0.034550177 +/- 2.08e-14]'}
+cuprite strip [2.1395,2.1405] M=13 N=20000 terms=339 slack=[0.1233081 +/- 5.56e-14] leaves=331604 first_order=312338 second_order=19266 certified=True worst_lower_bound=[4.5482701e-8 +/- 8.35e-14]
+control STRIP_CERTIFIED: pass
+[baseline perovA_ok] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 8094, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.0018289075 +/- 6.68e-17]', 'lower_s1': '[0.0017334118 +/- 1.40e-15]'}
+perovA strip [2.4695,2.4705] M=13 N=20000 terms=724 slack=[0.2654975 +/- 5.99e-13] leaves=8094 first_order=7160 second_order=934 certified=True worst_lower_bound=[5.8179064e-4 +/- 1.11e-12]
+control STRIP_CERTIFIED: pass
+[baseline perovA_lowpad] rc=1 (expected 1)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 2000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 7688, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.19664266 +/- 5.75e-15]', 'lower_2.2': '[0.16991809 +/- 1.46e-14]', 'tail_s1': '[0.018776427 +/- 5.76e-16]', 'lower_s1': '[0.015844940 +/- 1.60e-15]'}
+perovA strip [2.4690,2.4710] M=13 N=2000 terms=247 slack=[0.2828427 +/- 4.33e-14] leaves=7688 first_order=124 second_order=21 certified=False worst_lower_bound=[-0.16588885 +/- 3.41e-13]
+control STRIP_CERTIFIED: FAIL
+[baseline perovO_ok] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovO'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 11420, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.22993369 +/- 7.27e-15]', 'lower_s1': '[0.22066598 +/- 1.16e-13]'}
+perovO strip [2.0395,2.0405] M=13 N=20000 terms=789 slack=[1.607394 +/- 2.99e-12] leaves=11420 first_order=8268 second_order=3152 certified=True worst_lower_bound=[1.2252888e-4 +/- 3.83e-12]
+control STRIP_CERTIFIED: pass
+[baseline wurtzite_ok] rc=0 (expected 0)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'wurtzite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 349710, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[5.1128667e-5 +/- 1.67e-18]', 'lower_2.2': '[3.8027918e-5 +/- 3.02e-18]', 'tail_s1': '[4.5984393e-5 +/- 1.50e-18]', 'lower_s1': '[3.4140763e-5 +/- 2.79e-18]'}
+wurtzite strip [2.2095,2.2105] M=13 N=20000 terms=191 slack=[5.893909e-4 +/- 1.31e-16] leaves=349710 first_order=145988 second_order=203722 certified=True worst_lower_bound=[1.5577554e-9 +/- 3.32e-16]
+control STRIP_CERTIFIED: pass
+
+================ MUTANT EXECUTION (PHASE B) ================
+
+--- M1_onesided_tail_no_qmax: §1.2 one-sided q_max: omitted in tail_upper, kept in C2 ---
+--- cert_check_g.rs
++++ M1_onesided_tail_no_qmax.rs
+@@ -761,3 +761,3 @@
+             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
+-            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(mat.q_max())
++            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))) /* MUTANT M1: omitted .scale(mat.q_max()) */
+         }
+[unit-tests] rc=101
+[run perovA perovA_ok [2.4695,2.4705]] rc=2
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 8094, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[4.5722688e-4 +/- 1.66e-17]', 'lower_s1': '[0.0017334118 +/- 1.40e-15]'}
+NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- M2b_halved_tail_caught_by_twosided_c2: §1.2 two-sided C2 catches 2x too-small tail_upper on perovA ---
+--- cert_check_g.rs
++++ M2b_halved_tail_caught_by_twosided_c2.rs
+@@ -761,3 +761,3 @@
+             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
+-            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(mat.q_max())
++            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(0.5 * mat.q_max()) /* MUTANT M2b: 2.0 instead of 4.0 */
+         }
+[unit-tests] rc=101
+[run perovA perovA_ok [2.4695,2.4705]] rc=2
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 8094, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[9.1445375e-4 +/- 3.34e-17]', 'lower_s1': '[0.0017334118 +/- 1.40e-15]'}
+NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- M3_perov_qmax_1_in_helper: §1.4 q_max=1 for perovskite in Material::q_max() (exposes shared-helper coupling in Phase A; caught in Phase B) ---
+--- cert_check_g.rs
++++ M3_perov_qmax_1_in_helper.rs
+@@ -513,3 +513,3 @@
+             Material::Cuprite => 2.0,
+-            Material::PerovA | Material::PerovB | Material::PerovO => 4.0,
++            Material::PerovA | Material::PerovB | Material::PerovO => 1.0, /* MUTANT M3: q_max=1 for perovskite */
+             _ => 1.0,
+[unit-tests] rc=101
+[run perovA perovA_ok [2.4695,2.4705]] rc=2
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 8094, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[4.5722688e-4 +/- 1.67e-17]', 'lower_s1': '[0.0017334118 +/- 1.40e-15]'}
+NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+[run perovA perovA_lowpad [2.4690,2.4710]] rc=2
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 2000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 7688, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'tail_2.2': '[0.049160666 +/- 1.44e-15]', 'lower_2.2': '[0.16991809 +/- 1.46e-14]', 'tail_s1': '[0.0046941067 +/- 1.44e-16]', 'lower_s1': '[0.015844940 +/- 1.60e-15]'}
+NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- M4_cuprite_Cu_sign_inverted: §1.4 cuprite relative charge inversion (Cu -1 -> +1) ---
+--- cert_check_g.rs
++++ M4_cuprite_Cu_sign_inverted.rs
+@@ -582,3 +582,3 @@
+                 (0, 0, 0) | (2, 2, 2) => 2,
+-                (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1,
++                (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => 1, /* MUTANT M4: Cu sign flipped */
+                 _ => 0,
+[unit-tests] rc=101
+[run cuprite cuprite_fast [2.1395,2.1405]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 331604, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.036114996 +/- 1.24e-15]', 'lower_s1': '[0.034550177 +/- 2.08e-14]'}
+cuprite strip [2.1395,2.1405] M=13 N=20000 terms=339 slack=[0.1233081 +/- 5.56e-14] leaves=331604 first_order=4074 second_order=0 certified=False worst_lower_bound=[-0.35117125 +/- 1.35e-13]
+control STRIP_CERTIFIED: FAIL
+
+--- M5_perovskite_O_sign_inverted: §1.4 perovskite oxygen charge sign inversion (O -2 -> +2) ---
+--- cert_check_g.rs
++++ M5_perovskite_O_sign_inverted.rs
+@@ -591,3 +591,3 @@
+                 3 => 4,
+-                2 => -2,
++                2 => 2, /* MUTANT M5: O charge flipped -2 -> +2 */
+                 _ => 0,
+[unit-tests] rc=101
+[run perovA perovA_ok [2.4695,2.4705]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovA'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 8094, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.0018289075 +/- 6.68e-17]', 'lower_s1': '[0.0017334118 +/- 1.40e-15]'}
+perovA strip [2.4695,2.4705] M=13 N=20000 terms=724 slack=[0.2654975 +/- 5.99e-13] leaves=8094 first_order=707 second_order=0 certified=False worst_lower_bound=[-3.7579171 +/- 1.92e-12]
+control STRIP_CERTIFIED: FAIL
+
+--- M6_perovO_wrong_parity_offset: §1.4 wrong parity offset for perovO ((1,0,0) instead of (1,1,0)) ---
+--- cert_check_g.rs
++++ M6_perovO_wrong_parity_offset.rs
+@@ -523,3 +523,3 @@
+             Material::PerovB => (1, 1, 1),
+-            Material::PerovO => (1, 1, 0),
++            Material::PerovO => (1, 0, 0), /* MUTANT M6: wrong parity offset 3d instead of 3c */
+             _ => unreachable!(),
+[unit-tests] rc=101
+[run perovO perovO_ok [2.0395,2.0405]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'perovO'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 11420, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.22993369 +/- 7.27e-15]', 'lower_s1': '[0.22066598 +/- 1.16e-13]'}
+perovO strip [2.0395,2.0405] M=13 N=20000 terms=387 slack=[1.717930 +/- 2.71e-12] leaves=11420 first_order=0 second_order=0 certified=False worst_lower_bound=[-6.6347723 +/- 3.35e-12]
+control STRIP_CERTIFIED: FAIL
+
+--- M7_bcc_even_only_parity_bug: §1.4 wrong parity condition on bcc (drops odd-odd-odd coset) ---
+--- cert_check_g.rs
++++ M7_bcc_even_only_parity_bug.rs
+@@ -577,3 +577,3 @@
+         Material::Bcc => {
+-            if x.rem_euclid(2) == y.rem_euclid(2) && y.rem_euclid(2) == z.rem_euclid(2) { 1 } else { 0 }
++            if x.rem_euclid(2) == 0 && y.rem_euclid(2) == 0 && z.rem_euclid(2) == 0 { 1 } else { 0 } /* MUTANT M7 */
+         }
+[unit-tests] rc=101
+[run bcc bcc_ok [2.3395,2.3405]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'bcc'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 71378, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0019072410 +/- 6.70e-17]', 'lower_s1': '[0.0018140159 +/- 1.34e-15]'}
+bcc strip [2.3395,2.3405] M=13 N=20000 terms=465 slack=[0.01621990 +/- 6.77e-15] leaves=71378 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.10886740 +/- 7.53e-14]
+control STRIP_CERTIFIED: FAIL
+
+--- M8b_cuprite_off_sublattice_coset: §1.4 non-equivalent Wyckoff 4b coset typo in cuprite ((3,3,2) instead of (3,3,1)) ---
+--- cert_check_g.rs
++++ M8b_cuprite_off_sublattice_coset.rs
+@@ -582,3 +582,3 @@
+                 (0, 0, 0) | (2, 2, 2) => 2,
+-                (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1,
++                (1, 1, 1) | (3, 3, 2) | (3, 1, 3) | (1, 3, 3) => -1, /* MUTANT M8b: (3,3,2) off-sublattice */
+                 _ => 0,
+[unit-tests] rc=101
+[run cuprite cuprite_fast [2.1395,2.1405]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 331604, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.036114996 +/- 1.24e-15]', 'lower_s1': '[0.034550177 +/- 2.08e-14]'}
+cuprite strip [2.1395,2.1405] M=13 N=20000 terms=435 slack=[0.1179329 +/- 8.85e-14] leaves=331604 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.047061942 +/- 1.20e-13]
+control STRIP_CERTIFIED: FAIL
+
+--- M9_wurtzite_halved_tail: §2 wurtzite halved Voronoi tail bound caught by C2 ---
+--- cert_check_g.rs
++++ M9_wurtzite_halved_tail.rs
+@@ -777,3 +777,3 @@
+             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
+-            factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0)).scale(216.0)
++            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0)).scale(216.0)).scale(0.5) /* MUTANT M9 */
+         }
+[unit-tests] rc=101
+[run wurtzite wurtzite_ok [2.2095,2.2105]] rc=2
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'wurtzite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 349710, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'tail_2.2': '[2.5564333e-5 +/- 8.37e-19]', 'lower_2.2': '[3.8027918e-5 +/- 3.02e-18]', 'tail_s1': '[2.2992196e-5 +/- 7.56e-19]', 'lower_s1': '[3.4140763e-5 +/- 2.79e-18]'}
+NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- M10_wurtzite_wrong_u_offset: §2 wurtzite wrong internal u parameter (4/8 instead of 3/8) ---
+--- cert_check_g.rs
++++ M10_wurtzite_wrong_u_offset.rs
+@@ -640,3 +640,3 @@
+     (1, 2, 4, 1),
+-    (0, 0, 3, -1),
++    (0, 0, 4, -1), /* MUTANT M10: u=4/8 instead of 3/8 */
+     (1, 2, 7, -1),
+[unit-tests] rc=101
+[run wurtzite wurtzite_ok [2.2095,2.2105]] rc=1
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'wurtzite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 349710, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[5.1128667e-5 +/- 1.67e-18]', 'lower_2.2': '[3.8009774e-5 +/- 2.70e-18]', 'tail_s1': '[4.5984393e-5 +/- 1.50e-18]', 'lower_s1': '[3.4124231e-5 +/- 2.49e-18]'}
+wurtzite strip [2.2095,2.2105] M=13 N=20000 terms=173 slack=[4.503706e-4 +/- 6.27e-17] leaves=349710 first_order=7 second_order=9 certified=False worst_lower_bound=[-2.5739389e-5 +/- 2.08e-16]
+control STRIP_CERTIFIED: FAIL
+
+PHASE B MUTANT SUITE COMPLETED SUCCESSFULLY.

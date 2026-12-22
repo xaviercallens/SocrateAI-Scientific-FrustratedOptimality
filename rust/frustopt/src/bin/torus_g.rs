@@ -15,6 +15,15 @@ fn coefs(kind: &str, n_max: usize) -> Vec<f64> {
             a[n as usize] += if kind == "cb2d" { if n % 2 == 0 { 1.0 } else { -1.0 } } else if n % 2 == 0 { -3.0 } else { 1.0 }; } }
         return a;
     }
+    if kind == "wurtzite" {   // F48: ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8), integer norm n = 8(D1^2-D1D2+D2^2)+3D3^2
+        let r1 = (n_max as f64).sqrt() as i64 / 2 + 3; let r3 = (n_max as f64 / 3.0).sqrt() as i64 / 8 + 3;
+        for m1 in -r1..=r1 { for m2 in -r1..=r1 { for m3 in -r3..=r3 {
+            for (o1, o2, o3, q) in [(0i64, 0i64, 0i64, 1.0f64), (1, 2, 4, 1.0), (0, 0, 3, -1.0), (1, 2, 7, -1.0)] {
+                let (d1, d2, d3) = (3 * m1 + o1, 3 * m2 + o2, 8 * m3 + o3);
+                let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
+                if n > 0 && n as usize <= n_max { a[n as usize] += q; } } } } }
+        return a;
+    }
     if kind == "e8" {
         for n in (2..=n_max).step_by(2) { let m = n / 2; a[n] = 240.0 * (1..=m).filter(|d| m % d == 0).map(|d| (d * d * d) as f64).sum::<f64>(); }
         return a;
@@ -28,6 +37,10 @@ fn coefs(kind: &str, n_max: usize) -> Vec<f64> {
             "cs" => 1.0,                                                        // F46: uncharged simple cubic Z^3
             "fcc" => if (x + y + z).rem_euclid(2) == 0 { 1.0 } else { 0.0 },    // F46: D3
             "bcc" => if (x.rem_euclid(2) == y.rem_euclid(2)) && (y.rem_euclid(2) == z.rem_euclid(2)) { 1.0 } else { 0.0 }, // F46: doubled coordinates
+            "cuprite" => { let m = (x.rem_euclid(4), y.rem_euclid(4), z.rem_euclid(4)); // F47, coords x4, O origin: O +2, Cu -1
+                match m { (0, 0, 0) | (2, 2, 2) => 2.0, (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1.0, _ => 0.0 } }
+            "perovA" | "perovB" | "perovO" => { let o = match kind { "perovA" => (0, 0, 0), "perovB" => (1, 1, 1), _ => (1, 1, 0) }; // F47, coords x2
+                match (x + o.0).rem_euclid(2) + (y + o.1).rem_euclid(2) + (z + o.2).rem_euclid(2) { 0 => 2.0, 3 => 4.0, 2 => -2.0, _ => 0.0 } }
             "col" => if (x + y).rem_euclid(2) == 0 { 1.0 } else { -1.0 },
             "tri3" => cosr(x + y + z, 3), "pent" => cosr(x + 2 * y + 3 * z, 5), "pent2" => cosr(x + y + 2 * z, 5),
             "cscl" => if ev(x) && ev(y) && ev(z) { 1.0 } else if !ev(x) && !ev(y) && !ev(z) { -1.0 } else { 0.0 },
@@ -42,7 +55,11 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
     match kind {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
-        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595942 * m0.powf(4.0 - sig) / (sig - 4.0) }
+        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595944  /* zeta(3) rounded UP (V2 finding, agy) */ * m0.powf(4.0 - sig) / (sig - 4.0) }
+        "wurtzite" => { let r = n.sqrt(); let h = 123f64.sqrt() / 2.0; // proven Voronoi covering radius sqrt(41/96)*sqrt(72), cell vol 216
+            (r / (r - h)).powf(2.0 * sig) * 4.0 * PI * (r - h).powf(3.0 - 2.0 * sig) / (216.0 * (2.0 * sig - 3.0)) }
+        "cuprite" => 2.0 * tail_z3(sig, n),
+        "perovA" | "perovB" | "perovO" => 4.0 * tail_z3(sig, n),
         _ => tail_z3(sig, n),
     }
 }
