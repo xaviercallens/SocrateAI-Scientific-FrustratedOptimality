@@ -44,5 +44,30 @@ closed forms, certifies exactly one simple zero in the disc of radius 10⁻⁸ a
 evaluation on the square containing the disc, so no bound on Dirichlet coefficients is needed; this is the first check
 of the article's Rouché machinery against zeros with an exact closed-form location.
 
+## W1, W2, W3 — half-plane certificates of the exact witnesses (22 Dec 2026)
+Output `E123/w123_output.txt`, script `E123/run_w123.sh`, certificate manifest `E123/certs_sha256.txt` (certificates kept out of git).
+Search `torus_g` then interval check `cert_check_g` (agy; gate G0 passed and replayed by the producer) on strips of width 0.005,
+searches run **with a pad above the strip term**. **Tier B proposed, set by nobody.** The checker used is the producer-extended
+one without agy's C2 hardening; the witnesses use no producer-added material, so this does not affect them.
+
+| witness | true threshold | predicted σ_c | certified strips (centre) | first undecided | σ_c | loss | prediction |
+|---|---|---|---|---|---|---|---|
+| W1 cb2d | 1 | [1.35, 1.50] | 1.50 | 1.45 | 1.50 | 0.50 | **hit, on the edge of the interval** |
+| W3 E8 | 4 | [4.45, 4.60] | 4.60, 4.55, 4.50, 4.45 | 4.40 | 4.45 | 0.45 | **hit, on the edge of the interval** |
+| W2 cb2dshift | 2 | [2.03, 2.15] | 2.15, 2.10, 2.05 | 2.03 | 2.05 | 0.05 | **hit** |
+
+**W2 soundness, the test that matters (prediction W2(a) and W2(b) of the PREREG): both pass.** The cb2dshift series has zeros exactly on
+σ = 2. (a) the float search at σ = 2.000 ends UNDECIDED, and its smallest centre value is **0.0006** against a slack of 0.17: the
+search does see the zeros. (b) the three certificates (2.05, 2.10, 2.15) are each **refused** (rc 1) when asked to cover the strip
+[1.995, 2.005] that contains σ = 2. A method that certified a strip containing a zero would be unsound; here it does not.
+
+**Loss of the method**, from three structurally unrelated witnesses (2D checkerboard, 8D lattice with an Euler product, and a 2D
+series whose zeros sit inside the convergence region): 0.50, 0.45 and 0.05 below the true threshold. The first two coincide to within
+0.05 although dimensions and arithmetic differ; I make no claim beyond that observation.
+
+**Method caveats.** A stale-certificate bug in the run script (an UNDECIDED search left an older file of the same name, which the checker
+then rejected) produced a misleading rejection at cb2d 1.45; it is fixed, logged in `LOG.md` and `LL.md` (LL-38), and the rung is
+reported as UNDECIDED, which is what a fresh search gives. σ_c are the lowest rungs of a ladder of step 0.05 and not minima.
+
 ## Not done
-W1, W2, W3 half-plane certificates (need `cert_check_g`, gate G0).
+*(nothing outstanding for F44 W1–W5 apart from the producer-extended checker's V2, which agy has since delivered: see `V2_agy/`.)*
