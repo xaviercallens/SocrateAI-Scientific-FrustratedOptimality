@@ -18,14 +18,18 @@ Each strip has width 0.005, centred on the search σ; the search was run **with 
 | perovskite, origin B | 1.97 | 2.0208 | 0.25 | 51 498 | **yes** |
 | cuprite Cu₂O | 2.10 | 2.1536 | 0.10 | — | **no: search UNDECIDED** (2·10⁷ nodes, certified volume 6·10⁻⁵) |
 
-So six of seven targets are certified, each 0.05 below its dominance threshold. The uncharged lattices cs, bcc and fcc and the
+So six of seven targets are certified, each 0.05 below its dominance threshold; the cuprite is the exception (see below). The uncharged lattices cs, bcc and fcc and the
 charged perovskites all behave alike.
 
 ## The cuprite miss, and why it does not contradict the earlier f64 result
 Without a pad the cuprite search at σ = 2.10 certified in 3 038 995 nodes (F47). With pad 0.10 it does not finish. The pad is
 subtracted from the margin, and cuprite's margin at 2.10 is already thin (centre value 0.2612 against slack 0.2618). The pad
 used here (0.10) was chosen with a safety factor of 1.7 on the bound 0.0592 for the strip term; a pad of 0.06 would suffice
-for that bound. Retried below, result appended if it finishes.
+for that bound. **Retried with pad 0.06 (`cuprite_retry_output.txt`): σ = 2.10 is still UNDECIDED** at the 2·10⁷ node cap (centre 0.2211
+against slack 0.2218, certified volume 0.001), so the earlier pad-0 success at 2.10 did not survive a pad that covers the strip
+term. **σ = 2.15 is certified** (strip [2.1475, 2.1525], 6 205 471 search nodes, 3 102 736 leaves, all first order, worst lower
+bound 9.7·10⁻³, rc 0). But 2.15 is only 0.0036 below the cuprite dominance threshold 2.1536, so **the honest cuprite result
+is: certified just below dominance, not 0.05 below it**, at this budget. The 2.10 target is not met.
 
 ## Limits
 - Strips of width 0.005 at **one σ per structure**: not a half-plane. A half-plane needs a ladder of adjacent strips down to
