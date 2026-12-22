@@ -2354,8 +2354,11 @@ mod tests {
 
     #[test]
     fn coefficients_first_terms_f46_f47_materials() {
-        // Expected values independently produced by the Python enumerations of F46/F47
-        // (experiments/F46_non_charges/dominance.py, experiments/F47_cristaux_charges/facts.py).
+        // Expected values for the charged materials come from the Python enumeration
+        // experiments/F47_cristaux_charges/facts.py; cs, fcc and bcc are the standard r3(n), r_D3(n) and r_bcc(n)
+        // counts and have no separate Python source. NOTE (first-filter finding): the same author wrote these charge
+        // expressions here and in torus_g.rs in one commit, so for these seven materials the checker is not an
+        // independent second opinion on the charge definition; agy's V2 must re-derive them.
         let cases: &[(&str, &[(usize, i128)])] = &[
             ("cs", &[(1, 6), (2, 12), (3, 8), (4, 6)]),
             ("fcc", &[(2, 12), (4, 6), (6, 24), (8, 12)]),
@@ -2371,11 +2374,23 @@ mod tests {
             for &(n, v) in *want {
                 assert_eq!(a[n], v, "{} a({})", name, n);
             }
-            // charge neutrality of the perovskite and cuprite cells is already checked in Python; here we only
-            // check that the uncharged lattices have non-negative coefficients and the charged ones change sign.
-            if *name == "cs" || *name == "fcc" || *name == "bcc" {
-                assert!(a.iter().all(|&c| c >= 0), "{} must be uncharged", name);
-            } else {
+            // Discriminating zeros: without these, fcc and bcc are indistinguishable from cs, because the indices
+            // above are exactly those where their coefficients coincide with r3(n) (first-filter finding).
+            let must_vanish: &[usize] = match *name {
+                "cs" => &[],
+                // n = 7 is excluded on purpose: r3(7) = 0, so it vanishes for every material and discriminates nothing.
+                "fcc" => &[1, 3, 5],
+                "bcc" => &[1, 2, 5, 6],
+                "cuprite" => &[1, 2, 4, 5],
+                "perovA" => &[1, 5, 9],
+                "perovB" => &[2, 6, 10],
+                "perovO" => &[3, 11],
+                _ => unreachable!(),
+            };
+            for &n in must_vanish {
+                assert_eq!(a[n], 0, "{} a({}) must vanish", name, n);
+            }
+            if *name != "cs" && *name != "fcc" && *name != "bcc" {
                 assert!(a.iter().any(|&c| c > 0) && a.iter().any(|&c| c < 0), "{} must change sign", name);
             }
         }
@@ -2414,24 +2429,26 @@ mod tests {
     fn tails_exceed_direct_sums_and_c2_lower_bounds() {
         let pi = interval::pi();
         let z3 = zeta3_iv();
-        let n_cut = 200usize;
-        let n_big = 2000usize;
-
+        // (material, sigma, n_cut, n_big). The seven F46/F47 materials need a larger n_cut: this test is the ONLY
+        // automated guard on q_max (it multiplies both sides of the C2 control, so C2 cancels it and cannot see it,
+        // and only the direct-sum leg below can). At n_cut = 200 the tail still dominates any partial sum and a
+        // missing q_max slips through; at n_cut = 2000 it does not.
         let cases = [
-            (Material::NaCl, Rat::parse("2.2").unwrap(), n_cut, n_big),
-            (Material::CsCl, Rat::parse("2.31").unwrap(), n_cut, n_big),
-            (Material::ZnS, Rat::parse("2.2").unwrap(), n_cut, n_big),
-            (Material::Cb2D, Rat::parse("1.5").unwrap(), n_cut, n_big),
-            (Material::Cb2DShift, Rat::parse("2.1").unwrap(), n_cut, n_big),
-            (Material::E8, Rat::parse("4.5").unwrap(), n_cut, n_big),
-            (Material::Cs, Rat::parse("2.2").unwrap(), n_cut, n_big),
-            (Material::Fcc, Rat::parse("2.0").unwrap(), n_cut, n_big),
-            (Material::Bcc, Rat::parse("2.3").unwrap(), n_cut, n_big),
-            (Material::Cuprite, Rat::parse("2.1").unwrap(), n_cut, n_big),
-            (Material::PerovA, Rat::parse("2.45").unwrap(), n_cut, n_big),
-            (Material::PerovB, Rat::parse("2.0").unwrap(), n_cut, n_big),
-            (Material::PerovO, Rat::parse("2.0").unwrap(), n_cut, n_big),
-            (Material::Wurtzite, Rat::parse("2.2").unwrap(), 500usize, 5000usize),
+            (Material::NaCl, Rat::parse("2.2").unwrap(), 200usize, 2000usize),
+            (Material::CsCl, Rat::parse("2.31").unwrap(), 200, 2000),
+            (Material::ZnS, Rat::parse("2.2").unwrap(), 200, 2000),
+            (Material::Cb2D, Rat::parse("1.5").unwrap(), 200, 2000),
+            (Material::Cb2DShift, Rat::parse("2.1").unwrap(), 200, 2000),
+            (Material::E8, Rat::parse("4.5").unwrap(), 200, 2000),
+            (Material::Cs, Rat::parse("2.24").unwrap(), 2000, 20000),
+            (Material::Fcc, Rat::parse("1.99").unwrap(), 2000, 20000),
+            (Material::Bcc, Rat::parse("2.31").unwrap(), 2000, 20000),
+            (Material::Cuprite, Rat::parse("2.1").unwrap(), 2000, 20000),
+            (Material::PerovA, Rat::parse("2.45").unwrap(), 2000, 20000),
+            (Material::PerovB, Rat::parse("1.97").unwrap(), 2000, 20000),
+            (Material::PerovO, Rat::parse("2.01").unwrap(), 2000, 20000),
+            // agy's wurtzite case (its tail is the proven Voronoi bound; sizes as chosen by agy)
+            (Material::Wurtzite, Rat::parse("2.2").unwrap(), 500, 5000),
         ];
 
         for &(mat, s_rat, nc, nb) in &cases {

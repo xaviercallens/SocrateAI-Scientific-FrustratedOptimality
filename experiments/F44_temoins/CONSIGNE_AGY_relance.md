@@ -73,9 +73,12 @@ print(create_isolated_worktree(repo_dir=Path('/home/xavkal/SocrateAI-Scientific-
       base_ref='agora/claude/cert-check-materials'))"
 # depuis le worktree imprimé (sonder le quota d'abord : agy -p ok --print-timeout 30s) :
 mkdir -p /mnt/data/xdev-cache/agy-v2
-agy --model "Gemini 4 Carbon (High)" --mode auto --print-timeout 180m \
+agy --model "Gemini Carbon (High)" --mode auto --print-timeout 180m \
     --log-file /mnt/data/xdev-cache/agy-v2/agy.log \
     -p "$(cat experiments/F44_temoins/CONSIGNE_AGY_relance.md)" \
     > /mnt/data/xdev-cache/agy-v2/stdout.txt 2> /mnt/data/xdev-cache/agy-v2/stderr.txt
 ```
-Si `RESOURCE_EXHAUSTED` : attendre la remise à zéro, ne pas basculer `agy` sur un modèle Claude.
+Noms de modèles exacts (`agy --model help`) : `Gemini Carbon (High)`, `Gemini Neon (High)`, `Gemini Helium (High)`,
+`Gemini Hydrogen (High)`. Il n'y a pas de « Gemini 4 … ». Le modèle **par défaut** d'`agy` est tiers et son quota était
+épuisé le 22 déc. (74 h) ; les modèles Gemini ont leur propre quota, donc toujours passer `--model` explicitement.
+Si `RESOURCE_EXHAUSTED` sur un modèle Gemini : attendre la remise à zéro, ne pas basculer `agy` sur un modèle Claude.
