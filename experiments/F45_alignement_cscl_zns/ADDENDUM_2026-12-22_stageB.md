@@ -2,7 +2,7 @@
 
 PREREG.md unchanged. Stage B was deferred by the 72 h gate (projected ≈ 100 h on one core). Xav's decisions: (i) certify each zero
 by a small box plus the count on the window boundary ("Rouché + empty bands" variant); (ii) run on the GCP VM
-socreateai-agora-hermes-node1, 6 cores of 8 (the GPU work there keeps the rest). The 72 h gate is read as wall-clock on those 6 cores.
+the swarm VM, 6 cores of 8 (the GPU work there keeps the rest). The 72 h gate is read as wall-clock on those 6 cores.
 
 Method (`B/f45b.py`): Taylor pieces of Z_X along a boundary (J = 24, Taylor radius R0 = 0.04, half-length ≤ 0.02), coefficients from
 the theta–Mellin representation in Arb with explicit tail balls, Cauchy remainder with M = ζ_{Z³}(1.51) (valid since |a_X(n)| ≤ r₃(n)

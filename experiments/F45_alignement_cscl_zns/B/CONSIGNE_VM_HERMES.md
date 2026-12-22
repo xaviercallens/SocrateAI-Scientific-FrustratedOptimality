@@ -1,7 +1,7 @@
 # F45 étage B sur le nœud Agora-Hermes — consigne pour la session Claude Code de la VM (22 déc. 2026)
 
-Accord de Xav : `socreateai-agora-hermes-node1`, **6 cœurs sur 8** (les 2 autres restent au travail GPU et au système).
-Calcul **CPU uniquement** : pas de GPU, pas de bail GPU, pas de `t4_job`, ne jamais toucher `/opt/hivemind/t4/`, ne jamais
+Accord de Xav : the swarm VM, **6 cœurs sur 8** (les 2 autres restent au travail GPU et au système).
+Calcul **CPU uniquement** : pas de GPU, pas de bail GPU, pas de `t4_job`, ne jamais toucher the GPU service directory, ne jamais
 arrêter la VM ni décharger le modèle Ollama d'une autre session.
 
 ## 0. Règles

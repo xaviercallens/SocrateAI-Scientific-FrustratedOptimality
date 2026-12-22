@@ -64,3 +64,8 @@ was about 1.7× optimistic (timed on an idle CPU, run on a shared one). Output: 
   [−0.0937, −0.0906], inside the band. The three CsCl zeros outside the band are 0.017 to 0.064 beyond it.
 - Stage B does not change the stage-X verdicts (ZnS 11/11 in band, H supported; CsCl 6/9, H refuted). Tier proposed: X, provisional.
   No tier set by the producer. Verification due: agy, then Xav.
+
+Note added when merging into main (22 Dec 2026, by the producer of stage X, not by the session that ran stage B): the results file gives the
+boundary-winding enclosure as a ball of radius **0.171** (Arb prints the radius rounded up: `[9e+0 +/- 0.171]`), while the text above
+says 0.170. Either way the ball contains a single integer, so no conclusion changes. The infrastructure name and an internal directory
+were removed from the instruction documents of this experiment before publication; they remain in the git history of the branch.
