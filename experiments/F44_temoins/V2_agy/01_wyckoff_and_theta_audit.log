@@ -1,0 +1,46 @@
+=== [1] INDEPENDENT WYCKOFF ENUMERATION & COMPARISON (1 <= n <= 2000) ===
+  cs     : cell_Q=+1  q(0)=+1  q_max=1  match(1..2000)=EXACT  max(|a(n)|/r3(n))=1.00 (at n=1)  first6=[(1, 6), (2, 12), (3, 8), (4, 6), (5, 24), (6, 24)]
+  fcc    : cell_Q=+4  q(0)=+1  q_max=1  match(1..2000)=EXACT  max(|a(n)|/r3(n))=1.00 (at n=2)  first6=[(2, 12), (4, 6), (6, 24), (8, 12), (10, 24), (12, 8)]
+  bcc    : cell_Q=+2  q(0)=+1  q_max=1  match(1..2000)=EXACT  max(|a(n)|/r3(n))=1.00 (at n=3)  first6=[(3, 8), (4, 6), (8, 12), (11, 24), (12, 8), (16, 6)]
+  cuprite: cell_Q=+0  q(0)=+2  q_max=2  match(1..2000)=EXACT  max(|a(n)|/r3(n))=2.00 (at n=12)  first6=[(3, -4), (11, -12), (12, 16), (16, 12), (19, -12), (27, -16)]
+  perovA : cell_Q=+0  q(0)=+2  q_max=4  match(1..2000)=EXACT  max(|a(n)|/r3(n))=4.00 (at n=3)  first6=[(2, -24), (3, 32), (4, 12), (6, -48), (8, 24), (10, -48)]
+  perovB : cell_Q=+0  q(0)=+4  q_max=4  match(1..2000)=EXACT  max(|a(n)|/r3(n))=4.00 (at n=4)  first6=[(1, -12), (3, 16), (4, 24), (5, -48), (8, 48), (9, -60)]
+  perovO : cell_Q=+0  q(0)=-2  q_max=4  match(1..2000)=EXACT  max(|a(n)|/r3(n))=2.00 (at n=4)  first6=[(1, 8), (2, -8), (4, -12), (5, 32), (6, -16), (8, -24)]
+
+=== [2] INDEPENDENT THETA-FORM CHECK (50-dps mpmath, vs F47 theta_check.py) ===
+  cuprite tau=0.35: sum=1.85223431114495285  theta=1.85223431114495285  |diff|=2.673e-51 PASS
+  perovA  tau=0.35: sum=0.605688249394136493  theta=0.605688249394136493  |diff|=0.0 PASS
+  perovB  tau=0.35: sum=0.697808332602816148  theta=0.697808332602816148  |diff|=0.0 PASS
+  perovO  tau=0.35: sum=-0.263309471937165268  theta=-0.263309471937165268  |diff|=6.682e-52 PASS
+  cuprite tau=0.60: sum=1.98599823295068418  theta=1.98599823295068418  |diff|=2.673e-51 PASS
+  perovA  tau=0.60: sum=1.56451172302111504  theta=1.56451172302111504  |diff|=0.0 PASS
+  perovB  tau=0.60: sum=2.24287067521556035  theta=2.24287067521556035  |diff|=0.0 PASS
+  perovO  tau=0.60: sum=-0.973743209136668556  theta=-0.973743209136668556  |diff|=2.673e-51 PASS
+  All 4 theta forms match Wyckoff enumeration to < 1e-45 at tau in {0.25, 0.35, 0.60, 1.00}!
+
+=== [3] DIRECT TAIL CHECK FOR q_max=1 UNSOUNDNESS ON PEROVSKITE & CUPRITE ===
+  cuprite (sig=2.2, N=200): direct(201..2000)=2.259467e-02  ratio_to_Z3_direct=0.1282  1*tail_Z3=3.173488e-01  2*tail_Z3=6.346976e-01
+  perovA  (sig=2.2, N=200): direct(201..2000)=2.635108e-01  ratio_to_Z3_direct=1.4957  1*tail_Z3=3.173488e-01  4*tail_Z3=1.269395e+00
+  perovB  (sig=2.2, N=200): direct(201..2000)=2.645315e-01  ratio_to_Z3_direct=1.5015  1*tail_Z3=3.173488e-01  4*tail_Z3=1.269395e+00
+  perovO  (sig=2.2, N=200): direct(201..2000)=1.761853e-01  ratio_to_Z3_direct=1.0000  1*tail_Z3=3.173488e-01  4*tail_Z3=1.269395e+00
+  Checking N=20000 partial tail (20001..100000) for perovA/B/O vs 1*tail_Z3(2.2, 20000):
+    Z3(cs) : direct(20001..100000)=5.918753e-03  1*tail_Z3(20000)=9.074722e-03  (ratio=0.6522)
+    perovA : direct(20001..100000)=8.877789e-03  ratio_to_Z3_direct=1.4999  EXCEEDS_1x_TAIL=False  (ratio_to_1x_tail=0.9783)
+    perovB : direct(20001..100000)=8.878864e-03  ratio_to_Z3_direct=1.5001  EXCEEDS_1x_TAIL=False  (ratio_to_1x_tail=0.9784)
+    perovO : direct(20001..100000)=5.918895e-03  ratio_to_Z3_direct=1.0000  EXCEEDS_1x_TAIL=False  (ratio_to_1x_tail=0.6522)
+
+=== [4] EXACT STRIP-WIDTH SLACK DELTA FOR F46/F47 (M=13, N=20000) ===
+  cs      sm=2.24 width=0.005: E=0.02180 dNS=0.00624 dTail=0.00016 => required_pad=0.02820
+  cs      sm=2.24 width=0.001: E=0.00434 dNS=0.00124 dTail=0.00003 => required_pad=0.00562
+  fcc     sm=1.99 width=0.005: E=0.02277 dNS=0.00975 dTail=0.00312 => required_pad=0.03565
+  fcc     sm=1.99 width=0.001: E=0.00453 dNS=0.00194 dTail=0.00062 => required_pad=0.00709
+  bcc     sm=2.31 width=0.005: E=0.00505 dNS=0.00092 dTail=0.00007 => required_pad=0.00604
+  bcc     sm=2.31 width=0.001: E=0.00100 dNS=0.00018 dTail=0.00001 => required_pad=0.00120
+  cuprite sm=2.10 width=0.005: E=0.00352 dNS=0.00130 dTail=0.00167 => required_pad=0.00649
+  cuprite sm=2.10 width=0.001: E=0.00070 dNS=0.00026 dTail=0.00033 => required_pad=0.00129
+  perovA  sm=2.45 width=0.005: E=0.02609 dNS=0.00302 dTail=0.00006 => required_pad=0.02917
+  perovA  sm=2.45 width=0.001: E=0.00520 dNS=0.00060 dTail=0.00001 => required_pad=0.00581
+  perovB  sm=1.97 width=0.005: E=0.05765 dNS=0.03884 dTail=0.01599 => required_pad=0.11247
+  perovB  sm=1.97 width=0.001: E=0.01146 dNS=0.00772 dTail=0.00316 => required_pad=0.02235
+  perovO  sm=2.01 width=0.005: E=0.03536 dNS=0.02030 dTail=0.00978 => required_pad=0.06544
+  perovO  sm=2.01 width=0.001: E=0.00703 dNS=0.00404 dTail=0.00193 => required_pad=0.01300
