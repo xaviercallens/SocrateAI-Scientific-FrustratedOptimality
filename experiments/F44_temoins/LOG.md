@@ -6,3 +6,7 @@
   EpsteinLib 8D > 100 s); run 3 E8 dropped, PASS on the rest.
 - W4: scans 11/11 done (run_output.txt ALLDONE). Analysis runs 1–2 killed by a 110 s timeout (series rebuilt per zero), zetascan mode
   `evalmany` added; run 3 complete. Verdict FAIL (H− refuted). Descriptive split by sign of a(1)a(2) written after seeing the output.
+- 2026-12-22: W1-W3 first launch aborted by the producer. The searches used pad 0.01, too small for the strip term E that
+  `cert_check_g` adds to the slack (measured E: cb2d up to 0.033, cb2dshift 0.011, e8 up to 0.154 at width 0.005), so
+  every strip was rejected (`check rc=1`) although the f64 search said CERT_NO_ZERO. Pads raised to 0.05 / 0.03 / 0.25
+  and relaunched. Nothing was claimed from the aborted run.
