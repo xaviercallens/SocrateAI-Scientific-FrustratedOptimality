@@ -24,3 +24,4 @@ experiments/F15_night/night_queue.pid
 experiments/F16_followup/*/scratch/
 experiments/F16_followup/*/scratch/
 .venv/
+experiments/F47_cristaux_charges/X/certs/
