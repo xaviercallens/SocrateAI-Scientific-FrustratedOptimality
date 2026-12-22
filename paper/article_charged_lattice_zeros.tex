@@ -384,7 +384,9 @@ point that is not a zero (for example $1.9+9.4i$ for rock salt) must fail the te
 \paragraph{Protocol.} Each round was preregistered before any computation of the claimed region. The preregistration fixes the
 prediction, the parameters and the success rule, and gives each a git tag. The rounds carry the following controls:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-\item argument-principle rounds: a planted zero whose count must be found, and the known zero at $k=1$;
+\item argument-principle rounds: in the pilot, a planted zero at $s_0=2+4.53\,i$ whose count of~1 was found (witness $Z+\varepsilon\,1.3^{-s}$), and the
+known zero at $k=1$; in the extension to $11.1\,T_2$, no planted zero of its own, but the known zero at $k=1$ and the agreement of the shared
+rectangles with the pilot; in the out-of-sample round, whose window does not contain $k=1$, the planted control described below;
 \item Rouch\'e: a negative control at a point that is not a zero;
 \item torus rounds: a deleted leaf that must be rejected; in the first, a series with $a(1)$ set to $0$ that must not certify; in the smooth-torus
 round, a gate of nine deliberately unsound mutants of the checker, all caught before any strip was run.
@@ -488,14 +490,14 @@ family (Gemini, Google), under the author's direction. The author is responsible
 \begin{thebibliography}{99}\small
 \bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
 \bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math.\ Surveys 66 (2011) 221--270.$^\dagger$
-\bibitem{BGMWZ13} J.~M.~Borwein, M.~L.~Glasser, R.~C.~McPhedran, J.~G.~Wan, I.~J.~Zucker, \emph{Lattice Sums Then and Now}, Cambridge Univ.\ Press, 2013.$^\dagger$
-\bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
-\bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
-preprint, arXiv:2307.06002 (2023) (abstract read).
 \bibitem{BG64} P.~T.~Bateman, E.~Grosswald, \emph{On Epstein's zeta function}, Acta Arith.\ 9 (1964) 365--373, doi:10.4064/aa-9-4-365-373.$^\dagger$
+\bibitem{BGMWZ13} J.~M.~Borwein, M.~L.~Glasser, R.~C.~McPhedran, J.~G.~Wan, I.~J.~Zucker, \emph{Lattice Sums Then and Now}, Cambridge Univ.\ Press, 2013.$^\dagger$
+\bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
+\bibitem{BM08} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math.\ 20 (2008) 359--385.$^\dagger$
 \bibitem{BST22} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions},
 preprint, arXiv:2110.09368 (2021) (abstract read).
-\bibitem{BJ30} H.~Bohr, B.~Jessen, \emph{\"Uber die Werteverteilung der Riemannschen Zetafunktion}, Acta Math.\ 54 (1930) 1--35 ($\sigma>1$); II, Acta Math.\ 58 (1932) 1--55 ($\tfrac12<\sigma\le1$).$^\dagger$
+\bibitem{BST23} L.~B\'etermin, L.~\v{S}amaj, I.~Trav\v{e}nec, \emph{On off-critical zeros of lattice energies in the neighborhood of the Riemann zeta function},
+preprint, arXiv:2307.06002 (2023) (abstract read).
 \bibitem{DH36} H.~Davenport, H.~Heilbronn, \emph{On the zeros of certain Dirichlet series} I, II, J.~London Math.\ Soc.\ 11 (1936) 181--185, 307--312.$^\dagger$
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$

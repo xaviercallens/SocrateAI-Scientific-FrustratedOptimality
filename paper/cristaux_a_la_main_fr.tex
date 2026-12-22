@@ -384,7 +384,8 @@ Pourquoi le membre de droite a-t-il un sens pour tout $s\ne0$ ? C'est le \emph{p
 \begin{exercice}[\niv{$\star$} la queue de l'intégrale]\label{ex:thetatail}
 Pour $\tau\ge1$, montrer $\abs{\theta_4(\tau)-1}\le2e^{-\pi\tau}$ (série alternée), puis $\abs{\theta_4(\tau)^3-1}\le6e^{-\pi\tau}$ en
 écrivant $\theta_4=1+x$ avec $-1<x\le0$ et $(1+x)^3-1$. Montrer aussi $\theta_2(\tau)\le2e^{-\pi\tau/4}(1+e^{-2\pi})/(1-e^{-4\pi})$, et en déduire
-$\theta_2(\tau)^3\le8{,}05\,e^{-3\pi\tau/4}$. Conclure que la contribution de $[T,\infty)$ est de l'ordre de $e^{-0{,}7\pi T}$.
+$\theta_2(\tau)^3\le8{,}05\,e^{-3\pi\tau/4}$. Conclure que la contribution de $[T,\infty)$ est de l'ordre de $e^{-0{,}7\pi T}$, pour $\frac12\le\Re s\le\frac52$ et en
+majorant le coefficient de Taylor d'ordre $j$ de $\tau^{s-1}$ par $\tau^{5/2}$, puisque $(\log\tau)^j/j!\le\tau$ et $\abs{\tau^{s-1}}\le\tau^{3/2}$.
 \end{exercice}
 
 \section{Arithmétique d'intervalles}
@@ -459,9 +460,9 @@ sont bien plus grandes que $10^{-8}$ ; le recalcul exact le confirme.
 
 \paragraph{Ajouter une couche.} La fonction $\sigma\mapsto12\cdot2^{-\sigma}+8\cdot3^{-\sigma}$ est strictement décroissante, d'où l'unicité de
 $\sigma^\ast$. Si $\Re s>\sigma^\ast$, $\abs{12\cdot2^{-s}-8\cdot3^{-s}}\le12\cdot2^{-\sigma}+8\cdot3^{-\sigma}<6$, donc $g(s)\ne0$ (c'est la
-dominance de la section~\ref{sec:dom}). Dichotomie : $f(1{,}45)\approx+0{,}02$, $f(1{,}46)\approx-0{,}02$ pour $f(\sigma)=12\cdot2^{-\sigma}+8\cdot3^{-\sigma}-6$,
+dominance de la section~\ref{sec:dom}). Dichotomie : $f(1{,}45)\approx+0{,}02$, $f(1{,}46)\approx-0{,}03$ pour $f(\sigma)=12\cdot2^{-\sigma}+8\cdot3^{-\sigma}-6$,
 donc $\sigma^\ast\in[1{,}45;1{,}46]$ ($\sigma^\ast\approx1{,}4539$).
-Sur $\Re s=1$, $\abs{-6+12\cdot2^{-s}}$ ne s'annule qu'aux $kT_2$ où le terme $8\cdot3^{-s}$ vaut $8/3\ne0$ : les zéros bougent.
+Sur $\Re s=1$, $\abs{-6+12\cdot2^{-s}}$ ne s'annule qu'aux $kT_2$ où le terme $8\cdot3^{-s}$ est de module $\abs{8\cdot3^{-s}}=8/3\ne0$ : les zéros bougent.
 Quand ce terme est petit devant la dérivée du jouet, le zéro se déplace peu (Rouché) : il reste près de $kT_2$.
 
 \paragraph{Ex.~\ref{ex:indep}.} $\sum m_p\log p=0\iff\prod_{m_p>0}p^{m_p}=\prod_{m_p<0}p^{-m_p}$ ; l'unicité de la décomposition impose
@@ -538,7 +539,8 @@ $\theta_2(1)\approx2(e^{-\pi/4}+e^{-9\pi/4})\approx0{,}913579$.
 
 \paragraph{Ex.~\ref{ex:thetatail}.} $\theta_4-1=2\sum_{n\ge1}(-1)^ne^{-\pi n^2\tau}$, série alternée à termes décroissants : $-2e^{-\pi\tau}\le\theta_4-1\le0$.
 Avec $x=\theta_4-1\in(-1,0]$, $\abs{(1+x)^3-1}\le3\abs x$ (accroissements finis, dérivée $3(1+\xi)^2\le3$). Pour $\theta_2$ :
-$2\sum_{n\ge0}e^{-\pi(n+\frac12)^2\tau}\le2e^{-\pi\tau/4}\sum_{n\ge0}e^{-\pi n(n+1)\tau}$, puis cube. La queue
+$2\sum_{n\ge0}e^{-\pi(n+\frac12)^2\tau}=2e^{-\pi\tau/4}\sum_{n\ge0}e^{-\pi n(n+1)\tau}$, et comme $n(n+1)\ge2+4(n-1)$ pour $n\ge1$, la somme est
+$\le1+e^{-2\pi\tau}/(1-e^{-4\pi\tau})\le(1+e^{-2\pi})/(1-e^{-4\pi})$ pour $\tau\ge1$ (série géométrique) ; puis cube. La queue
 $\int_T^\infty(6\tau^{5/2}e^{-\pi\tau}+8{,}05\tau e^{-3\pi\tau/4})d\tau$ est $\le32e^{-0{,}7\pi T}$ pour $T\ge40$.
 
 \paragraph{Intervalles.} $[1,2]-[1,2]=[-1,1]$. Une boîte qui « échoue » peut être vraie mais mal bornée ; jamais l'inverse.
