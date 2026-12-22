@@ -1,0 +1,18 @@
+[search 73.18s] wurtzite sigma=2.1980 CERT_NO_ZERO(f64) nodes=821759 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 59.80s rc=0] wurtzite strip [2.1975,2.1985] M=13 N=20000 terms=191 slack=[6.411193e-4 +/- 1.39e-16] leaves=410880 first_order=142594 second_order=268286 certified=True worst_lower_bound=[8.0659304e-9 +/- 3.54e-16] | control STRIP_CERTIFIED: pass
+[search 76.25s] wurtzite sigma=2.1970 CERT_NO_ZERO(f64) nodes=839627 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 59.80s rc=0] wurtzite strip [2.1965,2.1975] M=13 N=20000 terms=191 slack=[6.456429e-4 +/- 1.40e-16] leaves=419814 first_order=144756 second_order=275058 certified=True worst_lower_bound=[2.3299510e-10 +/- 3.92e-16] | control STRIP_CERTIFIED: pass
+[search 76.67s] wurtzite sigma=2.1960 CERT_NO_ZERO(f64) nodes=857815 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 51.65s rc=0] wurtzite strip [2.1955,2.1965] M=13 N=20000 terms=191 slack=[6.502005e-4 +/- 1.40e-16] leaves=428908 first_order=146782 second_order=282126 certified=True worst_lower_bound=[1.2355798e-9 +/- 3.57e-16] | control STRIP_CERTIFIED: pass
+[search 74.28s] wurtzite sigma=2.1950 CERT_NO_ZERO(f64) nodes=875759 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 64.59s rc=0] wurtzite strip [2.1945,2.1955] M=13 N=20000 terms=191 slack=[6.547924e-4 +/- 1.40e-16] leaves=437880 first_order=148508 second_order=289372 certified=True worst_lower_bound=[5.3309911e-10 +/- 3.36e-16] | control STRIP_CERTIFIED: pass
+[search 72.71s] wurtzite sigma=2.1940 CERT_NO_ZERO(f64) nodes=894807 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 52.46s rc=0] wurtzite strip [2.1935,2.1945] M=13 N=20000 terms=191 slack=[6.594188e-4 +/- 1.41e-16] leaves=447404 first_order=150496 second_order=296908 certified=True worst_lower_bound=[1.6488896e-9 +/- 3.78e-16] | control STRIP_CERTIFIED: pass
+[search 71.91s] wurtzite sigma=2.1930 CERT_NO_ZERO(f64) nodes=914595 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 53.05s rc=0] wurtzite strip [2.1925,2.1935] M=13 N=20000 terms=191 slack=[6.640801e-4 +/- 1.41e-16] leaves=457298 first_order=152978 second_order=304320 certified=True worst_lower_bound=[1.6076616e-9 +/- 3.35e-16] | control STRIP_CERTIFIED: pass
+[search 72.49s] wurtzite sigma=2.1920 CERT_NO_ZERO(f64) nodes=934323 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 50.05s rc=0] wurtzite strip [2.1915,2.1925] M=13 N=20000 terms=191 slack=[6.687765e-4 +/- 1.42e-16] leaves=467162 first_order=154770 second_order=312392 certified=True worst_lower_bound=[2.1833136e-10 +/- 3.40e-16] | control STRIP_CERTIFIED: pass
+[search 70.70s] wurtzite sigma=2.1910 CERT_NO_ZERO(f64) nodes=954411 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 54.07s rc=0] wurtzite strip [2.1905,2.1915] M=13 N=20000 terms=191 slack=[6.735082e-4 +/- 1.42e-16] leaves=477206 first_order=156934 second_order=320272 certified=True worst_lower_bound=[1.8014747e-10 +/- 3.81e-16] | control STRIP_CERTIFIED: pass
+[search 87.13s] wurtzite sigma=2.1900 CERT_NO_ZERO(f64) nodes=974871 open=0 min|Ztrunc| centre=0.0011 slack=0.0007 certified_volume=1.000000
+  [check 80.39s rc=0] wurtzite strip [2.1895,2.1905] M=13 N=20000 terms=191 slack=[6.782756e-4 +/- 1.42e-16] leaves=487436 first_order=158906 second_order=328530 certified=True worst_lower_bound=[1.8160629e-9 +/- 3.71e-16] | control STRIP_CERTIFIED: pass

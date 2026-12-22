@@ -56,8 +56,8 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
         "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595944  /* zeta(3) rounded UP (V2 finding, agy) */ * m0.powf(4.0 - sig) / (sig - 4.0) }
-        "wurtzite" => { let r = (n / 72.0).sqrt() - 1.0; let dens = 4.0 / (3f64.sqrt() / 2.0 * (8f64 / 3.0).sqrt());
-            72f64.powf(-sig) * dens * 4.0 * PI * r.powf(3.0 - 2.0 * sig) / (2.0 * sig - 3.0) }
+        "wurtzite" => { let r = n.sqrt(); let h = 123f64.sqrt() / 2.0; // proven Voronoi covering radius sqrt(41/96)*sqrt(72), cell vol 216
+            (r / (r - h)).powf(2.0 * sig) * 4.0 * PI * (r - h).powf(3.0 - 2.0 * sig) / (216.0 * (2.0 * sig - 3.0)) }
         "cuprite" => 2.0 * tail_z3(sig, n),
         "perovA" | "perovB" | "perovO" => 4.0 * tail_z3(sig, n),
         _ => tail_z3(sig, n),

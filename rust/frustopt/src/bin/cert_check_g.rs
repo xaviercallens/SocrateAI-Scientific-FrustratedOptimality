@@ -464,6 +464,7 @@ enum Material {
     PerovA,   // ideal cubic perovskite ABO3, coordinates x2, origin A: by parity sum, 0 -> +2, 3 -> +4, 2 -> -2
     PerovB,   // same, origin B
     PerovO,   // same, origin O
+    Wurtzite, // F48 ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8), integer norm n = 72|x|^2 = 8(D1^2-D1D2+D2^2)+3D3^2
 }
 
 impl Material {
@@ -482,6 +483,7 @@ impl Material {
             "perovA" => Some(Material::PerovA),
             "perovB" => Some(Material::PerovB),
             "perovO" => Some(Material::PerovO),
+            "wurtzite" => Some(Material::Wurtzite),
             _ => None,
         }
     }
@@ -501,6 +503,7 @@ impl Material {
             Material::PerovA => "perovA",
             Material::PerovB => "perovB",
             Material::PerovO => "perovO",
+            Material::Wurtzite => "wurtzite",
         }
     }
 
@@ -527,7 +530,7 @@ impl Material {
     fn s_min(self) -> Rat {
         match self {
             Material::NaCl | Material::CsCl | Material::ZnS => Rat { num: 3, den: 2 },
-            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => Rat { num: 3, den: 2 },
+            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO | Material::Wurtzite => Rat { num: 3, den: 2 },
             Material::Cb2D | Material::Cb2DShift => Rat { num: 1, den: 1 },
             Material::E8 => Rat { num: 4, den: 1 },
         }
@@ -537,7 +540,7 @@ impl Material {
     fn s_ref(self) -> (Rat, &'static str) {
         match self {
             Material::NaCl | Material::CsCl | Material::ZnS => (Rat { num: 11, den: 5 }, "2.2"),
-            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => (Rat { num: 11, den: 5 }, "2.2"),
+            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO | Material::Wurtzite => (Rat { num: 11, den: 5 }, "2.2"),
             Material::Cb2D | Material::Cb2DShift => (Rat { num: 3, den: 2 }, "1.5"),
             Material::E8 => (Rat { num: 9, den: 2 }, "4.5"),
         }
@@ -563,7 +566,83 @@ fn primes_up_to(m: usize) -> Vec<usize> {
     pr
 }
 
-/// Independent exact integer coefficient enumerator for all 6 F44 materials.
+/// Point charge q(x, y, z) for every Z^3-embedded cubic material (single charge per Z^3 site).
+#[inline]
+fn z3_site_charge(mat: Material, x: i64, y: i64, z: i64) -> i128 {
+    match mat {
+        Material::Cs => 1,
+        Material::Fcc => {
+            if (x + y + z).rem_euclid(2) == 0 { 1 } else { 0 }
+        }
+        Material::Bcc => {
+            if x.rem_euclid(2) == y.rem_euclid(2) && y.rem_euclid(2) == z.rem_euclid(2) { 1 } else { 0 }
+        }
+        Material::Cuprite => {
+            match (x.rem_euclid(4), y.rem_euclid(4), z.rem_euclid(4)) {
+                (0, 0, 0) | (2, 2, 2) => 2,
+                (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1,
+                _ => 0,
+            }
+        }
+        Material::PerovA | Material::PerovB | Material::PerovO => {
+            let (o1, o2, o3) = mat.perov_offset();
+            match (x + o1).rem_euclid(2) + (y + o2).rem_euclid(2) + (z + o3).rem_euclid(2) {
+                0 => 2,
+                3 => 4,
+                2 => -2,
+                _ => 0,
+            }
+        }
+        Material::NaCl => {
+            if (x + y + z).rem_euclid(2) == 0 { 1 } else { -1 }
+        }
+        Material::CsCl => {
+            let ex = x.rem_euclid(2) == 0;
+            let ey = y.rem_euclid(2) == 0;
+            let ez = z.rem_euclid(2) == 0;
+            if ex && ey && ez {
+                1
+            } else if !ex && !ey && !ez {
+                -1
+            } else {
+                0
+            }
+        }
+        Material::ZnS => {
+            let ex = x.rem_euclid(2) == 0;
+            let ey = y.rem_euclid(2) == 0;
+            let ez = z.rem_euclid(2) == 0;
+            if ex && ey && ez {
+                if (x.div_euclid(2) + y.div_euclid(2) + z.div_euclid(2)).rem_euclid(2) == 0 {
+                    1
+                } else {
+                    0
+                }
+            } else if !ex && !ey && !ez {
+                if ((x - 1).div_euclid(2) + (y - 1).div_euclid(2) + (z - 1).div_euclid(2))
+                    .rem_euclid(2)
+                    == 0
+                {
+                    -1
+                } else {
+                    0
+                }
+            } else {
+                0
+            }
+        }
+        _ => unreachable!(),
+    }
+}
+
+const WURTZITE_OFFSETS: [(i64, i64, i64, i128); 4] = [
+    (0, 0, 0, 1),
+    (1, 2, 4, 1),
+    (0, 0, 3, -1),
+    (1, 2, 7, -1),
+];
+
+/// Independent exact integer coefficient enumerator for all 14 materials.
 fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
     let mut a = vec![0i128; n_max + 1];
     match mat {
@@ -584,71 +663,27 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
                         if n <= 0 || n as usize > n_max {
                             continue;
                         }
-                        let c: i128 = match mat {
-                            Material::Cs => 1,
-                            Material::Fcc => {
-                                if (x + y + z).rem_euclid(2) == 0 { 1 } else { 0 }
+                        a[n as usize] += z3_site_charge(mat, x, y, z);
+                    }
+                }
+            }
+        }
+        Material::Wurtzite => {
+            // n = 8(D1^2 - D1*D2 + D2^2) + 3*D3^2 <= n_max implies 6*D_i^2 <= n_max (i=1,2) and 3*D3^2 <= n_max.
+            let r1 = ((n_max as f64 / 6.0).sqrt() / 3.0) as i64 + 3;
+            let r3 = ((n_max as f64 / 3.0).sqrt() / 8.0) as i64 + 3;
+            for m1 in -r1..=r1 {
+                for m2 in -r1..=r1 {
+                    for m3 in -r3..=r3 {
+                        for &(o1, o2, o3, q) in &WURTZITE_OFFSETS {
+                            let d1 = 3 * m1 + o1;
+                            let d2 = 3 * m2 + o2;
+                            let d3 = 8 * m3 + o3;
+                            let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
+                            if n > 0 && (n as usize) <= n_max {
+                                a[n as usize] += q;
                             }
-                            Material::Bcc => {
-                                if x.rem_euclid(2) == y.rem_euclid(2) && y.rem_euclid(2) == z.rem_euclid(2) { 1 } else { 0 }
-                            }
-                            Material::Cuprite => {
-                                match (x.rem_euclid(4), y.rem_euclid(4), z.rem_euclid(4)) {
-                                    (0, 0, 0) | (2, 2, 2) => 2,
-                                    (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1,
-                                    _ => 0,
-                                }
-                            }
-                            Material::PerovA | Material::PerovB | Material::PerovO => {
-                                let (o1, o2, o3) = mat.perov_offset();
-                                match (x + o1).rem_euclid(2) + (y + o2).rem_euclid(2) + (z + o3).rem_euclid(2) {
-                                    0 => 2,
-                                    3 => 4,
-                                    2 => -2,
-                                    _ => 0,
-                                }
-                            }
-                            Material::NaCl => {
-                                if (x + y + z).rem_euclid(2) == 0 { 1 } else { -1 }
-                            }
-                            Material::CsCl => {
-                                let ex = x.rem_euclid(2) == 0;
-                                let ey = y.rem_euclid(2) == 0;
-                                let ez = z.rem_euclid(2) == 0;
-                                if ex && ey && ez {
-                                    1
-                                } else if !ex && !ey && !ez {
-                                    -1
-                                } else {
-                                    0
-                                }
-                            }
-                            Material::ZnS => {
-                                let ex = x.rem_euclid(2) == 0;
-                                let ey = y.rem_euclid(2) == 0;
-                                let ez = z.rem_euclid(2) == 0;
-                                if ex && ey && ez {
-                                    if (x.div_euclid(2) + y.div_euclid(2) + z.div_euclid(2)).rem_euclid(2) == 0 {
-                                        1
-                                    } else {
-                                        0
-                                    }
-                                } else if !ex && !ey && !ez {
-                                    if ((x - 1).div_euclid(2) + (y - 1).div_euclid(2) + (z - 1).div_euclid(2))
-                                        .rem_euclid(2)
-                                        == 0
-                                    {
-                                        -1
-                                    } else {
-                                        0
-                                    }
-                                } else {
-                                    0
-                                }
-                            }
-                            _ => unreachable!(),
-                        };
-                        a[n as usize] += c;
+                        }
                     }
                 }
             }
@@ -726,6 +761,22 @@ fn tail_upper(mat: Material, sig: Iv, n_max: usize, pi: Iv, zeta3: Iv) -> Iv {
             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
             (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(mat.q_max())
         }
+        Material::Wurtzite => {
+            // Ideal wurtzite (c/a = sqrt(8/3), u = 3/8), integer norm n = 72|x|^2.
+            // Transitive Voronoi tessellation of the 4-site basis: physical cell volume sqrt(2)/4,
+            // exact covering radius h = sqrt(41/96). In scaled coordinates x_tilde = sqrt(72) x:
+            // cell volume = 72^(3/2) * sqrt(2)/4 = 216 (exact integer), covering radius h_tilde = sqrt(123)/2.
+            let r = Iv::point(n_max as f64).sqrt();
+            let h = Iv::point(123.0).sqrt().scale(0.5);
+            if r.lo <= h.hi {
+                return Iv::ENTIRE;
+            }
+            let rmh = r - h;
+            let two_s = sig.scale(2.0);
+            let factor = iv_pow(r / rmh, two_s);
+            let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
+            factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0)).scale(216.0)
+        }
         Material::Cb2D | Material::Cb2DShift => {
             let mult = if mat == Material::Cb2D { 1.0 } else { 3.0 };
             let r = Iv::point(n_max as f64).sqrt();
@@ -746,18 +797,35 @@ fn tail_upper(mat: Material, sig: Iv, n_max: usize, pi: Iv, zeta3: Iv) -> Iv {
 }
 
 /// Precomputed exact counts on N < n <= 2N for C2 lower-bound tail check.
+/// Note (V2 hardening): `c2_qmax` is derived directly by scanning `|z3_site_charge|` over a full 4x4x4
+/// period supercell rather than calling `Material::q_max()`, so any mutation of `Material::q_max()`
+/// (such as setting `q_max = 1.0` for perovskite or cuprite) is caught by C2 instead of scaling both sides down.
 struct TailC2Data {
     counts: Vec<(usize, u128)>,
     n_max: usize,
     mat: Material,
+    c2_qmax: u128,
 }
 
 impl TailC2Data {
     fn build(mat: Material, n_max: usize) -> Self {
         let two_n = 2 * n_max;
         let mut counts = Vec::new();
+        let mut c2_qmax: u128 = 1;
         match mat {
             Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
+                let mut qm: u128 = 0;
+                for x in 0..4i64 {
+                    for y in 0..4i64 {
+                        for z in 0..4i64 {
+                            let aq = z3_site_charge(mat, x, y, z).unsigned_abs();
+                            if aq > qm {
+                                qm = aq;
+                            }
+                        }
+                    }
+                }
+                c2_qmax = qm.max(1);
                 let mut cnt = vec![0u64; n_max + 1];
                 let r = (two_n as f64).sqrt() as i64 + 1;
                 for x in -r..=r {
@@ -778,10 +846,34 @@ impl TailC2Data {
                         }
                     }
                 }
-                let qm = mat.q_max() as u128;
                 for (i, &c) in cnt.iter().enumerate() {
                     if c > 0 {
-                        counts.push((n_max + 1 + i, (c as u128) * qm));
+                        counts.push((n_max + 1 + i, (c as u128) * c2_qmax));
+                    }
+                }
+            }
+            Material::Wurtzite => {
+                let mut cnt = vec![0u64; n_max + 1];
+                let r1 = ((two_n as f64 / 6.0).sqrt() / 3.0) as i64 + 3;
+                let r3 = ((two_n as f64 / 3.0).sqrt() / 8.0) as i64 + 3;
+                for m1 in -r1..=r1 {
+                    for m2 in -r1..=r1 {
+                        for m3 in -r3..=r3 {
+                            for &(o1, o2, o3, _) in &WURTZITE_OFFSETS {
+                                let d1 = 3 * m1 + o1;
+                                let d2 = 3 * m2 + o2;
+                                let d3 = 8 * m3 + o3;
+                                let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
+                                if n > n_max as i64 && n <= two_n as i64 {
+                                    cnt[(n as usize) - n_max - 1] += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                for (i, &c) in cnt.iter().enumerate() {
+                    if c > 0 {
+                        counts.push((n_max + 1 + i, c as u128));
                     }
                 }
             }
@@ -824,10 +916,10 @@ impl TailC2Data {
                 }
             }
         }
-        TailC2Data { counts, n_max, mat }
+        TailC2Data { counts, n_max, mat, c2_qmax }
     }
 
-    /// Rigorous lower bound of the true tail (exact sum on N < n <= 2N + rigorous integral beyond 2N).
+    /// Rigorous lower bound of the true/majorant tail (exact sum on N < n <= 2N + rigorous integral beyond 2N).
     fn lower_bound(&self, sig: Iv, pi: Iv) -> Iv {
         let mut s_exact = Iv::ZERO;
         for &(n, c) in &self.counts {
@@ -842,7 +934,16 @@ impl TailC2Data {
                 let t1 = iv_pow(u0, Iv::point(3.0) - two_s) / (two_s - Iv::point(3.0));
                 let t2 = h.scale(2.0) * iv_pow(u0, Iv::point(2.0) - two_s) / (two_s - Iv::point(2.0));
                 let t3 = h.sqr() * iv_pow(u0, Iv::ONE - two_s) / (two_s - Iv::ONE);
-                (pi.scale(4.0) * (t1 - t2 + t3)).scale(self.mat.q_max())
+                (pi.scale(4.0) * (t1 - t2 + t3)).scale(self.c2_qmax as f64)
+            }
+            Material::Wurtzite => {
+                let h = Iv::point(123.0).sqrt().scale(0.5);
+                let u0 = Iv::point(two_n).sqrt() + h.scale(2.0);
+                let two_s = sig.scale(2.0);
+                let t1 = iv_pow(u0, Iv::point(3.0) - two_s) / (two_s - Iv::point(3.0));
+                let t2 = h.scale(2.0) * iv_pow(u0, Iv::point(2.0) - two_s) / (two_s - Iv::point(2.0));
+                let t3 = h.sqr() * iv_pow(u0, Iv::ONE - two_s) / (two_s - Iv::ONE);
+                pi.scale(4.0) * (t1 - t2 + t3) / Iv::point(216.0)
             }
             Material::Cb2D | Material::Cb2DShift => {
                 let mult = if self.mat == Material::Cb2D { 1.0 } else { 3.0 };
@@ -1674,7 +1775,7 @@ fn fail_control(name: &str) -> ! {
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() != 5 && args.len() != 6 {
-        eprintln!("usage: cert_check_g <nacl|cscl|zns|cb2d|cb2dshift|e8|cs|fcc|bcc|cuprite|perovA|perovB|perovO> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]");
+        eprintln!("usage: cert_check_g <nacl|cscl|zns|cb2d|cb2dshift|e8|cs|fcc|bcc|cuprite|perovA|perovB|perovO|wurtzite> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]");
         process::exit(2);
     }
     let mat = match Material::parse(&args[1]) {
@@ -2346,18 +2447,20 @@ mod tests {
             (Material::PerovA, Rat::parse("2.45").unwrap(), 2000, 20000),
             (Material::PerovB, Rat::parse("1.97").unwrap(), 2000, 20000),
             (Material::PerovO, Rat::parse("2.01").unwrap(), 2000, 20000),
+            // agy's wurtzite case (its tail is the proven Voronoi bound; sizes as chosen by agy)
+            (Material::Wurtzite, Rat::parse("2.2").unwrap(), 500, 5000),
         ];
 
-        for &(mat, s_rat, n_cut, n_big) in &cases {
+        for &(mat, s_rat, nc, nb) in &cases {
             let s = s_rat.to_iv();
-            let tu = tail_upper(mat, s, n_cut, pi, z3);
-            let c2 = TailC2Data::build(mat, n_cut);
+            let tu = tail_upper(mat, s, nc, pi, z3);
+            let c2 = TailC2Data::build(mat, nc);
             let tl = c2.lower_bound(s, pi);
             assert!(tu.lo > tl.hi, "{}: tail upper {:?} <= C2 lower {:?}", mat.name(), tu, tl);
 
-            let a = exact_coefs(mat, n_big);
+            let a = exact_coefs(mat, nb);
             let mut direct = Iv::ZERO;
-            for n in (n_cut + 1)..=n_big {
+            for n in (nc + 1)..=nb {
                 if a[n] != 0 {
                     direct = direct + u128_to_iv(a[n].unsigned_abs()) * n_pow_neg(n, s);
                 }
@@ -2367,11 +2470,56 @@ mod tests {
                 "{}: tail upper {:?} <= direct sum ({}..={}) {:?}",
                 mat.name(),
                 tu,
-                n_cut + 1,
-                n_big,
+                nc + 1,
+                nb,
                 direct
             );
         }
+    }
+
+    #[test]
+    fn wurtzite_coefficients_and_c2_guard() {
+        let a = exact_coefs(Material::Wurtzite, 2000);
+        let want: &[(usize, i128)] = &[
+            (27, -4),
+            (72, 12),
+            (75, -1),
+            (99, -9),
+            (144, 6),
+            (147, -6),
+            (171, -9),
+            (192, 2),
+        ];
+        for &(n, v) in want {
+            assert_eq!(a[n], v, "wurtzite a({})", n);
+        }
+        // Mod-8 separation: Zn sites only on n == 0 mod 8 (a(n) >= 0), S sites only on n == 3 mod 8 (a(n) <= 0).
+        for (n, &v) in a.iter().enumerate().skip(1) {
+            if v != 0 {
+                match n % 8 {
+                    0 => assert!(v > 0, "Zn shell n={} has v={}", n, v),
+                    3 => assert!(v < 0, "S shell n={} has v={}", n, v),
+                    r => panic!("unexpected nonempty wurtzite shell n={} (mod 8 = {})", n, r),
+                }
+            }
+        }
+        // At N = 20000, sigma = 2.2, C2 lower bound catches a halved wurtzite tail upper bound.
+        let pi = interval::pi();
+        let z3 = zeta3_iv();
+        let s = Rat::parse("2.2").unwrap().to_iv();
+        let tu = tail_upper(Material::Wurtzite, s, 20_000, pi, z3);
+        let tl = TailC2Data::build(Material::Wurtzite, 20_000).lower_bound(s, pi);
+        assert!(tu.lo > tl.hi);
+        assert!(tu.scale(0.5).hi < tl.lo, "C2 must reject a halved wurtzite tail at N=20000");
+    }
+
+    #[test]
+    fn c2_qmax_independent_of_material_helper() {
+        assert_eq!(TailC2Data::build(Material::Cuprite, 100).c2_qmax, 2);
+        assert_eq!(TailC2Data::build(Material::PerovA, 100).c2_qmax, 4);
+        assert_eq!(TailC2Data::build(Material::PerovB, 100).c2_qmax, 4);
+        assert_eq!(TailC2Data::build(Material::PerovO, 100).c2_qmax, 4);
+        assert_eq!(TailC2Data::build(Material::Cs, 100).c2_qmax, 1);
     }
 
     #[test]

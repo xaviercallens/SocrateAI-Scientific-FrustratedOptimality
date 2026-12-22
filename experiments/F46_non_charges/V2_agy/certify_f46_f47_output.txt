@@ -1,0 +1,21 @@
+Precomputing exact Z^3 shell coefficients up to N=20000...
+
+==================== cs ====================
+[cs [2.2375,2.2425] pad=0.03174 cap=1500000] search 1.89s -> cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4931 open=0 min|Ztrunc| centre=2.7245 slack=0.5923 certified_volume=1.000000
+  -> check 1.47s rc=0 sha256=cecee9c4b27bf54e... cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2466 first_order=2366 second_order=100 certified=True worst_lower_bound=[0.0017953362 +/- 2.63e-12]
+[cs [2.0375,2.0425] pad=0.06018 cap=1500000] search 211.10s -> cs sigma=2.0400 CERT_NO_ZERO(f64) nodes=569771 open=0 min|Ztrunc| centre=1.8103 slack=1.5397 certified_volume=1.000000
+  -> check 180.93s rc=0 sha256=ec025458c88974e9... cs strip [2.0375,2.0425] M=13 N=20000 terms=852 slack=[1.533151 +/- 3.53e-12] leaves=284886 first_order=7588 second_order=277298 certified=True worst_lower_bound=[3.4030121e-5 +/- 4.42e-12]
+[cs [2.0195,2.0205] pad=0.01304 cap=1800000] search 671.23s -> cs sigma=2.0200 UNDECIDED nodes=1800001 open=13 min|Ztrunc| centre=1.7089 slack=1.6573 certified_volume=0.764107
+  [cs] frontier reached at [2.0195,2.0205] (not certified within cap=1800000); stopping descent.
+
+==================== bcc ====================
+[bcc [2.3075,2.3125] pad=0.00691 cap=1500000] search 37.03s -> bcc sigma=2.3100 CERT_NO_ZERO(f64) nodes=170595 open=0 min|Ztrunc| centre=0.1608 slack=0.0918 certified_volume=1.000000
+  -> check 23.09s rc=0 sha256=5c236b739305e8b3... bcc strip [2.3075,2.3125] M=13 N=20000 terms=528 slack=[0.09095234 +/- 8.71e-14] leaves=85298 first_order=44088 second_order=41210 certified=True worst_lower_bound=[2.1082225e-6 +/- 1.41e-13]
+[bcc [2.2575,2.2625] pad=0.00790 cap=1500000] search 211.24s -> bcc sigma=2.2600 CERT_NO_ZERO(f64) nodes=872143 open=0 min|Ztrunc| centre=0.1442 slack=0.1155 certified_volume=1.000000
+  -> check 163.66s rc=0 sha256=f3e12aeb56f1da3e... bcc strip [2.2575,2.2625] M=13 N=20000 terms=528 slack=[0.1144844 +/- 8.75e-14] leaves=436072 first_order=102690 second_order=333382 certified=True worst_lower_bound=[4.6862639e-7 +/- 1.39e-13]
+[bcc [2.2395,2.2405] pad=0.00178 cap=1800000] search 403.31s -> bcc sigma=2.2400 CERT_NO_ZERO(f64) nodes=1492999 open=0 min|Ztrunc| centre=0.1378 slack=0.1203 certified_volume=1.000000
+  -> check 310.48s rc=0 sha256=79472f50d28b1045... bcc strip [2.2395,2.2405] M=13 N=20000 terms=528 slack=[0.1200249 +/- 8.73e-14] leaves=746500 first_order=101566 second_order=644934 certified=True worst_lower_bound=[4.7330360e-8 +/- 1.56e-13]
+[bcc [2.2295,2.2305] pad=0.00183 cap=1800000] search 490.34s -> bcc sigma=2.2300 UNDECIDED nodes=1800001 open=11 min|Ztrunc| centre=0.1330 slack=0.1264 certified_volume=0.654035
+  [bcc] frontier reached at [2.2295,2.2305] (not certified within cap=1800000); stopping descent.
+
+==================== fcc ====================
