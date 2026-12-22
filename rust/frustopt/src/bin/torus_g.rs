@@ -39,7 +39,7 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
     match kind {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
-        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595942 * m0.powf(4.0 - sig) / (sig - 4.0) }
+        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595944  /* zeta(3) rounded UP; the f64 nearest value is below it and would break the upper bound (V2 finding, agy) */ * m0.powf(4.0 - sig) / (sig - 4.0) }
         _ => tail_z3(sig, n),
     }
 }
