@@ -14,3 +14,10 @@
   boundary windings 9.0000000075 ± 0.170 (CsCl) and 11.000000000 ± 0.170 (ZnS), all 20 boxes 1 ± 1e-12; coded tolerance 0.1 not
   met, so the script returns "NOT certified". Element count is 944 (an earlier note said 946). Disagreement with the instructions,
   stated: the 0.1 tolerance (copied from F40) is stricter than integrality needs; changing it is for Xav and the verifier.
+- 2026-12-22 evening: stage B rerun with finer pieces launched on the swarm VM (CPU only). Addendum 2 written before the run, prediction frozen
+  (boundary radius < 1e-6, both crystals certified under the unchanged |w-n|<0.1 criterion). Script `B/f45b_fine.py` sha256 `8da63d39…`,
+  repository commit `4934eb5` cloned on the VM. Dry run (75 s): controls C3 7/7, C4 (both ways) and C5 pass; projection 45.8 core-hours,
+  8.4 h on 6 workers, gate 72 h PASS (the first run was 1.7x above its own projection, so expect about 78 core-hours, 13 h at the VM's present load).
+  Launched 19:43:12 UTC, six workers `nice -n 19` (the VM already carried a Lean build, a Python job and a Java process: load 9 on 8 cores),
+  944 elements in 6 shards, checkpoints on the data disk, resumable by rerunning `run_all.sh`. `python3 -I` could not be used on the VM (python-flint
+  lives in the user site-packages), so the script was run as plain `python3` from a directory holding only repository files.
