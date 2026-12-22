@@ -31,5 +31,5 @@ run() { mat=$1; s=$2; pad=$3
   taskset -c $CORES nice -n 19 $T cb2dshift 13 20000 2.000 2.000 0.1 20000000 0.03 $O/certs smooth o2
   echo "== W2(b) soundness: the best cb2dshift certificate must NOT certify a strip containing sigma = 2"
   for c in $O/certs/cert_cb2dshift_*.json; do echo "-- $c on [1.9950,2.0050]"; taskset -c $CORES nice -n 19 $K cb2dshift $c 1.9950 2.0050; echo "check rc=$?"; done
-} 2>&1 | tee $O/w123_output.txt
+} 2>&1 | tee -a $O/w123_output.txt
 echo ALLDONE
