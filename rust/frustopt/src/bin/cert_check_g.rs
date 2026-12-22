@@ -464,6 +464,9 @@ enum Material {
     PerovA,   // ideal cubic perovskite ABO3, coordinates x2, origin A: by parity sum, 0 -> +2, 3 -> +4, 2 -> -2
     PerovB,   // same, origin B
     PerovO,   // same, origin O
+    // F48 addition (agy, 22 Dec 2026): ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8),
+    // integer norm n = 72 |x|^2 = 8(D1^2 - D1*D2 + D2^2) + 3 D3^2, 4-slab hexagonal-prism covering radius h = sqrt(41/96).
+    Wurtzite,
 }
 
 impl Material {
@@ -482,6 +485,7 @@ impl Material {
             "perovA" => Some(Material::PerovA),
             "perovB" => Some(Material::PerovB),
             "perovO" => Some(Material::PerovO),
+            "wurtzite" => Some(Material::Wurtzite),
             _ => None,
         }
     }
@@ -501,13 +505,16 @@ impl Material {
             Material::PerovA => "perovA",
             Material::PerovB => "perovB",
             Material::PerovO => "perovO",
+            Material::Wurtzite => "wurtzite",
         }
     }
 
-    /// max |q(x)| over the sites; the Z^3 tail and the C2 lower bound are both scaled by it.
+    /// max |q(x)| over the sites; the Z^3/2D tails and C2 lower bounds are scaled by it,
+    /// and runtime C2 verifies max_site_abs_q <= q_max().
     fn q_max(self) -> f64 {
         match self {
             Material::Cuprite => 2.0,
+            Material::Cb2DShift => 3.0,
             Material::PerovA | Material::PerovB | Material::PerovO => 4.0,
             _ => 1.0,
         }
@@ -526,7 +533,7 @@ impl Material {
     /// Minimum abscissa of absolute convergence (exact rational).
     fn s_min(self) -> Rat {
         match self {
-            Material::NaCl | Material::CsCl | Material::ZnS => Rat { num: 3, den: 2 },
+            Material::NaCl | Material::CsCl | Material::ZnS | Material::Wurtzite => Rat { num: 3, den: 2 },
             Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => Rat { num: 3, den: 2 },
             Material::Cb2D | Material::Cb2DShift => Rat { num: 1, den: 1 },
             Material::E8 => Rat { num: 4, den: 1 },
@@ -536,7 +543,7 @@ impl Material {
     /// Reference sigma for C2 tail check (in addition to s1).
     fn s_ref(self) -> (Rat, &'static str) {
         match self {
-            Material::NaCl | Material::CsCl | Material::ZnS => (Rat { num: 11, den: 5 }, "2.2"),
+            Material::NaCl | Material::CsCl | Material::ZnS | Material::Wurtzite => (Rat { num: 11, den: 5 }, "2.2"),
             Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => (Rat { num: 11, den: 5 }, "2.2"),
             Material::Cb2D | Material::Cb2DShift => (Rat { num: 3, den: 2 }, "1.5"),
             Material::E8 => (Rat { num: 9, den: 2 }, "4.5"),
@@ -563,9 +570,10 @@ fn primes_up_to(m: usize) -> Vec<usize> {
     pr
 }
 
-/// Independent exact integer coefficient enumerator for all 6 F44 materials.
-fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
+/// Independent exact integer coefficient enumerator for all 14 materials, returning (a[0..=n_max], max |q(x)|).
+fn exact_coefs_with_qmax(mat: Material, n_max: usize) -> (Vec<i128>, u128) {
     let mut a = vec![0i128; n_max + 1];
+    let mut max_q: u128 = 0;
     match mat {
         Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
             let r = (n_max as f64).sqrt() as i64 + 1;
@@ -648,7 +656,39 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
                             }
                             _ => unreachable!(),
                         };
-                        a[n as usize] += c;
+                        if c != 0 {
+                            max_q = max_q.max(c.unsigned_abs());
+                            a[n as usize] += c;
+                        }
+                    }
+                }
+            }
+        }
+        Material::Wurtzite => {
+            // Ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8), integer norm n = 72 |x|^2 = 8(D1^2 - D1*D2 + D2^2) + 3 D3^2.
+            // Proven loop bounds: D1^2 - D1*D2 + D2^2 >= (3/4) D_i^2 => 6 D_i^2 <= n_max => |D_i| <= sqrt(n_max / 6);
+            // and 3 D3^2 <= n_max => |D3| <= sqrt(n_max / 3). With D_i = 3 m_i + o_i (o_i in 0..=2) and D3 = 8 m3 + o3 (o3 in 0..=7):
+            let r1 = ((n_max as f64 / 6.0).sqrt() / 3.0) as i64 + 2;
+            let r3 = ((n_max as f64 / 3.0).sqrt() / 8.0) as i64 + 2;
+            const BASIS: [(i64, i64, i64, i128); 4] = [
+                (0, 0, 0, 1),
+                (1, 2, 4, 1),
+                (0, 0, 3, -1),
+                (1, 2, 7, -1),
+            ];
+            for m1 in -r1..=r1 {
+                for m2 in -r1..=r1 {
+                    for m3 in -r3..=r3 {
+                        for &(o1, o2, o3, q) in &BASIS {
+                            let d1 = 3 * m1 + o1;
+                            let d2 = 3 * m2 + o2;
+                            let d3 = 8 * m3 + o3;
+                            let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
+                            if n > 0 && n as usize <= n_max {
+                                max_q = max_q.max(q.unsigned_abs());
+                                a[n as usize] += q;
+                            }
+                        }
                     }
                 }
             }
@@ -674,11 +714,13 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
                         }
                         _ => unreachable!(),
                     };
+                    max_q = max_q.max(c.unsigned_abs());
                     a[n as usize] += c;
                 }
             }
         }
         Material::E8 => {
+            max_q = 1;
             let m_max = n_max / 2;
             let mut sig3 = vec![0i128; m_max + 1];
             for d in 1..=m_max {
@@ -694,7 +736,11 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
             }
         }
     }
-    a
+    (a, max_q)
+}
+
+fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
+    exact_coefs_with_qmax(mat, n_max).0
 }
 
 /// Rigorous enclosure of zeta(3) = sum_{k>=1} 1/k^3 by exact partial sum + integral comparison:
@@ -726,8 +772,29 @@ fn tail_upper(mat: Material, sig: Iv, n_max: usize, pi: Iv, zeta3: Iv) -> Iv {
             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
             (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(mat.q_max())
         }
+        Material::Wurtzite => {
+            // 4-slab disjoint hexagonal-prism tiling of ideal wurtzite:
+            //   volume per site = (sqrt(3)/2)*(c/4) = 1/(2*sqrt(2)), site density = 2*sqrt(2),
+            //   exact prism covering radius h = sqrt(1/3 + (3c/16)^2) = sqrt(41/96).
+            // For every site x with |x| > r = sqrt(N/72) and y in C_x:
+            //   |y| > r - h and |x| >= |y| - h > r - 2h > 0 (requires N > 288*h^2 = 123).
+            // Integrating (|y| - h)^{-2s} over |y| > r - h via u = |y| - h > u0 = r - 2h:
+            //   sum_{n>N} |a(n)| n^{-s} <= 72^{-s} * 8*sqrt(2)*pi * [ u0^{3-2s}/(2s-3) + 2h u0^{2-2s}/(2s-2) + h^2 u0^{1-2s}/(2s-1) ].
+            let r = (Iv::point(n_max as f64) / Iv::point(72.0)).sqrt();
+            let h = (Iv::point(41.0) / Iv::point(96.0)).sqrt();
+            let u0 = r - h.scale(2.0);
+            if !(u0.lo > 0.0) {
+                return Iv::new(f64::INFINITY, f64::INFINITY);
+            }
+            let two_s = sig.scale(2.0);
+            let t1 = iv_pow(u0, Iv::point(3.0) - two_s) / (two_s - Iv::point(3.0));
+            let t2 = h.scale(2.0) * iv_pow(u0, Iv::point(2.0) - two_s) / (two_s - Iv::point(2.0));
+            let t3 = h.sqr() * iv_pow(u0, Iv::ONE - two_s) / (two_s - Iv::ONE);
+            let pref = iv_pow(Iv::point(72.0), -sig) * Iv::point(2.0).sqrt().scale(8.0) * pi;
+            pref * (t1 + t2 + t3)
+        }
         Material::Cb2D | Material::Cb2DShift => {
-            let mult = if mat == Material::Cb2D { 1.0 } else { 3.0 };
+            let mult = mat.q_max();
             let r = Iv::point(n_max as f64).sqrt();
             let h = Iv::point(2.0).sqrt().scale(0.5);
             let rmh = r - h;
@@ -785,8 +852,35 @@ impl TailC2Data {
                     }
                 }
             }
+            Material::Wurtzite => {
+                // By mod-8 non-cancellation (Zn: n = 0 mod 8, S: n = 3 mod 8), |a_wurtz(n)| == site_count(n) identically.
+                let mut cnt = vec![0u64; n_max + 1];
+                let r1 = ((two_n as f64 / 6.0).sqrt() / 3.0) as i64 + 2;
+                let r3 = ((two_n as f64 / 3.0).sqrt() / 8.0) as i64 + 2;
+                const BASIS: [(i64, i64, i64); 4] = [(0, 0, 0), (1, 2, 4), (0, 0, 3), (1, 2, 7)];
+                for m1 in -r1..=r1 {
+                    for m2 in -r1..=r1 {
+                        for m3 in -r3..=r3 {
+                            for &(o1, o2, o3) in &BASIS {
+                                let d1 = 3 * m1 + o1;
+                                let d2 = 3 * m2 + o2;
+                                let d3 = 8 * m3 + o3;
+                                let n = (8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3) as usize;
+                                if n > n_max && n <= two_n {
+                                    cnt[n - n_max - 1] += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                for (i, &c) in cnt.iter().enumerate() {
+                    if c > 0 {
+                        counts.push((n_max + 1 + i, c as u128));
+                    }
+                }
+            }
             Material::Cb2D | Material::Cb2DShift => {
-                let mult: u128 = if mat == Material::Cb2D { 1 } else { 3 };
+                let mult = mat.q_max() as u128;
                 let mut cnt = vec![0u64; n_max + 1];
                 let r = (two_n as f64).sqrt() as i64 + 1;
                 for x in -r..=r {
@@ -844,8 +938,18 @@ impl TailC2Data {
                 let t3 = h.sqr() * iv_pow(u0, Iv::ONE - two_s) / (two_s - Iv::ONE);
                 (pi.scale(4.0) * (t1 - t2 + t3)).scale(self.mat.q_max())
             }
+            Material::Wurtzite => {
+                let h = (Iv::point(41.0) / Iv::point(96.0)).sqrt();
+                let u2 = (Iv::point(two_n) / Iv::point(72.0)).sqrt() + h.scale(2.0);
+                let two_s = sig.scale(2.0);
+                let t1 = iv_pow(u2, Iv::point(3.0) - two_s) / (two_s - Iv::point(3.0));
+                let t2 = h.scale(2.0) * iv_pow(u2, Iv::point(2.0) - two_s) / (two_s - Iv::point(2.0));
+                let t3 = h.sqr() * iv_pow(u2, Iv::ONE - two_s) / (two_s - Iv::ONE);
+                let pref = iv_pow(Iv::point(72.0), -sig) * Iv::point(2.0).sqrt().scale(8.0) * pi;
+                pref * (t1 - t2 + t3)
+            }
             Material::Cb2D | Material::Cb2DShift => {
-                let mult = if self.mat == Material::Cb2D { 1.0 } else { 3.0 };
+                let mult = self.mat.q_max();
                 let h = Iv::point(2.0).sqrt().scale(0.5);
                 let u0 = Iv::point(two_n).sqrt() + h.scale(2.0);
                 let two_s = sig.scale(2.0);
@@ -1793,8 +1897,8 @@ fn main() {
         fail_control(c1_name);
     }
 
-    // Recompute exact integer coefficients independently
-    let mut a = exact_coefs(mat, cert.n);
+    // Recompute exact integer coefficients independently (also tracking max |q(x)| over all sites)
+    let (mut a, max_site_q) = exact_coefs_with_qmax(mat, cert.n);
     if mode == Mode::Plant {
         if let Some(first_nz) = (1..=cert.n).find(|&n| a[n] != 0) {
             a[first_nz] = 0;
@@ -1810,7 +1914,7 @@ fn main() {
     let hw_iv = hw.to_iv();
     let zeta3 = zeta3_iv();
 
-    // C2: tail upper bound > rigorous lower bound of true tail at s_ref and s1
+    // C2: max |q(x)| <= q_max AND tail upper bound > rigorous lower bound of true tail at s_ref and s1
     let (s_ref_rat, s_ref_str) = mat.s_ref();
     let s_ref_iv = s_ref_rat.to_iv();
     let c2_data = TailC2Data::build(mat, cert.n);
@@ -1818,12 +1922,15 @@ fn main() {
     let l_ref = c2_data.lower_bound(s_ref_iv, pi);
     let t_s1 = tail_upper(mat, s1_iv, cert.n, pi, zeta3);
     let l_s1 = c2_data.lower_bound(s1_iv, pi);
-    let c2_ok = t_ref.lo > l_ref.hi && t_s1.lo > l_s1.hi;
+    let qmax_ok = (max_site_q as f64) <= mat.q_max();
+    let c2_ok = qmax_ok && t_ref.lo.is_finite() && t_s1.lo.is_finite() && t_ref.lo > l_ref.hi && t_s1.lo > l_s1.hi;
     control_line(
         "C2_tail_formula_exceeds_lower_bound_of_true_tail",
         c2_ok,
         &format!(
-            "{{'tail_{}': '{}', 'lower_{}': '{}', 'tail_s1': '{}', 'lower_s1': '{}'}}",
+            "{{'max_site_q': {}, 'q_max': {}, 'tail_{}': '{}', 'lower_{}': '{}', 'tail_s1': '{}', 'lower_s1': '{}'}}",
+            max_site_q,
+            mat.q_max(),
             s_ref_str,
             fmt_iv(t_ref, 8),
             s_ref_str,
@@ -2253,31 +2360,63 @@ mod tests {
 
     #[test]
     fn coefficients_first_terms_f46_f47_materials() {
-        // Expected values independently produced by the Python enumerations of F46/F47
-        // (experiments/F46_non_charges/dominance.py, experiments/F47_cristaux_charges/facts.py).
-        let cases: &[(&str, &[(usize, i128)])] = &[
-            ("cs", &[(1, 6), (2, 12), (3, 8), (4, 6)]),
-            ("fcc", &[(2, 12), (4, 6), (6, 24), (8, 12)]),
-            ("bcc", &[(3, 8), (4, 6), (8, 12), (11, 24)]),
-            ("cuprite", &[(3, -4), (11, -12), (12, 16), (16, 12)]),
-            ("perovA", &[(2, -24), (3, 32), (4, 12), (6, -48)]),
-            ("perovB", &[(1, -12), (3, 16), (4, 24), (5, -48)]),
-            ("perovO", &[(1, 8), (2, -8), (4, -12), (5, 32)]),
-        ];
-        for (name, want) in cases {
-            let mat = Material::parse(name).unwrap();
-            let a = exact_coefs(mat, 40);
-            for &(n, v) in *want {
-                assert_eq!(a[n], v, "{} a({})", name, n);
-            }
-            // charge neutrality of the perovskite and cuprite cells is already checked in Python; here we only
-            // check that the uncharged lattices have non-negative coefficients and the charged ones change sign.
-            if *name == "cs" || *name == "fcc" || *name == "bcc" {
-                assert!(a.iter().all(|&c| c >= 0), "{} must be uncharged", name);
-            } else {
-                assert!(a.iter().any(|&c| c > 0) && a.iter().any(|&c| c < 0), "{} must change sign", name);
+        // Contiguous slices 1..=16 (including zero shells, closing M5) verified independently from Wyckoff positions.
+        let cs = exact_coefs(Material::Cs, 16);
+        assert_eq!(&cs[1..=12], &[6, 12, 8, 6, 24, 24, 0, 12, 30, 24, 24, 8]);
+
+        let fcc = exact_coefs(Material::Fcc, 16);
+        assert_eq!(&fcc[1..=12], &[0, 12, 0, 6, 0, 24, 0, 12, 0, 24, 0, 8]);
+
+        let bcc = exact_coefs(Material::Bcc, 16);
+        assert_eq!(&bcc[1..=12], &[0, 0, 8, 6, 0, 0, 0, 12, 0, 0, 24, 8]);
+
+        let cup = exact_coefs(Material::Cuprite, 16);
+        assert_eq!(&cup[1..=16], &[0, 0, -4, 0, 0, 0, 0, 0, 0, 0, -12, 16, 0, 0, 0, 12]);
+
+        let pa = exact_coefs(Material::PerovA, 16);
+        assert_eq!(&pa[1..=10], &[0, -24, 32, 12, 0, -48, 0, 24, 0, -48]);
+
+        let pb = exact_coefs(Material::PerovB, 16);
+        assert_eq!(&pb[1..=10], &[-12, 0, 16, 24, -48, 0, 0, 48, -60, 0]);
+
+        let po = exact_coefs(Material::PerovO, 16);
+        assert_eq!(&po[1..=10], &[8, -8, 0, -12, 32, -16, 0, -24, 40, -16]);
+
+        for mat in [Material::Cs, Material::Fcc, Material::Bcc] {
+            let (a, qm) = exact_coefs_with_qmax(mat, 40);
+            assert!(a.iter().all(|&c| c >= 0), "{} must be uncharged", mat.name());
+            assert!((qm as f64) <= mat.q_max());
+        }
+        for mat in [Material::Cuprite, Material::PerovA, Material::PerovB, Material::PerovO] {
+            let (a, qm) = exact_coefs_with_qmax(mat, 40);
+            assert!(a.iter().any(|&c| c > 0) && a.iter().any(|&c| c < 0), "{} must change sign", mat.name());
+            assert_eq!(qm as f64, mat.q_max(), "{} q_max exact match", mat.name());
+        }
+    }
+
+    #[test]
+    fn wurtzite_covering_radius_and_mod8_separation() {
+        let (a, qm) = exact_coefs_with_qmax(Material::Wurtzite, 500);
+        assert_eq!(qm, 1);
+        let first_nz: Vec<(usize, i128)> = (1..=250).filter(|&n| a[n] != 0).map(|n| (n, a[n])).collect();
+        assert_eq!(
+            &first_nz[..10],
+            &[(27, -4), (72, 12), (75, -1), (99, -9), (144, 6), (147, -6), (171, -9), (192, 2), (216, 18), (243, -9)]
+        );
+        // Mod-8 non-cancellation theorem: Zn (q=+1) has n = 0 (mod 8), S (q=-1) has n = 3 (mod 8)
+        for n in 1..=500 {
+            if a[n] > 0 {
+                assert_eq!(n % 8, 0, "positive wurtzite shell n={} not 0 mod 8", n);
+            } else if a[n] < 0 {
+                assert_eq!(n % 8, 3, "negative wurtzite shell n={} not 3 mod 8", n);
             }
         }
+        // Covering radius guard: N <= 123 must return infinite tail (u0 <= 0), N = 124 must be finite
+        let pi = interval::pi();
+        let z3 = zeta3_iv();
+        let s = Rat::parse("2.2").unwrap().to_iv();
+        assert!(!tail_upper(Material::Wurtzite, s, 123, pi, z3).hi.is_finite());
+        assert!(tail_upper(Material::Wurtzite, s, 124, pi, z3).hi.is_finite());
     }
 
     #[test]
@@ -2323,6 +2462,14 @@ mod tests {
             (Material::Cb2D, Rat::parse("1.5").unwrap()),
             (Material::Cb2DShift, Rat::parse("2.1").unwrap()),
             (Material::E8, Rat::parse("4.5").unwrap()),
+            (Material::Cs, Rat::parse("2.2").unwrap()),
+            (Material::Fcc, Rat::parse("2.0").unwrap()),
+            (Material::Bcc, Rat::parse("2.3").unwrap()),
+            (Material::Cuprite, Rat::parse("2.1").unwrap()),
+            (Material::PerovA, Rat::parse("2.45").unwrap()),
+            (Material::PerovB, Rat::parse("2.0").unwrap()),
+            (Material::PerovO, Rat::parse("2.0").unwrap()),
+            (Material::Wurtzite, Rat::parse("2.19").unwrap()),
         ];
 
         for &(mat, s_rat) in &cases {
@@ -2332,7 +2479,14 @@ mod tests {
             let tl = c2.lower_bound(s, pi);
             assert!(tu.lo > tl.hi, "{}: tail upper {:?} <= C2 lower {:?}", mat.name(), tu, tl);
 
-            let a = exact_coefs(mat, n_big);
+            let (a, max_q) = exact_coefs_with_qmax(mat, n_big);
+            assert!(
+                (max_q as f64) <= mat.q_max(),
+                "{}: observed max |q(x)| = {} > q_max = {}",
+                mat.name(),
+                max_q,
+                mat.q_max()
+            );
             let mut direct = Iv::ZERO;
             for n in (n_cut + 1)..=n_big {
                 if a[n] != 0 {

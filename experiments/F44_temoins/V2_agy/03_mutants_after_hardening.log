@@ -1,0 +1,72 @@
+=== [0] GENERATE VALID CERTIFICATES FOR MUTANT TESTING ===
+  cs       (2.24, pad=0.02): search=1.01s | baseline check rc=0 (0.64s) | control STRIP_CERTIFIED: pass
+  cs_pad0  (2.24, pad=0.0): search=0.94s | baseline check rc=1 (0.3s) | control STRIP_CERTIFIED: FAIL
+  fcc      (2.06, pad=0.02): search=4.56s | baseline check rc=0 (2.29s) | control STRIP_CERTIFIED: pass
+  bcc      (2.38, pad=0.02): search=6.17s | baseline check rc=0 (2.89s) | control STRIP_CERTIFIED: pass
+  cuprite  (2.18, pad=0.02): search=8.45s | baseline check rc=0 (3.84s) | control STRIP_CERTIFIED: pass
+  perovA   (2.52, pad=0.02): search=1.44s | baseline check rc=0 (0.86s) | control STRIP_CERTIFIED: pass
+  perovB   (2.05, pad=0.03): search=1.06s | baseline check rc=0 (0.66s) | control STRIP_CERTIFIED: pass
+  perovO   (2.09, pad=0.02): search=0.86s | baseline check rc=0 (0.59s) | control STRIP_CERTIFIED: pass
+
+=== [1] EXECUTING ALL 9 MUTANTS AGAINST UNMODIFIED cf2b92a ===
+
+--- MUTANT Q1_no_qmax_on_tail_upper (C2 MUST REJECT) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+  runtime(perovA): rc=2 (0.28s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 4, 'q_max': 4, 'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[2.6532268e-4 +/- 9.97e-18]', 'lower_s1': '[0.0010045631 +/- 8.43e-16]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+  runtime(cuprite): rc=2 (0.31s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 2, 'q_max': 2, 'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.011447069 +/- 3.75e-16]', 'lower_s1': '[0.021875644 +/- 1.34e-14]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- MUTANT Q2_qmax_only_on_tail_unsound_half_perov (EXPOSES WEAKENED C2 (accepts 2x-too-small tail!)) ---
+  unit_tests: rc=101 | test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+  runtime(perovA): rc=2 (0.29s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 4, 'q_max': 2, 'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[5.3064535e-4 +/- 2.01e-17]', 'lower_s1': '[2.5114077e-4 +/- 2.11e-16]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- MUTANT M1_perov_qmax_1_both_sides (TEST WHETHER cf2b92a CATCHES q_max=1 ON PEROV) ---
+  unit_tests: rc=101 | test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+  runtime(perovA): rc=2 (0.3s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 4, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[2.6532268e-4 +/- 1.00e-17]', 'lower_s1': '[2.5114077e-4 +/- 2.11e-16]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+  runtime(perovB): rc=2 (0.3s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 4, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.051128467 +/- 1.67e-15]', 'lower_s1': '[0.049051774 +/- 2.36e-14]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+--- MUTANT M2_cuprite_cu_charge_flipped (MUST REJECT) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  runtime(cuprite): rc=1 (0.34s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 2, 'q_max': 2, 'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.022894138 +/- 7.53e-16]', 'lower_s1': '[0.021875644 +/- 1.34e-14]'}
+               verdict=cuprite strip [2.1795,2.1805] M=13 N=20000 terms=339 slack=[0.09501641 +/- 5.45e-14] leaves=59880 first_order=513 second_order=0 certified=False worst_lower_bound=[-0.17280372 +/- 1.07e-13]
+
+--- MUTANT M3_perovO_wrong_offset_100 (MUST REJECT) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  runtime(perovO): rc=1 (0.27s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 4, 'q_max': 4, 'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.12840806 +/- 4.58e-15]', 'lower_s1': '[0.12303528 +/- 7.25e-14]'}
+               verdict=perovO strip [2.0895,2.0905] M=13 N=20000 terms=387 slack=[1.294176 +/- 2.67e-12] leaves=2154 first_order=0 second_order=0 certified=False worst_lower_bound=[-6.6324828 +/- 3.31e-12]
+
+--- MUTANT M4_fcc_parity_odd (MUST REJECT) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  runtime(fcc): rc=0 (0.75s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 1, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.045491136 +/- 1.52e-15]', 'lower_s1': '[0.043629354 +/- 2.23e-14]'}
+               verdict=fcc strip [2.0595,2.0605] M=13 N=20000 terms=191 slack=[0.8714759 +/- 8.25e-13] leaves=16250 first_order=16250 second_order=0 certified=True worst_lower_bound=[0.54838568 +/- 1.16e-12]
+
+--- MUTANT M5_bcc_drops_z_parity (MUST REJECT) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+  runtime(bcc): rc=1 (0.5s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 1, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0012262416 +/- 4.40e-17]', 'lower_s1': '[0.0011650209 +/- 9.08e-16]'}
+               verdict=bcc strip [2.3795,2.3805] M=13 N=20000 terms=852 slack=[0.1445135 +/- 4.39e-13] leaves=28004 first_order=1165 second_order=0 certified=False worst_lower_bound=[-1.0818956 +/- 1.09e-12]
+
+--- MUTANT M6_cuprite_wrong_mod4_site (MUST REJECT) ---
+  unit_tests: rc=0 | test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  runtime(cuprite): rc=0 (4.81s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 2, 'q_max': 2, 'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.022894138 +/- 7.53e-16]', 'lower_s1': '[0.021875644 +/- 1.34e-14]'}
+               verdict=cuprite strip [2.1795,2.1805] M=13 N=20000 terms=339 slack=[0.09501641 +/- 5.45e-14] leaves=59880 first_order=58366 second_order=1514 certified=True worst_lower_bound=[8.1946414e-6 +/- 8.21e-14]
+
+--- MUTANT M7_perov_global_sign_flip (UNIT TEST REJECTS (|Z| invariant at runtime)) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  runtime(perovB): rc=0 (0.69s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 4, 'q_max': 4, 'tail_2.2': '[0.036298890 +/- 1.25e-15]', 'lower_2.2': '[0.034662877 +/- 2.18e-14]', 'tail_s1': '[0.20451387 +/- 6.66e-15]', 'lower_s1': '[0.19620710 +/- 9.45e-14]'}
+               verdict=perovB strip [2.0495,2.0505] M=13 N=20000 terms=656 slack=[2.242297 +/- 3.63e-12] leaves=3372 first_order=3228 second_order=144 certified=True worst_lower_bound=[0.0029850409 +/- 4.97e-12]
+
+--- MUTANT M6b_cuprite_missing_cu_site (MUST REJECT (non-neutral 3 Cu)) ---
+  unit_tests: rc=101 | test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+  runtime(cuprite): rc=1 (0.34s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 2, 'q_max': 2, 'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.022894138 +/- 7.53e-16]', 'lower_s1': '[0.021875644 +/- 1.34e-14]'}
+               verdict=cuprite strip [2.1795,2.1805] M=13 N=20000 terms=339 slack=[0.08058661 +/- 2.83e-14] leaves=59880 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.050700212 +/- 5.72e-14]
+
+--- MUTANT M8_cs_charge_2_qmax_1 (UNIT TEST REJECTS; TESTS WHETHER C2 CATCHES |a(n)| > q_max*r3(n)) ---
+  unit_tests: rc=101 | test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+  runtime(cs): rc=2 (0.27s) | C2=control C2_tail_formula_exceeds_lower_bound_of_true_tail: FAIL {'max_site_q': 2, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0058146559 +/- 1.93e-16]', 'lower_s1': '[0.0055461543 +/- 3.85e-15]'}
+               verdict=NO VERDICT: control failure in C2_tail_formula_exceeds_lower_bound_of_true_tail
+
+DONE MUTANT SUITE
