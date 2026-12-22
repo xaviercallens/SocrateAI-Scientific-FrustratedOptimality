@@ -28,3 +28,12 @@ for sig0 in ("13.412", "13.42", "13.5"):
     print(f"SIG0 = {sig0}: a(2)2^-s = {a2term.str(8)}  R0 = {R0.str(8)}  marge = {margin.str(5)}  ->", "CERTIFIE" if ok else "non certifié", flush=True)
     out.append({"sigma0": sig0, "certified": bool(ok), "margin": margin.str(8)})
 json.dump({"claim": "Z(s) != 0 for Re s >= sigma0", "prec_bits": 200, "N": N, "results": out}, open("certificate_dominance.json", "w"), indent=1)
+
+# The certificate is written either way, as it should be: a failed attempt is evidence too. But the
+# exit status used to be 0 even when nothing was certified, so a run that certified nothing looked
+# like a run that certified everything. The JSON is byte-for-byte what it was.
+import sys
+uncertified = [r["sigma0"] for r in out if not r["certified"]]
+if uncertified:
+    print("FAIL: not certified at sigma0 =", ", ".join(uncertified), file=sys.stderr)
+raise SystemExit(1 if uncertified else 0)
