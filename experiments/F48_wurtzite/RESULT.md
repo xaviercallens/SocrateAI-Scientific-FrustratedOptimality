@@ -33,3 +33,27 @@ Ideal wurtzite is the tightest case met so far.
   written (see `experiments/F44_temoins/CONSIGNE_AGY_relance.md` §2, left to agy).
 - The margin 2·10⁻⁴ is a float quantity from a float search: it is an indication, not a bound.
 - The real c/a of ZnS stays out of scope, as the PREREG says.
+
+## Addendum 1 (22 Dec 2026, later) — my "tightest case" claim was an artefact of scale, and agy certified the target
+
+**Correction of the paragraph above ("the wurtzite torus minimum really is an order of magnitude smaller … tightest case met so
+far").** That sentence compared absolute values, and in the integer-norm convention n = 72|x|² every term carries the global
+factor 72^(−σ) ≈ 8.5·10⁻⁵ at σ ≈ 2.15–2.19. Compared with the first term, the margins are:
+
+| case (search values) | (centre − slack) | first term \|a₁\| n₁^(−σ) | relative margin |
+|---|---|---|---|
+| wurtzite, σ = 2.19 | 0.0004 | 0.00293 | **13.6 %** |
+| wurtzite, σ = 2.15 | 0.0002 | 0.00335 | 6.0 % |
+| CsCl, σ = 2.3125 (certified, F42) | 0.0179 | 0.6306 | 2.8 % |
+| ZnS, σ = 2.2025 (certified, F42) | 0.0415 | 0.3558 | 11.7 % |
+
+So ideal wurtzite is **not** tighter than the cubic cases in relative terms; CsCl is. The 13.6 % at σ = 2.19 is the figure agy
+(Gemini) gave independently in its V2 report; I reproduced it from my own search lines. The "open question" of the PREREG
+(why is the wurtzite torus minimum so small?) therefore rested on an artefact and has no content. PREREG.md is unchanged.
+
+**agy certified the target in interval arithmetic.** Its report (`V2_agy/REPORT.md`, imported verbatim on branch
+`agora/claude/agy-v2-import`) states that after proving a Voronoi covering radius h² = 41/96 (cell volume 216 in integer-norm
+units) and adding `wurtzite` to `cert_check_g`, the strip [2.1495, 2.1505] is certified (rc 0, 1 616 838 leaves, 3 233 675 search
+nodes), together with strips down from 2.1985. My prediction (target not reached) is therefore wrong twice over: reached by the
+float search (above) and certified by intervals (agy). My own replay of agy's certificate is recorded in
+`V2_agy/wurtzite_replayed_by_claude.txt` once it finishes; the covering-radius proof itself has not been re-derived by me.
