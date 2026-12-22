@@ -1,0 +1,46 @@
+=== cscl 2.310-2.315
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 326808, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0026454944 +/- 8.93e-17]', 'lower_s1': '[0.0025182573 +/- 1.86e-15]'}
+cscl strip [2.310,2.315] M=13 N=20000 terms=528 slack=[0.08993498 +/- 8.70e-14] leaves=326808 first_order=57086 second_order=269722 certified=True worst_lower_bound=[1.8546480e-6 +/- 1.30e-13]
+control STRIP_CERTIFIED: pass
+rc=0
+=== zns 2.170-2.175 (archived FAILURE)
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'zns'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 465738, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.012751679 +/- 4.13e-16]', 'lower_s1': '[0.012187871 +/- 7.86e-15]'}
+zns strip [2.170,2.175] M=13 N=20000 terms=414 slack=[0.08818355 +/- 6.18e-14] leaves=465738 first_order=27 second_order=22 certified=False worst_lower_bound=[-2.0095054e-5 +/- 1.05e-13]
+control STRIP_CERTIFIED: FAIL
+rc=1
+=== cscl drop_leaf
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 326807, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+rc=2
+=== cscl --plant
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 326808, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0026454944 +/- 8.93e-17]', 'lower_s1': '[0.0025182573 +/- 1.86e-15]'}
+cscl strip [2.310,2.315] M=13 N=20000 terms=527 slack=[0.08819828 +/- 8.68e-14] leaves=326808 first_order=18 second_order=0 certified=False worst_lower_bound=[-0.0046823287 +/- 1.43e-13]
+control C3_planted_zero_not_certified: pass
+rc=0
+=== cscl --sound
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 326808, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0026454944 +/- 8.93e-17]', 'lower_s1': '[0.0025182573 +/- 1.86e-15]'}
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00501970 +/- 5.17e-16]', 'slack_decomposition': true}
+rc=0
+=== cscl too-wide strip 2.300-2.315
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cscl'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 326808, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 3.11e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.0029566879 +/- 1.09e-16]', 'lower_s1': '[0.0028152765 +/- 2.13e-15]'}
+cscl strip [2.300,2.315] M=13 N=20000 terms=528 slack=[0.1043386 +/- 8.78e-14] leaves=326808 first_order=0 second_order=2 certified=False worst_lower_bound=[-0.014309517 +/- 1.34e-13]
+control STRIP_CERTIFIED: FAIL
+rc=1

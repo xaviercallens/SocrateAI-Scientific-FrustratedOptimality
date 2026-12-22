@@ -57,3 +57,11 @@ units) and adding `wurtzite` to `cert_check_g`, the strip [2.1495, 2.1505] is ce
 nodes), together with strips down from 2.1985. My prediction (target not reached) is therefore wrong twice over: reached by the
 float search (above) and certified by intervals (agy). My own replay of agy's certificate is recorded in
 `V2_agy/wurtzite_replayed_by_claude.txt` once it finishes; the covering-radius proof itself has not been re-derived by me.
+
+## Addendum 2 (22 Dec 2026, at merge into main) — which tail produced the numbers above
+The search recorded in `X/search.txt` (2 517 347 nodes at σ = 2.15) was run with the **first** wurtzite tail of `torus_g`, which used an
+underived safety shift (r − 1.0, a covering radius larger than the true 0.6535 and therefore conservative). The `torus_g.rs` now in the
+repository carries agy's **proven** tail (Voronoi covering radius h² = 41/96, cell volume 216 in integer-norm units), which is tighter, so
+re-running today would give a somewhat different node count (agy reports 3 233 675 nodes for its own certified run at pad 3·10⁻⁵, a
+different pad and a different search). Neither number changes the finding: the preregistered failure prediction is wrong.
+The interval-certified version of this result is agy's, imported on main under `experiments/F48_wurtzite/V2_agy/` and replayed by me.

@@ -1,0 +1,88 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control M_bound_zeta_Z3_1.51_below_M: pass [632.143543649 +/- 3.02e-10]
+control tail_constants_cscl: pass 
+control tail_constants_zns: pass 
+control shells_cscl: pass {3: -8, 4: 6, 8: 12}
+control lattice_sum_cscl_s=5+2i: pass {'diff': '[1.8681e-15 +/- 1.35e-20]', 'tail_bound': '[1.7751e-11 +/- 3.79e-17]'}
+control shells_zns: pass {3: -4, 4: 0, 8: 12, 11: -12}
+control lattice_sum_zns_s=5+2i: pass {'diff': '[1.0519e-15 +/- 1.26e-20]', 'tail_bound': '[1.7751e-11 +/- 3.79e-17]'}
+control C3_cscl_1.75+210i: pass {'abs_Z': '[1.4519319 +/- 3.79e-8]', 'zetascan': '1.452e0', 'diff': '[6.81e-5 +/- 3.79e-8]'}
+control C3_cscl_1.6+300i: pass {'abs_Z': '[2.6106770 +/- 2.12e-8]', 'zetascan': '2.611e0', 'diff': '[0.000323 +/- 2.12e-8]'}
+control C3_cscl_2.0+450i: pass {'abs_Z': '[1.3314248 +/- 1.32e-8]', 'zetascan': '1.331e0', 'diff': '[0.000425 +/- 2.14e-7]'}
+control C3_cscl_1.8+46.0i: pass {'abs_Z': '[0.80952947 +/- 8.12e-10]', 'zetascan': '8.095e-1', 'diff': '[2.95e-5 +/- 2.92e-8]'}
+control C3_zns_1.75+210i: pass {'abs_Z': '[0.56926951 +/- 2.98e-10]', 'zetascan': '5.693e-1', 'diff': '[3.05e-5 +/- 9.71e-9]'}
+control C3_zns_1.6+300i: pass {'abs_Z': '[1.1071167 +/- 4.46e-8]', 'zetascan': '1.107e0', 'diff': '[0.000117 +/- 3.45e-7]'}
+control C3_zns_2.0+350i: pass {'abs_Z': '[0.52236406 +/- 2.40e-9]', 'zetascan': '5.224e-1', 'diff': '[3.59e-5 +/- 4.24e-8]'}
+control C4_box_F22c_cscl_zero_winding_1: pass {'winding': '[1.0000000 +/- 1e-12]', 'pieces': 8}
+control C4_box_1.80+46.0i_winding_0: pass {'winding': '[+/- 2.42e-12]', 'pieces': 4}
+control C5_planted_zero_winding_g_minus_Z_equals_1: pass {'winding_g': '[1.0000000 +/- 3e-13]', 'factor_bound': '[0.0744323 +/- 7.27e-9]'}
+zns 200.5 {'sec': 1.4, 'pieces': 2, 'prec': 674, 'evals': 11176, 'cache_hits': 248396}
+zns 280.0 {'sec': 2.2, 'pieces': 2, 'prec': 854, 'evals': 14994, 'cache_hits': 359856}
+zns 359.5 {'sec': 3.2, 'pieces': 2, 'prec': 1034, 'evals': 21630, 'cache_hits': 478720}
+cscl 200.5 {'sec': 1.3, 'pieces': 2, 'prec': 674, 'evals': 10290, 'cache_hits': 236528}
+cscl 350.0 {'sec': 4.4, 'pieces': 2, 'prec': 1013, 'evals': 24242, 'cache_hits': 472708}
+cscl 499.5 {'sec': 6.4, 'pieces': 2, 'prec': 1352, 'evals': 29684, 'cache_hits': 669796}
+{
+ "per_piece_sec": {
+  "zns@200.5": {
+   "sec": 1.4,
+   "pieces": 2,
+   "prec": 674,
+   "evals": 11176,
+   "cache_hits": 248396
+  },
+  "zns@280": {
+   "sec": 2.2,
+   "pieces": 2,
+   "prec": 854,
+   "evals": 14994,
+   "cache_hits": 359856
+  },
+  "zns@359.5": {
+   "sec": 3.2,
+   "pieces": 2,
+   "prec": 1034,
+   "evals": 21630,
+   "cache_hits": 478720
+  },
+  "cscl@200.5": {
+   "sec": 1.3,
+   "pieces": 2,
+   "prec": 674,
+   "evals": 10290,
+   "cache_hits": 236528
+  },
+  "cscl@350": {
+   "sec": 4.4,
+   "pieces": 2,
+   "prec": 1013,
+   "evals": 24242,
+   "cache_hits": 472708
+  },
+  "cscl@499.5": {
+   "sec": 6.4,
+   "pieces": 2,
+   "prec": 1352,
+   "evals": 29684,
+   "cache_hits": 669796
+  }
+ },
+ "note": "estimate from pieces timed at three heights per crystal",
+ "zns": {
+  "pieces_boundary": 8354,
+  "mean_sec_per_piece": 2.2,
+  "core_hours": 5.1
+ },
+ "cscl": {
+  "pieces_boundary": 15640,
+  "mean_sec_per_piece": 4.2,
+  "core_hours": 18.2
+ },
+ "boxes_core_hours_estimate": 0.7,
+ "total_core_hours": 24.0,
+ "wall_hours_on_6_cores": 4.4,
+ "gate_hours": 72,
+ "gate": "PASS"
+}
+OK dry sec 76
+exit=0

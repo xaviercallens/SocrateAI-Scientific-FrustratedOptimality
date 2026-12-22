@@ -1,0 +1,35 @@
+control C1_nacl_theorem3: pass 7 [1, 4, 5, 8, 10, 11, 14]
+control C2_f22c_cscl: pass 7/7 recovered []
+control C2_f22c_zns: pass 13/13 recovered []
+
+== cscl  T=21.8407259571  window sigma (1.55, 2.31) t (200, 500)
+  zero 1.802310 + 262.6758i   t/T=12.0269 offset +0.0269
+  zero 1.684182 + 287.5158i   t/T=13.1642 offset +0.1642
+  zero 1.870902 + 307.4879i   t/T=14.0786 offset +0.0786
+  zero 1.874478 + 326.5865i   t/T=14.9531 offset -0.0469
+  zero 1.687958 + 371.4286i   t/T=17.0062 offset +0.0062
+  zero 1.767725 + 390.3278i   t/T=17.8716 offset -0.1284
+  zero 1.770913 + 416.8162i   t/T=19.0844 offset +0.0844
+  zero 1.822476 + 461.2143i   t/T=21.1172 offset +0.1172
+  zero 1.925472 + 480.5751i   t/T=22.0036 offset +0.0036
+  PRIMARY n=9 x=6 P(Bin>=x)=0.00307 -> H REFUTED
+  sensitivity incl. dropped: n=9 x=6 P=0.00307
+  WRONG PERIOD 2pi/ln2: x'=7 P(Bin>=x')=0.000314 (expected > 0.01)
+
+== zns  T=6.4059929778  window sigma (1.55, 2.2) t (200, 360)
+  zero 1.789010 + 205.5025i   t/T=32.0797 offset +0.0797
+  zero 1.660567 + 210.8853i   t/T=32.9200 offset -0.0800
+  zero 1.728353 + 230.0253i   t/T=35.9078 offset -0.0922
+  zero 1.574846 + 243.8986i   t/T=38.0735 offset +0.0735
+  zero 1.575874 + 249.5655i   t/T=38.9581 offset -0.0419
+  zero 1.710030 + 262.7320i   t/T=41.0135 offset +0.0135
+  zero 1.670911 + 287.8025i   t/T=44.9271 offset -0.0729
+  zero 1.737345 + 307.6834i   t/T=48.0306 offset +0.0306
+  zero 1.825550 + 326.4675i   t/T=50.9628 offset -0.0372
+  zero 1.663599 + 345.5132i   t/T=53.9359 offset -0.0641
+  zero 1.623104 + 359.3588i   t/T=56.0973 offset +0.0973
+  PRIMARY n=11 x=11 P(Bin>=x)=2.05e-08 -> H SUPPORTED
+  sensitivity incl. dropped: n=11 x=11 P=2.05e-08
+  WRONG PERIOD 2pi/ln2: x'=4 P(Bin>=x')=0.161 (expected > 0.01)
+
+SECONDARY three-shell: n=16 (Newton failures 4) Spearman rho=0.418 permutation p=0.05539 -> NOT SUPPORTED

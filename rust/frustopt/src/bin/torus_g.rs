@@ -34,6 +34,9 @@ fn coefs(kind: &str, n_max: usize) -> Vec<f64> {
         let ev = |v: i64| v.rem_euclid(2) == 0;
         let c = match kind {
             "nacl" => if (x + y + z).rem_euclid(2) == 0 { 1.0 } else { -1.0 },
+            "cs" => 1.0,                                                        // F46: uncharged simple cubic Z^3
+            "fcc" => if (x + y + z).rem_euclid(2) == 0 { 1.0 } else { 0.0 },    // F46: D3
+            "bcc" => if (x.rem_euclid(2) == y.rem_euclid(2)) && (y.rem_euclid(2) == z.rem_euclid(2)) { 1.0 } else { 0.0 }, // F46: doubled coordinates
             "cuprite" => { let m = (x.rem_euclid(4), y.rem_euclid(4), z.rem_euclid(4)); // F47, coords x4, O origin: O +2, Cu -1
                 match m { (0, 0, 0) | (2, 2, 2) => 2.0, (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1.0, _ => 0.0 } }
             "perovA" | "perovB" | "perovO" => { let o = match kind { "perovA" => (0, 0, 0), "perovB" => (1, 1, 1), _ => (1, 1, 0) }; // F47, coords x2
@@ -52,9 +55,9 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
     match kind {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
-        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595942 * m0.powf(4.0 - sig) / (sig - 4.0) }
-        "wurtzite" => { let r = (n / 72.0).sqrt() - 1.0; let dens = 4.0 / (3f64.sqrt() / 2.0 * (8f64 / 3.0).sqrt());
-            72f64.powf(-sig) * dens * 4.0 * PI * r.powf(3.0 - 2.0 * sig) / (2.0 * sig - 3.0) }
+        "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595944  /* zeta(3) rounded UP (V2 finding, agy) */ * m0.powf(4.0 - sig) / (sig - 4.0) }
+        "wurtzite" => { let r = n.sqrt(); let h = 123f64.sqrt() / 2.0; // proven Voronoi covering radius sqrt(41/96)*sqrt(72), cell vol 216
+            (r / (r - h)).powf(2.0 * sig) * 4.0 * PI * (r - h).powf(3.0 - 2.0 * sig) / (216.0 * (2.0 * sig - 3.0)) }
         "cuprite" => 2.0 * tail_z3(sig, n),
         "perovA" | "perovB" | "perovO" => 4.0 * tail_z3(sig, n),
         _ => tail_z3(sig, n),

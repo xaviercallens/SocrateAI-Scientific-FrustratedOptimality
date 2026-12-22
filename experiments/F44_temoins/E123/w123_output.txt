@@ -1,0 +1,118 @@
+== cb2d strip [1.4975,1.5025] search at 1.50 pad 0.05
+cb2d sigma=1.5000 CERT_NO_ZERO(f64) nodes=75119 open=0 min|Ztrunc| centre=1.4200 slack=0.9636 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2d'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 37560, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.045328625 +/- 1.21e-15]', 'lower_1.5': '[0.044144503 +/- 6.61e-15]', 'tail_s1': '[0.046696064 +/- 1.21e-15]', 'lower_s1': '[0.045479320 +/- 6.72e-15]'}
+cb2d strip [1.4975,1.5025] M=13 N=20000 terms=300 slack=[0.9445397 +/- 5.63e-13] leaves=37560 first_order=33336 second_order=4224 certified=True worst_lower_bound=[2.1262311e-4 +/- 7.36e-13]
+control STRIP_CERTIFIED: pass
+check rc=0
+== cb2d strip [1.4475,1.4525] search at 1.45 pad 0.05
+cb2d sigma=1.4500 UNDECIDED nodes=20000001 open=13 min|Ztrunc| centre=1.2819 slack=1.2544 certified_volume=0.856200
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2d'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 6247752, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.045328625 +/- 1.21e-15]', 'lower_1.5': '[0.044144503 +/- 6.61e-15]', 'tail_s1': '[0.085093509 +/- 2.33e-15]', 'lower_s1': '[0.082991045 +/- 1.19e-14]'}
+cb2d strip [1.4475,1.4525] M=13 N=20000 terms=300 slack=[1.242772 +/- 1.06e-12] leaves=6247752 first_order=7 second_order=0 certified=False worst_lower_bound=[-0.043729646 +/- 1.30e-12]
+control STRIP_CERTIFIED: FAIL
+check rc=1
+== cb2d strip [1.3975,1.4025] search at 1.40 pad 0.05
+Terminated                 taskset -c $CORES nice -n 19 $T $mat 13 20000 $s $s 0.1 20000000 $pad $O/certs smooth o2
+no certificate
+== cb2d strip [1.3475,1.3525] search at 1.35 pad 0.05
+== e8 strip [4.5975,4.6025] search at 4.60 pad 0.25
+e8 sigma=4.6000 CERT_NO_ZERO(f64) nodes=106543 open=0 min|Ztrunc| centre=5.1856 slack=1.9549 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'e8'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 53272, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.081248051 +/- 3.62e-14]', 'lower_s1': '[0.069474794 +/- 2.63e-14]'}
+e8 strip [4.5975,4.6025] M=13 N=20000 terms=733 slack=[1.819757 +/- 2.15e-12] leaves=53272 first_order=20344 second_order=32928 certified=True worst_lower_bound=[0.0023981738 +/- 3.97e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+== e8 strip [4.5475,4.5525] search at 4.55 pad 0.25
+e8 sigma=4.5500 CERT_NO_ZERO(f64) nodes=222431 open=0 min|Ztrunc| centre=5.1892 slack=2.5417 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'e8'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 111216, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.14548501 +/- 6.50e-14]', 'lower_s1': '[0.12417167 +/- 4.57e-14]'}
+e8 strip [4.5475,4.5525] M=13 N=20000 terms=733 slack=[2.428486 +/- 3.91e-12] leaves=111216 first_order=28528 second_order=82688 certified=True worst_lower_bound=[2.4926312e-4 +/- 6.45e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+== e8 strip [4.4975,4.5025] search at 4.50 pad 0.25
+e8 sigma=4.5000 CERT_NO_ZERO(f64) nodes=792831 open=0 min|Ztrunc| centre=5.1814 slack=3.3670 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'e8'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 396416, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.26270043 +/- 1.18e-13]', 'lower_s1': '[0.22378186 +/- 7.34e-14]'}
+e8 strip [4.4975,4.5025] M=13 N=20000 terms=733 slack=[3.282653 +/- 4.29e-12] leaves=396416 first_order=40546 second_order=355870 certified=True worst_lower_bound=[1.9217508e-4 +/- 7.09e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+== e8 strip [4.4475,4.4525] search at 4.45 pad 0.25
+e8 sigma=4.4500 CERT_NO_ZERO(f64) nodes=5594331 open=0 min|Ztrunc| centre=5.1614 slack=4.5491 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'e8'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 2797166, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.47919505 +/- 2.15e-13]', 'lower_s1': '[0.40738481 +/- 1.17e-13]'}
+e8 strip [4.4475,4.4525] M=13 N=20000 terms=733 slack=[4.503944 +/- 4.46e-12] leaves=2797166 first_order=36420 second_order=2760746 certified=True worst_lower_bound=[0.0035380477 +/- 7.82e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+== e8 strip [4.3975,4.4025] search at 4.40 pad 0.25
+e8 sigma=4.4000 UNDECIDED nodes=20000001 open=25 min|Ztrunc| centre=5.1282 slack=6.2802 certified_volume=0.272086
+search UNDECIDED: no fresh certificate, checker not run (an older file of this name is ignored)
+== cb2dshift strip [2.1475,2.1525] search at 2.15 pad 0.03
+cb2dshift sigma=2.1500 CERT_NO_ZERO(f64) nodes=1319 open=0 min|Ztrunc| centre=0.4865 slack=0.1067 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 660, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[9.8499134e-5 +/- 4.01e-18]', 'lower_s1': '[9.4468563e-5 +/- 2.69e-17]'}
+cb2dshift strip [2.1475,2.1525] M=13 N=20000 terms=300 slack=[0.08899424 +/- 7.04e-14] leaves=660 first_order=468 second_order=192 certified=True worst_lower_bound=[0.0088012281 +/- 1.90e-13]
+control STRIP_CERTIFIED: pass
+check rc=0
+== cb2dshift strip [2.0975,2.1025] search at 2.10 pad 0.03
+cb2dshift sigma=2.1000 CERT_NO_ZERO(f64) nodes=3359 open=0 min|Ztrunc| centre=0.3279 slack=0.1239 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 1680, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[1.6880943e-4 +/- 6.15e-18]', 'lower_s1': '[1.6207345e-4 +/- 4.81e-17]'}
+cb2dshift strip [2.0975,2.1025] M=13 N=20000 terms=300 slack=[0.1072834 +/- 7.07e-14] leaves=1680 first_order=176 second_order=1504 certified=True worst_lower_bound=[0.018808991 +/- 2.08e-13]
+control STRIP_CERTIFIED: pass
+check rc=0
+== cb2dshift strip [2.0475,2.0525] search at 2.05 pad 0.03
+cb2dshift sigma=2.0500 CERT_NO_ZERO(f64) nodes=14362251 open=0 min|Ztrunc| centre=0.1637 slack=0.1453 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 7181126, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[2.8991007e-4 +/- 1.07e-17]', 'lower_s1': '[2.7864124e-4 +/- 7.99e-17]'}
+cb2dshift strip [2.0475,2.0525] M=13 N=20000 terms=300 slack=[0.1299643 +/- 7.13e-14] leaves=7181126 first_order=3933394 second_order=3247732 certified=True worst_lower_bound=[7.5505495e-9 +/- 1.49e-13]
+control STRIP_CERTIFIED: pass
+check rc=0
+== cb2dshift strip [2.0275,2.0325] search at 2.03 pad 0.03
+cb2dshift sigma=2.0300 UNDECIDED nodes=20000001 open=47 min|Ztrunc| centre=0.1204 slack=0.1553 certified_volume=-0.000000
+search UNDECIDED: no fresh certificate, checker not run (an older file of this name is ignored)
+== W2(a) soundness: search at sigma = 2.000 must stay UNDECIDED
+cb2dshift sigma=2.0000 UNDECIDED nodes=20000001 open=47 min|Ztrunc| centre=0.0006 slack=0.1721 certified_volume=-0.000000
+== W2(b) soundness: the best cb2dshift certificate must NOT certify a strip containing sigma = 2
+-- experiments/F44_temoins/E123/certs/cert_cb2dshift_2.0500.json on [1.9950,2.0050]
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 7181126, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[5.1279193e-4 +/- 1.64e-17]', 'lower_s1': '[4.9342504e-4 +/- 1.19e-16]'}
+cb2dshift strip [1.9950,2.0050] M=13 N=20000 terms=300 slack=[0.1745525 +/- 1.40e-13] leaves=7181126 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.20809888 +/- 1.70e-13]
+control STRIP_CERTIFIED: FAIL
+check rc=1
+-- experiments/F44_temoins/E123/certs/cert_cb2dshift_2.1000.json on [1.9950,2.0050]
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 1680, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[5.1279193e-4 +/- 1.64e-17]', 'lower_s1': '[4.9342504e-4 +/- 1.19e-16]'}
+cb2dshift strip [1.9950,2.0050] M=13 N=20000 terms=300 slack=[0.1745525 +/- 1.40e-13] leaves=1680 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.46503966 +/- 2.02e-13]
+control STRIP_CERTIFIED: FAIL
+check rc=1
+-- experiments/F44_temoins/E123/certs/cert_cb2dshift_2.1500.json on [1.9950,2.0050]
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 660, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[5.1279193e-4 +/- 1.64e-17]', 'lower_s1': '[4.9342504e-4 +/- 1.19e-16]'}
+cb2dshift strip [1.9950,2.0050] M=13 N=20000 terms=300 slack=[0.1745525 +/- 1.40e-13] leaves=660 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.57699871 +/- 2.04e-13]
+control STRIP_CERTIFIED: FAIL
+check rc=1

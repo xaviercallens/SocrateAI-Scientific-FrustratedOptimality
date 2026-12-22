@@ -1,0 +1,11 @@
+cs       | n1= 1 a(n1)=  +6 | Arb(N=20000,q_max=1) = [2.2895292 +/- 3.31e-8] | PREREG = 2.289517 (EpsteinLib exact)
+fcc      | n1= 2 a(n1)= +12 | Arb(N=20000,q_max=1) = [2.0461580 +/- 4.69e-9] | PREREG = 2.042242 (EpsteinLib exact)
+bcc      | n1= 3 a(n1)=  +8 | Arb(N=20000,q_max=1) = [2.3629042 +/- 3.51e-8] | PREREG = 2.361469 (EpsteinLib exact)
+cuprite  | n1= 3 a(n1)=  -4 | Arb(N=20000,q_max=2) = [2.1536105 +/- 1.79e-8] | PREREG = 2.1536
+perovA   | n1= 2 a(n1)= -24 | Arb(N=20000,q_max=4) = [2.5009297 +/- 7.13e-9] | PREREG = 2.5009
+perovB   | n1= 1 a(n1)= -12 | Arb(N=20000,q_max=4) = [2.0208077 +/- 3.27e-8] | PREREG = 2.0208
+perovO   | n1= 1 a(n1)=  +8 | Arb(N=20000,q_max=4) = [2.0638412 +/- 2.72e-8] | PREREG = 2.0638
+cs       true infinite-sum dominance bracket (N=80000): [[2.289408 +/- 4.43e-7], [2.289519 +/- 2.40e-7]]
+fcc      true infinite-sum dominance bracket (N=80000): [[2.040410 +/- 4.27e-7], [2.044062 +/- 1.18e-7]]
+bcc      true infinite-sum dominance bracket (N=80000): [[2.361329 +/- 1.44e-7], [2.361896 +/- 2.20e-7]]
+wurtzite true infinite-sum dominance bracket (N=200000): [[2.195238 +/- 2.54e-7], [2.196824 +/- 3.27e-7]] (PREREG N=20000 heur: 2.1974)

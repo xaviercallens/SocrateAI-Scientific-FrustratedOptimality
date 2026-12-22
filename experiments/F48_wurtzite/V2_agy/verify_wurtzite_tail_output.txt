@@ -1,0 +1,23 @@
+Isometry transitivity <tau, rho, Lambda> on all 4 wurtzite cosets: PASS
+Candidate halfspaces (0 < n <= 180): 47 (verified against all 76 sites with n <= 250)
+Exact Voronoi cell V(0): 15 vertices; distinct |v|^2 = [Fraction(11, 32), Fraction(41, 96)]
+Exact max |v|^2 = 41/96 (decimal 0.4270833333), attained at 3 vertices
+Self-certification: 288 * max|v|^2 = 123 < 180 (zero outside site can touch V(0)): PASS
+Voronoi faces: 11; exact vol_rat = 1/8 => physical vol = 1/4 * sqrt(2) (expected 1/4 * sqrt(2))
+
+First 10 non-empty shells (n, a(n), count(n)): [(27, -4, 4), (72, 12, 12), (75, -1, 1), (99, -9, 9), (144, 6, 6), (147, -6, 6), (171, -9, 9), (192, 2, 2)]
+Shells < 2000 with intra-shell Zn/S cancellation (|a(n)| < count(n)): 0, first 5: []
+
+=== Tail bounds at N = 500 (direct sum to N_big = 200000) ===
+sig=2.15 | direct_|a|=[0.0007889817 +/- 3.83e-11] <= direct_cnt=[0.0007889817 +/- 3.83e-11] | C2_lower=[0.0005932797 +/- 2.17e-11] < proven_upper=[0.003887194 +/- 4.74e-10] (heur_torus_g=[0.001465189 +/- 3.64e-11], heur>C2? True)
+sig=2.19 | direct_|a|=[0.0005829642 +/- 9.40e-12] <= direct_cnt=[0.0005829642 +/- 9.40e-12] | C2_lower=[0.0004350465 +/- 4.94e-11] < proven_upper=[0.002989139 +/- 1.64e-10] (heur_torus_g=[0.001118351 +/- 4.09e-10], heur>C2? True)
+sig=2.20 | direct_|a|=[0.0005406956 +/- 4.15e-13] <= direct_cnt=[0.0005406956 +/- 4.15e-13] | C2_lower=[0.0004028613 +/- 4.23e-11] < proven_upper=[0.002800648 +/- 3.72e-10] (heur_torus_g=[0.001045886 +/- 1.96e-10], heur>C2? True)
+sig=2.50 | direct_|a|=[6.000140e-5 +/- 3.66e-13] <= direct_cnt=[6.000140e-5 +/- 3.66e-13] | C2_lower=[4.422163e-5 +/- 2.59e-12] < proven_upper=[0.0004277585 +/- 2.14e-11] (heur_torus_g=[0.0001510898 +/- 1.65e-11], heur>C2? True)
+
+=== Tail bounds at N = 20000 (direct sum to N_big = 200000) ===
+sig=2.15 | direct_|a|=[5.562343e-5 +/- 2.41e-12] <= direct_cnt=[5.562343e-5 +/- 2.41e-12] | C2_lower=[6.729929e-5 +/- 5.56e-13] < proven_upper=[8.962440e-5 +/- 7.60e-13] (heur_torus_g=[7.763849e-5 +/- 4.74e-12], heur>C2? True)
+sig=2.19 | direct_|a|=[3.615530e-5 +/- 3.70e-12] <= direct_cnt=[3.615530e-5 +/- 3.70e-12] | C2_lower=[4.260762e-5 +/- 4.35e-12] < proven_upper=[5.717798e-5 +/- 3.87e-12] (heur_torus_g=[4.945952e-5 +/- 6.57e-13], heur>C2? True)
+sig=2.20 | direct_|a|=[3.246708e-5 +/- 1.86e-12] <= direct_cnt=[3.246708e-5 +/- 1.86e-12] | C2_lower=[3.802792e-5 +/- 1.85e-12] < proven_upper=[5.112867e-5 +/- 3.37e-12] (heur_torus_g=[4.421077e-5 +/- 6.42e-13], heur>C2? True)
+sig=2.50 | direct_|a|=[1.309719e-6 +/- 8.49e-15] <= direct_cnt=[1.309719e-6 +/- 8.49e-15] | C2_lower=[1.357720e-6 +/- 2.94e-13] < proven_upper=[1.924420e-6 +/- 1.13e-14] (heur_torus_g=[1.646040e-6 +/- 1.13e-13], heur>C2? True)
+
+Ideal wurtzite Arb dominance threshold (with proven h=sqrt(41/96) tail at N=20000): [2.1985818 +/- 8.37e-9] (PREREG: 2.1974)

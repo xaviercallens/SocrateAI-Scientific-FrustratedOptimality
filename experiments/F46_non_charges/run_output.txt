@@ -1,0 +1,18 @@
+cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4599 open=0 min|Ztrunc| centre=2.7245 slack=0.5606 certified_volume=1.000000
+cs sigma=2.1900 CERT_NO_ZERO(f64) nodes=11043 open=0 min|Ztrunc| centre=2.5592 slack=0.7058 certified_volume=1.000000
+cs sigma=2.1400 CERT_NO_ZERO(f64) nodes=24351 open=0 min|Ztrunc| centre=2.3825 slack=0.8952 certified_volume=1.000000
+cs sigma=2.0900 CERT_NO_ZERO(f64) nodes=97763 open=0 min|Ztrunc| centre=2.0707 slack=1.1452 certified_volume=1.000000
+cs sigma=2.0400 CERT_NO_ZERO(f64) nodes=458143 open=0 min|Ztrunc| centre=1.8121 slack=1.4795 certified_volume=1.000000
+cs sigma=1.9900 UNDECIDED nodes=20000001 open=25 min|Ztrunc| centre=1.9314 slack=1.9336 certified_volume=0.154676
+bcc sigma=2.3100 CERT_NO_ZERO(f64) nodes=141011 open=0 min|Ztrunc| centre=0.1640 slack=0.0849 certified_volume=1.000000
+
+thread 'main' (412369) panicked at src/bin/torus_g.rs:122:79:
+called `Result::unwrap()` on an `Err` value: Os { code: 28, kind: StorageFull, message: "No space left on device" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+bcc sigma=2.2600 CERT_NO_ZERO(f64) nodes=634811 open=0 min|Ztrunc| centre=0.1484 slack=0.1076 certified_volume=1.000000
+bcc sigma=2.2100 UNDECIDED nodes=20000001 open=35 min|Ztrunc| centre=0.1375 slack=0.1377 certified_volume=0.253117
+fcc sigma=1.9900 CERT_NO_ZERO(f64) nodes=125991 open=0 min|Ztrunc| centre=1.7336 slack=0.7914 certified_volume=1.000000
+fcc sigma=1.9400 CERT_NO_ZERO(f64) nodes=586515 open=0 min|Ztrunc| centre=1.7169 slack=1.1032 certified_volume=1.000000
+fcc sigma=1.8900 CERT_NO_ZERO(f64) nodes=6602151 open=0 min|Ztrunc| centre=1.6638 slack=1.5729 certified_volume=1.000000
+fcc sigma=1.8400 UNDECIDED nodes=20000001 open=17 min|Ztrunc| centre=1.6873 slack=2.3058 certified_volume=0.035019
+ALLDONE
