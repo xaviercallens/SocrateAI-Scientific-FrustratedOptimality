@@ -1,0 +1,50 @@
+{
+ "note": "Certified completeness counts by the argument principle. Only rectangles actually certified are listed.",
+ "code_version": "f71d20347c374ca828471e966b164bbb118d7f2b",
+ "rectangles": [
+  {
+   "crystal": "nacl",
+   "sigma": [
+    "1.55",
+    "2.30"
+   ],
+   "t": [
+    "0",
+    "16.1*T2"
+   ],
+   "T2": "9.0647202836",
+   "certified_zero_count": 7,
+   "source": {
+    "experiment": "F40 + F37",
+    "file": "experiments/F40_beat_outofsample/E1/align_results.json",
+    "sha256": "29f223271b60f36317cbaaeaa643f9520cbbb43e545aeb84618b58ab5f06b6ce"
+   }
+  },
+  {
+   "crystal": "cscl",
+   "sigma": [
+    "1.55",
+    "2.31"
+   ],
+   "t": [
+    "200",
+    "500"
+   ],
+   "certified_zero_count": null,
+   "status": "stage B not run (F45)"
+  },
+  {
+   "crystal": "zns",
+   "sigma": [
+    "1.55",
+    "2.20"
+   ],
+   "t": [
+    "200",
+    "360"
+   ],
+   "certified_zero_count": null,
+   "status": "stage B not run (F45)"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "crystal": "diamond",
+ "convention": {
+  "coords": "diamond packing, n = quarter-norms (F22b convention)",
+  "Theta": "(th3(t)^3+th4(t)^3+th2(t)^3)/2",
+  "Theta_inv": "t^(3/2) Theta(t) (self-dual)",
+  "q": "+1 on every site"
+ },
+ "code_version": "f71d20347c374ca828471e966b164bbb118d7f2b",
+ "tier": "B proposed (Arb/Rouche), set by nobody",
+ "zeros": [
+  {
+   "centre_re": "1.73678582972512",
+   "centre_im": "16.3484202187122",
+   "radius": "1e-8",
+   "multiplicity": 1,
+   "rouche": {
+    "M": "[175.635 +/- 4.48e-5]",
+    "abs_f_c": "[2.18006e-13 +/- 4.06e-19]",
+    "abs_fprime": "[9.0062956 +/- 6.27e-9]",
+    "lhs": "[6.57094e-13 +/- 3.91e-20]",
+    "rhs": "[9.00630e-8 +/- 4.40e-14]",
+    "R1": "0.2",
+    "e": "1e-10"
+   },
+   "certificate": {
+    "experiment": "F22b",
+    "file": "experiments/F22b_crystal_zeros/E1/e1b_results.json",
+    "sha256": "af0f60dedffbcd2a407f7892af18dcd7f95d7d46547d3593eacba12c6e9d5daa",
+    "script": "experiments/F22b_crystal_zeros/E1/f22_e1b.py",
+    "script_sha256": "5d5c4766aa4c5b69c6be814bff07f6a33ae4ee1c9ccb9f7057952aa968e0bb2c"
+   },
+   "derived": {
+    "note": "DERIVED, not certified; no beat period recorded for this structure"
+   }
+  },
+  {
+   "centre_re": "1.77530332831049",
+   "centre_im": "22.2175771310805",
+   "radius": "1e-8",
+   "multiplicity": 1,
+   "rouche": {
+    "M": "[88.3288 +/- 3.03e-5]",
+    "abs_f_c": "[8.80844e-14 +/- 4.79e-20]",
+    "abs_fprime": "[9.3588645 +/- 2.45e-8]",
+    "lhs": "[3.08906e-13 +/- 2.88e-19]",
+    "rhs": "[9.35886e-8 +/- 4.53e-14]",
+    "R1": "0.2",
+    "e": "1e-10"
+   },
+   "certificate": {
+    "experiment": "F22b",
+    "file": "experiments/F22b_crystal_zeros/E1/e1b_results.json",
+    "sha256": "af0f60dedffbcd2a407f7892af18dcd7f95d7d46547d3593eacba12c6e9d5daa",
+    "script": "experiments/F22b_crystal_zeros/E1/f22_e1b.py",
+    "script_sha256": "5d5c4766aa4c5b69c6be814bff07f6a33ae4ee1c9ccb9f7057952aa968e0bb2c"
+   },
+   "derived": {
+    "note": "DERIVED, not certified; no beat period recorded for this structure"
+   }
+  }
+ ]
+}
