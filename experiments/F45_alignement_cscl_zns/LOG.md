@@ -10,3 +10,7 @@
 - 2026-12-22, later: checkpoint files made robust to a pre-emption (a cut last line is ignored and its element recomputed; test on
   three short segments: resume recomputes only the cut element, with the same value). Numerics unchanged. Dry run replayed with the
   final script (`B/dry_output.txt`): same controls pass.
+- 2026-12-22, stage B long run: 11:37 → 18:35 UTC on 6 cores (41.5 core-hours, 944 elements, 0 failed). Join: all controls pass;
+  boundary windings 9.0000000075 ± 0.170 (CsCl) and 11.000000000 ± 0.170 (ZnS), all 20 boxes 1 ± 1e-12; coded tolerance 0.1 not
+  met, so the script returns "NOT certified". Element count is 944 (an earlier note said 946). Disagreement with the instructions,
+  stated: the 0.1 tolerance (copied from F40) is stricter than integrality needs; changing it is for Xav and the verifier.

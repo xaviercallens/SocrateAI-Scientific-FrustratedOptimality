@@ -35,3 +35,31 @@ t = 500 (1300 bits). Rough projection with F40-type Taylor pieces (17 coefficien
 height of 46): about 5000 pieces for CsCl and 2800 for ZnS, i.e. of the order of 10⁵ s per crystal (≈ 100 h in total).
 **This exceeds the preregistered 72 h gate: stage B is deferred, the verdicts stay "X, provisional".** Cheaper options to decide
 (Xav): certify ZnS only (≈ 1/3 of the cost), or the zeros' neighbourhoods by Rouché plus the empty bands only.
+
+## Stage B result (22 Dec 2026) — script verdict: NOT certified (enclosure radius above the coded tolerance)
+Run: `B/f45b.py run i 6` (commit a360223, sha256 811975dc…c467), 6 shard workers, then `join`. Wall-clock 11:37 → 18:35 UTC
+(≈ 7.0 h), 41.5 core-hours, 24,019 boundary pieces + 20 boxes, 944 elements, 0 failed. The dry-run projection (24 core-hours, 4.4 h)
+was about 1.7× optimistic (timed on an idle CPU, run on a shared one). Output: `B/run_output.txt`, `B/f45b_results.json`.
+
+| | CsCl | ZnS |
+|---|---|---|
+| Winding of Z on the boundary of W_X (ball) | midpoint 9.0000000075, radius 0.170 | midpoint 11.000000000, radius 0.170 |
+| Stage-X zeros n | 9 | 11 |
+| Coded test `|w − n| < 0.1` | **fail** | **fail** |
+| Boxes (half-side 0.01) with winding 1 | 9/9 (radius ≤ 1e-12) | 11/11 (radius ≤ 1e-12) |
+| Zeros whose box lies inside ±0.1·T | 6 (3 outside) | 11 |
+
+- **Verdict of the frozen script: "NOT certified" for both crystals.** The only failing check is the tolerance 0.1 on the boundary
+  winding, inherited from F40 and fixed in the code before the run. It is reported as is.
+- **Observation (not a verdict):** each boundary enclosure is a ball of radius 0.170 < 0.5, so the only integer it contains is n
+  (9 for CsCl, 11 for ZnS), and every box has winding exactly 1. Read with the rule "the winding is the unique integer in the ball",
+  the stage-X lists would be complete and one zero per box. Adopting that rule after seeing the radius is a change of criterion: it
+  needs a dated addendum decided by Xav and the verifier, not by the producer.
+- **Where the radius comes from:** spread over all pieces (the ten largest elements carry 5–8 % of it), i.e. the Cauchy remainder
+  M·q^{J+1}/(1−q) with q = 0.02/0.04 = 0.5 and J = 24, about 1e-4 rad per piece times ~8–16 thousand pieces. Halving the piece
+  half-length to 0.01 (q = 0.25; allowed by the addendum's "≤ 0.02") would bring it near 1e-8 for about twice the pieces
+  (≈ 80 core-hours, ≈ 14 h at today's CPU load). Not launched: decision for Xav.
+- **Band edge:** the last ZnS zero (1.6231 + 359.36i) has a box offset in [0.0957, 0.0988]: inside ±0.1·T, but within 0.005 of the
+  edge (reported as the addendum asks). All other boxes are more than 0.01 from ±0.1·T.
+- Stage B does not change the stage-X verdicts (ZnS 11/11 in band, H supported; CsCl 6/9, H refuted). Tier proposed: X, provisional.
+  No tier set by the producer. Verification due: agy, then Xav.

@@ -1,0 +1,318 @@
+{
+ "header": {
+  "f45b_sha256": "811975dcd71829305427f9d96874ee44648c6a16297aa21996457d1dd606c467",
+  "x_output_sha256": "867cde7217315984281c902d3d762ccd5561606ff7a1c2f010076a31c84d2d70",
+  "python_flint": "0.9.0",
+  "J": 24,
+  "R0": "1/25",
+  "RHO_MAX": "1/50",
+  "BOX": "1/100",
+  "M": "632.14354365"
+ },
+ "pieces": 24179,
+ "core_hours": 41.5,
+ "zns": {
+  "window_winding": "[1.1e+1 +/- 0.171]",
+  "stage_X_zeros": 11,
+  "count_equals_stage_X": false,
+  "all_boxes_winding_1": true,
+  "in_band": 11,
+  "boxes": [
+   {
+    "zero": [
+     "178901/100000",
+     "82201/400"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.078165042 +/- 2.13e-10]",
+     "[0.081287119 +/- 3.09e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "1660567/1000000",
+     "2108853/10000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.081559294 +/- 2.52e-10]",
+     "[-0.078437218 +/- 2.28e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "1728353/1000000",
+     "2300253/10000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.093732104 +/- 7.45e-11]",
+     "[-0.090610027 +/- 4.47e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "787423/500000",
+     "1219493/5000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.071943077 +/- 1.77e-10]",
+     "[0.075065153 +/- 3.03e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "787937/500000",
+     "499131/2000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.043432163 +/- 2.58e-10]",
+     "[-0.040310087 +/- 2.22e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "171003/100000",
+     "65683/250"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.011908835 +/- 2.73e-10]",
+     "[0.015030911 +/- 2.07e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "1670911/1000000",
+     "115121/400"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.074490247 +/- 3.61e-11]",
+     "[-0.071368171 +/- 4.44e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "347469/200000",
+     "1538417/5000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.028994266 +/- 4.52e-10]",
+     "[0.032116343 +/- 7.01e-11]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "36511/20000",
+     "130587/400"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.038735894 +/- 1.66e-10]",
+     "[-0.035613818 +/- 3.14e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "1663599/1000000",
+     "863783/2500"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.065629294 +/- 4.39e-10]",
+     "[-0.062507218 +/- 4.07e-11]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "25361/15625",
+     "898397/2500"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.095721810 +/- 3.88e-10]",
+     "[0.098843887 +/- 1.34e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": true
+   }
+  ],
+  "certified": false
+ },
+ "cscl": {
+  "window_winding": "[9e+0 +/- 0.171]",
+  "stage_X_zeros": 9,
+  "count_equals_stage_X": false,
+  "all_boxes_winding_1": true,
+  "in_band": 6,
+  "boxes": [
+   {
+    "zero": [
+     "180231/100000",
+     "1313379/5000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.026422589 +/- 4.67e-10]",
+     "[0.027338309 +/- 1.07e-11]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "842091/500000",
+     "1437579/5000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.16374742 +/- 1.46e-9]",
+     "[0.16466314 +/- 1.94e-9]"
+    ],
+    "band": "out",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "935451/500000",
+     "3074879/10000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.078190469 +/- 2.20e-10]",
+     "[0.079106189 +/- 2.59e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "937239/500000",
+     "653173/2000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.047360576 +/- 2.58e-10]",
+     "[-0.046444855 +/- 2.66e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "843979/500000",
+     "1857143/5000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.0057808852 +/- 2.15e-11]",
+     "[0.0066966057 +/- 1.14e-12]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "70709/40000",
+     "1951639/5000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[-0.12889989 +/- 2.47e-9]",
+     "[-0.12798417 +/- 1.99e-9]"
+    ],
+    "band": "out",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "1770913/1000000",
+     "2084081/5000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.083898622 +/- 2.07e-10]",
+     "[0.084814343 +/- 3.17e-10]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "455619/250000",
+     "4612143/10000"
+    ],
+    "winding": "[1.0000000 +/- 3e-13]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.11671109 +/- 1.43e-9]",
+     "[0.11762681 +/- 9.51e-10]"
+    ],
+    "band": "out",
+    "near_band_edge_reported": false
+   },
+   {
+    "zero": [
+     "60171/31250",
+     "4805751/10000"
+    ],
+    "winding": "[1.0000000 +/- 1e-12]",
+    "winding_is_1": true,
+    "offset_interval": [
+     "[0.0031651395 +/- 7.15e-12]",
+     "[0.0040808600 +/- 1.55e-11]"
+    ],
+    "band": "in",
+    "near_band_edge_reported": false
+   }
+  ],
+  "certified": false
+ },
+ "verdict": {
+  "zns": "NOT certified: see window_winding and boxes",
+  "cscl": "NOT certified: see window_winding and boxes"
+ }
+}
