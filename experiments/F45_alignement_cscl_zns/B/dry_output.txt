@@ -16,51 +16,51 @@ control C3_zns_2.0+350i: pass {'abs_Z': '[0.52236406 +/- 2.40e-9]', 'zetascan': 
 control C4_box_F22c_cscl_zero_winding_1: pass {'winding': '[1.0000000 +/- 1e-12]', 'pieces': 8}
 control C4_box_1.80+46.0i_winding_0: pass {'winding': '[+/- 2.42e-12]', 'pieces': 4}
 control C5_planted_zero_winding_g_minus_Z_equals_1: pass {'winding_g': '[1.0000000 +/- 3e-13]', 'factor_bound': '[0.0744323 +/- 7.27e-9]'}
-zns 200.5 {'sec': 2.1, 'pieces': 2, 'prec': 674, 'evals': 11176, 'cache_hits': 248396}
-zns 280.0 {'sec': 3.4, 'pieces': 2, 'prec': 854, 'evals': 14994, 'cache_hits': 359856}
-zns 359.5 {'sec': 5.0, 'pieces': 2, 'prec': 1034, 'evals': 21630, 'cache_hits': 478720}
-cscl 200.5 {'sec': 1.9, 'pieces': 2, 'prec': 674, 'evals': 10290, 'cache_hits': 236528}
-cscl 350.0 {'sec': 3.9, 'pieces': 2, 'prec': 1013, 'evals': 24242, 'cache_hits': 472708}
-cscl 499.5 {'sec': 8.4, 'pieces': 2, 'prec': 1352, 'evals': 29684, 'cache_hits': 669796}
+zns 200.5 {'sec': 1.4, 'pieces': 2, 'prec': 674, 'evals': 11176, 'cache_hits': 248396}
+zns 280.0 {'sec': 2.2, 'pieces': 2, 'prec': 854, 'evals': 14994, 'cache_hits': 359856}
+zns 359.5 {'sec': 3.2, 'pieces': 2, 'prec': 1034, 'evals': 21630, 'cache_hits': 478720}
+cscl 200.5 {'sec': 1.3, 'pieces': 2, 'prec': 674, 'evals': 10290, 'cache_hits': 236528}
+cscl 350.0 {'sec': 4.4, 'pieces': 2, 'prec': 1013, 'evals': 24242, 'cache_hits': 472708}
+cscl 499.5 {'sec': 6.4, 'pieces': 2, 'prec': 1352, 'evals': 29684, 'cache_hits': 669796}
 {
  "per_piece_sec": {
   "zns@200.5": {
-   "sec": 2.1,
+   "sec": 1.4,
    "pieces": 2,
    "prec": 674,
    "evals": 11176,
    "cache_hits": 248396
   },
   "zns@280": {
-   "sec": 3.4,
+   "sec": 2.2,
    "pieces": 2,
    "prec": 854,
    "evals": 14994,
    "cache_hits": 359856
   },
   "zns@359.5": {
-   "sec": 5.0,
+   "sec": 3.2,
    "pieces": 2,
    "prec": 1034,
    "evals": 21630,
    "cache_hits": 478720
   },
   "cscl@200.5": {
-   "sec": 1.9,
+   "sec": 1.3,
    "pieces": 2,
    "prec": 674,
    "evals": 10290,
    "cache_hits": 236528
   },
   "cscl@350": {
-   "sec": 3.9,
+   "sec": 4.4,
    "pieces": 2,
    "prec": 1013,
    "evals": 24242,
    "cache_hits": 472708
   },
   "cscl@499.5": {
-   "sec": 8.4,
+   "sec": 6.4,
    "pieces": 2,
    "prec": 1352,
    "evals": 29684,
@@ -70,19 +70,19 @@ cscl 499.5 {'sec': 8.4, 'pieces': 2, 'prec': 1352, 'evals': 29684, 'cache_hits':
  "note": "estimate from pieces timed at three heights per crystal",
  "zns": {
   "pieces_boundary": 8354,
-  "mean_sec_per_piece": 3.4,
-  "core_hours": 7.9
+  "mean_sec_per_piece": 2.2,
+  "core_hours": 5.1
  },
  "cscl": {
   "pieces_boundary": 15640,
-  "mean_sec_per_piece": 4.3,
-  "core_hours": 18.8
+  "mean_sec_per_piece": 4.2,
+  "core_hours": 18.2
  },
- "boxes_core_hours_estimate": 0.8,
- "total_core_hours": 27.6,
- "wall_hours_on_6_cores": 5.1,
+ "boxes_core_hours_estimate": 0.7,
+ "total_core_hours": 24.0,
+ "wall_hours_on_6_cores": 4.4,
  "gate_hours": 72,
  "gate": "PASS"
 }
-OK dry sec 90
+OK dry sec 76
 exit=0

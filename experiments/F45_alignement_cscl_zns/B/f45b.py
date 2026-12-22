@@ -18,7 +18,9 @@ Pieces, Cauchy remainder (M = zeta_Z3(1.51), valid on discs inside sigma >= 1.51
 per piece are those of F40 (experiments/F40_beat_outofsample/E1/f40.py), with J = 24, R0 = 0.04, half-length <= 0.02.
 
 Usage (python3 -I): f45b.py selftest | dry | plan | run SHARD NSHARDS | join      (dry = controls C3, C4, C5 then the cost projection)
-Output directory: $F45B_OUT (default: B/out next to this file). No verdict is printed unless every control passed (Guard)."""
+Output directory: $F45B_OUT (default: B/out next to this file). No verdict is printed unless every control passed (Guard).
+Checkpoints: one fsynced JSON line per element (a unit step of t, or one box) in shard_<i>_of_<n>.jsonl; `run` skips the elements
+already stored, so the same command resumes after an interruption."""
 import sys, os, json, time, math, hashlib, re
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -186,6 +188,13 @@ def shard_of(all_tasks, nshards):
     """Deal the elements to shards by decreasing t so that every shard gets the same mix of costs. Returns {key: shard}."""
     order = sorted(range(len(all_tasks)), key=lambda i: (-max(p[1] for p in all_tasks[i][2]), all_tasks[i][0]))
     return {all_tasks[i][0]: r % nshards for r, i in enumerate(order)}
+def read_records(path):
+    """Records of a checkpoint file. A line cut by a pre-emption (invalid JSON) is ignored: its element is simply computed again."""
+    out = []
+    for line in open(path):
+        try: out.append(json.loads(line))
+        except json.JSONDecodeError: print("ignored a truncated checkpoint line in", os.path.basename(path), flush=True)
+    return out
 def header():
     return {"f45b_sha256": sha(os.path.abspath(__file__)), "x_output_sha256": sha(XOUT), "python_flint": flint.__version__,
             "J": J, "R0": str(R0), "RHO_MAX": str(RHO_MAX), "BOX": str(BOX), "M": M_DEC}
@@ -276,13 +285,15 @@ def probe(M):
 
 def run(shard, nshards):
     os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, f"shard_{shard}_of_{nshards}.jsonl"); hd = header(); done = {}
-    if os.path.exists(path):
-        for line in open(path):
-            r = json.loads(line)
-            if "header" in r: assert r["header"] == hd, "checkpoint written by another version: refuse to mix"
-            elif r.get("status") == "ok": done[r["key"]] = r
+    if os.path.exists(path) and os.path.getsize(path) > 0:
+        recs = read_records(path)
+        assert recs and recs[0].get("header") == hd, "checkpoint written by another version (or without header): refuse to mix"
+        for r in recs[1:]:
+            if r.get("status") == "ok": done[r["key"]] = r
+        if not open(path, "rb").read().endswith(b"\n"):                  # last line cut: start the next record on a new line
+            with open(path, "a") as f: f.write("\n")
     else:
-        open(path, "w").write(json.dumps({"header": hd}) + "\n")
+        with open(path, "w") as f: f.write(json.dumps({"header": hd}) + "\n"); f.flush(); os.fsync(f.fileno())
     all_t = tasks(); own = shard_of(all_t, nshards); mine = [t for t in all_t if own[t[0]] == shard]
     mine.sort(key=lambda t: (-max(p[1] for p in t[2]), t[0])); M = arb(M_DEC); t00 = time.time()
     print(f"shard {shard}/{nshards}: {len(mine)} elements, {len(done)} already done", flush=True)
@@ -301,8 +312,7 @@ def run(shard, nshards):
 def join():
     G = Guard(); ctx.prec = 300; G.pi_check(arb.pi()); hd = header(); recs = {}; files = sorted(f for f in os.listdir(OUT) if f.startswith("shard_") and f.endswith(".jsonl"))
     for fn in files:
-        for line in open(os.path.join(OUT, fn)):
-            r = json.loads(line)
+        for r in read_records(os.path.join(OUT, fn)):
             if "header" in r: G.control(f"header_{fn}", r["header"] == hd)
             elif r.get("status") == "ok": recs[r["key"]] = r
             else: print("FAILED element", r)

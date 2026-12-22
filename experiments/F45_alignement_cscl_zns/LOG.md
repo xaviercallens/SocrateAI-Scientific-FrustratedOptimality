@@ -7,3 +7,6 @@
   working precision (900 bits); the run path builds centres after setting the precision. Control code fixed, nothing else changed.
   Attempt 2 (`B/dry_output.txt`): C3 7/7 (largest difference 4.3e-4), C4 winding 1 and 0, C5 planted zero detected.
   Projection (estimate from six timed pieces): 27.6 core-hours, about 5.1 h of wall-clock on 6 cores; 72 h gate: pass.
+- 2026-12-22, later: checkpoint files made robust to a pre-emption (a cut last line is ignored and its element recomputed; test on
+  three short segments: resume recomputes only the cut element, with the same value). Numerics unchanged. Dry run replayed with the
+  final script (`B/dry_output.txt`): same controls pass.
