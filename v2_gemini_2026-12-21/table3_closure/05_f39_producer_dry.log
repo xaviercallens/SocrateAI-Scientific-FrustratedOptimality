@@ -1,0 +1,10 @@
+UTC_START=2026-12-21T20:50:21Z
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+M = [632.14354 +/- 3.65e-6]
+taylor centre sec 4.97 Z(F30 zero) = [-6.45196e-12 +/- 5.92e-19] + [1.19006e-11 +/- 4.13e-19]j
+control C1_F30_zero_is_small: pass [1.3537e-11 +/- 6.29e-17]
+control C0_taylor_coefficient0_matches_F30_route: pass [1.5701e-24 +/- 2.11e-29]
+short segment arg change [-0.0044380187 +/- 4.00e-11] pieces 1 sec 17.7
+OK test sec 18
+f39_test_rc=0
+UTC_END=2026-12-21T20:50:39Z
