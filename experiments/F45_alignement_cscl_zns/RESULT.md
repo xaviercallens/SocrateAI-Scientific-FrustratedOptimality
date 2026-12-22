@@ -60,6 +60,7 @@ was about 1.7× optimistic (timed on an idle CPU, run on a shared one). Output: 
   half-length to 0.01 (q = 0.25; allowed by the addendum's "≤ 0.02") would bring it near 1e-8 for about twice the pieces
   (≈ 80 core-hours, ≈ 14 h at today's CPU load). Not launched: decision for Xav.
 - **Band edge:** the last ZnS zero (1.6231 + 359.36i) has a box offset in [0.0957, 0.0988]: inside ±0.1·T, but within 0.005 of the
-  edge (reported as the addendum asks). All other boxes are more than 0.01 from ±0.1·T.
+  edge (reported as the addendum asks). One more box is within 0.01 of the edge: ZnS 1.7284 + 230.03i, offset in
+  [−0.0937, −0.0906], inside the band. The three CsCl zeros outside the band are 0.017 to 0.064 beyond it.
 - Stage B does not change the stage-X verdicts (ZnS 11/11 in band, H supported; CsCl 6/9, H refuted). Tier proposed: X, provisional.
   No tier set by the producer. Verification due: agy, then Xav.
