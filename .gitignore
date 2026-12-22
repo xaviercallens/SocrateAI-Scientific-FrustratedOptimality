@@ -25,3 +25,4 @@ experiments/F16_followup/*/scratch/
 experiments/F16_followup/*/scratch/
 .venv/
 experiments/F46_F47_certify/certs/
+experiments/F46_F47_certify/certs_retry/
