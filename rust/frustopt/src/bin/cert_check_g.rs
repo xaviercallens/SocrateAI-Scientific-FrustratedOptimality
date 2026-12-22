@@ -455,6 +455,15 @@ enum Material {
     Cb2D,
     Cb2DShift,
     E8,
+    // F46/F47 additions (producer: Claude; V2 by agy still owed). All are subsets of Z^3 in the stated coordinates,
+    // so they reuse the Z^3 enumeration and the Z^3 tail scaled by q_max = max |q(x)|.
+    Cs,       // simple cubic Z^3, q = 1
+    Fcc,      // D3 = {x in Z^3 : x1+x2+x3 even}, q = 1
+    Bcc,      // all coordinates of equal parity (doubled coordinates), q = 1
+    Cuprite,  // Cu2O, coordinates x4, seen from an O site: O +2, Cu -1
+    PerovA,   // ideal cubic perovskite ABO3, coordinates x2, origin A: by parity sum, 0 -> +2, 3 -> +4, 2 -> -2
+    PerovB,   // same, origin B
+    PerovO,   // same, origin O
 }
 
 impl Material {
@@ -466,6 +475,13 @@ impl Material {
             "cb2d" => Some(Material::Cb2D),
             "cb2dshift" => Some(Material::Cb2DShift),
             "e8" => Some(Material::E8),
+            "cs" => Some(Material::Cs),
+            "fcc" => Some(Material::Fcc),
+            "bcc" => Some(Material::Bcc),
+            "cuprite" => Some(Material::Cuprite),
+            "perovA" => Some(Material::PerovA),
+            "perovB" => Some(Material::PerovB),
+            "perovO" => Some(Material::PerovO),
             _ => None,
         }
     }
@@ -478,6 +494,32 @@ impl Material {
             Material::Cb2D => "cb2d",
             Material::Cb2DShift => "cb2dshift",
             Material::E8 => "e8",
+            Material::Cs => "cs",
+            Material::Fcc => "fcc",
+            Material::Bcc => "bcc",
+            Material::Cuprite => "cuprite",
+            Material::PerovA => "perovA",
+            Material::PerovB => "perovB",
+            Material::PerovO => "perovO",
+        }
+    }
+
+    /// max |q(x)| over the sites; the Z^3 tail and the C2 lower bound are both scaled by it.
+    fn q_max(self) -> f64 {
+        match self {
+            Material::Cuprite => 2.0,
+            Material::PerovA | Material::PerovB | Material::PerovO => 4.0,
+            _ => 1.0,
+        }
+    }
+
+    /// Parity offset of the three perovskite origins.
+    fn perov_offset(self) -> (i64, i64, i64) {
+        match self {
+            Material::PerovA => (0, 0, 0),
+            Material::PerovB => (1, 1, 1),
+            Material::PerovO => (1, 1, 0),
+            _ => unreachable!(),
         }
     }
 
@@ -485,6 +527,7 @@ impl Material {
     fn s_min(self) -> Rat {
         match self {
             Material::NaCl | Material::CsCl | Material::ZnS => Rat { num: 3, den: 2 },
+            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => Rat { num: 3, den: 2 },
             Material::Cb2D | Material::Cb2DShift => Rat { num: 1, den: 1 },
             Material::E8 => Rat { num: 4, den: 1 },
         }
@@ -494,6 +537,7 @@ impl Material {
     fn s_ref(self) -> (Rat, &'static str) {
         match self {
             Material::NaCl | Material::CsCl | Material::ZnS => (Rat { num: 11, den: 5 }, "2.2"),
+            Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => (Rat { num: 11, den: 5 }, "2.2"),
             Material::Cb2D | Material::Cb2DShift => (Rat { num: 3, den: 2 }, "1.5"),
             Material::E8 => (Rat { num: 9, den: 2 }, "4.5"),
         }
@@ -523,7 +567,7 @@ fn primes_up_to(m: usize) -> Vec<usize> {
 fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
     let mut a = vec![0i128; n_max + 1];
     match mat {
-        Material::NaCl | Material::CsCl | Material::ZnS => {
+        Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
             let r = (n_max as f64).sqrt() as i64 + 1;
             for x in -r..=r {
                 let x2 = x * x;
@@ -541,6 +585,29 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
                             continue;
                         }
                         let c: i128 = match mat {
+                            Material::Cs => 1,
+                            Material::Fcc => {
+                                if (x + y + z).rem_euclid(2) == 0 { 1 } else { 0 }
+                            }
+                            Material::Bcc => {
+                                if x.rem_euclid(2) == y.rem_euclid(2) && y.rem_euclid(2) == z.rem_euclid(2) { 1 } else { 0 }
+                            }
+                            Material::Cuprite => {
+                                match (x.rem_euclid(4), y.rem_euclid(4), z.rem_euclid(4)) {
+                                    (0, 0, 0) | (2, 2, 2) => 2,
+                                    (1, 1, 1) | (3, 3, 1) | (3, 1, 3) | (1, 3, 3) => -1,
+                                    _ => 0,
+                                }
+                            }
+                            Material::PerovA | Material::PerovB | Material::PerovO => {
+                                let (o1, o2, o3) = mat.perov_offset();
+                                match (x + o1).rem_euclid(2) + (y + o2).rem_euclid(2) + (z + o3).rem_euclid(2) {
+                                    0 => 2,
+                                    3 => 4,
+                                    2 => -2,
+                                    _ => 0,
+                                }
+                            }
                             Material::NaCl => {
                                 if (x + y + z).rem_euclid(2) == 0 { 1 } else { -1 }
                             }
@@ -650,14 +717,14 @@ fn zeta3_iv() -> Iv {
 /// Rigorous upper bound of sum_{n > N} |a(n)| n^{-sigma} for each material.
 fn tail_upper(mat: Material, sig: Iv, n_max: usize, pi: Iv, zeta3: Iv) -> Iv {
     match mat {
-        Material::NaCl | Material::CsCl | Material::ZnS => {
+        Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
             let r = Iv::point(n_max as f64).sqrt();
             let h = Iv::point(3.0).sqrt().scale(0.5);
             let rmh = r - h;
             let two_s = sig.scale(2.0);
             let factor = iv_pow(r / rmh, two_s);
             let pwr = iv_pow(rmh, Iv::point(3.0) - two_s);
-            factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))
+            (factor * pi.scale(4.0) * pwr / (two_s - Iv::point(3.0))).scale(mat.q_max())
         }
         Material::Cb2D | Material::Cb2DShift => {
             let mult = if mat == Material::Cb2D { 1.0 } else { 3.0 };
@@ -690,7 +757,7 @@ impl TailC2Data {
         let two_n = 2 * n_max;
         let mut counts = Vec::new();
         match mat {
-            Material::NaCl | Material::CsCl | Material::ZnS => {
+            Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
                 let mut cnt = vec![0u64; n_max + 1];
                 let r = (two_n as f64).sqrt() as i64 + 1;
                 for x in -r..=r {
@@ -711,9 +778,10 @@ impl TailC2Data {
                         }
                     }
                 }
+                let qm = mat.q_max() as u128;
                 for (i, &c) in cnt.iter().enumerate() {
                     if c > 0 {
-                        counts.push((n_max + 1 + i, c as u128));
+                        counts.push((n_max + 1 + i, (c as u128) * qm));
                     }
                 }
             }
@@ -767,14 +835,14 @@ impl TailC2Data {
         }
         let two_n = (2 * self.n_max) as f64;
         let beyond = match self.mat {
-            Material::NaCl | Material::CsCl | Material::ZnS => {
+            Material::NaCl | Material::CsCl | Material::ZnS | Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO => {
                 let h = Iv::point(3.0).sqrt().scale(0.5);
                 let u0 = Iv::point(two_n).sqrt() + h.scale(2.0);
                 let two_s = sig.scale(2.0);
                 let t1 = iv_pow(u0, Iv::point(3.0) - two_s) / (two_s - Iv::point(3.0));
                 let t2 = h.scale(2.0) * iv_pow(u0, Iv::point(2.0) - two_s) / (two_s - Iv::point(2.0));
                 let t3 = h.sqr() * iv_pow(u0, Iv::ONE - two_s) / (two_s - Iv::ONE);
-                pi.scale(4.0) * (t1 - t2 + t3)
+                (pi.scale(4.0) * (t1 - t2 + t3)).scale(self.mat.q_max())
             }
             Material::Cb2D | Material::Cb2DShift => {
                 let mult = if self.mat == Material::Cb2D { 1.0 } else { 3.0 };
@@ -2181,6 +2249,35 @@ mod tests {
         }
         let r02 = check_complete_tree(&bad[0], 3);
         assert!(r02.kraft_eq_one && r02.prefix_free && !r02.exact_partition);
+    }
+
+    #[test]
+    fn coefficients_first_terms_f46_f47_materials() {
+        // Expected values independently produced by the Python enumerations of F46/F47
+        // (experiments/F46_non_charges/dominance.py, experiments/F47_cristaux_charges/facts.py).
+        let cases: &[(&str, &[(usize, i128)])] = &[
+            ("cs", &[(1, 6), (2, 12), (3, 8), (4, 6)]),
+            ("fcc", &[(2, 12), (4, 6), (6, 24), (8, 12)]),
+            ("bcc", &[(3, 8), (4, 6), (8, 12), (11, 24)]),
+            ("cuprite", &[(3, -4), (11, -12), (12, 16), (16, 12)]),
+            ("perovA", &[(2, -24), (3, 32), (4, 12), (6, -48)]),
+            ("perovB", &[(1, -12), (3, 16), (4, 24), (5, -48)]),
+            ("perovO", &[(1, 8), (2, -8), (4, -12), (5, 32)]),
+        ];
+        for (name, want) in cases {
+            let mat = Material::parse(name).unwrap();
+            let a = exact_coefs(mat, 40);
+            for &(n, v) in *want {
+                assert_eq!(a[n], v, "{} a({})", name, n);
+            }
+            // charge neutrality of the perovskite and cuprite cells is already checked in Python; here we only
+            // check that the uncharged lattices have non-negative coefficients and the charged ones change sign.
+            if *name == "cs" || *name == "fcc" || *name == "bcc" {
+                assert!(a.iter().all(|&c| c >= 0), "{} must be uncharged", name);
+            } else {
+                assert!(a.iter().any(|&c| c > 0) && a.iter().any(|&c| c < 0), "{} must change sign", name);
+            }
+        }
     }
 
     #[test]
