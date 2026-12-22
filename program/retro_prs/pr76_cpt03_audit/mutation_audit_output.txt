@@ -1,0 +1,21 @@
+$ REPO=. python3 -I research/independent/cp-t03-mutation-and-exactness-audit/mutation_audit.py
+baseline: RAN
+baseline reproduces output.json (type-strict): True
+valuation relation 10->11                  caught (assertion threw: actual valuation relation)
+valuation relation -2->-3                  caught (assertion threw: actual valuation relation)
+grading vector Ds 2->3                     caught (assertion threw: grade)
+unit u3 third entry -M -> -M+1             caught (assertion threw: monic target)
+top() swaps a and b                        caught (assertion threw: grade)
+c() shifts last entry by 1                 caught (assertion threw: monic target)
+c() drops a sign                           caught (assertion threw: monic target)
+Bareiss minus -> plus                      caught (assertion threw: determinant norm)
+fiber count M*M*L -> M*M*L+1               caught (assertion threw: fiber component count)
+cotangent e = a-t -> a-t+1                 caught (assertion threw: cotangent morphism order)
+depth ceil -> floor                        caught (assertion threw: nonzero depth)
+Bockstein R uses G instead of G-1          caught (assertion threw: joint Bockstein)
+centre digit bound 2|c|<=B -> <B           caught (assertion threw: center digit)
+weighted norm C2 max -> min                caught (assertion threw: weighted digit norm)
+square family gcd 2 -> 1                   caught (assertion threw: square family)
+sampling 3200 -> 3100 (not asserted)       caught (counters differ)
+
+0 of 16 mutants survived

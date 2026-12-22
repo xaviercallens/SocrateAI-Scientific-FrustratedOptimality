@@ -1,0 +1,4 @@
+$ REPO=. python3 -I research/independent/cp-t03-mutation-and-exactness-audit/exactness_probe.py
+exit code: 0
+MAXABS=173980815  MAX_SAFE_INTEGER=9007199254740991
+counters: {"relation":4,"monic":22150,"grading":22150,"precision":75925,"trace":303700,"branchCounts":94485,"norms":216,"normCotangent":352,"depths":315,"coefficients":3780,"bockstein":203,"boundaries":114660,"hodge":12,"bezout":9074,"weighted":63518,"family":526}

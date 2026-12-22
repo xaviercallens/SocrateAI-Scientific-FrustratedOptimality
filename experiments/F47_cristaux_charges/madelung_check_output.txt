@@ -1,0 +1,7 @@
+RS26 (157) M_Cu2O                  -2.9616501398926376   reference -2.9616501398926314   diff 6.2e-15 PASS
+  x(-3/2), Glasser 2012            +4.4424752098389568   reference +4.4424752098000004   diff 3.9e-11 PASS
+  x(-5/2), Glasser 2012 (BaBiO3)   +24.7549360566794086   reference +24.7549360566794014   diff 7.1e-15 PASS
+RS26 (159) M_BaBiO3, sign corrected -9.9019744226717634   reference -9.9019744226717599   diff 3.6e-15 PASS
+ours -> M_BaBiO3 (route B)         -9.9019744226717616   reference -9.9019744226717634   diff 1.8e-15 PASS
+ours -> M_Cu2O (route B)           -2.9616501398926363   reference -2.9616501398926376   diff 1.3e-15 PASS
+Madelung check ALL OK

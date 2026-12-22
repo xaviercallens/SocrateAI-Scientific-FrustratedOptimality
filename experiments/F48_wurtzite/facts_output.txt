@@ -1,0 +1,4 @@
+cell charge (2 Zn, 2 S): 0
+first shells (n, a(n)): [(27, -4), (72, 12), (75, -1), (99, -9), (144, 6), (147, -6), (171, -9), (192, 2)]
+beat period of the first two shells: T = 2pi/ln(72/27) = 6.4059929778 ; signs opposite -> zeros near k T
+dominance threshold 2.1974  (margin just above: 5.78e-06)

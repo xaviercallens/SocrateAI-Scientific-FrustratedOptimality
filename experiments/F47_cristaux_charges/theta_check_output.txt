@@ -1,0 +1,9 @@
+cuprite  tau=0.35 enumeration 1.852234311144953  theta form 1.852234311144953  diff 1.97e-31 PASS
+perovA   tau=0.35 enumeration 0.6056882493941365  theta form 0.6056882493941365  diff 9.86e-32 PASS
+perovB   tau=0.35 enumeration 0.6978083326028161  theta form 0.6978083326028161  diff 6.9e-31 PASS
+perovO   tau=0.35 enumeration -0.2633094719371653  theta form -0.2633094719371653  diff 1.48e-31 PASS
+cuprite  tau=0.6 enumeration 1.985998232950684  theta form 1.985998232950684  diff 3.94e-31 PASS
+perovA   tau=0.6 enumeration 1.564511723021115  theta form 1.564511723021115  diff 0.0 PASS
+perovB   tau=0.6 enumeration 2.24287067521556  theta form 2.24287067521556  diff 0.0 PASS
+perovO   tau=0.6 enumeration -0.9737432091366686  theta form -0.9737432091366686  diff 1.97e-31 PASS
+theta forms ALL OK

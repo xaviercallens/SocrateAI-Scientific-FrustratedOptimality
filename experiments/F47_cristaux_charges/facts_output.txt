@@ -1,0 +1,6 @@
+cuprite cell charge (weights O+2,Cu-1): 0
+perovskite cell charge: 0
+cuprite_O  first coefficients [(3, -4), (11, -12), (12, 16), (16, 12), (19, -12), (27, -16)] ; crude dominance threshold ~ 2.202 (x tier, tail bound x2 safety)
+perov_A    first coefficients [(2, -24), (3, 32), (4, 12), (6, -48), (8, 24), (10, -48)] ; crude dominance threshold ~ 2.501 (x tier, tail bound x2 safety)
+perov_B    first coefficients [(1, -12), (3, 16), (4, 24), (5, -48), (8, 48), (9, -60)] ; crude dominance threshold ~ 2.018 (x tier, tail bound x2 safety)
+perov_O    first coefficients [(1, 8), (2, -8), (4, -12), (5, 32), (6, -16), (8, -24)] ; crude dominance threshold ~ 2.064 (x tier, tail bound x2 safety)

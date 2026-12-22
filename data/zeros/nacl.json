@@ -1,0 +1,41 @@
+{
+ "crystal": "nacl",
+ "convention": {
+  "coords": "Z^3, n = |x|^2",
+  "Theta": "th4(t)^3",
+  "Theta_inv": "t^(3/2) th2(t)^3",
+  "q": "(-1)^(x1+x2+x3)"
+ },
+ "code_version": "f71d20347c374ca828471e966b164bbb118d7f2b",
+ "tier": "B proposed (Arb/Rouche), set by nobody",
+ "zeros": [
+  {
+   "centre_re": "1.75209738616538",
+   "centre_im": "9.41645709877172",
+   "radius": "1e-8",
+   "multiplicity": 1,
+   "rouche": {
+    "M": "[124.443 +/- 4.72e-4]",
+    "abs_f_c": "[3.10687e-14 +/- 4.12e-20]",
+    "abs_fprime": "[6.6307954 +/- 4.00e-8]",
+    "lhs": "[3.42175e-13 +/- 4.32e-21]",
+    "rhs": "[6.63080e-8 +/- 4.57e-14]",
+    "R1": "0.2",
+    "e": "1e-10"
+   },
+   "certificate": {
+    "experiment": "F22b",
+    "file": "experiments/F22b_crystal_zeros/E1/e1b_results.json",
+    "sha256": "af0f60dedffbcd2a407f7892af18dcd7f95d7d46547d3593eacba12c6e9d5daa",
+    "script": "experiments/F22b_crystal_zeros/E1/f22_e1b.py",
+    "script_sha256": "5d5c4766aa4c5b69c6be814bff07f6a33ae4ee1c9ccb9f7057952aa968e0bb2c"
+   },
+   "derived": {
+    "note": "DERIVED, not certified",
+    "T": "9.0647202837",
+    "t_over_T": "1.038803",
+    "offset_to_nearest_multiple": "+0.038803"
+   }
+  }
+ ]
+}

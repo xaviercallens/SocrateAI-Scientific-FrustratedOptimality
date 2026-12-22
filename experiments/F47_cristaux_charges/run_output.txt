@@ -1,0 +1,14 @@
+cuprite sigma=2.1000 CERT_NO_ZERO(f64) nodes=3038995 open=0 min|Ztrunc| centre=0.1759 slack=0.1618 certified_volume=1.000000
+cuprite sigma=2.0500 UNDECIDED nodes=20000001 open=45 min|Ztrunc| centre=0.2162 slack=0.2364 certified_volume=0.000977
+perovA sigma=2.4500 CERT_NO_ZERO(f64) nodes=19639 open=0 min|Ztrunc| centre=1.2826 slack=0.2833 certified_volume=1.000000
+perovA sigma=2.4000 CERT_NO_ZERO(f64) nodes=39775 open=0 min|Ztrunc| centre=1.1955 slack=0.3527 certified_volume=1.000000
+perovA sigma=2.3500 CERT_NO_ZERO(f64) nodes=116263 open=0 min|Ztrunc| centre=1.0923 slack=0.4414 certified_volume=1.000000
+perovA sigma=2.3000 CERT_NO_ZERO(f64) nodes=318779 open=0 min|Ztrunc| centre=0.9711 slack=0.5559 certified_volume=1.000000
+perovA sigma=2.2500 CERT_NO_ZERO(f64) nodes=1394799 open=0 min|Ztrunc| centre=0.8295 slack=0.7050 certified_volume=1.000000
+perovA sigma=2.2000 UNDECIDED nodes=20000001 open=25 min|Ztrunc| centre=0.6653 slack=0.9018 certified_volume=0.306867
+perovB sigma=1.9700 CERT_NO_ZERO(f64) nodes=84039 open=0 min|Ztrunc| centre=5.3896 slack=3.5402 certified_volume=1.000000
+perovB sigma=1.9200 UNDECIDED nodes=20000001 open=37 min|Ztrunc| centre=4.8689 slack=4.8727 certified_volume=0.008061
+perovO sigma=2.0100 CERT_NO_ZERO(f64) nodes=49875 open=0 min|Ztrunc| centre=3.1941 slack=1.9155 certified_volume=1.000000
+perovO sigma=1.9600 CERT_NO_ZERO(f64) nodes=694659 open=0 min|Ztrunc| centre=2.8179 slack=2.6482 certified_volume=1.000000
+perovO sigma=1.9100 UNDECIDED nodes=20000001 open=37 min|Ztrunc| centre=3.7642 slack=3.7695 certified_volume=0.000558
+ALLDONE

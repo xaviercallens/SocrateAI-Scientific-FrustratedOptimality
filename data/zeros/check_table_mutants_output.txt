@@ -1,0 +1,12 @@
+mutant  1 (centre_re shifted by 1e-6   ) on cscl.json    -> rejected
+mutant  2 (centre_im shifted by 1e-6   ) on diamond.json -> rejected
+mutant  3 (radius 1e-4                 ) on nacl.json    -> rejected
+mutant  4 (multiplicity 2              ) on zns.json     -> rejected
+mutant  5 (R1 enlarged to 2.0          ) on cscl.json    -> rejected
+mutant  6 (certificate sha256 altered  ) on diamond.json -> rejected
+mutant  7 (derived t/T falsified       ) on nacl.json    -> rejected
+mutant  8 (derived offset falsified    ) on zns.json     -> rejected
+mutant  9 (centre moved below 3/2      ) on cscl.json    -> rejected
+mutant 10 (crystal relabelled          ) on diamond.json -> rejected
+mutation test PASS (10/10 rejected)
+rc=0
