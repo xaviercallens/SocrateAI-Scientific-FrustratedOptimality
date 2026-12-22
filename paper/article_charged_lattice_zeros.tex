@@ -46,9 +46,9 @@ finite window, not as an established property.
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
 ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$; these consequences are classical in substance (Bohr,
-Jessen--Tornehave), and only their formal statement is new here. All computations were preregistered. An independent AI verifier of a second model family replayed all of them except the rock-salt zero
-of Theorem~\ref{thm:zeros}, which it did not replay; the in-sample part of the alignment count ($t\le11.1\,T_2$) it replayed only on a reduced
-set of pieces. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
+Jessen--Tornehave), and only their formal statement is new here. All computations were preregistered. An independent AI verifier of a second model family replayed all of them; for the rock-salt zero
+of Theorem~\ref{thm:zeros} and for the in-sample part of the alignment count ($t\le11.1\,T_2$) it used certifiers of its own, with independent
+code and precision, and found the same zero and the same integer counts. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -139,8 +139,10 @@ Z_{\mathrm{CsCl}}: & 1.85488414074901+45.3097119638443\,i.
 All three lie to the right of the abscissa of absolute convergence $3/2$.
 \end{theorem}
 \noindent\emph{Status.} Proved by Rouch\'e's theorem in Arb, through the theta-function representation of $Z_X$ (Lemmas~\ref{lem:mellin}
-and~\ref{lem:rouche}); for NaCl, $c=p$. The cross-family verifier replayed the ZnS and CsCl certificates. The NaCl certificate was checked only in
-an earlier round by a verifier of the same model family as the producer.
+and~\ref{lem:rouche}); for NaCl, $c=p$. The cross-family verifier replayed the ZnS and CsCl certificates, and, in a later round, the NaCl certificate with a certifier of its own
+(500 bits, derivative by formal series, and the winding number of the circle $\abs{s-c}=r$ computed independently, at $r=10^{-8}$ and $r=10^{-11}$);
+it found winding~$1$ and refused the negative control at $1.9+9.4\,i$. An earlier round had checked the NaCl certificate with a verifier of the
+same model family as the producer.
 
 \begin{theorem}[beat alignment of the rock-salt zeros]\label{thm:alignment}
 Let $T_2=9.0647202836$, the rational approximation of $2\pi/\log2$ used by the proof ($0<2\pi/\log2-T_2<5.5\cdot10^{-11}$), and
@@ -151,8 +153,9 @@ one zero for each listed~$k$. The complement of the bands $\abs{t-kT_2}\le0.1\,T
 \end{theorem}
 \noindent\emph{Status.} Computer-assisted: the argument principle on Taylor models in Arb (Section~\ref{sec:method}). The prediction ``every zero in a
 band, every gap empty'' was frozen before each computation, first for $t\le11.1\,T_2$, then out of sample for $11.1\,T_2<t\le16.1\,T_2$. The
-verifier recounted the out-of-sample window with an independent adaptive argument principle at 550 bits. It replayed the in-sample window only on a
-reduced set of pieces. The in-sample window used 500 bits and the Mellin integral on $[1,120]$; the out-of-sample window used 1000 bits and $[1,240]$.
+verifier recounted the out-of-sample window with an independent adaptive argument principle at 550 bits. It also recounted the in-sample window, all 23 rectangles, with a
+certifier of its own (Chebyshev interpolation with a Cauchy--Hermite remainder, 380 bits), and obtained the same integer count in every rectangle,
+total~$6$; its planted control at $t=68$ was detected. The in-sample window used 500 bits and the Mellin integral on $[1,120]$; the out-of-sample window used 1000 bits and $[1,240]$.
 
 \begin{remark}[what Theorem~\ref{thm:alignment} does and does not show]
 The two first shells alone give $-6+12\cdot2^{-s}$, which vanishes exactly at $s=1+ikT_2$, $k\in\Z$: the beat of the shells $n=1$ and
@@ -414,15 +417,17 @@ Thm~\ref{thm:halfplanes}, CsCl, ZnS & 19/19 strips (11 certified CsCl, 2 certifi
 Thm~\ref{thm:halfplanes}, NaCl & checker and certificates of the strips $[2.24,2.29]$ & confirmed\\
 dominance bounds & all thresholds recomputed in pure Arb on the exact grid & confirmed (one margin sign noted)\\
 Thm~\ref{thm:zeros}, ZnS, CsCl & Arb at 300 bits and mpmath & confirmed\\
-Thm~\ref{thm:zeros}, NaCl & not replayed by the other family (earlier same-family check only) & ---\\
+Thm~\ref{thm:zeros}, NaCl & independent 500-bit certifier, winding of the circle at two radii, negative control at $1.9+9.4\,i$ & confirmed\\
 Thm~\ref{thm:alignment}, $t>11.1T_2$ & independent adaptive argument principle (550 bits), planted control & confirmed\\
-Thm~\ref{thm:alignment}, $t\le11.1T_2$ & reduced set of pieces & partially confirmed\\
+Thm~\ref{thm:alignment}, $t\le11.1T_2$ & all 23 rectangles recounted by an independent certifier (380 bits), planted control at $t=68$ & confirmed\\
 Thm~\ref{thm:lean} & recompilation, axiom audit of every constant & confirmed\\
 \bottomrule
 \end{tabularx}
 \caption{Cross-family verification (reports \texttt{v2\_gemini\_2026-12-20/} and \texttt{v2\_gemini\_2026-12-21/}). A third report by the same
 family, a referee report on a draft of this article (\texttt{v2\_gemini\_2026-12-21/article\_review/}), recomputed the dominance thresholds, the three
-Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independent mpmath code; its corrections are included here.}\label{tab:status}
+Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independent mpmath code; its corrections are included here. A fourth report
+(\texttt{v2\_gemini\_2026-12-21/table3\_closure/}) supplies the last two rows. ``Confirmed'' means replayed or recomputed by the verifier with the same
+result; it does not mean reviewed by a human.}\label{tab:status}
 \end{table}
 
 \section{Related work}\label{sec:lit}

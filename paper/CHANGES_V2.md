@@ -20,3 +20,29 @@ edit; the verdict is given for each, including those that are not applied.**
 
 Build: `xelatex` ×2 on both documents, 0 errors, 0 undefined references, 0 overfull boxes (article 12 pages, companion 11 pages); PDFs regenerated.
 `python3 -I paper/cristaux_a_la_main_check.py` passes with the new assertions.
+
+## Addendum (23 Dec 2026) — Table 3 and the "what was replayed" statements, after PR #17 (V2 closure of Table 3)
+
+PR #17 (agy / Gemini, merged 22 Dec) supplies the two rows of Table 3 that were not fully confirmed by the second family. **Before changing
+any statement, the producer re-ran the three independent certifiers of that report on its own machine** (cores shared, so 2–3× slower than
+reported) and compared the outputs with the report:
+
+| Certification | Producer's replay | Agrees with the report |
+|---|---|---|
+| F22b (NaCl zero of Thm 2 + 2 diamond zeros, 500 bits, radii 1e-8 and 1e-11) | windings 1 ± 3e-17 ×3, negative control at 1.9 + 9.4 i: 0 | every printed number |
+| F39 (pent2, 7 rectangles; not in the article) | 0, 1, 0, 2, 0, 2, 0, total 5, planted control 1 ± 3e-23 | every number, and the internal counters (1549 pieces, 12438 evaluations, min 0.053554) |
+| F37e (NaCl, t ≤ 11.1 T₂, 23 rectangles, 380 bits) | total 6, windings 1 in B1, B4, B5, B8, B10, B11, 0 elsewhere, planted control at t = 68: 1 ± 1e-22 | every number, and the counters (4789 pieces, 38412 evaluations, min 0.076040) |
+
+This reproduces the **outputs** of agy's scripts; it does not re-derive the mathematics of its method (Chebyshev interpolation with a Cauchy–Hermite
+remainder and an exact half-plane argument), which no one but a human reader has checked.
+
+Changes to `article_charged_lattice_zeros.tex` (all in the direction of *more* verification, none promotes a tier):
+1. Abstract: the last sentences no longer say that the Theorem-2 zero was not replayed and the in-sample alignment only partly.
+2. Theorem 2, status: the NaCl certificate is now also covered by the second family (independent certifier, winding at two radii, refused negative control).
+3. Theorem 3, status: the in-sample window is recounted on all 23 rectangles by an independent certifier, total 6, planted control at t = 68.
+4. Table 3: two rows change ("not replayed" → confirmed; "partially confirmed" → confirmed); the caption cites the closure report and states what
+   "confirmed" means (replayed or recomputed with the same result, **not** reviewed by a human).
+
+Untouched on purpose: "No human has yet reviewed them", "Human review" in the limits, the F40 provenance caveat, and every tier statement.
+The article builds (xelatex ×2, 0 errors, 0 undefined references, 0 overfull, 12 pages). **These are statements about the article's claims:
+they wait for Xav.**
