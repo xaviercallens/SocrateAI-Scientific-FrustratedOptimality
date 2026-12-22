@@ -1,0 +1,20 @@
+UTC_START=2026-12-22T13:39:32Z
+c5a6b668e04033d033728f8e5c7e5d41cf4ef9d7d8f2adf5707fc6724806e088  /tmp/v2_f46_f47_certs/cs_2.0450_w0.0010_p0.01254/cert_cs_2.0450.json
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cs'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 194944, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 1, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.054210621 +/- 1.75e-15]', 'lower_s1': '[0.052017160 +/- 2.64e-14]'}
+cs strip [2.0445,2.0455] M=13 N=20000 terms=852 slack=[1.451900 +/- 3.52e-12] leaves=194944 first_order=7534 second_order=187410 certified=True worst_lower_bound=[5.5815779e-5 +/- 4.81e-12]
+control STRIP_CERTIFIED: pass
+check_cs_2045_elapsed=58s
+  [cs 2.0450 drop_leaf] rc=2 (0s): control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 194943, 'exact_partition': false} NO VERDICT: control failure in C1_complete_tree_drop_leaf 
+  [cs 2.0450 --plant] rc=0 (1s): cs strip [2.0445,2.0455] M=13 N=20000 terms=851 slack=[1.451900 +/- 3.52e-12] leaves=194944 first_order=0 second_order=0 certified=False worst_lower_bound=[-10.933890 +/- 6.11e-12] control C3_planted_zero_not_certified: pass 
+  [cs 2.0450 --sound] rc=0 (1s): control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00670678 +/- 8.20e-16]', 'slack_decomposition': true} 
+  [cs w005 2.1000] (15s): cs sigma=2.1000 CERT_NO_ZERO(f64) nodes=81191 open=0 min|Ztrunc| centre=2.1268 slack=1.1394 certified_volume=1.000000
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cs'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 40596, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'max_site_q': 1, 'q_max': 1, 'tail_2.2': '[0.0090747225 +/- 3.12e-16]', 'lower_2.2': '[0.0086657192 +/- 5.45e-15]', 'tail_s1': '[0.029265457 +/- 9.37e-16]', 'lower_s1': '[0.028033893 +/- 1.66e-14]'}
+cs strip [2.0975,2.1025] M=13 N=20000 terms=852 slack=[1.132659 +/- 3.36e-12] leaves=40596 first_order=5714 second_order=34882 certified=True worst_lower_bound=[2.9147188e-4 +/- 4.43e-12]
+control STRIP_CERTIFIED: pass
+UTC_END=2026-12-22T13:40:58Z

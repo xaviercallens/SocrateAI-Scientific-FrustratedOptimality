@@ -1,0 +1,151 @@
+{
+  "group": "F47",
+  "dom": 2.0208,
+  "target": 1.97,
+  "best": {
+    "ok": true,
+    "mid": 1.935,
+    "s1": "1.9345",
+    "s2": "1.9355",
+    "width": 0.001,
+    "pad": 0.03157,
+    "delta": 0.027016,
+    "search_sec": 60.61,
+    "check_sec": 44.95,
+    "search_line": "perovB sigma=1.9350 CERT_NO_ZERO(f64) nodes=420907 open=0 min|Ztrunc| centre=4.8113 slack=4.4466 certified_volume=1.000000",
+    "check": {
+      "raw": "perovB strip [1.9345,1.9355] M=13 N=20000 terms=656 slack=[4.442071 +/- 4.96e-12] leaves=210454 first_order=26968 second_order=183486 certified=True worst_lower_bound=[7.7735327e-7 +/- 7.09e-12]",
+      "leaves": 210454,
+      "first_order": 26968,
+      "second_order": 183486,
+      "certified": true,
+      "worst_lower_bound": "[7.7735327e-7 +/- 7.09e-12]",
+      "slack": "[4.442071 +/- 4.96e-12]"
+    },
+    "cert_sha256": "721429ef67484bf338228fdab9d29cb531ece0ed37e09280602f2a811f0ba813"
+  },
+  "controls": {
+    "drop_leaf": {
+      "rc": 2,
+      "sec": 0.22,
+      "summary": "control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 210453, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf"
+    },
+    "plant": {
+      "rc": 0,
+      "sec": 0.53,
+      "summary": "perovB strip [1.9345,1.9355] M=13 N=20000 terms=655 slack=[4.442071 +/- 4.96e-12] leaves=210454 first_order=0 second_order=0 certified=False worst_lower_bound=[-4.9772574 +/- 5.75e-12] | control C3_planted_zero_not_certified: pass"
+    },
+    "sound": {
+      "rc": 0,
+      "sec": 0.92,
+      "summary": "control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.0126561 +/- 1.30e-15]', 'slack_decomposition': true}"
+    }
+  },
+  "width_005_test": {
+    "ok": true,
+    "mid": 1.94,
+    "s1": "1.9375",
+    "s2": "1.9425",
+    "width": 0.005,
+    "pad": 0.15257,
+    "delta": 0.132239,
+    "search_sec": 50.27,
+    "check_sec": 39.04,
+    "search_line": "perovB sigma=1.9400 CERT_NO_ZERO(f64) nodes=353795 open=0 min|Ztrunc| centre=4.8776 slack=4.4272 certified_volume=1.000000",
+    "check": {
+      "raw": "perovB strip [1.9375,1.9425] M=13 N=20000 terms=656 slack=[4.406869 +/- 4.96e-12] leaves=176898 first_order=27094 second_order=149804 certified=True worst_lower_bound=[5.0730835e-5 +/- 6.83e-12]",
+      "leaves": 176898,
+      "first_order": 27094,
+      "second_order": 149804,
+      "certified": true,
+      "worst_lower_bound": "[5.0730835e-5 +/- 6.83e-12]",
+      "slack": "[4.406869 +/- 4.96e-12]"
+    },
+    "cert_sha256": "afe0d414ec4c330662354dc96ed54456148ef75c32f64af405728b2f9f2375b1"
+  },
+  "attempts_count": 5,
+  "attempts": [
+    {
+      "ok": true,
+      "mid": 1.97,
+      "s1": "1.9695",
+      "s2": "1.9705",
+      "width": 0.001,
+      "pad": 0.0262,
+      "delta": 0.022347,
+      "search_sec": 12.32,
+      "check_sec": 7.52,
+      "search_line": "perovB sigma=1.9700 CERT_NO_ZERO(f64) nodes=85899 open=0 min|Ztrunc| centre=5.3896 slack=3.5664 certified_volume=1.000000",
+      "check": {
+        "raw": "perovB strip [1.9695,1.9705] M=13 N=20000 terms=656 slack=[3.562574 +/- 4.92e-12] leaves=42950 first_order=20652 second_order=22298 certified=True worst_lower_bound=[1.4736531e-4 +/- 6.88e-12]",
+        "leaves": 42950,
+        "first_order": 20652,
+        "second_order": 22298,
+        "certified": true,
+        "worst_lower_bound": "[1.4736531e-4 +/- 6.88e-12]",
+        "slack": "[3.562574 +/- 4.92e-12]"
+      },
+      "cert_sha256": "d5d573e51c177666b0ab627cedb11f5732c931298aa24507a898dfb7b647f16b"
+    },
+    {
+      "ok": false,
+      "mid": 1.92,
+      "width": 0.001,
+      "pad": 0.0344,
+      "search_sec": 55.11,
+      "search_line": "TIMEOUT>55s"
+    },
+    {
+      "ok": true,
+      "mid": 1.945,
+      "s1": "1.9445",
+      "s2": "1.9455",
+      "width": 0.001,
+      "pad": 0.02987,
+      "delta": 0.025543,
+      "search_sec": 34.26,
+      "check_sec": 24.78,
+      "search_line": "perovB sigma=1.9450 CERT_NO_ZERO(f64) nodes=239851 open=0 min|Ztrunc| centre=4.9840 slack=4.1696 certified_volume=1.000000",
+      "check": {
+        "raw": "perovB strip [1.9445,1.9455] M=13 N=20000 terms=656 slack=[4.165321 +/- 4.95e-12] leaves=119926 first_order=32176 second_order=87750 certified=True worst_lower_bound=[9.0042057e-5 +/- 6.91e-12]",
+        "leaves": 119926,
+        "first_order": 32176,
+        "second_order": 87750,
+        "certified": true,
+        "worst_lower_bound": "[9.0042057e-5 +/- 6.91e-12]",
+        "slack": "[4.165321 +/- 4.95e-12]"
+      },
+      "cert_sha256": "e4695b31ab719dd0f46e894acb9ef04d56f18a7db00b31abfab4878f5ce2672c"
+    },
+    {
+      "ok": false,
+      "mid": 1.93,
+      "width": 0.001,
+      "pad": 0.03247,
+      "search_sec": 65.11,
+      "search_line": "TIMEOUT>65s"
+    },
+    {
+      "ok": true,
+      "mid": 1.935,
+      "s1": "1.9345",
+      "s2": "1.9355",
+      "width": 0.001,
+      "pad": 0.03157,
+      "delta": 0.027016,
+      "search_sec": 60.61,
+      "check_sec": 44.95,
+      "search_line": "perovB sigma=1.9350 CERT_NO_ZERO(f64) nodes=420907 open=0 min|Ztrunc| centre=4.8113 slack=4.4466 certified_volume=1.000000",
+      "check": {
+        "raw": "perovB strip [1.9345,1.9355] M=13 N=20000 terms=656 slack=[4.442071 +/- 4.96e-12] leaves=210454 first_order=26968 second_order=183486 certified=True worst_lower_bound=[7.7735327e-7 +/- 7.09e-12]",
+        "leaves": 210454,
+        "first_order": 26968,
+        "second_order": 183486,
+        "certified": true,
+        "worst_lower_bound": "[7.7735327e-7 +/- 7.09e-12]",
+        "slack": "[4.442071 +/- 4.96e-12]"
+      },
+      "cert_sha256": "721429ef67484bf338228fdab9d29cb531ece0ed37e09280602f2a811f0ba813"
+    }
+  ]
+}

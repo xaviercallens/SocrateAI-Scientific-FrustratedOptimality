@@ -1,0 +1,195 @@
+{
+  "group": "F46",
+  "dom": 2.0422,
+  "target": 1.99,
+  "best": {
+    "ok": true,
+    "mid": 1.95,
+    "s1": "1.9495",
+    "s2": "1.9505",
+    "width": 0.001,
+    "pad": 0.01029,
+    "delta": 0.008512,
+    "search_sec": 59.78,
+    "check_sec": 45.63,
+    "search_line": "fcc sigma=1.9500 CERT_NO_ZERO(f64) nodes=421927 open=0 min|Ztrunc| centre=1.7209 slack=1.0409 certified_volume=1.000000",
+    "check": {
+      "raw": "fcc strip [1.9495,1.9505] M=13 N=20000 terms=661 slack=[1.039099 +/- 9.60e-13] leaves=210964 first_order=39496 second_order=171468 certified=True worst_lower_bound=[2.7238317e-5 +/- 1.55e-12]",
+      "leaves": 210964,
+      "first_order": 39496,
+      "second_order": 171468,
+      "certified": true,
+      "worst_lower_bound": "[2.7238317e-5 +/- 1.55e-12]",
+      "slack": "[1.039099 +/- 9.60e-13]"
+    },
+    "cert_sha256": "5efa5916618577be31e5ec49e5582d4481bfe490183304414b53f10e9ac39ab6"
+  },
+  "controls": {
+    "drop_leaf": {
+      "rc": 2,
+      "sec": 0.2,
+      "summary": "control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 210963, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf"
+    },
+    "plant": {
+      "rc": 0,
+      "sec": 0.48,
+      "summary": "fcc strip [1.9495,1.9505] M=13 N=20000 terms=660 slack=[1.038022 +/- 9.60e-13] leaves=210964 first_order=0 second_order=0 certified=False worst_lower_bound=[-3.8767038 +/- 1.56e-12] | control C3_planted_zero_not_certified: pass"
+    },
+    "sound": {
+      "rc": 0,
+      "sec": 0.83,
+      "summary": "control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00501848 +/- 6.31e-16]', 'slack_decomposition': true}"
+    }
+  },
+  "width_005_test": {
+    "ok": true,
+    "mid": 1.955,
+    "s1": "1.9525",
+    "s2": "1.9575",
+    "width": 0.005,
+    "pad": 0.04858,
+    "delta": 0.041812,
+    "search_sec": 56.5,
+    "check_sec": 40.36,
+    "search_line": "fcc sigma=1.9550 CERT_NO_ZERO(f64) nodes=398395 open=0 min|Ztrunc| centre=1.7227 slack=1.0450 certified_volume=1.000000",
+    "check": {
+      "raw": "fcc strip [1.9525,1.9575] M=13 N=20000 terms=661 slack=[1.038228 +/- 9.61e-13] leaves=199198 first_order=39690 second_order=159508 certified=True worst_lower_bound=[9.5463824e-6 +/- 1.52e-12]",
+      "leaves": 199198,
+      "first_order": 39690,
+      "second_order": 159508,
+      "certified": true,
+      "worst_lower_bound": "[9.5463824e-6 +/- 1.52e-12]",
+      "slack": "[1.038228 +/- 9.61e-13]"
+    },
+    "cert_sha256": "572a94da866ae826d81af2805667169e12baee7cc364e2d25a8f80eabd5512f1"
+  },
+  "attempts_count": 7,
+  "attempts": [
+    {
+      "ok": true,
+      "mid": 1.99,
+      "s1": "1.9895",
+      "s2": "1.9905",
+      "width": 0.001,
+      "pad": 0.00865,
+      "delta": 0.007088,
+      "search_sec": 18.3,
+      "check_sec": 10.34,
+      "search_line": "fcc sigma=1.9900 CERT_NO_ZERO(f64) nodes=128423 open=0 min|Ztrunc| centre=1.7336 slack=0.8001 certified_volume=1.000000",
+      "check": {
+        "raw": "fcc strip [1.9895,1.9905] M=13 N=20000 terms=661 slack=[0.7984907 +/- 9.48e-13] leaves=64212 first_order=37900 second_order=26312 certified=True worst_lower_bound=[3.1386816e-5 +/- 1.42e-12]",
+        "leaves": 64212,
+        "first_order": 37900,
+        "second_order": 26312,
+        "certified": true,
+        "worst_lower_bound": "[3.1386816e-5 +/- 1.42e-12]",
+        "slack": "[0.7984907 +/- 9.48e-13]"
+      },
+      "cert_sha256": "bc586efda6e015c41c1816b3ee61de2b6b2a67efbe025ba228d86e9d8f1c1f3b"
+    },
+    {
+      "ok": false,
+      "mid": 1.94,
+      "width": 0.001,
+      "pad": 0.01078,
+      "search_sec": 60.1,
+      "search_line": "TIMEOUT>60s"
+    },
+    {
+      "ok": true,
+      "mid": 1.98,
+      "s1": "1.9795",
+      "s2": "1.9805",
+      "width": 0.001,
+      "pad": 0.00902,
+      "delta": 0.007406,
+      "search_sec": 23.39,
+      "check_sec": 14.51,
+      "search_line": "fcc sigma=1.9800 CERT_NO_ZERO(f64) nodes=164591 open=0 min|Ztrunc| centre=1.7308 slack=0.8534 certified_volume=1.000000",
+      "check": {
+        "raw": "fcc strip [1.9795,1.9805] M=13 N=20000 terms=661 slack=[0.8518263 +/- 9.52e-13] leaves=82296 first_order=38684 second_order=43612 certified=True worst_lower_bound=[3.1998539e-5 +/- 1.49e-12]",
+        "leaves": 82296,
+        "first_order": 38684,
+        "second_order": 43612,
+        "certified": true,
+        "worst_lower_bound": "[3.1998539e-5 +/- 1.49e-12]",
+        "slack": "[0.8518263 +/- 9.52e-13]"
+      },
+      "cert_sha256": "dcf0c223735a44e1ed74132af8f4d9bff5fd4baea79efc85bf59a68cc38e4c1c"
+    },
+    {
+      "ok": true,
+      "mid": 1.97,
+      "s1": "1.9695",
+      "s2": "1.9705",
+      "width": 0.001,
+      "pad": 0.00941,
+      "delta": 0.007748,
+      "search_sec": 29.4,
+      "check_sec": 20.6,
+      "search_line": "fcc sigma=1.9700 CERT_NO_ZERO(f64) nodes=204571 open=0 min|Ztrunc| centre=1.7278 slack=0.9111 certified_volume=1.000000",
+      "check": {
+        "raw": "fcc strip [1.9695,1.9705] M=13 N=20000 terms=661 slack=[0.9094250 +/- 9.55e-13] leaves=102286 first_order=38970 second_order=63316 certified=True worst_lower_bound=[5.2414422e-6 +/- 1.53e-12]",
+        "leaves": 102286,
+        "first_order": 38970,
+        "second_order": 63316,
+        "certified": true,
+        "worst_lower_bound": "[5.2414422e-6 +/- 1.53e-12]",
+        "slack": "[0.9094250 +/- 9.55e-13]"
+      },
+      "cert_sha256": "6cc89a8915d6f2a1c59e4214594aadda783c38e48929e450f45123b86f0e6b5c"
+    },
+    {
+      "ok": true,
+      "mid": 1.96,
+      "s1": "1.9595",
+      "s2": "1.9605",
+      "width": 0.001,
+      "pad": 0.00983,
+      "delta": 0.008115,
+      "search_sec": 39.6,
+      "check_sec": 27.16,
+      "search_line": "fcc sigma=1.9600 CERT_NO_ZERO(f64) nodes=282015 open=0 min|Ztrunc| centre=1.7245 slack=0.9734 certified_volume=1.000000",
+      "check": {
+        "raw": "fcc strip [1.9595,1.9605] M=13 N=20000 terms=661 slack=[0.9716968 +/- 9.57e-13] leaves=141008 first_order=39100 second_order=101908 certified=True worst_lower_bound=[2.7324346e-5 +/- 1.55e-12]",
+        "leaves": 141008,
+        "first_order": 39100,
+        "second_order": 101908,
+        "certified": true,
+        "worst_lower_bound": "[2.7324346e-5 +/- 1.55e-12]",
+        "slack": "[0.9716968 +/- 9.57e-13]"
+      },
+      "cert_sha256": "4b9fde9b948fd0586a9cffc5b2c57386dddc769de7cdfd699c46a357865c7055"
+    },
+    {
+      "ok": true,
+      "mid": 1.95,
+      "s1": "1.9495",
+      "s2": "1.9505",
+      "width": 0.001,
+      "pad": 0.01029,
+      "delta": 0.008512,
+      "search_sec": 59.78,
+      "check_sec": 45.63,
+      "search_line": "fcc sigma=1.9500 CERT_NO_ZERO(f64) nodes=421927 open=0 min|Ztrunc| centre=1.7209 slack=1.0409 certified_volume=1.000000",
+      "check": {
+        "raw": "fcc strip [1.9495,1.9505] M=13 N=20000 terms=661 slack=[1.039099 +/- 9.60e-13] leaves=210964 first_order=39496 second_order=171468 certified=True worst_lower_bound=[2.7238317e-5 +/- 1.55e-12]",
+        "leaves": 210964,
+        "first_order": 39496,
+        "second_order": 171468,
+        "certified": true,
+        "worst_lower_bound": "[2.7238317e-5 +/- 1.55e-12]",
+        "slack": "[1.039099 +/- 9.60e-13]"
+      },
+      "cert_sha256": "5efa5916618577be31e5ec49e5582d4481bfe490183304414b53f10e9ac39ab6"
+    },
+    {
+      "ok": false,
+      "mid": 1.945,
+      "width": 0.001,
+      "pad": 0.01053,
+      "search_sec": 80.11,
+      "search_line": "TIMEOUT>80s"
+    }
+  ]
+}

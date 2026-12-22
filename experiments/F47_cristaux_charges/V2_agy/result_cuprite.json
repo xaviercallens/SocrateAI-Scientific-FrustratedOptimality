@@ -1,0 +1,115 @@
+{
+  "group": "F47",
+  "dom": 2.1536,
+  "target": 2.1,
+  "best": {
+    "ok": true,
+    "mid": 2.12,
+    "s1": "2.1195",
+    "s2": "2.1205",
+    "width": 0.001,
+    "pad": 0.00183,
+    "delta": 0.001156,
+    "search_sec": 64.79,
+    "check_sec": 44.09,
+    "search_line": "cuprite sigma=2.1200 CERT_NO_ZERO(f64) nodes=921607 open=0 min|Ztrunc| centre=0.1792 slack=0.1421 certified_volume=1.000000",
+    "check": {
+      "raw": "cuprite strip [2.1195,2.1205] M=13 N=20000 terms=339 slack=[0.1414561 +/- 5.63e-14] leaves=460804 first_order=187422 second_order=273382 certified=True worst_lower_bound=[5.7574660e-7 +/- 8.88e-14]",
+      "leaves": 460804,
+      "first_order": 187422,
+      "second_order": 273382,
+      "certified": true,
+      "worst_lower_bound": "[5.7574660e-7 +/- 8.88e-14]",
+      "slack": "[0.1414561 +/- 5.63e-14]"
+    },
+    "cert_sha256": "e7df9e3b0ef59131ab032295850a5e1f0500abaad42465ef31691c9f75a670a0"
+  },
+  "controls": {
+    "drop_leaf": {
+      "rc": 2,
+      "sec": 0.5,
+      "summary": "control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 460803, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf"
+    },
+    "plant": {
+      "rc": 0,
+      "sec": 0.8,
+      "summary": "cuprite strip [2.1195,2.1205] M=13 N=20000 terms=338 slack=[0.1412420 +/- 5.63e-14] leaves=460804 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.21005324 +/- 7.29e-14] | control C3_planted_zero_not_certified: pass"
+    },
+    "sound": {
+      "rc": 0,
+      "sec": 0.93,
+      "summary": "control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[6.63638e-4 +/- 4.68e-17]', 'slack_decomposition': true}"
+    }
+  },
+  "width_005_test": {
+    "ok": true,
+    "mid": 2.125,
+    "s1": "2.1225",
+    "s2": "2.1275",
+    "width": 0.005,
+    "pad": 0.00702,
+    "delta": 0.005669,
+    "search_sec": 62.26,
+    "check_sec": 40.83,
+    "search_line": "cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=861167 open=0 min|Ztrunc| centre=0.1798 slack=0.1425 certified_volume=1.000000",
+    "check": {
+      "raw": "cuprite strip [2.1225,2.1275] M=13 N=20000 terms=339 slack=[0.1411632 +/- 5.62e-14] leaves=430584 first_order=184166 second_order=246418 certified=True worst_lower_bound=[1.5734042e-7 +/- 1.00e-13]",
+      "leaves": 430584,
+      "first_order": 184166,
+      "second_order": 246418,
+      "certified": true,
+      "worst_lower_bound": "[1.5734042e-7 +/- 1.00e-13]",
+      "slack": "[0.1411632 +/- 5.62e-14]"
+    },
+    "cert_sha256": "e005550d615d3a59d2614df7ad8c839791f23dddb9a51725552ab597c97b06f6"
+  },
+  "attempts_count": 4,
+  "attempts": [
+    {
+      "ok": false,
+      "mid": 2.1,
+      "width": 0.001,
+      "pad": 0.00198,
+      "search_sec": 90.12,
+      "search_line": "TIMEOUT>90s"
+    },
+    {
+      "ok": true,
+      "mid": 2.12,
+      "s1": "2.1195",
+      "s2": "2.1205",
+      "width": 0.001,
+      "pad": 0.00183,
+      "delta": 0.001156,
+      "search_sec": 64.79,
+      "check_sec": 44.09,
+      "search_line": "cuprite sigma=2.1200 CERT_NO_ZERO(f64) nodes=921607 open=0 min|Ztrunc| centre=0.1792 slack=0.1421 certified_volume=1.000000",
+      "check": {
+        "raw": "cuprite strip [2.1195,2.1205] M=13 N=20000 terms=339 slack=[0.1414561 +/- 5.63e-14] leaves=460804 first_order=187422 second_order=273382 certified=True worst_lower_bound=[5.7574660e-7 +/- 8.88e-14]",
+        "leaves": 460804,
+        "first_order": 187422,
+        "second_order": 273382,
+        "certified": true,
+        "worst_lower_bound": "[5.7574660e-7 +/- 8.88e-14]",
+        "slack": "[0.1414561 +/- 5.63e-14]"
+      },
+      "cert_sha256": "e7df9e3b0ef59131ab032295850a5e1f0500abaad42465ef31691c9f75a670a0"
+    },
+    {
+      "ok": false,
+      "mid": 2.11,
+      "width": 0.001,
+      "pad": 0.0019,
+      "search_sec": 70.12,
+      "search_line": "TIMEOUT>70s"
+    },
+    {
+      "ok": false,
+      "mid": 2.115,
+      "width": 0.001,
+      "pad": 0.00186,
+      "search_sec": 70.11,
+      "search_line": "TIMEOUT>70s"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "group": "F47",
+  "dom": 2.5009,
+  "target": 2.45,
+  "best": {
+    "ok": true,
+    "mid": 2.295,
+    "s1": "2.2945",
+    "s2": "2.2955",
+    "width": 0.001,
+    "pad": 0.00989,
+    "delta": 0.008167,
+    "search_sec": 57.25,
+    "check_sec": 37.63,
+    "search_line": "perovA sigma=2.2950 CERT_NO_ZERO(f64) nodes=365971 open=0 min|Ztrunc| centre=0.9578 slack=0.5789 certified_volume=1.000000",
+    "check": {
+      "raw": "perovA strip [2.2945,2.2955] M=13 N=20000 terms=724 slack=[0.5772036 +/- 1.21e-12] leaves=182986 first_order=82634 second_order=100352 certified=True worst_lower_bound=[4.8588411e-6 +/- 1.71e-12]",
+      "leaves": 182986,
+      "first_order": 82634,
+      "second_order": 100352,
+      "certified": true,
+      "worst_lower_bound": "[4.8588411e-6 +/- 1.71e-12]",
+      "slack": "[0.5772036 +/- 1.21e-12]"
+    },
+    "cert_sha256": "64b5c341e12daa82ad169a4eda445fc28504e2f63e43abe920d30c59aaa4d8fb"
+  },
+  "controls": {
+    "drop_leaf": {
+      "rc": 2,
+      "sec": 0.19,
+      "summary": "control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 182985, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf"
+    },
+    "plant": {
+      "rc": 0,
+      "sec": 0.51,
+      "summary": "perovA strip [2.2945,2.2955] M=13 N=20000 terms=723 slack=[0.5755081 +/- 1.21e-12] leaves=182986 first_order=10 second_order=1 certified=False worst_lower_bound=[-0.16291991 +/- 1.80e-12] | control C3_planted_zero_not_certified: pass"
+    },
+    "sound": {
+      "rc": 0,
+      "sec": 1.03,
+      "summary": "control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00682973 +/- 7.14e-16]', 'slack_decomposition': true}"
+    }
+  },
+  "width_005_test": {
+    "ok": true,
+    "mid": 2.3,
+    "s1": "2.2975",
+    "s2": "2.3025",
+    "width": 0.005,
+    "pad": 0.04708,
+    "delta": 0.040505,
+    "search_sec": 57.39,
+    "check_sec": 37.05,
+    "search_line": "perovA sigma=2.3000 CERT_NO_ZERO(f64) nodes=366683 open=0 min|Ztrunc| centre=0.9711 slack=0.6029 certified_volume=1.000000",
+    "check": {
+      "raw": "perovA strip [2.2975,2.3025] M=13 N=20000 terms=724 slack=[0.5963613 +/- 1.21e-12] leaves=183342 first_order=82766 second_order=100576 certified=True worst_lower_bound=[4.2645277e-6 +/- 1.93e-12]",
+      "leaves": 183342,
+      "first_order": 82766,
+      "second_order": 100576,
+      "certified": true,
+      "worst_lower_bound": "[4.2645277e-6 +/- 1.93e-12]",
+      "slack": "[0.5963613 +/- 1.21e-12]"
+    },
+    "cert_sha256": "67827fe24f1da936ff23152de06dae82fd1d48bdb1f504f0d58941080b733e82"
+  },
+  "attempts_count": 9,
+  "attempts": [
+    {
+      "ok": true,
+      "mid": 2.45,
+      "s1": "2.4495",
+      "s2": "2.4505",
+      "width": 0.001,
+      "pad": 0.00719,
+      "delta": 0.005814,
+      "search_sec": 3.24,
+      "check_sec": 1.88,
+      "search_line": "perovA sigma=2.4500 CERT_NO_ZERO(f64) nodes=19995 open=0 min|Ztrunc| centre=1.2826 slack=0.2905 certified_volume=1.000000",
+      "check": {
+        "raw": "perovA strip [2.4495,2.4505] M=13 N=20000 terms=724 slack=[0.2891241 +/- 6.10e-13] leaves=9998 first_order=8010 second_order=1988 certified=True worst_lower_bound=[3.1988259e-6 +/- 1.18e-12]",
+        "leaves": 9998,
+        "first_order": 8010,
+        "second_order": 1988,
+        "certified": true,
+        "worst_lower_bound": "[3.1988259e-6 +/- 1.18e-12]",
+        "slack": "[0.2891241 +/- 6.10e-13]"
+      },
+      "cert_sha256": "791175d25bcaad6816b9646c49ad9a16da9e6cb12070b38108ba26ca7645abe4"
+    },
+    {
+      "ok": true,
+      "mid": 2.4,
+      "s1": "2.3995",
+      "s2": "2.4005",
+      "width": 0.001,
+      "pad": 0.00791,
+      "delta": 0.006442,
+      "search_sec": 6.58,
+      "check_sec": 3.89,
+      "search_line": "perovA sigma=2.4000 CERT_NO_ZERO(f64) nodes=40595 open=0 min|Ztrunc| centre=1.1955 slack=0.3606 certified_volume=1.000000",
+      "check": {
+        "raw": "perovA strip [2.3995,2.4005] M=13 N=20000 terms=724 slack=[0.3591046 +/- 6.14e-13] leaves=20298 first_order=12608 second_order=7690 certified=True worst_lower_bound=[4.1245305e-5 +/- 1.08e-12]",
+        "leaves": 20298,
+        "first_order": 12608,
+        "second_order": 7690,
+        "certified": true,
+        "worst_lower_bound": "[4.1245305e-5 +/- 1.08e-12]",
+        "slack": "[0.3591046 +/- 6.14e-13]"
+      },
+      "cert_sha256": "63e69e702426b23680749dc6ab8e1f8f8607b010546e899335d1b6d16532b858"
+    },
+    {
+      "ok": true,
+      "mid": 2.35,
+      "s1": "2.3495",
+      "s2": "2.3505",
+      "width": 0.001,
+      "pad": 0.00876,
+      "delta": 0.007183,
+      "search_sec": 21.69,
+      "check_sec": 11.56,
+      "search_line": "perovA sigma=2.3500 CERT_NO_ZERO(f64) nodes=119799 open=0 min|Ztrunc| centre=1.0923 slack=0.4501 certified_volume=1.000000",
+      "check": {
+        "raw": "perovA strip [2.3495,2.3505] M=13 N=20000 terms=724 slack=[0.4485650 +/- 6.15e-13] leaves=59900 first_order=31444 second_order=28456 certified=True worst_lower_bound=[1.0722066e-6 +/- 1.19e-12]",
+        "leaves": 59900,
+        "first_order": 31444,
+        "second_order": 28456,
+        "certified": true,
+        "worst_lower_bound": "[1.0722066e-6 +/- 1.19e-12]",
+        "slack": "[0.4485650 +/- 6.15e-13]"
+      },
+      "cert_sha256": "ba564e78ef63cea4b315362c52c12bcd44f1ca8500cce1e8785c8293d8eff445"
+    },
+    {
+      "ok": true,
+      "mid": 2.3,
+      "s1": "2.2995",
+      "s2": "2.3005",
+      "width": 0.001,
+      "pad": 0.00978,
+      "delta": 0.008069,
+      "search_sec": 52.85,
+      "check_sec": 31.98,
+      "search_line": "perovA sigma=2.3000 CERT_NO_ZERO(f64) nodes=327671 open=0 min|Ztrunc| centre=0.9711 slack=0.5656 certified_volume=1.000000",
+      "check": {
+        "raw": "perovA strip [2.2995,2.3005] M=13 N=20000 terms=724 slack=[0.5639248 +/- 1.21e-12] leaves=163836 first_order=75430 second_order=88406 certified=True worst_lower_bound=[5.3762317e-6 +/- 1.80e-12]",
+        "leaves": 163836,
+        "first_order": 75430,
+        "second_order": 88406,
+        "certified": true,
+        "worst_lower_bound": "[5.3762317e-6 +/- 1.80e-12]",
+        "slack": "[0.5639248 +/- 1.21e-12]"
+      },
+      "cert_sha256": "7dc5e424805d5531a76943455904fa3f22fee3879a861252ffb46a76b5eacc02"
+    },
+    {
+      "ok": false,
+      "mid": 2.25,
+      "width": 0.001,
+      "pad": 0.01101,
+      "search_sec": 55.11,
+      "search_line": "TIMEOUT>55s"
+    },
+    {
+      "ok": false,
+      "mid": 2.275,
+      "width": 0.001,
+      "pad": 0.01037,
+      "search_sec": 65.11,
+      "search_line": "TIMEOUT>65s"
+    },
+    {
+      "ok": false,
+      "mid": 2.285,
+      "width": 0.001,
+      "pad": 0.01012,
+      "search_sec": 65.11,
+      "search_line": "TIMEOUT>65s"
+    },
+    {
+      "ok": false,
+      "mid": 2.29,
+      "width": 0.001,
+      "pad": 0.01001,
+      "search_sec": 65.01,
+      "search_line": "TIMEOUT>65s"
+    },
+    {
+      "ok": true,
+      "mid": 2.295,
+      "s1": "2.2945",
+      "s2": "2.2955",
+      "width": 0.001,
+      "pad": 0.00989,
+      "delta": 0.008167,
+      "search_sec": 57.25,
+      "check_sec": 37.63,
+      "search_line": "perovA sigma=2.2950 CERT_NO_ZERO(f64) nodes=365971 open=0 min|Ztrunc| centre=0.9578 slack=0.5789 certified_volume=1.000000",
+      "check": {
+        "raw": "perovA strip [2.2945,2.2955] M=13 N=20000 terms=724 slack=[0.5772036 +/- 1.21e-12] leaves=182986 first_order=82634 second_order=100352 certified=True worst_lower_bound=[4.8588411e-6 +/- 1.71e-12]",
+        "leaves": 182986,
+        "first_order": 82634,
+        "second_order": 100352,
+        "certified": true,
+        "worst_lower_bound": "[4.8588411e-6 +/- 1.71e-12]",
+        "slack": "[0.5772036 +/- 1.21e-12]"
+      },
+      "cert_sha256": "64b5c341e12daa82ad169a4eda445fc28504e2f63e43abe920d30c59aaa4d8fb"
+    }
+  ]
+}

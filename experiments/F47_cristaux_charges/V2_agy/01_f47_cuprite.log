@@ -1,0 +1,19 @@
+UTC_START=2026-12-22T13:57:25Z
+=== F46 & F47 V2 CERTIFICATION RUNNER (SEQUENTIAL, nice -n 19) ===
+
+====================================================================
+MATERIAL cuprite (F47) | dom=2.1536 | PREREG target=2.1 | q_max=2
+====================================================================
+  [SEARCH] cuprite mid=2.1000 w=0.001 pad=0.00198 (delta=0.00129) cap=3000000 (90.12s): TIMEOUT>90s
+  [SEARCH] cuprite mid=2.1200 w=0.001 pad=0.00183 (delta=0.00116) cap=3000000 (64.79s): cuprite sigma=2.1200 CERT_NO_ZERO(f64) nodes=921607 open=0 min|Ztrunc| centre=0.1792 slack=0.1421 certified_volume=1.000000
+  [CHECK ] cuprite [2.1195,2.1205] rc=0 (44.09s) sha=e7df9e3b0ef591... | cuprite strip [2.1195,2.1205] M=13 N=20000 terms=339 slack=[0.1414561 +/- 5.63e-14] leaves=460804 first_order=187422 second_order=273382 certified=True worst_lower_bound=[5.7574660e-7 +/- 8.88e-14]
+  [SEARCH] cuprite mid=2.1100 w=0.001 pad=0.00190 (delta=0.00122) cap=3500000 (70.12s): TIMEOUT>70s
+  [SEARCH] cuprite mid=2.1150 w=0.001 pad=0.00186 (delta=0.00119) cap=3500000 (70.11s): TIMEOUT>70s
+  [CTRL  ] cuprite drop_leaf: rc=2 (0.5s) | control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 460803, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf
+  [CTRL  ] cuprite plant    : rc=0 (0.8s) | cuprite strip [2.1195,2.1205] M=13 N=20000 terms=338 slack=[0.1412420 +/- 5.63e-14] leaves=460804 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.21005324 +/- 7.29e-14] | control C3_planted_zero_not_certified: pass
+  [CTRL  ] cuprite sound    : rc=0 (0.93s) | control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[6.63638e-4 +/- 4.68e-17]', 'slack_decomposition': true}
+  [SEARCH] cuprite mid=2.1250 w=0.005 pad=0.00702 (delta=0.00567) cap=3000000 (62.26s): cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=861167 open=0 min|Ztrunc| centre=0.1798 slack=0.1425 certified_volume=1.000000
+  [CHECK ] cuprite [2.1225,2.1275] rc=0 (40.83s) sha=e005550d615d3a... | cuprite strip [2.1225,2.1275] M=13 N=20000 terms=339 slack=[0.1411632 +/- 5.62e-14] leaves=430584 first_order=184166 second_order=246418 certified=True worst_lower_bound=[1.5734042e-7 +/- 1.00e-13]
+
+BATCH DONE in 451.5s (['cuprite'])
+UTC_END=2026-12-22T14:04:57Z

@@ -1,0 +1,22 @@
+UTC_START=2026-12-22T14:15:04Z
+=== F46 & F47 V2 CERTIFICATION RUNNER (SEQUENTIAL, nice -n 19) ===
+
+====================================================================
+MATERIAL perovB (F47) | dom=2.0208 | PREREG target=1.97 | q_max=4
+====================================================================
+  [SEARCH] perovB  mid=1.9700 w=0.001 pad=0.02620 (delta=0.02235) cap=3000000 (12.32s): perovB sigma=1.9700 CERT_NO_ZERO(f64) nodes=85899 open=0 min|Ztrunc| centre=5.3896 slack=3.5664 certified_volume=1.000000
+  [CHECK ] perovB  [1.9695,1.9705] rc=0 (7.52s) sha=d5d573e51c1776... | perovB strip [1.9695,1.9705] M=13 N=20000 terms=656 slack=[3.562574 +/- 4.92e-12] leaves=42950 first_order=20652 second_order=22298 certified=True worst_lower_bound=[1.4736531e-4 +/- 6.88e-12]
+  [SEARCH] perovB  mid=1.9200 w=0.001 pad=0.03440 (delta=0.02948) cap=2000000 (55.11s): TIMEOUT>55s
+  [SEARCH] perovB  mid=1.9450 w=0.001 pad=0.02987 (delta=0.02554) cap=3000000 (34.26s): perovB sigma=1.9450 CERT_NO_ZERO(f64) nodes=239851 open=0 min|Ztrunc| centre=4.9840 slack=4.1696 certified_volume=1.000000
+  [CHECK ] perovB  [1.9445,1.9455] rc=0 (24.78s) sha=e4695b31ab719d... | perovB strip [1.9445,1.9455] M=13 N=20000 terms=656 slack=[4.165321 +/- 4.95e-12] leaves=119926 first_order=32176 second_order=87750 certified=True worst_lower_bound=[9.0042057e-5 +/- 6.91e-12]
+  [SEARCH] perovB  mid=1.9300 w=0.001 pad=0.03247 (delta=0.02780) cap=3000000 (65.11s): TIMEOUT>65s
+  [SEARCH] perovB  mid=1.9350 w=0.001 pad=0.03157 (delta=0.02702) cap=3000000 (60.61s): perovB sigma=1.9350 CERT_NO_ZERO(f64) nodes=420907 open=0 min|Ztrunc| centre=4.8113 slack=4.4466 certified_volume=1.000000
+  [CHECK ] perovB  [1.9345,1.9355] rc=0 (44.95s) sha=721429ef67484b... | perovB strip [1.9345,1.9355] M=13 N=20000 terms=656 slack=[4.442071 +/- 4.96e-12] leaves=210454 first_order=26968 second_order=183486 certified=True worst_lower_bound=[7.7735327e-7 +/- 7.09e-12]
+  [CTRL  ] perovB  drop_leaf: rc=2 (0.22s) | control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 210453, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf
+  [CTRL  ] perovB  plant    : rc=0 (0.53s) | perovB strip [1.9345,1.9355] M=13 N=20000 terms=655 slack=[4.442071 +/- 4.96e-12] leaves=210454 first_order=0 second_order=0 certified=False worst_lower_bound=[-4.9772574 +/- 5.75e-12] | control C3_planted_zero_not_certified: pass
+  [CTRL  ] perovB  sound    : rc=0 (0.92s) | control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.0126561 +/- 1.30e-15]', 'slack_decomposition': true}
+  [SEARCH] perovB  mid=1.9400 w=0.005 pad=0.15257 (delta=0.13224) cap=3000000 (50.27s): perovB sigma=1.9400 CERT_NO_ZERO(f64) nodes=353795 open=0 min|Ztrunc| centre=4.8776 slack=4.4272 certified_volume=1.000000
+  [CHECK ] perovB  [1.9375,1.9425] rc=0 (39.04s) sha=afe0d414ec4c33... | perovB strip [1.9375,1.9425] M=13 N=20000 terms=656 slack=[4.406869 +/- 4.96e-12] leaves=176898 first_order=27094 second_order=149804 certified=True worst_lower_bound=[5.0730835e-5 +/- 6.83e-12]
+
+BATCH DONE in 396.8s (['perovB'])
+UTC_END=2026-12-22T14:21:41Z

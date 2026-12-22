@@ -1,0 +1,32 @@
+UTC_START=2026-12-22T13:29:12Z
+=== F46 & F47 V2 CERTIFICATION RUNNER (SEQUENTIAL, nice -n 19) ===
+
+====================================================================
+MATERIAL cs (F46) | dom=2.2895 | PREREG target=2.24 | q_max=1
+====================================================================
+  [SEARCH] cs      mid=2.2400 w=0.001 pad=0.02000 (delta=0.00562) cap=20000000 (1.14s): cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4779 open=0 min|Ztrunc| centre=2.7245 slack=0.5806 certified_volume=1.000000
+  [CHECK ] cs      [2.2395,2.2405] rc=0 (0.76s) sha=72a2410bba5fe2... | cs strip [2.2395,2.2405] M=13 N=20000 terms=852 slack=[0.5661846 +/- 1.74e-12] leaves=2390 first_order=2306 second_order=84 certified=True worst_lower_bound=[8.7576542e-4 +/- 2.61e-12]
+  [SEARCH] cs      mid=2.2200 w=0.001 pad=0.00733 (delta=0.00594) cap=2500000 (1.49s): cs sigma=2.2200 CERT_NO_ZERO(f64) nodes=6923 open=0 min|Ztrunc| centre=2.6656 slack=0.6215 certified_volume=1.000000
+  [CHECK ] cs      [2.2195,2.2205] rc=0 (0.89s) sha=39e39218e98c39... | cs strip [2.2195,2.2205] M=13 N=20000 terms=852 slack=[0.6201023 +/- 1.76e-12] leaves=3462 first_order=3066 second_order=396 certified=True worst_lower_bound=[3.7793075e-5 +/- 2.63e-12]
+  [SEARCH] cs      mid=2.2000 w=0.001 pad=0.00773 (delta=0.00629) cap=2500000 (1.92s): cs sigma=2.2000 CERT_NO_ZERO(f64) nodes=9463 open=0 min|Ztrunc| centre=2.6049 slack=0.6814 certified_volume=1.000000
+  [CHECK ] cs      [2.1995,2.2005] rc=0 (1.17s) sha=7e0f8d45c89fcb... | cs strip [2.1995,2.2005] M=13 N=20000 terms=852 slack=[0.6799124 +/- 1.76e-12] leaves=4732 first_order=3736 second_order=996 certified=True worst_lower_bound=[1.4210156e-4 +/- 2.63e-12]
+  [SEARCH] cs      mid=2.1800 w=0.001 pad=0.00818 (delta=0.00667) cap=2500000 (2.84s): cs sigma=2.1800 CERT_NO_ZERO(f64) nodes=13267 open=0 min|Ztrunc| centre=2.5262 slack=0.7479 certified_volume=1.000000
+  [CHECK ] cs      [2.1795,2.1805] rc=0 (1.67s) sha=077a08782ef2e2... | cs strip [2.1795,2.1805] M=13 N=20000 terms=852 slack=[0.7463657 +/- 1.76e-12] leaves=6634 first_order=4382 second_order=2252 certified=True worst_lower_bound=[3.2645270e-4 +/- 2.71e-12]
+  [SEARCH] cs      mid=2.1600 w=0.001 pad=0.00866 (delta=0.00709) cap=2500000 (3.68s): cs sigma=2.1600 CERT_NO_ZERO(f64) nodes=18255 open=0 min|Ztrunc| centre=2.4590 slack=0.8219 certified_volume=1.000000
+  [CHECK ] cs      [2.1595,2.1605] rc=0 (2.24s) sha=072a637b1c8b0b... | cs strip [2.1595,2.1605] M=13 N=20000 terms=852 slack=[0.8203250 +/- 1.77e-12] leaves=9128 first_order=5072 second_order=4056 certified=True worst_lower_bound=[2.9378995e-4 +/- 2.70e-12]
+  [SEARCH] cs      mid=2.1400 w=0.001 pad=0.00918 (delta=0.00755) cap=2500000 (4.64s): cs sigma=2.1400 CERT_NO_ZERO(f64) nodes=24579 open=0 min|Ztrunc| centre=2.3825 slack=0.9044 certified_volume=1.000000
+  [CHECK ] cs      [2.1395,2.1405] rc=0 (3.28s) sha=686ed5c0299425... | cs strip [2.1395,2.1405] M=13 N=20000 terms=852 slack=[0.9027856 +/- 1.77e-12] leaves=12290 first_order=5386 second_order=6904 certified=True worst_lower_bound=[4.4691375e-4 +/- 2.64e-12]
+  [SEARCH] cs      mid=2.1200 w=0.001 pad=0.00976 (delta=0.00806) cap=2500000 (7.87s): cs sigma=2.1200 CERT_NO_ZERO(f64) nodes=39903 open=0 min|Ztrunc| centre=2.2060 slack=0.9966 certified_volume=1.000000
+  [CHECK ] cs      [2.1195,2.1205] rc=0 (5.51s) sha=0f78059f6d125b... | cs strip [2.1195,2.1205] M=13 N=20000 terms=852 slack=[0.9948993 +/- 1.77e-12] leaves=19952 first_order=5552 second_order=14400 certified=True worst_lower_bound=[8.6961910e-5 +/- 2.71e-12]
+  [SEARCH] cs      mid=2.1000 w=0.001 pad=0.01040 (delta=0.00861) cap=2500000 (14.15s): cs sigma=2.1000 CERT_NO_ZERO(f64) nodes=74739 open=0 min|Ztrunc| centre=2.1268 slack=1.0998 certified_volume=1.000000
+  [CHECK ] cs      [2.0995,2.1005] rc=0 (10.6s) sha=cfe7c024436390... | cs strip [2.0995,2.1005] M=13 N=20000 terms=852 slack=[1.098003 +/- 3.33e-12] leaves=37370 first_order=5632 second_order=31738 certified=True worst_lower_bound=[2.9493389e-5 +/- 4.40e-12]
+  [SEARCH] cs      mid=2.0800 w=0.001 pad=0.01111 (delta=0.00922) cap=2500000 (25.77s): cs sigma=2.0800 CERT_NO_ZERO(f64) nodes=133507 open=0 min|Ztrunc| centre=2.0297 slack=1.2155 certified_volume=1.000000
+  [CHECK ] cs      [2.0795,2.0805] rc=0 (21.08s) sha=ce9a8c78527d83... | cs strip [2.0795,2.0805] M=13 N=20000 terms=852 slack=[1.213655 +/- 3.48e-12] leaves=66754 first_order=6000 second_order=60754 certified=True worst_lower_bound=[1.7291583e-4 +/- 4.86e-12]
+  [SEARCH] cs      mid=2.0600 w=0.001 pad=0.01189 (delta=0.00991) cap=2500000 (47.09s): cs sigma=2.0600 CERT_NO_ZERO(f64) nodes=235111 open=0 min|Ztrunc| centre=1.9306 slack=1.3457 certified_volume=1.000000
+  [CHECK ] cs      [2.0595,2.0605] rc=0 (33.87s) sha=df13cacc6f920c... | cs strip [2.0595,2.0605] M=13 N=20000 terms=852 slack=[1.343678 +/- 3.51e-12] leaves=117556 first_order=6744 second_order=110812 certified=True worst_lower_bound=[2.8012950e-5 +/- 4.45e-12]
+  [SEARCH] cs      mid=2.0400 w=0.001 pad=0.01276 (delta=0.01066) cap=2500000 (75.1s): TIMEOUT>75s
+  [SEARCH] cs      mid=2.0550 w=0.001 pad=0.01210 (delta=0.01009) cap=4000000 (51.3s): cs sigma=2.0550 CERT_NO_ZERO(f64) nodes=271027 open=0 min|Ztrunc| centre=1.9093 slack=1.3807 certified_volume=1.000000
+  [CHECK ] cs      [2.0545,2.0555] rc=0 (40.24s) sha=7b4e2eeba260da... | cs strip [2.0545,2.0555] M=13 N=20000 terms=852 slack=[1.378672 +/- 3.51e-12] leaves=135514 first_order=6884 second_order=128630 certified=True worst_lower_bound=[6.6008636e-6 +/- 4.56e-12]
+  [SEARCH] cs      mid=2.0500 w=0.001 pad=0.01232 (delta=0.01027) cap=4000000 (60.73s): cs sigma=2.0500 CERT_NO_ZERO(f64) nodes=317335 open=0 min|Ztrunc| centre=1.8847 slack=1.4168 certified_volume=1.000000
+  [CHECK ] cs      [2.0495,2.0505] rc=0 (45.86s) sha=0300bdbaccc743... | cs strip [2.0495,2.0505] M=13 N=20000 terms=852 slack=[1.414733 +/- 3.52e-12] leaves=158668 first_order=7070 second_order=151598 certified=True worst_lower_bound=[7.8256171e-5 +/- 4.57e-12]
+  [SEARCH] cs      mid=2.0450 w=0.001 pad=0.01254 (delta=0.01047) cap=4000000 (74.04s): cs sigma=2.0450 CERT_NO_ZERO(f64) nodes=389887 open=0 min|Ztrunc| centre=1.8343 slack=1.4540 certified_volume=1.000000

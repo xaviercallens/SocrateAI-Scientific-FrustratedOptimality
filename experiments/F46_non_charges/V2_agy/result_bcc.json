@@ -1,0 +1,151 @@
+{
+  "group": "F46",
+  "dom": 2.3615,
+  "target": 2.31,
+  "best": {
+    "ok": true,
+    "mid": 2.265,
+    "s1": "2.2645",
+    "s2": "2.2655",
+    "width": 0.001,
+    "pad": 0.00206,
+    "delta": 0.001358,
+    "search_sec": 62.79,
+    "check_sec": 43.73,
+    "search_line": "bcc sigma=2.2650 CERT_NO_ZERO(f64) nodes=568319 open=0 min|Ztrunc| centre=0.1498 slack=0.1071 certified_volume=1.000000",
+    "check": {
+      "raw": "bcc strip [2.2645,2.2655] M=13 N=20000 terms=528 slack=[0.1063656 +/- 8.71e-14] leaves=284160 first_order=82288 second_order=201872 certified=True worst_lower_bound=[2.8618103e-6 +/- 1.39e-13]",
+      "leaves": 284160,
+      "first_order": 82288,
+      "second_order": 201872,
+      "certified": true,
+      "worst_lower_bound": "[2.8618103e-6 +/- 1.39e-13]",
+      "slack": "[0.1063656 +/- 8.71e-14]"
+    },
+    "cert_sha256": "0539df015644916d30349f214b140d6b78f5cdaf83b8a8b9306e5923a5a3f98f"
+  },
+  "controls": {
+    "drop_leaf": {
+      "rc": 2,
+      "sec": 0.29,
+      "summary": "control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 284159, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf"
+    },
+    "plant": {
+      "rc": 0,
+      "sec": 0.6,
+      "summary": "bcc strip [2.2645,2.2655] M=13 N=20000 terms=527 slack=[0.1060005 +/- 8.70e-14] leaves=284160 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.96843993 +/- 2.68e-13] | control C3_planted_zero_not_certified: pass"
+    },
+    "sound": {
+      "rc": 0,
+      "sec": 0.86,
+      "summary": "control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00110531 +/- 1.27e-16]', 'slack_decomposition': true}"
+    }
+  },
+  "width_005_test": {
+    "ok": false,
+    "mid": 2.27,
+    "width": 0.005,
+    "pad": 0.00824,
+    "search_sec": 65.11,
+    "search_line": "TIMEOUT>65s"
+  },
+  "attempts_count": 5,
+  "attempts": [
+    {
+      "ok": true,
+      "mid": 2.31,
+      "s1": "2.3095",
+      "s2": "2.3105",
+      "width": 0.001,
+      "pad": 0.00188,
+      "delta": 0.001202,
+      "search_sec": 16.8,
+      "check_sec": 9.76,
+      "search_line": "bcc sigma=2.3100 CERT_NO_ZERO(f64) nodes=148139 open=0 min|Ztrunc| centre=0.1623 slack=0.0868 certified_volume=1.000000",
+      "check": {
+        "raw": "bcc strip [2.3095,2.3105] M=13 N=20000 terms=528 slack=[0.08611742 +/- 8.65e-14] leaves=74070 first_order=40288 second_order=33782 certified=True worst_lower_bound=[1.4986727e-6 +/- 1.35e-13]",
+        "leaves": 74070,
+        "first_order": 40288,
+        "second_order": 33782,
+        "certified": true,
+        "worst_lower_bound": "[1.4986727e-6 +/- 1.35e-13]",
+        "slack": "[0.08611742 +/- 8.65e-14]"
+      },
+      "cert_sha256": "dd7cee0456d72dd835f978b33b2f01623d9acf9e3787874a07bf9b7b23efe2e2"
+    },
+    {
+      "ok": false,
+      "mid": 2.26,
+      "width": 0.001,
+      "pad": 0.00208,
+      "search_sec": 55.11,
+      "search_line": "TIMEOUT>55s"
+    },
+    {
+      "ok": true,
+      "mid": 2.285,
+      "s1": "2.2845",
+      "s2": "2.2855",
+      "width": 0.001,
+      "pad": 0.00198,
+      "delta": 0.001285,
+      "search_sec": 33.34,
+      "check_sec": 20.59,
+      "search_line": "bcc sigma=2.2850 CERT_NO_ZERO(f64) nodes=281979 open=0 min|Ztrunc| centre=0.1550 slack=0.0974 certified_volume=1.000000",
+      "check": {
+        "raw": "bcc strip [2.2845,2.2855] M=13 N=20000 terms=528 slack=[0.09674492 +/- 8.69e-14] leaves=140990 first_order=52684 second_order=88306 certified=True worst_lower_bound=[1.0858273e-7 +/- 1.36e-13]",
+        "leaves": 140990,
+        "first_order": 52684,
+        "second_order": 88306,
+        "certified": true,
+        "worst_lower_bound": "[1.0858273e-7 +/- 1.36e-13]",
+        "slack": "[0.09674492 +/- 8.69e-14]"
+      },
+      "cert_sha256": "020fbba7ee520df31a8eb4f9bb9485fa3cdd319c742225584510fa0d0881cdba"
+    },
+    {
+      "ok": true,
+      "mid": 2.27,
+      "s1": "2.2695",
+      "s2": "2.2705",
+      "width": 0.001,
+      "pad": 0.00204,
+      "delta": 0.001339,
+      "search_sec": 53.31,
+      "check_sec": 36.24,
+      "search_line": "bcc sigma=2.2700 CERT_NO_ZERO(f64) nodes=473735 open=0 min|Ztrunc| centre=0.1512 slack=0.1046 certified_volume=1.000000",
+      "check": {
+        "raw": "bcc strip [2.2695,2.2705] M=13 N=20000 terms=528 slack=[0.1038588 +/- 8.71e-14] leaves=236868 first_order=73498 second_order=163370 certified=True worst_lower_bound=[1.1593493e-6 +/- 1.35e-13]",
+        "leaves": 236868,
+        "first_order": 73498,
+        "second_order": 163370,
+        "certified": true,
+        "worst_lower_bound": "[1.1593493e-6 +/- 1.35e-13]",
+        "slack": "[0.1038588 +/- 8.71e-14]"
+      },
+      "cert_sha256": "e1366576fe7e4f6b5e9b65de9cb4ed58204c3450c7ddca4969227162941b3adb"
+    },
+    {
+      "ok": true,
+      "mid": 2.265,
+      "s1": "2.2645",
+      "s2": "2.2655",
+      "width": 0.001,
+      "pad": 0.00206,
+      "delta": 0.001358,
+      "search_sec": 62.79,
+      "check_sec": 43.73,
+      "search_line": "bcc sigma=2.2650 CERT_NO_ZERO(f64) nodes=568319 open=0 min|Ztrunc| centre=0.1498 slack=0.1071 certified_volume=1.000000",
+      "check": {
+        "raw": "bcc strip [2.2645,2.2655] M=13 N=20000 terms=528 slack=[0.1063656 +/- 8.71e-14] leaves=284160 first_order=82288 second_order=201872 certified=True worst_lower_bound=[2.8618103e-6 +/- 1.39e-13]",
+        "leaves": 284160,
+        "first_order": 82288,
+        "second_order": 201872,
+        "certified": true,
+        "worst_lower_bound": "[2.8618103e-6 +/- 1.39e-13]",
+        "slack": "[0.1063656 +/- 8.71e-14]"
+      },
+      "cert_sha256": "0539df015644916d30349f214b140d6b78f5cdaf83b8a8b9306e5923a5a3f98f"
+    }
+  ]
+}

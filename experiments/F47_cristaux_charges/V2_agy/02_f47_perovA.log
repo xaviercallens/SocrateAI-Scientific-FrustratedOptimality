@@ -1,0 +1,28 @@
+UTC_START=2026-12-22T14:05:14Z
+=== F46 & F47 V2 CERTIFICATION RUNNER (SEQUENTIAL, nice -n 19) ===
+
+====================================================================
+MATERIAL perovA (F47) | dom=2.5009 | PREREG target=2.45 | q_max=4
+====================================================================
+  [SEARCH] perovA  mid=2.4500 w=0.001 pad=0.00719 (delta=0.00581) cap=3000000 (3.24s): perovA sigma=2.4500 CERT_NO_ZERO(f64) nodes=19995 open=0 min|Ztrunc| centre=1.2826 slack=0.2905 certified_volume=1.000000
+  [CHECK ] perovA  [2.4495,2.4505] rc=0 (1.88s) sha=791175d25bcaad... | perovA strip [2.4495,2.4505] M=13 N=20000 terms=724 slack=[0.2891241 +/- 6.10e-13] leaves=9998 first_order=8010 second_order=1988 certified=True worst_lower_bound=[3.1988259e-6 +/- 1.18e-12]
+  [SEARCH] perovA  mid=2.4000 w=0.001 pad=0.00791 (delta=0.00644) cap=2000000 (6.58s): perovA sigma=2.4000 CERT_NO_ZERO(f64) nodes=40595 open=0 min|Ztrunc| centre=1.1955 slack=0.3606 certified_volume=1.000000
+  [CHECK ] perovA  [2.3995,2.4005] rc=0 (3.89s) sha=63e69e702426b2... | perovA strip [2.3995,2.4005] M=13 N=20000 terms=724 slack=[0.3591046 +/- 6.14e-13] leaves=20298 first_order=12608 second_order=7690 certified=True worst_lower_bound=[4.1245305e-5 +/- 1.08e-12]
+  [SEARCH] perovA  mid=2.3500 w=0.001 pad=0.00876 (delta=0.00718) cap=2000000 (21.69s): perovA sigma=2.3500 CERT_NO_ZERO(f64) nodes=119799 open=0 min|Ztrunc| centre=1.0923 slack=0.4501 certified_volume=1.000000
+  [CHECK ] perovA  [2.3495,2.3505] rc=0 (11.56s) sha=ba564e78ef63ce... | perovA strip [2.3495,2.3505] M=13 N=20000 terms=724 slack=[0.4485650 +/- 6.15e-13] leaves=59900 first_order=31444 second_order=28456 certified=True worst_lower_bound=[1.0722066e-6 +/- 1.19e-12]
+  [SEARCH] perovA  mid=2.3000 w=0.001 pad=0.00978 (delta=0.00807) cap=2000000 (52.85s): perovA sigma=2.3000 CERT_NO_ZERO(f64) nodes=327671 open=0 min|Ztrunc| centre=0.9711 slack=0.5656 certified_volume=1.000000
+  [CHECK ] perovA  [2.2995,2.3005] rc=0 (31.98s) sha=7dc5e424805d55... | perovA strip [2.2995,2.3005] M=13 N=20000 terms=724 slack=[0.5639248 +/- 1.21e-12] leaves=163836 first_order=75430 second_order=88406 certified=True worst_lower_bound=[5.3762317e-6 +/- 1.80e-12]
+  [SEARCH] perovA  mid=2.2500 w=0.001 pad=0.01101 (delta=0.00914) cap=2000000 (55.11s): TIMEOUT>55s
+  [SEARCH] perovA  mid=2.2750 w=0.001 pad=0.01037 (delta=0.00858) cap=3000000 (65.11s): TIMEOUT>65s
+  [SEARCH] perovA  mid=2.2850 w=0.001 pad=0.01012 (delta=0.00837) cap=3000000 (65.11s): TIMEOUT>65s
+  [SEARCH] perovA  mid=2.2900 w=0.001 pad=0.01001 (delta=0.00827) cap=3000000 (65.01s): TIMEOUT>65s
+  [SEARCH] perovA  mid=2.2950 w=0.001 pad=0.00989 (delta=0.00817) cap=3000000 (57.25s): perovA sigma=2.2950 CERT_NO_ZERO(f64) nodes=365971 open=0 min|Ztrunc| centre=0.9578 slack=0.5789 certified_volume=1.000000
+  [CHECK ] perovA  [2.2945,2.2955] rc=0 (37.63s) sha=64b5c341e12daa... | perovA strip [2.2945,2.2955] M=13 N=20000 terms=724 slack=[0.5772036 +/- 1.21e-12] leaves=182986 first_order=82634 second_order=100352 certified=True worst_lower_bound=[4.8588411e-6 +/- 1.71e-12]
+  [CTRL  ] perovA  drop_leaf: rc=2 (0.19s) | control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 182985, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf
+  [CTRL  ] perovA  plant    : rc=0 (0.51s) | perovA strip [2.2945,2.2955] M=13 N=20000 terms=723 slack=[0.5755081 +/- 1.21e-12] leaves=182986 first_order=10 second_order=1 certified=False worst_lower_bound=[-0.16291991 +/- 1.80e-12] | control C3_planted_zero_not_certified: pass
+  [CTRL  ] perovA  sound    : rc=0 (1.03s) | control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00682973 +/- 7.14e-16]', 'slack_decomposition': true}
+  [SEARCH] perovA  mid=2.3000 w=0.005 pad=0.04708 (delta=0.04051) cap=3000000 (57.39s): perovA sigma=2.3000 CERT_NO_ZERO(f64) nodes=366683 open=0 min|Ztrunc| centre=0.9711 slack=0.6029 certified_volume=1.000000
+  [CHECK ] perovA  [2.2975,2.3025] rc=0 (37.05s) sha=67827fe24f1da9... | perovA strip [2.2975,2.3025] M=13 N=20000 terms=724 slack=[0.5963613 +/- 1.21e-12] leaves=183342 first_order=82766 second_order=100576 certified=True worst_lower_bound=[4.2645277e-6 +/- 1.93e-12]
+
+BATCH DONE in 575.8s (['perovA'])
+UTC_END=2026-12-22T14:14:49Z

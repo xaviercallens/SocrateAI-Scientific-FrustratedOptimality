@@ -1,0 +1,22 @@
+UTC_START=2026-12-22T13:50:30Z
+=== F46 & F47 V2 CERTIFICATION RUNNER (SEQUENTIAL, nice -n 19) ===
+
+====================================================================
+MATERIAL bcc (F46) | dom=2.3615 | PREREG target=2.31 | q_max=1
+====================================================================
+  [SEARCH] bcc     mid=2.3100 w=0.001 pad=0.00188 (delta=0.00120) cap=3000000 (16.8s): bcc sigma=2.3100 CERT_NO_ZERO(f64) nodes=148139 open=0 min|Ztrunc| centre=0.1623 slack=0.0868 certified_volume=1.000000
+  [CHECK ] bcc     [2.3095,2.3105] rc=0 (9.76s) sha=dd7cee0456d72d... | bcc strip [2.3095,2.3105] M=13 N=20000 terms=528 slack=[0.08611742 +/- 8.65e-14] leaves=74070 first_order=40288 second_order=33782 certified=True worst_lower_bound=[1.4986727e-6 +/- 1.35e-13]
+  [SEARCH] bcc     mid=2.2600 w=0.001 pad=0.00208 (delta=0.00138) cap=2000000 (55.11s): TIMEOUT>55s
+  [SEARCH] bcc     mid=2.2850 w=0.001 pad=0.00198 (delta=0.00129) cap=3000000 (33.34s): bcc sigma=2.2850 CERT_NO_ZERO(f64) nodes=281979 open=0 min|Ztrunc| centre=0.1550 slack=0.0974 certified_volume=1.000000
+  [CHECK ] bcc     [2.2845,2.2855] rc=0 (20.59s) sha=020fbba7ee520d... | bcc strip [2.2845,2.2855] M=13 N=20000 terms=528 slack=[0.09674492 +/- 8.69e-14] leaves=140990 first_order=52684 second_order=88306 certified=True worst_lower_bound=[1.0858273e-7 +/- 1.36e-13]
+  [SEARCH] bcc     mid=2.2700 w=0.001 pad=0.00204 (delta=0.00134) cap=3000000 (53.31s): bcc sigma=2.2700 CERT_NO_ZERO(f64) nodes=473735 open=0 min|Ztrunc| centre=0.1512 slack=0.1046 certified_volume=1.000000
+  [CHECK ] bcc     [2.2695,2.2705] rc=0 (36.24s) sha=e1366576fe7e4f... | bcc strip [2.2695,2.2705] M=13 N=20000 terms=528 slack=[0.1038588 +/- 8.71e-14] leaves=236868 first_order=73498 second_order=163370 certified=True worst_lower_bound=[1.1593493e-6 +/- 1.35e-13]
+  [SEARCH] bcc     mid=2.2650 w=0.001 pad=0.00206 (delta=0.00136) cap=3000000 (62.79s): bcc sigma=2.2650 CERT_NO_ZERO(f64) nodes=568319 open=0 min|Ztrunc| centre=0.1498 slack=0.1071 certified_volume=1.000000
+  [CHECK ] bcc     [2.2645,2.2655] rc=0 (43.73s) sha=0539df01564491... | bcc strip [2.2645,2.2655] M=13 N=20000 terms=528 slack=[0.1063656 +/- 8.71e-14] leaves=284160 first_order=82288 second_order=201872 certified=True worst_lower_bound=[2.8618103e-6 +/- 1.39e-13]
+  [CTRL  ] bcc     drop_leaf: rc=2 (0.29s) | control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 284159, 'exact_partition': false} | NO VERDICT: control failure in C1_complete_tree_drop_leaf
+  [CTRL  ] bcc     plant    : rc=0 (0.6s) | bcc strip [2.2645,2.2655] M=13 N=20000 terms=527 slack=[0.1060005 +/- 8.70e-14] leaves=284160 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.96843993 +/- 2.68e-13] | control C3_planted_zero_not_certified: pass
+  [CTRL  ] bcc     sound    : rc=0 (0.86s) | control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0} | control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00110531 +/- 1.27e-16]', 'slack_decomposition': true}
+  [SEARCH] bcc     mid=2.2700 w=0.005 pad=0.00824 (delta=0.00673) cap=3000000 (65.11s): TIMEOUT>65s
+
+BATCH DONE in 399.2s (['bcc'])
+UTC_END=2026-12-22T13:57:09Z
