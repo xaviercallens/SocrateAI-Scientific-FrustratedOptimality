@@ -1,0 +1,17 @@
+=== UTC 2026-12-23T19:29:56Z : [4B-1b] Physical JSON deleted-leaf check in Mode::Normal ===
+cuprite sigma=2.1500 CERT_NO_ZERO(f64) nodes=222047 open=0 min|Ztrunc| centre=0.1853 slack=0.1201 certified_volume=1.000000
+Mutated physical JSON: original leaves=111024, dropped index=55512 (depth=17), remaining=111023
+--- Verify unmodified 2.15 cert passes Mode::Normal (rc=0) ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 111024, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.032958351 +/- 1.16e-15]', 'lower_s1': '[0.031522599 +/- 1.97e-14]'}
+cuprite strip [2.1475,2.1525] M=13 N=20000 terms=339 slack=[0.1193424 +/- 5.56e-14] leaves=111024 first_order=78148 second_order=32876 certified=True worst_lower_bound=[1.4343648e-7 +/- 9.70e-14]
+control STRIP_CERTIFIED: pass
+unmodified_rc=0
+--- Verify physical 1-leaf-deleted JSON fails C1_complete_tree in Mode::Normal (expected rc=2) ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 111023, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree
+deleted_leaf_normal_mode_rc=2

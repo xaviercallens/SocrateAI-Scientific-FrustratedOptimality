@@ -1,0 +1,210 @@
+=== UTC 2026-12-23T19:32:42Z : Task 5a test_tail_assembly.py ===
+$ taskset -c 4,5 nice -n 19 PYTHON_ARB -I experiments/F45_alignement_cscl_zns/B/test_tail_assembly.py
+  /1       cscl c=1.51+3i j=0: overlap=True  |mid diff|=1.6876e-54  radius=8.0491e-53
+  /1       cscl c=1.51+3i j=1: overlap=True  |mid diff|=8.4924e-54  radius=4.0505e-52
+  /1       cscl c=1.51+3i j=2: overlap=True  |mid diff|=2.1367e-53  radius=1.0192e-51
+  /1       cscl c=1.51+3i j=3: overlap=True  |mid diff|=3.5841e-53  radius=1.7096e-51
+  /1       zns  c=1.51+3i j=0: overlap=True  |mid diff|=2.7344e-54  radius=2.6540e-52
+  /1       zns  c=1.51+3i j=1: overlap=True  |mid diff|=1.4510e-53  radius=1.4085e-51
+  /1       zns  c=1.51+3i j=2: overlap=True  |mid diff|=3.8501e-53  radius=3.7372e-51
+  /1       zns  c=1.51+3i j=3: overlap=True  |mid diff|=6.8104e-53  radius=6.6109e-51
+  /1       cscl c=1.55+3i j=0: overlap=True  |mid diff|=1.3799e-54  radius=8.0491e-53
+  /1       cscl c=1.55+3i j=1: overlap=True  |mid diff|=6.9440e-54  radius=4.0505e-52
+  /1       cscl c=1.55+3i j=2: overlap=True  |mid diff|=1.7472e-53  radius=1.0192e-51
+  /1       cscl c=1.55+3i j=3: overlap=True  |mid diff|=2.9307e-53  radius=1.7096e-51
+  /1       cscl c=2.0+0.5i j=0: overlap=True  |mid diff|=1.4340e-55  radius=8.0491e-53
+  /1       cscl c=2.0+0.5i j=1: overlap=True  |mid diff|=7.2161e-55  radius=4.0505e-52
+  /1       cscl c=2.0+0.5i j=2: overlap=True  |mid diff|=1.8156e-54  radius=1.0192e-51
+  /1       cscl c=2.0+0.5i j=3: overlap=True  |mid diff|=3.0454e-54  radius=1.7096e-51
+  /1       zns  c=1.55+3i j=0: overlap=True  |mid diff|=2.2114e-54  radius=2.6540e-52
+  /1       zns  c=1.55+3i j=1: overlap=True  |mid diff|=1.1735e-53  radius=1.4085e-51
+  /1       zns  c=1.55+3i j=2: overlap=True  |mid diff|=3.1137e-53  radius=3.7372e-51
+  /1       zns  c=1.55+3i j=3: overlap=True  |mid diff|=5.5079e-53  radius=6.6109e-51
+  /1       zns  c=2.0+0.5i j=0: overlap=True  |mid diff|=2.0310e-55  radius=2.6540e-52
+  /1       zns  c=2.0+0.5i j=1: overlap=True  |mid diff|=1.0778e-54  radius=1.4085e-51
+  /1       zns  c=2.0+0.5i j=2: overlap=True  |mid diff|=2.8597e-54  radius=3.7372e-51
+  /1       zns  c=2.0+0.5i j=3: overlap=True  |mid diff|=5.0584e-54  radius=6.6109e-51
+all pairs of balls overlap = True; smallest slack of the tail bound = 47.7
+control tail_assembly: pass
+rc_5a=0
+=== UTC 2026-12-23T19:32:47Z : Task 5b test_tail_assembly.py mutants ===
+$ taskset -c 4,5 nice -n 19 PYTHON_ARB -I experiments/F45_alignement_cscl_zns/B/test_tail_assembly.py mutants
+  /1       cscl c=1.51+3i j=0: overlap=True  |mid diff|=1.6876e-54  radius=8.0491e-53
+  /1       cscl c=1.51+3i j=1: overlap=True  |mid diff|=8.4924e-54  radius=4.0505e-52
+  /1       cscl c=1.51+3i j=2: overlap=True  |mid diff|=2.1367e-53  radius=1.0192e-51
+  /1       cscl c=1.51+3i j=3: overlap=True  |mid diff|=3.5841e-53  radius=1.7096e-51
+  /1       zns  c=1.51+3i j=0: overlap=True  |mid diff|=2.7344e-54  radius=2.6540e-52
+  /1       zns  c=1.51+3i j=1: overlap=True  |mid diff|=1.4510e-53  radius=1.4085e-51
+  /1       zns  c=1.51+3i j=2: overlap=True  |mid diff|=3.8501e-53  radius=3.7372e-51
+  /1       zns  c=1.51+3i j=3: overlap=True  |mid diff|=6.8104e-53  radius=6.6109e-51
+  /1       cscl c=1.55+3i j=0: overlap=True  |mid diff|=1.3799e-54  radius=8.0491e-53
+  /1       cscl c=1.55+3i j=1: overlap=True  |mid diff|=6.9440e-54  radius=4.0505e-52
+  /1       cscl c=1.55+3i j=2: overlap=True  |mid diff|=1.7472e-53  radius=1.0192e-51
+  /1       cscl c=1.55+3i j=3: overlap=True  |mid diff|=2.9307e-53  radius=1.7096e-51
+  /1       cscl c=2.0+0.5i j=0: overlap=True  |mid diff|=1.4340e-55  radius=8.0491e-53
+  /1       cscl c=2.0+0.5i j=1: overlap=True  |mid diff|=7.2161e-55  radius=4.0505e-52
+  /1       cscl c=2.0+0.5i j=2: overlap=True  |mid diff|=1.8156e-54  radius=1.0192e-51
+  /1       cscl c=2.0+0.5i j=3: overlap=True  |mid diff|=3.0454e-54  radius=1.7096e-51
+  /1       zns  c=1.55+3i j=0: overlap=True  |mid diff|=2.2114e-54  radius=2.6540e-52
+  /1       zns  c=1.55+3i j=1: overlap=True  |mid diff|=1.1735e-53  radius=1.4085e-51
+  /1       zns  c=1.55+3i j=2: overlap=True  |mid diff|=3.1137e-53  radius=3.7372e-51
+  /1       zns  c=1.55+3i j=3: overlap=True  |mid diff|=5.5079e-53  radius=6.6109e-51
+  /1       zns  c=2.0+0.5i j=0: overlap=True  |mid diff|=2.0310e-55  radius=2.6540e-52
+  /1       zns  c=2.0+0.5i j=1: overlap=True  |mid diff|=1.0778e-54  radius=1.4085e-51
+  /1       zns  c=2.0+0.5i j=2: overlap=True  |mid diff|=2.8597e-54  radius=3.7372e-51
+  /1       zns  c=2.0+0.5i j=3: overlap=True  |mid diff|=5.0584e-54  radius=6.6109e-51
+unmodified: all overlap = True; smallest slack of the tail bound = 47.7
+  /10      cscl c=1.51+3i j=0: overlap=True  |mid diff|=1.6876e-54  radius=8.0491e-54
+  /10      cscl c=1.51+3i j=1: overlap=True  |mid diff|=8.4924e-54  radius=4.0505e-53
+  /10      cscl c=1.51+3i j=2: overlap=True  |mid diff|=2.1367e-53  radius=1.0192e-52
+  /10      cscl c=1.51+3i j=3: overlap=True  |mid diff|=3.5841e-53  radius=1.7096e-52
+  /10      zns  c=1.51+3i j=0: overlap=True  |mid diff|=2.7344e-54  radius=2.6540e-53
+  /10      zns  c=1.51+3i j=1: overlap=True  |mid diff|=1.4510e-53  radius=1.4085e-52
+  /10      zns  c=1.51+3i j=2: overlap=True  |mid diff|=3.8501e-53  radius=3.7372e-52
+  /10      zns  c=1.51+3i j=3: overlap=True  |mid diff|=6.8104e-53  radius=6.6109e-52
+  /10      cscl c=1.55+3i j=0: overlap=True  |mid diff|=1.3799e-54  radius=8.0491e-54
+  /10      cscl c=1.55+3i j=1: overlap=True  |mid diff|=6.9440e-54  radius=4.0505e-53
+  /10      cscl c=1.55+3i j=2: overlap=True  |mid diff|=1.7472e-53  radius=1.0192e-52
+  /10      cscl c=1.55+3i j=3: overlap=True  |mid diff|=2.9307e-53  radius=1.7096e-52
+  /10      cscl c=2.0+0.5i j=0: overlap=True  |mid diff|=1.4340e-55  radius=8.0491e-54
+  /10      cscl c=2.0+0.5i j=1: overlap=True  |mid diff|=7.2161e-55  radius=4.0505e-53
+  /10      cscl c=2.0+0.5i j=2: overlap=True  |mid diff|=1.8156e-54  radius=1.0192e-52
+  /10      cscl c=2.0+0.5i j=3: overlap=True  |mid diff|=3.0454e-54  radius=1.7096e-52
+  /10      zns  c=1.55+3i j=0: overlap=True  |mid diff|=2.2114e-54  radius=2.6540e-53
+  /10      zns  c=1.55+3i j=1: overlap=True  |mid diff|=1.1735e-53  radius=1.4085e-52
+  /10      zns  c=1.55+3i j=2: overlap=True  |mid diff|=3.1137e-53  radius=3.7372e-52
+  /10      zns  c=1.55+3i j=3: overlap=True  |mid diff|=5.5079e-53  radius=6.6109e-52
+  /10      zns  c=2.0+0.5i j=0: overlap=True  |mid diff|=2.0310e-55  radius=2.6540e-53
+  /10      zns  c=2.0+0.5i j=1: overlap=True  |mid diff|=1.0778e-54  radius=1.4085e-52
+  /10      zns  c=2.0+0.5i j=2: overlap=True  |mid diff|=2.8597e-54  radius=3.7372e-52
+  /10      zns  c=2.0+0.5i j=3: overlap=True  |mid diff|=5.0584e-54  radius=6.6109e-52
+tail / 10: caught = False (expected False: K <= slack)
+  /100     cscl c=1.51+3i j=0: overlap=False  |mid diff|=1.6876e-54  radius=8.0491e-55
+  /100     cscl c=1.51+3i j=1: overlap=False  |mid diff|=8.4924e-54  radius=4.0505e-54
+  /100     cscl c=1.51+3i j=2: overlap=False  |mid diff|=2.1367e-53  radius=1.0192e-53
+  /100     cscl c=1.51+3i j=3: overlap=False  |mid diff|=3.5841e-53  radius=1.7096e-53
+  /100     zns  c=1.51+3i j=0: overlap=False  |mid diff|=2.7344e-54  radius=2.6540e-54
+  /100     zns  c=1.51+3i j=1: overlap=False  |mid diff|=1.4510e-53  radius=1.4085e-53
+  /100     zns  c=1.51+3i j=2: overlap=False  |mid diff|=3.8501e-53  radius=3.7372e-53
+  /100     zns  c=1.51+3i j=3: overlap=False  |mid diff|=6.8104e-53  radius=6.6109e-53
+  /100     cscl c=1.55+3i j=0: overlap=False  |mid diff|=1.3799e-54  radius=8.0491e-55
+  /100     cscl c=1.55+3i j=1: overlap=False  |mid diff|=6.9440e-54  radius=4.0505e-54
+  /100     cscl c=1.55+3i j=2: overlap=False  |mid diff|=1.7472e-53  radius=1.0192e-53
+  /100     cscl c=1.55+3i j=3: overlap=False  |mid diff|=2.9307e-53  radius=1.7096e-53
+  /100     cscl c=2.0+0.5i j=0: overlap=True  |mid diff|=1.4340e-55  radius=8.0491e-55
+  /100     cscl c=2.0+0.5i j=1: overlap=True  |mid diff|=7.2161e-55  radius=4.0505e-54
+  /100     cscl c=2.0+0.5i j=2: overlap=True  |mid diff|=1.8156e-54  radius=1.0192e-53
+  /100     cscl c=2.0+0.5i j=3: overlap=True  |mid diff|=3.0454e-54  radius=1.7096e-53
+  /100     zns  c=1.55+3i j=0: overlap=True  |mid diff|=2.2114e-54  radius=2.6540e-54
+  /100     zns  c=1.55+3i j=1: overlap=True  |mid diff|=1.1735e-53  radius=1.4085e-53
+  /100     zns  c=1.55+3i j=2: overlap=True  |mid diff|=3.1137e-53  radius=3.7372e-53
+  /100     zns  c=1.55+3i j=3: overlap=True  |mid diff|=5.5079e-53  radius=6.6109e-53
+  /100     zns  c=2.0+0.5i j=0: overlap=True  |mid diff|=2.0310e-55  radius=2.6540e-54
+  /100     zns  c=2.0+0.5i j=1: overlap=True  |mid diff|=1.0778e-54  radius=1.4085e-53
+  /100     zns  c=2.0+0.5i j=2: overlap=True  |mid diff|=2.8597e-54  radius=3.7372e-53
+  /100     zns  c=2.0+0.5i j=3: overlap=True  |mid diff|=5.0584e-54  radius=6.6109e-53
+tail / 100: caught = True (expected True: K > slack)
+  /1000    cscl c=1.51+3i j=0: overlap=False  |mid diff|=1.6876e-54  radius=8.0491e-56
+  /1000    cscl c=1.51+3i j=1: overlap=False  |mid diff|=8.4924e-54  radius=4.0505e-55
+  /1000    cscl c=1.51+3i j=2: overlap=False  |mid diff|=2.1367e-53  radius=1.0192e-54
+  /1000    cscl c=1.51+3i j=3: overlap=False  |mid diff|=3.5841e-53  radius=1.7096e-54
+  /1000    zns  c=1.51+3i j=0: overlap=False  |mid diff|=2.7344e-54  radius=2.6540e-55
+  /1000    zns  c=1.51+3i j=1: overlap=False  |mid diff|=1.4510e-53  radius=1.4085e-54
+  /1000    zns  c=1.51+3i j=2: overlap=False  |mid diff|=3.8501e-53  radius=3.7372e-54
+  /1000    zns  c=1.51+3i j=3: overlap=False  |mid diff|=6.8104e-53  radius=6.6109e-54
+  /1000    cscl c=1.55+3i j=0: overlap=False  |mid diff|=1.3799e-54  radius=8.0491e-56
+  /1000    cscl c=1.55+3i j=1: overlap=False  |mid diff|=6.9440e-54  radius=4.0505e-55
+  /1000    cscl c=1.55+3i j=2: overlap=False  |mid diff|=1.7472e-53  radius=1.0192e-54
+  /1000    cscl c=1.55+3i j=3: overlap=False  |mid diff|=2.9307e-53  radius=1.7096e-54
+  /1000    cscl c=2.0+0.5i j=0: overlap=False  |mid diff|=1.4340e-55  radius=8.0491e-56
+  /1000    cscl c=2.0+0.5i j=1: overlap=False  |mid diff|=7.2161e-55  radius=4.0505e-55
+  /1000    cscl c=2.0+0.5i j=2: overlap=False  |mid diff|=1.8156e-54  radius=1.0192e-54
+  /1000    cscl c=2.0+0.5i j=3: overlap=False  |mid diff|=3.0454e-54  radius=1.7096e-54
+  /1000    zns  c=1.55+3i j=0: overlap=False  |mid diff|=2.2114e-54  radius=2.6540e-55
+  /1000    zns  c=1.55+3i j=1: overlap=False  |mid diff|=1.1735e-53  radius=1.4085e-54
+  /1000    zns  c=1.55+3i j=2: overlap=False  |mid diff|=3.1137e-53  radius=3.7372e-54
+  /1000    zns  c=1.55+3i j=3: overlap=False  |mid diff|=5.5079e-53  radius=6.6109e-54
+  /1000    zns  c=2.0+0.5i j=0: overlap=True  |mid diff|=2.0310e-55  radius=2.6540e-55
+  /1000    zns  c=2.0+0.5i j=1: overlap=True  |mid diff|=1.0778e-54  radius=1.4085e-54
+  /1000    zns  c=2.0+0.5i j=2: overlap=True  |mid diff|=2.8597e-54  radius=3.7372e-54
+  /1000    zns  c=2.0+0.5i j=3: overlap=True  |mid diff|=5.0584e-54  radius=6.6109e-54
+tail / 1000: caught = True (expected True: K > slack)
+  /10000   cscl c=1.51+3i j=0: overlap=False  |mid diff|=1.6876e-54  radius=8.0491e-57
+  /10000   cscl c=1.51+3i j=1: overlap=False  |mid diff|=8.4924e-54  radius=4.0505e-56
+  /10000   cscl c=1.51+3i j=2: overlap=False  |mid diff|=2.1367e-53  radius=1.0192e-55
+  /10000   cscl c=1.51+3i j=3: overlap=False  |mid diff|=3.5841e-53  radius=1.7096e-55
+  /10000   zns  c=1.51+3i j=0: overlap=False  |mid diff|=2.7344e-54  radius=2.6540e-56
+  /10000   zns  c=1.51+3i j=1: overlap=False  |mid diff|=1.4510e-53  radius=1.4085e-55
+  /10000   zns  c=1.51+3i j=2: overlap=False  |mid diff|=3.8501e-53  radius=3.7372e-55
+  /10000   zns  c=1.51+3i j=3: overlap=False  |mid diff|=6.8104e-53  radius=6.6109e-55
+  /10000   cscl c=1.55+3i j=0: overlap=False  |mid diff|=1.3799e-54  radius=8.0491e-57
+  /10000   cscl c=1.55+3i j=1: overlap=False  |mid diff|=6.9440e-54  radius=4.0505e-56
+  /10000   cscl c=1.55+3i j=2: overlap=False  |mid diff|=1.7472e-53  radius=1.0192e-55
+  /10000   cscl c=1.55+3i j=3: overlap=False  |mid diff|=2.9307e-53  radius=1.7096e-55
+  /10000   cscl c=2.0+0.5i j=0: overlap=False  |mid diff|=1.4340e-55  radius=8.0491e-57
+  /10000   cscl c=2.0+0.5i j=1: overlap=False  |mid diff|=7.2161e-55  radius=4.0505e-56
+  /10000   cscl c=2.0+0.5i j=2: overlap=False  |mid diff|=1.8156e-54  radius=1.0192e-55
+  /10000   cscl c=2.0+0.5i j=3: overlap=False  |mid diff|=3.0454e-54  radius=1.7096e-55
+  /10000   zns  c=1.55+3i j=0: overlap=False  |mid diff|=2.2114e-54  radius=2.6540e-56
+  /10000   zns  c=1.55+3i j=1: overlap=False  |mid diff|=1.1735e-53  radius=1.4085e-55
+  /10000   zns  c=1.55+3i j=2: overlap=False  |mid diff|=3.1137e-53  radius=3.7372e-55
+  /10000   zns  c=1.55+3i j=3: overlap=False  |mid diff|=5.5079e-53  radius=6.6109e-55
+  /10000   zns  c=2.0+0.5i j=0: overlap=False  |mid diff|=2.0310e-55  radius=2.6540e-56
+  /10000   zns  c=2.0+0.5i j=1: overlap=False  |mid diff|=1.0778e-54  radius=1.4085e-55
+  /10000   zns  c=2.0+0.5i j=2: overlap=False  |mid diff|=2.8597e-54  radius=3.7372e-55
+  /10000   zns  c=2.0+0.5i j=3: overlap=False  |mid diff|=5.0584e-54  radius=6.6109e-55
+tail / 10000: caught = True (expected True: K > slack)
+  /1000000 cscl c=1.51+3i j=0: overlap=False  |mid diff|=1.6876e-54  radius=8.0491e-59
+  /1000000 cscl c=1.51+3i j=1: overlap=False  |mid diff|=8.4924e-54  radius=4.0505e-58
+  /1000000 cscl c=1.51+3i j=2: overlap=False  |mid diff|=2.1367e-53  radius=1.0192e-57
+  /1000000 cscl c=1.51+3i j=3: overlap=False  |mid diff|=3.5841e-53  radius=1.7096e-57
+  /1000000 zns  c=1.51+3i j=0: overlap=False  |mid diff|=2.7344e-54  radius=2.6540e-58
+  /1000000 zns  c=1.51+3i j=1: overlap=False  |mid diff|=1.4510e-53  radius=1.4085e-57
+  /1000000 zns  c=1.51+3i j=2: overlap=False  |mid diff|=3.8501e-53  radius=3.7372e-57
+  /1000000 zns  c=1.51+3i j=3: overlap=False  |mid diff|=6.8104e-53  radius=6.6109e-57
+  /1000000 cscl c=1.55+3i j=0: overlap=False  |mid diff|=1.3799e-54  radius=8.0491e-59
+  /1000000 cscl c=1.55+3i j=1: overlap=False  |mid diff|=6.9440e-54  radius=4.0505e-58
+  /1000000 cscl c=1.55+3i j=2: overlap=False  |mid diff|=1.7472e-53  radius=1.0192e-57
+  /1000000 cscl c=1.55+3i j=3: overlap=False  |mid diff|=2.9307e-53  radius=1.7096e-57
+  /1000000 cscl c=2.0+0.5i j=0: overlap=False  |mid diff|=1.4340e-55  radius=8.0491e-59
+  /1000000 cscl c=2.0+0.5i j=1: overlap=False  |mid diff|=7.2161e-55  radius=4.0505e-58
+  /1000000 cscl c=2.0+0.5i j=2: overlap=False  |mid diff|=1.8156e-54  radius=1.0192e-57
+  /1000000 cscl c=2.0+0.5i j=3: overlap=False  |mid diff|=3.0454e-54  radius=1.7096e-57
+  /1000000 zns  c=1.55+3i j=0: overlap=False  |mid diff|=2.2114e-54  radius=2.6540e-58
+  /1000000 zns  c=1.55+3i j=1: overlap=False  |mid diff|=1.1735e-53  radius=1.4085e-57
+  /1000000 zns  c=1.55+3i j=2: overlap=False  |mid diff|=3.1137e-53  radius=3.7372e-57
+  /1000000 zns  c=1.55+3i j=3: overlap=False  |mid diff|=5.5079e-53  radius=6.6109e-57
+  /1000000 zns  c=2.0+0.5i j=0: overlap=False  |mid diff|=2.0310e-55  radius=2.6540e-58
+  /1000000 zns  c=2.0+0.5i j=1: overlap=False  |mid diff|=1.0778e-54  radius=1.4085e-57
+  /1000000 zns  c=2.0+0.5i j=2: overlap=False  |mid diff|=2.8597e-54  radius=3.7372e-57
+  /1000000 zns  c=2.0+0.5i j=3: overlap=False  |mid diff|=5.0584e-54  radius=6.6109e-57
+tail / 1000000: caught = True (expected True: K > slack)
+MUTANT TABLE AS EXPECTED
+rc_5b=0
+=== UTC 2026-12-23T19:33:16Z : Task 5c verifier audit_tail_assembly.py ===
+$ taskset -c 4,5 nice -n 19 PYTHON_ARB -I OUT/audit_tail_assembly.py
+=== A. Standalone slack of the second integral tail t2 (unmasked) ===
+  cscl at c=1.51+0i, Tc2=10, j=0: proved t2 = [3.39683e-41 +/- 1.54e-47], |true tail2| = [3.23489e-41 +/- 3.80e-47], ratio t2/|true| = [1.05006 +/- 3.24e-7]
+  zns  at c=1.51+0i, Tc2=10, j=0: proved t2 = [1.73885e-41 +/- 4.24e-47], |true tail2| = [1.61745e-41 +/- 3.11e-47], ratio t2/|true| = [1.07506 +/- 1.10e-6]
+
+=== B. True slack of (t1 + t2) across valid inputs of lam_coeffs ===
+  test min point (cscl, 1.51+3i, tmax=1.0, j=0): overlap=True, rad/|diff| = 47.695
+  tau=0, tmax=0 (cscl, 1.5001+0i, tmax=0.0, j=0): overlap=True, rad/|diff| = 44.179
+  negative tmax -> Tc1=8 floor (cscl, 1.5001+0i, tmax=-50.0, j=0): overlap=True, rad/|diff| = 14.573
+  F45 window bottom (cscl, 1.55+200i, tmax=200.0, j=0): overlap=True, rad/|diff| = 245.357
+  F45 window bottom J=24 (cscl, 1.55+200i, tmax=200.0, j=24): overlap=True, rad/|diff| = 245.750
+
+=== C. Real faults missed by test_tail_assembly.py (in-memory mutants) ===
+  Mutant M1 (extra /fac on tail ball):
+    test_tail_assembly.py verdict : PASS=True (min slack on j=0..3 is 7.95 > 1)
+    actual F45 j=24 (c=1.55+200i) : overlap_with_truth=False, rad=[2.789e-216 +/- 2.29e-220], |true_err|=[7.042e-195 +/- 8e-202] -> UNSOUND!
+  Mutant M2 (L4 = log(Tc1) missing factor 4):
+    test_tail_assembly.py verdict : PASS=True (min slack on j=0..3 is 18.14 > 1)
+    at j=24 (c=1.51+0i, tmax=1)   : overlap_with_truth=False, rad=[3.956e-63 +/- 4.70e-68], |true_err|=[1.893e-61 +/- 4.36e-65]
+    at j=24 (c=1.55+200i, tmax=200): overlap_with_truth=False, rad=[4.486e-195 +/- 4.69e-200], |true_err|=[7.042e-195 +/- 8e-202]
+  Mutant M3 (Tc2 stuck at 8 + dropped t2):
+    test_tail_assembly.py verdict : PASS=True (min slack=47.69)
+    actual ball vs truth (2+0.5i) : overlap_with_truth=False, rad=[8.049e-53 +/- 9.48e-58], |true_err|=[1.238e-32 +/- 3.75e-36] -> UNSOUND by 10^19!
+  Mutant M4 (tail = t1, dropping t2 completely):
+    test_tail_assembly.py verdict : PASS=True (min slack=47.69, identical to unmodified)
+rc_5c=0

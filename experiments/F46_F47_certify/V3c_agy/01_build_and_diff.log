@@ -1,0 +1,127 @@
+=== UTC 2026-12-23T18:56:08Z : Task 1 git & build ===
+$ git rev-parse HEAD origin/main origin/main^1 main
+970c206c61fc1d2a6ca951a79e36fc8e83c17f59
+53e633a822d51f7ed48e8887d59e9f9a5846d46a
+5ce3629d32f10ae501061ade5c16c6f29441d53f
+b0a5baafa6611cb4e14594b8dd301287ed39b5cf
+$ git diff origin/main -- rust/
+(exit=0, lines=0)
+$ git diff 5ce3629..HEAD -- rust/   # pre-PR#37 origin/main base
+diff --git a/rust/frustopt/src/bin/cert_check_g.rs b/rust/frustopt/src/bin/cert_check_g.rs
+index d14b30d..175a663 100644
+--- a/rust/frustopt/src/bin/cert_check_g.rs
++++ b/rust/frustopt/src/bin/cert_check_g.rs
+@@ -2429,10 +2429,11 @@ mod tests {
+     fn tails_exceed_direct_sums_and_c2_lower_bounds() {
+         let pi = interval::pi();
+         let z3 = zeta3_iv();
+-        // (material, sigma, n_cut, n_big). The seven F46/F47 materials need a larger n_cut: this test is the ONLY
+-        // automated guard on q_max (it multiplies both sides of the C2 control, so C2 cancels it and cannot see it,
+-        // and only the direct-sum leg below can). At n_cut = 200 the tail still dominates any partial sum and a
+-        // missing q_max slips through; at n_cut = 2000 it does not.
++        // (material, sigma, n_cut, n_big). The seven F46/F47 materials need a larger n_cut. History: q_max used to
++        // multiply both sides of the C2 control, which therefore could not see it, and the direct-sum leg below was
++        // then its only automated guard. Since the V2 hardening the C2 side takes its own `c2_qmax` from a scan of the
++        // site charges (see TailC2Data and the test `c2_qmax_independent_of_material_helper`), so q_max now has two
++        // guards. The n_cut remark stands: at 200 the tail dominates any partial sum, at 2000 it does not.
+         let cases = [
+             (Material::NaCl, Rat::parse("2.2").unwrap(), 200usize, 2000usize),
+             (Material::CsCl, Rat::parse("2.31").unwrap(), 200, 2000),
+$ df -h DATA_DISK
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3       916G  709G  160G  82% DATA_DISK
+$ rustc --version && cargo --version
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+$ cd rust/frustopt && taskset -c 4,5 nice -n 19 cargo build --release --locked --bin torus_g --bin cert_check_g
+   Compiling frustopt v0.1.0 (CHECKOUT/rust/frustopt)
+    Finished `release` profile [optimized] target(s) in 25.47s
+$ cd rust/frustopt && taskset -c 4,5 nice -n 19 cargo test --release --locked
+   Compiling frustopt v0.1.0 (CHECKOUT/rust/frustopt)
+    Finished `release` profile [optimized] target(s) in 14.25s
+     Running unittests src/lib.rs (target/release/deps/frustopt-883d6447d55b078f)
+
+running 24 tests
+test cert::tests::phistar_matches_arb ... ok
+test cert::tests::qp_bound_is_below_sampled_quadratic ... ok
+test cert::tests::reps_are_mcc_and_chart_consistent ... ok
+test cert::tests::theta_fcc_matches_cert2 ... ok
+test epstein::tests::epstein_z2_controls ... ok
+test epstein::tests::gamma_values ... ok
+test frustration::tests::hexagonal_has_zero_frustration_in_2d ... ok
+test frustration::tests::toy_exact_minimax ... ok
+test interval::tests::constants_enclose_reference_values ... ok
+test interval::tests::exact_cases ... ok
+test interval::tests::exp_fast_vs_slow ... ok
+test interval::tests::exp_log_roundtrip_random ... ok
+test lattice::tests::dual_scale_identity ... ok
+test lattice::tests::kissing_numbers ... ok
+test lattice::tests::param_roundtrip ... ok
+test lattice::tests::z1_theta_known_value ... ok
+test linalg::tests::inverse_roundtrip ... ok
+test nm::tests::rosenbrock ... ok
+test phase::tests::aut_orders ... ok
+test phase::tests::dual_scale_route_agrees_with_direct_sum ... ok
+test phase::tests::grad_hess_finite_differences ... ok
+test phase::tests::self_dual_potential_ties_fcc_bcc_and_mcc_is_critical ... ok
+test phase::tests::single_gaussian_finds_fcc ... ok
+test cert::tests::jets_match_finite_differences ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running unittests src/bin/cert_c.rs (target/release/deps/cert_c-6268aa0e719c406b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cert_check_g.rs (target/release/deps/cert_check_g-249d47bc832e94e2)
+
+running 12 tests
+test tests::coefficients_first_terms_all_materials ... ok
+test tests::coefficients_first_terms_f46_f47_materials ... ok
+test tests::json_parser_rejects_mutants ... ok
+test tests::c2_qmax_independent_of_material_helper ... ok
+test tests::partition_valid_and_invalid_trees ... ok
+test tests::pi_control_passes ... ok
+test tests::trig_fast_vs_slow_and_u64_equivalence ... ok
+test tests::trig_known_exact_angles ... ok
+test tests::trig_random_dyadic_angles_and_identities ... ok
+test tests::wurtzite_coefficients_and_c2_guard ... ok
+test tests::zeta3_enclosure_accuracy ... ok
+test tests::tails_exceed_direct_sums_and_c2_lower_bounds ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
+     Running unittests src/main.rs (target/release/deps/frustopt-346c1a86dfc9cfcc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/phase_e.rs (target/release/deps/phase_e-4cb6370eb74eb554)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/torus.rs (target/release/deps/torus-3e35adf736fa6c1c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/torus_g.rs (target/release/deps/torus_g-96e68a274db25606)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests frustopt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ git status --short
+=== UTC 2026-12-23T18:56:51Z : Task 1 done ===

@@ -1,0 +1,10 @@
+== replay torus_g start 2026-12-23T18:57:35Z
+$ taskset -c 4,5 nice -n 19 rust/frustopt/target/release/torus_g cuprite 13 20000 2.10 2.10 0.1 20000000 0.00741 OUT/cup210w smooth o2
+cuprite sigma=2.1000 CERT_NO_ZERO(f64) nodes=7147883 open=0 min|Ztrunc| centre=0.1757 slack=0.1692 certified_volume=1.000000
+real 1003.71
+user 990.05
+sys 4.04
+== replay torus_g done 2026-12-23T19:14:19Z
+-rw-rw-r-- 1 USER USER 202M Dec 23 20:14 OUT/cup210w/cert_cuprite_2.1000.json
+9d3383165566afa0ec56e104d1fe25fa350ef8c465a6c8c6c47413f6685d914b  OUT/cup210w/cert_cuprite_2.1000.json
+== hash done 2026-12-23T19:14:22Z

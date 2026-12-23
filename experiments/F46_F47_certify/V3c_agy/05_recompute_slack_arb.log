@@ -1,0 +1,36 @@
+=== UTC 2026-12-23T19:30:46Z : Task 3 independent Arb slack recomputation ===
+python-flint version: 0.9.0, working precision: 256 bits
+Algebraic cross-check PASS: spatial enumeration == Jacobi theta series for all 1 <= n <= 20000
+Active 13-smooth shells <= 20000: 339 (first 6: [(3, -4), (11, -12), (12, 16), (16, 12), (27, -16), (32, 24)])
+Active non-13-smooth shells <= 20000: 3830 (first 6: [(19, -12), (43, -12), (51, -24), (59, -36), (67, -12), (76, 48)])
+
+=== 1. Three terms of checker slack on [2.0975, 2.1025] (256-bit Arb) ===
+  Term 1 - tail(s1=2.0975)       = [0.0585309140384598961 +/- 1.00e-20]
+  Term 2 - NS(s1=2.0975)         = [0.106229603182348438 +/- 5.24e-20]
+  Term 3 - E_MVT(2.0975, 2.1025) = [0.00351816356113369238 +/- 3.95e-21]
+           (exact convex E_sup   = [0.00350639778329896189 +/- 2.28e-21], MVT >= convex: True)
+  TOTAL checker slack            = [0.168278680781942027 +/- 4.62e-19]
+
+=== 2. Search slack at centre sm = 2.10 and pad 0.00741 check ===
+  tail(sm=2.1000)                = [0.0568651340506432086 +/- 4.23e-20]
+  NS(sm=2.1000)                  = [0.104928058559470868 +/- 1.24e-19]
+  unpadded search base (NS+tail) = [0.161793192610114077 +/- 2.35e-19]
+  padded search slack (+1e-7+pad)= [0.169203292610114077 +/- 2.35e-19]
+  Shift 1: E(s1, s2)             = [0.00351816356113369238 +/- 3.95e-21]
+  Shift 2: dNS = NS(s1)-NS(sm)   = [0.00130154462287756993 +/- 7.99e-22]
+  Shift 3: dtail = tail(s1)-t(sm)= [0.00166577998781668747 +/- 2.23e-21]
+  TOTAL delta_slack              = [0.00648548817182794977 +/- 3.04e-21]
+  pad                            = [0.00741000000000000000 +/- 3e-25]
+  pad - delta_slack              = [0.000924511828172050227 +/- 3.26e-23]
+  slack_search - slack_check     = [0.000924611828172050227 +/- 3.26e-23]
+  ratio pad / delta_slack        = [1.142550846 +/- 3.94e-10]
+
+=== 3. C2 control cross-check and true partial tail (20001..80000) ===
+  tail(2.2)                      = [0.0181494449759232 +/- 1.45e-17]
+  C2 lower(2.2)                  = [0.0173314384786266 +/- 2.53e-17]
+  tail(s1=2.0975)                = [0.0585309140384599 +/- 3.90e-18]
+  C2 lower(s1=2.0975)            = [0.0560677852043163 +/- 3.06e-17]
+  actual sum_{20001<=n<=80000} |a(n)| n^(-s1) = [0.00199338672486907 +/- 2.37e-18]
+
+ALL INDEPENDENT ARB ASSERTIONS PASSED.
+rc=0
