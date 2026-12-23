@@ -1,0 +1,3 @@
+cristaux_a_la_main : tous les nombres du document sont confirmés
+tau(3,10)=2.3600 somme(2..10)=2.2817 marge=1.3583 ; tau(3,100)=0.0095 somme(2..100)=2.3977
+T2=9.0647202837 ; u=3^-2.29=0.0808 gain=0.3797 ; Rouche lhs=3.42176e-13 rhs=6.63080e-08 ; eps=4.906e-08 ; theta4(1)=0.913579
