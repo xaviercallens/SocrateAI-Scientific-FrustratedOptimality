@@ -2429,10 +2429,11 @@ mod tests {
     fn tails_exceed_direct_sums_and_c2_lower_bounds() {
         let pi = interval::pi();
         let z3 = zeta3_iv();
-        // (material, sigma, n_cut, n_big). The seven F46/F47 materials need a larger n_cut: this test is the ONLY
-        // automated guard on q_max (it multiplies both sides of the C2 control, so C2 cancels it and cannot see it,
-        // and only the direct-sum leg below can). At n_cut = 200 the tail still dominates any partial sum and a
-        // missing q_max slips through; at n_cut = 2000 it does not.
+        // (material, sigma, n_cut, n_big). The seven F46/F47 materials need a larger n_cut. History: q_max used to
+        // multiply both sides of the C2 control, which therefore could not see it, and the direct-sum leg below was
+        // then its only automated guard. Since the V2 hardening the C2 side takes its own `c2_qmax` from a scan of the
+        // site charges (see TailC2Data and the test `c2_qmax_independent_of_material_helper`), so q_max now has two
+        // guards. The n_cut remark stands: at 200 the tail dominates any partial sum, at 2000 it does not.
         let cases = [
             (Material::NaCl, Rat::parse("2.2").unwrap(), 200usize, 2000usize),
             (Material::CsCl, Rat::parse("2.31").unwrap(), 200, 2000),
