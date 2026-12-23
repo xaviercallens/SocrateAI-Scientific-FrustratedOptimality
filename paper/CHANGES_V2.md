@@ -46,3 +46,15 @@ Changes to `article_charged_lattice_zeros.tex` (all in the direction of *more* v
 Untouched on purpose: "No human has yet reviewed them", "Human review" in the limits, the F40 provenance caveat, and every tier statement.
 The article builds (xelatex ×2, 0 errors, 0 undefined references, 0 overfull, 12 pages). **These are statements about the article's claims:
 they wait for Xav.**
+
+## Addendum 2 (23 Dec 2026) — French translation resynchronised (finding FR-1), PR #27 and #15 merged on Xav's instruction
+
+`paper/article_charged_lattice_zeros_fr.tex` now follows the English text block by block: all the V1 corrections (abstract and framing,
+Mellin lemma meromorphic with residue −1, c₂ > 0, Rouché remark, "Quel poids de preuve ?" with its three reservations and the F40
+provenance caveat, related work with the seven references, search limits, version/DOI) and the V2 changes (protocol bullet per round,
+statuses of Theorems 2 and 3, Table 3, meaning of « confirmé »). Bibliography sorted, seven entries added.
+Parity check EN/FR by script: identical multisets of `\cite` keys (27), `\ref` (47), `\label` (22), identical counts of theorems, lemmas,
+proofs, tables, figures and lists; no long decimal present in one language only. Both documents: xelatex ×2, 0 errors, 0 undefined
+references, 0 overfull boxes (EN 12 pages, FR 13 pages). Both dated 23 December 2026. The English text remains authoritative.
+Still open for the article: human reading of the proofs and of the † references, the reference version/DOI (`RELEASE_CHECK.md`),
+and the remaining items of COMP-4 in the companion.
