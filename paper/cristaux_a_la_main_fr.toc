@@ -1,0 +1,46 @@
+\xpg@aux {}{french}
+\contentsline {section}{\numberline {1}Concepts clés (à relire avant de commencer)}{2}{section.1}%
+\contentsline {section}{\numberline {2}Les cristaux et leurs coefficients}{3}{section.2}%
+\contentsline {section}{\numberline {3}Convergence absolue et queue de la série}{3}{section.3}%
+\contentsline {section}{\numberline {4}Dominance du premier terme}{4}{section.4}%
+\contentsline {section}{\numberline {5}Le modèle jouet : d'où viennent les hauteurs $kT_2$}{4}{section.5}%
+\contentsline {section}{\numberline {6}Le tore de Bohr et les certificats}{5}{section.6}%
+\contentsline {section}{\numberline {7}Certifier un zéro : estimations de Cauchy et Rouché}{6}{section.7}%
+\contentsline {section}{\numberline {8}Compter des zéros : principe de l'argument et pièces de Taylor}{6}{section.8}%
+\contentsline {section}{\numberline {9}Prolongement analytique : Mellin et fonctions thêta}{7}{section.9}%
+\contentsline {section}{\numberline {10}Arithmétique d'intervalles}{7}{section.10}%
+\contentsline {section}{\numberline {11}Liste de relecture pour un rapporteur}{8}{section.11}%
+\contentsline {section}{\numberline {A}Corrigés}{8}{appendix.A}%
+\contentsline {paragraph}{Ex.~\ref {ex:r3}.}{8}{section*.3}%
+\contentsline {paragraph}{Ex.~\ref {ex:nacl}.}{8}{section*.4}%
+\contentsline {paragraph}{Ex.~\ref {ex:cscl}.}{8}{section*.5}%
+\contentsline {paragraph}{Ex.~\ref {ex:zns}.}{8}{section*.6}%
+\contentsline {paragraph}{Ex.~\ref {ex:euler}.}{8}{section*.7}%
+\contentsline {paragraph}{Ex.~\ref {ex:tail}.}{8}{section*.8}%
+\contentsline {paragraph}{Ex.~\ref {ex:tau}.}{8}{section*.9}%
+\contentsline {paragraph}{Ex.~\ref {ex:dom}.}{9}{section*.10}%
+\contentsline {paragraph}{Ex.~\ref {ex:dom3}.}{9}{section*.11}%
+\contentsline {paragraph}{Discussion (dominance).}{9}{section*.12}%
+\contentsline {paragraph}{Ex.~\ref {ex:toy}.}{9}{section*.13}%
+\contentsline {paragraph}{Ajouter une couche.}{9}{section*.14}%
+\contentsline {paragraph}{Ex.~\ref {ex:indep}.}{9}{section*.15}%
+\contentsline {paragraph}{Ex.~\ref {ex:base}.}{9}{section*.16}%
+\contentsline {paragraph}{Ex.~\ref {ex:slack}.}{9}{section*.17}%
+\contentsline {paragraph}{Ex.~\ref {ex:B1}.}{9}{section*.18}%
+\contentsline {paragraph}{Ex.~\ref {ex:B2}.}{9}{section*.19}%
+\contentsline {paragraph}{Ex.~\ref {ex:gain}.}{9}{section*.20}%
+\contentsline {paragraph}{Partition du tore.}{10}{section*.21}%
+\contentsline {paragraph}{Ex.~\ref {ex:cauchy}.}{10}{section*.22}%
+\contentsline {paragraph}{Ex.~\ref {ex:rouche}.}{10}{section*.23}%
+\contentsline {paragraph}{Jouet et Rouché.}{10}{section*.24}%
+\contentsline {paragraph}{Ex.~\ref {ex:nacl-rouche}.}{10}{section*.25}%
+\contentsline {paragraph}{Principe de l'argument, exemple.}{10}{section*.26}%
+\contentsline {paragraph}{Ex.~\ref {ex:sector}.}{10}{section*.27}%
+\contentsline {paragraph}{Ex.~\ref {ex:comp}.}{10}{section*.28}%
+\contentsline {paragraph}{Reste de Taylor.}{10}{section*.29}%
+\contentsline {paragraph}{Témoin planté.}{10}{section*.30}%
+\contentsline {paragraph}{Gamma, thêta au cube, formule.}{10}{section*.31}%
+\contentsline {paragraph}{Poisson en $\tau =1$.}{10}{section*.32}%
+\contentsline {paragraph}{Ex.~\ref {ex:thetatail}.}{11}{section*.33}%
+\contentsline {paragraph}{Intervalles.}{11}{section*.34}%
+\contentsline {section}{\numberline {B}Valeurs utiles et correspondance avec l'article}{11}{appendix.B}%

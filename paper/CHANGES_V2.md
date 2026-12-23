@@ -58,3 +58,8 @@ proofs, tables, figures and lists; no long decimal present in one language only.
 references, 0 overfull boxes (EN 12 pages, FR 13 pages). Both dated 23 December 2026. The English text remains authoritative.
 Still open for the article: human reading of the proofs and of the † references, the reference version/DOI (`RELEASE_CHECK.md`),
 and the remaining items of COMP-4 in the companion.
+
+## Addendum 3 (23 Dec 2026) — polish, no new claim
+EN-3(a): the abstract now notes that the certificates use a rational approximation of T₂. EN-3(d): the CsCl and ZnS theta series, their Jacobi
+inversions and the Mellin formula are printed after Lemma 6 (EN and FR) instead of being referenced by directory name only; the two inversions
+were rechecked numerically (differences ≤ 3e-31). COMP-4: assertion added for c* ≈ −0.825. Both articles rebuilt, 0 errors, 0 overfull.

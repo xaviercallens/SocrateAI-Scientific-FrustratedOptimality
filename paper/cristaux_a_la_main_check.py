@@ -71,7 +71,7 @@ for k in range(-3, 4):
 # Ex. 5.6 : les couches 3 et 9 ne peuvent pas conspirer (sigma = 2.29)
 u = 3 ** -2.29
 c_star = -1 / (15 * u)
-assert -1 < c_star < 0 and abs(u - 0.0808) < 1e-4
+assert -1 < c_star < 0 and abs(u - 0.0808) < 1e-4 and abs(c_star + 0.825) < 1e-3   # c* imprimé à l'annexe
 best = max(-8 * u * cos(p) - 30 * u * u * cos(2 * p) for p in [k * 2 * pi / 200000 for k in range(200000)])
 assert abs(best - (F(4, 15) + 30 * u * u)) < 1e-9 + 0 * best
 assert abs((8 * u + 30 * u * u) - best - (8 * u - 4 / 15)) < 1e-9 and abs(8 * u - 4 / 15 - 0.380) < 1e-3
