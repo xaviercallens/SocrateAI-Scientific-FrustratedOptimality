@@ -24,8 +24,10 @@ Tout concorde. Constat en plus : la deuxième coordonnée n'est jamais divisible
 ## 3. Contrôles
 - Positif (M = 25, même échantillon) : 25 triplets distincts, toutes les assertions vraies.
 - Négatif (3 200 triplets nuls) : toutes les assertions vraies, nombres d'appels identiques au passage d'origine.
-- Sensibilité aux éditions de l'audit de mutation : 8 dans le bloc échantillonné, 7 hors du bloc. Cas le plus faible :
-  `top()` avec a et b échangés, « monic target » ne change que sur 1 triplet distinct sur 125 à M = 125.
+- Sensibilité aux éditions de l'audit de mutation : 8 dans le bloc échantillonné, 7 hors du bloc ; 5 des 8 ont un compte
+  par triplet. Pour `top()` avec a et b échangés, « monic target » ne change que sur 1 triplet sur 125 à M = 125, et
+  ce chiffre est un effet d'arrondi : `carry()` divise alors des non-multiples de M (100 triplets sur 125), et
+  « monic target » ne dépend pas de ce que rend `top()`. Constat d'agy, rejoué par moi.
 - Échantillons de comparaison (générateur de période pleine, grille stratifiée) : toutes les assertions vraies.
 
 ## 4. Énumération complète (Rust, i128 vérifié, sans dépendance)
@@ -46,7 +48,13 @@ Tout concorde. Constat en plus : la deuxième coordonnée n'est jamais divisible
 3. Un `.gitignore` d'une ligne (`rust/target/`) est ajouté dans le dossier, pour ne pas versionner le binaire.
 4. Le dossier contient un sous-dossier `rust/` (trois fichiers) et `rust_runs.txt`, en plus des livrables listés.
 5. Les deux programmes rendent un code de sortie non nul si un résultat attendu manque (ajout par rapport à la consigne).
-6. Pas de relecture par une seconde famille de modèle : à décider avant l'envoi.
+6. Relecture par agy (Gemini) faite le 23 déc. : sorties rejouées à l'identique, tableau et énumération M = 125 recalculés
+   par son propre code Python, quatre inexactitudes trouvées dans le README (arithmétique de la partie B, effet
+   d'arrondi ci-dessus, tailles des échantillons de comparaison, limites incomplètes), toutes corrigées (second commit
+   local). L'énumération M = 625 n'a pas été refaite par agy.
+7. Le README fait 115 lignes après correction, un peu plus que deux pages.
+8. Les deux commits locaux portent l'adresse personnelle de Xavier, sur sa demande du 23 déc. (« pour l'instant ») :
+   à remplacer par l'adresse noreply avant tout push, car la consigne l'interdit sur un commit public.
 
 ## 7. Texte proposé pour l'issue (à ouvrir par Xavier)
 
@@ -68,12 +76,17 @@ Supporting verification, not a theorem. One directory, no existing file changed,
   `t_j` depends only on `j mod M`. The second coordinate is never divisible by 5.
 - A run on 3 200 copies of (0, 0, 0) gives the same call counts with every assertion true, so the call counts do not
   distinguish the samples; distinct-case counts do.
-- Sensitivity to the eight in-block edits of the mutation audit is given per distinct triple. The lowest figure: with
-  `top()` using `a` and `b` exchanged, "monic target" changes on 1 of 125 distinct triples at M = 125.
+- Sensitivity to the in-block edits of the mutation audit is given per distinct triple. One observation: with `top()`
+  using `a` and `b` exchanged, "monic target" changes on 1 of 125 distinct triples at M = 125, and only through
+  rounding of a non-integral division; in exact arithmetic that assertion does not depend on what `top()` returns.
+  "grade" sees the same edit on 100 of 125 triples.
 - A dependency-free Rust port of lines 15–40 (checked `i128`) enumerates all triples: 0 failed calls for M = 125
   (1 953 125 triples) and M = 625 (244 140 625 triples). The port is validated against `check.js` and against three
   declared edits.
 
+A model of another family (Gemini) replayed the outputs and recomputed the table and the M = 125 enumeration with
+its own code; its four remarks on the note are applied.
+
 Not established: anything about the mathematics; the fibre assertions and the code after line 57 are outside the
-Rust port; no second-person review. Base `d743baab`, `check.js` blob `09352988`. Written with AI assistance
+Rust port; no review by a person. Base `d743baab`, `check.js` blob `09352988`. Written with AI assistance
 (Claude, Anthropic). Author: Xavier Callens (SocrateAI Lab). CC BY 4.0.
