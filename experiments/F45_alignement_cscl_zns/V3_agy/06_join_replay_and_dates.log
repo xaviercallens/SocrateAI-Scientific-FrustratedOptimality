@@ -1,0 +1,99 @@
+BLIND_LIFT_AND_JOIN_UTC=2026-12-23T11:15:48Z
+=== 1.4 REPLAY join ON SCRATCH COPY OF B/out_fine ===
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control header_shard_0_of_6.jsonl: pass 
+control header_shard_1_of_6.jsonl: pass 
+control header_shard_2_of_6.jsonl: pass 
+control header_shard_3_of_6.jsonl: pass 
+control header_shard_4_of_6.jsonl: pass 
+control header_shard_5_of_6.jsonl: pass 
+control all_elements_present: pass {'elements': 944, 'missing': [], 'n_missing': 0}
+control zns_boxes_inside_window_and_disjoint: pass 
+control cscl_boxes_inside_window_and_disjoint: pass 
+{
+ "verdict": {
+  "zns": "stage-X zero list certified complete in W_X (one zero per box)",
+  "cscl": "stage-X zero list certified complete in W_X (one zero per box)"
+ },
+ "pieces": 47236,
+ "core_hours": 78.2
+}
+zns window winding [11.0000000 +/- 1.11e-8] zeros 11 boxes ok True in band 11
+cscl window winding [9.0000000 +/- 1.11e-8] zeros 9 boxes ok True in band 6
+OK join sec 0
+6384d51d2f260025d1b1104a9d5c2e014deb641ac0a56d7e1f1347a302f313ef  /home/antigravity/wt_v3_crosscheck/experiments/F45_alignement_cscl_zns/B/out_fine/f45b_results.json
+6384d51d2f260025d1b1104a9d5c2e014deb641ac0a56d7e1f1347a302f313ef  /tmp/v3_f45_join_4H60Ii/f45b_results.json
+JOIN_BYTE_FOR_BYTE=IDENTICAL
+=== 1.6 GIT COMMIT TIMELINE FOR ADDENDUM_stageB_fine AND RESULTS ===
+2271a786a52df72afe285d67d2d468e82d3ad7f4 | author=2026-12-23 10:28:05 +0100 | committer=2026-12-23 10:28:05 +0100 | F45 stage B fine-piece rerun: both crystals certified under the unchanged criterion (boundary windings 9 and 11, radius 1.11e-8; 20/20 boxes winding 1); frozen prediction held; stage-X verdicts unchanged on certified counts (ZnS supported, CsCl refuted); outputs and checkpoints archived, join replayed locally byte-identical — tier B proposed, no tier promoted
+4934eb5c11cba7e3df7333d3e939771b35be27be | author=2026-12-22 20:37:57 +0100 | committer=2026-12-22 20:37:57 +0100 | F45 stage B rerun with finer pieces: f45b_fine.py (RHO_MAX 1/50 -> 1/100, own output dir, nothing else) and a dated addendum written before the run, with the prediction frozen (radius < 1e-6, both crystals certified under the unchanged |w-n|<0.1 criterion) — no tier promoted
+=== B/out_fine/timeline.txt ===
+start 2026-12-22T19:43:12Z
+workers finished 2026-12-23T08:52:21Z
+join rc=0 2026-12-23T08:52:22Z
+=== B/out_fine/f45b_results.json (summary fields) ===
+header: {'f45b_sha256': '8da63d390c318ba7059bb061142712e32a03bd006d911997c52fbb81f2142446', 'x_output_sha256': '867cde7217315984281c902d3d762ccd5561606ff7a1c2f010076a31c84d2d70', 'python_flint': '0.9.0', 'J': 24, 'R0': '1/25', 'RHO_MAX': '1/100', 'BOX': '1/100', 'M': '632.14354365'}
+pieces: 47236 core_hours: 78.2 verdict: {'zns': 'stage-X zero list certified complete in W_X (one zero per box)', 'cscl': 'stage-X zero list certified complete in W_X (one zero per box)'}
+zns window_winding: [11.0000000 +/- 1.11e-8] zeros: 11 certified: True in_band: 11
+cscl window_winding: [9.0000000 +/- 1.11e-8] zeros: 9 certified: True in_band: 6
+=== RESULT.md (tail 60 lines) ===
+
+| | CsCl | ZnS |
+|---|---|---|
+| Winding of Z on the boundary of W_X (ball) | midpoint 9.0000000075, radius 0.170 | midpoint 11.000000000, radius 0.170 |
+| Stage-X zeros n | 9 | 11 |
+| Coded test `|w − n| < 0.1` | **fail** | **fail** |
+| Boxes (half-side 0.01) with winding 1 | 9/9 (radius ≤ 1e-12) | 11/11 (radius ≤ 1e-12) |
+| Zeros whose box lies inside ±0.1·T | 6 (3 outside) | 11 |
+
+- **Verdict of the frozen script: "NOT certified" for both crystals.** The only failing check is the tolerance 0.1 on the boundary
+  winding, inherited from F40 and fixed in the code before the run. It is reported as is.
+- **Observation (not a verdict):** each boundary enclosure is a ball of radius 0.170 < 0.5, so the only integer it contains is n
+  (9 for CsCl, 11 for ZnS), and every box has winding exactly 1. Read with the rule "the winding is the unique integer in the ball",
+  the stage-X lists would be complete and one zero per box. Adopting that rule after seeing the radius is a change of criterion: it
+  needs a dated addendum decided by Xav and the verifier, not by the producer.
+- **Where the radius comes from:** spread over all pieces (the ten largest elements carry 5–8 % of it), i.e. the Cauchy remainder
+  M·q^{J+1}/(1−q) with q = 0.02/0.04 = 0.5 and J = 24, about 1e-4 rad per piece times ~8–16 thousand pieces. Halving the piece
+  half-length to 0.01 (q = 0.25; allowed by the addendum's "≤ 0.02") would bring it near 1e-8 for about twice the pieces
+  (≈ 80 core-hours, ≈ 14 h at today's CPU load). Not launched: decision for Xav.
+- **Band edge:** the last ZnS zero (1.6231 + 359.36i) has a box offset in [0.0957, 0.0988]: inside ±0.1·T, but within 0.005 of the
+  edge (reported as the addendum asks). One more box is within 0.01 of the edge: ZnS 1.7284 + 230.03i, offset in
+  [−0.0937, −0.0906], inside the band. The three CsCl zeros outside the band are 0.017 to 0.064 beyond it.
+- Stage B does not change the stage-X verdicts (ZnS 11/11 in band, H supported; CsCl 6/9, H refuted). Tier proposed: X, provisional.
+  No tier set by the producer. Verification due: agy, then Xav.
+
+Note added when merging into main (22 Dec 2026, by the producer of stage X, not by the session that ran stage B): the results file gives the
+boundary-winding enclosure as a ball of radius **0.171** (Arb prints the radius rounded up: `[9e+0 +/- 0.171]`), while the text above
+says 0.170. Either way the ball contains a single integer, so no conclusion changes. The infrastructure name and an internal directory
+were removed from the instruction documents of this experiment before publication; they remain in the git history of the branch.
+
+## Stage B, fine-piece rerun (23 Dec 2026) — script verdict: CERTIFIED for both crystals; the frozen prediction held
+Addendum `ADDENDUM_2026-12-22_stageB_fine.md` (written before the run), script `B/f45b_fine.py` (sha256 `8da63d39…`, `f45b.py` with
+RHO_MAX 1/50 → 1/100 and its own output directory, nothing else). Run on the swarm VM, 6 workers at nice 19: 22 Dec 19:43:12 → 23 Dec 08:52:21 UTC
+(13.2 h wall-clock), 78.2 core-hours, 47 236 pieces, 944 elements, 0 failed. Output: `B/out_fine/` (results, the six checkpoint files, join log).
+Producer: Claude. **Tier proposed: B for the completeness of the stage-X zero lists in W_X; no tier set.** Verification due: agy, then Xav.
+
+| | CsCl | ZnS |
+|---|---|---|
+| Winding of Z on the boundary of W_X | 9.0000000 ± 1.11e-8 | 11.0000000 ± 1.11e-8 |
+| Stage-X zeros n | 9 | 11 |
+| Coded test \|w − n\| < 0.1 (unchanged criterion) | **pass** | **pass** |
+| Boxes (half-side 0.01) with winding 1 | 9/9 (radius ≤ 1e-12) | 11/11 (radius ≤ 1e-12) |
+| Zeros whose box lies inside ±0.1·T | 6 (3 certified outside) | 11 |
+
+- **Prediction of the addendum (frozen before the run): held.** Radius predicted below 1e-6, obtained 1.11e-8 (from 0.171); both crystals
+  predicted certified under the unchanged criterion, both are. The "unique integer in the ball" rule was not needed and is still not adopted.
+- **What is now certified:** in W_CsCl (σ ∈ [1.55, 2.31], t ∈ [200, 500]) Z_CsCl has exactly 9 zeros, one in each box of half-side 0.01 around
+  the stage-X values; in W_ZnS (σ ∈ [1.55, 2.20], t ∈ [200, 360]) Z_ZnS has exactly 11, likewise. The stage-X lists were complete: the float scan
+  neither missed nor invented a zero in these windows.
+- **Consequence for the preregistered criterion of F45 (unchanged verdicts, now on certified counts):** ZnS 11/11 in band, P(Bin(11, 0.2) ≥ 11) =
+  2.0e-8 < 1e-3 ⇒ **H supported**; CsCl 6/9, P = 3.1e-3 ≥ 1e-3 ⇒ **H refuted**. The three CsCl zeros outside the band are certified outside
+  (offset intervals [0.1637, 0.1647], [−0.1289, −0.1280], [0.1167, 0.1176]).
+- **Band edge:** the ZnS zero 1.6231 + 359.36 i has its whole box in the band (offset in [0.0957, 0.0988]) but within 0.005 of the edge, reported as
+  the addendum asks; it counts as "in".
+- **Cost against projection:** dry run 45.8 core-hours and 8.4 h; actual 78.2 core-hours and 13.2 h (1.7×, the same ratio as the first run: the dry
+  run samples few points on a machine that was less loaded). Gate 72 h: respected.
+- **Checks made on the transfer:** the seven output files have the same sha256 on the VM and here; the join replayed locally from the six
+  checkpoint files (python-flint 0.9.0, `-I`) gives a results file byte-identical to the VM's.
+- **Limits:** one producer, one code path (the Taylor-piece argument principle of F40, shared with the first run); the tail bounds of
+  `TAIL_BOUNDS.md` and the Cauchy majorant M are part of what the verifier must check. Nothing here is a test of the alignment beyond these two windows.

@@ -1,0 +1,16 @@
+UTC_START=2026-12-23T12:02:20Z | mode=strip | specs=['cuprite:2.1500:0.005:2000000:ctrl:180', 'cuprite:2.1250:0.005:2000000:no:180', 'cuprite:2.1000:0.005:6000000:no:200']
+  [cuprite [2.1475,2.1525] pad=0.00575 (dSl=0.00500) cap=2000000] search 15.7s (rc=0): cuprite sigma=2.1500 CERT_NO_ZERO(f64) nodes=222047 open=0 min|Ztrunc| centre=0.1853 slack=0.1201 certified_volume=1.000000
+    -> check 8.6s rc=0 sha=bfbbbc1c7935cd84f676860091cb827a28741e084f01248143d9696e96b180e2
+       cuprite strip [2.1475,2.1525] M=13 N=20000 terms=339 slack=[0.1193424 +/- 5.56e-14] leaves=111024 first_order=78148 second_order=32876 certified=True worst_lower_bound=[1.4343648e-7 +/- 9.70e-14]
+       control STRIP_CERTIFIED: pass
+    [CTRL cuprite --plant] rc=0 (want 0) -> PASS
+    [CTRL cuprite drop_leaf] rc=2 (want 2) -> PASS
+    [CTRL cuprite --sound] rc=0 (want 0) -> PASS
+  [cuprite [2.1225,2.1275] pad=0.00650 (dSl=0.00567) cap=2000000] search 60.2s (rc=0): cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=839203 open=0 min|Ztrunc| centre=0.1798 slack=0.1420 certified_volume=1.000000
+    -> check 38.5s rc=0 sha=ca70f3202a8c867a0845c848f74c3a285869f2d1455263f2616bed63cf73c166
+       cuprite strip [2.1225,2.1275] M=13 N=20000 terms=339 slack=[0.1411632 +/- 5.62e-14] leaves=419602 first_order=176096 second_order=243506 certified=True worst_lower_bound=[1.5734042e-7 +/- 1.00e-13]
+       control STRIP_CERTIFIED: pass
+  [cuprite [2.0975,2.1025] pad=0.00741 (dSl=0.00649) cap=6000000] search 200.1s (rc=124): TIMEOUT>200s
+
+JSON_SUMMARY=[{"material": "cuprite", "sm": "2.1500", "s1": "2.1475", "s2": "2.1525", "width": 0.005, "pad": 0.00575, "dslack": 0.005004, "cap": 2000000, "search_sec": 15.72, "search_line": "cuprite sigma=2.1500 CERT_NO_ZERO(f64) nodes=222047 open=0 min|Ztrunc| centre=0.1853 slack=0.1201 certified_volume=1.000000", "certified": true, "check_rc": 0, "check_sec": 8.59, "cert_sha256": "bfbbbc1c7935cd84f676860091cb827a28741e084f01248143d9696e96b180e2", "summary": "cuprite strip [2.1475,2.1525] M=13 N=20000 terms=339 slack=[0.1193424 +/- 5.56e-14] leaves=111024 first_order=78148 second_order=32876 certified=True worst_lower_bound=[1.4343648e-7 +/- 9.70e-14] | control STRIP_CERTIFIED: pass", "controls": [{"flag": "--plant", "rc": 0, "pass": true}, {"flag": "drop_leaf", "rc": 2, "pass": true}, {"flag": "--sound", "rc": 0, "pass": true}]}, {"material": "cuprite", "sm": "2.1250", "s1": "2.1225", "s2": "2.1275", "width": 0.005, "pad": 0.0065, "dslack": 0.005669, "cap": 2000000, "search_sec": 60.23, "search_line": "cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=839203 open=0 min|Ztrunc| centre=0.1798 slack=0.1420 certified_volume=1.000000", "certified": true, "check_rc": 0, "check_sec": 38.45, "cert_sha256": "ca70f3202a8c867a0845c848f74c3a285869f2d1455263f2616bed63cf73c166", "summary": "cuprite strip [2.1225,2.1275] M=13 N=20000 terms=339 slack=[0.1411632 +/- 5.62e-14] leaves=419602 first_order=176096 second_order=243506 certified=True worst_lower_bound=[1.5734042e-7 +/- 1.00e-13] | control STRIP_CERTIFIED: pass"}, {"material": "cuprite", "sm": "2.1000", "s1": "2.0975", "s2": "2.1025", "width": 0.005, "pad": 0.00741, "dslack": 0.006485, "cap": 6000000, "search_sec": 200.14, "search_line": "TIMEOUT>200s", "certified": false}]
+UTC_END=2026-12-23T12:07:52Z

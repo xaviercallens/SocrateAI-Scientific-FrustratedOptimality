@@ -1,0 +1,8 @@
+UTC_START=2026-12-23T12:39:31Z | mode=strip | specs=['bcc:2.2400:0.001:1800000:no:300']
+  [bcc [2.2395,2.2405] pad=0.00178 (dSl=0.00146) cap=1800000] search 166.5s (rc=0): bcc sigma=2.2400 CERT_NO_ZERO(f64) nodes=1492999 open=0 min|Ztrunc| centre=0.1378 slack=0.1203 certified_volume=1.000000
+    -> check 119.5s rc=0 sha=79472f50d28b104513c6542888f11c10ebd9e3c800d6d8219297bcf29bbbc630
+       bcc strip [2.2395,2.2405] M=13 N=20000 terms=528 slack=[0.1200249 +/- 8.73e-14] leaves=746500 first_order=101566 second_order=644934 certified=True worst_lower_bound=[4.7330360e-8 +/- 1.56e-13]
+       control STRIP_CERTIFIED: pass
+
+JSON_SUMMARY=[{"material": "bcc", "sm": "2.2400", "s1": "2.2395", "s2": "2.2405", "width": 0.001, "pad": 0.00178, "dslack": 0.001458, "cap": 1800000, "search_sec": 166.5, "search_line": "bcc sigma=2.2400 CERT_NO_ZERO(f64) nodes=1492999 open=0 min|Ztrunc| centre=0.1378 slack=0.1203 certified_volume=1.000000", "certified": true, "check_rc": 0, "check_sec": 119.5, "cert_sha256": "79472f50d28b104513c6542888f11c10ebd9e3c800d6d8219297bcf29bbbc630", "summary": "bcc strip [2.2395,2.2405] M=13 N=20000 terms=528 slack=[0.1200249 +/- 8.73e-14] leaves=746500 first_order=101566 second_order=644934 certified=True worst_lower_bound=[4.7330360e-8 +/- 1.56e-13] | control STRIP_CERTIFIED: pass"}]
+UTC_END=2026-12-23T12:44:21Z
