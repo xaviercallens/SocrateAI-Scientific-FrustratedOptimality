@@ -1,0 +1,7 @@
+=== W2 cert_cb2dshift_2.0500.json stat & SHA-256 ===
+2026-12-23T17:58:44Z
+OUT/certs/cert_cb2dshift_2.0500.json size_bytes=497550593
+-rw-rw-r-- 1 USER USER 475M Dec 23 18:58 OUT/certs/cert_cb2dshift_2.0500.json
+5fafe61be79c47d7b81a2d3310f5f349a2049a6b6c0784bf50e94726f35d02b0  OUT/certs/cert_cb2dshift_2.0500.json
+=== Expected from experiments/F44_temoins/E123/certs_sha256.txt ===
+5fafe61be79c47d7b81a2d3310f5f349a2049a6b6c0784bf50e94726f35d02b0  certs/cert_cb2dshift_2.0500.json
