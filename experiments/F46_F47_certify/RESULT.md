@@ -63,3 +63,8 @@ bound 3.92·10⁻⁸, rc 0 (`cuprite_210_width005_output.txt`). All seven struct
 below their dominance threshold. This run is the producer's: it has not been replayed by the second family. Still isolated strips, not
 a half-plane. `certify_with_measured_pad.sh` replaces the old rule for the pad (pad measured from the checker's own slack; 3 strips
 tried, 3 certified, `measured_pad_output.txt`). No tier is promoted.
+
+## Addendum 3, 23 Dec 2026: the width-0.005 cuprite strip replayed by the second family
+`V3c_agy/REPORT.md`: search and check of [2.0975, 2.1025] replayed, same certificate hash and the same numbers, rc 0; the three terms of
+the slack recomputed in Arb (variation 0.0064855 < pad 0.00741); a lower strip, a strip of width 0.010 and a deleted leaf are all
+rejected. No tier is promoted.

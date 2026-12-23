@@ -92,3 +92,17 @@ Ni agy ni moi ne sommes des relecteurs humains ; la preuve reste à lire par un 
 
 Chemins de machine et nom de compte remplacés par `OUT`, `CHECKOUT`, `HOST` et `USER` dans le rapport et les journaux d'agy du dossier `V3b_agy/` ;
 rien d'autre n'y est changé. Reste ouvert : rejeu par agy de la bande cuprite large ; relecture humaine. Aucun palier promu.
+
+## 8. Troisième passage d'agy (23 déc., soir) : `experiments/F46_F47_certify/V3c_agy/`
+
+- **Cuprite, bande de largeur 0,005 à 2,10 : confirmée** par la seconde famille (même empreinte, mêmes nombres, rc 0 ; variation de
+  `slack` recalculée en Arb ; trois témoins négatifs rejetés).
+- **Mon contrôle `test_tail_assembly.py` (version 1) était insuffisant.** agy a construit quatre fautes réelles qu'il laissait passer :
+  il s'arrêtait à j = 3 alors que le calcul va jusqu'à j = 24 ; il ne voyait pas la seconde queue ; une faute indépendante de la
+  coupure s'annulait entre ses deux appels. Sa phrase « attrapé exactement quand K dépasse la marge » était fausse entre 47,7 et 58,3.
+- **Version 2** : chaque borne est comparée à une intégrale directe de ce qui est coupé, pour tout j de 0 à 24. Marges mesurées :
+  47,7 pour la première queue, 1,05 pour la seconde (les valeurs d'agy). Table de mutants : ÷10 sur la somme survit (borne encore
+  valide), les six autres sont attrapés ; une ligne d'assemblage changée est refusée par le contrôle d'ancre. Cette version 2 n'a
+  pas été relue par agy.
+- Dans le dossier d'agy, chemins de machine et nom de compte remplacés par `OUT`, `CHECKOUT`, `PYTHON_ARB`, `DATA_DISK`, `HOST`,
+  `USER` ; son journal interne (`agy.log`) n'est pas versionné ; rien d'autre n'est changé.

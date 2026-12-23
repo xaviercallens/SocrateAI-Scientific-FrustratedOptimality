@@ -1,62 +1,88 @@
-"""Control on the ASSEMBLY of the tail balls in f45b_fine.lam_coeffs (added 23 Dec 2026 after the V3 cross-check found that the edit
-`tail = (t1 + t2) / 10` passes `selftest`). f45b_fine.py itself is not modified.
+"""Control on the tail balls of f45b_fine.lam_coeffs. f45b_fine.py itself is not modified.
 
-Principle. lam_coeffs cuts both integrals at cut-offs that grow with its argument tmax, and adds a ball for what is cut. Two calls at the
-same point c with different tmax must therefore enclose the same number: the two balls must overlap. With the smaller cut-off the ball is
-essentially the tail ball, and the distance between the two midpoints is essentially the true tail, so
-    slack = radius(small cut-off) / |mid(small) - mid(large)|
-measures by how much the proved tail bound exceeds the truth. An edit that divides the tail by K is caught exactly when K > slack.
-The check is dominated by the first tail (e^(-a1 Tc)); the second (e^(-3 pi Tc)) is far below it and is not resolved here.
+History. Version 1 (23 Dec 2026) compared two calls with different cut-offs. The cross-family review
+(experiments/F46_F47_certify/V3c_agy/REPORT.md) showed that it missed four real faults: it stopped at j = 3 while the run uses
+j <= 24, it could not see the second tail (75 orders of magnitude below the first), and a fault independent of the cut-off cancelled
+between the two calls. This version 2 compares each bound with a DIRECT integral of what is cut.
 
-Usage (python3 -I): test_tail_assembly.py            control on the unmodified file, exit 0 iff every pair of balls overlaps
-                    test_tail_assembly.py mutants    same control on copies with the tail divided by 10, 100, 1000, 10^4, 10^6;
-                                                     exit 0 iff every K above the measured slack is caught and no K below it is."""
+At a real point c the integrands keep a constant sign, so the integral over [Tc, 6 Tc] is, up to a relative e^(-5 a Tc), the exact
+tail. For kind in {cscl, zns}, c in {1.51, 2.0} and EVERY j = 0..J (J = 24 as in the run), with the cut-offs Tc1, Tc2 chosen by the code:
+  A (end to end)  radius of the returned coefficient  >=  |direct tail 1 + direct tail 2| / j!
+  B (per term)    t1 >= |direct tail 1| / j!   and   t2 >= |direct tail 2| / j!
+  C (anchor)      the line `tail = t1 + t2` is present exactly once (the values t1, t2, Tc1, Tc2 are recorded by one line inserted after it)
+The direct integrands are written here from the formulas of the docstring of f45b_fine.py; only the theta combinations G1, G2 are shared.
+"slack" below is bound / direct value: an edit that shrinks a bound by less than its slack leaves a valid bound and is NOT a fault.
+
+Usage (python3 -I): test_tail_assembly.py            controls A, B, C on the unmodified file; exit 0 iff all hold
+                    test_tail_assembly.py mutants    the same on edited copies; exit 0 iff the table is as expected"""
 import sys, os, types
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "f45b_fine.py")
 LINE = "        tail = t1 + t2\n"
-POINTS = [("cscl", "1.51", "3"), ("zns", "1.51", "3"), ("cscl", "1.55", "3"), ("cscl", "2.0", "0.5"), ("zns", "1.55", "3"), ("zns", "2.0", "0.5")]
-TMAX_SMALL, TMAX_LARGE, JMAX, PREC = 1.0, 80.0, 3, 500
+REC = "        _REC.append((j, Tc1, Tc2, t1, t2))\n"
+POINTS = [("cscl", "1.51"), ("cscl", "2.0"), ("zns", "1.51"), ("zns", "2.0")]
+TMAX, PREC = 1.0, 800
+MUTANTS = [  # (name, old, new, expected to be caught)
+    ("sum of tails / 10 (valid: below the slack of t1)", LINE, "        tail = (t1 + t2) / 10\n", False),
+    ("sum of tails / 10^4", LINE, "        tail = (t1 + t2) / 10000\n", True),
+    ("tail ball divided by j! twice", "(I1 + I2) / fac + acb(sym(tail), sym(tail))", "(I1 + I2 + acb(sym(tail), sym(tail))) / fac", True),
+    ("log(Tc1) instead of log(4 Tc1)", "L4 = (arb(4) * Tc1).log()", "L4 = arb(Tc1).log()", True),
+    ("t2 set to 0", "        t2 = c2b * ", "        t2 = 0 * c2b * ", True),
+    ("t2 / 10", "        t2 = c2b * ", "        t2 = c2b / 10 * ", True),
+    ("t1 / 100", "        t1 = c1b * ", "        t1 = c1b / 100 * ", True),
+]
 
 
-def load(k):
-    src = open(SRC).read(); assert src.count(LINE) == 1, "anchor line not found exactly once"
-    if k != 1: src = src.replace(LINE, f"        tail = (t1 + t2) / {k}\n")
-    m = types.ModuleType(f"f45b_fine_div{k}"); m.__file__ = SRC
+def load(edit=None):
+    src = open(SRC).read()
+    if src.count(LINE) != 1: raise SystemExit("control C (anchor): FAIL, the line `tail = t1 + t2` is not present exactly once")
+    if edit is not None:
+        old, new = edit; assert src.count(old) == 1, "mutant anchor not found exactly once: " + old.strip()
+        src = src.replace(old, new)
+    lines = src.split("\n"); k = next(i for i, l in enumerate(lines) if l.startswith("        tail = "))
+    lines.insert(k + 1, REC.rstrip("\n")); src = "\n".join(lines)
+    m = types.ModuleType("f45b_fine_under_test"); m.__file__ = SRC; m._REC = []
     exec(compile(src, SRC, "exec"), m.__dict__)
     return m
 
 
-def survey(k):
-    """Returns (all_overlap, smallest slack over the points and orders)."""
-    m = load(k); from flint import arb, acb, ctx
-    ok = True; slack = None
-    for kind, sr, ti in POINTS:
-        ctx.prec = PREC; c = acb(arb(sr), arb(ti))
-        small = m.lam_coeffs(kind, c, TMAX_SMALL, jmax=JMAX); large = m.lam_coeffs(kind, c, TMAX_LARGE, jmax=JMAX)
-        for j in range(JMAX + 1):
-            ov = small[j].overlaps(large[j]); ok = ok and ov
-            d = abs(acb(small[j].real.mid() - large[j].real.mid(), small[j].imag.mid() - large[j].imag.mid()))
-            rad = small[j].real.rad()                       # the tail ball is the same on both parts
-            assert d > 0, "cut-offs too close: the tail is not resolved at this precision"
-            r = float((rad / d).mid()) * k                  # slack of the UNMODIFIED bound
-            slack = r if slack is None else min(slack, r)
-            print(f"  /{k:<7} {kind:4s} c={sr}+{ti}i j={j}: overlap={ov}  |mid diff|={d.str(5, radius=False)}  radius={rad.str(5, radius=False)}")
-    return ok, slack
+def survey(edit=None, verbose=False):
+    """Returns (A holds, B holds, smallest slack of A, of t1, of t2)."""
+    m = load(edit); from flint import arb, acb, ctx
+    okA = okB = True; sA = s1 = s2 = None; ref = load() if edit is not None else m      # G1, G2 always from the unmodified file
+    for kind, sr in POINTS:
+        ctx.prec = PREC; c = acb(arb(sr)); m._REC.clear()
+        out = m.lam_coeffs(kind, c, TMAX); rec = list(m._REC); assert len(rec) == m.J + 1
+        LN4 = arb(4).log(); tol = arb(2) ** (-(PREC - 40)); fac = arb(1)
+        for j, Tc1, Tc2, t1, t2 in rec:
+            if j > 1: fac *= j
+            f1 = lambda v, an: (-(LN4 + v.log(analytic=an))) ** j * ((v.log(analytic=an) / 2) - c * (LN4 + v.log(analytic=an))).exp() * ref.G1(kind, v)
+            f2 = lambda t, an: t.log(analytic=an) ** j * ((c - 1) * t.log(analytic=an)).exp() * ref.G2(kind, t)
+            d1 = abs(acb.integral(f1, acb(Tc1), acb(6 * Tc1), abs_tol=tol * arb(-400).exp(), rel_tol=tol)) / fac
+            d2 = abs(acb.integral(f2, acb(Tc2), acb(6 * Tc2), abs_tol=tol * arb(-400).exp(), rel_tol=tol)) / fac
+            assert d1 > 0 and d2 > 0, "direct tails not resolved: raise PREC"
+            rad = out[j].real.rad(); a = rad >= d1.lower() + d2.lower(); b = (t1 >= d1.lower()) and (t2 >= d2.lower())
+            okA = okA and bool(a); okB = okB and bool(b)
+            ra, r1, r2 = float((rad / (d1 + d2)).mid()), float((arb(t1) / d1).mid()), float((arb(t2) / d2).mid())
+            sA = ra if sA is None else min(sA, ra); s1 = r1 if s1 is None else min(s1, r1); s2 = r2 if s2 is None else min(s2, r2)
+            if verbose and j in (0, 12, 24):
+                print(f"  {kind:4s} c={sr} j={j:2d} Tc1={Tc1} Tc2={Tc2}: A={bool(a)} B={bool(b)}  slack A={ra:.3g}  t1={r1:.3g}  t2={r2:.4g}")
+    return okA, okB, sA, s1, s2
 
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "mutants":
-        ok0, slack = survey(1); good = ok0
-        print(f"unmodified: all overlap = {ok0}; smallest slack of the tail bound = {slack:.1f}")
-        for k in (10, 100, 1000, 10 ** 4, 10 ** 6):
-            ok, _ = survey(k); caught = not ok; expect = k > slack
-            print(f"tail / {k}: caught = {caught} (expected {expect}: K {'>' if expect else '<='} slack)")
+        okA, okB, sA, s1, s2 = survey(); good = okA and okB
+        print(f"unmodified: A={okA} B={okB}  smallest slack: end to end {sA:.3g}, t1 {s1:.3g}, t2 {s2:.4g}")
+        for name, old, new, expect in MUTANTS:
+            a, b, *_ = survey((old, new)); caught = not (a and b)
+            print(f"mutant [{name}]: caught={caught} (A={a}, B={b}), expected caught={expect}")
             good = good and (caught == expect)
         print("MUTANT TABLE AS EXPECTED" if good else "MUTANT TABLE NOT AS EXPECTED"); sys.exit(0 if good else 1)
-    ok, slack = survey(1)
-    print(f"all pairs of balls overlap = {ok}; smallest slack of the tail bound = {slack:.1f}")
-    print("control tail_assembly: pass" if ok else "control tail_assembly: FAIL"); sys.exit(0 if ok else 2)
+    okA, okB, sA, s1, s2 = survey(verbose=True)
+    print(f"smallest slack over all points and j = 0..24: end to end {sA:.3g}, t1 {s1:.3g}, t2 {s2:.4g}")
+    print("control tail_end_to_end (A): " + ("pass" if okA else "FAIL")); print("control tail_per_term (B): " + ("pass" if okB else "FAIL"))
+    print("control tail_anchor (C): pass"); sys.exit(0 if (okA and okB) else 2)
 
 
 if __name__ == "__main__":
