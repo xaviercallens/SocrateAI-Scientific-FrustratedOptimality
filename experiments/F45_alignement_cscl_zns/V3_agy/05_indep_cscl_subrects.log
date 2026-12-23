@@ -1,0 +1,81 @@
+CSCL_200_260_START=2026-12-23T10:48:02Z
+=== SLICE cscl [200, 260] (subrect=True) | 32 elems (0 already in ckpt) | M(0.95)=38067.6253537 ===
+  cscl:bottom:200         : pcs=  6 evals=  61 md=0 sec=  5.0s rad=[1.4916343e-14 +/- 3.07e-23]
+  cscl:right:200:204      : pcs= 10 evals= 101 md=0 sec=  9.0s rad=[3.3248493e-15 +/- 2.89e-23]
+  cscl:left:200:204       : pcs= 16 evals= 161 md=0 sec= 13.9s rad=[1.0833523e-13 +/- 1.71e-21]
+  cscl:right:204:208      : pcs= 10 evals= 101 md=0 sec=  8.7s rad=[2.2038490e-16 +/- 4.86e-24]
+  cscl:left:204:208       : pcs= 16 evals= 161 md=0 sec= 13.6s rad=[6.6323600e-14 +/- 4.95e-22]
+  cscl:right:208:212      : pcs= 10 evals= 101 md=0 sec= 11.4s rad=[7.5053267e-16 +/- 3.13e-24]
+  cscl:left:208:212       : pcs= 16 evals= 161 md=0 sec= 14.3s rad=[3.1311130e-15 +/- 4.46e-23]
+  cscl:right:212:216      : pcs= 10 evals= 101 md=0 sec=  9.1s rad=[6.4893962e-15 +/- 2.99e-23]
+  cscl:left:212:216       : pcs= 16 evals= 161 md=0 sec= 14.2s rad=[1.4878901e-12 +/- 3.85e-20]
+  cscl:right:216:220      : pcs= 10 evals= 101 md=0 sec=  9.6s rad=[6.1743694e-14 +/- 1.97e-22]
+  cscl:left:216:220       : pcs= 16 evals= 161 md=0 sec= 15.7s rad=[4.7516571e-14 +/- 4.72e-22]
+  cscl:right:220:224      : pcs= 10 evals= 101 md=0 sec= 10.8s rad=[5.4272378e-15 +/- 1.86e-23]
+  cscl:left:220:224       : pcs= 16 evals= 161 md=0 sec= 16.4s rad=[2.2047888e-13 +/- 3.41e-21]
+  cscl:right:224:228      : pcs= 10 evals= 101 md=0 sec= 10.9s rad=[2.7681972e-19 +/- 2.39e-27]
+  cscl:left:224:228       : pcs= 16 evals= 161 md=0 sec= 16.9s rad=[1.0658510e-13 +/- 1.87e-21]
+  cscl:right:228:232      : pcs= 10 evals= 101 md=0 sec= 12.7s rad=[5.4356710e-16 +/- 2.39e-24]
+  cscl:left:228:232       : pcs= 16 evals= 161 md=0 sec= 16.9s rad=[5.8749208e-16 +/- 2.76e-24]
+  cscl:right:232:236      : pcs= 10 evals= 101 md=0 sec= 11.0s rad=[2.7210147e-14 +/- 1.35e-23]
+  cscl:left:232:236       : pcs= 16 evals= 161 md=0 sec= 17.2s rad=[1.3855427e-12 +/- 3.03e-20]
+  cscl:right:236:240      : pcs= 10 evals= 101 md=0 sec= 12.0s rad=[1.9143033e-14 +/- 3.01e-22]
+  cscl:left:236:240       : pcs= 16 evals= 161 md=0 sec= 19.1s rad=[1.8062077e-15 +/- 4.63e-23]
+  cscl:right:240:244      : pcs= 10 evals= 101 md=0 sec= 12.1s rad=[2.0013637e-19 +/- 4.64e-27]
+  cscl:left:240:244       : pcs= 21 evals= 251 md=5 sec= 31.2s rad=[8.2367230e-18 +/- 8.27e-27]
+  cscl:right:244:248      : pcs= 10 evals= 101 md=0 sec= 13.2s rad=[1.0721562e-19 +/- 6.39e-28]
+  cscl:left:244:248       : pcs= 16 evals= 161 md=0 sec= 20.0s rad=[9.1212927e-20 +/- 3.57e-28]
+  cscl:right:248:252      : pcs= 10 evals= 101 md=0 sec= 12.8s rad=[1.3823918e-18 +/- 4.46e-26]
+  cscl:left:248:252       : pcs= 16 evals= 161 md=0 sec= 21.2s rad=[2.6917303e-17 +/- 7.54e-26]
+  cscl:right:252:256      : pcs= 10 evals= 101 md=0 sec= 13.0s rad=[2.0212985e-15 +/- 3.46e-23]
+  cscl:left:252:256       : pcs= 16 evals= 161 md=0 sec= 20.5s rad=[4.8337925e-14 +/- 1.34e-22]
+  cscl:right:256:260      : pcs= 10 evals= 101 md=0 sec= 14.4s rad=[1.8958083e-19 +/- 1.31e-27]
+  cscl:left:256:260       : pcs= 16 evals= 161 md=0 sec= 24.4s rad=[5.8225637e-14 +/- 1.30e-22]
+  cscl:top:260            : pcs=  6 evals=  61 md=0 sec=  8.6s rad=[3.2424578e-19 +/- 2.94e-27]
+SLICE DONE in 460.2s
+SUMMARY cscl [200,260]: winding=[+/- 5.86e-13] (mid=-1.0757318430129614306e-19, rad=[5.85147e-13 +/- 3.01e-19]) pieces=407 evals=4142 sec=459.8s
+CSCL_200_260_END=2026-12-23T10:55:42Z
+CSCL_260_296_START=2026-12-23T10:56:00Z
+=== SLICE cscl [260, 296] (subrect=True) | 20 elems (0 already in ckpt) | M(0.95)=33956.8296238 ===
+  cscl:bottom:260         : pcs=  6 evals=  61 md=0 sec=  8.5s rad=[3.2140954e-19 +/- 1.96e-27]
+  cscl:right:260:264      : pcs= 10 evals= 101 md=0 sec= 14.2s rad=[2.7099729e-19 +/- 2.66e-28]
+  cscl:left:260:264       : pcs= 16 evals= 161 md=0 sec= 22.2s rad=[2.5831455e-19 +/- 4.31e-27]
+  cscl:right:264:268      : pcs= 10 evals= 101 md=0 sec= 14.0s rad=[1.6632924e-19 +/- 5.26e-28]
+  cscl:left:264:268       : pcs= 16 evals= 161 md=0 sec= 24.2s rad=[2.6371461e-19 +/- 3.37e-27]
+  cscl:right:268:272      : pcs= 10 evals= 101 md=0 sec= 14.0s rad=[1.1378655e-19 +/- 1.56e-27]
+  cscl:left:268:272       : pcs= 16 evals= 161 md=0 sec= 22.4s rad=[6.1040809e-20 +/- 1.96e-28]
+  cscl:right:272:276      : pcs= 10 evals= 101 md=0 sec= 15.1s rad=[1.3085027e-19 +/- 1.12e-27]
+  cscl:left:272:276       : pcs= 16 evals= 161 md=0 sec= 23.7s rad=[8.2533865e-20 +/- 3.69e-28]
+  cscl:right:276:280      : pcs= 10 evals= 101 md=0 sec= 14.8s rad=[3.7103042e-19 +/- 3.81e-27]
+  cscl:left:276:280       : pcs= 16 evals= 161 md=0 sec= 24.3s rad=[2.8660833e-17 +/- 1.77e-25]
+  cscl:right:280:284      : pcs= 10 evals= 101 md=0 sec= 16.9s rad=[5.8432355e-15 +/- 1.69e-24]
+  cscl:left:280:284       : pcs= 16 evals= 161 md=0 sec= 24.0s rad=[5.6846712e-13 +/- 4.03e-22]
+  cscl:right:284:288      : pcs= 10 evals= 101 md=0 sec= 16.1s rad=[1.0739096e-16 +/- 2.77e-24]
+  cscl:left:284:288       : pcs= 16 evals= 161 md=0 sec= 24.8s rad=[3.8607005e-15 +/- 2.96e-23]
+  cscl:right:288:292      : pcs= 10 evals= 101 md=0 sec= 16.6s rad=[1.6347388e-15 +/- 4.00e-23]
+  cscl:left:288:292       : pcs= 16 evals= 161 md=0 sec= 25.5s rad=[4.8133846e-20 +/- 1.35e-28]
+  cscl:right:292:296      : pcs= 10 evals= 101 md=0 sec= 17.8s rad=[1.2197849e-19 +/- 1.18e-27]
+  cscl:left:292:296       : pcs= 16 evals= 161 md=0 sec= 25.5s rad=[1.9456955e-17 +/- 1.13e-25]
+  cscl:top:296            : pcs=  6 evals=  61 md=0 sec= 10.0s rad=[7.8366601e-18 +/- 2.59e-26]
+SLICE DONE in 374.9s
+SUMMARY cscl [260,296]: winding=[2.000000000000 +/- 9.24e-14] (mid=2.0000000000000000000, rad=[9.23067e-14 +/- 1.72e-20]) pieces=246 evals=2480 sec=374.6s
+CSCL_260_296_END=2026-12-23T11:02:15Z
+CSCL_480_500_START=2026-12-23T11:02:33Z
+=== SLICE cscl [480, 500] (subrect=True) | 12 elems (0 already in ckpt) | M(0.95)=39472.2687190 ===
+  cscl:bottom:480         : pcs=  6 evals=  61 md=0 sec= 28.7s rad=[8.9644241e-14 +/- 4.41e-22]
+  cscl:right:480:484      : pcs= 10 evals= 101 md=0 sec= 49.2s rad=[2.9723273e-15 +/- 2.54e-23]
+  cscl:left:480:484       : pcs= 16 evals= 161 md=0 sec= 77.8s rad=[3.7209343e-17 +/- 8.99e-26]
+  cscl:right:484:488      : pcs= 10 evals= 101 md=0 sec= 51.8s rad=[2.0022200e-16 +/- 4.59e-24]
+  cscl:left:484:488       : pcs= 16 evals= 161 md=0 sec= 78.0s rad=[8.7610708e-14 +/- 4.24e-22]
+  cscl:right:488:492      : pcs= 10 evals= 101 md=0 sec= 51.0s rad=[1.0790994e-19 +/- 1.21e-27]
+  cscl:left:488:492       : pcs= 16 evals= 161 md=0 sec= 81.8s rad=[7.2354046e-20 +/- 2.41e-28]
+  cscl:right:492:496      : pcs= 10 evals= 101 md=0 sec= 52.3s rad=[1.3885087e-19 +/- 2.05e-27]
+  cscl:left:492:496       : pcs= 16 evals= 161 md=0 sec= 81.8s rad=[1.0253728e-19 +/- 2.47e-27]
+CSCL_480_500_RESUME=2026-12-23T11:12:35Z
+=== SLICE cscl [480, 500] (subrect=True) | 12 elems (9 already in ckpt) | M(0.95)=39472.2687190 ===
+  cscl:right:496:500      : pcs= 10 evals= 101 md=0 sec= 53.9s rad=[2.3756887e-19 +/- 5.98e-28]
+  cscl:left:496:500       : pcs= 16 evals= 161 md=0 sec= 85.0s rad=[2.3484683e-19 +/- 3.69e-28]
+  cscl:top:500            : pcs=  6 evals=  61 md=0 sec= 31.7s rad=[9.8024716e-19 +/- 4.66e-27]
+SLICE DONE in 170.6s
+SUMMARY cscl [480,500]: winding=[1.000000000000 +/- 2.88e-14] (mid=1.0000000000000000000, rad=[2.87226e-14 +/- 1.26e-20]) pieces=142 evals=1432 sec=723.0s
+CSCL_480_500_END=2026-12-23T11:15:26Z
