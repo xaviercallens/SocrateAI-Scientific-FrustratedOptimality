@@ -63,3 +63,19 @@ and the remaining items of COMP-4 in the companion.
 EN-3(a): the abstract now notes that the certificates use a rational approximation of T₂. EN-3(d): the CsCl and ZnS theta series, their Jacobi
 inversions and the Mellin formula are printed after Lemma 6 (EN and FR) instead of being referenced by directory name only; the two inversions
 were rechecked numerically (differences ≤ 3e-31). COMP-4: assertion added for c* ≈ −0.825. Both articles rebuilt, 0 errors, 0 overfull.
+
+## Addendum 4 (23 Dec 2026) — one caption corrected; state for the final reading
+The third cross-family pass (report `V3_agy/ARTICLE_V3_REVIEW.md`, PR #34) re-read every passage changed since 21 December and found one
+factual slip, now corrected in both languages: the caption of Table 3 said that the closure report "supplies the last two rows", while it
+supplies rows 5 and 7 (Theorem 2 for NaCl, Theorem 3 for t ≤ 11.1 T₂); row 8 (Lean) comes from the report of 20 December. The caption now names
+the two rows. The same pass agreed that EN-3(b) is not a defect (both printed bounds hold; the exact distances are 6.64e-15 for ZnS and
+3.76e-14 for CsCl, where the table above quoted the float subtractions 7.3e-15 and 3.6e-14). No claim, number or status changes.
+Both articles rebuilt: xelatex, 0 errors, 0 undefined references, 0 overfull boxes, EN 12 pages, FR 13 pages; identical counts in both languages (`\cite{` 25, `\ref{` 50,
+`\label{` 22).
+
+What the final human reading still has to settle (nothing here can be closed by a model):
+1. the proofs of Lemmas and Theorems 1–4 as written;
+2. the references marked † (cited from bibliographic data, not read);
+3. the reference version and DOI in "Data, code and disclosure" (`RELEASE_CHECK.md`): a release that contains the article must be published first;
+4. whether anything from F44–F48 (witnesses, further crystals, the fine alignment count) enters this article or a later one: none of it is in;
+5. the tiers: every result is still "proposed".
