@@ -1,0 +1,27 @@
+UTC_START=2026-12-23T11:18:39Z
+=== 1. BLIND REGENERATION OF F44 W1, W3, W2 CERTIFICATES (w = 0.005) ===
+  [SEARCH] cb2d      s=1.50 pad=0.05 (  4.2s, rc=0): cb2d sigma=1.5000 CERT_NO_ZERO(f64) nodes=75119 open=0 min|Ztrunc| centre=1.4200 slack=0.9636 certified_volume=1.000000
+  [CHECK ] cb2d      [1.4975,1.5025] (  2.1s, rc=0) sha=9b708af827459b30ebadcf7f9771f78529f62f81369fc7b06dda79f72b62dce1
+           cb2d strip [1.4975,1.5025] M=13 N=20000 terms=300 slack=[0.9445397 +/- 5.63e-13] leaves=37560 first_order=33336 second_order=4224 certified=True worst_lower_bound=[2.1262311e-4 +/- 7.36e-13]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] e8        s=4.60 pad=0.25 ( 16.4s, rc=0): e8 sigma=4.6000 CERT_NO_ZERO(f64) nodes=106543 open=0 min|Ztrunc| centre=5.1856 slack=1.9549 certified_volume=1.000000
+  [CHECK ] e8        [4.5975,4.6025] ( 10.3s, rc=0) sha=a8ae97fb22fdb0c2df1db09057a2217c5e354a4736c21c18ab9e3f3e86a484e8
+           e8 strip [4.5975,4.6025] M=13 N=20000 terms=733 slack=[1.819757 +/- 2.15e-12] leaves=53272 first_order=20344 second_order=32928 certified=True worst_lower_bound=[0.0023981738 +/- 3.97e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] e8        s=4.55 pad=0.25 ( 33.9s, rc=0): e8 sigma=4.5500 CERT_NO_ZERO(f64) nodes=222431 open=0 min|Ztrunc| centre=5.1892 slack=2.5417 certified_volume=1.000000
+  [CHECK ] e8        [4.5475,4.5525] ( 24.2s, rc=0) sha=d144ed1a8b7edecbeafc58b8d30a970d31d1414d838b224bfb581169ad0e81b9
+           e8 strip [4.5475,4.5525] M=13 N=20000 terms=733 slack=[2.428486 +/- 3.91e-12] leaves=111216 first_order=28528 second_order=82688 certified=True worst_lower_bound=[2.4926312e-4 +/- 6.45e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] e8        s=4.50 pad=0.25 (120.1s, rc=124): TIMEOUT>120s
+  [SEARCH] e8        s=4.45 pad=0.25 (150.1s, rc=124): TIMEOUT>150s
+  [SEARCH] cb2dshift s=2.15 pad=0.03 (  0.1s, rc=0): cb2dshift sigma=2.1500 CERT_NO_ZERO(f64) nodes=1319 open=0 min|Ztrunc| centre=0.4865 slack=0.1067 certified_volume=1.000000
+  [CHECK ] cb2dshift [2.1475,2.1525] (  0.1s, rc=0) sha=038002444e73c5e5b4f90661d6d356666b0c544730b2d28ecd3ff66b6618490b
+           cb2dshift strip [2.1475,2.1525] M=13 N=20000 terms=300 slack=[0.08899424 +/- 7.04e-14] leaves=660 first_order=468 second_order=192 certified=True worst_lower_bound=[0.0088012281 +/- 1.90e-13]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] cb2dshift s=2.10 pad=0.03 (  0.2s, rc=0): cb2dshift sigma=2.1000 CERT_NO_ZERO(f64) nodes=3359 open=0 min|Ztrunc| centre=0.3279 slack=0.1239 certified_volume=1.000000
+  [CHECK ] cb2dshift [2.0975,2.1025] (  0.2s, rc=0) sha=9273d117981cfd3396a4dbb286f9239f6ebef33cd525f2bc5d4c9fbea13df125
+           cb2dshift strip [2.0975,2.1025] M=13 N=20000 terms=300 slack=[0.1072834 +/- 7.07e-14] leaves=1680 first_order=176 second_order=1504 certified=True worst_lower_bound=[0.018808991 +/- 2.08e-13]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] cb2dshift s=2.05 pad=0.03 (220.2s, rc=124): TIMEOUT>220s
+
+=== 2. ACTIVE COUNTEREXAMPLE HUNT ON W2 SOUNDNESS (cb2dshift, zeros at Re s = 2) ===

@@ -1,0 +1,48 @@
+UTC_START=2026-12-23T11:36:55Z
+HEAD_BASE=69916b7f4b1b3fe79fccc5e61b0cdb419711f0a5
+da0a570917c30f46a2e3535949b9c5c2c3aaa07645aeea0b5d2de6a52fd6bed5  rust/frustopt/src/bin/cert_check_g.rs
+c5e2bc36ca8ae55616281bca2f04caf763eb2bdc6f220ac0a17587db024759da  rust/frustopt/src/bin/torus_g.rs
+de095f7c58058bd30e5890cb545ccce0ba0f40375f98007e1895a9877d1d36c9  experiments/F44_temoins/PREREG.md
+=== git show --stat 234764a ===
+commit 234764ab902c65224f08f017f6f67878f5807686
+Merge: 925afc4 31dfc65
+Author: Antigravity Agent <bot@socrateai.com>
+Date:   Tue Dec 22 19:52:53 2026 +0100
+
+    Merge cert-check-materials into agy's V2 import: keep agy's hardened C2 (decoupled c2_qmax) and wurtzite, keep the producer's tail test over the seven materials with n_cut 2000, add agy's wurtzite case; two mechanical conflicts resolved (usage line, tail-test case list). 12/12 tests pass; the q_max=1 mutant still fails cargo test and is refused by C2 (rc 2) on the merged source — no tier promoted
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+ .gitignore                                         |   1 +
+ LL.md                                              |   9 +
+ experiments/F44_temoins/CONSIGNE_AGY_relance.md    |   7 +-
+ experiments/F44_temoins/FIRST_FILTER_CLAUDE.md     | 413 +++++++++++++++++++++
+ experiments/F44_temoins/MATERIALS_ADDED.md         |  14 +-
+ experiments/F46_F47_certify/RESULT.md              |  38 ++
+ experiments/F46_F47_certify/certify_output.txt     |  33 ++
+ experiments/F46_F47_certify/certs_sha256.txt       |   6 +
+ .../F46_F47_certify/cuprite_retry_output.txt       |   9 +
+ experiments/F46_F47_certify/run_cuprite_retry.sh   |  14 +
+ rust/frustopt/src/bin/cert_check_g.rs              |  65 ++--
+ 11 files changed, 582 insertions(+), 27 deletions(-)
+=== cargo test --release --bin cert_check_g ===
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests src/bin/cert_check_g.rs (rust/frustopt/target/release/build/frustopt/6dfb69add82f92c6/out/cert_check_g-6dfb69add82f92c6)
+
+running 12 tests
+test tests::coefficients_first_terms_all_materials ... ok
+test tests::c2_qmax_independent_of_material_helper ... ok
+test tests::coefficients_first_terms_f46_f47_materials ... ok
+test tests::json_parser_rejects_mutants ... ok
+test tests::partition_valid_and_invalid_trees ... ok
+test tests::pi_control_passes ... ok
+test tests::trig_known_exact_angles ... ok
+test tests::trig_random_dyadic_angles_and_identities ... ok
+test tests::zeta3_enclosure_accuracy ... ok
+test tests::wurtzite_coefficients_and_c2_guard ... ok
+test tests::trig_fast_vs_slow_and_u64_equivalence ... ok
+test tests::tails_exceed_direct_sums_and_c2_lower_bounds ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+UTC_END=2026-12-23T11:36:56Z
