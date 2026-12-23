@@ -1,0 +1,21 @@
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control header_shard_0_of_6.jsonl: pass 
+control header_shard_1_of_6.jsonl: pass 
+control header_shard_2_of_6.jsonl: pass 
+control header_shard_3_of_6.jsonl: pass 
+control header_shard_4_of_6.jsonl: pass 
+control header_shard_5_of_6.jsonl: pass 
+control all_elements_present: pass {'elements': 944, 'missing': [], 'n_missing': 0}
+control zns_boxes_inside_window_and_disjoint: pass 
+control cscl_boxes_inside_window_and_disjoint: pass 
+{
+ "verdict": {
+  "zns": "stage-X zero list certified complete in W_X (one zero per box)",
+  "cscl": "stage-X zero list certified complete in W_X (one zero per box)"
+ },
+ "pieces": 47236,
+ "core_hours": 78.2
+}
+zns window winding [11.0000000 +/- 1.11e-8] zeros 11 boxes ok True in band 11
+cscl window winding [9.0000000 +/- 1.11e-8] zeros 9 boxes ok True in band 6
+OK join sec 0

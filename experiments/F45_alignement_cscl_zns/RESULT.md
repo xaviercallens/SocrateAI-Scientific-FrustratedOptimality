@@ -69,3 +69,34 @@ Note added when merging into main (22 Dec 2026, by the producer of stage X, not 
 boundary-winding enclosure as a ball of radius **0.171** (Arb prints the radius rounded up: `[9e+0 +/- 0.171]`), while the text above
 says 0.170. Either way the ball contains a single integer, so no conclusion changes. The infrastructure name and an internal directory
 were removed from the instruction documents of this experiment before publication; they remain in the git history of the branch.
+
+## Stage B, fine-piece rerun (23 Dec 2026) — script verdict: CERTIFIED for both crystals; the frozen prediction held
+Addendum `ADDENDUM_2026-12-22_stageB_fine.md` (written before the run), script `B/f45b_fine.py` (sha256 `8da63d39…`, `f45b.py` with
+RHO_MAX 1/50 → 1/100 and its own output directory, nothing else). Run on the swarm VM, 6 workers at nice 19: 22 Dec 19:43:12 → 23 Dec 08:52:21 UTC
+(13.2 h wall-clock), 78.2 core-hours, 47 236 pieces, 944 elements, 0 failed. Output: `B/out_fine/` (results, the six checkpoint files, join log).
+Producer: Claude. **Tier proposed: B for the completeness of the stage-X zero lists in W_X; no tier set.** Verification due: agy, then Xav.
+
+| | CsCl | ZnS |
+|---|---|---|
+| Winding of Z on the boundary of W_X | 9.0000000 ± 1.11e-8 | 11.0000000 ± 1.11e-8 |
+| Stage-X zeros n | 9 | 11 |
+| Coded test \|w − n\| < 0.1 (unchanged criterion) | **pass** | **pass** |
+| Boxes (half-side 0.01) with winding 1 | 9/9 (radius ≤ 1e-12) | 11/11 (radius ≤ 1e-12) |
+| Zeros whose box lies inside ±0.1·T | 6 (3 certified outside) | 11 |
+
+- **Prediction of the addendum (frozen before the run): held.** Radius predicted below 1e-6, obtained 1.11e-8 (from 0.171); both crystals
+  predicted certified under the unchanged criterion, both are. The "unique integer in the ball" rule was not needed and is still not adopted.
+- **What is now certified:** in W_CsCl (σ ∈ [1.55, 2.31], t ∈ [200, 500]) Z_CsCl has exactly 9 zeros, one in each box of half-side 0.01 around
+  the stage-X values; in W_ZnS (σ ∈ [1.55, 2.20], t ∈ [200, 360]) Z_ZnS has exactly 11, likewise. The stage-X lists were complete: the float scan
+  neither missed nor invented a zero in these windows.
+- **Consequence for the preregistered criterion of F45 (unchanged verdicts, now on certified counts):** ZnS 11/11 in band, P(Bin(11, 0.2) ≥ 11) =
+  2.0e-8 < 1e-3 ⇒ **H supported**; CsCl 6/9, P = 3.1e-3 ≥ 1e-3 ⇒ **H refuted**. The three CsCl zeros outside the band are certified outside
+  (offset intervals [0.1637, 0.1647], [−0.1289, −0.1280], [0.1167, 0.1176]).
+- **Band edge:** the ZnS zero 1.6231 + 359.36 i has its whole box in the band (offset in [0.0957, 0.0988]) but within 0.005 of the edge, reported as
+  the addendum asks; it counts as "in".
+- **Cost against projection:** dry run 45.8 core-hours and 8.4 h; actual 78.2 core-hours and 13.2 h (1.7×, the same ratio as the first run: the dry
+  run samples few points on a machine that was less loaded). Gate 72 h: respected.
+- **Checks made on the transfer:** the seven output files have the same sha256 on the VM and here; the join replayed locally from the six
+  checkpoint files (python-flint 0.9.0, `-I`) gives a results file byte-identical to the VM's.
+- **Limits:** one producer, one code path (the Taylor-piece argument principle of F40, shared with the first run); the tail bounds of
+  `TAIL_BOUNDS.md` and the Cauchy majorant M are part of what the verifier must check. Nothing here is a test of the alignment beyond these two windows.
