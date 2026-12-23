@@ -1,0 +1,4 @@
+$ REPO=. python3 -I research/independent/cp-t01-assertion-audit/number_probe.py
+exit code: 0
+MAXABS=27648 MAX_SAFE_INTEGER=9007199254740991
+counters: { profiles: 23244, carries: 467796, coefficients: 62718, fourier: 1465, phases: 68 }

@@ -1,0 +1,23 @@
+$ REPO=. python3 -I research/independent/cp-t01-assertion-audit/assertion_audit.py
+ok() call sites at lines: [15, 20, 26, 36, 37, 40, 49, 55]
+baseline: SURVIVED counters identical to output.json (type-strict)
+carry: floor -> ceil                         ASSERT        line 15                            expected caught  as expected
+carry: u uses k-l instead of k+l             ASSERT        line 15                            expected caught  as expected
+profile: running gcd drops D                 ASSERT        line 20                            expected caught  as expected
+profile: separate uses min not max           ASSERT        line 26                            expected caught  as expected
+profile: g = gcd(N, D+1)                     ASSERT        line 26                            expected caught  as expected
+coefficients: residue c shifted by 1         ASSERT        line 36                            expected caught  as expected
+coefficients: steepest slope reversed        ASSERT        line 40                            expected caught  as expected
+coefficients: recursion sign                 SURVIVED                                         expected survive as expected
+coefficients: every term scaled by 5         SURVIVED                                         expected survive as expected
+coefficients: bound shifted s-N+2            ASSERT        line 40                            expected caught  as expected
+fourier: reduction adds instead              ASSERT        line 49                            expected caught  as expected
+fourier: sign of the c term                  ASSERT        line 49                            expected caught  as expected
+phases: base 1+p -> 1+p^2                    ASSERT        line 55                            expected caught  as expected
+phases: exponent 2a -> p*a                   ASSERT        line 55                            expected caught  as expected
+sampling: modulus 25 dropped (unasserted)    COUNTERS      carries 467796->77171, profiles 23244->6994 expected caught  as expected
+diversity control: units 1,2,1,1,1           SURVIVED                                         expected survive as expected
+diversity control: all units u0 = 1          COUNTERS      coefficients 62718->69290          expected caught  as expected
+
+17 edits applied, 0 unexpected outcome(s)
+exit=0
