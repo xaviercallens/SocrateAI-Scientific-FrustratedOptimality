@@ -40,7 +40,7 @@ convergence, as in the classical examples of Davenport and Heilbronn.
 $\Re s\ge2.200$ (zinc blende), improving the first-shell dominance bounds $2.29$, $2.363$ and $2.2065$.
 \item \emph{Zeros.} A zero of each sum is certified to the right of $\Re s=3/2$.
 \item \emph{An observation on alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with
-$T_2=2\pi/\log2$, a certified count finds seven zeros, all within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two first shells.
+$T_2=2\pi/\log2$ (the certificates use a rational approximation, Theorem~\ref{thm:alignment}), a certified count finds seven zeros, all within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two first shells.
 The out-of-sample part of this test holds a single zero ($p=0.2$ under a uniform null); we report the alignment as an observation in a
 finite window, not as an established property.
 \end{enumerate}
@@ -338,8 +338,17 @@ So the coefficient is at most $\int_T^\infty(6.01\tau^{5/2}e^{-\pi\tau}+8.05\,\t
 is $8\cdot10^{-3}$ at $T=40$ and decreases).
 \end{proof}
 All points used below have $\Re c\ge1/2$, where $\Lambda$ is holomorphic. An independent check of the lemma ($s\Lambda(s)\to-1$, $Z(0)=-1$, $Z(3)$
-against the direct sum, $-Z(1/2)$ equal to the Madelung constant) is \nolinkurl{repro/check_mellin_lemma.py}. The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. The analogous formulas for CsCl and zinc
-blende, with their tail bounds, are in \nolinkurl{experiments/F22c_crystals_why}.
+against the direct sum, $-Z(1/2)$ equal to the Madelung constant) is \nolinkurl{repro/check_mellin_lemma.py}. The integral on $[1,T]$ is enclosed by Arb's rigorous quadrature; the code adds the weaker bound $4^j\cdot32e^{-0.7\pi T}$. 
+
+For CsCl and zinc blende the same argument applies to the theta series of the two point sets, in doubled coordinates,
+\[ \Theta_{\mathrm{CsCl}}(\tau)=\theta_3(4\tau)^3-\theta_2(4\tau)^3,\qquad
+   \Theta_{\mathrm{ZnS}}(\tau)=\tfrac12\big(\theta_3(4\tau)^3+\theta_4(4\tau)^3-\theta_2(4\tau)^3\big), \]
+whose Jacobi inversions are $\Theta_{\mathrm{CsCl}}(1/\tau)=(\tau/4)^{3/2}\big(\theta_3(\tau/4)^3-\theta_4(\tau/4)^3\big)$ and
+$\Theta_{\mathrm{ZnS}}(1/\tau)=\tfrac12(\tau/4)^{3/2}\big(\theta_3(\tau/4)^3+\theta_2(\tau/4)^3-\theta_4(\tau/4)^3\big)$. Both decay exponentially
+as $\tau\to\infty$ because the crystals are neutral, and
+\[ \pi^{-s}\Gamma(s)Z_X(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\Theta_X(\tau)-1\big)+\tau^{-s-1}\Theta_X(1/\tau)\Big)\,d\tau. \]
+The tail bounds and the controls (Madelung constants, the inversion checked against the definition, direct sums at $s=4$) are in
+\nolinkurl{experiments/F22c_crystals_why}.
 
 \paragraph{Argument principle with Taylor models.} Every boundary piece of a rectangle is a segment $\{c+u\tau:\abs\tau\le\rho\}$ with $\abs u=1$
 (horizontal or vertical), $0<\rho\le0.01$ and $\Re c\ge1.55$; its endpoints are $a=c-u\rho$ and $b=c+u\rho$.

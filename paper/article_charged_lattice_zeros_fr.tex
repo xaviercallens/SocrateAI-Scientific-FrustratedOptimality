@@ -41,7 +41,7 @@ Davenport et Heilbronn.
 $\Re s\ge2,310$ (CsCl) et $\Re s\ge2,200$ (blende), qui améliorent les bornes de dominance de la première couche, $2,29$, $2,363$ et $2,2065$.
 \item \emph{Zéros.} Un zéro de chaque somme est certifié à droite de $\Re s=3/2$.
 \item \emph{Une observation sur l'alignement.} Pour le sel gemme, dans le rectangle $1,55\le\sigma\le2,30$, $0\le t\le16,1\,T_2$ avec
-$T_2=2\pi/\log2$, un comptage certifié trouve sept zéros, tous à moins de $0,1\,T_2$ d'un multiple de $T_2$, la période de battement des deux
+$T_2=2\pi/\log2$ (les certificats utilisent une approximation rationnelle, théorème~\ref{thm:alignment}), un comptage certifié trouve sept zéros, tous à moins de $0,1\,T_2$ d'un multiple de $T_2$, la période de battement des deux
 premières couches. La partie hors échantillon de ce test ne contient qu'un zéro ($p=0,2$ sous une hypothèse nulle uniforme) ; nous
 rapportons l'alignement comme une observation dans une fenêtre finie, non comme une propriété établie.
 \end{enumerate}
@@ -374,8 +374,17 @@ $8\cdot10^{-3}$ en $T=40$ et décroît).
 \end{proof}
 Tous les points utilisés ci-dessous ont $\Re c\ge1/2$, où $\Lambda$ est holomorphe. Un contrôle indépendant du lemme ($s\Lambda(s)\to-1$,
 $Z(0)=-1$, $Z(3)$ contre la somme directe, $-Z(1/2)$ égal à la constante de Madelung) est \nolinkurl{repro/check_mellin_lemma.py}.
-L'intégrale sur $[1,T]$ est encadrée par la quadrature rigoureuse d'Arb ; le code ajoute la borne plus faible $4^j\cdot32e^{-0,7\pi T}$. Les
-formules analogues pour CsCl et la blende, avec leurs bornes de queue, sont dans \nolinkurl{experiments/F22c_crystals_why}.
+L'intégrale sur $[1,T]$ est encadrée par la quadrature rigoureuse d'Arb ; le code ajoute la borne plus faible $4^j\cdot32e^{-0,7\pi T}$. 
+
+Pour CsCl et la blende, le même argument s'applique aux séries thêta des deux ensembles de points, en coordonnées doublées,
+\[ \Theta_{\mathrm{CsCl}}(\tau)=\theta_3(4\tau)^3-\theta_2(4\tau)^3,\qquad
+   \Theta_{\mathrm{ZnS}}(\tau)=\tfrac12\big(\theta_3(4\tau)^3+\theta_4(4\tau)^3-\theta_2(4\tau)^3\big), \]
+dont les inversions de Jacobi sont $\Theta_{\mathrm{CsCl}}(1/\tau)=(\tau/4)^{3/2}\big(\theta_3(\tau/4)^3-\theta_4(\tau/4)^3\big)$ et
+$\Theta_{\mathrm{ZnS}}(1/\tau)=\tfrac12(\tau/4)^{3/2}\big(\theta_3(\tau/4)^3+\theta_2(\tau/4)^3-\theta_4(\tau/4)^3\big)$. Les deux décroissent
+exponentiellement quand $\tau\to\infty$ parce que les cristaux sont neutres, et
+\[ \pi^{-s}\Gamma(s)Z_X(s)=-\frac1s+\int_1^\infty\Big(\tau^{s-1}\big(\Theta_X(\tau)-1\big)+\tau^{-s-1}\Theta_X(1/\tau)\Big)\,d\tau. \]
+Les bornes de queue et les contrôles (constantes de Madelung, inversion vérifiée contre la définition, sommes directes en $s=4$) sont dans
+\nolinkurl{experiments/F22c_crystals_why}.
 
 \paragraph{Principe de l'argument avec modèles de Taylor.} Chaque morceau du bord d'un rectangle est un segment $\{c+u\tau :\abs\tau\le\rho\}$
 avec $\abs u=1$ (horizontal ou vertical), $0<\rho\le0,01$ et $\Re c\ge1,55$ ; ses extrémités sont $a=c-u\rho$ et $b=c+u\rho$.
