@@ -1,0 +1,7 @@
+=== W3 cert_e8_4.4500.json stat & SHA-256 ===
+2026-12-23T17:08:17Z
+OUT/certs/cert_e8_4.4500.json size_bytes=141622868
+-rw-rw-r-- 1 USER USER 136M Dec 23 18:07 OUT/certs/cert_e8_4.4500.json
+12b37ca4b66c3a67f4015601c258ee41e6538e7011c0c5358e6c7d3dddc6f3a4  OUT/certs/cert_e8_4.4500.json
+=== Expected from experiments/F44_temoins/E123/certs_sha256.txt ===
+12b37ca4b66c3a67f4015601c258ee41e6538e7011c0c5358e6c7d3dddc6f3a4  certs/cert_e8_4.4500.json

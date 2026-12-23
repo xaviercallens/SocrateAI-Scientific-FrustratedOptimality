@@ -55,3 +55,11 @@ replayed by the producer on its own machine (`program/v3_review_claude_2026-12-2
    because of the safety factor, not because of the rule.
 4. **What stays limited.** The 2.10 strip has width 0.001, while the six other strips have width 0.005; a strip of width 0.005 at
    2.10 was not run to the node cap. These are isolated strips, not a half-plane. No tier is promoted.
+
+## Addendum 2, 23 Dec 2026: cuprite at 2.10 on a strip of width 0.005
+The limit stated in point 4 of the previous addendum is lifted. Strip [2.0975, 2.1025], search with pad 0.00741 (the verifier's value):
+7 147 883 nodes, below the 2·10⁷ cap; certificate SHA-256 `9d338316…914b`; `cert_check_g`: 3 573 942 leaves, slack 0.1682787, worst lower
+bound 3.92·10⁻⁸, rc 0 (`cuprite_210_width005_output.txt`). All seven structures now have a certified strip of width 0.005 centred 0.05
+below their dominance threshold. This run is the producer's: it has not been replayed by the second family. Still isolated strips, not
+a half-plane. `certify_with_measured_pad.sh` replaces the old rule for the pad (pad measured from the checker's own slack; 3 strips
+tried, 3 certified, `measured_pad_output.txt`). No tier is promoted.

@@ -76,3 +76,19 @@ Ni agy ni moi ne sommes des relecteurs humains ; la preuve reste à lire par un 
 5. Règle des marges : remplacer dans les scripts la règle « majorant de E » par le calcul de la variation complète de `slack`.
 6. Wurtzite : relecture humaine de `PROOF_1PAGE.md`.
 7. Rien de F44–F48 n'entre dans l'article sans décision ; aucun palier n'est posé ici.
+
+## 7. Suite du 23 déc. (après fusion de la PR #34) : les cinq points restants
+
+| Point | Ce qui a été fait | Résultat |
+|---|---|---|
+| 1 bis. Cuprite, bande de largeur 0,005 à 2,10 | recherche (pad 0,00741) + contrôleur | **certifiée** : 7 147 883 nœuds, rc 0 (`experiments/F46_F47_certify/RESULT.md`, addendum 2). Passage du producteur, pas encore rejoué par agy |
+| 2. Légende du tableau 3 | corrigée (PR #36, fusionnée) | fait |
+| 3 a. F45, mutant de queue | nouveau contrôle `B/test_tail_assembly.py` | la borne de queue dépasse la vraie queue d'un facteur ≥ 47,7 : diviser par 10 laisse une borne valide (ce n'était pas un mutant faux) ; diviser par 100 ou plus est attrapé |
+| 3 b. F45, recomptage CsCl restant | code d'agy lancé par moi sur [296, 390] et [390, 480] | 3 + 3 zéros ; total 9 avec les trois sous-rectangles d'agy (`V3_cscl_recount_completion/`) |
+| 4 a. F44, `e8 4,45` et `cb2dshift 2,05` | rejoués par agy (`experiments/F44_temoins/V3b_agy/`) | **identiques** : empreintes 64/64, sorties identiques ligne à ligne, rc 0 ; 4 témoins négatifs rejetés. 8/8 échelons F44 rejoués par la seconde famille |
+| 4 b. Commentaire obsolète de `cert_check_g.rs` | corrigé (commentaire seul, 12/12 tests) | empreinte du fichier : `da0a5709…` → `c7da8f45…` ; les rapports d'agy citent l'ancienne |
+| 5. Règle des marges | `experiments/F46_F47_certify/certify_with_measured_pad.sh` | marge mesurée sur la `slack` du contrôleur ; 3 bandes essayées, 3 certifiées |
+| 6. Preuve wurtzite | rien : attend un lecteur humain | ouvert |
+
+Chemins de machine et nom de compte remplacés par `OUT`, `CHECKOUT`, `HOST` et `USER` dans le rapport et les journaux d'agy du dossier `V3b_agy/` ;
+rien d'autre n'y est changé. Reste ouvert : rejeu par agy de la bande cuprite large ; relecture humaine. Aucun palier promu.

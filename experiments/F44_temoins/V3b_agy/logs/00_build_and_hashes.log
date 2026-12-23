@@ -1,0 +1,24 @@
+=== Timestamp UTC ===
+2026-12-23T16:35:55Z
+=== Git HEAD & Status (before build) ===
+5ce3629d32f10ae501061ade5c16c6f29441d53f
+## HEAD (no branch)
+=== Toolchain ===
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+Linux HOST 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+=== Source SHA-256 ===
+c5e2bc36ca8ae55616281bca2f04caf763eb2bdc6f220ac0a17587db024759da  rust/frustopt/src/bin/torus_g.rs
+da0a570917c30f46a2e3535949b9c5c2c3aaa07645aeea0b5d2de6a52fd6bed5  rust/frustopt/src/bin/cert_check_g.rs
+10b995b31b7714079b08301d4d852a3b4fcc35de58ed98a782e2202287007801  rust/frustopt/src/interval.rs
+51056bfe5fce6da7bba99d3fcdf8f702fd56e63b30c021dab062dcff3ccc5cb1  rust/frustopt/Cargo.toml
+b7f259c57d040de86587fb687bc53d31b83cf40231575859ba1224471907f027  rust/frustopt/Cargo.lock
+=== Build: taskset -c 3 nice -n 19 cargo build --release --bin torus_g --bin cert_check_g ===
+   Compiling frustopt v0.1.0 (CHECKOUT/rust/frustopt)
+    Finished `release` profile [optimized] target(s) in 28.41s
+build_rc=0
+=== Binary SHA-256 ===
+5e85fa2dbd82c29f899cfe9f512ca29655846caacc1eae6c093bd6a8266870f4  rust/frustopt/target/release/torus_g
+9a1b1fa00db36085deafc7045435c46b13cb54e210c5f3167907e0b8bc651989  rust/frustopt/target/release/cert_check_g
+=== Git Status (after build) ===
+## HEAD (no branch)

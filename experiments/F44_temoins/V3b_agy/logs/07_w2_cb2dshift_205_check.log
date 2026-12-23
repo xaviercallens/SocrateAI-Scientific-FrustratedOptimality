@@ -1,0 +1,6 @@
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cb2dshift'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 7181126, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_1.5': '[0.13598588 +/- 3.64e-15]', 'lower_1.5': '[0.13243351 +/- 2.09e-14]', 'tail_s1': '[2.8991007e-4 +/- 1.07e-17]', 'lower_s1': '[2.7864124e-4 +/- 7.99e-17]'}
+cb2dshift strip [2.0475,2.0525] M=13 N=20000 terms=300 slack=[0.1299643 +/- 7.13e-14] leaves=7181126 first_order=3933394 second_order=3247732 certified=True worst_lower_bound=[7.5505495e-9 +/- 1.49e-13]
+control STRIP_CERTIFIED: pass
