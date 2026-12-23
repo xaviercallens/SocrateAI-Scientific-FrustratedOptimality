@@ -21,3 +21,5 @@
   Launched 19:43:12 UTC, six workers `nice -n 19` (the VM already carried a Lean build, a Python job and a Java process: load 9 on 8 cores),
   944 elements in 6 shards, checkpoints on the data disk, resumable by rerunning `run_all.sh`. `python3 -I` could not be used on the VM (python-flint
   lives in the user site-packages), so the script was run as plain `python3` from a directory holding only repository files.
+- 2026-12-23: fine-piece rerun finished 08:52:21 UTC, join rc 0, all controls passed, 944/944 elements, 0 failed. Outputs copied back (sha256 equal
+  on both sides) and the join replayed locally (byte-identical results). Verdict CERTIFIED for both crystals; frozen prediction held.
