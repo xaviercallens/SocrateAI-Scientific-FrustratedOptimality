@@ -109,6 +109,22 @@ for k in range(0, 101):   # tau <= 6 : au-delà, 1 - theta4^3 ~ 1e-8 perd sa pr�
     t2 = sum(exp(-pi * (n + 0.5) ** 2 * t) for n in range(-12, 12))
     assert abs(t4 ** 3 - 1) <= 6.01 * exp(-pi * t) and t2 ** 3 <= 8.05 * exp(-3 * pi * t / 4)
 
+# Ex. 5.x : dichotomie de sigma* pour f(s) = 12 2^-s + 8 3^-s - 6 (valeurs imprimées dans l'annexe : f(1,45) ~ +0,02, f(1,46) ~ -0,03, sigma* ~ 1,4539)
+fsig = lambda sg: 12 * 2 ** (-sg) + 8 * 3 ** (-sg) - 6
+assert abs(fsig(1.45) - 0.02) < 5e-3 and abs(fsig(1.46) + 0.03) < 5e-3 and fsig(1.45) > 0 > fsig(1.46)
+lo, hi = 1.45, 1.46
+for _ in range(60):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if fsig(mid) > 0 else (lo, mid)
+assert abs(lo - 1.4539) < 5e-5
+# Ex. 4.2 : a sigma = 1, le terme 8 * 3^-s au point 1 + i k T2 est de module 8/3 mais n'est PAS reel (il ne vaut pas 8/3)
+import cmath
+v = 8 * cmath.exp(-complex(1, T2) * log(3))
+assert abs(abs(v) - 8 / 3) < 1e-12 and abs(v.imag) > 1 and abs(v.real + 2.2956318) < 1e-6
+# Ex. 8.5 (piece de la solution) : somme de theta2 et facteur 6 e^{-10 pi} imprime a l'annexe (1,4e-13)
+assert abs(6 * exp(-10 * pi) - 1.4e-13) < 5e-15
+assert all(n * (n + 1) >= 2 + 4 * (n - 1) for n in range(1, 201))
+assert all(sum(exp(-pi * n * (n + 1) * (1 + k / 20)) for n in range(0, 40)) <= (1 + exp(-2 * pi)) / (1 - exp(-4 * pi)) for k in range(0, 201))
 # Ex. 9.1 : intervalles
 assert (1 - 2, 2 - 1) == (-1, 1)
 print("cristaux_a_la_main : tous les nombres du document sont confirmés")
