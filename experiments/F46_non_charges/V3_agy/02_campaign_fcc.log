@@ -1,0 +1,14 @@
+UTC_START=2026-12-23T11:51:48Z | materials=['fcc']
+
+=== CAMPAIGN fcc ===
+  [fcc [1.9375,1.9425] pad=0.05054 (dSl=0.04499) cap=1500000] search 96.7s (rc=0): fcc sigma=1.9400 CERT_NO_ZERO(f64) nodes=688939 open=0 min|Ztrunc| centre=1.7169 slack=1.1537 certified_volume=1.000000
+    -> check 70.7s rc=0 sha=76176d497919c23db575263b67565a652f52c507d6d68fbae63a489236fbb4ef
+       fcc strip [1.9375,1.9425] M=13 N=20000 terms=661 slack=[1.148189 +/- 9.64e-13] leaves=344470 first_order=41776 second_order=302694 certified=True worst_lower_bound=[1.9752062e-6 +/- 1.55e-12]
+       control STRIP_CERTIFIED: pass
+    [CTRL fcc --plant] rc=0 (want 0) -> PASS
+    [CTRL fcc drop_leaf] rc=2 (want 2) -> PASS
+    [CTRL fcc --sound] rc=0 (want 0) -> PASS
+  [fcc [1.9195,1.9205] pad=0.01124 (dSl=0.00990) cap=2000000] search 162.5s (rc=0): fcc sigma=1.9200 CERT_NO_ZERO(f64) nodes=1153059 open=0 min|Ztrunc| centre=1.7080 slack=1.2788 certified_volume=1.000000
+    -> check 123.3s rc=0 sha=ab30c0375671657536fb407f023b2cea9196fd05352b44496545ca3a2ea40983
+       fcc strip [1.9195,1.9205] M=13 N=20000 terms=661 slack=[1.277498 +/- 1.39e-12] leaves=576530 first_order=31780 second_order=544750 certified=True worst_lower_bound=[4.0350758e-6 +/- 2.08e-12]
+       control STRIP_CERTIFIED: pass

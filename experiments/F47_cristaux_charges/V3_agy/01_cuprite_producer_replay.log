@@ -1,0 +1,7 @@
+UTC_START=2026-12-23T11:44:04Z
+=== BLIND REPLAY OF PRODUCER cuprite 2.15 pad 0.06 (run_cuprite_retry.sh) ===
+SEARCH_OUT=
+SEARCH_ELAPSED=420s
+=== BLIND PROBE OF PRODUCER cuprite 2.10 pad 0.06 (cap 500000 to verify min|Ztrunc| vs over-padded slack) ===
+cuprite sigma=2.1000 UNDECIDED nodes=500001 open=45 min|Ztrunc| centre=0.2216 slack=0.2218 certified_volume=0.000979
+UTC_END=2026-12-23T11:51:31Z
