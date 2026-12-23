@@ -1,0 +1,14 @@
+UTC_START=2026-12-23T12:45:35Z
+Box completeness proof for [-3, 3]^3 (all relative pairs with n <= 250): min n outside box >= min(726, 600, 867) = 600 > 250 -> PASS
+=== EXACT PURE-Q VORONOI POLYHEDRA FOR ALL 4 WYCKOFF SITES (ZERO FLOAT) ===
+  Site Zn1: V=15, E=24, F=11 (V-E+F=2), sq_norms={Fraction(11, 32): 12, Fraction(41, 96): 3}, max|v|^2=41/96, 288*h^2=123<180, vol_rat=1/8 => V_phys=sqrt(2)/4, V_tilde=216 -> PASS
+  Site Zn2: V=15, E=24, F=11 (V-E+F=2), sq_norms={Fraction(11, 32): 12, Fraction(41, 96): 3}, max|v|^2=41/96, 288*h^2=123<180, vol_rat=1/8 => V_phys=sqrt(2)/4, V_tilde=216 -> PASS
+  Site S1 : V=15, E=24, F=11 (V-E+F=2), sq_norms={Fraction(11, 32): 12, Fraction(41, 96): 3}, max|v|^2=41/96, 288*h^2=123<180, vol_rat=1/8 => V_phys=sqrt(2)/4, V_tilde=216 -> PASS
+  Site S2 : V=15, E=24, F=11 (V-E+F=2), sq_norms={Fraction(11, 32): 12, Fraction(41, 96): 3}, max|v|^2=41/96, 288*h^2=123<180, vol_rat=1/8 => V_phys=sqrt(2)/4, V_tilde=216 -> PASS
+All 4 Wyckoff sites share identical face spectrum (n_neighbor, face_gon): [(27, 6), (27, 6), (27, 6), (27, 9), (72, 3), (72, 3), (72, 3), (72, 3), (72, 3), (72, 3), (75, 3)] -> PASS
+Analytical cage center p*=(u_C, 3c/16): dist^2 = 41/96 (41/96), equidistant sites = 6 ([('Zn1', (0, 0, 0)), ('S1', (0, 0, 3)), ('Zn1', (3, 0, 0)), ('S1', (3, 0, 3)), ('Zn1', (3, 3, 0)), ('S1', (3, 3, 3))]) -> PASS
+Exact integer scaling identities: V_tilde^2 = 72^3*(2/16) = 46656 = 216^2, h_tilde^2 = 72*(41/96) = 123/4 -> PASS
+Species separation |a(n)| == count(n) for all 1 <= n <= 200000: PASS (0 mixed shells)
+  Arb tail N=20000 sig=2.15: direct(to 200k)=[5.5623432e-5 +/- 4.05e-13] < C2_lower=[6.7299291e-5 +/- 4.46e-13] < U_wurtz=[8.9624399e-5 +/- 2.43e-13] -> PASS
+  Arb tail N=20000 sig=2.20: direct(to 200k)=[3.2467078e-5 +/- 1.44e-13] < C2_lower=[3.8027918e-5 +/- 1.58e-13] < U_wurtz=[5.1128667e-5 +/- 3.65e-13] -> PASS
+UTC_END=2026-12-23T12:45:50Z
