@@ -1,0 +1,16 @@
+  cscl c=1.51 j= 0 Tc1=38 Tc2=31: A=True B=True  slack A=47.7  t1=47.7  t2=1.05
+  cscl c=1.51 j=12 Tc1=38 Tc2=31: A=True B=True  slack A=47.7  t1=47.7  t2=1.05
+  cscl c=1.51 j=24 Tc1=38 Tc2=31: A=True B=True  slack A=47.7  t1=47.7  t2=1.05
+  cscl c=2.0 j= 0 Tc1=38 Tc2=31: A=True B=True  slack A=561  t1=561  t2=1.05
+  cscl c=2.0 j=12 Tc1=38 Tc2=31: A=True B=True  slack A=562  t1=562  t2=1.05
+  cscl c=2.0 j=24 Tc1=38 Tc2=31: A=True B=True  slack A=562  t1=562  t2=1.05
+  zns  c=1.51 j= 0 Tc1=50 Tc2=31: A=True B=True  slack A=97  t1=97  t2=1.075
+  zns  c=1.51 j=12 Tc1=50 Tc2=31: A=True B=True  slack A=97.1  t1=97.1  t2=1.075
+  zns  c=1.51 j=24 Tc1=50 Tc2=31: A=True B=True  slack A=97.1  t1=97.1  t2=1.075
+  zns  c=2.0 j= 0 Tc1=50 Tc2=31: A=True B=True  slack A=1.31e+03  t1=1.31e+03  t2=1.075
+  zns  c=2.0 j=12 Tc1=50 Tc2=31: A=True B=True  slack A=1.31e+03  t1=1.31e+03  t2=1.075
+  zns  c=2.0 j=24 Tc1=50 Tc2=31: A=True B=True  slack A=1.31e+03  t1=1.31e+03  t2=1.075
+smallest slack over all points and j = 0..24: end to end 47.7, t1 47.7, t2 1.05
+control tail_end_to_end (A): pass
+control tail_per_term (B): pass
+control tail_anchor (C): pass
