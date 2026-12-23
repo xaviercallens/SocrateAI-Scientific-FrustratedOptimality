@@ -1,0 +1,15 @@
+== cs 2.24 pad 0.022 strip [2.2375,2.2425]
+cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4811 open=0 min|Ztrunc| centre=2.7245 slack=0.5826 certified_volume=1.000000
+cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2406 first_order=107 second_order=0 certified=False worst_lower_bound=[-0.19580637 +/- 2.68e-12]
+control STRIP_CERTIFIED: FAIL
+check rc=1
+== cs 2.24 pad 0.027 strip [2.2375,2.2425]
+cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4847 open=0 min|Ztrunc| centre=2.7245 slack=0.5876 certified_volume=1.000000
+cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2424 first_order=107 second_order=0 certified=False worst_lower_bound=[-0.19580637 +/- 2.68e-12]
+control STRIP_CERTIFIED: FAIL
+check rc=1
+== cs 2.24 pad 0.029 strip [2.2375,2.2425]
+cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4883 open=0 min|Ztrunc| centre=2.7245 slack=0.5896 certified_volume=1.000000
+cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2442 first_order=2334 second_order=108 certified=True worst_lower_bound=[0.0016740822 +/- 2.63e-12]
+control STRIP_CERTIFIED: pass
+check rc=0

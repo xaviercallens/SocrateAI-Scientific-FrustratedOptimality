@@ -1,0 +1,11 @@
+mutant: f45b_fine.py line 109 'tail = t1 + t2' -> 'tail = (t1 + t2) / 10', then selftest
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control M_bound_zeta_Z3_1.51_below_M: pass [632.143543649 +/- 3.02e-10]
+control tail_constants_cscl: pass 
+control tail_constants_zns: pass 
+control shells_cscl: pass {3: -8, 4: 6, 8: 12}
+control lattice_sum_cscl_s=5+2i: pass {'diff': '[1.8681e-15 +/- 1.35e-20]', 'tail_bound': '[1.7751e-11 +/- 3.79e-17]'}
+control shells_zns: pass {3: -4, 4: 0, 8: 12, 11: -12}
+control lattice_sum_zns_s=5+2i: pass {'diff': '[1.0519e-15 +/- 1.26e-20]', 'tail_bound': '[1.7751e-11 +/- 3.79e-17]'}
+OK selftest sec 1
+selftest rc=0
