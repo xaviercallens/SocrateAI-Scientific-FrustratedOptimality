@@ -1,0 +1,249 @@
+{
+  "head": "c3a8a8f43ff57794bcaf0afb0811c235916e0bda",
+  "base": "5804a027b2204f94dc2e64e64062d386a521a084",
+  "lean_version": "Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "blobs": [
+    {
+      "label": "ComplementaryQuarter",
+      "path": "computations/formal/cp408/ComplementaryQuarter.lean",
+      "readme_short": "8c0222b0",
+      "blob_sha": "8c0222b0d7d3a2f48768414b8cf4141b47364e76",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    },
+    {
+      "label": "DisjointSwapHalfSum",
+      "path": "computations/formal/cp408/DisjointSwapHalfSum.lean",
+      "readme_short": "96b1c3b4",
+      "blob_sha": "96b1c3b471d8b7c0736de8cc52c816f589e6fccf",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    },
+    {
+      "label": "RootedRecord",
+      "path": "computations/formal/cp408/RootedRecord.lean",
+      "readme_short": "7b2af5b2",
+      "blob_sha": "7b2af5b253391c40113d465cfcc55821a35704c8",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    },
+    {
+      "label": "SealedOperandGluing",
+      "path": "computations/formal/cp408/SealedOperandGluing.lean",
+      "readme_short": "01854427",
+      "blob_sha": "018544275ee4a39ca2538cae4c990aefc6fa4f3c",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    },
+    {
+      "label": "CubicCoveringArithmetic",
+      "path": "computations/formal/cp409/CubicCoveringArithmetic.lean",
+      "readme_short": "f0b6b66a",
+      "blob_sha": "f0b6b66aeed596d070f38ef35191046d8e256fcb",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    },
+    {
+      "label": "EndpointHeightBudget",
+      "path": "computations/formal/cp409/EndpointHeightBudget.lean",
+      "readme_short": "de570062",
+      "blob_sha": "de570062a9c85b25140361957cc4149a7ce990e0",
+      "unchanged_on_main_and_head": true,
+      "matches_readme": true
+    }
+  ],
+  "assemble_tests": {
+    "from_root_rc": 0,
+    "from_own_dir_rc": 0,
+    "from_out_rc": 0,
+    "byte_identical": true,
+    "w409_sha256": "bc733c8d98ce2b03be798299e93cfb35b233db86c713c581fc07052a5e2d2c08",
+    "w409_lines": 340,
+    "error_stop_outside_git_rc": 1
+  },
+  "keyword_scan": {
+    "computations/formal/cp408/ComplementaryQuarter.lean": {},
+    "computations/formal/cp408/DisjointSwapHalfSum.lean": {},
+    "computations/formal/cp408/RootedRecord.lean": {},
+    "computations/formal/cp408/SealedOperandGluing.lean": {},
+    "computations/formal/cp409/CubicCoveringArithmetic.lean": {},
+    "computations/formal/cp409/EndpointHeightBudget.lean": {},
+    "Witnesses409.lean": {}
+  },
+  "replay_six_files": {
+    "ComplementaryQuarter": {
+      "returncode": 0,
+      "seconds": 7.21,
+      "raw_lines": [
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms"
+      ],
+      "sorted_lines": [
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]"
+      ],
+      "matches_compile_output_txt": true
+    },
+    "DisjointSwapHalfSum": {
+      "returncode": 0,
+      "seconds": 8.95,
+      "raw_lines": [
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sorted_lines": [
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "matches_compile_output_txt": true
+    },
+    "RootedRecord": {
+      "returncode": 0,
+      "seconds": 5.87,
+      "raw_lines": [
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sorted_lines": [
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "matches_compile_output_txt": true
+    },
+    "SealedOperandGluing": {
+      "returncode": 0,
+      "seconds": 7.91,
+      "raw_lines": [
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sorted_lines": [
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "matches_compile_output_txt": true
+    },
+    "CubicCoveringArithmetic": {
+      "returncode": 0,
+      "seconds": 15.93,
+      "raw_lines": [
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sorted_lines": [
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "matches_compile_output_txt": true
+    },
+    "EndpointHeightBudget": {
+      "returncode": 0,
+      "seconds": 25.07,
+      "raw_lines": [
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sorted_lines": [
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "matches_compile_output_txt": true
+    }
+  },
+  "axiom_buckets_38": {
+    "Classical.choice,Quot.sound,propext": 30,
+    "propext": 4,
+    "Quot.sound,propext": 3,
+    "none": 1
+  },
+  "replay_w409": {
+    "returncode": 0,
+    "seconds": 53.2,
+    "lines": [
+      "'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.cube_root_lower_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.sum_cubed_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.endpoint_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.two_prime_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.endpoint_budget_primes_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.endpoint_budget_t2_instance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "exact_match_compile_output_txt": true
+  },
+  "mutants": {
+    "M3_retest_cube_root_lower_vacuous": {
+      "standalone_rc": 0,
+      "w409_rc": 1,
+      "w409_error_excerpt": "OUT/pr67_work/Mutant_M3_W409.lean:249:19: error: Application type mismatch: The argument\n  cube_root_lower_rational s s hs h le_rfl\nhas type\n  s < 1 → 1259 / 1000 ≤ s\nbut is expected to have type\n  1259 / 1000 ≤ s\nin the application\n  ⟨h, cube_root_lower_rational s s hs h le_rfl⟩\n'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot"
+    },
+    "N1_sum_cubed_480_to_478": {
+      "w409_rc": 1,
+      "error_excerpt": "OUT/pr67_work/Mutant_N1_SumCubed478_W409.lean:87:15: error: unsolved goals\na b d : ℝ\nha : 1 ≤ a\nhab : a ≤ b\nhbd : b ≤ d\nhprod : a * b * d ≤ 7\nhb : 1259 / 1000 ≤ b\nr : ℝ := 1259 / 1000\nhr0 : 0 < r\nhb0 : 0 < b\nhd1 : 1 ≤ d\nhsum : a + d ≤ 1 + a * d\nhad : a * d ≤ 7 / b\nhbd0 : b * d ≤ 7\nhbb : b * b ≤ 7\nhrb : r * b ≤ 7\nhmono : b + 7 / b ≤ r + 7 / r\nhall : a + b + d "
+    },
+    "N2_indirect_logarithmic_width_vacuous": {
+      "standalone_rc": 0,
+      "w409_rc": 1,
+      "w409_error_excerpt": "OUT/pr67_work/Mutant_N2_IndirectLogWidthVacuous_W409.lean:275:77: error: unsolved goals\n⊢ False\nOUT/pr67_work/Mutant_N2_IndirectLogWidthVacuous_W409.lean:312:7: error: unsolved goals\nhexp : Real.exp (3 * (Real.log 4500 / 3)) ≤ 20 * 15 ^ 2\n⊢ False\nOUT/pr67_work/Mutant_N2_IndirectLogW"
+    },
+    "N3_regime_lock_K1_c1_W1_t_le_2": {
+      "w409_rc": 0,
+      "w409_lines_count": 10
+    }
+  },
+  "checkout67_clean_before_and_after": true
+}
