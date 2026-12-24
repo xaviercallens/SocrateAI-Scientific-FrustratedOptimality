@@ -1,0 +1,377 @@
+{
+  "ast_no_float_audit": "PASS",
+  "negative_self_tests_M5": {
+    "perturb_grade_fails": 125,
+    "perturb_unit_prec_fails": 250,
+    "perturb_unit_prec_transfer_fails": 375
+  },
+  "sample_analysis": {
+    "25": {
+      "M": 25,
+      "M_squared": 625,
+      "M_cubed": 15625,
+      "a": 18,
+      "b": 18,
+      "draws": 3200,
+      "distinct_triples": 25,
+      "multiplicity_values": [
+        128
+      ],
+      "multiplicity_histogram": {
+        "128": 25
+      },
+      "distinct_residues_per_coordinate": [
+        11,
+        11,
+        25
+      ],
+      "distinct_top_values": 25,
+      "periodic_mod_M_all_3200": true,
+      "minimal_period": 25,
+      "zero_triple_drawn": false,
+      "second_coord_divisible_by_5_draws": 0,
+      "second_coord_ever_divisible_by_5": false,
+      "second_coord_mod5_values": {
+        "0": 2,
+        "1": 4,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "zero_residue_hit_per_coordinate": [
+        true,
+        false,
+        true
+      ],
+      "v5_distribution_on_distinct_triples": {
+        "coord_0": {
+          "0": 15,
+          "1": 8,
+          ">=2 (zero mod 25)": 2
+        },
+        "coord_1": {
+          "0": 25
+        },
+        "coord_2": {
+          "0": 20,
+          "1": 4,
+          ">=2 (zero mod 25)": 1
+        }
+      },
+      "assertions_on_sample": {
+        "monic_target": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 9600,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 9600,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 38400,
+          "fails": 0
+        }
+      }
+    },
+    "125": {
+      "M": 125,
+      "M_squared": 15625,
+      "M_cubed": 1953125,
+      "a": 118,
+      "b": 18,
+      "draws": 3200,
+      "distinct_triples": 125,
+      "multiplicity_values": [
+        25,
+        26
+      ],
+      "multiplicity_histogram": {
+        "25": 50,
+        "26": 75
+      },
+      "distinct_residues_per_coordinate": [
+        53,
+        53,
+        125
+      ],
+      "distinct_top_values": 125,
+      "periodic_mod_M_all_3200": true,
+      "minimal_period": 125,
+      "zero_triple_drawn": false,
+      "second_coord_divisible_by_5_draws": 0,
+      "second_coord_ever_divisible_by_5": false,
+      "second_coord_mod5_values": {
+        "0": 2,
+        "1": 4,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "zero_residue_hit_per_coordinate": [
+        true,
+        false,
+        true
+      ],
+      "v5_distribution_on_distinct_triples": {
+        "coord_0": {
+          "0": 75,
+          "1": 40,
+          "2": 8,
+          ">=3 (zero mod 125)": 2
+        },
+        "coord_1": {
+          "0": 125
+        },
+        "coord_2": {
+          "0": 100,
+          "1": 20,
+          "2": 4,
+          ">=3 (zero mod 125)": 1
+        }
+      },
+      "assertions_on_sample": {
+        "monic_target": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 12800,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 12800,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 51200,
+          "fails": 0
+        }
+      }
+    },
+    "625": {
+      "M": 625,
+      "M_squared": 390625,
+      "M_cubed": 244140625,
+      "a": 243,
+      "b": 18,
+      "draws": 3200,
+      "distinct_triples": 625,
+      "multiplicity_values": [
+        5,
+        6
+      ],
+      "multiplicity_histogram": {
+        "5": 550,
+        "6": 75
+      },
+      "distinct_residues_per_coordinate": [
+        261,
+        261,
+        625
+      ],
+      "distinct_top_values": 625,
+      "periodic_mod_M_all_3200": true,
+      "minimal_period": 625,
+      "zero_triple_drawn": false,
+      "second_coord_divisible_by_5_draws": 0,
+      "second_coord_ever_divisible_by_5": false,
+      "second_coord_mod5_values": {
+        "0": 2,
+        "1": 4,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "zero_residue_hit_per_coordinate": [
+        true,
+        false,
+        true
+      ],
+      "v5_distribution_on_distinct_triples": {
+        "coord_0": {
+          "0": 375,
+          "1": 200,
+          "2": 40,
+          "3": 8,
+          ">=4 (zero mod 625)": 2
+        },
+        "coord_1": {
+          "0": 625
+        },
+        "coord_2": {
+          "0": 500,
+          "1": 100,
+          "2": 20,
+          "3": 4,
+          ">=4 (zero mod 625)": 1
+        }
+      },
+      "assertions_on_sample": {
+        "monic_target": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 3200,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 16000,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 16000,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 64000,
+          "fails": 0
+        }
+      }
+    }
+  },
+  "full_enumeration": {
+    "5": {
+      "M": 5,
+      "a": 3,
+      "b": 3,
+      "mode": "all_five_assertions",
+      "triples": 125,
+      "assertions": {
+        "monic_target": {
+          "calls": 125,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 125,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 250,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 250,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 1000,
+          "fails": 0
+        }
+      },
+      "fiber_checks": {
+        "1": {
+          "components": 25,
+          "expected_components": 25,
+          "component_count_ok": true,
+          "branch_count_calls": 25,
+          "bad_fibers": 0
+        },
+        "5": {
+          "components": 125,
+          "expected_components": 125,
+          "component_count_ok": true,
+          "branch_count_calls": 125,
+          "bad_fibers": 0
+        }
+      },
+      "elapsed_ms": 2
+    },
+    "25": {
+      "M": 25,
+      "a": 18,
+      "b": 18,
+      "mode": "all_five_assertions",
+      "triples": 15625,
+      "assertions": {
+        "monic_target": {
+          "calls": 15625,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 15625,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 46875,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 46875,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 187500,
+          "fails": 0
+        }
+      },
+      "fiber_checks": {
+        "1": {
+          "components": 625,
+          "expected_components": 625,
+          "component_count_ok": true,
+          "branch_count_calls": 625,
+          "bad_fibers": 0
+        },
+        "5": {
+          "components": 3125,
+          "expected_components": 3125,
+          "component_count_ok": true,
+          "branch_count_calls": 3125,
+          "bad_fibers": 0
+        },
+        "25": {
+          "components": 15625,
+          "expected_components": 15625,
+          "component_count_ok": true,
+          "branch_count_calls": 15625,
+          "bad_fibers": 0
+        }
+      },
+      "elapsed_ms": 558
+    },
+    "125": {
+      "M": 125,
+      "a": 118,
+      "b": 18,
+      "mode": "all_five_assertions",
+      "triples": 1953125,
+      "assertions": {
+        "monic_target": {
+          "calls": 1953125,
+          "fails": 0
+        },
+        "grade": {
+          "calls": 1953125,
+          "fails": 0
+        },
+        "top_precision": {
+          "calls": 7812500,
+          "fails": 0
+        },
+        "unit_precision": {
+          "calls": 7812500,
+          "fails": 0
+        },
+        "transfer_monomial": {
+          "calls": 31250000,
+          "fails": 0
+        }
+      },
+      "fiber_checks": null,
+      "elapsed_ms": 79502
+    }
+  }
+}

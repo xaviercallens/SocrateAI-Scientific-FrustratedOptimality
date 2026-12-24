@@ -1,0 +1,27 @@
+$ cpt03_tloop full 5 1
+{"mode":"full","M":5,"a":3,"b":3,"mutant":0,"threads":1,"calls":{"monic target":125,"grade":125,"top precision":250,"unit precision":250,"transfer monomial":1000},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
+$ cpt03_tloop full 25 1
+{"mode":"full","M":25,"a":18,"b":18,"mutant":0,"threads":1,"calls":{"monic target":15625,"grade":15625,"top precision":46875,"unit precision":46875,"transfer monomial":187500},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
+$ cpt03_tloop sample 125 1
+{"mode":"sample","M":125,"a":118,"b":18,"mutant":0,"threads":1,"calls":{"monic target":3200,"grade":3200,"top precision":12800,"unit precision":12800,"transfer monomial":51200},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
+$ cpt03_tloop sample 625 1
+{"mode":"sample","M":625,"a":243,"b":18,"mutant":0,"threads":1,"calls":{"monic target":3200,"grade":3200,"top precision":16000,"unit precision":16000,"transfer monomial":64000},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
+$ cpt03_tloop full 125 1
+{"mode":"full","M":125,"a":118,"b":18,"mutant":0,"threads":1,"calls":{"monic target":1953125,"grade":1953125,"top precision":7812500,"unit precision":7812500,"transfer monomial":31250000},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
+$ cpt03_tloop full 25 1 1
+{"mode":"full","M":25,"a":18,"b":18,"mutant":1,"threads":1,"calls":{"monic target":15625,"grade":15625,"top precision":46875,"unit precision":46875,"transfer monomial":187500},"failed":{"monic target":0,"grade":15000,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":{"t":[0,0,1],"assertion":"grade"}}
+exit=1
+$ cpt03_tloop full 25 1 2
+{"mode":"full","M":25,"a":18,"b":18,"mutant":2,"threads":1,"calls":{"monic target":15625,"grade":15625,"top precision":46875,"unit precision":46875,"transfer monomial":187500},"failed":{"monic target":15000,"grade":0,"top precision":0,"unit precision":27500,"transfer monomial":37500},"first_failure":{"t":[0,0,1],"assertion":"monic target"}}
+exit=1
+$ cpt03_tloop full 25 1 3
+{"mode":"full","M":25,"a":18,"b":18,"mutant":3,"threads":1,"calls":{"monic target":15625,"grade":15625,"top precision":46875,"unit precision":46875,"transfer monomial":187500},"failed":{"monic target":15625,"grade":0,"top precision":0,"unit precision":31250,"transfer monomial":46875},"first_failure":{"t":[0,0,0],"assertion":"monic target"}}
+exit=1
+$ cpt03_tloop full 625 2
+{"mode":"full","M":625,"a":243,"b":18,"mutant":0,"threads":2,"calls":{"monic target":244140625,"grade":244140625,"top precision":1220703125,"unit precision":1220703125,"transfer monomial":4882812500},"failed":{"monic target":0,"grade":0,"top precision":0,"unit precision":0,"transfer monomial":0},"first_failure":null}
+exit=0
