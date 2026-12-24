@@ -1,0 +1,1029 @@
+{
+  "head": "9dfb562ebd6bafe9d63161ca2970b2ea57154201",
+  "base": "d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e",
+  "node_version": "v22.22.1",
+  "blobs": {
+    "check.js": "daa0b2b6739a2eb818c74caa5c6e46ddf6c3788a",
+    "output.json": "639a4f544b4660a799069fd5d1bf6bec2da33bec"
+  },
+  "replay_assertion_audit": {
+    "returncode": 0,
+    "stderr": "",
+    "byte_for_byte_equal_body": true,
+    "archived_header": "$ REPO=. python3 -I research/independent/cp-t01-assertion-audit/assertion_audit.py",
+    "archived_footer": "exit=0",
+    "stdout_bytes": 2831
+  },
+  "replay_number_probe": {
+    "returncode": 0,
+    "stderr": "",
+    "byte_for_byte_equal_body": true,
+    "archived_header": "$ REPO=. python3 -I research/independent/cp-t01-assertion-audit/number_probe.py",
+    "archived_footer": "exit=0",
+    "stdout_bytes": 278
+  },
+  "new_adversarial_counter_inputs": [
+    {
+      "name": "A1_string_digit_spoof",
+      "description": "String '23244' matches \\d+ regex; tests that typeof === 'number' gate is active",
+      "raw_console_log": "{ profiles: '23244', carries: 467796, coefficients: 62718, fourier: 1465, phases: 68 }",
+      "assertion_audit_status": "COUNTERS",
+      "assertion_audit_detail": "profiles 23244->string:23244"
+    },
+    {
+      "name": "A2_boxed_Number_object",
+      "description": "Boxed new Number(23244) serializes as plain 23244 under JSON.stringify; tests typeof === 'object' detection",
+      "raw_console_log": "{ profiles: [Number: 23244], carries: 467796, coefficients: 62718, fourier: 1465, phases: 68 }",
+      "assertion_audit_status": "COUNTERS",
+      "assertion_audit_detail": "profiles 23244->object:23244"
+    },
+    {
+      "name": "A3_symbol_extra_key",
+      "description": "Extra Symbol key printed by Node console.log, but invisible to Object.entries(o) in HOOK",
+      "raw_console_log": "{ profiles: 23244, carries: 467796, coefficients: 62718, fourier: 1465, phases: 68, [Symbol(corrupted)]: 1 }",
+      "assertion_audit_status": "SURVIVED",
+      "assertion_audit_detail": ""
+    },
+    {
+      "name": "A4_missing_key_phases",
+      "description": "Missing key ('phases' omitted) without altering remaining four counters",
+      "raw_console_log": "{ profiles: 23244, carries: 467796, coefficients: 62718, fourier: 1465 }",
+      "assertion_audit_status": "COUNTERS",
+      "assertion_audit_detail": "phases 68->None"
+    },
+    {
+      "name": "A5_negative_and_NaN_counters",
+      "description": "Negative integer and NaN typeof === 'number' counters",
+      "raw_console_log": "{ profiles: -23244, carries: 467796, coefficients: 62718, fourier: 1465, phases: NaN }",
+      "assertion_audit_status": "COUNTERS",
+      "assertion_audit_detail": "phases 68->number:NaN, profiles 23244->number:-23244"
+    }
+  ],
+  "new_check_js_edits": [
+    {
+      "name": "E1_zero_all_b_coefficients_tests_not_first_line37",
+      "anchor": "b[0]-=ua;",
+      "replacement": "b.fill(0n);",
+      "description": "Tests the '!first' failure branch of unmodified line 37 (`ok(!first && rn*N >= rd)`)",
+      "status": "ASSERT",
+      "detail": "line 37"
+    },
+    {
+      "name": "E2_phases_powers_mod_P_instead_of_p2",
+      "anchor": "u**P%p2",
+      "replacement": "u**P%P",
+      "description": "Computes p-th power set modulo p instead of p^2 in phases block; reveals a 4th surviving blind spot",
+      "status": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "name": "E2b_phases_invert_coprime_filter",
+      "anchor": "if(u%P!==0n)",
+      "replacement": "if(u%P===0n)",
+      "description": "Collects multiples of p instead of units in phases block; also survives",
+      "status": "SURVIVED",
+      "detail": ""
+    }
+  ],
+  "exhaustive_probe": {
+    "counters": {
+      "profiles": 23244,
+      "carries": 467796,
+      "coefficients": 62718,
+      "fourier": 1465,
+      "phases": 68
+    },
+    "line37TotalCount": 628,
+    "line37EqualCount": 168,
+    "stats": {
+      "loop1_N": {
+        "count": 8,
+        "min": 2,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop1_D": {
+        "count": 80,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "gcd_arg": {
+        "count": 49348,
+        "min": 0,
+        "max": 576,
+        "maxAbs": 576,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "gcd_res": {
+        "count": 24674,
+        "min": 1,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "D_a": {
+        "count": 21186,
+        "min": 0,
+        "max": 576,
+        "maxAbs": 576,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "D_a_k": {
+        "count": 21186,
+        "min": 0,
+        "max": 13824,
+        "maxAbs": 13824,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "mod_arg_a": {
+        "count": 7434366,
+        "min": -128,
+        "max": 27648,
+        "maxAbs": 27648,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "mod_arg_n": {
+        "count": 7434366,
+        "min": 2,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "mod_rem1": {
+        "count": 7434366,
+        "min": -8,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "mod_add_mid": {
+        "count": 7434366,
+        "min": 1,
+        "max": 49,
+        "maxAbs": 49,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "mod_res": {
+        "count": 7434366,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop1_a": {
+        "count": 1152,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop1_k": {
+        "count": 22266,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop1_l": {
+        "count": 488982,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "k_plus_l": {
+        "count": 467796,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "D_a_kl": {
+        "count": 467796,
+        "min": 0,
+        "max": 27648,
+        "maxAbs": 27648,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_plus_t": {
+        "count": 467796,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_plus_t_minus_u": {
+        "count": 467796,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "st_div_N": {
+        "count": 467796,
+        "min": 0,
+        "max": 1.92,
+        "maxAbs": 1.92,
+        "nonInt": 369370,
+        "nonSafeInt": 369370,
+        "inf": 0
+      },
+      "floor_st_N": {
+        "count": 467796,
+        "min": 0,
+        "max": 1,
+        "maxAbs": 1,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_times_floor": {
+        "count": 467796,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop1_m": {
+        "count": 230,
+        "min": 1,
+        "max": 4,
+        "maxAbs": 4,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "m_bound": {
+        "count": 230,
+        "min": 2,
+        "max": 3,
+        "maxAbs": 3,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "aVec_len": {
+        "count": 24760,
+        "min": 0,
+        "max": 3,
+        "maxAbs": 3,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "walk_a": {
+        "count": 26118,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "x_plus_y": {
+        "count": 5817310,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "D_a_walk": {
+        "count": 24602,
+        "min": 0,
+        "max": 576,
+        "maxAbs": 576,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "max_sets_a": {
+        "count": 24602,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "sep_plus_max": {
+        "count": 24602,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "max_S": {
+        "count": 23244,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_gs": {
+        "count": 23244,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "max_mx_z": {
+        "count": 23244,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "max_separate_sep": {
+        "count": 23244,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_g": {
+        "count": 158,
+        "min": 0,
+        "max": 24,
+        "maxAbs": 24,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "m_times_N_minus_g": {
+        "count": 158,
+        "min": 0,
+        "max": 48,
+        "maxAbs": 48,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "gcd_rem": {
+        "count": 53949,
+        "min": 0,
+        "max": 25,
+        "maxAbs": 25,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_p": {
+        "count": 4,
+        "min": 2,
+        "max": 7,
+        "maxAbs": 7,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_N_cond": {
+        "count": 15,
+        "min": 2,
+        "max": 125,
+        "maxAbs": 125,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "unit_1p": {
+        "count": 11,
+        "min": 3,
+        "max": 8,
+        "maxAbs": 8,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "unit_pp": {
+        "count": 11,
+        "min": 4,
+        "max": 49,
+        "maxAbs": 49,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "unit_1pp": {
+        "count": 11,
+        "min": 5,
+        "max": 50,
+        "maxAbs": 50,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "unit_2p": {
+        "count": 11,
+        "min": 4,
+        "max": 14,
+        "maxAbs": 14,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "unit_2p1": {
+        "count": 11,
+        "min": 5,
+        "max": 15,
+        "maxAbs": 15,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "u0_mod_p": {
+        "count": 55,
+        "min": 0,
+        "max": 2,
+        "maxAbs": 2,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "u0_sq": {
+        "count": 50,
+        "min": 1,
+        "max": 2500,
+        "maxAbs": 2500,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_a": {
+        "count": 678,
+        "min": 0,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "b_idx_i": {
+        "count": 13046,
+        "min": 0,
+        "max": 31,
+        "maxAbs": 31,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "binom_i_loop": {
+        "count": 172749,
+        "min": 1,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_i_pow": {
+        "count": 13046,
+        "min": 1,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "binom_np1_subexpr": {
+        "count": 159703,
+        "min": 3,
+        "max": 33,
+        "maxAbs": 33,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "binom_n1i": {
+        "count": 159703,
+        "min": 2,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_i": {
+        "count": 13674,
+        "min": 0,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "vp_inf": {
+        "count": 12695,
+        "min": null,
+        "max": null,
+        "maxAbs": 0,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 12695
+      },
+      "vp_n": {
+        "count": 311205,
+        "min": 1,
+        "max": 22,
+        "maxAbs": 22,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "vp_ret": {
+        "count": 63069,
+        "min": 0,
+        "max": 22,
+        "maxAbs": 22,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_i_rd": {
+        "count": 1545,
+        "min": 1,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "rn_mul_N_37": {
+        "count": 628,
+        "min": 2,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_1_idx": {
+        "count": 628,
+        "min": 1,
+        "max": 31,
+        "maxAbs": 31,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_s_rec": {
+        "count": 50300,
+        "min": 2,
+        "max": 156,
+        "maxAbs": 156,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_1_5": {
+        "count": 50300,
+        "min": 1,
+        "max": 31,
+        "maxAbs": 31,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "five_N_1": {
+        "count": 50300,
+        "min": 5,
+        "max": 155,
+        "maxAbs": 155,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_minus_N_sub": {
+        "count": 1277624,
+        "min": 0,
+        "max": 123,
+        "maxAbs": 123,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_minus_N_plus_i": {
+        "count": 1277624,
+        "min": 0,
+        "max": 154,
+        "maxAbs": 154,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop2_s_chk": {
+        "count": 63346,
+        "min": 0,
+        "max": 156,
+        "maxAbs": 156,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "lam_len": {
+        "count": 63346,
+        "min": 6,
+        "max": 156,
+        "maxAbs": 156,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "lam_idx_s": {
+        "count": 62718,
+        "min": 0,
+        "max": 155,
+        "maxAbs": 155,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "v_rd_40": {
+        "count": 50200,
+        "min": 0,
+        "max": 336,
+        "maxAbs": 336,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_minus_N_40": {
+        "count": 50200,
+        "min": -1,
+        "max": 123,
+        "maxAbs": 123,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "s_minus_N_plus_1": {
+        "count": 50200,
+        "min": 0,
+        "max": 124,
+        "maxAbs": 124,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "rn_sN1_40": {
+        "count": 50200,
+        "min": 0,
+        "max": 124,
+        "maxAbs": 124,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "v_rd_36": {
+        "count": 12241,
+        "min": 2,
+        "max": 160,
+        "maxAbs": 160,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_i_36": {
+        "count": 12241,
+        "min": 1,
+        "max": 31,
+        "maxAbs": 31,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "rn_Ni_36": {
+        "count": 12241,
+        "min": 1,
+        "max": 217,
+        "maxAbs": 217,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_mul_eq_p": {
+        "count": 11,
+        "min": 4,
+        "max": 125,
+        "maxAbs": 125,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_div_p": {
+        "count": 6,
+        "min": 1,
+        "max": 4,
+        "maxAbs": 4,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "phi_N_Np": {
+        "count": 6,
+        "min": 1,
+        "max": 6,
+        "maxAbs": 6,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_a": {
+        "count": 37,
+        "min": 0,
+        "max": 9,
+        "maxAbs": 9,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_b": {
+        "count": 230,
+        "min": 0,
+        "max": 9,
+        "maxAbs": 9,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_c": {
+        "count": 1664,
+        "min": 0,
+        "max": 9,
+        "maxAbs": 9,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_i": {
+        "count": 13100,
+        "min": 0,
+        "max": 9,
+        "maxAbs": 9,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_j": {
+        "count": 107876,
+        "min": 0,
+        "max": 9,
+        "maxAbs": 9,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "neg_ai": {
+        "count": 96241,
+        "min": -64,
+        "max": 0,
+        "maxAbs": 64,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "b_mul_j": {
+        "count": 96241,
+        "min": 0,
+        "max": 64,
+        "maxAbs": 64,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "neg_ai_bj": {
+        "count": 96241,
+        "min": -128,
+        "max": 0,
+        "maxAbs": 128,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "i_plus_j": {
+        "count": 96241,
+        "min": 0,
+        "max": 16,
+        "maxAbs": 16,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "c_mul_mod": {
+        "count": 96241,
+        "min": 0,
+        "max": 64,
+        "maxAbs": 64,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "fourier_arg": {
+        "count": 96241,
+        "min": -128,
+        "max": 64,
+        "maxAbs": 128,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "hist_inc": {
+        "count": 96241,
+        "min": 1,
+        "max": 81,
+        "maxAbs": 81,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_minus_1_f": {
+        "count": 1465,
+        "min": 1,
+        "max": 8,
+        "maxAbs": 8,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_k": {
+        "count": 5988,
+        "min": 0,
+        "max": 8,
+        "maxAbs": 8,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "hist_read_h": {
+        "count": 4523,
+        "min": 0,
+        "max": 32,
+        "maxAbs": 32,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop3_z": {
+        "count": 16158,
+        "min": 0,
+        "max": 5,
+        "maxAbs": 5,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "k_minus_phi": {
+        "count": 11635,
+        "min": 0,
+        "max": 3,
+        "maxAbs": 3,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "z_mul_N": {
+        "count": 11635,
+        "min": 0,
+        "max": 20,
+        "maxAbs": 20,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "z_N_div_p": {
+        "count": 11635,
+        "min": 0,
+        "max": 6,
+        "maxAbs": 6,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "k_phi_zNp": {
+        "count": 11635,
+        "min": 0,
+        "max": 8,
+        "maxAbs": 8,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "hist_dec": {
+        "count": 11635,
+        "min": 0,
+        "max": 81,
+        "maxAbs": 81,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "hist0_chk": {
+        "count": 1465,
+        "min": 0,
+        "max": 81,
+        "maxAbs": 81,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "N_sq_49": {
+        "count": 31,
+        "min": 4,
+        "max": 81,
+        "maxAbs": 81,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "hist_tail_x": {
+        "count": 10170,
+        "min": 0,
+        "max": 0,
+        "maxAbs": 0,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop4_p": {
+        "count": 7,
+        "min": 3,
+        "max": 19,
+        "maxAbs": 19,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "loop4_a": {
+        "count": 75,
+        "min": 1,
+        "max": 19,
+        "maxAbs": 19,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      },
+      "two_a_54": {
+        "count": 68,
+        "min": 2,
+        "max": 36,
+        "maxAbs": 36,
+        "nonInt": 0,
+        "nonSafeInt": 0,
+        "inf": 0
+      }
+    }
+  },
+  "checkout78_clean_before_and_after": true
+}

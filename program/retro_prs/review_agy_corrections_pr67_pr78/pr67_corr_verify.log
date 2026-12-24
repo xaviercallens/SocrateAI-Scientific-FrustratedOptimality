@@ -1,0 +1,25 @@
+HEAD=c3a8a8f43ff57794bcaf0afb0811c235916e0bda
+BASE=5804a027b2204f94dc2e64e64062d386a521a084
+LEAN=Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+[BLOB] ComplementaryQuarter      8c0222b0 (readme=8c0222b0) ok=True
+[BLOB] DisjointSwapHalfSum       96b1c3b4 (readme=96b1c3b4) ok=True
+[BLOB] RootedRecord              7b2af5b2 (readme=7b2af5b2) ok=True
+[BLOB] SealedOperandGluing       01854427 (readme=01854427) ok=True
+[BLOB] CubicCoveringArithmetic   f0b6b66a (readme=f0b6b66a) ok=True
+[BLOB] EndpointHeightBudget      de570062 (readme=de570062) ok=True
+[ASSEMBLE] from_root == from_own_dir == from_OUT: True (sha256=bc733c8d98ce2b03be798299e93cfb35b233db86c713c581fc07052a5e2d2c08, bytes=16302)
+[ASSEMBLE ERROR STOP] outside git / missing files -> rc=1 (expected != 0)
+[SCAN] forbidden hits: {}
+[LEAN 6] ComplementaryQuarter      rc=0 sec= 7.21 lines=10 match_compile_output=True
+[LEAN 6] DisjointSwapHalfSum       rc=0 sec= 8.95 lines= 1 match_compile_output=True
+[LEAN 6] RootedRecord              rc=0 sec= 5.87 lines= 7 match_compile_output=True
+[LEAN 6] SealedOperandGluing       rc=0 sec= 7.91 lines=10 match_compile_output=True
+[LEAN 6] CubicCoveringArithmetic   rc=0 sec=15.93 lines= 7 match_compile_output=True
+[LEAN 6] EndpointHeightBudget      rc=0 sec=25.07 lines= 3 match_compile_output=True
+[AXIOM BUCKETS 38] {'Classical.choice,Quot.sound,propext': 30, 'propext': 4, 'Quot.sound,propext': 3, 'none': 1}
+[W409] rc=0 sec=53.20 lines=10 exact_raw_match=True
+[MUTANT M3] standalone_rc=0 (vacuous ok), W409_rc=1 (REJECTED by new witness)
+[MUTANT N1] sum_cubed_lt_480 tightened 480->478: W409_rc=1 (REJECTED by kernel)
+[MUTANT N2] indirect logarithmic_width vacuous: standalone_rc=0 (vacuous ok), W409_rc=1 (REJECTED via endpoint_height_budget)
+[MUTANT N3] regime lock (K=c=W=1, t<=2) on endpoint_height_budget: W409_rc=0 (SURVIVES -> confirms README Limits scope)
+Saved summary to OUT/pr67_corr_summary.json
