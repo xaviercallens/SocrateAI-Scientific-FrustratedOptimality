@@ -113,3 +113,7 @@ Title: "Zero-free half-planes of charged lattice sums and beat-aligned zeros of 
 réseau chargées et zéros du sel gemme alignés sur les battements »). The half-planes concern the three crystals; the alignment is
 certified for rock salt only. The companion `cristaux_a_la_main_fr.tex` and the README quote the new title. The three PDFs were rebuilt
 (0 errors; 13, 14 and 11 pages). The PDFs attached to the GitHub release v3.16.0 keep the old title: the tag is not moved.
+
+## Addendum 8 (24 Dec 2026) — release 3.16.1
+The article, README, CITATION.cff and .zenodo.json name release 3.16.1 (tag v3.16.1), the first release that carries the new title and
+addenda 6 and 7. Release 3.16.0 is left as it was. No Zenodo version is published by this change.
