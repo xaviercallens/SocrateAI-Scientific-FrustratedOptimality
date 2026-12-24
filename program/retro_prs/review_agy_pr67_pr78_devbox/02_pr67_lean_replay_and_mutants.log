@@ -1,0 +1,201 @@
+=== PR #67 INDEPENDENT AUDIT START: 2026-12-24T07:11:19Z ===
+Lean binary: HOME/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean
+Lean version: Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+
+--- STEP 1: STATIC INVENTORY, FORBIDDEN-TOKEN SCAN, AND STANDALONE REPLAY ---
+
+== ComplementaryQuarter (computations/formal/cp408/ComplementaryQuarter.lean) ==
+  public theorem/lemma (10): ['CP408Quarter.fixed_word_raw_changes', 'CP408Quarter.hidden_word_total_cancellation', 'CP408Quarter.tag_sum', 'CP408Quarter.none_kept', 'CP408Quarter.e_kept', 'CP408Quarter.b_kept', 'CP408Quarter.both_kept', 'CP408Quarter.hidden_word_at_15_not_16', 'CP408Quarter.word_times_hidden_first_at_24', 'CP408Quarter.upper_singleton_seal']
+  private theorem/lemma (0): []
+  defs/structures (2): ['def:CP408Quarter.Drift', 'def:CP408Quarter.coefficientAt']
+  upstream #print axioms (10): ['CP408Quarter.fixed_word_raw_changes', 'CP408Quarter.hidden_word_total_cancellation', 'CP408Quarter.tag_sum', 'CP408Quarter.none_kept', 'CP408Quarter.e_kept', 'CP408Quarter.b_kept', 'CP408Quarter.both_kept', 'CP408Quarter.hidden_word_at_15_not_16', 'CP408Quarter.word_times_hidden_first_at_24', 'CP408Quarter.upper_singleton_seal']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=19.93s stderr_bytes=0
+    | 'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]
+    | 'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]
+    | 'CP408Quarter.tag_sum' depends on axioms: [propext]
+    | 'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408Quarter.both_kept' depends on axioms: [propext]
+    | 'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]
+    | 'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]
+    | 'CP408Quarter.upper_singleton_seal' does not depend on any axioms
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=3.05s stderr_bytes=0
+    AX CP408Quarter.b_kept: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408Quarter.both_kept: ['propext']
+    AX CP408Quarter.e_kept: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408Quarter.fixed_word_raw_changes: ['propext', 'Quot.sound']
+    AX CP408Quarter.hidden_word_at_15_not_16: ['propext']
+    AX CP408Quarter.hidden_word_total_cancellation: ['propext', 'Quot.sound']
+    AX CP408Quarter.none_kept: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408Quarter.tag_sum: ['propext']
+    AX CP408Quarter.upper_singleton_seal: []
+    AX CP408Quarter.word_times_hidden_first_at_24: ['propext']
+
+== DisjointSwapHalfSum (computations/formal/cp408/DisjointSwapHalfSum.lean) ==
+  public theorem/lemma (1): ['CP408DisjointSwap.halfSum_obstruction']
+  private theorem/lemma (0): []
+  defs/structures (0): []
+  upstream #print axioms (1): ['halfSum_obstruction']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=31.10s stderr_bytes=0
+    | 'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=5.36s stderr_bytes=0
+    AX CP408DisjointSwap.halfSum_obstruction: ['propext', 'Classical.choice', 'Quot.sound']
+
+== RootedRecord (computations/formal/cp408/RootedRecord.lean) ==
+  public theorem/lemma (7): ['CP408RootRecord.firstEndpoint_carry', 'CP408RootRecord.highCorrection_twice', 'CP408RootRecord.highCorrection_pair', 'CP408RootRecord.rootedCorrection_preserves_word', 'CP408RootRecord.highCorrection_carry', 'CP408RootRecord.namedRawDisplacement', 'CP408RootRecord.frozenEndpoint_not_carried']
+  private theorem/lemma (0): []
+  defs/structures (5): ['def:CP408RootRecord.firstEndpoint', 'def:CP408RootRecord.highCorrection', 'def:CP408RootRecord.wordRead', 'def:CP408RootRecord.namedPos', 'def:CP408RootRecord.namedSource']
+  upstream #print axioms (7): ['firstEndpoint_carry', 'highCorrection_twice', 'highCorrection_pair', 'rootedCorrection_preserves_word', 'highCorrection_carry', 'namedRawDisplacement', 'frozenEndpoint_not_carried']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=2.35s stderr_bytes=0
+    | 'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]
+    | 'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=2.60s stderr_bytes=0
+    AX CP408RootRecord.firstEndpoint_carry: ['propext', 'Quot.sound']
+    AX CP408RootRecord.frozenEndpoint_not_carried: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408RootRecord.highCorrection_carry: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408RootRecord.highCorrection_pair: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408RootRecord.highCorrection_twice: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408RootRecord.namedRawDisplacement: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408RootRecord.rootedCorrection_preserves_word: ['propext', 'Classical.choice', 'Quot.sound']
+
+== SealedOperandGluing (computations/formal/cp408/SealedOperandGluing.lean) ==
+  public theorem/lemma (10): ['CP408.liftOn_iff', 'CP408.obstruction_has_three_witnesses', 'CP408.obstruction_has_two_when_each_reads', 'CP408.sharp_witness_degree', 'CP408.zmod2_hostile', 'CP408.zmod2_pair_witnesses', 'CP408.mem_available', 'CP408.available_eq_bot', 'CP408.available_eq_self', 'CP408.restricted_liftOn_iff']
+  private theorem/lemma (4): ['CP408.failingSeals', 'CP408.hostile_left', 'CP408.hostile_right', 'CP408.hostile_sum']
+  defs/structures (5): ['structure:CP408.Request', 'def:CP408.Holds', 'def:CP408.LiftOn', 'def:CP408.hostile', 'def:CP408.available']
+  upstream #print axioms (9): ['CP408.liftOn_iff', 'CP408.obstruction_has_three_witnesses', 'CP408.obstruction_has_two_when_each_reads', 'CP408.sharp_witness_degree', 'CP408.zmod2_hostile', 'CP408.zmod2_pair_witnesses', 'CP408.available_eq_bot', 'CP408.available_eq_self', 'CP408.restricted_liftOn_iff']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=2.89s stderr_bytes=0
+    | 'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=3.02s stderr_bytes=0
+    AX CP408.available_eq_bot: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.available_eq_self: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.liftOn_iff: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.mem_available: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.obstruction_has_three_witnesses: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.obstruction_has_two_when_each_reads: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.restricted_liftOn_iff: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.sharp_witness_degree: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.zmod2_hostile: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP408.zmod2_pair_witnesses: ['propext', 'Classical.choice', 'Quot.sound']
+    AX _private._stdin.0.CP408.failingSeals: ['propext', 'Classical.choice', 'Quot.sound']
+    AX _private._stdin.0.CP408.hostile_left: ['propext', 'Classical.choice', 'Quot.sound']
+    AX _private._stdin.0.CP408.hostile_right: ['propext', 'Classical.choice', 'Quot.sound']
+    AX _private._stdin.0.CP408.hostile_sum: ['propext', 'Classical.choice', 'Quot.sound']
+
+== CubicCoveringArithmetic (computations/formal/cp409/CubicCoveringArithmetic.lean) ==
+  public theorem/lemma (7): ['CP409Covering.cube_half_cancel', 'CP409Covering.strict_cancel_product', 'CP409Covering.cube_root_lower_rational', 'CP409Covering.sum_cubed_lt_480', 'CP409Covering.coordinate_large', 'CP409Covering.same_sign_gap', 'CP409Covering.all_signs_cancel']
+  private theorem/lemma (0): []
+  defs/structures (0): []
+  upstream #print axioms (7): ['CP409Covering.cube_half_cancel', 'CP409Covering.strict_cancel_product', 'CP409Covering.cube_root_lower_rational', 'CP409Covering.sum_cubed_lt_480', 'CP409Covering.coordinate_large', 'CP409Covering.same_sign_gap', 'CP409Covering.all_signs_cancel']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=4.57s stderr_bytes=0
+    | 'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=4.03s stderr_bytes=0
+    AX CP409Covering.all_signs_cancel: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.coordinate_large: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.cube_half_cancel: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.cube_root_lower_rational: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.same_sign_gap: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.strict_cancel_product: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409Covering.sum_cubed_lt_480: ['propext', 'Classical.choice', 'Quot.sound']
+
+== EndpointHeightBudget (computations/formal/cp409/EndpointHeightBudget.lean) ==
+  public theorem/lemma (3): ['CP409.logarithmic_width', 'CP409.two_prime_log_budget', 'CP409.endpoint_height_budget']
+  private theorem/lemma (0): []
+  defs/structures (0): []
+  upstream #print axioms (3): ['CP409.logarithmic_width', 'CP409.two_prime_log_budget', 'CP409.endpoint_height_budget']
+  forbidden token hits (in code): []
+  [UNCHANGED] rc=0 elapsed=9.69s stderr_bytes=0
+    | 'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [EXHAUSTIVE AXIOMS] rc=0 elapsed=9.90s stderr_bytes=0
+    AX CP409.endpoint_height_budget: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409.logarithmic_width: ['propext', 'Classical.choice', 'Quot.sound']
+    AX CP409.two_prime_log_budget: ['propext', 'Classical.choice', 'Quot.sound']
+
+TOTAL public theorems/lemmas: 38
+TOTAL private theorems/lemmas: 4
+ALL declarations with NO axioms across all 6 files: [('ComplementaryQuarter', 'CP408Quarter.upper_singleton_seal')]
+
+--- STEP 2: COMPARE AGAINST ARCHIVED compile_output.txt ---
+Archived non-witness declarations: 38; Ours: 38
+Axiom diffs vs compile_output.txt (38 public decls): []
+
+--- STEP 3: ASSEMBLE.SH REPLAY (FROM REPO ROOT vs FROM SUBDIR) ---
+  [assemble.sh from repo root] rc=0 stdout_lines=296 stderr=''
+  [lean W409.lean] rc=0 elapsed=13.18s stdout_lines=14 stderr_bytes=0
+  [W409 FULL RAW STDOUT]:
+    | 'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+  [assemble.sh from subdir (line 3 Usage)] rc=1 stdout_lines=242 stderr='cat: ./Witnesses409.lean: No such file or directory\n'
+  [contains CP409Witness?] False
+
+  [EXTENDED WITNESSES (3 unnamed examples + cube_root_lower_rational + actual-prime t=2)] rc=0 elapsed=13.28s stderr_bytes=0
+    | 'CP409IndependentExt.ex_sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409IndependentExt.ex_endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409IndependentExt.ex_two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409IndependentExt.ex_cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+    | 'CP409IndependentExt.ex_endpoint_actual_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- STEP 4: INDEPENDENT LEAN MUTANTS (4 MUTANTS) ---
+
+[MUTANT M1: planted `sorry` in two_prime_log_budget]
+  rc=0 elapsed=7.08s static_hits=1 (['sorry'])
+  axioms: {'CP409.logarithmic_width': ['propext', 'Classical.choice', 'Quot.sound'], 'CP409.two_prime_log_budget': ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound'], 'CP409.endpoint_height_budget': ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']}
+  warnings/stdout: ['/tmp/tmpf1wt_5qk/M1_sorry_ehb.lean:12:8: warning: declaration uses `sorry`', "'CP409.two_prime_log_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]", "'CP409.endpoint_height_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"]
+  VERDICT M1: CAUGHT
+
+[MUTANT M2: invalid witness q := 8 violating (80*1^2)^1 < q^2 in Witnesses409]
+  rc=1 elapsed=14.79s
+  error lines: ['/tmp/tmpf1wt_5qk/M2_invalid_witness.lean:279:91: error: unsolved goals', '/tmp/tmpf1wt_5qk/M2_invalid_witness.lean:281:14: error: linarith failed to find a contradiction']
+  VERDICT M2: CAUGHT (kernel rejected)
+
+[MUTANT M3: smuggled custom `axiom` in DisjointSwapHalfSum]
+  rc=0 elapsed=5.08s stderr_bytes=0 static_hits=[(10, 'axiom')]
+  axioms: {'CP408DisjointSwap.halfSum_obstruction': ['propext', 'smuggled_false', 'Classical.choice', 'Quot.sound']}
+  disallowed axioms: {'CP408DisjointSwap.halfSum_obstruction': ['smuggled_false']}
+  VERDICT M3: CAUGHT (rc=0 bypassed, caught by #print axioms & static scan)
+
+[MUTANT M4: `native_decide` smuggled into ComplementaryQuarter.upper_singleton_seal]
+  rc=0 elapsed=2.32s static_hits=[(110, 'native_decide')]
+  upper_singleton_seal axioms: ['CP408Quarter.upper_singleton_seal._native.native_decide.ax_1_1']
+  disallowed axioms: ['CP408Quarter.upper_singleton_seal._native.native_decide.ax_1_1']
+  VERDICT M4: CAUGHT (by #print axioms & static scan)
+
+=== PR #67 INDEPENDENT AUDIT END: 2026-12-24T07:13:55Z ===

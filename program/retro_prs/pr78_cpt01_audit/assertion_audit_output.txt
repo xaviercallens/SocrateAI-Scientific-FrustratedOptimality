@@ -1,6 +1,6 @@
 $ REPO=. python3 -I research/independent/cp-t01-assertion-audit/assertion_audit.py
 ok() call sites at lines: [15, 20, 26, 36, 37, 40, 49, 55]
-baseline: SURVIVED counters identical to output.json (type-strict)
+baseline: SURVIVED counters identical to output.json (names, JavaScript types, values)
 carry: floor -> ceil                         ASSERT        line 15                            expected caught  as expected
 carry: u uses k-l instead of k+l             ASSERT        line 15                            expected caught  as expected
 profile: running gcd drops D                 ASSERT        line 20                            expected caught  as expected
@@ -10,6 +10,7 @@ coefficients: residue c shifted by 1         ASSERT        line 36              
 coefficients: steepest slope reversed        ASSERT        line 40                            expected caught  as expected
 coefficients: recursion sign                 SURVIVED                                         expected survive as expected
 coefficients: every term scaled by 5         SURVIVED                                         expected survive as expected
+coefficients: line-37 bound made strict      ASSERT        line 37                            expected caught  as expected
 coefficients: bound shifted s-N+2            ASSERT        line 40                            expected caught  as expected
 fourier: reduction adds instead              ASSERT        line 49                            expected caught  as expected
 fourier: sign of the c term                  ASSERT        line 49                            expected caught  as expected
@@ -19,5 +20,9 @@ sampling: modulus 25 dropped (unasserted)    COUNTERS      carries 467796->77171
 diversity control: units 1,2,1,1,1           SURVIVED                                         expected survive as expected
 diversity control: all units u0 = 1          COUNTERS      coefficients 62718->69290          expected caught  as expected
 
-17 edits applied, 0 unexpected outcome(s)
+18 edits applied, 0 unexpected outcome(s)
+control: a counter made fractional           COUNTERS      profiles 23244->number:23244.5     expected COUNTERS as expected
+control: a counter made a BigInt             COUNTERS      profiles 23244->bigint:23244       expected COUNTERS as expected
+control: an extra key in the log             COUNTERS      extra None->1                      expected COUNTERS as expected
+3 comparison controls, 0 unexpected outcome(s)
 exit=0
