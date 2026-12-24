@@ -1,0 +1,1736 @@
+{
+ "audited_blob": "0935298812f95424d2de3211532bff439eba15a7",
+ "node": "v22.22.1",
+ "sampling_line_23": "else for(let j=0;j<3200;j++)ts.push([mod(17*j*j+3*j+1,M),mod(13*j*j+9*j+2,M),mod(31*j+7,M)]);",
+ "periodicity_t_j_equals_t_j_mod_M": {
+  "125": true,
+  "625": true
+ },
+ "coverage_original_sample": {
+  "125": {
+   "M": 125,
+   "a": "118",
+   "b": "18",
+   "draws": 3200,
+   "distinct_triples": 125,
+   "space": "1953125",
+   "multiplicity_min": 25,
+   "multiplicity_max": 26,
+   "distinct_per_coordinate": [
+    53,
+    53,
+    125
+   ],
+   "distinct_per_pair": {
+    "12": 125,
+    "01": 125,
+    "02": 125
+   },
+   "distinct_top_t_M": 125,
+   "top_space": "15625",
+   "distinct_carry_t_M": 110,
+   "per_level_L": {
+    "1": {
+     "distinct_residues_s": 1,
+     "distinct_top_s_L": 1,
+     "distinct_carry_s_L": 1,
+     "distinct_h": 125
+    },
+    "5": {
+     "distinct_residues_s": 5,
+     "distinct_top_s_L": 5,
+     "distinct_carry_s_L": 5,
+     "distinct_h": 125
+    },
+    "25": {
+     "distinct_residues_s": 25,
+     "distinct_top_s_L": 25,
+     "distinct_carry_s_L": 25,
+     "distinct_h": 79
+    },
+    "125": {
+     "distinct_residues_s": 125,
+     "distinct_top_s_L": 125,
+     "distinct_carry_s_L": 110,
+     "distinct_h": 1
+    }
+   },
+   "valuation5_of_coordinates": [
+    {
+     "0": 75,
+     "1": 40,
+     "2": 8,
+     "inf": 2
+    },
+    {
+     "0": 125
+    },
+    {
+     "0": 100,
+     "1": 20,
+     "2": 4,
+     "inf": 1
+    }
+   ],
+   "valuation5_of_t0_plus_a_t2": {
+    "0": 100,
+    "1": 25
+   },
+   "valuation5_of_t1_plus_b_t2": {
+    "0": 125
+   },
+   "edge": {
+    "zero_triple_present": false,
+    "triples_with_zero_coordinate": [
+     2,
+     0,
+     1
+    ],
+    "triples_with_coordinate_divisible_by": {
+     "5^1": [
+      50,
+      0,
+      25
+     ],
+     "5^2": [
+      10,
+      0,
+      5
+     ],
+     "5^3": [
+      2,
+      0,
+      1
+     ]
+    },
+    "carry_t_M_component_min": [
+     "0",
+     "0"
+    ],
+    "carry_t_M_component_max": [
+     "117",
+     "18"
+    ],
+    "carry_t_M_largest_possible": [
+     "118",
+     "18"
+    ],
+    "zero_carry_present": true,
+    "largest_possible_carry_present": [
+     false,
+     true
+    ]
+   }
+  },
+  "625": {
+   "M": 625,
+   "a": "243",
+   "b": "18",
+   "draws": 3200,
+   "distinct_triples": 625,
+   "space": "244140625",
+   "multiplicity_min": 5,
+   "multiplicity_max": 6,
+   "distinct_per_coordinate": [
+    261,
+    261,
+    625
+   ],
+   "distinct_per_pair": {
+    "12": 625,
+    "01": 625,
+    "02": 625
+   },
+   "distinct_top_t_M": 625,
+   "top_space": "390625",
+   "distinct_carry_t_M": 339,
+   "per_level_L": {
+    "1": {
+     "distinct_residues_s": 1,
+     "distinct_top_s_L": 1,
+     "distinct_carry_s_L": 1,
+     "distinct_h": 625
+    },
+    "5": {
+     "distinct_residues_s": 5,
+     "distinct_top_s_L": 5,
+     "distinct_carry_s_L": 5,
+     "distinct_h": 625
+    },
+    "25": {
+     "distinct_residues_s": 25,
+     "distinct_top_s_L": 25,
+     "distinct_carry_s_L": 25,
+     "distinct_h": 609
+    },
+    "125": {
+     "distinct_residues_s": 125,
+     "distinct_top_s_L": 125,
+     "distinct_carry_s_L": 125,
+     "distinct_h": 124
+    },
+    "625": {
+     "distinct_residues_s": 625,
+     "distinct_top_s_L": 625,
+     "distinct_carry_s_L": 339,
+     "distinct_h": 1
+    }
+   },
+   "valuation5_of_coordinates": [
+    {
+     "0": 375,
+     "1": 200,
+     "2": 40,
+     "3": 8,
+     "inf": 2
+    },
+    {
+     "0": 625
+    },
+    {
+     "0": 500,
+     "1": 100,
+     "2": 20,
+     "3": 4,
+     "inf": 1
+    }
+   ],
+   "valuation5_of_t0_plus_a_t2": {
+    "0": 500,
+    "1": 125
+   },
+   "valuation5_of_t1_plus_b_t2": {
+    "0": 625
+   },
+   "edge": {
+    "zero_triple_present": false,
+    "triples_with_zero_coordinate": [
+     2,
+     0,
+     1
+    ],
+    "triples_with_coordinate_divisible_by": {
+     "5^1": [
+      250,
+      0,
+      125
+     ],
+     "5^2": [
+      50,
+      0,
+      25
+     ],
+     "5^3": [
+      10,
+      0,
+      5
+     ],
+     "5^4": [
+      2,
+      0,
+      1
+     ]
+    },
+    "carry_t_M_component_min": [
+     "0",
+     "0"
+    ],
+    "carry_t_M_component_max": [
+     "243",
+     "18"
+    ],
+    "carry_t_M_largest_possible": [
+     "243",
+     "18"
+    ],
+    "zero_carry_present": true,
+    "largest_possible_carry_present": [
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "coverage_reference_full_enumeration": {
+  "5": {
+   "M": 5,
+   "a": "3",
+   "b": "3",
+   "draws": 125,
+   "distinct_triples": 125,
+   "space": "125",
+   "multiplicity_min": 1,
+   "multiplicity_max": 1,
+   "distinct_per_coordinate": [
+    5,
+    5,
+    5
+   ],
+   "distinct_per_pair": {
+    "12": 25,
+    "01": 25,
+    "02": 25
+   },
+   "distinct_top_t_M": 25,
+   "top_space": "25",
+   "distinct_carry_t_M": 10,
+   "per_level_L": {
+    "1": {
+     "distinct_residues_s": 1,
+     "distinct_top_s_L": 1,
+     "distinct_carry_s_L": 1,
+     "distinct_h": 125
+    },
+    "5": {
+     "distinct_residues_s": 125,
+     "distinct_top_s_L": 25,
+     "distinct_carry_s_L": 10,
+     "distinct_h": 1
+    }
+   },
+   "valuation5_of_coordinates": [
+    {
+     "0": 100,
+     "inf": 25
+    },
+    {
+     "0": 100,
+     "inf": 25
+    },
+    {
+     "0": 100,
+     "inf": 25
+    }
+   ],
+   "valuation5_of_t0_plus_a_t2": {
+    "0": 100,
+    "1": 20,
+    "inf": 5
+   },
+   "valuation5_of_t1_plus_b_t2": {
+    "0": 100,
+    "1": 20,
+    "inf": 5
+   },
+   "edge": {
+    "zero_triple_present": true,
+    "triples_with_zero_coordinate": [
+     25,
+     25,
+     25
+    ],
+    "triples_with_coordinate_divisible_by": {
+     "5^1": [
+      25,
+      25,
+      25
+     ]
+    },
+    "carry_t_M_component_min": [
+     "0",
+     "0"
+    ],
+    "carry_t_M_component_max": [
+     "3",
+     "3"
+    ],
+    "carry_t_M_largest_possible": [
+     "3",
+     "3"
+    ],
+    "zero_carry_present": true,
+    "largest_possible_carry_present": [
+     true,
+     true
+    ]
+   }
+  },
+  "25": {
+   "M": 25,
+   "a": "18",
+   "b": "18",
+   "draws": 15625,
+   "distinct_triples": 15625,
+   "space": "15625",
+   "multiplicity_min": 1,
+   "multiplicity_max": 1,
+   "distinct_per_coordinate": [
+    25,
+    25,
+    25
+   ],
+   "distinct_per_pair": {
+    "12": 625,
+    "01": 625,
+    "02": 625
+   },
+   "distinct_top_t_M": 625,
+   "top_space": "625",
+   "distinct_carry_t_M": 55,
+   "per_level_L": {
+    "1": {
+     "distinct_residues_s": 1,
+     "distinct_top_s_L": 1,
+     "distinct_carry_s_L": 1,
+     "distinct_h": 15625
+    },
+    "5": {
+     "distinct_residues_s": 125,
+     "distinct_top_s_L": 25,
+     "distinct_carry_s_L": 17,
+     "distinct_h": 125
+    },
+    "25": {
+     "distinct_residues_s": 15625,
+     "distinct_top_s_L": 625,
+     "distinct_carry_s_L": 55,
+     "distinct_h": 1
+    }
+   },
+   "valuation5_of_coordinates": [
+    {
+     "0": 12500,
+     "1": 2500,
+     "inf": 625
+    },
+    {
+     "0": 12500,
+     "1": 2500,
+     "inf": 625
+    },
+    {
+     "0": 12500,
+     "1": 2500,
+     "inf": 625
+    }
+   ],
+   "valuation5_of_t0_plus_a_t2": {
+    "0": 12500,
+    "1": 2500,
+    "2": 525,
+    "3": 75,
+    "inf": 25
+   },
+   "valuation5_of_t1_plus_b_t2": {
+    "0": 12500,
+    "1": 2500,
+    "2": 525,
+    "3": 75,
+    "inf": 25
+   },
+   "edge": {
+    "zero_triple_present": true,
+    "triples_with_zero_coordinate": [
+     625,
+     625,
+     625
+    ],
+    "triples_with_coordinate_divisible_by": {
+     "5^1": [
+      3125,
+      3125,
+      3125
+     ],
+     "5^2": [
+      625,
+      625,
+      625
+     ]
+    },
+    "carry_t_M_component_min": [
+     "0",
+     "0"
+    ],
+    "carry_t_M_component_max": [
+     "18",
+     "18"
+    ],
+    "carry_t_M_largest_possible": [
+     "18",
+     "18"
+    ],
+    "zero_carry_present": true,
+    "largest_possible_carry_present": [
+     true,
+     true
+    ]
+   }
+  }
+ },
+ "assertions_original_run": {
+  "5": {
+   "actual valuation relation": {
+    "calls": 1,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "monic target": {
+    "calls": 125,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "grade": {
+    "calls": 125,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "top precision": {
+    "calls": 250,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "unit precision": {
+    "calls": 250,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "transfer monomial": {
+    "calls": 1000,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "fiber component count": {
+    "calls": 2,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "exact top branch fiber": {
+    "calls": 150,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   }
+  },
+  "25": {
+   "actual valuation relation": {
+    "calls": 1,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "monic target": {
+    "calls": 15625,
+    "distinct_cases": 15625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "grade": {
+    "calls": 15625,
+    "distinct_cases": 15625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "top precision": {
+    "calls": 46875,
+    "distinct_cases": 15625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "unit precision": {
+    "calls": 46875,
+    "distinct_cases": 15625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "transfer monomial": {
+    "calls": 187500,
+    "distinct_cases": 15625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "fiber component count": {
+    "calls": 3,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "exact top branch fiber": {
+    "calls": 19375,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   }
+  },
+  "125": {
+   "actual valuation relation": {
+    "calls": 1,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "monic target": {
+    "calls": 3200,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "grade": {
+    "calls": 3200,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "top precision": {
+    "calls": 12800,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "unit precision": {
+    "calls": 12800,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "transfer monomial": {
+    "calls": 51200,
+    "distinct_cases": 125,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "fiber lift": {
+    "calls": 12480,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   }
+  },
+  "625": {
+   "actual valuation relation": {
+    "calls": 1,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   },
+   "monic target": {
+    "calls": 3200,
+    "distinct_cases": 625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "grade": {
+    "calls": 3200,
+    "distinct_cases": 625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "top precision": {
+    "calls": 16000,
+    "distinct_cases": 625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "unit precision": {
+    "calls": 16000,
+    "distinct_cases": 625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "transfer monomial": {
+    "calls": 64000,
+    "distinct_cases": 625,
+    "failed_calls": 0,
+    "distinct_failing_cases": 0
+   },
+   "fiber lift": {
+    "calls": 62480,
+    "distinct_cases": null,
+    "failed_calls": 0,
+    "distinct_failing_cases": null
+   }
+  }
+ },
+ "all_assertions_true_original_run": true,
+ "control_positive_M25_quadratic_sample": {
+  "coverage": {
+   "M": 25,
+   "a": "18",
+   "b": "18",
+   "draws": 3200,
+   "distinct_triples": 25,
+   "space": "15625",
+   "multiplicity_min": 128,
+   "multiplicity_max": 128,
+   "distinct_per_coordinate": [
+    11,
+    11,
+    25
+   ],
+   "distinct_per_pair": {
+    "12": 25,
+    "01": 25,
+    "02": 25
+   },
+   "distinct_top_t_M": 25,
+   "top_space": "625",
+   "distinct_carry_t_M": 23,
+   "per_level_L": {
+    "1": {
+     "distinct_residues_s": 1,
+     "distinct_top_s_L": 1,
+     "distinct_carry_s_L": 1,
+     "distinct_h": 25
+    },
+    "5": {
+     "distinct_residues_s": 5,
+     "distinct_top_s_L": 5,
+     "distinct_carry_s_L": 5,
+     "distinct_h": 23
+    },
+    "25": {
+     "distinct_residues_s": 25,
+     "distinct_top_s_L": 25,
+     "distinct_carry_s_L": 23,
+     "distinct_h": 1
+    }
+   },
+   "valuation5_of_coordinates": [
+    {
+     "0": 15,
+     "1": 8,
+     "inf": 2
+    },
+    {
+     "0": 25
+    },
+    {
+     "0": 20,
+     "1": 4,
+     "inf": 1
+    }
+   ],
+   "valuation5_of_t0_plus_a_t2": {
+    "0": 20,
+    "1": 5
+   },
+   "valuation5_of_t1_plus_b_t2": {
+    "0": 25
+   },
+   "edge": {
+    "zero_triple_present": false,
+    "triples_with_zero_coordinate": [
+     2,
+     0,
+     1
+    ],
+    "triples_with_coordinate_divisible_by": {
+     "5^1": [
+      10,
+      0,
+      5
+     ],
+     "5^2": [
+      2,
+      0,
+      1
+     ]
+    },
+    "carry_t_M_component_min": [
+     "0",
+     "0"
+    ],
+    "carry_t_M_component_max": [
+     "17",
+     "17"
+    ],
+    "carry_t_M_largest_possible": [
+     "18",
+     "18"
+    ],
+    "zero_carry_present": true,
+    "largest_possible_carry_present": [
+     false,
+     false
+    ]
+   }
+  },
+  "assertions": {
+   "25": {
+    "actual valuation relation": {
+     "calls": 1,
+     "distinct_cases": null,
+     "failed_calls": 0,
+     "distinct_failing_cases": null
+    },
+    "monic target": {
+     "calls": 3200,
+     "distinct_cases": 25,
+     "failed_calls": 0,
+     "distinct_failing_cases": 0
+    },
+    "grade": {
+     "calls": 3200,
+     "distinct_cases": 25,
+     "failed_calls": 0,
+     "distinct_failing_cases": 0
+    },
+    "top precision": {
+     "calls": 9600,
+     "distinct_cases": 25,
+     "failed_calls": 0,
+     "distinct_failing_cases": 0
+    },
+    "unit precision": {
+     "calls": 9600,
+     "distinct_cases": 25,
+     "failed_calls": 0,
+     "distinct_failing_cases": 0
+    },
+    "transfer monomial": {
+     "calls": 38400,
+     "distinct_cases": 25,
+     "failed_calls": 0,
+     "distinct_failing_cases": 0
+    },
+    "fiber lift": {
+     "calls": 2480,
+     "distinct_cases": null,
+     "failed_calls": 0,
+     "distinct_failing_cases": null
+    }
+   }
+  },
+  "all_true": true,
+  "assertions_only_reached_by_full_enumeration": [
+   "fiber component count",
+   "exact top branch fiber"
+  ],
+  "assertions_only_reached_by_sample_branch": [
+   "fiber lift"
+  ]
+ },
+ "control_negative_3200_zero_triples": {
+  "all_true": true,
+  "calls_identical_to_original_run": true,
+  "distinct_cases_M125_M625": [
+   1,
+   1
+  ]
+ },
+ "sensitivity_of_the_PR76_edits": [
+  {
+   "edit": "valuation relation 10->11",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "25": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "125": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "625": {
+     "actual valuation relation": "fails (not per triple)"
+    }
+   }
+  },
+  {
+   "edit": "valuation relation -2->-3",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "25": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "125": {
+     "actual valuation relation": "fails (not per triple)"
+    },
+    "625": {
+     "actual valuation relation": "fails (not per triple)"
+    }
+   }
+  },
+  {
+   "edit": "grading vector Ds 2->3",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "grade": "100 of 125 distinct triples"
+    },
+    "25": {
+     "grade": "15000 of 15625 distinct triples"
+    },
+    "125": {
+     "grade": "124 of 125 distinct triples"
+    },
+    "625": {
+     "grade": "624 of 625 distinct triples"
+    }
+   }
+  },
+  {
+   "edit": "unit u3 third entry -M -> -M+1",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "monic target": "100 of 125 distinct triples",
+     "unit precision": "100 of 125 distinct triples"
+    },
+    "25": {
+     "monic target": "15000 of 15625 distinct triples",
+     "unit precision": "15000 of 15625 distinct triples",
+     "transfer monomial": "12500 of 15625 distinct triples"
+    },
+    "125": {
+     "monic target": "124 of 125 distinct triples",
+     "unit precision": "124 of 125 distinct triples",
+     "transfer monomial": "120 of 125 distinct triples"
+    },
+    "625": {
+     "monic target": "624 of 625 distinct triples",
+     "unit precision": "624 of 625 distinct triples",
+     "transfer monomial": "620 of 625 distinct triples"
+    }
+   }
+  },
+  {
+   "edit": "top() swaps a and b",
+   "in_block": true,
+   "failing": {
+    "125": {
+     "monic target": "1 of 125 distinct triples",
+     "grade": "100 of 125 distinct triples",
+     "unit precision": "30 of 125 distinct triples",
+     "transfer monomial": "30 of 125 distinct triples",
+     "fiber lift": "fails (not per triple)"
+    },
+    "625": {
+     "monic target": "130 of 625 distinct triples",
+     "grade": "600 of 625 distinct triples",
+     "unit precision": "489 of 625 distinct triples",
+     "transfer monomial": "489 of 625 distinct triples",
+     "fiber lift": "fails (not per triple)"
+    }
+   }
+  },
+  {
+   "edit": "c() shifts last entry by 1",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "monic target": "125 of 125 distinct triples",
+     "unit precision": "125 of 125 distinct triples"
+    },
+    "25": {
+     "monic target": "15625 of 15625 distinct triples",
+     "unit precision": "15625 of 15625 distinct triples",
+     "transfer monomial": "15625 of 15625 distinct triples"
+    },
+    "125": {
+     "monic target": "125 of 125 distinct triples",
+     "unit precision": "125 of 125 distinct triples",
+     "transfer monomial": "125 of 125 distinct triples"
+    },
+    "625": {
+     "monic target": "625 of 625 distinct triples",
+     "unit precision": "625 of 625 distinct triples",
+     "transfer monomial": "625 of 625 distinct triples"
+    }
+   }
+  },
+  {
+   "edit": "c() drops a sign",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "monic target": "90 of 125 distinct triples",
+     "unit precision": "90 of 125 distinct triples"
+    },
+    "25": {
+     "monic target": "14825 of 15625 distinct triples",
+     "unit precision": "15000 of 15625 distinct triples",
+     "transfer monomial": "14625 of 15625 distinct triples"
+    },
+    "125": {
+     "monic target": "124 of 125 distinct triples",
+     "unit precision": "124 of 125 distinct triples",
+     "transfer monomial": "124 of 125 distinct triples"
+    },
+    "625": {
+     "monic target": "624 of 625 distinct triples",
+     "unit precision": "624 of 625 distinct triples",
+     "transfer monomial": "624 of 625 distinct triples"
+    }
+   }
+  },
+  {
+   "edit": "fiber count M*M*L -> M*M*L+1",
+   "in_block": true,
+   "failing": {
+    "5": {
+     "fiber component count": "fails (not per triple)"
+    },
+    "25": {
+     "fiber component count": "fails (not per triple)"
+    }
+   }
+  },
+  {
+   "edit": "Bareiss minus -> plus",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "cotangent e = a-t -> a-t+1",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "depth ceil -> floor",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "Bockstein R uses G instead of G-1",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "centre digit bound 2|c|<=B -> <B",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "weighted norm C2 max -> min",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  },
+  {
+   "edit": "square family gcd 2 -> 1",
+   "in_block": false,
+   "note": "the edited line is outside lines 3-57: its assertion does not depend on the sample"
+  }
+ ],
+ "comparison_samples": {
+  "full_period_lcg_A39596_C12347_seed2026": {
+   "all_assertions_true": true,
+   "assertions": {
+    "125": {
+     "actual valuation relation": {
+      "calls": 1,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     },
+     "monic target": {
+      "calls": 3200,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "grade": {
+      "calls": 3200,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "top precision": {
+      "calls": 12800,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "unit precision": {
+      "calls": 12800,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "transfer monomial": {
+      "calls": 51200,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "fiber lift": {
+      "calls": 12480,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     }
+    },
+    "625": {
+     "actual valuation relation": {
+      "calls": 1,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     },
+     "monic target": {
+      "calls": 3200,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "grade": {
+      "calls": 3200,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "top precision": {
+      "calls": 16000,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "unit precision": {
+      "calls": 16000,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "transfer monomial": {
+      "calls": 64000,
+      "distinct_cases": 3200,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "fiber lift": {
+      "calls": 62480,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     }
+    }
+   },
+   "coverage": {
+    "125": {
+     "M": 125,
+     "a": "118",
+     "b": "18",
+     "draws": 3200,
+     "distinct_triples": 3200,
+     "space": "1953125",
+     "multiplicity_min": 1,
+     "multiplicity_max": 1,
+     "distinct_per_coordinate": [
+      125,
+      125,
+      125
+     ],
+     "distinct_per_pair": {
+      "12": 2890,
+      "01": 3200,
+      "02": 2885
+     },
+     "distinct_top_t_M": 2849,
+     "top_space": "15625",
+     "distinct_carry_t_M": 240,
+     "per_level_L": {
+      "1": {
+       "distinct_residues_s": 1,
+       "distinct_top_s_L": 1,
+       "distinct_carry_s_L": 1,
+       "distinct_h": 3200
+      },
+      "5": {
+       "distinct_residues_s": 125,
+       "distinct_top_s_L": 25,
+       "distinct_carry_s_L": 17,
+       "distinct_h": 2913
+      },
+      "25": {
+       "distinct_residues_s": 2933,
+       "distinct_top_s_L": 621,
+       "distinct_carry_s_L": 93,
+       "distinct_h": 125
+      },
+      "125": {
+       "distinct_residues_s": 3200,
+       "distinct_top_s_L": 2849,
+       "distinct_carry_s_L": 240,
+       "distinct_h": 1
+      }
+     },
+     "valuation5_of_coordinates": [
+      {
+       "0": 2560,
+       "1": 512,
+       "2": 102,
+       "inf": 26
+      },
+      {
+       "0": 2560,
+       "1": 512,
+       "2": 97,
+       "inf": 31
+      },
+      {
+       "0": 2593,
+       "1": 480,
+       "2": 102,
+       "inf": 25
+      }
+     ],
+     "valuation5_of_t0_plus_a_t2": {
+      "0": 2590,
+      "1": 489,
+      "2": 94,
+      "3": 21,
+      "4": 5,
+      "5": 1
+     },
+     "valuation5_of_t1_plus_b_t2": {
+      "0": 2525,
+      "1": 529,
+      "2": 118,
+      "3": 23,
+      "4": 5
+     },
+     "edge": {
+      "zero_triple_present": false,
+      "triples_with_zero_coordinate": [
+       26,
+       31,
+       25
+      ],
+      "triples_with_coordinate_divisible_by": {
+       "5^1": [
+        640,
+        640,
+        607
+       ],
+       "5^2": [
+        128,
+        128,
+        127
+       ],
+       "5^3": [
+        26,
+        31,
+        25
+       ]
+      },
+      "carry_t_M_component_min": [
+       "0",
+       "0"
+      ],
+      "carry_t_M_component_max": [
+       "117",
+       "18"
+      ],
+      "carry_t_M_largest_possible": [
+       "118",
+       "18"
+      ],
+      "zero_carry_present": true,
+      "largest_possible_carry_present": [
+       false,
+       true
+      ]
+     }
+    },
+    "625": {
+     "M": 625,
+     "a": "243",
+     "b": "18",
+     "draws": 3200,
+     "distinct_triples": 3200,
+     "space": "244140625",
+     "multiplicity_min": 1,
+     "multiplicity_max": 1,
+     "distinct_per_coordinate": [
+      625,
+      623,
+      622
+     ],
+     "distinct_per_pair": {
+      "12": 3187,
+      "01": 3200,
+      "02": 3192
+     },
+     "distinct_top_t_M": 3189,
+     "top_space": "390625",
+     "distinct_carry_t_M": 454,
+     "per_level_L": {
+      "1": {
+       "distinct_residues_s": 1,
+       "distinct_top_s_L": 1,
+       "distinct_carry_s_L": 1,
+       "distinct_h": 3200
+      },
+      "5": {
+       "distinct_residues_s": 125,
+       "distinct_top_s_L": 25,
+       "distinct_carry_s_L": 17,
+       "distinct_h": 3196
+      },
+      "25": {
+       "distinct_residues_s": 2941,
+       "distinct_top_s_L": 618,
+       "distinct_carry_s_L": 95,
+       "distinct_h": 2868
+      },
+      "125": {
+       "distinct_residues_s": 3200,
+       "distinct_top_s_L": 2902,
+       "distinct_carry_s_L": 431,
+       "distinct_h": 125
+      },
+      "625": {
+       "distinct_residues_s": 3200,
+       "distinct_top_s_L": 3189,
+       "distinct_carry_s_L": 454,
+       "distinct_h": 1
+      }
+     },
+     "valuation5_of_coordinates": [
+      {
+       "0": 2560,
+       "1": 512,
+       "2": 102,
+       "3": 21,
+       "inf": 5
+      },
+      {
+       "0": 2564,
+       "1": 508,
+       "2": 103,
+       "3": 16,
+       "inf": 9
+      },
+      {
+       "0": 2548,
+       "1": 510,
+       "2": 114,
+       "3": 21,
+       "inf": 7
+      }
+     ],
+     "valuation5_of_t0_plus_a_t2": {
+      "0": 2559,
+      "1": 511,
+      "2": 103,
+      "3": 22,
+      "4": 5
+     },
+     "valuation5_of_t1_plus_b_t2": {
+      "0": 2601,
+      "1": 491,
+      "2": 83,
+      "3": 23,
+      "4": 2
+     },
+     "edge": {
+      "zero_triple_present": false,
+      "triples_with_zero_coordinate": [
+       5,
+       9,
+       7
+      ],
+      "triples_with_coordinate_divisible_by": {
+       "5^1": [
+        640,
+        636,
+        652
+       ],
+       "5^2": [
+        128,
+        128,
+        142
+       ],
+       "5^3": [
+        26,
+        25,
+        28
+       ],
+       "5^4": [
+        5,
+        9,
+        7
+       ]
+      },
+      "carry_t_M_component_min": [
+       "0",
+       "0"
+      ],
+      "carry_t_M_component_max": [
+       "243",
+       "18"
+      ],
+      "carry_t_M_largest_possible": [
+       "243",
+       "18"
+      ],
+      "zero_carry_present": true,
+      "largest_possible_carry_present": [
+       true,
+       true
+      ]
+     }
+    }
+   }
+  },
+  "stratified_grid": {
+   "all_assertions_true": true,
+   "assertions": {
+    "125": {
+     "actual valuation relation": {
+      "calls": 1,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     },
+     "monic target": {
+      "calls": 2197,
+      "distinct_cases": 2197,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "grade": {
+      "calls": 2197,
+      "distinct_cases": 2197,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "top precision": {
+      "calls": 8788,
+      "distinct_cases": 2197,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "unit precision": {
+      "calls": 8788,
+      "distinct_cases": 2197,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "transfer monomial": {
+      "calls": 35152,
+      "distinct_cases": 2197,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "fiber lift": {
+      "calls": 12480,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     }
+    },
+    "625": {
+     "actual valuation relation": {
+      "calls": 1,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     },
+     "monic target": {
+      "calls": 2744,
+      "distinct_cases": 2744,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "grade": {
+      "calls": 2744,
+      "distinct_cases": 2744,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "top precision": {
+      "calls": 13720,
+      "distinct_cases": 2744,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "unit precision": {
+      "calls": 13720,
+      "distinct_cases": 2744,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "transfer monomial": {
+      "calls": 54880,
+      "distinct_cases": 2744,
+      "failed_calls": 0,
+      "distinct_failing_cases": 0
+     },
+     "fiber lift": {
+      "calls": 62480,
+      "distinct_cases": null,
+      "failed_calls": 0,
+      "distinct_failing_cases": null
+     }
+    }
+   },
+   "coverage": {
+    "125": {
+     "M": 125,
+     "a": "118",
+     "b": "18",
+     "draws": 2197,
+     "distinct_triples": 2197,
+     "space": "1953125",
+     "multiplicity_min": 1,
+     "multiplicity_max": 1,
+     "distinct_per_coordinate": [
+      13,
+      13,
+      13
+     ],
+     "distinct_per_pair": {
+      "12": 169,
+      "01": 169,
+      "02": 169
+     },
+     "distinct_top_t_M": 2078,
+     "top_space": "15625",
+     "distinct_carry_t_M": 38,
+     "per_level_L": {
+      "1": {
+       "distinct_residues_s": 1,
+       "distinct_top_s_L": 1,
+       "distinct_carry_s_L": 1,
+       "distinct_h": 2197
+      },
+      "5": {
+       "distinct_residues_s": 125,
+       "distinct_top_s_L": 25,
+       "distinct_carry_s_L": 17,
+       "distinct_h": 343
+      },
+      "25": {
+       "distinct_residues_s": 1000,
+       "distinct_top_s_L": 499,
+       "distinct_carry_s_L": 37,
+       "distinct_h": 64
+      },
+      "125": {
+       "distinct_residues_s": 2197,
+       "distinct_top_s_L": 2078,
+       "distinct_carry_s_L": 38,
+       "distinct_h": 1
+      }
+     },
+     "valuation5_of_coordinates": [
+      {
+       "0": 1014,
+       "1": 507,
+       "2": 507,
+       "inf": 169
+      },
+      {
+       "0": 1014,
+       "1": 507,
+       "2": 507,
+       "inf": 169
+      },
+      {
+       "0": 1014,
+       "1": 507,
+       "2": 507,
+       "inf": 169
+      }
+     ],
+     "valuation5_of_t0_plus_a_t2": {
+      "0": 1443,
+      "1": 507,
+      "2": 208,
+      "3": 26,
+      "inf": 13
+     },
+     "valuation5_of_t1_plus_b_t2": {
+      "0": 1443,
+      "1": 507,
+      "2": 208,
+      "3": 26,
+      "inf": 13
+     },
+     "edge": {
+      "zero_triple_present": true,
+      "triples_with_zero_coordinate": [
+       169,
+       169,
+       169
+      ],
+      "triples_with_coordinate_divisible_by": {
+       "5^1": [
+        1183,
+        1183,
+        1183
+       ],
+       "5^2": [
+        676,
+        676,
+        676
+       ],
+       "5^3": [
+        169,
+        169,
+        169
+       ]
+      },
+      "carry_t_M_component_min": [
+       "0",
+       "0"
+      ],
+      "carry_t_M_component_max": [
+       "118",
+       "18"
+      ],
+      "carry_t_M_largest_possible": [
+       "118",
+       "18"
+      ],
+      "zero_carry_present": true,
+      "largest_possible_carry_present": [
+       true,
+       true
+      ]
+     }
+    },
+    "625": {
+     "M": 625,
+     "a": "243",
+     "b": "18",
+     "draws": 2744,
+     "distinct_triples": 2744,
+     "space": "244140625",
+     "multiplicity_min": 1,
+     "multiplicity_max": 1,
+     "distinct_per_coordinate": [
+      14,
+      14,
+      14
+     ],
+     "distinct_per_pair": {
+      "12": 196,
+      "01": 196,
+      "02": 196
+     },
+     "distinct_top_t_M": 2738,
+     "top_space": "390625",
+     "distinct_carry_t_M": 32,
+     "per_level_L": {
+      "1": {
+       "distinct_residues_s": 1,
+       "distinct_top_s_L": 1,
+       "distinct_carry_s_L": 1,
+       "distinct_h": 2744
+      },
+      "5": {
+       "distinct_residues_s": 125,
+       "distinct_top_s_L": 25,
+       "distinct_carry_s_L": 17,
+       "distinct_h": 512
+      },
+      "25": {
+       "distinct_residues_s": 1000,
+       "distinct_top_s_L": 499,
+       "distinct_carry_s_L": 37,
+       "distinct_h": 125
+      },
+      "125": {
+       "distinct_residues_s": 2197,
+       "distinct_top_s_L": 2078,
+       "distinct_carry_s_L": 49,
+       "distinct_h": 27
+      },
+      "625": {
+       "distinct_residues_s": 2744,
+       "distinct_top_s_L": 2738,
+       "distinct_carry_s_L": 32,
+       "distinct_h": 1
+      }
+     },
+     "valuation5_of_coordinates": [
+      {
+       "0": 1176,
+       "1": 588,
+       "2": 588,
+       "3": 196,
+       "inf": 196
+      },
+      {
+       "0": 1176,
+       "1": 588,
+       "2": 588,
+       "3": 196,
+       "inf": 196
+      },
+      {
+       "0": 1176,
+       "1": 588,
+       "2": 588,
+       "3": 196,
+       "inf": 196
+      }
+     ],
+     "valuation5_of_t0_plus_a_t2": {
+      "0": 1722,
+      "1": 630,
+      "2": 308,
+      "3": 70,
+      "inf": 14
+     },
+     "valuation5_of_t1_plus_b_t2": {
+      "0": 1722,
+      "1": 630,
+      "2": 308,
+      "3": 70,
+      "inf": 14
+     },
+     "edge": {
+      "zero_triple_present": true,
+      "triples_with_zero_coordinate": [
+       196,
+       196,
+       196
+      ],
+      "triples_with_coordinate_divisible_by": {
+       "5^1": [
+        1568,
+        1568,
+        1568
+       ],
+       "5^2": [
+        980,
+        980,
+        980
+       ],
+       "5^3": [
+        392,
+        392,
+        392
+       ],
+       "5^4": [
+        196,
+        196,
+        196
+       ]
+      },
+      "carry_t_M_component_min": [
+       "0",
+       "0"
+      ],
+      "carry_t_M_component_max": [
+       "243",
+       "18"
+      ],
+      "carry_t_M_largest_possible": [
+       "243",
+       "18"
+      ],
+      "zero_carry_present": true,
+      "largest_possible_carry_present": [
+       true,
+       true
+      ]
+     }
+    }
+   }
+  }
+ }
+}

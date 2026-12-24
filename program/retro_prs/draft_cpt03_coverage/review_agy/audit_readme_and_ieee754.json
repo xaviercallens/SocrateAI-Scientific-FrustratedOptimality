@@ -1,0 +1,149 @@
+{
+  "top_swap_ieee754_proof": {
+    "125": {
+      "M": 125,
+      "a": 118,
+      "b": 18,
+      "monic_target_distinct_failing_triples": {
+        "exact_Q_arithmetic": 0,
+        "exact_Z_divisibility_rust": 100,
+        "ieee754_binary64_js_number": 1,
+        "sample_examples": [
+          {
+            "t": [
+              90,
+              37,
+              34
+            ],
+            "B": [
+              77,
+              49
+            ],
+            "lhs_float": [
+              76.99999999999955,
+              49.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "unit_precision_distinct_failing_triples": {
+        "exact_Q_arithmetic": 0,
+        "exact_Z_divisibility_rust": 100,
+        "ieee754_binary64_js_number": 30
+      }
+    },
+    "625": {
+      "M": 625,
+      "a": 243,
+      "b": 18,
+      "monic_target_distinct_failing_triples": {
+        "exact_Q_arithmetic": 0,
+        "exact_Z_divisibility_rust": 600,
+        "ieee754_binary64_js_number": 130,
+        "sample_examples": [
+          {
+            "t": [
+              285,
+              246,
+              131
+            ],
+            "B": [
+              143,
+              204
+            ],
+            "lhs_float": [
+              143.00000000000364,
+              204.0,
+              0.0
+            ]
+          },
+          {
+            "t": [
+              6,
+              524,
+              193
+            ],
+            "B": [
+              355,
+              548
+            ],
+            "lhs_float": [
+              355.0,
+              548.0000000000005,
+              0.0
+            ]
+          },
+          {
+            "t": [
+              155,
+              511,
+              286
+            ],
+            "B": [
+              303,
+              9
+            ],
+            "lhs_float": [
+              303.0,
+              9.00000000000091,
+              0.0
+            ]
+          }
+        ]
+      },
+      "unit_precision_distinct_failing_triples": {
+        "exact_Q_arithmetic": 0,
+        "exact_Z_divisibility_rust": 600,
+        "ieee754_binary64_js_number": 489
+      }
+    },
+    "coverage_json_reported": {
+      "125": {
+        "monic target": "1 of 125 distinct triples",
+        "grade": "100 of 125 distinct triples",
+        "unit precision": "30 of 125 distinct triples",
+        "transfer monomial": "30 of 125 distinct triples",
+        "fiber lift": "fails (not per triple)"
+      },
+      "625": {
+        "monic target": "130 of 625 distinct triples",
+        "grade": "600 of 625 distinct triples",
+        "unit precision": "489 of 625 distinct triples",
+        "transfer monomial": "489 of 625 distinct triples",
+        "fiber lift": "fails (not per triple)"
+      }
+    },
+    "matches_ieee754_to_exact_integer": true
+  },
+  "comparison_sample_draws": {
+    "original_sample": {
+      "125": 3200,
+      "625": 3200
+    },
+    "full_period_lcg": {
+      "125": 3200,
+      "625": 3200
+    },
+    "stratified_grid": {
+      "125": 2197,
+      "625": 2744
+    }
+  },
+  "t_loop_call_counts_125_625": {
+    "125": {
+      "monic target": 3200,
+      "grade": 3200,
+      "top precision": 12800,
+      "unit precision": 12800,
+      "transfer monomial": 51200
+    },
+    "625": {
+      "monic target": 3200,
+      "grade": 3200,
+      "top precision": 16000,
+      "unit precision": 16000,
+      "transfer monomial": 64000
+    }
+  }
+}

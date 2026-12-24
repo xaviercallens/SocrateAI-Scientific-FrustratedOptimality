@@ -1,0 +1,627 @@
+{
+  "token_scan": {
+    "computations/formal/cp408/ComplementaryQuarter.lean": {
+      "public_theorems_lemmas": [
+        "CP408Quarter.fixed_word_raw_changes",
+        "CP408Quarter.hidden_word_total_cancellation",
+        "CP408Quarter.tag_sum",
+        "CP408Quarter.none_kept",
+        "CP408Quarter.e_kept",
+        "CP408Quarter.b_kept",
+        "CP408Quarter.both_kept",
+        "CP408Quarter.hidden_word_at_15_not_16",
+        "CP408Quarter.word_times_hidden_first_at_24",
+        "CP408Quarter.upper_singleton_seal"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 10,
+      "substring_hits": {
+        "axiom": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ]
+      },
+      "word_hits": {}
+    },
+    "computations/formal/cp408/DisjointSwapHalfSum.lean": {
+      "public_theorems_lemmas": [
+        "CP408DisjointSwap.halfSum_obstruction"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 1,
+      "substring_hits": {
+        "axiom": [
+          26
+        ]
+      },
+      "word_hits": {}
+    },
+    "computations/formal/cp408/RootedRecord.lean": {
+      "public_theorems_lemmas": [
+        "CP408RootRecord.firstEndpoint_carry",
+        "CP408RootRecord.highCorrection_twice",
+        "CP408RootRecord.highCorrection_pair",
+        "CP408RootRecord.rootedCorrection_preserves_word",
+        "CP408RootRecord.highCorrection_carry",
+        "CP408RootRecord.namedRawDisplacement",
+        "CP408RootRecord.frozenEndpoint_not_carried"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 7,
+      "substring_hits": {
+        "axiom": [
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ]
+      },
+      "word_hits": {}
+    },
+    "computations/formal/cp408/SealedOperandGluing.lean": {
+      "public_theorems_lemmas": [
+        "CP408.liftOn_iff",
+        "CP408.obstruction_has_three_witnesses",
+        "CP408.obstruction_has_two_when_each_reads",
+        "CP408.sharp_witness_degree",
+        "CP408.zmod2_hostile",
+        "CP408.zmod2_pair_witnesses",
+        "CP408.mem_available",
+        "CP408.available_eq_bot",
+        "CP408.available_eq_self",
+        "CP408.restricted_liftOn_iff"
+      ],
+      "private_theorems_lemmas": [
+        "CP408.failingSeals",
+        "CP408.hostile_left",
+        "CP408.hostile_right",
+        "CP408.hostile_sum"
+      ],
+      "existing_print_axioms_count": 9,
+      "substring_hits": {
+        "axiom": [
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231
+        ]
+      },
+      "word_hits": {}
+    },
+    "computations/formal/cp409/CubicCoveringArithmetic.lean": {
+      "public_theorems_lemmas": [
+        "CP409Covering.cube_half_cancel",
+        "CP409Covering.strict_cancel_product",
+        "CP409Covering.cube_root_lower_rational",
+        "CP409Covering.sum_cubed_lt_480",
+        "CP409Covering.coordinate_large",
+        "CP409Covering.same_sign_gap",
+        "CP409Covering.all_signs_cancel"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 7,
+      "substring_hits": {
+        "axiom": [
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168
+        ]
+      },
+      "word_hits": {}
+    },
+    "computations/formal/cp409/EndpointHeightBudget.lean": {
+      "public_theorems_lemmas": [
+        "CP409.logarithmic_width",
+        "CP409.two_prime_log_budget",
+        "CP409.endpoint_height_budget"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 3,
+      "substring_hits": {
+        "axiom": [
+          72,
+          73,
+          74
+        ]
+      },
+      "word_hits": {}
+    },
+    "research/independent/cp408-409-lean-audit/Witnesses409.lean": {
+      "public_theorems_lemmas": [
+        "CP409Witness.cube_root_two",
+        "CP409Witness.all_signs_instance",
+        "CP409Witness.coordinate_large_instance",
+        "CP409Witness.strict_cancel_instance"
+      ],
+      "private_theorems_lemmas": [],
+      "existing_print_axioms_count": 4,
+      "substring_hits": {
+        "axiom": [
+          51,
+          52,
+          53,
+          54
+        ]
+      },
+      "word_hits": {}
+    }
+  },
+  "unchanged_replay": {
+    "ComplementaryQuarter": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms"
+      ],
+      "stderr": "",
+      "seconds": 5.29
+    },
+    "DisjointSwapHalfSum": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 8.62
+    },
+    "RootedRecord": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 4.77
+    },
+    "SealedOperandGluing": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 6.99
+    },
+    "CubicCoveringArithmetic": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 11.11
+    },
+    "EndpointHeightBudget": {
+      "rc": 0,
+      "stdout_lines": [
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 18.25
+    }
+  },
+  "appended_replay": {
+    "ComplementaryQuarter": {
+      "rc": 0,
+      "raw_line_count": 20,
+      "raw_lines": [
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms",
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms"
+      ],
+      "private_axiom_lines": [],
+      "dedup_sorted_lines": [
+        "'CP408Quarter.b_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.both_kept' depends on axioms: [propext]",
+        "'CP408Quarter.e_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.fixed_word_raw_changes' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+        "'CP408Quarter.hidden_word_total_cancellation' depends on axioms: [propext, Quot.sound]",
+        "'CP408Quarter.none_kept' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408Quarter.tag_sum' depends on axioms: [propext]",
+        "'CP408Quarter.upper_singleton_seal' does not depend on any axioms",
+        "'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]"
+      ],
+      "stderr": "",
+      "seconds": 5.22
+    },
+    "DisjointSwapHalfSum": {
+      "rc": 0,
+      "raw_line_count": 2,
+      "raw_lines": [
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "private_axiom_lines": [],
+      "dedup_sorted_lines": [
+        "'CP408DisjointSwap.halfSum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 8.65
+    },
+    "RootedRecord": {
+      "rc": 0,
+      "raw_line_count": 14,
+      "raw_lines": [
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "private_axiom_lines": [],
+      "dedup_sorted_lines": [
+        "'CP408RootRecord.firstEndpoint_carry' depends on axioms: [propext, Quot.sound]",
+        "'CP408RootRecord.frozenEndpoint_not_carried' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_carry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.highCorrection_twice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.namedRawDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408RootRecord.rootedCorrection_preserves_word' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 4.85
+    },
+    "SealedOperandGluing": {
+      "rc": 0,
+      "raw_line_count": 19,
+      "raw_lines": [
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "private_axiom_lines": [
+        "'_private._stdin.0.CP408.failingSeals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.CP408.hostile_left' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.CP408.hostile_right' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.CP408.hostile_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "dedup_sorted_lines": [
+        "'CP408.available_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.available_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_three_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.obstruction_has_two_when_each_reads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.restricted_liftOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.sharp_witness_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_hostile' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP408.zmod2_pair_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 5.87
+    },
+    "CubicCoveringArithmetic": {
+      "rc": 0,
+      "raw_line_count": 14,
+      "raw_lines": [
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "private_axiom_lines": [],
+      "dedup_sorted_lines": [
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 10.1
+    },
+    "EndpointHeightBudget": {
+      "rc": 0,
+      "raw_line_count": 6,
+      "raw_lines": [
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "private_axiom_lines": [],
+      "dedup_sorted_lines": [
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": "",
+      "seconds": 19.03
+    }
+  },
+  "no_axiom_declarations": [
+    "ComplementaryQuarter: 'CP408Quarter.upper_singleton_seal' does not depend on any axioms"
+  ],
+  "propext_only_declarations": [
+    "ComplementaryQuarter: 'CP408Quarter.both_kept' depends on axioms: [propext]",
+    "ComplementaryQuarter: 'CP408Quarter.hidden_word_at_15_not_16' depends on axioms: [propext]",
+    "ComplementaryQuarter: 'CP408Quarter.tag_sum' depends on axioms: [propext]",
+    "ComplementaryQuarter: 'CP408Quarter.word_times_hidden_first_at_24' depends on axioms: [propext]"
+  ],
+  "w409_replay": {
+    "rc": 0,
+    "raw_lines": [
+      "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "raw_line_count": 14,
+    "archived_lines": [
+      "'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "archived_line_count": 4,
+    "matches_archived_verbatim": false,
+    "witness_tail_matches_archived": true,
+    "stderr": "",
+    "seconds": 26.23
+  },
+  "section_comparisons": {
+    "ComplementaryQuarter": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": false,
+      "archived_count": 10,
+      "dedup_count": 10,
+      "raw_appended_count": 20,
+      "raw_unchanged_count": 10
+    },
+    "DisjointSwapHalfSum": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": true,
+      "archived_count": 1,
+      "dedup_count": 1,
+      "raw_appended_count": 2,
+      "raw_unchanged_count": 1
+    },
+    "RootedRecord": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": false,
+      "archived_count": 7,
+      "dedup_count": 7,
+      "raw_appended_count": 14,
+      "raw_unchanged_count": 7
+    },
+    "SealedOperandGluing": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": false,
+      "archived_count": 10,
+      "dedup_count": 10,
+      "raw_appended_count": 19,
+      "raw_unchanged_count": 9
+    },
+    "CubicCoveringArithmetic": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": false,
+      "archived_count": 7,
+      "dedup_count": 7,
+      "raw_appended_count": 14,
+      "raw_unchanged_count": 7
+    },
+    "EndpointHeightBudget": {
+      "matches_dedup_sorted": true,
+      "matches_raw_appended": false,
+      "matches_raw_unchanged": false,
+      "archived_count": 3,
+      "dedup_count": 3,
+      "raw_appended_count": 6,
+      "raw_unchanged_count": 3
+    },
+    "W409": {
+      "rc": 0,
+      "raw_lines": [
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.coordinate_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.all_signs_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409.endpoint_height_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "raw_line_count": 14,
+      "archived_lines": [
+        "'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "archived_line_count": 4,
+      "matches_archived_verbatim": false,
+      "witness_tail_matches_archived": true,
+      "stderr": "",
+      "seconds": 26.23
+    }
+  },
+  "verifier_witnesses": {
+    "rc": 0,
+    "stdout_lines": [
+      "OUT/pr67_work/VerifierWitnesses.lean:349:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "",
+      "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+      "'VerifierAudit.w409_example_sum_cubed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.w409_example_endpoint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.w409_example_two_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_sum_cubed_chained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_endpoint_budget_primes_h_gt_R' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'VerifierAudit.witness_cp408_halfSum_ambient_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr": "",
+    "seconds": 27.8
+  },
+  "mutants": {
+    "M1_drop_t_over_t_plus_1": {
+      "expected": "kernel rejects (rc != 0)",
+      "rc": 1,
+      "caught": true,
+      "first_error": [
+        "OUT/pr67_work/Mutant1_BudgetNoFactor.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "  ?a / ?b * ?c",
+        "in the target expression",
+        "  h < R"
+      ],
+      "seconds": 15.25
+    },
+    "M2_vacuous_all_signs_cancel": {
+      "standalone_rc": 0,
+      "with_witnesses409_rc": 1,
+      "vacuous_passes_kernel_alone": true,
+      "caught_by_Witnesses409": true,
+      "witness_error": [
+        "'CP409Covering.cube_half_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.strict_cancel_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'CP409Covering.sum_cubed_lt_480' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "seconds": 34.79
+    },
+    "M3_vacuous_cube_root_lower_rational_vs_W409": {
+      "w409_rc": 0,
+      "survived_Witnesses409": true,
+      "explanation": "cube_root_lower_rational is one of the 7 public theorems in CubicCoveringArithmetic.lean, is not called by any other theorem, and is omitted from Witnesses409.lean.",
+      "seconds": 24.98
+    },
+    "M4_drop_invariant_in_halfSum_obstruction": {
+      "expected": "kernel rejects (rc != 0)",
+      "rc": 1,
+      "caught": true,
+      "first_error": [
+        "OUT/pr67_work/Mutant4_HalfSumDropInvariant.lean:24:67: error: Application type mismatch: The argument",
+        "  invariant",
+        "has type",
+        "  True"
+      ],
+      "seconds": 7.6
+    }
+  }
+}

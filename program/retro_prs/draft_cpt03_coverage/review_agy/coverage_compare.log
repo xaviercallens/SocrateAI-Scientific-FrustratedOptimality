@@ -1,0 +1,11 @@
+=== Byte-for-byte comparison ===
+ea2df700756e8ff75ad8cdd00dc039bbcbc6ee8021be52b29407a257ab5c298a  research/independent/cp-t03-sample-coverage/coverage.json
+ea2df700756e8ff75ad8cdd00dc039bbcbc6ee8021be52b29407a257ab5c298a  OUT/coverage_replay.json
+34562 research/independent/cp-t03-sample-coverage/coverage.json
+34562 OUT/coverage_replay.json
+69124 total
+CMP_RESULT: IDENTICAL_BYTE_FOR_BYTE
+=== coverage_replay stderr / time ===
+real 50.89
+user 74.88
+sys 1.45

@@ -1,0 +1,7 @@
+100644 blob d2b3ab57a4cbdb2bb220493c753ebae0f77d8f36	computations/formal/README.md
+100644 blob 8c0222b0d7d3a2f48768414b8cf4141b47364e76	computations/formal/cp408/ComplementaryQuarter.lean
+100644 blob 96b1c3b471d8b7c0736de8cc52c816f589e6fccf	computations/formal/cp408/DisjointSwapHalfSum.lean
+100644 blob 7b2af5b253391c40113d465cfcc55821a35704c8	computations/formal/cp408/RootedRecord.lean
+100644 blob 018544275ee4a39ca2538cae4c990aefc6fa4f3c	computations/formal/cp408/SealedOperandGluing.lean
+100644 blob f0b6b66aeed596d070f38ef35191046d8e256fcb	computations/formal/cp409/CubicCoveringArithmetic.lean
+100644 blob de570062a9c85b25140361957cc4149a7ce990e0	computations/formal/cp409/EndpointHeightBudget.lean

@@ -1,0 +1,101 @@
+Blobs on origin/main: {'computations/CP-T01/check.js': 'daa0b2b6739a2eb818c74caa5c6e46ddf6c3788a', 'computations/CP-T01/output.json': '639a4f544b4660a799069fd5d1bf6bec2da33bec'}
+[REPLAY assertion_audit.py] rc=0 byte_equal_body=True full_match=True
+[REPLAY number_probe.py] rc=0 byte_equal_body=True
+Independent ok() lines: [15, 20, 26, 36, 37, 40, 49, 55]
+[INDEP 17] carry: floor -> ceil                         -> ASSERT     line 15
+[INDEP 17] carry: u uses k-l instead of k+l             -> ASSERT     line 15
+[INDEP 17] profile: running gcd drops D                 -> ASSERT     line 20
+[INDEP 17] profile: separate uses min not max           -> ASSERT     line 26
+[INDEP 17] profile: g = gcd(N, D+1)                     -> ASSERT     line 26
+[INDEP 17] coefficients: residue c shifted by 1         -> ASSERT     line 36
+[INDEP 17] coefficients: steepest slope reversed        -> ASSERT     line 40
+[INDEP 17] coefficients: recursion sign                 -> SURVIVED   
+[INDEP 17] coefficients: every term scaled by 5         -> SURVIVED   
+[INDEP 17] coefficients: bound shifted s-N+2            -> ASSERT     line 40
+[INDEP 17] fourier: reduction adds instead              -> ASSERT     line 49
+[INDEP 17] fourier: sign of the c term                  -> ASSERT     line 49
+[INDEP 17] phases: base 1+p -> 1+p^2                    -> ASSERT     line 55
+[INDEP 17] phases: exponent 2a -> p*a                   -> ASSERT     line 55
+[INDEP 17] sampling: modulus 25 dropped (unasserted)    -> COUNTERS   carries: 467796 -> 77171, profiles: 23244 -> 6994
+[INDEP 17] diversity control: units 1,2,1,1,1           -> SURVIVED   
+[INDEP 17] diversity control: all units u0 = 1          -> COUNTERS   coefficients: 62718 -> 69290
+Independent 17 summary counts: {'ASSERT': 12, 'COUNTERS': 2, 'SURVIVED': 3, 'PROCESS_ERROR': 0}
+[EXTRA] verifier: coefficients zero recursion lam.push(0n)                -> SURVIVED   
+[EXTRA] verifier: coefficients scaled by (s+7)n coprime/varying           -> SURVIVED   
+[EXTRA] verifier: coefficients scaled by rational-like shift +1n (breaks valuation!) -> ASSERT     line 40
+[EXTRA] verifier: line 37 reachable when rn*N >= rd tightened to rn > rd  -> ASSERT     line 37
+[COMPARATOR RED-TEAM] float counter 23244.5 (truncated by \d+): assertion_audit.py=SURVIVED | strict=CAUGHT_TYPE_OR_VALUE_MISMATCH | stdout={ profiles: 23244.5, carries: 467796, coefficients: 62718, fourier: 1465, phases: 68 }
+[COMPARATOR RED-TEAM] BigInt counter 23244n (n suffix stripped by \d+): assertion_audit.py=SURVIVED | strict=CAUGHT_TYPE_OR_VALUE_MISMATCH | stdout={ profiles: 23244n, carries: 467796, coefficients: 62718, fourier: 1465, phases: 68 }
+[COMPARATOR RED-TEAM] extra boolean & negative keys (ignored by \d+): assertion_audit.py=SURVIVED | strict=CAUGHT_TYPE_OR_VALUE_MISMATCH | stdout={ profiles: 23244, carries: 467796, coefficients: 62718, fourier: 1465, phases: 68, corrupted: true, neg: -99 }
+
+=== EXHAUSTIVE NUMBER PROBE ===
+floorExactMismatches: 0
+npDivExactMismatches: 0
+  counter_carries          count= 467796 min=       1 max=  467796 maxAbs=467796.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  counter_coefficients     count=  62718 min=       1 max=   62718 maxAbs=62718.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a_kl                   count= 467796 min=       0 max=   27648 maxAbs=27648.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  mod_arg_a                count=7434366 min=    -128 max=   27648 maxAbs=27648.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  counter_profiles         count=  23244 min=       1 max=   23244 maxAbs=23244.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a_k                    count=  21186 min=       0 max=   13824 maxAbs=13824.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a_k2                   count= 467796 min=       0 max=   13824 maxAbs=13824.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a_l                    count= 467796 min=       0 max=   13824 maxAbs=13824.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  u0_sq                    count=     50 min=       1 max=    2500 maxAbs=2500.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  counter_fourier          count=   1465 min=       1 max=    1465 maxAbs=1465.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a                      count=  21186 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a2                     count= 467796 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a3                     count= 467796 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a4                     count= 467796 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  D_a_walk                 count=  24602 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  gcd_arg                  count=  49348 min=       0 max=     576 maxAbs= 576.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  v_mul_rd_40              count=  50200 min=       0 max=     336 maxAbs= 336.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  rn_mul_Ni_36             count=  12241 min=       1 max=     217 maxAbs= 217.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  v_mul_rd_36              count=  12241 min=       2 max=     160 maxAbs= 160.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  five_N_minus_1           count=  50300 min=       5 max=     155 maxAbs= 155.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  s_minus_N_plus_i         count=1277624 min=       0 max=     154 maxAbs= 154.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  fourier_lin              count=  96241 min=    -128 max=      64 maxAbs= 128.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_mul_p_loop             count=     11 min=       4 max=     125 maxAbs= 125.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  rn_mul_sN1_40            count=  50200 min=       0 max=     124 maxAbs= 124.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  s_minus_N_plus_1         count=  50200 min=       0 max=     124 maxAbs= 124.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_sq_line49              count=     31 min=       4 max=      81 maxAbs=  81.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  hist_after_dec           count=  11635 min=       0 max=      81 maxAbs=  81.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  hist_after_inc           count=  96241 min=       1 max=      81 maxAbs=  81.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  counter_phases           count=     68 min=       1 max=      68 maxAbs=  68.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  u0_1p2                   count=     11 min=       5 max=      50 maxAbs=  50.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  p_sq                     count=     11 min=       4 max=      49 maxAbs=  49.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  k_plus_l                 count= 467796 min=       0 max=      48 maxAbs=  48.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  m_times_N_minus_g        count=    158 min=       0 max=      48 maxAbs=  48.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  s_plus_t                 count= 467796 min=       0 max=      48 maxAbs=  48.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  sep_plus_max             count=  24602 min=       0 max=      48 maxAbs=  48.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  x_plus_y                 count=5817310 min=       0 max=      48 maxAbs=  48.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  two_a                    count=     68 min=       2 max=      36 maxAbs=  36.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_minus_i_b              count=  13046 min=       1 max=      32 maxAbs=  32.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  binom_n1i                count= 159703 min=       2 max=      32 maxAbs=  32.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  hist_h_read              count=   4523 min=       0 max=      32 maxAbs=  32.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  rn_mul_N_line37          count=    628 min=       2 max=      32 maxAbs=  32.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_minus_i_36             count=  12241 min=       1 max=      31 maxAbs=  31.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_times_floor            count= 467796 min=       0 max=      25 maxAbs=  25.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  gcd_rem                  count=  53949 min=       0 max=      25 maxAbs=  25.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  gcd_res                  count=  24674 min=       1 max=      25 maxAbs=  25.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  mod_arg_n                count=7434366 min=       2 max=      25 maxAbs=  25.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  s_plus_t_minus_u         count= 467796 min=       0 max=      25 maxAbs=  25.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_minus_g                count=    158 min=       0 max=      24 maxAbs=  24.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_minus_gs               count=  23244 min=       0 max=      24 maxAbs=  24.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  max_S                    count=  23244 min=       0 max=      24 maxAbs=  24.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  max_sets_a               count=  24602 min=       0 max=      24 maxAbs=  24.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  mod_res                  count=7434366 min=       0 max=      24 maxAbs=  24.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  vp_n                     count= 311205 min=       1 max=      22 maxAbs=  22.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  vp_ret                   count=  63069 min=       0 max=      22 maxAbs=  22.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  i_plus_j                 count=  96241 min=       0 max=      16 maxAbs=  16.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  u0_2p1                   count=     11 min=       5 max=      15 maxAbs=  15.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  two_p                    count=     11 min=       4 max=      14 maxAbs=  14.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  k_minus_phi_plus_zNp     count=  11635 min=       0 max=       8 maxAbs=   8.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  u0_1p                    count=     11 min=       3 max=       8 maxAbs=   8.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_minus_N_div_p          count=      6 min=       1 max=       6 maxAbs=   6.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  z_mul_Np                 count=  11635 min=       0 max=       6 maxAbs=   6.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  N_div_p                  count=      6 min=       1 max=       4 maxAbs=   4.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  u0_mod_p                 count=     55 min=       0 max=       2 maxAbs=   2.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  st_div_N_float           count= 467796 min=       0 max=    1.92 maxAbs=   1.92 nonInt=369370 nonSafeInt=369370 inf=    0
+  floor_st_div_N           count= 467796 min=       0 max=       1 maxAbs=   1.00 nonInt=     0 nonSafeInt=     0 inf=    0
+  vp_inf                   count=  12695 min=    None max=    None maxAbs=   0.00 nonInt=     0 nonSafeInt=     0 inf=12695
+
+Saved summary to OUT/pr78_verification_summary.json
