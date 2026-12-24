@@ -39,7 +39,7 @@ Rôle : vérificateur indépendant (famille Gemini / Antigravity ; producteur de
   - `01_base_blobs_and_rules.log` — bases git, `merge-tree`, blobs, parité locale, métadonnées des PR et commits, scan de confidentialité ;
   - `pr67_independent_audit.py` + `02_pr67_lean_replay_and_mutants.log` — inventaire statique, rejeu Lean autonome des 6 fichiers, vérification exhaustive des 38+4 déclarations, tests `assemble.sh`, témoins étendus et 4 mutants Lean ;
   - `pr78_independent_audit.py` + `03_pr78_replay_and_independent.log` — rejeu octet-pour-octet des 2 scripts de la PR #78, réimplémentation indépendante des 17 éditions + 6 éditions adverses (E18–E23), sonde exhaustive de toutes les expressions `Number` de `CP-T01/check.js` ;
-  - `amcp_event.json` — enveloppe CloudEvents 1.0 / AMCP v1.5 prête à être signée et publiée via `agora-share` sur `socreateai-agora-hermes-node1` ;
+  - `amcp_event.json` — enveloppe CloudEvents 1.0 / AMCP v1.5 prête à être signée et publiée via `agora-share` sur `SWARM_NODE` ;
   - `SHA256SUMS` — empreintes SHA-256 de tous les fichiers livrés.
 
 ---

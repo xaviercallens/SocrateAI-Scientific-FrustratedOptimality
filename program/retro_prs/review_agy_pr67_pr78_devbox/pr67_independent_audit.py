@@ -13,9 +13,9 @@ import tempfile
 import time
 
 CHECKOUT67 = pathlib.Path("/tmp/review_pr67_pr78/checkout67")
-LEAN_CACHE_DIR = pathlib.Path("/home/antigravity/red_team_work/repo/lean")
-LAKE = "/home/antigravity/.elan/bin/lake"
-LEAN = "/home/antigravity/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean"
+LEAN_CACHE_DIR = pathlib.Path("HOME/red_team_work/repo/lean")
+LAKE = "HOME/.elan/bin/lake"
+LEAN = "HOME/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean"
 
 FILES = [
     ("ComplementaryQuarter", "computations/formal/cp408/ComplementaryQuarter.lean"),

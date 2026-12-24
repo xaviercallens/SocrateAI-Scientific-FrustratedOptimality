@@ -56,9 +56,15 @@ rc=0 seconds=13
 'CP409.two_prime_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 rc=0 seconds=20
 
-== W409 (assemble.sh output: both CP-409 files + Witnesses409.lean)
+== W409 (assemble.sh output: both CP-409 files without their import and '#print axioms' lines, then Witnesses409.lean)
 'CP409Witness.cube_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.cube_root_lower_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.sum_cubed_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CP409Witness.all_signs_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CP409Witness.coordinate_large_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CP409Witness.strict_cancel_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
-rc=0 seconds=34
+'CP409Witness.endpoint_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.two_prime_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.endpoint_budget_primes_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CP409Witness.endpoint_budget_t2_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=40

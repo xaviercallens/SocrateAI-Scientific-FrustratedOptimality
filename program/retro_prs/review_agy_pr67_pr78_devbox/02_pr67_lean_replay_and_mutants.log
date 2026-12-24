@@ -1,5 +1,5 @@
 === PR #67 INDEPENDENT AUDIT START: 2026-12-24T07:11:19Z ===
-Lean binary: /home/antigravity/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean
+Lean binary: HOME/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean
 Lean version: Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
 
 --- STEP 1: STATIC INVENTORY, FORBIDDEN-TOKEN SCAN, AND STANDALONE REPLAY ---
