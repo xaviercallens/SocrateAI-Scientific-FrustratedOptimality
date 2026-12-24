@@ -1,0 +1,13 @@
+rc=0 dt=27.80s
+OUT/pr67_work/VerifierWitnesses.lean:349:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'VerifierAudit.w409_example_sum_cubed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.w409_example_endpoint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.w409_example_two_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_cube_root_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_same_sign_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_logarithmic_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_sum_cubed_chained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_endpoint_budget_primes_h_gt_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifierAudit.witness_cp408_halfSum_ambient_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
