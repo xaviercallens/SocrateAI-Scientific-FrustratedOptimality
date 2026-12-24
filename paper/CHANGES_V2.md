@@ -79,3 +79,16 @@ What the final human reading still has to settle (nothing here can be closed by 
 3. the reference version and DOI in "Data, code and disclosure" (`RELEASE_CHECK.md`): a release that contains the article must be published first;
 4. whether anything from F44–F48 (witnesses, further crystals, the fine alignment count) enters this article or a later one: none of it is in;
 5. the tiers: every result is still "proposed".
+
+## Addendum 5 (24 Dec 2026) — article completed on Xav's instruction ("complete l'article")
+1. **Limits, new item 7, "Computations made after this article, not among its claims"** (EN and FR). Three follow-ups are reported in a
+   few lines each, as pointers and not as theorems: (a) F45, the alignment test on CsCl and zinc blende (11 of 11 for zinc blende; 6 of 9
+   for CsCl, which fails the preregistered threshold, and the wrong-period control failed too), so the article now says that the alignment
+   is not a general property; (b) F46–F48, one certified strip per further structure, isolated strips only; (c) F44, the witnesses.
+   Who replayed what is stated, including that two CsCl sub-rectangles were run by the producer with the verifier's program.
+2. **Version of reference**: the bracket is replaced by "release 3.16.0 (git tag v3.16.0)", with the statement that this release has no
+   DOI of its own yet. No Zenodo version is published by this change.
+3. Date: 24 December 2026. Both articles rebuilt: 0 errors, 0 undefined references, 0 overfull boxes, EN 13 pages, FR 14 pages; identical
+   counts of `\cite{`, `\ref{`, `\label{` in both languages.
+No theorem, number or status of Sections 1–7 changes. **Item 7 brings F44–F48 into the text for the first time: it waits for Xav's
+reading**, like the proofs, the † references and the tiers.
