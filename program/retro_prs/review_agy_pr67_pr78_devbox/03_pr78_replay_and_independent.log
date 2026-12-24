@@ -1,0 +1,111 @@
+=== PR #78 INDEPENDENT AUDIT START: 2026-12-24T07:14:07Z ===
+
+--- STEP 1: VERBATIM REPLAY OF PR #78 SCRIPTS vs ARCHIVED OUTPUTS ---
+[assertion_audit.py] rc=0 elapsed=8.54s stderr_bytes=0
+  BYTE-FOR-BYTE MATCH (body excluding command/exit wrapper): EXACT IDENTICAL
+[number_probe.py] rc=0 elapsed=0.93s stderr_bytes=0
+  BYTE-FOR-BYTE MATCH (body excluding command line): EXACT IDENTICAL
+
+--- STEP 2: INDEPENDENT REIMPLEMENTATION OF ALL 17 EDITS + 5 EXTRA ADVERSARIAL EDITS ---
+Baseline (true JS typeof+isSafeInteger+JSON): SURVIVED  (0.74s)
+  01 carry: floor -> ceil                  -> ASSERT     line 15 (stack=[3, 15, 59]) (0.07s)
+  02 carry: u uses k-l instead of k+l      -> ASSERT     line 15 (stack=[3, 15, 59]) (0.06s)
+  03 profile: running gcd drops D          -> ASSERT     line 20 (stack=[3, 20, 23, 26]) (0.06s)
+  04 profile: separate uses min not max    -> ASSERT     line 26 (stack=[3, 26, 59]) (0.09s)
+  05 profile: g = gcd(N, D+1)              -> ASSERT     line 26 (stack=[3, 26, 59]) (0.06s)
+  06 coefficients: residue c shifted +1    -> ASSERT     line 36 (stack=[3, 36, 59]) (0.38s)
+  07 coefficients: steepest slope rev      -> ASSERT     line 40 (stack=[3, 40, 59]) (0.39s)
+  08 coefficients: recursion sign          -> SURVIVED    (0.74s)
+  09 coefficients: every term *5           -> SURVIVED    (0.89s)
+  10 coefficients: bound shifted s-N+2     -> ASSERT     line 40 (stack=[3, 40, 59]) (0.38s)
+  11 fourier: reduction adds instead       -> ASSERT     line 49 (stack=[3, 49, 59]) (0.71s)
+  12 fourier: sign of c term               -> ASSERT     line 49 (stack=[3, 49, 59]) (0.69s)
+  13 phases: base 1+p -> 1+p^2             -> ASSERT     line 55 (stack=[3, 55, 59]) (0.77s)
+  14 phases: exponent 2a -> p*a            -> ASSERT     line 55 (stack=[3, 55, 59]) (0.74s)
+  15 sampling: modulus 25 dropped          -> COUNTERS   carries:467796->77171(number,safe=True), profiles:23244->6994(number,safe=True) (0.40s)
+  16 diversity: units 1,2,1,1,1            -> SURVIVED    (0.64s)
+  17 diversity: all units u0 = 1           -> COUNTERS   coefficients:62718->69290(number,safe=True) (0.67s)
+
+  -- EXTRA ADVERSARIAL EDITS (TESTING LINE 37, ZERO-TAIL, NON-CONSTANT MULTIPLIERS, TYPE-STRICT BUG) --
+  E18 line37 reach: b.fill(0n) (!first)    -> ASSERT     line 37 (stack=[3, 37, 59]) (0.39s)
+  E19 line37 reach: rn*N>=rd -> rn*N>rd    -> ASSERT     line 37 (stack=[3, 37, 59]) (0.53s)
+  E20 trivial zero-tail: lam.push(0n)      -> SURVIVED    (0.44s)
+  E21 non-const mult: (s+i+7)*bi*lam       -> SURVIVED    (1.03s)
+  E22 counter float corruption (+0.5)      -> COUNTERS   profiles:23244->23244.5(number,safe=False) (0.69s)
+  E23 counter BigInt corruption (BigInt)   -> COUNTERS   profiles:23244->23244n(bigint,safe=False) (0.68s)
+
+  -- TESTING PR #78 assertion_audit.py REGEX PARSER ON E22 (float 23244.5) AND E23 (BigInt 23244n) --
+    E22 float +0.5: raw_stdout='{\n  profiles: 23244.5,\n  carries: 467796,\n  coefficients: 62718,\n  fourier: 1465,\n  phases: 68\n}' -> PR78 regex parses as {'profiles': 23244, 'carries': 467796, 'coefficients': 62718, 'fourier': 1465, 'phases': 68} -> equals REF? True
+    E23 BigInt: raw_stdout='{\n  profiles: 23244n,\n  carries: 467796,\n  coefficients: 62718,\n  fourier: 1465,\n  phases: 68\n}' -> PR78 regex parses as {'profiles': 23244, 'carries': 467796, 'coefficients': 62718, 'fourier': 1465, 'phases': 68} -> equals REF? True
+
+--- STEP 3: EXHAUSTIVE INDEPENDENT NUMBER PROBE (EVERY NUMBER EXPRESSION IN check.js) ---
+Exhaustive probe rc=0 elapsed=1.72s
+Counters match output.json: True {'profiles': 23244, 'carries': 467796, 'coefficients': 62718, 'fourier': 1465, 'phases': 68}
+Floor checks: 467796, mismatches vs BigInt: 0, non-integer binary64 quotients (s+t)/N: 369370
+Exact integer division checks (N/p, z*N/p): 11641, mismatches: 0
+Line 37 iterations: 628, implied by line 36 (rn>=1 & 1<=rd<=N): 628, tight (rn*N == rd): 168
+
+Per-expression Number statistics:
+  tag                             count      min      max   maxAbs  nonSafe    inf sampleNonInt
+  Da_kl                          467796        0    27648 2.765e+04        0      0 None
+  Da_walk                         24602        0      576      576        0      0 None
+  Dak                            467796        0    13824 1.382e+04        0      0 None
+  Dak_sets                        21186        0    13824 1.382e+04        0      0 None
+  Dal                            467796        0    13824 1.382e+04        0      0 None
+  N_div_p                             6        1        4        4        0      0 None
+  N_minus_g                         158        0       24       24        0      0 None
+  N_minus_gs                      23244        0       24       24        0      0 None
+  N_minus_i                       13046        1       32       32        0      0 None
+  N_pow_p                            11        4      125      125        0      0 None
+  N_sq                             1465        4       81       81        0      0 None
+  N_times_floor                  467796        0       25       25        0      0 None
+  binom_n_plus_1_minus_i         159703        2       32       32        0      0 None
+  counter_carries                467796        1   467796 4.678e+05        0      0 None
+  counter_coefficients            62718        1    62718 6.272e+04        0      0 None
+  counter_fourier                  1465        1     1465     1465        0      0 None
+  counter_phases                     68        1       68       68        0      0 None
+  counter_profiles                23244        1    23244 2.324e+04        0      0 None
+  floor_st_div_N                 467796        0        1        1        0      0 None
+  fourier_lin                     96241     -128       64      128        0      0 None
+  gcd_arg                         49348        0      576      576        0      0 None
+  gcd_rem                         53949        0       25       25        0      0 None
+  gcd_ret                         24674        1       25       25        0      0 None
+  hist0_final                      1465        0       81       81        0      0 None
+  hist_inc                        96241        1       81       81        0      0 None
+  hist_post_sub                   11635        0       81       81        0      0 None
+  hist_read_h                      4523        0       32       32        0      0 None
+  hist_target_idx                 11635        0        8        8        0      0 None
+  i_plus_j                        96241        0       16       16        0      0 None
+  k_plus_l                       467796        0       48       48        0      0 None
+  lam_idx                       1277624        0      154      154        0      0 None
+  line37_rn_N                       628        2       32       32        0      0 None
+  m_times_N_minus_g                 158        0       48       48        0      0 None
+  mod_arg_a                     7434366     -128    27648 2.765e+04        0      0 None
+  mod_arg_n                     7434366        2       25       25        0      0 None
+  mod_ret                       7434366        0       24       24        0      0 None
+  phases_2a                          68        2       36       36        0      0 None
+  phi_N_minus_Np                      6        1        6        6        0      0 None
+  quot_s_plus_t_div_N            467796        0     1.92     1.92   369370      0 0.5
+  s_plus_t                       467796        0       48       48        0      0 None
+  s_plus_t_minus_u               467796        0       25       25        0      0 None
+  sep_plus_max                    24602        0       48       48        0      0 None
+  slope36_rn_Nmi                  12241        1      217      217        0      0 None
+  slope36_v_rd                    12241        2      160      160        0      0 None
+  slope40_rn_sNm1                 50200        0      124      124        0      0 None
+  slope40_v_rd                    50200        0      336      336        0      0 None
+  smax_5_Nm1                        628        5      155      155        0      0 None
+  u0_mod_p                           55        0        2        2        0      0 None
+  u0_sq                              50        1     2500     2500        0      0 None
+  unit_1_plus_p                      11        3        8        8        0      0 None
+  unit_1_plus_p2                     11        5       50       50        0      0 None
+  unit_2p_plus_1                     11        5       15       15        0      0 None
+  vp_n                           311205        1       22       22        0      0 None
+  vp_ret                          75764        0       22       22        0  12695 None
+  walk_z                          23244        0       24       24        0      0 None
+  x_plus_y                      5817310        0       48       48        0      0 None
+  z_N_div_p                       11635        0        6        6        0      0 None
+
+Global max |v| across ALL safe-integer Number expressions (incl. counters): 467796
+Global max |v| across ALL non-counter safe-integer Number expressions:    27648
+
+=== PR #78 INDEPENDENT AUDIT END: 2026-12-24T07:14:32Z ===

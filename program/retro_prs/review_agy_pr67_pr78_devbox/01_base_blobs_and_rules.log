@@ -1,0 +1,133 @@
+=== TIMESTAMP UTC ===
+2026-12-24T07:07:58Z
+=== HOST & TOOLCHAIN ===
+Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+4
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Intel(R) Xeon(R) CPU @ 2.30GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+NUMA node0 CPU(s):                       0-3
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       744Mi        14Gi       2.8Mi       1.1Gi        14Gi
+Swap:          8.0Gi       364Ki       8.0Gi
+Python: Python 3.12.16
+Node: v22.23.5
+Elan toolchains:
+leanprover/lean4:v4.34.0-rc2
+Mathlib cache manifest:
+   "name": "mathlib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+   "inherited": false,
+leanprover/lean4:v4.34.0-rc2
+
+=== UPSTREAM REFS ===
+upstream/main: d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e
+PR #67 head:   f182ec3f659df1eaeadabfd90b829ba7d96017fb
+PR #67 parent: 5804a027b2204f94dc2e64e64062d386a521a084
+PR #67 log -n 2:
+f182ec3f Support: Lean audit of computations/formal CP-408 and CP-409 (kernel replay, axioms, non-vacuity witnesses for CP-409)
+5804a027 Distinguish the literal Witt parameter from a semilinear return norm
+PR #67 commits ahead of merge-base with upstream/main:
+  merge-base(main, pr-67) = 5804a027b2204f94dc2e64e64062d386a521a084
+  commits in main since MB67: 139
+  commits in pr-67 since MB67: 1
+PR #78 head:   a7d2a08089e23ea501ac395d4c8c35775c01aa9f
+PR #78 parent: d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e
+PR #78 log -n 2:
+a7d2a080 Support: assertion audit of the CP-T01 checker and a Number exactness probe
+d743baab Publish coupled kernel faces, finite readouts, and earlier-source changes
+  merge-base(main, pr-78) = d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e
+  commits in main since MB78: 0
+  commits in pr-78 since MB78: 1
+
+=== CLEAN MERGEABILITY ON UPSTREAM MAIN (git merge-tree) ===
+ae8578e60ee953456885f010f35892527e26a189
+PR #67 merge-tree: CLEAN (exit 0)
+fa55b310f3163edb12527b6ecf5e35257c06ccc3
+PR #78 merge-tree: CLEAN (exit 0)
+
+=== PR CHANGED FILES (strictly inside research/independent/<slug>?) ===
+--- PR #67 diff vs merge-base ---
+A	research/independent/cp408-409-lean-audit/README.md
+A	research/independent/cp408-409-lean-audit/Witnesses409.lean
+A	research/independent/cp408-409-lean-audit/assemble.sh
+A	research/independent/cp408-409-lean-audit/compile_output.txt
+--- PR #78 diff vs merge-base ---
+A	research/independent/cp-t01-assertion-audit/README.md
+A	research/independent/cp-t01-assertion-audit/assertion_audit.py
+A	research/independent/cp-t01-assertion-audit/assertion_audit_output.txt
+A	research/independent/cp-t01-assertion-audit/number_probe.py
+A	research/independent/cp-t01-assertion-audit/number_probe_output.txt
+
+=== AUDITED UPSTREAM BLOBS: PR BASE vs UPSTREAM MAIN ===
+computations/formal/cp408/ComplementaryQuarter.lean
+  MB67=8c0222b0d7d3a2f48768414b8cf4141b47364e76  MB78=8c0222b0d7d3a2f48768414b8cf4141b47364e76  MAIN=8c0222b0d7d3a2f48768414b8cf4141b47364e76
+computations/formal/cp408/DisjointSwapHalfSum.lean
+  MB67=96b1c3b471d8b7c0736de8cc52c816f589e6fccf  MB78=96b1c3b471d8b7c0736de8cc52c816f589e6fccf  MAIN=96b1c3b471d8b7c0736de8cc52c816f589e6fccf
+computations/formal/cp408/RootedRecord.lean
+  MB67=7b2af5b253391c40113d465cfcc55821a35704c8  MB78=7b2af5b253391c40113d465cfcc55821a35704c8  MAIN=7b2af5b253391c40113d465cfcc55821a35704c8
+computations/formal/cp408/SealedOperandGluing.lean
+  MB67=018544275ee4a39ca2538cae4c990aefc6fa4f3c  MB78=018544275ee4a39ca2538cae4c990aefc6fa4f3c  MAIN=018544275ee4a39ca2538cae4c990aefc6fa4f3c
+computations/formal/cp409/CubicCoveringArithmetic.lean
+  MB67=f0b6b66aeed596d070f38ef35191046d8e256fcb  MB78=f0b6b66aeed596d070f38ef35191046d8e256fcb  MAIN=f0b6b66aeed596d070f38ef35191046d8e256fcb
+computations/formal/cp409/EndpointHeightBudget.lean
+  MB67=de570062a9c85b25140361957cc4149a7ce990e0  MB78=de570062a9c85b25140361957cc4149a7ce990e0  MAIN=de570062a9c85b25140361957cc4149a7ce990e0
+computations/formal/README.md
+  MB67=d2b3ab57a4cbdb2bb220493c753ebae0f77d8f36  MB78=d2b3ab57a4cbdb2bb220493c753ebae0f77d8f36  MAIN=d2b3ab57a4cbdb2bb220493c753ebae0f77d8f36
+computations/CP-T01/check.js
+  MB67=daa0b2b6739a2eb818c74caa5c6e46ddf6c3788a  MB78=daa0b2b6739a2eb818c74caa5c6e46ddf6c3788a  MAIN=daa0b2b6739a2eb818c74caa5c6e46ddf6c3788a
+computations/CP-T01/output.json
+  MB67=639a4f544b4660a799069fd5d1bf6bec2da33bec  MB78=639a4f544b4660a799069fd5d1bf6bec2da33bec  MAIN=639a4f544b4660a799069fd5d1bf6bec2da33bec
+
+=== LOCAL COPY PARITY (program/retro_prs vs checkout67 / checkout78) ===
+--- PR #67 ---
+PR #67 LOCAL COPY: IDENTICAL BYTE-FOR-BYTE
+--- PR #78 ---
+PR #78 LOCAL COPY: IDENTICAL BYTE-FOR-BYTE
+
+=== LIVE UPSTREAM PR METADATA & BODIES (READ-ONLY) ===
+--- PR #67 ---
+{"baseRefName":"main","body":"**Master-plan context:** support for the `computations/formal` certificates of CP-408 and CP-409 (README entries at `computations/formal/README.md` lines 110–112). **Status:** reproducibility support (manuscript/STATUS.md vocabulary: a check of existing certificates, not a new result). **Base:** `main` at `5804a02`. **Changed files:** only the new folder `research/independent/cp408-409-lean-audit/`; nothing upstream is edited.\n\n**What it contains**\n- **Kernel replay** of the six CP-408 and CP-409 Lean files, unchanged. Lean v4.34.0-rc2 and Mathlib 85e3a25e; each file compiled standalone.\n  - All six files: rc 0, no warning.\n  - All 38 public declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.\n  - None of the forbidden or unsafe tokens appear.\n- **Non-vacuity witnesses for CP-409** (`Witnesses409.lean`, assembled with the two CP-409 files by `assemble.sh`). The main theorems are applied to explicit values, so their hypotheses are jointly satisfiable. This includes `∃ s > 0, s³ = 2` for the recurring cube-root hypothesis. The witnesses compile with rc 0 and standard axioms only.\n\n**Gaps (also in the README)**\n- The budget-theorem witnesses are deliberately small (t = 1). They show satisfiability, not that the hypotheses hold in the regime of the written argument.\n- The CP-408 files are replayed but not tested for vacuity. `halfSum_obstruction` concludes `False`, so it needs mathematical review instead.\n\n**Verification:** producer and checker are the same AI model family (Claude, Anthropic); no second family or human has replayed this yet. AI assistance is declared. Contributed under CC BY 4.0.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n","comments":[],"createdAt":"2026-12-21T10:13:19Z","headRefName":"support/cp408-409-lean-audit","headRefOid":"f182ec3f659df1eaeadabfd90b829ba7d96017fb","mergeable":"MERGEABLE","number":67,"reviews":[],"state":"OPEN","title":"Support · CP-408/CP-409 Lean certificates: kernel replay, axioms, and non-vacuity witnesses for CP-409","updatedAt":"2026-12-21T10:13:20Z"}
+--- PR #78 ---
+{"baseRefName":"main","body":"Support material for `computations/CP-T01/check.js`, in a new directory `research/independent/cp-t01-assertion-audit/`. No existing file is modified. Base SHA `d743baab`. CC BY 4.0.\n\nIt follows the CP-T03 audit and takes up the three points made when that one was integrated: the runner separates a failure at an assertion from a process error (the failing `ok()` is read from the stack line, since every `ok()` in CP-T01 throws the same message), counts only applied edits, fails on skipped or unexpectedly surviving edits and sets no CPU affinity; the Number probe says what it does not instrument; a diversity control is included.\n\n**Result, 17 single edits:** 12 fail at the expected `ok()` site, 2 are caught by the logged counters only, **3 survive**.\n\nThe survivors are the useful part:\n- the **sign of the recursion** `lam.push(-b.reduce(...))` can be flipped, and **every term can be multiplied by 5**, with assertions and counters unchanged. Line 40 bounds p-adic valuations, and that bound follows by induction from the valuations of the `b_i` alone; so the block certifies a Newton-slope lower bound for any sequence built from these `b_i` up to integer multipliers, not the recursion itself. The second edit was written to test this explanation by computation and survives as predicted. (I had first declared both \"caught\"; that was wrong and is said so in the README.)\n- a **diversity control**: units `[1, 2, 1+p, 1+p*p, 2*p+1]` replaced by `[1, 2, 1, 1, 1]` changes nothing.\n\nLine 37 was not reached by any edit; nothing is claimed about it.\n\n**Number arithmetic, this input only:** every instrumented value is a safe integer, maximum 27 648 (= 24·24·48). The expressions not instrumented are listed and bounded by inspection in the README.\n\n```sh\nREPO=. python3 -I research/independent/cp-t01-assertion-audit/assertion_audit.py   # ~20 s, exit 0\nREPO=. python3 -I research/independent/cp-t01-assertion-audit/number_probe.py      # ~2 s\n```\n\nLimits: the edits are not exhaustive; the survivors show what the checker does not test, not that anything is wrong; no claim about other checkers. Produced with AI assistance (Claude, Anthropic), same-family review only. Optional support material — close it if it is not useful.\n","comments":[],"createdAt":"2026-12-23T10:11:06Z","headRefName":"support/cpt01-assertion-audit","headRefOid":"a7d2a08089e23ea501ac395d4c8c35775c01aa9f","mergeable":"MERGEABLE","number":78,"reviews":[],"state":"OPEN","title":"Support · CP-T01: which edits its assertions catch, and two they cannot","updatedAt":"2026-12-23T10:11:06Z"}
+
+=== COMMIT METADATA (LL-41 / privacy check) ===
+PR67: f182ec3f659df1eaeadabfd90b829ba7d96017fb | author=Xavier Callens <xaviercallens@users.noreply.github.com> | committer=Xavier Callens <xaviercallens@users.noreply.github.com> | date=2026-12-21 11:12:54 +0100 | msg=Support: Lean audit of computations/formal CP-408 and CP-409 (kernel replay, axioms, non-vacuity witnesses for CP-409)
+
+PR78: a7d2a08089e23ea501ac395d4c8c35775c01aa9f | author=Xavier Callens <xaviercallens@users.noreply.github.com> | committer=Xavier Callens <xaviercallens@users.noreply.github.com> | date=2026-12-23 11:10:45 +0100 | msg=Support: assertion audit of the CP-T01 checker and a Number exactness probe
+
+17 single edits on temporary copies: 12 fail at the expected ok() site (identified by stack line), 2 are caught by
+the logged counters only, 3 survive. The survivors are documented: the coefficients block bounds p-adic valuations,
+which is invariant under the sign of the recursion and under integer multipliers; and the transcript does not record
+sample diversity. Number arithmetic: all instrumented values are safe integers, maximum 27648. No existing file changed.
+Reproducibility support only; CC BY 4.0. Produced with AI assistance (Claude, Anthropic); same-family review only.
+
+
+=== DIRECTORY LISTING IN UPSTREAM MAIN vs PR BASES ===
+cp408 in MB67 vs MAIN:
+computations/formal/cp408/ComplementaryQuarter.lean
+computations/formal/cp408/DisjointSwapHalfSum.lean
+computations/formal/cp408/RootedRecord.lean
+computations/formal/cp408/SealedOperandGluing.lean
+computations/formal/cp409/CubicCoveringArithmetic.lean
+computations/formal/cp409/EndpointHeightBudget.lean
+--- MAIN ---
+computations/formal/cp408/ComplementaryQuarter.lean
+computations/formal/cp408/DisjointSwapHalfSum.lean
+computations/formal/cp408/RootedRecord.lean
+computations/formal/cp408/SealedOperandGluing.lean
+computations/formal/cp409/CubicCoveringArithmetic.lean
+computations/formal/cp409/EndpointHeightBudget.lean
+CP-T01 in MB78 vs MAIN:
+computations/CP-T01/check.js
+computations/CP-T01/output.json
+--- MAIN ---
+computations/CP-T01/check.js
+computations/CP-T01/output.json
+
+=== PRIVACY / PERSONAL / OTHER-WORK SCAN IN PR #67 AND PR #78 ===
+/tmp/review_pr67_pr78/checkout78/research/independent/cp-t01-assertion-audit/README.md:59:Produced with AI assistance (Claude, Anthropic), reviewed only by the same model family; no independent review by a second model
+/tmp/review_pr67_pr78/checkout67/research/independent/cp408-409-lean-audit/README.md:23:- Producer and checker are the same AI model family (Claude, Anthropic); no second family or human has replayed this yet. AI assistance is declared; the submitter has read every file before opening the PR.
