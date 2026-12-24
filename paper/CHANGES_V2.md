@@ -107,3 +107,9 @@ EN and FR rebuilt: 0 errors, 0 undefined references, 0 overfull boxes, 13 and 14
 No theorem, number or status changes. Left to Xav: the title still says "beat-aligned zeros of charged lattice sums", which now
 overstates (the alignment is certified for rock salt, observed for zinc blende, refuted for CsCl); a title naming rock salt would be
 more exact. Also still open: human reading of the proofs, the † references, tiers, a DOI for the cited release.
+
+## Addendum 7 (24 Dec 2026) — title, on Xav's decision ("change le titre pour nommer le sel gemme")
+Title: "Zero-free half-planes of charged lattice sums and beat-aligned zeros of rock salt" (FR: « Demi-plans sans zéro des sommes de
+réseau chargées et zéros du sel gemme alignés sur les battements »). The half-planes concern the three crystals; the alignment is
+certified for rock salt only. The companion `cristaux_a_la_main_fr.tex` and the README quote the new title. The three PDFs were rebuilt
+(0 errors; 13, 14 and 11 pages). The PDFs attached to the GitHub release v3.16.0 keep the old title: the tag is not moved.
