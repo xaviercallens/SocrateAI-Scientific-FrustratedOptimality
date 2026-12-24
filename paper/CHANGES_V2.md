@@ -123,3 +123,7 @@ addenda 6 and 7. Release 3.16.0 is left as it was. No Zenodo version is publishe
 Xav stated on 24 Dec 2026 that he has reviewed and approves the article and is responsible for it. Title page, abstract, reservation list, status-table caption, limitation on human review, disclosure and the dagger note now say: read and approved by the author; no mathematician other than the author has read the proofs; no tier set; dagger references cited from bibliographic data. No result, number or tier changed. Wording chosen by the producer (Claude) from that statement.
 
 Release 3.16.2 (tag v3.16.2) is the first that carries this wording; article, README, CITATION.cff and .zenodo.json name it.
+
+## Addendum 10 (25 Dec 2026): Zenodo
+
+On Xav's request, release 3.16.3 is deposited on Zenodo (DOI 10.5281/zenodo.25485659); the article cites it and the alphaXiv preprint. No result or number changed.
