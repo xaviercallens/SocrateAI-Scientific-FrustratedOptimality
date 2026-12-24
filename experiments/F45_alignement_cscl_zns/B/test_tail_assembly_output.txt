@@ -1,9 +1,17 @@
-unmodified: A=True B=True  smallest slack: end to end 47.7, t1 47.7, t2 1.05
-mutant [sum of tails / 10 (valid: below the slack of t1)]: caught=False (A=True, B=True), expected caught=False
-mutant [sum of tails / 10^4]: caught=True (A=False, B=True), expected caught=True
-mutant [tail ball divided by j! twice]: caught=True (A=False, B=True), expected caught=True
-mutant [log(Tc1) instead of log(4 Tc1)]: caught=True (A=False, B=False), expected caught=True
-mutant [t2 set to 0]: caught=True (A=True, B=False), expected caught=True
-mutant [t2 / 10]: caught=True (A=True, B=False), expected caught=True
-mutant [t1 / 100]: caught=True (A=False, B=False), expected caught=True
+unmodified: A=True B=True D=True  smallest slack: end to end 47.7, t1 47.7, t2 1.05
+mutant [sum of tails / 10 (valid: below the slack of t1)]: caught=False (A=True, B=True, D=True), expected caught=False
+mutant [sum of tails / 10^4]: caught=True (A=False, B=True, D=False), expected caught=True
+mutant [tail ball divided by j! twice]: caught=True (A=False, B=True, D=False), expected caught=True
+mutant [log(Tc1) instead of log(4 Tc1)]: caught=True (A=False, B=False, D=False), expected caught=True
+mutant [t2 set to 0]: caught=True (A=True, B=False, D=True), expected caught=True
+mutant [t2 / 10]: caught=True (A=True, B=False, D=True), expected caught=True
+mutant [t1 / 100]: caught=True (A=False, B=False, D=False), expected caught=True
+mutant [N1 tail ball on the real part only]: caught=True (A=True, B=True, D=False), expected caught=True
+mutant [N2 I1 - I2]: caught=True (A=True, B=True, D=False), expected caught=True
+mutant [N3 first integral cut at Tc2]: caught=True (A=True, B=True, D=False), expected caught=True
+mutant [N4 4^|c| instead of 8 in t1]: caught=True (A=True, B=True, D=False), expected caught=True
+mutant [N5 t1 / Tc1^1.06]: caught=True (A=False, B=False, D=True), expected caught=True
+mutant [N6a Tc2 without its exponent in t2]: caught=True (A=True, B=False, D=True), expected caught=True
+mutant [N6b N6a and no floor on Tc2]: caught=True (A=False, B=False, D=False), expected caught=True
+mutant [N7 ball built from t1 only (harmless while Tc2 has its floor: t2 is 75 orders below t1)]: caught=False (A=True, B=True, D=True), expected caught=False
 MUTANT TABLE AS EXPECTED

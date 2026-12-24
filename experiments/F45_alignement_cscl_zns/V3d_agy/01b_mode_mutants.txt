@@ -1,0 +1,9 @@
+unmodified: A=True B=True  smallest slack: end to end 47.7, t1 47.7, t2 1.05
+mutant [sum of tails / 10 (valid: below the slack of t1)]: caught=False (A=True, B=True), expected caught=False
+mutant [sum of tails / 10^4]: caught=True (A=False, B=True), expected caught=True
+mutant [tail ball divided by j! twice]: caught=True (A=False, B=True), expected caught=True
+mutant [log(Tc1) instead of log(4 Tc1)]: caught=True (A=False, B=False), expected caught=True
+mutant [t2 set to 0]: caught=True (A=True, B=False), expected caught=True
+mutant [t2 / 10]: caught=True (A=True, B=False), expected caught=True
+mutant [t1 / 100]: caught=True (A=False, B=False), expected caught=True
+MUTANT TABLE AS EXPECTED

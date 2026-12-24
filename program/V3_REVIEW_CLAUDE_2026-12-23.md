@@ -106,3 +106,21 @@ rien d'autre n'y est changé. Reste ouvert : rejeu par agy de la bande cuprite l
   pas été relue par agy.
 - Dans le dossier d'agy, chemins de machine et nom de compte remplacés par `OUT`, `CHECKOUT`, `PYTHON_ARB`, `DATA_DISK`, `HOST`,
   `USER` ; son journal interne (`agy.log`) n'est pas versionné ; rien d'autre n'est changé.
+
+## 9. Quatrième passage d'agy (23 déc., nuit) : `experiments/F45_alignement_cscl_zns/V3d_agy/`
+
+- agy a rejoué la version 2 de `test_tail_assembly.py` à l'identique, confirmé les marges (47,68 et 1,0500 par son propre calcul à
+  2000 bits), et montré que ses quatre fautes précédentes étaient bien attrapées.
+- **Mais la version 2 restait insuffisante** : huit fautes nouvelles la passaient, dont cinq donnent un encadrement faux dans la fenêtre
+  de F45. Cause commune : rien ne comparait le coefficient rendu à une valeur indépendante en un point complexe (partie imaginaire,
+  milieu de la boule, borne d'intégration).
+- **Version 3** : contrôle D ajouté (référence indépendante à coupure six fois plus grande, en c = σ + 40 i, σ = 1,51 et 2,35, pour
+  tout j, sur les parties réelle et imaginaire) ; contrôle B étendu à σ = 2,35 ; contrôles A et B à grande coupure (tmax = 200).
+- **Prévision manquée, dite telle quelle** : au premier passage de la version 3, la faute N5 (t1 divisé par Tc1^1,06) survivait alors
+  que je l'avais annoncée attrapée. Elle ne devient fausse qu'aux grandes coupures ; les points à tmax = 200 ont été ajoutés après.
+- Table finale (16 fautes) : 14 attrapées ; 2 survivent et laissent un résultat valide (somme ÷10 ; boule construite sur t1 seul, tant
+  que la coupure de la seconde intégrale garde son plancher). Sortie : `B/test_tail_assembly_output.txt`.
+- Remarques d'agy non traitées : la borne du reste au-delà de 6·Tc est écrite sans son facteur polynomial dans la docstring (reste
+  négligeable, 5·10⁻⁶³⁰) ; la référence partage les fonctions thêta `G1`, `G2` avec le code testé ; le script `f45b_fine.py` non
+  modifié n'a été mis en défaut par aucun de ces passages. La version 3 n'a pas été relue par agy.
+- Dans le dossier d'agy, mêmes remplacements de chemins que plus haut ; son journal interne n'est pas versionné.

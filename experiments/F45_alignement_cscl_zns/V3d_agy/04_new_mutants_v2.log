@@ -1,0 +1,73 @@
+=== Task 4: Evaluation of New Mutants N1..N7 against test_tail_assembly.py v2 ===
+
+--- N1 [assembly]: Real-only tail ball `+ sym(tail)` instead of `+ acb(sym(tail), sym(tail))` (zero imaginary tail radius) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.68, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N1]
+    polyline runtime settings (cscl, c=1.55+200i, tmax=200.04, prec=prec_for(200.04)=673):
+      any_disjoint(j=0..24)=True, worst j=24: overlaps=False, |im_err|/im_rad=3.079e+11, |im_err|=[6.633e-195 +/- 3.80e-200], im_rad=[2.154e-206 +/- 1.66e-210], re_rad=[1.731e-192 +/- 4.28e-196]
+    polyline runtime settings (zns, c=1.55+200i, tmax=200.04, prec=prec_for(200.04)=673):
+      any_disjoint(j=0..24)=True, worst j=22: overlaps=False, |im_err|/im_rad=1.225e+10, |im_err|=[4.808e-195 +/- 2.60e-199], im_rad=[3.924e-205 +/- 2.93e-209], re_rad=[2.013e-191 +/- 6.64e-196]
+    higher working prec (cscl, c=1.55+200i, tmax=200.04, prec=900):
+      any_disjoint(j=0..24)=True, worst j=0: overlaps=False, |im_err|/im_rad=1.445e+52, |im_err|=[2.614e-190 +/- 4.89e-194], im_rad=[3.998e-251 +/- 3.52e-255], re_rad=[6.800e-188 +/- 3.28e-192]
+    valid smaller tmax per docstring (cscl, c=1.55+200i, tmax=170.0, prec=673):
+      any_disjoint(j=0..24)=True, worst j=24: overlaps=False, |im_err|/im_rad=8.846e+30, |im_err|=[1.002e-174 +/- 1.68e-178], im_rad=[1.133e-205 +/- 4.07e-210], re_rad=[3.243e-172 +/- 2.13e-177]
+
+--- N2 [assembly]: Sign error `(I1 - I2) / fac` instead of `(I1 + I2) / fac` in coefficient assembly ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.68, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N2]
+    polyline runtime (cscl, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True
+      j=0 : overlaps=False, err/rad=4.972e+178, |re_err|=[2.425e-7 +/- 2.69e-11], rad=[1.255e-184 +/- 3.35e-188]
+      j=24: overlaps=False, err/rad=1.889e+131
+    polyline runtime (zns, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True
+      j=0 : overlaps=False, err/rad=5.352e+173, |re_err|=[1.270e-7 +/- 1.31e-11], rad=[6.024e-180 +/- 1.29e-184]
+      j=24: overlaps=False, err/rad=1.071e+131
+
+--- N3 [cut-offs]: Cutoff mismatch: `I1` integrated on `[1/4, Tc2]` instead of `[1/4, Tc1]` (omitting `[Tc2, Tc1]`) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.68, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N3]
+    polyline runtime (cscl, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True
+      j=0 : overlaps=False, err/rad=1.944e+03, |re_err|=[3.248e-182 +/- 2.30e-186], rad=[1.671e-185 +/- 2.93e-189]
+      j=24: overlaps=False, err/rad=4.034e+05
+    polyline runtime (zns, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True
+      j=0 : overlaps=False, err/rad=6.643e+47, |re_err|=[7.181e-138 +/- 2.28e-142], rad=[1.081e-185 +/- 1.05e-189]
+      j=24: overlaps=False, err/rad=9.740e+49
+
+--- N4 [tail part]: Complex modulus `arb(4) ** abs(c)` instead of `8` (`4^(3/2)`) in `t1` (`|4^-c| != 4^-|c|` when `Im c != 0`) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.02, t1=47.02, t2=1.05
+  [F45 window soundness audit for survivor N4]
+    polyline runtime (cscl, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True, worst j=24: overlaps=False, err/rad=3.079e+11, rad=[2.154e-206 +/- 1.57e-210], |re_err|=[2.365e-195 +/- 1.37e-199], |im_err|=[6.633e-195 +/- 3.80e-200]
+    polyline runtime (zns, c=1.55+200i, tmax=200.04, prec=673): any_disjoint=True, worst j=22: overlaps=False, err/rad=9.918e+10, rad=[3.924e-205 +/- 4.35e-209], |re_err|=[3.891e-194 +/- 3.70e-198], |im_err|=[4.808e-195 +/- 2.60e-199]
+    higher working prec (cscl, c=1.55+200i, tmax=200.04, prec=900): any_disjoint=True, worst j=0: overlaps=False, err/rad=1.445e+52, rad=[3.998e-251 +/- 3.51e-255], |re_err|=[9.219e-191 +/- 2.95e-195], |im_err|=[2.614e-190 +/- 4.89e-194]
+    valid smaller tmax per docstring (cscl, c=1.55+200i, tmax=170.0, prec=673): any_disjoint=True, worst j=24: overlaps=False, err/rad=9.326e+30, rad=[1.133e-205 +/- 3.65e-210], |re_err|=[1.057e-174 +/- 3.43e-178], |im_err|=[1.002e-174 +/- 1.68e-178]
+
+--- N5 [tail part]: Over-sharpened `t1` dividing by `Tc1 ** 1.06` (passes at Tc1=38 where 38^1.06=47.26 < 47.68, fails at large Tc1, sigma=1.51) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=1.009, t1=1.009, t2=1.05
+  [F45 window soundness audit for survivor N5]
+    F45 sigma=1.51, t=0, tmax=500 (Tc1=287, prec=1500): any_disjoint=True, worst j=0: overlaps=False, err/rad=1.1048, rad=[3.721e-395 +/- 1.76e-399], |re_err|=[4.111e-395 +/- 1.27e-399]
+    F45 window corner c=1.51+500i, tmax=500.04 (polyline prec=1352): any_disjoint=False, worst j=19: overlaps=True, err/rad=0.9614, rad=[3.959e-396 +/- 4.14e-400], |re_err|=[3.780e-397 +/- 3.70e-402]
+    F45 window corner c=1.51+500i, tmax=500.04 (prec=1600): any_disjoint=False, worst j=0: overlaps=True, err/rad=0.9622, rad=[3.721e-395 +/- 1.76e-399], |re_err|=[3.510e-396 +/- 4.71e-400]
+    F45 window corner c=1.51+200i, tmax=170.0 (prec=673): any_disjoint=False, worst j=0: overlaps=True, err/rad=0.6835, rad=[1.221e-169 +/- 3.48e-173], |re_err|=[8.343e-170 +/- 9.89e-175]
+
+--- N6a [tail part]: Omitting `** e2` on `arb(Tc2)` in `t2` (tested only at sigma <= 2.0 where e2 <= 1; F45 uses sigma up to 2.35 where e2 = 1.35) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.68, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N6a]
+    per-term t2 at sigma=2.35 (t=0, Tc2=130, j=0): mut_t2/true_tail2 = nan (< 1 => per-term t2 UNSOUND by 4160623903900791116881043763455576767238608641525975154837391983119496619965473125844879460820528622884670568136704.00x!)
+    F45 segment cscl:right:102 (c=2.31+302.5i, tmax=303.04, polyline prec=906): any_disjoint=False, worst j=9: overlaps=True, err/rad=0.0000, rad=[5.231e-257 +/- 3.78e-261], |re_err|=[4.249e-262 +/- 1.53e-266]
+    F45 segment cscl:right:102 (c=2.31+302.5i, tmax=303.04, prec=1150): any_disjoint=False, worst j=0: overlaps=True, err/rad=0.0000, rad=[7.672e-259 +/- 1.60e-263], |re_err|=[6.246e-264 +/- 7.99e-269]
+    F45 window sigma=2.35, t=0, tmax=303.04 (prec=1150): any_disjoint=False, worst j=0: overlaps=True, err/rad=0.0000, rad=[7.672e-259 +/- 1.60e-263], |re_err|=[1.223e-263 +/- 4.79e-267]
+
+--- N6b [tail part + cut-offs]: Omitting `** e2` on `arb(Tc2)` in `t2` + setting `Tc2 = max(8, ceil(need / (3*pi)))` (removing redundant `floor_tc` on `Tc2`) ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=2.221, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N6b]
+    per-term t2 at sigma=2.35 (t=0, Tc2=130, j=0): mut_t2/true_tail2 = nan (< 1 => per-term t2 UNSOUND by 4160623903900791116881043763455576767238608641525975154837391983119496619965473125844879460820528622884670568136704.00x!)
+    F45 segment cscl:right:102 (c=2.31+302.5i, tmax=303.04, polyline prec=906): any_disjoint=True, worst j=2: overlaps=False, err/rad=2.8328, rad=[6.836e-256 +/- 4.2e-262], |re_err|=[1.936e-255 +/- 4.98e-259]
+    F45 segment cscl:right:102 (c=2.31+302.5i, tmax=303.04, prec=1150): any_disjoint=True, worst j=0: overlaps=False, err/rad=2.9217, rad=[7.718e-257 +/- 1.95e-261], |re_err|=[2.255e-256 +/- 9.14e-262]
+    F45 window sigma=2.35, t=0, tmax=303.04 (prec=1150): any_disjoint=True, worst j=0: overlaps=False, err/rad=4.0201, rad=[7.719e-257 +/- 2.90e-261], |re_err|=[3.103e-256 +/- 2.02e-261]
+
+--- N7 [assembly]: Bypassing Control C anchor on the next line: `acb(sym(t1), sym(t1))` instead of `acb(sym(tail), sym(tail))` ---
+  v2 verdict: CAUGHT=False (SURVIVED=True) | A=True, B=True, C=pass | min slacks: A=47.68, t1=47.68, t2=1.05
+  [F45 window soundness audit for survivor N7]
+    F45 check (cscl, c=2.35+200i, tmax=200.04): any_disjoint=False, worst j=0 err/rad=2.4726e-05 (<= 1 => valid enclosure due to floor_tc)
+    F45 check (cscl, c=2.31+500i, tmax=500.04): any_disjoint=False, worst j=0 err/rad=8.5051e-06 (<= 1 => valid enclosure due to floor_tc)
+    F45 check (zns, c=2.20+360i, tmax=360.04): any_disjoint=False, worst j=24 err/rad=1.0466e-05 (<= 1 => valid enclosure due to floor_tc)
+test_new_mutants_v2: rc=0 wall=579.05s
