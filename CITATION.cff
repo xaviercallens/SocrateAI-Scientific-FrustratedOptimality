@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce dépôt, citez-le ainsi. Travail en cours, non relu par des pairs."
 title: "Frustrated optimality: a neuro-symbolic research programme"
-version: 3.9.0
-date-released: 2026-12-18
+version: 3.16.0
+date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality"
 authors:
