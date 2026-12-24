@@ -1,0 +1,8 @@
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 2797166, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.47919505 +/- 2.15e-13]', 'lower_s1': '[0.40738481 +/- 1.17e-13]'}
+e8 strip [4.4475,4.4525] M=13 N=20000 terms=733 slack=[4.503944 +/- 4.46e-12] leaves=2797166 first_order=36420 second_order=2760746 certified=True worst_lower_bound=[0.0035380477 +/- 7.82e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+== e8 strip [4.3975,4.4025] search at 4.40 pad 0.25
+e8 sigma=4.4000 UNDECIDED nodes=20000001 open=25 min|Ztrunc| centre=5.1282 slack=6.2802 certified_volume=0.272086
+search UNDECIDED: no fresh certificate, checker not run (an older file of this name is ignored)

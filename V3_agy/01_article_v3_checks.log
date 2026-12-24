@@ -1,0 +1,32 @@
+UTC_START=2026-12-23T12:52:18Z
+=== 1. EN vs FR PARITY & BIBLIOGRAPHY ORDER AUDIT ===
+  \cite total: EN=27 FR=27 exact_match=True
+  \ref  total: EN=48 FR=48 exact_match=True
+  \label total: EN=22 FR=22 exact_match=True
+  envs exact_match=True (total EN=46, FR=46)
+  long decimals (>=3 dp): EN=82, FR=82, only_EN=[], only_FR=[]
+  bib keys (EN): count=18, alpha_sorted_casefold=True
+  bib keys (FR): count=18, alpha_sorted_casefold=True
+
+=== 2. INDEPENDENT 250-BIT ARB CHECK OF ADDED CsCl & ZnS THETA/MELLIN FORMULAS (AFTER LEMMA 6) ===
+  Jacobi inversion at tau=1.0: |diff_CsCl|=[+/- 8.17e-74], |diff_ZnS|=[+/- 6.67e-74] -> PASS
+  Jacobi inversion at tau=1.7: |diff_CsCl|=[+/- 6.23e-74], |diff_ZnS|=[+/- 6.04e-74] -> PASS
+  Jacobi inversion at tau=2.3: |diff_CsCl|=[+/- 6.78e-74], |diff_ZnS|=[+/- 6.15e-74] -> PASS
+  Jacobi inversion at tau=5.0: |diff_CsCl|=[+/- 1.45e-73], |diff_ZnS|=[+/- 8.75e-74] -> PASS
+  Madelung CsCl (-sqrt(3)*Z(1/2)) = [1.76267477307098840 +/- 2.07e-18] (expected 1.76267477307099...)
+  Madelung ZnS  (-sqrt(3)*Z(1/2)) = [1.63805505338878942 +/- 3.76e-18] (expected 1.63805505338879...)
+  Mellin Z_CsCl(4) = [-0.07357782505499479 +/- 3.60e-18] (e1_output2: -0.0735778250549948)
+  Mellin Z_ZnS(4)  = [-0.04722947067848197 +/- 5.16e-19] (e1_output2: -0.0472294706784820)
+  Mellin formula for CsCl & ZnS (including tau^(-s-1)*Theta_X(1/tau)): PASS
+
+=== 3. EXACT DISTANCE AUDIT FOR EN-3(b) (Thm 2: 5e-14 vs Sec 3: 4e-14) ===
+  nacl : exact |c - p| = 0 (f64=0.000e+00) [< 4e-14? True, < 5e-14? True]
+  zns  : exact |c - p| = [6.64293e-15 +/- 1.50e-22] (f64=7.324e-15) [< 4e-14? True, < 5e-14? True]
+  cscl : exact |c - p| = [3.75939e-14 +/- 1.23e-20] (f64=3.557e-14) [< 4e-14? True, < 5e-14? True]
+
+=== 4. REPLAY OF paper/cristaux_a_la_main_check.py ===
+  rc=0
+  cristaux_a_la_main : tous les nombres du document sont confirmés
+  tau(3,10)=2.3600 somme(2..10)=2.2817 marge=1.3583 ; tau(3,100)=0.0095 somme(2..100)=2.3977
+  T2=9.0647202837 ; u=3^-2.29=0.0808 gain=0.3797 ; Rouche lhs=3.42176e-13 rhs=6.63080e-08 ; eps=4.906e-08 ; theta4(1)=0.913579
+UTC_END=2026-12-23T12:52:19Z

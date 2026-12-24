@@ -1,0 +1,27 @@
+== cs strip [2.2375,2.2425]
+pad 0 : cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4599 open=0 min|Ztrunc| centre=2.7245 slack=0.5606 certified_volume=1.000000
+search slack S0=0.5606  checker slack S1=0.5887710  pad=0.02847
+padded: cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=4871 open=0 min|Ztrunc| centre=2.7245 slack=0.5890 certified_volume=1.000000
+862bacf617f50e14a0c0c4a29ccac67fda2e8adc134e7bf68511264f6e3621b4  cert_cs_2.2400.json
+cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2436 first_order=2326 second_order=110 certified=True worst_lower_bound=[5.6743633e-4 +/- 2.67e-12]
+control STRIP_CERTIFIED: pass
+check rc=0
+script rc=0
+== cuprite strip [2.1475,2.1525]
+pad 0 : cuprite sigma=2.1500 CERT_NO_ZERO(f64) nodes=179091 open=0 min|Ztrunc| centre=0.1853 slack=0.1143 certified_volume=1.000000
+search slack S0=0.1143  checker slack S1=0.1193424  pad=0.00534
+padded: cuprite sigma=2.1500 CERT_NO_ZERO(f64) nodes=218479 open=0 min|Ztrunc| centre=0.1853 slack=0.1197 certified_volume=1.000000
+fadc5cdbd47511720843fadff3ef4105fd7852f568335e92e6c2d9410d951015  cert_cuprite_2.1500.json
+cuprite strip [2.1475,2.1525] M=13 N=20000 terms=339 slack=[0.1193424 +/- 5.56e-14] leaves=109240 first_order=76342 second_order=32898 certified=True worst_lower_bound=[1.4343648e-7 +/- 9.70e-14]
+control STRIP_CERTIFIED: pass
+check rc=0
+script rc=0
+== cuprite strip [2.1225,2.1275]
+pad 0 : cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=610767 open=0 min|Ztrunc| centre=0.1804 slack=0.1355 certified_volume=1.000000
+search slack S0=0.1355  checker slack S1=0.1411632  pad=0.00596
+padded: cuprite sigma=2.1250 CERT_NO_ZERO(f64) nodes=817259 open=0 min|Ztrunc| centre=0.1798 slack=0.1415 certified_volume=1.000000
+077e838ecca71e7674f8e9963aba807876a2b2777d02e182e1921495cb048036  cert_cuprite_2.1250.json
+cuprite strip [2.1225,2.1275] M=13 N=20000 terms=339 slack=[0.1411632 +/- 5.62e-14] leaves=408630 first_order=168438 second_order=240192 certified=True worst_lower_bound=[1.5734042e-7 +/- 1.00e-13]
+control STRIP_CERTIFIED: pass
+check rc=0
+script rc=0

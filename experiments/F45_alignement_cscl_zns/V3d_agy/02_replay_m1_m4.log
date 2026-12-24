@@ -1,0 +1,26 @@
+=== Task 2: Replay of V3c_agy mutants M1..M4 against test_tail_assembly.py v2 ===
+
+--- M1 (mutant_double_fac: extra /fac on tail ball) ---
+  Full v2 (in-memory SRC) : CAUGHT=True | A=FAIL, B=pass (B_t1=True, B_t2=True), C=pass
+  Min slacks              : A=7.691e-23, t1=47.68, t2=1.05
+    first A failure       : kind=cscl c=1.51 j=5 (ratio=0.3974)
+  Summary                 : CAUGHT=True | Controls: A
+
+--- M2 (mutant_L4_no_4: L4 = arb(Tc1).log() missing factor 4) ---
+  Full v2 (in-memory SRC) : CAUGHT=True | A=FAIL, B=FAIL (B_t1=False, B_t2=True), C=pass
+  Min slacks              : A=0.0209, t1=0.0209, t2=1.05
+    first A failure       : kind=cscl c=1.51 j=12 (ratio=0.9981)
+    first B failure       : kind=cscl c=1.51 j=12 (b1=False, b2=True, r1=0.9981, r2=1.05)
+  Summary                 : CAUGHT=True | Controls: A, B
+
+--- M3 (mutant_const_tc2_no_t2: Tc2 = 8 and tail = t1) ---
+  Full v2 (in-memory SRC) : CAUGHT by Control C before A/B run -> 'control C (anchor): FAIL, the line `tail = t1 + t2` is not present exactly once'
+  If C were bypassed      : A=FAIL, B=pass (B_t1=True, B_t2=True), min slacks A=6.504e-21, t1=47.68, t2=1.05
+    first A failure       : kind=cscl c=1.51 j=0 (ratio=1.813e-20)
+  Summary                 : CAUGHT=True | Controls: C, A (if C bypassed)
+
+--- M4 (mutant_drop_t2: tail = t1, dropping t2) ---
+  Full v2 (in-memory SRC) : CAUGHT by Control C before A/B run -> 'control C (anchor): FAIL, the line `tail = t1 + t2` is not present exactly once'
+  If C were bypassed      : A=pass, B=pass (B_t1=True, B_t2=True), min slacks A=47.68, t1=47.68, t2=1.05
+  Summary                 : CAUGHT=True | Controls: C
+replay_m1_m4: rc=0 wall=144.99s

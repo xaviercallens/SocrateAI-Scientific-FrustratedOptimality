@@ -1,0 +1,35 @@
+=== 1. Refined 2000-bit geometric-panel GL slack table vs v2 (PREC=800) ===
+  cscl c=1.51 j= 0 (Tc1=38, Tc2=31): slack_A=47.6802120124  slack_t1=47.6802119031  slack_t2=1.0500062524
+  cscl c=1.51 j=12 (Tc1=38, Tc2=31): slack_A=47.6978740161  slack_t1=47.6978738095  slack_t2=1.0500629903
+  cscl c=1.51 j=24 (Tc1=38, Tc2=31): slack_A=47.7166596485  slack_t1=47.7166595304  slack_t2=1.0501225049
+  cscl c=2.0  j= 0 (Tc1=38, Tc2=31): slack_A=561.2953830556  slack_t1=561.2953817687  slack_t2=1.0500123007
+  cscl c=2.0  j=12 (Tc1=38, Tc2=31): slack_A=561.5477363274  slack_t1=561.5477338946  slack_t2=1.0500693769
+  cscl c=2.0  j=24 (Tc1=38, Tc2=31): slack_A=561.8151005811  slack_t1=561.8150991901  slack_t2=1.0501292495
+  zns  c=1.51 j= 0 (Tc1=50, Tc2=31): slack_A=97.0331233755  slack_t1=97.0331230657  slack_t2=1.0750064013
+  zns  c=1.51 j=12 (Tc1=50, Tc2=31): slack_A=97.0679020651  slack_t1=97.0679017620  slack_t2=1.0750644901
+  zns  c=1.51 j=24 (Tc1=50, Tc2=31): slack_A=97.1047996056  slack_t1=97.1047992861  slack_t2=1.0751254217
+  zns  c=2.0  j= 0 (Tc1=50, Tc2=31): slack_A=1306.7651624763  slack_t1=1306.7651583048  slack_t2=1.0750125935
+  zns  c=2.0  j=12 (Tc1=50, Tc2=31): slack_A=1307.3341243736  slack_t1=1307.3341202909  slack_t2=1.0750710288
+  zns  c=2.0  j=24 (Tc1=50, Tc2=31): slack_A=1307.9354938567  slack_t1=1307.9354895537  slack_t2=1.0751323268
+  Refined max |d1_v2 - d1_true|/d1_true = [1.929e-81 +/- 7.35e-86]
+  Refined max |d2_v2 - d2_true|/d2_true = [9.349e-82 +/- 7.89e-87]
+
+=== 2. Exact PREC=800 breakdown of d2 around Tc2 = 57..60 ===
+  Tc2=57: mid=2.38320e-232, rad=8.52690e-237, lower=2.38311e-232, (d2 > 0)=True
+  Tc2=58: mid=2.83913e-236, rad=8.82872e-237, lower=1.95626e-236, (d2 > 0)=True
+  Tc2=59: mid=9.13626e-237, rad=9.13578e-237, lower=4.76758e-241, (d2 > 0)=True
+  Tc2=60: mid=9.44809e-237, rad=9.44809e-237, lower=-1.26317e-243, (d2 > 0)=False
+
+=== 3. Exact per-term t2 soundness of N6a (missing `** e2`) on F45 right strip ===
+  cscl c=2.05+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.833571  (UNSOUND)
+  cscl c=2.20+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.401193  (UNSOUND)
+  cscl c=2.20+360i Tc2=211 (j=0): mut_t2 / |true_tail2| = 0.365873  (UNSOUND)
+  cscl c=2.31+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.234668  (UNSOUND)
+  cscl c=2.31+500i Tc2=281 (j=0): mut_t2 / |true_tail2| = 0.186077  (UNSOUND)
+  cscl c=2.35+0  i Tc2=130 (j=0): mut_t2 / |true_tail2| = 0.191121  (UNSOUND)
+  cscl c=2.35+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.193092  (UNSOUND)
+  cscl c=2.35+500i Tc2=281 (j=0): mut_t2 / |true_tail2| = 0.148506  (UNSOUND)
+  zns  c=2.05+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.853418  (UNSOUND)
+  zns  c=2.20+200i Tc2=131 (j=0): mut_t2 / |true_tail2| = 0.410745  (UNSOUND)
+  zns  c=2.20+360i Tc2=211 (j=0): mut_t2 / |true_tail2| = 0.374584  (UNSOUND)
+supplemental_checks: rc=0 wall=54.77s

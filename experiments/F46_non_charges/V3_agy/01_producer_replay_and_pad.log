@@ -1,0 +1,39 @@
+UTC_START=2026-12-23T11:40:33Z
+=== 1. EXACT ARB PAD SUFFICIENCY AUDIT (width = 0.005, M=13, N=20000) ===
+mat         sm  pad_p E_crud_p E_crud_chk    E_exact        dNS      dTail     dSlack  pad/dSl  suff?
+cs        2.24   0.04   0.0218    0.02180    0.02180    0.00624    0.00016    0.02820    1.42x   YES (E_c<=dS)
+bcc       2.31   0.04   0.0189    0.01892    0.00505    0.00092    0.00007    0.00604    6.63x   YES (E_c>dS)
+fcc       1.99   0.07   0.0386    0.03858    0.02277    0.00975    0.00312    0.03565    1.96x   YES (E_c>dS)
+perovA    2.45   0.10   0.0581    0.05809    0.02609    0.00302    0.00006    0.02917    3.43x   YES (E_c>dS)
+perovO    2.01   0.23   0.1468    0.14680    0.03536    0.02030    0.00978    0.06544    3.51x   YES (E_c>dS)
+perovB    1.97   0.25   0.1624    0.16236    0.05765    0.03884    0.01599    0.11247    2.22x   YES (E_c>dS)
+cuprite   2.10   0.10   0.0592    0.05921    0.00352    0.00130    0.00167    0.00649   15.42x   YES (E_c>dS)
+cuprite   2.10   0.06   0.0592    0.05921    0.00352    0.00130    0.00167    0.00649    9.25x   YES (E_c>dS)
+cuprite   2.15   0.06   0.0592    0.05288    0.00308    0.00099    0.00093    0.00500   11.99x   YES (E_c>dS)
+
+=== 2. BLIND REGENERATION OF 6 PRODUCER STRIPS (run_certify.sh, excluding cuprite) ===
+  [SEARCH] cs      s=2.24 pad=0.04 (   1.0s, rc=0): cs sigma=2.2400 CERT_NO_ZERO(f64) nodes=5019 open=0 min|Ztrunc| centre=2.7245 slack=0.6006 certified_volume=1.000000
+  [CHECK ] cs      [2.2375,2.2425] (   0.7s, rc=0) sha=eb5df17158c47ecd269cd3794d190f8940a0f0bd7b4f9f7c2668034da485f0b0
+           cs strip [2.2375,2.2425] M=13 N=20000 terms=852 slack=[0.5887710 +/- 1.75e-12] leaves=2510 first_order=2428 second_order=82 certified=True worst_lower_bound=[0.0017953362 +/- 2.63e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] bcc     s=2.31 pad=0.04 (  61.5s, rc=0): bcc sigma=2.3100 CERT_NO_ZERO(f64) nodes=555983 open=0 min|Ztrunc| centre=0.1605 slack=0.1249 certified_volume=1.000000
+  [CHECK ] bcc     [2.3075,2.3125] (  28.1s, rc=0) sha=dc450bf01b1d8661555bbebf21791a5b9d7b86081ce8ae4894e4ac08ef8c47ab
+           bcc strip [2.3075,2.3125] M=13 N=20000 terms=528 slack=[0.09095234 +/- 8.71e-14] leaves=277992 first_order=244584 second_order=33408 certified=True worst_lower_bound=[7.4518077e-8 +/- 1.34e-13]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] fcc     s=1.99 pad=0.07 (  22.2s, rc=0): fcc sigma=1.9900 CERT_NO_ZERO(f64) nodes=151299 open=0 min|Ztrunc| centre=1.7336 slack=0.8614 certified_volume=1.000000
+  [CHECK ] fcc     [1.9875,1.9925] (  12.4s, rc=0) sha=71b33f9a5b8aa8d42af7edda2f7c5c4c61d1a78818c26fd050aab6f5580ed68d
+           fcc strip [1.9875,1.9925] M=13 N=20000 terms=661 slack=[0.8270530 +/- 9.51e-13] leaves=75650 first_order=40608 second_order=35042 certified=True worst_lower_bound=[1.0675676e-4 +/- 1.49e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] perovA  s=2.45 pad=0.10 (   4.1s, rc=0): perovA sigma=2.4500 CERT_NO_ZERO(f64) nodes=25719 open=0 min|Ztrunc| centre=1.2826 slack=0.3833 certified_volume=1.000000
+  [CHECK ] perovA  [2.4475,2.4525] (   2.2s, rc=0) sha=cfae4df0b334882218825aa011c89ef6348500b9e56a45d30af306121a7bcb29
+           perovA strip [2.4475,2.4525] M=13 N=20000 terms=724 slack=[0.3124811 +/- 6.13e-13] leaves=12860 first_order=11158 second_order=1702 certified=True worst_lower_bound=[2.6687409e-6 +/- 1.18e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] perovO  s=2.01 pad=0.23 (  11.3s, rc=0): perovO sigma=2.0100 CERT_NO_ZERO(f64) nodes=66915 open=0 min|Ztrunc| centre=3.1779 slack=2.1455 certified_volume=1.000000
+  [CHECK ] perovO  [2.0075,2.0125] (   7.1s, rc=0) sha=8778aba3204f42af9942158b0122b298f002d762b1ba681c5da358e63e45248f
+           perovO strip [2.0075,2.0125] M=13 N=20000 terms=789 slack=[1.980979 +/- 3.01e-12] leaves=33458 first_order=17622 second_order=15836 certified=True worst_lower_bound=[7.7328612e-5 +/- 4.22e-12]
+           control STRIP_CERTIFIED: pass
+  [SEARCH] perovB  s=1.97 pad=0.25 (  14.7s, rc=0): perovB sigma=1.9700 CERT_NO_ZERO(f64) nodes=102995 open=0 min|Ztrunc| centre=5.3896 slack=3.7902 certified_volume=1.000000
+  [CHECK ] perovB  [1.9675,1.9725] (   9.0s, rc=0) sha=5efc8534b65b81ea3e0093ee7b9ec7d01b24e14aadfb95a0395b7d4bbf1fd398
+           perovB strip [1.9675,1.9725] M=13 N=20000 terms=656 slack=[3.652702 +/- 4.93e-12] leaves=51498 first_order=24680 second_order=26818 certified=True worst_lower_bound=[1.1334945e-4 +/- 6.88e-12]
+           control STRIP_CERTIFIED: pass
+UTC_END=2026-12-23T11:43:49Z

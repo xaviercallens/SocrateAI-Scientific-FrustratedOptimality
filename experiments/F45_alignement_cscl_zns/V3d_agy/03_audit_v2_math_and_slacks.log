@@ -1,0 +1,37 @@
+=== 1. Constant-sign check on [Tc, 6*Tc] for G1 and G2 ===
+  cscl: G1(v) > 0 and G2(t) < 0 confirmed on v,t in {1,8,38,50,300}; |qseries - modular_theta| at 10: G1=[+/- 1.01e-601], G2=[+/- 1.94e-601]
+  zns : G1(v) > 0 and G2(t) < 0 confirmed on v,t in {1,8,38,50,300}; |qseries - modular_theta| at 10: G1=[+/- 6.72e-602], G2=[+/- 1.84e-601]
+
+=== 2. Check truncation at 6*Tc vs docstring claim 'relative e^(-5 a Tc)' ===
+  d1 cscl c=1.51 Tc1=38 j= 0: rel_rem=[9.6734e-261 +/- 2.66e-266], e^(-5 a1 Tc1)=[5.8680e-260 +/- 3.61e-265], ratio(actual / e^-5aTc)=[0.164849 +/- 4.30e-7]
+  d1 cscl c=1.51 Tc1=38 j=24: rel_rem=[1.4110e-257 +/- 1.11e-262], e^(-5 a1 Tc1)=[5.8680e-260 +/- 3.61e-265], ratio(actual / e^-5aTc)=[240.453 +/- 3.60e-4]
+  d1 zns  c=1.51 Tc1=50 j= 0: rel_rem=[2.4921e-257 +/- 4.00e-262], e^(-5 a1 Tc1)=[1.5116e-256 +/- 1.13e-261], ratio(actual / e^-5aTc)=[0.164864 +/- 3.76e-7]
+  d1 zns  c=1.51 Tc1=50 j=24: rel_rem=[2.6196e-254 +/- 3.63e-259], e^(-5 a1 Tc1)=[1.5116e-256 +/- 1.13e-261], ratio(actual / e^-5aTc)=[173.303 +/- 4.99e-4]
+  d2 cscl c=2.00 Tc2=31 j= 0: rel_rem=[2.1974e-634 +/- 6.83e-640], e^(-5 a2 Tc2)=[3.6728e-635 +/- 1.54e-640], ratio(actual / e^-5aTc)=[5.98294 +/- 4.94e-6]
+  d2 cscl c=2.00 Tc2=31 j=24: rel_rem=[5.1161e-630 +/- 3.53e-636], e^(-5 a2 Tc2)=[3.6728e-635 +/- 1.54e-640], ratio(actual / e^-5aTc)=[1.39297e+5 +/- 0.481]
+  d2 zns  c=2.00 Tc2=31 j= 0: rel_rem=[2.1974e-634 +/- 6.83e-640], e^(-5 a2 Tc2)=[3.6728e-635 +/- 1.54e-640], ratio(actual / e^-5aTc)=[5.98294 +/- 4.94e-6]
+  d2 zns  c=2.00 Tc2=31 j=24: rel_rem=[5.1161e-630 +/- 3.53e-636], e^(-5 a2 Tc2)=[3.6728e-635 +/- 1.54e-640], ratio(actual / e^-5aTc)=[1.39297e+5 +/- 0.481]
+
+=== 3. Audit PREC = 800 cancellation in ref.G2(kind, t) & Tc2 breakdown threshold ===
+  At PREC=800, Tc2=31, j=24: acb.integral evals=760, d2*24! = [2.5370845e-113 +/- 2.20e-122]
+    relative radius d2.rad()/d2.mid() = [5.2289e-108 +/- 5.42e-114]  (vs requested rel_tol = [1.6489e-229 +/- 3.41e-234])
+  PREC=800 breakdown probe Tc2=50: d2=[9.3812e-204 +/- 4.29e-209], (d2 > 0) = True
+  PREC=800 breakdown probe Tc2=55: d2=[3.5312e-224 +/- 1.74e-229], (d2 > 0) = True
+  PREC=800 breakdown probe Tc2=56: d2=[2.9014e-228 +/- 4.07e-233], (d2 > 0) = True
+  PREC=800 breakdown probe Tc2=57: d2=[2.3832e-232 +/- 8.58e-237], (d2 > 0) = True
+  PREC=800 breakdown probe Tc2=58: d2=[+/- 3.73e-236], (d2 > 0) = True
+  PREC=800 breakdown probe Tc2=60: d2=[+/- 1.89e-236], (d2 > 0) = False
+
+=== 4. Independent 2000-bit recomputation of slacks vs v2's (47.7, 47.7, 1.05) ===
+  [GL convergence check cscl 1.51 j= 0] |10p-20p|/20p: d1=[1.73e-18 +/- 5.29e-22], d2=[2.81e-8 +/- 1.68e-11]
+  [GL convergence check cscl 1.51 j=24] |10p-20p|/20p: d1=[2.99e-19 +/- 1.58e-22], d2=[1.75e-8 +/- 3.80e-11]
+  Max relative difference |d1_v2 - d1_true_2000bit| / d1_true = [2.0381e-18 +/- 2.27e-23]
+  Max relative difference |d2_v2 - d2_true_2000bit| / d2_true = [2.8117e-8 +/- 2.17e-13]
+  Independent min slack end-to-end (A): 47.680212012375  at (kind=cscl, c=1.51, j=0)  [v2 prints 47.7]
+  Independent min slack t1            : 47.680211903056  at (kind=cscl, c=1.51, j=0)  [v2 prints 47.7]
+  Independent min slack t2            : 1.050006281945  at (kind=cscl, c=1.51, j=0)  [v2 prints 1.05]
+
+=== 5. Check load(edit) C-bypass and StopIteration behavior ===
+  v2.load(('        tail = t1 + t2\n', '        tail = t1\n')) succeeded without C failure: module=f45b_fine_under_test
+  v2.load(('        tail = t1 + t2\n', '        tail_sum = t1 + t2\n')) raised unhandled StopIteration (not caught=True)
+audit_v2_math: rc=0 wall=74.60s

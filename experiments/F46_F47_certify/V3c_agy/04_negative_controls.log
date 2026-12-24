@@ -1,0 +1,58 @@
+=== UTC 2026-12-23T19:28:54Z : Task 4 negative controls ===
+--- [4A-1] Strip it must NOT certify: lower strip [1.9975, 2.0025] ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 3573942, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.18878438 +/- 5.11e-15]', 'lower_s1': '[0.18142646 +/- 8.53e-14]'}
+cuprite strip [1.9975,2.0025] M=13 N=20000 terms=339 slack=[0.3701090 +/- 1.14e-13] leaves=3573942 first_order=0 second_order=0 certified=False worst_lower_bound=[-0.21704424 +/- 1.58e-13]
+control STRIP_CERTIFIED: FAIL
+real 10.21
+user 8.54
+sys 1.60
+rc_4a1=1 (expected 1)
+--- [4A-2] Strip it must NOT certify: over-wide strip [2.0950, 2.1050] (width 0.010 > pad budget) ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 3573942, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.060246545 +/- 2.17e-15]', 'lower_s1': '[0.057715749 +/- 3.43e-14]'}
+cuprite strip [2.0950,2.1050] M=13 N=20000 terms=339 slack=[0.1748795 +/- 5.75e-14] leaves=3573942 first_order=1 second_order=3 certified=False worst_lower_bound=[-0.0034893780 +/- 9.91e-14]
+control STRIP_CERTIFIED: FAIL
+real 9.35
+user 8.34
+sys 0.99
+rc_4a2=1 (expected 1)
+--- [4B-1] Deleted leaf (physical JSON mutation in Normal mode, middle leaf removed) ---
+  File "<string>", line 8
+    print(f"Created mutated cert: original leaves={n0}, dropped index={mid} (depth={len(dropped)}), remaining={len(d[\"leaves\"])}")
+                                                                                                                      ^
+SyntaxError: unexpected character after line continuation character
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: FAIL read error: No such file or directory (os error 2)
+NO VERDICT: control failure in C0_cert_header
+real 0.01
+user 0.00
+sys 0.00
+rc_4b1=2 (expected 2)
+--- [4B-2] Built-in drop_leaf mode ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 3573941, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+real 7.39
+user 6.45
+sys 0.93
+rc_4b2=2 (expected 2)
+--- [Bonus] Soundness self-check (--sound: C5 & C6 on actual cert) ---
+control PI: pass [3.141592653589793 +/- 4.44e-16]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'cuprite'}
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 3573942, 'exact_partition': true}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.018149445 +/- 6.25e-16]', 'lower_2.2': '[0.017331438 +/- 1.09e-14]', 'tail_s1': '[0.058530914 +/- 1.87e-15]', 'lower_s1': '[0.056067785 +/- 3.33e-14]'}
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.00351816 +/- 1.99e-16]', 'slack_decomposition': true}
+real 9.46
+user 8.54
+sys 0.91
+rc_sound=0 (expected 0)
+--- Cleanup >200 MB certificate files ---
+Verify no files >200M remain in OUT:
+=== UTC 2026-12-23T19:29:31Z : Task 4 & cert cleanup done ===

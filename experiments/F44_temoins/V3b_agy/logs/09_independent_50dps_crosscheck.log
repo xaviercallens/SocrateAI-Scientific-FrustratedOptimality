@@ -1,0 +1,17 @@
+=== Independent 65-digit radix-10 Decimal cross-check of W3 and W2 intervals ===
+PI: 60d_dec=3.14159265358979324 | printed=[3.141592653589793 +/- 4.44e-16] | |diff|=2.385e-16 <= rad+0.5ulp_print=9.440e-16 -> PASS
+W3 tail_4.5: 60d_dec=0.254994776278875055 | printed=[0.25499478 +/- 1.14e-13] | |diff|=3.721e-9 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W3 lower_4.5: 60d_dec=0.217239163703652461 | printed=[0.21723916 +/- 7.02e-14] | |diff|=3.704e-9 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W3 tail_s1(4.4475): 60d_dec=0.479195049976737083 | printed=[0.47919505 +/- 2.15e-13] | |diff|=2.326e-11 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W3 lower_s1(4.4475): 60d_dec=0.407384811408749398 | printed=[0.40738481 +/- 1.17e-13] | |diff|=1.409e-9 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W3 decomposition (radix-10): tail=0.479195049977, NS=3.89142383691, E=0.133325419044
+W3 slack([4.4475,4.4525]): 60d_dec=4.50394430593224553 | printed=[4.503944 +/- 4.46e-12] | |diff|=3.059e-7 <= rad+0.5ulp_print=5.000e-7 -> PASS
+W3 neg slack([4.3975,4.4025]): 60d_dec=6.29017204813118523 | printed=[6.290172 +/- 8.55e-12] | |diff|=4.813e-8 <= rad+0.5ulp_print=5.000e-7 -> PASS
+W2 tail_1.5: 60d_dec=0.135985875685045817 | printed=[0.13598588 +/- 3.64e-15] | |diff|=4.315e-9 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W2 lower_1.5: 60d_dec=0.132433509289255106 | printed=[0.13243351 +/- 2.09e-14] | |diff|=7.107e-10 <= rad+0.5ulp_print=5.000e-9 -> PASS
+W2 tail_s1(2.0475): 60d_dec=0.000289910073140754172 | printed=[2.8991007e-4 +/- 1.07e-17] | |diff|=3.141e-12 <= rad+0.5ulp_print=5.000e-12 -> PASS
+W2 lower_s1(2.0475): 60d_dec=0.000278641240093236205 | printed=[2.7864124e-4 +/- 7.99e-17] | |diff|=9.324e-14 <= rad+0.5ulp_print=5.000e-12 -> PASS
+W2 decomposition (radix-10): tail=0.000289910073141, NS=0.116200482032, E=0.0134739534058
+W2 slack([2.0475,2.0525]): 60d_dec=0.129964345510904598 | printed=[0.1299643 +/- 7.13e-14] | |diff|=4.551e-8 <= rad+0.5ulp_print=5.000e-8 -> PASS
+W2(b) slack([1.9950,2.0050]): 60d_dec=0.174552450228235577 | printed=[0.1745525 +/- 1.40e-13] | |diff|=4.977e-8 <= rad+0.5ulp_print=5.000e-8 -> PASS
+ALL 13 INDEPENDENT 65-DIGIT RADIX-10 DECIMAL ENCLOSURE CHECKS PASSED
