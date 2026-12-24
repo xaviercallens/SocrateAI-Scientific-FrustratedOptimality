@@ -21,7 +21,7 @@
 \title{\textbf{Demi-plans sans zéro et zéros alignés sur les battements\\ des sommes de réseau chargées}\\[0.4em]
 \large Calcul certifié (arithmétique de boules) et énoncés vérifiés par le noyau (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Version du 23 décembre 2026, non relue par des pairs.\\
+\small Version du 24 décembre 2026, non relue par des pairs.\\
 \small Traduction de la version anglaise (\nolinkurl{paper/article_charged_lattice_zeros.tex}), qui fait foi.\\
 \small Préparé avec l'aide d'une IA (Claude, Anthropic) ; voir la section~\ref{sec:disclosure}.}
 \date{}
@@ -544,14 +544,31 @@ L'énoncé d'alignement ne dit rien d'eux ; étendre $\mathcal R$ vers la gauche
 \item \emph{Pourquoi ces zéros, pourquoi là.} Aucune théorie que nous connaissions ne prédit le supremum $\sigma_X$ des parties réelles des
 zéros. Les balayages en flottant trouvent des zéros jusqu'à $\Re s\approx2,01$ (CsCl), contre $2,310$ certifié ; l'écart entre le plus grand
 zéro trouvé et le demi-plan certifié est ouvert pour les trois cristaux.
+\item \emph{Calculs faits après cet article, hors de ses énoncés.} Trois suites préenregistrées sont dans le dépôt. Nous les signalons
+parce que l'une d'elles affaiblit l'observation d'alignement.
+(a)~\emph{Alignement pour CsCl et la blende} (\nolinkurl{experiments/F45_alignement_cscl_zns}). Avec les périodes $2\pi/\log(4/3)$ et
+$2\pi/\log(8/3)$ de leurs deux premières couches, un comptage certifié trouve $9$ zéros de $Z_{\mathrm{CsCl}}$ dans $1,55\le\sigma\le2,31$,
+$200\le t\le500$ et $11$ zéros de $Z_{\mathrm{ZnS}}$ dans $1,55\le\sigma\le2,20$, $200\le t\le360$, chacun isolé dans une boîte certifiée.
+Les $11$ zéros de la blende sont à moins d'un dixième de période d'un multiple de la période ; seuls $6$ des $9$ zéros de CsCl le sont,
+ce qui manque le seuil préenregistré, et le témoin de mauvaise période a lui aussi échoué pour CsCl ($7$ sur $9$ alignés avec
+$2\pi/\log 2$). L'alignement n'est donc pas une propriété générale de ces sommes. La seconde famille de modèles a recompté les deux
+fenêtres avec son propre certifieur ; deux des cinq sous-rectangles de CsCl ont été lancés par le producteur avec le programme du
+vérificateur.
+(b)~\emph{Autres structures} (\nolinkurl{experiments/F46_F47_certify}, \nolinkurl{F48_wurtzite}). Pour les sommes non chargées cubique
+simple, centrée et à faces centrées, pour la cuprite et pour les trois origines de la pérovskite cubique, une bande de largeur $0,005$
+centrée $0,05$ sous le seuil de dominance est certifiée sans zéro et a été rejouée par la seconde famille ; pour la wurtzite idéale,
+une bande de largeur $0,001$. Ce sont des bandes isolées, pas des demi-plans.
+(c)~\emph{Témoins} (\nolinkurl{experiments/F44_temoins}). La méthode a été lancée sur des sommes dont les zéros sont connus en forme
+close et n'a certifié aucune bande qui les contient.
+Aucun palier n'est posé sur ces résultats.
 \end{enumerate}
 
 \section{Données, code et déclaration}\label{sec:disclosure}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Code et données.} Tout est dans le dépôt \texttt{SocrateAI-Scientific-FrustratedOptimality}, [version de référence à fixer avant soumission]. DOI de concept Zenodo
-\href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382} ; la dernière version publiée, 3.14.0
+\item \emph{Code et données.} Tout est dans le dépôt \texttt{SocrateAI-Scientific-FrustratedOptimality}, version 3.16.0 (tag git \texttt{v3.16.0}), qui contient cet article. DOI de concept Zenodo
+\href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382} ; la dernière version déposée sur Zenodo, 3.14.0
 (\href{https://doi.org/10.5281/zenodo.25466128}{10.5281/zenodo.25466128}), ne contient encore ni les demi-plans de CsCl et de la blende,
-ni cet article.
+ni cet article, et la version 3.16.0 n'a pas encore de DOI propre.
 \item \emph{Où regarder.} Demi-plans : \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} et \nolinkurl{F42_smooth_torus}.
 Zéros : \nolinkurl{F22b_crystal_zeros} et \nolinkurl{F22c_crystals_why}. Alignement : \nolinkurl{F37_harmonic_localisation} et
 \nolinkurl{F40_beat_outofsample}. Lean : \nolinkurl{lean/Harmonic}. Le journal de labo daté du programme, avec les tours ratés et les
