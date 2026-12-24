@@ -23,7 +23,7 @@
 \title{\textbf{Zero-free half-planes of charged lattice sums\\ and beat-aligned zeros of rock salt}\\[0.4em]
 \large Certified computation (ball arithmetic) and kernel-checked statements (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Draft of 24 December 2026, submitted for human review; not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
+\small Version of 24 December 2026, read and approved by the author,\\ \small who is responsible for its content; not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
 \date{}
 
 \begin{document}
@@ -49,7 +49,7 @@ Lean~4 kernel-checked theorems turn one certified zero into infinitely many zero
 ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$; these consequences are classical in substance (Bohr,
 Jessen--Tornehave), and only their formal statement is new here. All computations were preregistered. An independent AI verifier of a second model family replayed all of them; for the rock-salt zero
 of Theorem~\ref{thm:zeros} and for the in-sample part of the alignment count ($t\le11.1\,T_2$) it used certifiers of its own, with independent
-code and precision, and found the same zero and the same integer counts. No human has yet reviewed them; we state this status for each result (Table~\ref{tab:status}).
+code and precision, and found the same zero and the same integer counts. The author has read and approved this article; no mathematician other than the author has read the proofs. We state this status for each result (Table~\ref{tab:status}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -106,7 +106,7 @@ The charged lattice sums have no zero in the following half-planes:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item Every certificate was replayed by an independent verifier of another AI family, with an independently written checker for CsCl and zinc blende.
 The dominance thresholds were also recomputed with exact integer coefficients and exact rational $\sigma$ (Section~\ref{sec:method}).
-\item No human has checked the proofs.
+\item No mathematician other than the author has checked the proofs.
 \item The first-shell dominance bounds $2.29$, $2.363$ and $2.2065$ cover the half-planes beyond the certified strips.
 \item The zinc blende target $2.17$ was not reached. The six strips between $2.170$ and $2.200$ failed the ball-arithmetic check, although the
 floating-point search had accepted them (Section~\ref{sec:limits}).
@@ -444,7 +444,7 @@ Thm~\ref{thm:lean} & recompilation, axiom audit of every constant & confirmed\\
 family, a referee report on a draft of this article (\texttt{v2\_gemini\_2026-12-21/article\_review/}), recomputed the dominance thresholds, the three
 Rouch\'e certificates and several zeros of Table~\ref{tab:zeros} with independent mpmath code; its corrections are included here. A fourth report
 (\texttt{v2\_gemini\_2026-12-21/table3\_closure/}) supplies the two rows that an earlier draft left open (Theorem~\ref{thm:zeros} for NaCl and Theorem~\ref{thm:alignment} for $t\le11.1\,T_2$). ``Confirmed'' means replayed or recomputed by the verifier with the same
-result; it does not mean reviewed by a human.}\label{tab:status}
+result; it does not mean read by a mathematician other than the author.}\label{tab:status}
 \end{table}
 
 \section{Related work}\label{sec:lit}
@@ -477,8 +477,9 @@ that none exists. The search is recorded in \nolinkurl{experiments/LIT_REVIEW_20
 
 \section{Limits and open problems}\label{sec:limits}
 \begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
-\item \emph{Human review.} Every check so far was made by AI models. The proofs need a mathematician's reading before any tier is set, and the references
-marked $\dagger$ must be read before submission. A companion in French, \nolinkurl{paper/cristaux_a_la_main_fr.tex}, redoes every reduction of
+\item \emph{Human review.} Every recomputation was made by AI models. The author has read and approved the article (24 December 2026) and
+answers for it; the proofs have not been read by a second mathematician, no tier of confidence is set, and the references marked $\dagger$ are
+cited from their bibliographic data. A companion in French, \nolinkurl{paper/cristaux_a_la_main_fr.tex}, redoes every reduction of
 Section~\ref{sec:method} by hand. A French translation is \nolinkurl{paper/article_charged_lattice_zeros_fr.tex}.
 \item \emph{Zinc blende down to $2.17$.} The failed strips had f64 margins of order $10^{-4}$. The search underestimated the checker's slack ($0.0878$ against
 $0.0882$), and the checker found leaves with margins $-2\cdot10^{-5}$ to $-10^{-4}$ (it stops at the first failing leaf). A search that computes exactly the checker's slack, and keeps a margin above the measured
@@ -514,17 +515,17 @@ No tier is set on any of these.
 
 \section{Data, code and disclosure}\label{sec:disclosure}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality}, release 3.16.1 (git tag \texttt{v3.16.1}), which contains this article.
+\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality}, release 3.16.2 (git tag \texttt{v3.16.2}), which contains this article.
 Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}; the latest version deposited on Zenodo,
 3.14.0 (\href{https://doi.org/10.5281/zenodo.25466128}{10.5281/zenodo.25466128}), does not yet contain the CsCl and zinc-blende half-planes
-nor this article, and release 3.16.1 has no DOI of its own yet.
+nor this article, and release 3.16.2 has no DOI of its own yet.
 \item \emph{Where to look.} Half-planes: \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} and \nolinkurl{F42_smooth_torus}. Zeros:
 \nolinkurl{F22b_crystal_zeros} and \nolinkurl{F22c_crystals_why}. Alignment: \nolinkurl{F37_harmonic_localisation} and \nolinkurl{F40_beat_outofsample}. Lean:
 \nolinkurl{lean/Harmonic}. The full dated record of the programme, including failed rounds and retractions, is the lab journal
 \nolinkurl{paper/frustrated_optimization_programme.tex}.
 \item \emph{Toolchain.} Lean v4.34.0-rc2; Mathlib \texttt{85e3a25e}; python-flint (Arb).
 \item \emph{AI assistance.} The computations, proofs and text were produced with an AI model (Claude, Anthropic) and verified by a model of another
-family (Gemini, Google), under the author's direction. The author is responsible for the content and has not yet set any tier of confidence.
+family (Gemini, Google), under the author's direction. The author has read and approved the article, is responsible for its content, and has not yet set any tier of confidence.
 \end{itemize}
 
 \begin{thebibliography}{99}\small
@@ -553,5 +554,5 @@ with applications to lattice theory}, preprint, arXiv:2612.10574 (2026) (partly 
 126611; arXiv:1909.07112 (abstract read).
 \bibitem{SW09} E.~Saias, A.~Weingartner, \emph{Zeros of Dirichlet series with periodic coefficients}, Acta Arith.\ 140 (2009) 335--344.
 \end{thebibliography}
-\noindent\footnotesize $^\dagger$ Cited from bibliographic data; to be re-read before submission.
+\noindent\footnotesize $^\dagger$ Cited from bibliographic data.
 \end{document}

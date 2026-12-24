@@ -117,3 +117,9 @@ certified for rock salt only. The companion `cristaux_a_la_main_fr.tex` and the 
 ## Addendum 8 (24 Dec 2026) — release 3.16.1
 The article, README, CITATION.cff and .zenodo.json name release 3.16.1 (tag v3.16.1), the first release that carries the new title and
 addenda 6 and 7. Release 3.16.0 is left as it was. No Zenodo version is published by this change.
+
+## Addendum 9 (24 Dec 2026): author's review
+
+Xav stated on 24 Dec 2026 that he has reviewed and approves the article and is responsible for it. Title page, abstract, reservation list, status-table caption, limitation on human review, disclosure and the dagger note now say: read and approved by the author; no mathematician other than the author has read the proofs; no tier set; dagger references cited from bibliographic data. No result, number or tier changed. Wording chosen by the producer (Claude) from that statement.
+
+Release 3.16.2 (tag v3.16.2) is the first that carries this wording; article, README, CITATION.cff and .zenodo.json name it.
