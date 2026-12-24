@@ -20,10 +20,10 @@
 \newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}\newcommand{\T}{\mathbb{T}}
 \newcommand{\abs}[1]{\left\lvert #1\right\rvert}
 
-\title{\textbf{Zero-free half-planes and beat-aligned zeros\\ of charged lattice sums}\\[0.4em]
+\title{\textbf{Zero-free half-planes of charged lattice sums\\ and beat-aligned zeros of rock salt}\\[0.4em]
 \large Certified computation (ball arithmetic) and kernel-checked statements (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Draft of 24 December 2026, not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
+\small Draft of 24 December 2026, submitted for human review; not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
 \date{}
 
 \begin{document}
@@ -42,7 +42,8 @@ $\Re s\ge2.200$ (zinc blende), improving the first-shell dominance bounds $2.29$
 \item \emph{An observation on alignment.} For rock salt, in the rectangle $1.55\le\sigma\le2.30$, $0\le t\le16.1\,T_2$ with
 $T_2=2\pi/\log2$ (the certificates use a rational approximation, Theorem~\ref{thm:alignment}), a certified count finds seven zeros, all within $0.1\,T_2$ of a multiple of $T_2$, the beat period of the two first shells.
 The out-of-sample part of this test holds a single zero ($p=0.2$ under a uniform null); we report the alignment as an observation in a
-finite window, not as an established property.
+finite window, not as an established property. A later certified count, outside the claims of this article, finds the same alignment
+for zinc blende ($11$ zeros of $11$) but not for CsCl ($6$ of $9$): it is not a general property of these sums (Section~\ref{sec:limits}).
 \end{enumerate}
 Lean~4 kernel-checked theorems turn one certified zero into infinitely many zeros in a thin vertical strip, with relatively dense
 ordinates and, for rock salt, a count between $c_1T$ and $c_2T$ up to height $T$; these consequences are classical in substance (Bohr,
@@ -166,7 +167,7 @@ window of height about $146$; it says nothing for larger $t$. Which bands are oc
 
 \paragraph{How much evidence is this?} The bands $\abs{t-kT_2}\le0.1\,T_2$ cover $20\%$ of each period. If the fractional parts $t/T_2-\lfloor t/T_2\rceil$
 of the zeros were independent and uniform, all seven zeros would fall in the bands with probability $0.2^7\approx1.3\cdot10^{-5}$; for the six
-in-sample zeros alone $0.2^6\approx6.4\cdot10^{-5}$; for the single out-of-sample zero $0.2$. These numbers must be read with three reservations.
+in-sample zeros alone $0.2^6\approx6.4\cdot10^{-5}$; for the single out-of-sample zero $0.2$. These numbers must be read with four reservations.
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item \emph{The in-sample prediction is not a test.} It was written from a floating-point scan that had already located these zeros; the certified
 count confirms the scan, it does not test a hypothesis formed beforehand. Only the out-of-sample window is a test, and with one zero it carries no
@@ -181,6 +182,9 @@ replayed it blind and found the same split (\nolinkurl{experiments/F44_temoins})
 \item \emph{A narrower band is a posteriori.} Only membership in the bands $\pm0.1\,T_2$ is certified. The floating-point offsets of the seven
 zeros satisfy $\abs{t/T_2-k}\le0.048$ (Table~\ref{tab:zeros}); a band $\pm0.05\,T_2$ would be chosen after seeing the data and is not a prediction.
 The three zeros with $\sigma<1.55$, also close to multiples of $T_2$, come from a scan outside $\mathcal R$ and add no evidence.
+\item \emph{Other crystals do not all behave alike.} The same band statistic, computed afterwards for CsCl and zinc blende with the beat
+periods of their own first two shells, holds for zinc blende and fails for CsCl (Section~\ref{sec:limits}, item~7). The observation is about
+rock salt in this window; it is not a law for charged lattice sums.
 \end{itemize}
 We therefore report the alignment as a certified observation in a finite window, not as an established property.
 
@@ -478,10 +482,12 @@ marked $\dagger$ must be read before submission. A companion in French, \nolinku
 Section~\ref{sec:method} by hand. A French translation is \nolinkurl{paper/article_charged_lattice_zeros_fr.tex}.
 \item \emph{Zinc blende down to $2.17$.} The failed strips had f64 margins of order $10^{-4}$. The search underestimated the checker's slack ($0.0878$ against
 $0.0882$), and the checker found leaves with margins $-2\cdot10^{-5}$ to $-10^{-4}$ (it stops at the first failing leaf). A search that computes exactly the checker's slack, and keeps a margin above the measured
-f64/Arb gap, is the next step.
+f64/Arb gap, is the next step. Such a rule (the margin is measured on the quantity the checker computes) was written afterwards for other
+structures (\nolinkurl{experiments/F46_F47_certify}); it has not been run on these six strips.
 \item \emph{Power of the alignment test.} The out-of-sample window holds a single zero, whose floating-point position was available beforehand
 (Section~\ref{sec:results}); it gives no statistical evidence. A test with power needs a new window or new crystals, preregistered with a
-negative witness (a wrong period) and a statistic over many bands.
+negative witness (a wrong period) and a statistic over many bands. One such test on two other crystals was run afterwards and is
+summarised in item~7: it does not support a general alignment.
 \item \emph{Lean coverage.} The certified zeros enter Theorem~\ref{thm:lean} as hypotheses. A kernel check of the certificates
 themselves is open. Part (c) needs $f(1)\ne0$, so it excludes CsCl and zinc blende; replacing $f(1)$ by the first nonzero coefficient should remove this
 restriction.

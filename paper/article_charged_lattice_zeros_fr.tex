@@ -18,10 +18,10 @@
 \newcommand{\R}{\mathbb{R}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\C}{\mathbb{C}}\newcommand{\T}{\mathbb{T}}
 \newcommand{\abs}[1]{\left\lvert #1\right\rvert}
 
-\title{\textbf{Demi-plans sans zéro et zéros alignés sur les battements\\ des sommes de réseau chargées}\\[0.4em]
+\title{\textbf{Demi-plans sans zéro des sommes de réseau chargées\\ et zéros du sel gemme alignés sur les battements}\\[0.4em]
 \large Calcul certifié (arithmétique de boules) et énoncés vérifiés par le noyau (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Version du 24 décembre 2026, non relue par des pairs.\\
+\small Version du 24 décembre 2026, soumise à relecture humaine ; non relue par des pairs.\\
 \small Traduction de la version anglaise (\nolinkurl{paper/article_charged_lattice_zeros.tex}), qui fait foi.\\
 \small Préparé avec l'aide d'une IA (Claude, Anthropic) ; voir la section~\ref{sec:disclosure}.}
 \date{}
@@ -43,7 +43,9 @@ $\Re s\ge2,310$ (CsCl) et $\Re s\ge2,200$ (blende), qui améliorent les bornes d
 \item \emph{Une observation sur l'alignement.} Pour le sel gemme, dans le rectangle $1,55\le\sigma\le2,30$, $0\le t\le16,1\,T_2$ avec
 $T_2=2\pi/\log2$ (les certificats utilisent une approximation rationnelle, théorème~\ref{thm:alignment}), un comptage certifié trouve sept zéros, tous à moins de $0,1\,T_2$ d'un multiple de $T_2$, la période de battement des deux
 premières couches. La partie hors échantillon de ce test ne contient qu'un zéro ($p=0,2$ sous une hypothèse nulle uniforme) ; nous
-rapportons l'alignement comme une observation dans une fenêtre finie, non comme une propriété établie.
+rapportons l'alignement comme une observation dans une fenêtre finie, non comme une propriété établie. Un comptage certifié ultérieur,
+hors des énoncés de cet article, retrouve cet alignement pour la blende ($11$ zéros sur $11$) mais pas pour CsCl ($6$ sur $9$) : ce n'est
+pas une propriété générale de ces sommes (section~\ref{sec:limits}).
 \end{enumerate}
 Des théorèmes Lean~4 vérifiés par le noyau transforment un zéro certifié en une infinité de zéros dans une bande verticale fine,
 d'ordonnées relativement denses et, pour le sel gemme, en nombre compris entre $c_1T$ et $c_2T$ jusqu'à la hauteur $T$ ; ces conséquences
@@ -183,7 +185,7 @@ Quelles bandes sont occupées ($k=1, 4, 5, 8,\dots$) n'est pas prédit.
 \paragraph{Quel poids de preuve ?} Les bandes $\abs{t-kT_2}\le0,1\,T_2$ couvrent $20\,\%$ de chaque période. Si les parties fractionnaires
 $t/T_2-\lfloor t/T_2\rceil$ des zéros étaient indépendantes et uniformes, les sept zéros tomberaient tous dans les bandes avec la probabilité
 $0,2^7\approx1,3\cdot10^{-5}$ ; pour les six zéros d'apprentissage seuls, $0,2^6\approx6,4\cdot10^{-5}$ ; pour l'unique zéro hors échantillon,
-$0,2$. Ces nombres se lisent avec trois réserves.
+$0,2$. Ces nombres se lisent avec quatre réserves.
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
 \item \emph{La prédiction d'apprentissage n'est pas un test.} Elle a été écrite à partir d'un balayage flottant qui avait déjà localisé ces
 zéros ; le comptage certifié confirme le balayage, il ne teste pas une hypothèse formée à l'avance. Seule la fenêtre hors échantillon est un
@@ -200,6 +202,10 @@ détruirait l'alignement, a échoué. La seconde famille l'a rejoué à l'aveugl
 des sept zéros vérifient $\abs{t/T_2-k}\le0,048$ (tableau~\ref{tab:zeros}) ; une bande $\pm0,05\,T_2$ serait choisie après avoir vu les
 données et n'est pas une prédiction. Les trois zéros avec $\sigma<1,55$, eux aussi proches de multiples de $T_2$, viennent d'un balayage
 hors de $\mathcal R$ et n'ajoutent aucune preuve.
+\item \emph{Les autres cristaux ne se comportent pas tous de même.} La même statistique de bandes, calculée ensuite pour CsCl et la
+blende avec les périodes de battement de leurs deux premières couches, tient pour la blende et échoue pour CsCl
+(section~\ref{sec:limits}, point~7). L'observation porte sur le sel gemme dans cette fenêtre ; ce n'est pas une loi des sommes de
+réseau chargées.
 \end{itemize}
 Nous rapportons donc l'alignement comme une observation certifiée dans une fenêtre finie, non comme une propriété établie.
 
@@ -531,11 +537,12 @@ avant de fixer un niveau de confiance, et les références marquées $\dagger$ d
 \item \emph{La blende jusqu'à $2,17$.} Les bandes en échec avaient des marges flottantes de l'ordre de $10^{-4}$. La recherche sous-estimait le
 jeu du vérificateur ($0,0878$ contre $0,0882$), et le vérificateur a trouvé des feuilles de marge $-2\cdot10^{-5}$ à $-10^{-4}$ (il s'arrête
 à la première feuille fautive). Une recherche qui calcule exactement le jeu du vérificateur, avec une marge supérieure à l'écart mesuré
-entre flottant et Arb, est la prochaine étape.
+entre flottant et Arb, est la prochaine étape. Une telle règle (la marge se mesure sur la quantité que calcule le vérificateur) a été
+écrite ensuite pour d'autres structures (\nolinkurl{experiments/F46_F47_certify}) ; elle n'a pas été lancée sur ces six bandes.
 \item \emph{Puissance du test d'alignement.} La fenêtre hors échantillon ne contient qu'un zéro, dont la position flottante était
 disponible à l'avance (section~\ref{sec:results}) ; elle n'apporte aucune preuve statistique. Un test doté de puissance demande une
 nouvelle fenêtre ou de nouveaux cristaux, préenregistrés avec un témoin négatif (une période fausse) et une statistique sur de nombreuses
-bandes.
+bandes. Un tel test sur deux autres cristaux a été fait ensuite et est résumé au point~7 : il ne soutient pas un alignement général.
 \item \emph{Couverture Lean.} Les zéros certifiés entrent dans le théorème~\ref{thm:lean} comme hypothèses ; une vérification des
 certificats eux-mêmes par le noyau reste ouverte. La partie (c) exige $f(1)\ne0$ et exclut donc CsCl et la blende ; remplacer $f(1)$ par le
 premier coefficient non nul devrait lever cette restriction.

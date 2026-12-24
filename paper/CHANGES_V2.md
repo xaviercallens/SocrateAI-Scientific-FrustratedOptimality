@@ -92,3 +92,24 @@ What the final human reading still has to settle (nothing here can be closed by 
    counts of `\cite{`, `\ref{`, `\label{` in both languages.
 No theorem, number or status of Sections 1–7 changes. **Item 7 brings F44–F48 into the text for the first time: it waits for Xav's
 reading**, like the proofs, the † references and the tiers.
+
+## Addendum 6 (24 Dec 2026) — "improve and finish the article" (Xav)
+The article said in one place only (Limits, item 7) that the alignment fails for CsCl, while the abstract, the discussion of the evidence
+and the title still read as if it might be general. Four places now say it, with the same numbers (checked against
+`experiments/F45_alignement_cscl_zns/RESULT.md`: zinc blende 11 of 11, CsCl 6 of 9).
+1. **Abstract, item (iii)**: one sentence on the later count and its consequence.
+2. **"How much evidence is this?"**: a fourth reservation, "other crystals do not all behave alike"; "three reservations" becomes "four".
+3. **Limits, item 2** (zinc blende to 2.17): the margin rule asked for there now exists for other structures and has not been run on
+   these six strips.
+4. **Limits, item 3** (power of the test): the test on new crystals asked for there was run and does not support a general alignment.
+5. Title page: "submitted for human review".
+EN and FR rebuilt: 0 errors, 0 undefined references, 0 overfull boxes, 13 and 14 pages; `\cite{` 25, `\ref{` 52, `\label{` 22 in both.
+No theorem, number or status changes. Left to Xav: the title still says "beat-aligned zeros of charged lattice sums", which now
+overstates (the alignment is certified for rock salt, observed for zinc blende, refuted for CsCl); a title naming rock salt would be
+more exact. Also still open: human reading of the proofs, the † references, tiers, a DOI for the cited release.
+
+## Addendum 7 (24 Dec 2026) — title, on Xav's decision ("change le titre pour nommer le sel gemme")
+Title: "Zero-free half-planes of charged lattice sums and beat-aligned zeros of rock salt" (FR: « Demi-plans sans zéro des sommes de
+réseau chargées et zéros du sel gemme alignés sur les battements »). The half-planes concern the three crystals; the alignment is
+certified for rock salt only. The companion `cristaux_a_la_main_fr.tex` and the README quote the new title. The three PDFs were rebuilt
+(0 errors; 13, 14 and 11 pages). The PDFs attached to the GitHub release v3.16.0 keep the old title: the tag is not moved.
