@@ -29,3 +29,7 @@ Nothing here is a proof; nothing is presented as new (`../LITTERATURE_LS.md`). N
 - Third addendum (the margin m_a): not done.
 - The result files contain a field `first_avoided_crossing`; it is not used (false positives on unnormalised values).
 - Zero counts are sampled (step 0.02 on the line, 0.05 on the side), not certified.
+6. Setting A (`cfg_main_A.json`): a first launch was stopped by the end of a session during the horizontal segments; it was
+   restarted from the beginning, detached. 3676 s. Then the fine sweep C (step 0.0005, 927 s) and setting B (2970 s).
+7. Results and verdicts: `RESULT.md`. The frozen criteria were applied by `analyse.py`, written before the outputs existed
+   except for one edit made after the T = 80 trial (removal of an observation that had false positives).

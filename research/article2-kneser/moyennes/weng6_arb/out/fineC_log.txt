@@ -1,0 +1,54 @@
+config {"delta_num": 35, "delta_den": 100, "xmax": 200, "with_inv_sqrt2": true, "line_steps_per_unit": 50, "side_steps_per_unit": 20, "n_horizontal": 120, "a_millis": [70000, 70050, 70100, 70150, 70200, 70250, 70300, 70350, 70400, 70450, 70500, 70550, 70600, 70650, 70700, 70750, 70800, 70850, 70900, 70950, 71000, 71050, 71100, 71150, 71200, 71250, 71300, 71350, 71400], "heights": [80, 160], "sample_heights": [80, 160], "prec": 300, "NQ": 1400, "q_panel": 6, "n_sub": 8, "n_central": 48}
+setup 1 s; 30 values of a from 0.70000 to 0.71400
+  panel 0/29  3 s
+  panel 10/29  29 s
+  panel 20/29  56 s
+  central sub-panel 1/8  88 s
+  central sub-panel 2/8  98 s
+  central sub-panel 3/8  109 s
+  central sub-panel 4/8  119 s
+  central sub-panel 5/8  129 s
+  central sub-panel 6/8  139 s
+  central sub-panel 7/8  150 s
+  central sub-panel 8/8  159 s
+family built 161 s
+horizontal t = 1 done 178 s
+horizontal t = 80 done 195 s
+horizontal t = 160 done 213 s
+side j = 0/3181 223 s
+side done 559 s
+line j = 0/7951 562 s
+line j = 3200/7951 708 s
+line j = 6400/7951 854 s
+line done 927 s
+0.70000 T=80: 54/52/2 T=160: 141/121/20 (total/on line/off line)  raw [54.0, 141.0]
+0.70050 T=80: 54/52/2 T=160: 141/121/20 (total/on line/off line)  raw [54.0, 141.0]
+0.70100 T=80: 54/52/2 T=160: 141/121/20 (total/on line/off line)  raw [54.0, 141.0]
+0.70150 T=80: 54/52/2 T=160: 141/121/20 (total/on line/off line)  raw [54.0, 141.0]
+0.70200 T=80: 54/52/2 T=160: 141/123/18 (total/on line/off line)  raw [54.0, 141.0]
+0.70250 T=80: 54/52/2 T=160: 141/123/18 (total/on line/off line)  raw [54.0, 141.0]
+0.70300 T=80: 54/52/2 T=160: 141/121/20 (total/on line/off line)  raw [54.0, 141.0]
+0.70350 T=80: 53/51/2 T=160: 141/121/20 (total/on line/off line)  raw [53.0, 141.0]
+0.70400 T=80: 53/51/2 T=160: 141/121/20 (total/on line/off line)  raw [53.0, 141.0]
+0.70450 T=80: 53/51/2 T=160: 141/121/20 (total/on line/off line)  raw [53.0, 141.0]
+0.70500 T=80: 53/51/2 T=160: 141/121/20 (total/on line/off line)  raw [53.0, 141.0]
+0.70550 T=80: 53/51/2 T=160: 141/121/20 (total/on line/off line)  raw [53.0, 141.0]
+0.70600 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70650 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70700 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+2^(-1/2) T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70750 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70800 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70850 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70900 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.70950 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.71000 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.71050 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.71100 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.71150 T=80: 53/53/0 T=160: 141/123/18 (total/on line/off line)  raw [53.0, 141.0]
+0.71200 T=80: 53/53/0 T=160: 141/125/16 (total/on line/off line)  raw [53.0, 141.0]
+0.71250 T=80: 53/53/0 T=160: 141/125/16 (total/on line/off line)  raw [53.0, 141.0]
+0.71300 T=80: 53/53/0 T=160: 141/125/16 (total/on line/off line)  raw [53.0, 141.0]
+0.71350 T=80: 53/53/0 T=160: 141/125/16 (total/on line/off line)  raw [53.0, 141.0]
+0.71400 T=80: 53/53/0 T=160: 141/125/16 (total/on line/off line)  raw [53.0, 141.0]
+done 927 s

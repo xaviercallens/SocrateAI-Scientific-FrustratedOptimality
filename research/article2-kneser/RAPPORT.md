@@ -52,9 +52,52 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
 - PARI installé dans un environnement à part (cypari2 2.2.4, PARI 2.17.2, Python 3.12.13).
 - L'outillage de l'étape 3 a démarré avant la fin de l'étape 1.
 
+## Suite du 25 décembre (après « formalise en Lean 4 et va plus loin », puis « fais 2 et aussi 3 »)
+
+### Lean 4 (`lean/`)
+- Neuf énoncés compilés, sans `sorry`, axiomes standard seulement (sortie dans `lean/audit.log`).
+- Ce qui est prouvé : l'opérateur des voisins est symétrique pour le produit pondéré par la masse ; la fonction constante
+  est un vecteur propre et son complément est stable ; **l'harmonie d'un réseau est son poids de Minkowski–Siegel** ; la
+  matrice de dimension 16 et ses valeurs propres ; en dimension 24, la somme des poids vaut la masse et le nombre de
+  Coxeter moyen vaut 2730/691.
+- Ce qui n'est pas formalisé : les réseaux eux-mêmes, les voisins, les séries thêta. Non fait : `lake comparator`, second noyau.
+
+### Point 2 : la question redéfinie (`NOTE_PLUS_LOIN.md`, `dim24/RESULT_HV.md`)
+- La zêta d'Epstein d'un réseau de Niemeier ne voit qu'une seule des 23 directions de « frustration » : celle du nombre
+  de Coxeter. Les 22 autres lui sont invisibles. C'est classique ; cela fixe de quelle direction on parle.
+- Prédictions figées avant calcul (`PREREG_HV.md`), puis calcul exact des 24 groupes. Tous les contrôles passent, après
+  deux échecs consignés (une formule mal recopiée dans mon code ; `qfauto` de PARI à court de mémoire, remplacé par une
+  autre méthode exacte, recoupée sur 13 réseaux).
+- Verdicts : A3^8 est le réseau le plus harmonieux (42,6 % du poids), tenu. Leech moins harmonieux que 24 A1, tenu mais
+  presque vide (deux points). « Leech maximise la composante Δ » : réfuté, comme annoncé avant calcul. Mes trois
+  prédictions chiffrées N1, N2, N3 : tenues.
+- Lecture : en poids, le genre est concentré près du point où la composante Δ s'annule ; les deux réseaux où des zéros
+  rebelles sont certifiés (Leech, 24 A1) pèsent 3,1 %. La moyenne sur le genre n'a plus de composante Δ (théorème de
+  Siegel–Weil) : moyenner sur tout le genre supprime la frustration.
+- L'ordre du groupe de Leech est pris dans la littérature, pas calculé ici ; le contrôle de masse échouerait s'il était faux.
+- Non fait : la matrice 24 × 24 des voisins (étape 3), donc D1, R1, D2, D3.
+
+### Point 3 : le tour WENG6 (`moyennes/weng6_arb/RESULT.md`)
+- Calcul en précision arbitraire jusqu'à la hauteur 320, 92 largeurs de fenêtre, deux réglages concordants.
+- **La prédiction H6 de Xavier est réfutée** : la bande des fenêtres dont tous les zéros sont sur la droite existe encore
+  à la hauteur 80 (de 0,706 à 0,774), mais elle a disparu à la hauteur 160 (au moins 6 zéros hors de la droite partout)
+  et à 320 (au moins 52). Issue « fonte » ; le pari « bande » du 23 décembre est perdu.
+- H6b et H6c (mes prédictions) : non concluantes selon leurs propres règles.
+- Les comptages anciens à la hauteur 80 sont retrouvés exactement, et le témoin de Lagarias–Suzuki passe.
+- Limites : comptages par échantillonnage, non certifiés ; une tranche à un paramètre, pas la zêta de Weng.
+- Écarts à la consigne : le contrôle « équation fonctionnelle » est vrai par construction dans cette écriture et a été
+  remplacé par deux contrôles qui peuvent échouer ; le relevé de la « marge » du troisième addendum n'est pas fait.
+
+### Vérification demandée
+Relecture par une autre famille de modèles : les neuf énoncés Lean, les 24 ordres de groupes, et un recomptage
+indépendant à la hauteur 160 pour trois largeurs.
+
 ## Ce qui demande votre décision
 1. Continuer malgré tout l'étape 3 comme simple reproduction de la matrice de Nebe–Venkov (contrôle de notre outil), ou non.
 2. Si un article 2 reste visé : redéfinir la question. L'harmonie étant la masse, seule la répartition de la « frustration »
    entre les 23 autres directions pourrait porter une information nouvelle, et il faut dire laquelle des deux directions
    liées à Δ on regarde.
 3. Poursuivre le volet des moyennes (tour WENG6 en précision arbitraire), qui ne dépend pas de ce qui précède.
+
+Mise à jour du 25 décembre : les points 2 et 3 sont faits (section ci-dessus). Restent à décider : l'étape 3, la
+vérification croisée, les paliers, et si une note courte (Lean + table exacte) mérite d'être écrite.
