@@ -1,0 +1,388 @@
+def Article2Kneser.Statements.SelfAdjoint : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] (w : X → Real) (N : X → X → Real),
+  (∀ (x y : X),
+      @Eq.{1} Real (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x) (N x y))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y) (N y x))) →
+    ∀ (f g : X → Real),
+      @Eq.{1} Real
+        (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (x : X) =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x)
+              (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (N x y) (f y)))
+            (g x))
+        (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (x : X) =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x) (f x))
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (N x y) (g y)))
+def Article2Kneser.Statements.ConstantEigen : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] (N : X → X → Real) (c : Real),
+  (∀ (x : X),
+      @Eq.{1} Real (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) => N x y)
+        c) →
+    ∀ (x : X),
+      @Eq.{1} Real
+        (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+          @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (N x y)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+def Article2Kneser.Statements.ComplementStable : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] (w : X → Real) (N : X → X → Real) (c : Real),
+  (∀ (x y : X),
+      @Eq.{1} Real (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x) (N x y))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y) (N y x))) →
+    (∀ (x : X),
+        @Eq.{1} Real (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) => N x y)
+          c) →
+      ∀ (f : X → Real),
+        @Eq.{1} Real
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (x : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x) (f x))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+          @Eq.{1} Real
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (x : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x)
+                (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+                  @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (N x y) (f y)))
+            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+def Article2Kneser.Statements.HarmonyEqMassShare : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] [inst_1 : DecidableEq.{1} X] (w : X → Real),
+  (∀ (x : X),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (w x)) →
+    ∀ (x : X),
+      And
+        (@Eq.{1} Real
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+                  (@ite.{1} Real (@Eq.{1} X y x) (inst_1 y x)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w x)
+              (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) => w y))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@ite.{1} Real (@Eq.{1} X y x) (inst_1 y x)
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+                @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))
+        (And
+          (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@ite.{1} Real (@Eq.{1} X y x) (inst_1 y x)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+          (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+def Article2Kneser.Statements.FrustrationPythagoras : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] [inst_1 : DecidableEq.{1} X] (w : X → Real),
+  (∀ (x : X),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (w x)) →
+    ∀ (x : X),
+      And
+        (@Eq.{1} Real
+          (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                (@ite.{1} Real (@Eq.{1} X y x) (inst_1 y x)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w x)
+                  (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (z : X) => w z))))
+          (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+        (@Eq.{1} Real
+          (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w y)
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@ite.{1} Real (@Eq.{1} X y x) (inst_1 y x)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w x)
+                    (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (z : X) => w z)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (w x)
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (w x)
+                (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (z : X) => w z)))))
+def Article2Kneser.Statements.MassSharesSumToOne : Prop :=
+∀ (X : Type) [inst : Fintype.{0} X] [Nonempty.{1} X] (w : X → Real),
+  (∀ (x : X),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (w x)) →
+    And
+      (@Eq.{1} Real
+        (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (x : X) =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (w x) (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) => w y))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+      (∀ (x : X),
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (w x) (@Finset.sum.{0, 0} X Real Real.instAddCommMonoid (@Finset.univ.{0} X inst) fun (y : X) => w y)))
+def Article2Kneser.Statements.Rank16 : Prop :=
+And
+  (@Eq.{1} Int
+    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+      (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286)))
+      (@OfNat.ofNat.{0} Int (nat_lit 18225) (@instOfNat (nat_lit 18225))))
+    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+      (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405)))
+      (@OfNat.ofNat.{0} Int (nat_lit 12870) (@instOfNat (nat_lit 12870)))))
+  (And
+    (@Eq.{1} Int
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (@OfNat.ofNat.{0} Int (nat_lit 14670) (@instOfNat (nat_lit 14670)))
+        (@OfNat.ofNat.{0} Int (nat_lit 18225) (@instOfNat (nat_lit 18225))))
+      (@OfNat.ofNat.{0} Int (nat_lit 32895) (@instOfNat (nat_lit 32895))))
+    (And
+      (@Eq.{1} Int
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@OfNat.ofNat.{0} Int (nat_lit 12870) (@instOfNat (nat_lit 12870)))
+          (@OfNat.ofNat.{0} Int (nat_lit 20025) (@instOfNat (nat_lit 20025))))
+        (@OfNat.ofNat.{0} Int (nat_lit 32895) (@instOfNat (nat_lit 32895))))
+      (And
+        (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 32895) (@instOfNat (nat_lit 32895)))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@HPow.hPow.{0, 0, 0} Int Nat Int
+                (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15))))
+              (@HPow.hPow.{0, 0, 0} Int Nat Int
+                (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))))
+            (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+        (And
+          (@Eq.{1} Int
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 14670) (@instOfNat (nat_lit 14670)))
+                (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405))))
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 18225) (@instOfNat (nat_lit 18225)))
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286))))))
+            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+              (@OfNat.ofNat.{0} Int (nat_lit 1800) (@instOfNat (nat_lit 1800)))
+              (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405)))))
+          (And
+            (@Eq.{1} Int
+              (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                  (@OfNat.ofNat.{0} Int (nat_lit 12870) (@instOfNat (nat_lit 12870)))
+                  (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405))))
+                (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                  (@OfNat.ofNat.{0} Int (nat_lit 20025) (@instOfNat (nat_lit 20025)))
+                  (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286))))))
+              (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                (@OfNat.ofNat.{0} Int (nat_lit 1800) (@instOfNat (nat_lit 1800)))
+                (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286))))))
+            (And
+              (@Eq.{1} Int
+                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                  (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                    (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286)))
+                    (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405))))
+                  (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                    (@OfNat.ofNat.{0} Int (nat_lit 405) (@instOfNat (nat_lit 405)))
+                    (@Neg.neg.{0} Int Int.instNegInt (@OfNat.ofNat.{0} Int (nat_lit 286) (@instOfNat (nat_lit 286))))))
+                (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))))
+              (And
+                (∀ (t : Int),
+                  @Eq.{1} Int
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                          (@OfNat.ofNat.{0} Int (nat_lit 14670) (@instOfNat (nat_lit 14670))) t)
+                        (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                          (@OfNat.ofNat.{0} Int (nat_lit 20025) (@instOfNat (nat_lit 20025))) t))
+                      (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                        (@OfNat.ofNat.{0} Int (nat_lit 18225) (@instOfNat (nat_lit 18225)))
+                        (@OfNat.ofNat.{0} Int (nat_lit 12870) (@instOfNat (nat_lit 12870)))))
+                    (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) t
+                        (@OfNat.ofNat.{0} Int (nat_lit 32895) (@instOfNat (nat_lit 32895))))
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub) t
+                        (@OfNat.ofNat.{0} Int (nat_lit 1800) (@instOfNat (nat_lit 1800))))))
+                (And
+                  (@Eq.{1} Int (@OfNat.ofNat.{0} Int (nat_lit 1800) (@instOfNat (nat_lit 1800)))
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                              (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                                (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                                  (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                                    (@Neg.neg.{0} Int Int.instNegInt
+                                      (@OfNat.ofNat.{0} Int (nat_lit 24) (@instOfNat (nat_lit 24))))
+                                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                                      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                                        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                                          (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))
+                                          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2))))
+                                        (@OfNat.ofNat.{0} Int (nat_lit 4) (@instOfNat (nat_lit 4))))
+                                      (@OfNat.ofNat.{0} Int (nat_lit 8) (@instOfNat (nat_lit 8)))))
+                                  (@HPow.hPow.{0, 0, 0} Int Nat Int
+                                    (@instHPow.{0, 0} Int Nat
+                                      (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                                    (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                                (@HPow.hPow.{0, 0, 0} Int Nat Int
+                                  (@instHPow.{0, 0} Int Nat
+                                    (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                                  (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+                              (@HPow.hPow.{0, 0, 0} Int Nat Int
+                                (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                            (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+                              (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                              (@HPow.hPow.{0, 0, 0} Int Nat Int
+                                (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                                (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))))))
+                          (@HPow.hPow.{0, 0, 0} Int Nat Int
+                            (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))))
+                        (@HPow.hPow.{0, 0, 0} Int Nat Int
+                          (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                          (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                      (@HPow.hPow.{0, 0, 0} Int Nat Int
+                        (@instHPow.{0, 0} Int Nat (@NPow.toPow.{0} Int (@Monoid.toNPow.{0} Int Int.instMonoid)))
+                        (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))))))
+                  (And
+                    (@Eq.{1} Rat
+                      (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                        (@OfNat.ofNat.{0} Rat (nat_lit 286) (@Rat.instOfNat (nat_lit 286)))
+                        (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+                          (@OfNat.ofNat.{0} Rat (nat_lit 286) (@Rat.instOfNat (nat_lit 286)))
+                          (@OfNat.ofNat.{0} Rat (nat_lit 405) (@Rat.instOfNat (nat_lit 405)))))
+                      (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                        (@OfNat.ofNat.{0} Rat (nat_lit 286) (@Rat.instOfNat (nat_lit 286)))
+                        (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691)))))
+                    (@Eq.{1} Rat
+                      (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                        (@OfNat.ofNat.{0} Rat (nat_lit 405) (@Rat.instOfNat (nat_lit 405)))
+                        (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+                          (@OfNat.ofNat.{0} Rat (nat_lit 286) (@Rat.instOfNat (nat_lit 286)))
+                          (@OfNat.ofNat.{0} Rat (nat_lit 405) (@Rat.instOfNat (nat_lit 405)))))
+                      (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                        (@OfNat.ofNat.{0} Rat (nat_lit 405) (@Rat.instOfNat (nat_lit 405)))
+                        (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))))))))))))
+def Article2Kneser.Statements.Rank24GenusOne : Prop :=
+And
+  (∀ (h : Rat),
+    @Eq.{1} Rat
+      (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+            (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+            (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))
+          (@HAdd.hAdd.{0, 0, 0} Rat Rat Rat (@instHAdd.{0} Rat Rat.instAdd)
+            (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+            (@HPow.hPow.{0, 0, 0} Rat Nat Rat
+              (@instHPow.{0, 0} Rat Nat (@NPow.toPow.{0} Rat (@Monoid.toNPow.{0} Rat Rat.monoid)))
+              (@OfNat.ofNat.{0} Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))))
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+            (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+              (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24))) h)
+            (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+              (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+              (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691)))))
+          (@Neg.neg.{0} Rat Rat.instNeg (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24))))))
+      (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+        (@OfNat.ofNat.{0} Rat (nat_lit 196560) (@Rat.instOfNat (nat_lit 196560)))
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@OfNat.ofNat.{0} Rat (nat_lit 576) (@Rat.instOfNat (nat_lit 576))) h)))
+  (And
+    (∀ (h : Int),
+      @Ne.{1} Rat
+        (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+          (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+            (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24))) (@Int.cast.{0} Rat Rat.instIntCast h))
+          (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+            (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+            (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691)))))
+        (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))))
+    (∀ (h : Rat),
+      @Membership.mem.{0, 0} Rat (List.{0} Rat) (@List.instMembership.{0} Rat)
+          (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 46) (@Rat.instOfNat (nat_lit 46)))
+            (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 30) (@Rat.instOfNat (nat_lit 30)))
+              (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 25) (@Rat.instOfNat (nat_lit 25)))
+                (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 22) (@Rat.instOfNat (nat_lit 22)))
+                  (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 18) (@Rat.instOfNat (nat_lit 18)))
+                    (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 16) (@Rat.instOfNat (nat_lit 16)))
+                      (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 14) (@Rat.instOfNat (nat_lit 14)))
+                        (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 13) (@Rat.instOfNat (nat_lit 13)))
+                          (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 12) (@Rat.instOfNat (nat_lit 12)))
+                            (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 10) (@Rat.instOfNat (nat_lit 10)))
+                              (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 9) (@Rat.instOfNat (nat_lit 9)))
+                                (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 8) (@Rat.instOfNat (nat_lit 8)))
+                                  (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 7) (@Rat.instOfNat (nat_lit 7)))
+                                    (@List.cons.{0} Rat (@OfNat.ofNat.{0} Rat (nat_lit 6) (@Rat.instOfNat (nat_lit 6)))
+                                      (@List.cons.{0} Rat
+                                        (@OfNat.ofNat.{0} Rat (nat_lit 5) (@Rat.instOfNat (nat_lit 5)))
+                                        (@List.cons.{0} Rat
+                                          (@OfNat.ofNat.{0} Rat (nat_lit 4) (@Rat.instOfNat (nat_lit 4)))
+                                          (@List.cons.{0} Rat
+                                            (@OfNat.ofNat.{0} Rat (nat_lit 3) (@Rat.instOfNat (nat_lit 3)))
+                                            (@List.cons.{0} Rat
+                                              (@OfNat.ofNat.{0} Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2)))
+                                              (@List.cons.{0} Rat
+                                                (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))
+                                                (@List.nil.{0} Rat))))))))))))))))))))
+          h →
+        @LE.le.{0} Rat Rat.instLE
+          (@abs.{0} Rat Rat.instLattice Rat.addGroup
+            (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+              (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+                (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24)))
+                (@OfNat.ofNat.{0} Rat (nat_lit 4) (@Rat.instOfNat (nat_lit 4))))
+              (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+                (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))))
+          (@abs.{0} Rat Rat.instLattice Rat.addGroup
+            (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+              (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+                (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24))) h)
+              (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+                (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))))))

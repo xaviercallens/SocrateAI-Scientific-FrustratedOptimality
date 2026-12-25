@@ -1,0 +1,33 @@
+# audit log, 25 December 2026 (written with AI assistance)
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Mathlib commit: 85e3a25e006c35636f0e53b0e9296caca2685bc0 (a prebuilt copy outside the repository was used through LEAN_PATH)
+
+## lean Main.lean : exit code 0, 0 lines of output (main_build_output.txt)
+
+## #print axioms
+'Article2Kneser.selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.constantEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.complementStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.harmonyEqMassShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.frustrationPythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.massSharesSumToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank24GenusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## forbidden words in Statements.lean and Main.lean (sorry, admit, axiom, native_decide, implemented_by, extern, unsafe)
+none
+
+## Challenge.lean: number of declarations that use sorry (expected 8)
+8
+
+## not done
+lake comparator against Challenge.lean: not done. Second kernel (nanoda) on an export: not done.
+Clean rebuild of Mathlib from source without network: not done (prebuilt Mathlib objects were used).
+
+## sha256 of sources
+50919cd82c428046d6ad7e98971b68e7d1a906409dadfa99c63e75d60b647ef5  Statements.lean
+b75ad50146a84c4563fb8f5e90ea8d1e002f04854ef13cfa762f7b1acaed2ef2  Main.lean
+c7c09d285198498d71122825de1de23a3f603c45d33f1fab619cb2b664ce7cff  Challenge.lean
+750a4dfd74071b9df6af74e9cca6c8ab693eac96fff7fdc8a2a16c2d6992e171  scripts/PrintAxioms.lean
+2419fd0696a9d62a88469c8c655d04bf31d220773340db5bd7d6ef2df23eb20d  scripts/PrintStatements.lean
+8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88  lean-toolchain
