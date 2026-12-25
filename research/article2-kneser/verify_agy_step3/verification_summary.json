@@ -1,0 +1,131 @@
+{
+  "row_sums_all_8390655": true,
+  "mass_symmetry_all_576_pairs": true,
+  "eigenvalues": [
+    8390655,
+    4192830,
+    2098332,
+    1049832,
+    533160,
+    519120,
+    268560,
+    244800,
+    145152,
+    126000,
+    99792,
+    91152,
+    89640,
+    69552,
+    51552,
+    45792,
+    35640,
+    21600,
+    17280,
+    5040,
+    -7920,
+    -16128,
+    -48528,
+    -98280
+  ],
+  "arthur_derived_12": {
+    "[23] + [1] (deg 0)": 8390655,
+    "Sym^2(Delta_11) + [21] (deg 1)": 4192830,
+    "Delta_21[2] + [19] + [1] (deg 2)": 2098332,
+    "Delta_19[4] + [15] + [1] (deg 4a)": 533160,
+    "Delta_21[2] + Delta_17[2] + [15] + [1] (deg 4b)": 519120,
+    "Delta_21[2] + Delta_15[4] + [11] + [1] (deg 6a)": 145152,
+    "Delta_17[6] + [11] + [1] (deg 6c)": 99792,
+    "Delta_15[8] + [7] + [1] (deg 8a)": 89640,
+    "Delta_19[4] + Delta_11[4] + [7] + [1] (deg 8b)": 35640,
+    "Delta_21[2] + Delta_17[2] + Delta_11[4] + [7] + [1] (deg 8d)": 21600,
+    "Delta_21[2] + Delta_11[8] + [3] + [1] (deg 10b)": -16128,
+    "Delta_11[12] (deg 12)": -98280
+  },
+  "diameter": 5,
+  "num_undirected_edges": 96,
+  "leech_neighbours": [
+    "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1"
+  ],
+  "farthest_from_leech_dist5": [
+    "A17 E7",
+    "A24",
+    "D24"
+  ],
+  "spearman_d2_exact_r_squared": "2647129/3666504",
+  "spearman_d2_decimal": 0.84969188664,
+  "d1_violating_pairs_count": 3,
+  "d1_violating_pairs": [
+    [
+      "D6 D6 D6 D6",
+      "A8 A8 A8",
+      1,
+      2
+    ],
+    [
+      "D6 D6 D6 D6",
+      "A9 A9 D6",
+      1,
+      2
+    ],
+    [
+      "D12 D12",
+      "A17 E7",
+      2,
+      3
+    ]
+  ],
+  "d3_violating_pairs_count": 62,
+  "step3_output_logged_rows": 21,
+  "step3_output_missing_rows": [
+    "D16 E8",
+    "D24"
+  ],
+  "step3_rows_total_seconds": 566,
+  "mutants": {
+    "M1a_inverted_isotropy": {
+      "iso_found": 8386560,
+      "caught_by": [
+        "S1",
+        "kneser24.gp q%4"
+      ]
+    },
+    "M1b_dropped_diag_mask": {
+      "exit_code": 101,
+      "caught_by": [
+        "main.rs assert!(iso)"
+      ]
+    },
+    "M2_dropped_mod8_lift": {
+      "caught_by": [
+        "kneser24.gp evenuni(GN)"
+      ]
+    },
+    "M3_equal_h_single_row": {
+      "S1": true,
+      "S2": false,
+      "Leech_integral": true,
+      "Leech_nonneg": true,
+      "S3": false,
+      "S4": true,
+      "S5": true
+    },
+    "M4_equal_h_mass_symmetric": {
+      "S1": true,
+      "S2": true,
+      "Leech_integral": true,
+      "Leech_nonneg": true,
+      "S3": false,
+      "S4": true,
+      "S5": true
+    },
+    "M5_leech_column_doubled": {
+      "S1": true,
+      "S2": true,
+      "Leech_integral": true,
+      "Leech_nonneg": false,
+      "S3": false,
+      "S4": false,
+      "S5": true
+    }
+  }
+}

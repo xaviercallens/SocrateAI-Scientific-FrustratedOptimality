@@ -1,0 +1,23 @@
+A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1: 24 half roots, 17527 Weyl orbits of isotropic classes, 6 s
+A11 D7 E6: 144 half roots, 37 Weyl orbits of isotropic classes, 6 s
+A12 A12: 156 half roots, 24 Weyl orbits of isotropic classes, 7 s
+A15 D9: 192 half roots, 20 Weyl orbits of isotropic classes, 6 s
+A17 E7: 216 half roots, 14 Weyl orbits of isotropic classes, 6 s
+A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2: 36 half roots, 2047 Weyl orbits of isotropic classes, 8 s
+A24: 300 half roots, 6 Weyl orbits of isotropic classes, 7 s
+A3 A3 A3 A3 A3 A3 A3 A3: 48 half roots, 822 Weyl orbits of isotropic classes, 8 s
+A4 A4 A4 A4 A4 A4: 60 half roots, 364 Weyl orbits of isotropic classes, 7 s
+A5 A5 A5 A5 D4: 72 half roots, 228 Weyl orbits of isotropic classes, 7 s
+A6 A6 A6 A6: 84 half roots, 127 Weyl orbits of isotropic classes, 6 s
+A7 A7 D5 D5: 96 half roots, 102 Weyl orbits of isotropic classes, 6 s
+A8 A8 A8: 108 half roots, 62 Weyl orbits of isotropic classes, 7 s
+A9 A9 D6: 120 half roots, 55 Weyl orbits of isotropic classes, 7 s
+D10 E7 E7: 216 half roots, 29 Weyl orbits of isotropic classes, 6 s
+D12 D12: 264 half roots, 19 Weyl orbits of isotropic classes, 6 s
+D16 E8: 360 half roots, 12 Weyl orbits of isotropic classes, 6 s
+D24: 552 half roots, 5 Weyl orbits of isotropic classes, 6 s
+D4 D4 D4 D4 D4 D4: 72 half roots, 472 Weyl orbits of isotropic classes, 5 s
+D6 D6 D6 D6: 120 half roots, 111 Weyl orbits of isotropic classes, 6 s
+D8 D8 D8: 168 half roots, 51 Weyl orbits of isotropic classes, 6 s
+E6 E6 E6 E6: 144 half roots, 40 Weyl orbits of isotropic classes, 6 s
+E8 E8 E8: 360 half roots, 13 Weyl orbits of isotropic classes, 6 s

@@ -104,12 +104,14 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
 - **Les 24 valeurs propres sont exactement celles publiées par Chenevier et Lannes.** Sommes de lignes, symétrie des
   masses, graphe (Leech voisin de 24 A1 seulement, diamètre 5) : tout passe. C'est une reproduction, rien de nouveau.
 - La ligne de Leech n'est pas énumérée : elle est déduite de la symétrie des masses.
-- Vos prédictions : D1 (distance à A3^8 monotone en frustration) réfutée de peu, à cause d'un seul réseau (4 D6) ;
+- Vos prédictions : D1 (distance à A3^8 monotone en frustration) réfutée de peu (trois paires fautives, dues à 4 D6 et à 2 D12) ;
   D2 (distance à Leech corrélée au nombre de Coxeter) tenue, 0,85, sans nouveauté ; D3 (profondeur des zéros monotone en
   distance à Leech) réfutée. J'avais annoncé ces trois issues avant le calcul.
-- Lecture : la profondeur des zéros suit l'écart du nombre de Coxeter à 2730/691, pas la distance à Leech dans le graphe.
+- Lecture : la profondeur des zéros suit l'écart signé du nombre de Coxeter à 2730/691, pas la distance à Leech dans le graphe.
 - Non fait : R1 (je ne sais pas lui donner une définition défendable) et le contrôle avec T_3.
-- Pas encore relu par une autre famille de modèles.
+- Refait une seconde fois en Rust seul, sans PARI (`dim24/kneser_rs/`) : 23 lignes, aucune différence, 4 minutes.
+- Vérifié par agy (`verify_agy_step3/REPORT.md`) avec son propre programme en C : cinq lignes recalculées, dont celle de
+  Leech obtenue directement ; tout concorde. Il a corrigé une phrase de mon résultat (la troisième paire fautive de D1).
 
 ## Ce qui demande votre décision
 1. Continuer malgré tout l'étape 3 comme simple reproduction de la matrice de Nebe–Venkov (contrôle de notre outil), ou non.

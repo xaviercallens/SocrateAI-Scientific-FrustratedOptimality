@@ -1,0 +1,64 @@
+=== Step 1A: Independent root-system verification of all 24 input Gram matrices ===
+  [OK] E8 E8 E8                                                                 -> h=30, roots= 720
+  [OK] D8 D8 D8                                                                 -> h=14, roots= 336
+  [OK] D10 E7 E7                                                                -> h=18, roots= 432
+  [OK] A8 A8 A8                                                                 -> h= 9, roots= 216
+  [OK] A9 A9 D6                                                                 -> h=10, roots= 240
+  [OK] A7 A7 D5 D5                                                              -> h= 8, roots= 192
+  [OK] A5 A5 A5 A5 D4                                                           -> h= 6, roots= 144
+  [OK] A4 A4 A4 A4 A4 A4                                                        -> h= 5, roots= 120
+  [OK] A11 D7 E6                                                                -> h=12, roots= 288
+  [OK] A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2                                      -> h= 3, roots=  72
+  [OK] A3 A3 A3 A3 A3 A3 A3 A3                                                  -> h= 4, roots=  96
+  [OK] A6 A6 A6 A6                                                              -> h= 7, roots= 168
+  [OK] D4 D4 D4 D4 D4 D4                                                        -> h= 6, roots= 144
+  [OK] A12 A12                                                                  -> h=13, roots= 312
+  [OK] A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1  -> h= 2, roots=  48
+  [OK] E6 E6 E6 E6                                                              -> h=12, roots= 288
+  [OK] D16 E8                                                                   -> h=30, roots= 720
+  [OK] A17 E7                                                                   -> h=18, roots= 432
+  [OK] D6 D6 D6 D6                                                              -> h=10, roots= 240
+  [OK] A15 D9                                                                   -> h=16, roots= 384
+  [OK] D12 D12                                                                  -> h=22, roots= 528
+  [OK] D24                                                                      -> h=46, roots=1104
+  [OK] A24                                                                      -> h=25, roots= 600
+  [OK] none                                                                     -> h= 0, roots=   0 (98,280 norm-4 cosets -> Leech verified!)
+All 24 input Gram matrices verified even, unimodular, pos-def, and matched to distinct Niemeier root systems.
+
+=== Step 1B: Method A (Weyl-orbit + explicit 2-neighbour Gram + LLL + ADE graph) ===
+Lattice: D24
+  Isotropic Weyl orbits: 5 | Row sum: 8390655 | Time: 4.873 s
+    -> D12 D12                                                                  : 2704156
+    -> A24                                                                      : 4194304
+    -> D16 E8                                                                   : 1470942
+    -> D24                                                                      : 21253
+Lattice: E8 E8 E8
+  Isotropic Weyl orbits: 13 | Row sum: 8390655 | Time: 5.004 s
+    -> D8 D8 D8                                                                 : 2460375
+    -> D10 E7 E7                                                                : 5832000
+    -> D16 E8                                                                   : 54675
+    -> E8 E8 E8                                                                 : 43605
+Lattice: A3 A3 A3 A3 A3 A3 A3 A3
+  Isotropic Weyl orbits: 822 | Row sum: 8390655 | Time: 6.628 s
+    -> A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1  : 104976
+    -> A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2                                      : 2322432
+    -> A3 A3 A3 A3 A3 A3 A3 A3                                                  : 4043560
+    -> A4 A4 A4 A4 A4 A4                                                        : 1548288
+    -> A5 A5 A5 A5 D4                                                           : 330624
+    -> D4 D4 D4 D4 D4 D4                                                        : 9072
+    -> A6 A6 A6 A6                                                              : 28672
+    -> A7 A7 D5 D5                                                              : 3024
+    -> D6 D6 D6 D6                                                              : 7
+Lattice: A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1
+  Isotropic Weyl orbits: 17527 | Row sum: 8390655 | Time: 49.789 s
+    -> none                                                                     : 4096
+    -> A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1  : 1651860
+    -> A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2                                      : 5275648
+    -> A3 A3 A3 A3 A3 A3 A3 A3                                                  : 1457280
+    -> D4 D4 D4 D4 D4 D4                                                        : 1771
+
+=== Step 1C: Method B (Zero-group-theory direct 2^24 scan via Norm-8 + FWHT) ===
+  [MATCH] Method B (direct 2^24, NO orbits, 42.084 s) == Method A on all 19 Coxeter strata for D24
+  [MATCH] Method B (direct 2^24, NO orbits, 41.784 s) == Method A on all 19 Coxeter strata for E8 E8 E8
+
+Wrote research/article2-kneser/verify_agy_step3/recomputed_rows.json successfully.
