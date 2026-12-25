@@ -47,9 +47,19 @@ zeta function (their eigenvectors are in the matrix, but no invariant was tested
 ## Second implementation, in Rust only (25 December, at the owner's request)
 `kneser_rs/` redoes the 23 rows without PARI: its own lattice reduction, short-vector search, root-system naming and
 neighbour construction, and orbits under the Weyl group alone (5 to 17 527 orbits per lattice). Every decision is taken in
-exact integer arithmetic. Result: **23 rows, 0 difference** with the first implementation, in 235 seconds
-(`out/step3_rust_rows.txt`, `out/step3_rust_log.txt`). The Leech row is not enumerated there either. Same producer as the
-first implementation: this is a second code, not an independent verification.
+exact integer arithmetic. Result: **23 rows, 0 difference** with the first implementation, in about 190 seconds
+(`out/step3_rust_rows.txt`, `out/step3_rust_log.txt`).
+- **Leech row, enumerated** (`kneser24 <grams> none global`, 522 s, `out/step3_rust_leech.txt`): all 199 017 000 pairs of
+  vectors of norm 8 are listed and sorted by class mod 2L; every isotropic class holds 0 or 24 pairs; 98 280 classes give a
+  rootless neighbour and 8 292 375 give 24 A1. This uses a three-line lemma written in the code (two vectors of norm 8 in
+  the same class are equal, opposite or orthogonal, because the minimum is 4). On the first 40 000 classes the same counts
+  were obtained by two slower routes that do not use the lemma (19 937 and 1 086).
+- **Analysis** (`src/bin/analyse.rs`, `out/step3_rust_analysis.txt`): with the 24 rows all enumerated, S1 to S6 pass; mass
+  symmetry holds on all 576 pairs; each of the 24 published eigenvalues makes the determinant vanish modulo 12 primes whose
+  product exceeds the Hadamard bound, so it vanishes exactly; D1, D2, D3 as above (3 pairs, 0.8497, 62 pairs).
+- Inputs that still come from the earlier steps: the 24 Gram matrices and the 24 group orders (`out/niemeier24_orders.txt`).
+- Same producer as the first implementation: this is a second code, not an independent verification, and the Leech part
+  and the analysis in Rust were written after the verifier's report below, which does not cover them.
 
 ## Verification (25 December 2026, `../verify_agy_step3/REPORT.md`)
 A verifier of another model family (agy, Gemini), with its own C program written before reading mine: rows D24, 3 E8, 8 A3,

@@ -1,0 +1,10 @@
+   x23 = -5, x22 = -4, x21 = 2: 0 vectors so far in this branch, 0 s
+   x23 = -5, x22 = -4, x21 = 3: 0 vectors so far in this branch, 0 s
+   x23 = -5, x22 = -4, x21 = 4: 0 vectors so far in this branch, 0 s
+   x23 = -5, x22 = -3, x21 = 1: 0 vectors so far in this branch, 0 s
+   x23 = -5, x22 = -3, x21 = 2: 0 vectors so far in this branch, 0 s
+   ... (528 progress lines removed)
+   x23 = 5, x22 = 3, x21 = -1: 0 vectors so far in this branch, 509 s
+   x23 = 5, x22 = 4, x21 = -4: 0 vectors so far in this branch, 509 s
+   x23 = 5, x22 = 4, x21 = -3: 0 vectors so far in this branch, 509 s
+   x23 = 5, x22 = 4, x21 = -2: 0 vectors so far in this branch, 509 s

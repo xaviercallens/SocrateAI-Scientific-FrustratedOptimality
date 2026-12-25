@@ -1,0 +1,1 @@
+none | global: 199017000 pairs of norm 8 | A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1=8292375; none=98280 | 522 s
