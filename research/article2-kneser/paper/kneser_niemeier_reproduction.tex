@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\input{tables.tex}
+
+\title{\textbf{Harmony is the Minkowski--Siegel weight}\\[0.3em]
+\large A checked reproduction of the Kneser 2-neighbour operator on the Niemeier lattices,\\
+with a Lean~4 file, three independent codes, and the predictions that failed}
+\author{Xavier Callens (SocrateAI Lab)\\[0.2em]
+\small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
+\small Repository: \texttt{SocrateAI-Scientific-FrustratedOptimality}, folder \texttt{research/article2-kneser/}}
+\date{Draft of 25 December 2026 --- not peer reviewed --- no epistemic tier set}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We set out to decompose each even unimodular lattice of rank 24 into a ``harmonious'' part and a
+``frustrated'' part, using the eigen-directions of the Kneser neighbour operator. The literature search, done first,
+showed that the decomposition is classical (Nebe--Venkov, Chenevier--Lannes), and that in it the ``harmony'' of a lattice
+is nothing but its Minkowski--Siegel weight $1/(|O(L)|\cdot\text{mass})$. \textbf{This paper therefore claims no new
+mathematics.} It reports a reproduction, with everything needed to check it: (i)~a Lean~4 file of nine statements
+(standard axioms only) for the abstract decomposition and the finite arithmetic in ranks 16 and 24; (ii)~the 24
+automorphism-group orders and exact weights; (iii)~the $24\times24$ matrix of 2-neighbours, computed by three independent
+programs (PARI with orbits in Rust; Rust alone; a verifier's C program), whose 24 eigenvalues are exactly those published
+by Chenevier and Lannes; (iv)~the verdicts on predictions frozen before each computation: several of the owner's
+predictions are \emph{refuted}, among them that the depth of the zeros of the Epstein zeta function follows the graph
+distance to the Leech lattice, and that a numerical ``band'' of window averages with all zeros on the critical line
+persists at large height. The one thing we found worth stating is a remark, also classical: the Epstein zeta function
+sees exactly one of the 23 non-trivial eigen-directions.
+\end{abstract}
+
+\section{Status of this text}
+Every number below was produced by Claude Code and then recomputed by a verifier of another model family (agy) with its
+own code, except where a sentence says otherwise. The verifier found one mathematical overclaim and several miscopied
+numbers in the producer's notes; they are corrected and listed in Section~\ref{sec:verif}. No human has yet read the Lean
+statements for adequacy, and no epistemic tier is set: that decision belongs to the owner. References marked
+``not accessed'' were not read by us.
+
+\section{Setting, and what was already known}
+Let $X_n$ be the set of isometry classes of even unimodular lattices of rank $n$ (2 classes for $n=16$, the 24 Niemeier
+lattices for $n=24$). For a prime $p$, $N_p(L,M)$ is the number of $p$-neighbours of $L$ isometric to $M$; for $p=2$ these
+are indexed by the non-zero classes $c\in L/2L$ with $c\cdot c\equiv0 \pmod 4$, and there are $2^{n-1}+2^{n/2-1}-1$ of them.
+The following facts are in \cite{CL} (pages given in \texttt{LITTERATURE.md}):
+\begin{itemize}[itemsep=1pt]
+\item mass symmetry: $N_p(L,M)\,|O(M)| = N_p(M,L)\,|O(L)|$;
+\item hence the operator is self-adjoint for the inner product with weights $w(L)=1/|O(L)|$ on functions on $X_n$;
+\item the constant function is the eigenvector of the largest eigenvalue;
+\item in rank 24 the operator $T_2$ has 24 distinct integer eigenvalues (first computed by Nebe and Venkov \cite{NV}).
+\end{itemize}
+In this inner product, the squared cosine between the indicator of the class of $L$ and the constant function is
+\[ H(L)=\frac{w(L)}{\sum_M w(M)}=\mu(L), \]
+the Minkowski--Siegel weight. We had called this quantity ``harmony'' and $1-H$ ``frustration''. They are a new name for a
+classical object, and we do not use these words as names of invariants in what follows.
+
+\section{The Lean 4 file}
+The folder \texttt{lean/} contains \texttt{Statements.lean} (nine propositions written with Mathlib notions only),
+\texttt{Main.lean} (their proofs), \texttt{Challenge.lean} (the same statements with \texttt{sorry}, for independent
+attempts) and an audit log. Toolchain \texttt{leanprover/lean4:v4.34.0-rc2}; every theorem depends on
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only.
+\begin{enumerate}[itemsep=1pt]
+\item \texttt{SelfAdjoint}: mass symmetry implies self-adjointness for the weighted inner product.
+\item \texttt{ConstantEigen}: constant row sums make the constant function an eigenvector.
+\item \texttt{ComplementStable}: the orthogonal complement of the constants is stable.
+\item \texttt{HarmonyEqMassShare}: the squared cosine above equals $w(x)/\sum w$.
+\item \texttt{FrustrationPythagoras}: the remainder is orthogonal to the constants, with squared norm $w(x)(1-\mu(x))$.
+\item \texttt{MassSharesSumToOne}.
+\item \texttt{Rank16}: the matrix $\begin{pmatrix}14670&18225\\12870&20025\end{pmatrix}$, eigenvalues $32895$ and $1800$,
+weights $286/691$ and $405/691$.
+\item \texttt{Rank24GenusOne}: the arithmetic of $\theta_L=E_{12}+(24h-65520/691)\Delta$.
+\item \texttt{Rank24Masses}: for the 24 pairs (order, Coxeter number) of Table~\ref{tab:w}, the sum of the inverse orders
+is the mass and the weighted mean of the Coxeter number is $2730/691$.
+\end{enumerate}
+\textbf{Scope.} A successful check shows that the formal statement follows from the axioms according to the kernel used;
+it does not say that the statement expresses what was intended. Limits noted by the verifier, which we accept:
+statement~2 is a one-line rewrite; statement~7 is not instantiated inside Lean as an example of statements 1--4 (the link
+is prose); statement~9 compares a sum with the mass written as a literal fraction, not with a formalised product of
+Bernoulli numbers; that the 24 integers are the orders of the Niemeier lattices is the computation of
+Section~\ref{sec:orders}, not a Lean fact. The verifier wrote six mutants of the statements; the proofs fail on all six.
+Not done: a second kernel, \texttt{lake comparator}, a rebuild of Mathlib from source.
+
+\section{The 24 orders and weights}\label{sec:orders}
+Gram matrices of the 24 lattices were built (neighbour walk, and direct constructions for $D_{24}$, $A_{24}$ and Leech).
+Twenty-three orders $|O(L)|$ were computed: by PARI \texttt{qfauto} where it terminates, otherwise as $|W(R)|$ times the
+number of diagram automorphisms preserving the lattice, and for $6D_4$ by a count on the glue code; the two methods agree
+on the 13 lattices where both ran. The order of $O(\text{Leech})$ was taken from the literature by the producer and derived
+independently by the verifier. Controls, all exact: the sum of $1/|O(L)|$ equals the mass
+\[\frac{1027637932586061520960267}{129477933340026851560636148613120000000};\]
+the weighted mean of the Coxeter number is $h^*=2730/691$; a negative control (random permutations of the Coxeter numbers)
+fails 1000 times out of 1000. The verifier recomputed all 24 orders from the tables of Conway and Sloane \cite{CS} and its
+own glue-code enumeration: identical.
+
+\begin{table}[h]\centering\footnotesize
+\tableweights
+\caption{The 24 Niemeier lattices by decreasing weight. $d_{8A_3}$ and $d_{\mathrm{Leech}}$ are distances in the graph of
+2-neighbours (Section~\ref{sec:matrix}). Generated from the result files.}\label{tab:w}
+\end{table}
+
+The five lattices with $h\le5$ ($8A_3$, $12A_2$, $6A_4$, $24A_1$ and Leech) carry $93.7\,\%$ of the weight; the three
+heaviest carry $90.6\,\%$, as read in \cite{CL}.
+
+\section{One visible direction}\label{sec:one}
+The theta series of a Niemeier lattice lies in a space of dimension two:
+$\theta_L=E_{12}+24\,(h(L)-h^*)\,\Delta$, where $h(L)$ is the Coxeter number ($0$ for Leech). Consequently (classical):
+\begin{enumerate}[itemsep=1pt]
+\item the Epstein zeta function of $L$ depends on $L$ through $h(L)$ only, and the five pairs of lattices with equal $h$
+have the same one;
+\item of the 23 non-trivial eigen-directions of $T_2$, it sees exactly one, the direction $L\mapsto h(L)-h^*$
+(eigenvalue $4192830$); the other 22 are invisible to it;
+\item averaged with the weights $\mu$, the $\Delta$ term disappears (Siegel--Weil in degree one): the average is a
+product of two Riemann zeta functions and an elementary factor. It has an Euler product, hence no zero with real part
+greater than 12. It does \emph{not} have its zeros on the symmetry line $\mathrm{Re}\,s=6$.
+\end{enumerate}
+With $\varphi(L)=1-h(L)/h^*$ (so $\varphi=1$ for Leech), the second moment is exactly
+$\sum_L\mu(L)\varphi(L)^2=60480/1009879\approx0.0599$, and $1009879=13\cdot131\cdot593$, where $131\cdot593$ divides
+the numerator of the Bernoulli number $B_{22}$. We did not derive this from a formula; it is an observation.
+The heaviest lattice, $8A_3$, is almost exactly at the point where the $\Delta$ term vanishes ($\varphi=-0.0125$).
+
+\section{The matrix of 2-neighbours}\label{sec:matrix}
+\paragraph{Three computations.}
+(a)~Producer, first code: for each lattice with roots, generators of a subgroup of $O(L)$ (24 simple reflections and some
+further automorphisms), orbits on the $2^{24}$ classes of $L/2L$ by a Rust program, one exact neighbour per orbit in PARI,
+named by its root system (5 to 75 orbits per lattice, 9 minutes in all).
+(b)~Producer, second code, Rust only, no PARI: its own lattice reduction, short-vector search and root-system naming;
+orbits under the Weyl group alone (5 to 17\,527 orbits); the Leech row by listing all $199\,017\,000$ pairs of vectors
+of norm 8 and sorting them by class.
+(c)~Verifier, a C program written before reading the producer's code: five full rows ($D_{24}$, $3E_8$, $8A_3$, $24A_1$,
+Leech), two of them also by a direct scan of all $2^{24}$ classes without any group.
+Every decision in (a)--(c) is taken in exact integer arithmetic. The three agree on every entry they share.
+
+\paragraph{Controls (frozen beforehand), all passed.}
+Each row sums to $8390655=2^{23}+2^{11}-1$; mass symmetry holds on all 576 ordered pairs; the constant vector and
+$h-h^*$ are eigenvectors; the Leech lattice is adjacent to $24A_1$ only and the graph has diameter 5
+(both stated in \cite{CL}); swapping two rows breaks the spectrum (negative control).
+
+\begin{proposition}[reproduction of \cite{NV}, \cite{CL}, Table V.1]
+The 24 eigenvalues of the matrix below are\\ \eigenlist.
+\end{proposition}
+\noindent\emph{How it is checked.} Three ways: PARI factors the characteristic polynomial; the verifier computes it by two
+exact methods and isolates the roots; and the Rust code shows, for each of the 24 values $x$, that $\det(N-x)$ vanishes
+modulo 12 primes whose product exceeds twice the Hadamard bound, hence exactly. The verifier could rederive 12 of the 24
+values from its own knowledge of the theory; the other 12 are compared with the list we read in \cite{CL} only.
+
+\paragraph{The matrix.} Lattices are numbered as in Table~\ref{tab:w}. Each line gives, for the lattice $L$, the non-zero
+values $N_2(L,M)$ as ``number of $M$: value''.
+{\small\tablematrix}
+
+\section{Predictions frozen in advance, and their verdicts}
+All predictions were written, hashed and committed before the corresponding computation; the files are in the folder
+(\texttt{PREREG\_HV.md}, \texttt{PREREG\_STEP3.md}). ``Owner'' is X.~Callens; ``producer'' is Claude Code.
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lXl}\toprule
+ & Prediction & Verdict\\\midrule
+H1a (owner) & the lattice of largest weight is $8A_3$ & held ($0.4258$)\\
+H1b (owner) & $\mu(\text{Leech})<\mu(24A_1)$ & held, nearly empty\\
+V3 (owner) & Leech maximises the component along the visible direction & \textbf{refuted}: largest $|\varphi|$ is $D_{24}$'s, largest share is $12A_2$'s\\
+N1--N3 (producer) & three numerical intervals for weights and the second moment & held\\
+D1 (owner) & the distance to $8A_3$ is monotone in $1-\mu$ & \textbf{refuted}, narrowly (3 pairs, due to $4D_6$ and $2D_{12}$)\\
+D2 (owner) & rank correlation between $d_{\mathrm{Leech}}$ and $h$ at least $0.8$ & held ($0.850$); expected from Theorem B of \cite{CL}\\
+D3 (owner) & the depth ranking of the zeros is monotone in $d_{\mathrm{Leech}}$ & \textbf{refuted} (62 pairs)\\\bottomrule
+\end{tabularx}\end{center}
+The producer had written its own estimate before computing: D1 refuted, D2 held, D3 refuted. D3 fails for a simple
+reason: $8A_3$ is at distance 2 from Leech, yet it is the lattice with the shallowest zeros. The depth follows the signed
+coordinate $h-h^*$ of Section~\ref{sec:one}, not a distance in the graph. Not run, and said so in the preregistration:
+a ``Rallis weight'' variant (we could not give it a defensible definition) and the control with $T_3$.
+
+\section{A negative result on window averages}
+A separate part of the brief asked whether averaging the completed Epstein zeta function over a one-parameter family of
+rank-3 lattices (body-centred tetragonal, measure $dr/r$ on a window of half-width governed by a parameter $a$) puts the
+zeros on the critical line, by analogy with a theorem of Lagarias and Suzuki in rank 2 \cite{LS}. Earlier floating-point
+rounds had shown, up to height 80, a band of values of $a$ around $1/\sqrt2$ with no zero off the line. The owner predicted
+that the band persists at heights 160 and 320.
+In ball arithmetic (300 and 380 bits, two settings), counting zeros by sign changes on the line and by the argument
+principle: at height 80 the band is $[0.706,0.774]$; \textbf{at height 160 it is gone} (at least 6 zeros off the line for
+every one of the 92 values of $a$ tried, 141 zeros in the window); at height 320, at least 38 off the line out of about
+352. The prediction is refuted. Most zeros stay on the line ($78\,\%$ to $89\,\%$ at height 320); a growing minority
+leaves it. The verifier recounted three values of $a$ at height 160 with its own evaluator (same counts) and exhibited
+two zeros off the line for $a=2^{-1/2}$, near $0.8866+83.6999\,i$ and $1.1389+96.5115\,i$.
+Limits: the counts are sampled, not certified; height 320 and 89 of the 92 values of $a$ were not recounted by the
+verifier; this slice is not the Weng zeta function and nothing is claimed about it.
+
+\section{What the verification changed}\label{sec:verif}
+Two reports by the cross-family verifier are in the folder (\texttt{verify\_agy/}, \texttt{verify\_agy\_step3/}), copied
+unchanged. Besides confirming the numbers, they corrected the producer on the following points.
+\begin{itemize}[itemsep=1pt]
+\item A note said that averaging over the genus ``removes the zeros off the line''. False as written: it removes the zeros
+to the right of 12 only (Section~\ref{sec:one}, item 3). This was a real error of the producer.
+\item A sentence called such zeros ``the exception'' in the genus. Withdrawn: they were found for 2 of 24 lattices in a
+bounded search box; the verifier points out that a Bohr-type argument should give them for all 24 (not proved here).
+\item The three pairs refuting D1 had been attributed to one lattice; the third comes from another.
+\item Several miscopied numbers (a count of 19 instead of 20, a range of control gaps, a range of bounds).
+\end{itemize}
+Not covered by the verifier's reports, because written after them: the Rust computation of the Leech row and the Rust
+analysis in computation (b). They agree with the verifier's own Leech row.
+
+\section{What this does not show, and what is open}
+Nothing here is a new theorem. The decomposition, the matrix, its spectrum and the graph are published. We did not read
+\cite{NV} (not accessed), nor chapter 17 of \cite{CS}. The 22 eigen-directions invisible to the Epstein zeta function are
+in the matrix above; whether any of them carries a signal in another analytic invariant (theta series of degree two, for
+instance) was not examined. That is the question we would ask next, and it may well be answered in \cite{CL}.
+
+\paragraph{AI declaration.} The computations, the Lean file and this text were produced by Claude Code (Anthropic) under
+the direction of X.~Callens; the cross-checks were made by agy (Google Gemini) in an isolated copy of the repository. The
+owner is responsible for the content. No third party was contacted.
+
+\begin{thebibliography}{9}\small
+\bibitem{CL} G.~Chenevier, J.~Lannes, \emph{Formes automorphes et voisins de Kneser des réseaux de Niemeier},
+arXiv:1409.7616v2 (pages read are listed in \texttt{LITTERATURE.md}).
+\bibitem{NV} G.~Nebe, B.~Venkov, \emph{On Siegel modular forms of weight 12}, J. reine angew. Math. 531 (2001), 49--60
+(not accessed; known to us through \cite{CL}).
+\bibitem{CS} J.~H.~Conway, N.~J.~A.~Sloane, \emph{Sphere packings, lattices and groups}, Springer (Table 16.1 used by the
+verifier from memory and cross-checked by computation; chapter 17 not accessed).
+\bibitem{LS} J.~C.~Lagarias, M.~Suzuki, \emph{The Riemann hypothesis for certain integrals of Eisenstein series},
+arXiv:math/0412039v4 (reading notes in \texttt{moyennes/LITTERATURE\_LS.md}).
+\end{thebibliography}
+\end{document}
