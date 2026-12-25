@@ -1,0 +1,15 @@
+  [Method II build] a = 2^(-1/2)  built in 37.1s (n_u=1940)
+Cauchy-Riemann avoided-crossing seeds (t_v, eta0) on [80, 102]: [(83.70284767827995, 0.1378801493241303), (96.52449782915092, 0.4237409792993399)]
+  seed (0.887880, 83.702848) -> (0.88661222, 83.69988260), |holo|=8.67e-111
+[EXHIBITED OFF-LINE ZERO] s0 = 0.886612220661439854908197528595187750 + 83.6998825976663087508933087177104620 i  (Re s0 - 3/4 = +0.13661222)
+  |F_a(s0)| (Clenshaw-Curtis) = 1.690e-154
+  |F_a(s0)| (Direct 3D IncGamma) = 2.053e-91
+  |F_a(3/4 + i*Im s0)| = 6.558e-58 (relative residual = 3.131e-34)
+  Certified square [Re+-0.002000] x [Im+-0.002000] (strictly in Re s > 3/4): winding = 1, max_step = 0.125 rad
+  seed (1.173741, 96.524498) -> (1.13891852, 96.51145509), |holo|=2.32e-110
+[EXHIBITED OFF-LINE ZERO] s0 = 1.13891851563371415962455526090141200 + 96.5114550937777917780410476131484839 i  (Re s0 - 3/4 = +0.38891852)
+  |F_a(s0)| (Clenshaw-Curtis) = 8.083e-161
+  |F_a(s0)| (Direct 3D IncGamma) = 1.690e-99
+  |F_a(3/4 + i*Im s0)| = 1.149e-65 (relative residual = 1.471e-34)
+  Certified square [Re+-0.002000] x [Im+-0.002000] (strictly in Re s > 3/4): winding = 1, max_step = 0.125 rad
+Done in 284.8s -> offline_zeros_exhibited.json

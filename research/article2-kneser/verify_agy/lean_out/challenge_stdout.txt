@@ -1,0 +1,9 @@
+Challenge.lean:11:8: warning: declaration uses `sorry`
+Challenge.lean:12:8: warning: declaration uses `sorry`
+Challenge.lean:13:8: warning: declaration uses `sorry`
+Challenge.lean:14:8: warning: declaration uses `sorry`
+Challenge.lean:15:8: warning: declaration uses `sorry`
+Challenge.lean:16:8: warning: declaration uses `sorry`
+Challenge.lean:17:8: warning: declaration uses `sorry`
+Challenge.lean:18:8: warning: declaration uses `sorry`
+Challenge.lean:19:8: warning: declaration uses `sorry`

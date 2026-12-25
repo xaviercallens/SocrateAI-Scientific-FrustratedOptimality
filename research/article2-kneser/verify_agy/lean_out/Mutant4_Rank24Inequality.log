@@ -1,0 +1,3 @@
+Mutant4_Rank24Inequality.lean:19:2: error: unsolved goals
+case refine_2.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inl
+⊢ False

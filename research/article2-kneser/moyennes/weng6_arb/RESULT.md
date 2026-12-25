@@ -21,7 +21,7 @@ frozen prediction with criteria.
 | T = 20 | 5 | all of [0.68 ; 0.86] | 0 |
 | T = 40 | 19 | [0.68 ; 0.794] | 0 to 2 |
 | T = 80 | 53 or 54 | [0.706 ; 0.774] | 0 to 6 |
-| T = 160 | 141 | none | 6 (a = 0.772) to 20 |
+| T = 160 | 141 | none | 6 (a = 0.772 and 0.774) to 20 |
 | T = 320 | 352 or 353 | none | 38 to 76 |
 - Agreement with the earlier float rounds: g(80) = 0.706 (acquired: in [0.702 ; 0.710]); d(80) = 0.774 (acquired: about
   0.77); d(40) = 0.794 (acquired: about 0.792). Fine sweep: the left edge at T = 80 is between 0.7055 and 0.7060.
@@ -30,14 +30,14 @@ frozen prediction with criteria.
   minority leaves it.
 
 ## Controls
-- Evaluator against sums of incomplete gamma functions: relative gaps 5e-69 to 9e-76; a wrong dual lattice is detected.
+- Evaluator against sums of incomplete gamma functions: relative gaps 5e-76 to 6e-69; a wrong dual lattice is detected.
 - Counts of WENG5 at T = 80 reproduced exactly (five values of a).
 - Lagarias–Suzuki witness: 0 off the line for T = 1 and T = 2 up to height 160, as their theorem says.
 - Winding totals are integers to 4 decimals for all 92 x 5 windows; no negative or odd count off the line.
 - Two settings (300 bits, 2000 nodes, delta = 0.35 — 380 bits, 2600 nodes, delta = 0.40, other panel orders; the second on
-  19 values of a): **0 differing counts** over 19 x 5 windows; |F_a| agrees to 1.1e-13 at the sample heights.
+  20 values of a): **0 differing counts** over 20 x 5 windows; |F_a| agrees to 1.1e-13 at the sample heights.
 - Weak points, stated: the largest phase step on a contour is 1.5 rad (below pi, but not small); setting A has 332 points
-  of the line (of 1.47 million) whose ball contains zero; the second setting covers 19 of the 92 values of a; the counts are
+  of the line (of 1.47 million) whose ball contains zero; the second setting covers 20 of the 92 values of a; the counts are
   sampled. A missed pair of close zeros would lower an "off the line" count by 2; H6 would need at least three such misses
   at the best value of a and none was found by the refinement step.
 
@@ -45,5 +45,9 @@ frozen prediction with criteria.
 Nothing about the true Weng zeta function (this is a one-parameter slice with the measure dr/r); nothing beyond T = 320;
 no explanation. With `../LITTERATURE_LS.md`: the rank-2 theorem of Lagarias and Suzuki has no counterpart observed here.
 
-## Verification requested
-An independent recount at T = 160 for three values of a (0.7071, 0.74, 0.772) by another model family with other code.
+## Verification (25 December 2026, `../../verify_agy/REPORT.md`)
+A verifier of another model family (agy, Gemini) recounted with its own code, on the four sides of a rectangle: 141/123/18
+at a = 2^(-1/2), 141/127/14 at a = 0.74, 141/135/6 at a = 0.772 — the same counts — and exhibited two zeros off the line for
+a = 2^(-1/2), near 0.8866 + 83.6999 i and 1.1389 + 96.5115 i. It corrected three numbers of this file (done above: 20 values
+of a, not 19; the minimum 6 is reached at two values of a; the range of the control gaps). Not rechecked: T = 320, the other
+89 values of a. No tier is set.

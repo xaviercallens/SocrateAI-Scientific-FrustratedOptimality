@@ -31,6 +31,11 @@ apply to the Kneser operator on a genus (mass symmetry, constant number of neigh
 section A). That the integers of `rank16` are the true neighbour counts is the exact computation of `../dim16/`.
 Non-vacuity: the hypotheses of items 1 to 4 are satisfied by the rank-16 data of item 5.
 
+Limits noted by the cross-family verifier (`../verify_agy/REPORT.md`; six mutants of the statements all fail, as they should):
+`constantEigen` is a one-line rewrite; `rank16` is not instantiated inside Lean as an example of items 1 to 4 (the link is
+prose); `rank24Masses` compares the sum with the mass written as a literal fraction, not with a formalised Bernoulli
+product; in `rank24GenusOne` the non-vanishing is for integer h and the minimum is of the absolute value.
+
 Scope sentence required by the brief: a successful check shows that the formal statement follows from the axioms according
 to the kernel used; it does not say that the statement expresses what was intended.
 

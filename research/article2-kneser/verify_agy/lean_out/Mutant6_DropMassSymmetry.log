@@ -1,0 +1,15 @@
+Mutant6_DropMassSymmetry.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.56, w x * f x * ∑ y, N x y
+in the target expression
+  ∑ x, w x * ∑ y, N x y * f y = 0
+
+X : Type
+inst✝ : Fintype X
+w : X → ℝ
+N : X → X → ℝ
+c : ℝ
+hc : ∀ (x : X), ∑ y, N x y = c
+f : X → ℝ
+hf : ∑ x, w x * f x = 0
+this : ∀ (x : X), w x * f x * ∑ y, N x y = c * (w x * f x)
+⊢ ∑ x, w x * ∑ y, N x y * f y = 0

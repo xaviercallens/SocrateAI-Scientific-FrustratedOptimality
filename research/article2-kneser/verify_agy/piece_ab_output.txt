@@ -1,0 +1,77 @@
+=== STEP 1: Bernoulli numbers and Minkowski-Siegel masses (ranks 8, 16, 24) ===
+  B_12 = -691/2730, B_22 = 854513/138
+[PASS] K0 rank 8 mass: 1/696729600
+[PASS] K0 rank 16 mass: 691/277667181515243520000
+[PASS] K0 rank 16 shares: 286/691, 405/691
+  mass(24) = 1027637932586061520960267 / 129477933340026851560636148613120000000
+
+=== STEP 2: Direct glue-code enumeration cross-check on 6 non-trivial codes ===
+[PASS] Glue-code (g1, g2) for E6 E6 E6 E6: computed=(2, 24), table=(2, 24)
+[PASS] Glue-code (g1, g2) for D6 D6 D6 D6: computed=(1, 24), table=(1, 24)
+[PASS] Glue-code (g1, g2) for A6 A6 A6 A6: computed=(2, 12), table=(2, 12)
+[PASS] Glue-code (g1, g2) for D4 D4 D4 D4 D4 D4: computed=(3, 720), table=(3, 720)
+[PASS] Glue-code (g1, g2) for A4 A4 A4 A4 A4 A4: computed=(2, 120), table=(2, 120)
+[PASS] Glue-code (g1, g2) for A3 A3 A3 A3 A3 A3 A3 A3: computed=(2, 1344), table=(2, 1344)
+
+=== STEP 3: Conway-Sloane Table 16.1 orders + Conway norm-8 frame formula for Leech ===
+[PASS] Leech order |Co_0| via Conway norm-8 frames: |Co_0| = 8315553613086720000
+[PASS] Leech order independently forced by mass(24) - sum_{23 rooted} 1/|O|: 1/rem_mass = 8315553613086720000
+[PASS] Sum of all 24 1/|O(L)| equals mass(24): 1027637932586061520960267/129477933340026851560636148613120000000
+
+=== STEP 4: Exact rational quantities (weights mu, phi, f2, mean h, N1, N2, N3, 1009879) ===
+[PASS] K2 mass-weighted mean Coxeter number == 2730/691: 2730/691
+  N1 = 344466215336709962496000/1027637932586061520960267 (~ 0.335202)
+  N2 = 31538282744811338496000/1027637932586061520960267 (~ 0.030690)
+  N3 = 60480/1009879 (~ 0.059888)
+[PASS] N3 exact value == 60480/1009879: 60480/1009879
+[PASS] 1009879 prime factorisation == 13 * 131 * 593: 13*131*593 = 1009879, primes=(True, True, True)
+[PASS] 131 * 593 divides numerator of B_22: B_22 = 854513/138, numerator = 854513 = 11 * 131 * 593
+
+=== STEP 5: Type-strict comparison with dim24/out/RESULT_HV.json ===
+[PASS] RESULT_HV.json mass24 exact match: 1027637932586061520960267/129477933340026851560636148613120000000
+[PASS] RESULT_HV.json N1 exact match: 344466215336709962496000/1027637932586061520960267
+[PASS] RESULT_HV.json N2 exact match: 31538282744811338496000/1027637932586061520960267
+[PASS] RESULT_HV.json N3 exact match: 60480/1009879
+[PASS] RESULT_HV.json lattice count == 24: 24
+[PASS] Lattice A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 (|O|, roots, h, mu, phi, f2): |O|=4107449023856640
+[PASS] Lattice A11 D7 E6 (|O|, roots, h, mu, phi, f2): |O|=16019260472033280000
+[PASS] Lattice A12 A12 (|O|, roots, h, mu, phi, f2): |O|=155103152174530560000
+[PASS] Lattice A15 D9 (|O|, roots, h, mu, phi, f2): |O|=3887340541213409280000
+[PASS] Lattice A17 E7 (|O|, roots, h, mu, phi, f2): |O|=37172693925353226240000
+[PASS] Lattice A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 (|O|, roots, h, mu, phi, f2): |O|=413762786426880
+[PASS] Lattice A24 (|O|, roots, h, mu, phi, f2): |O|=31022420086661971968000000
+[PASS] Lattice A3 A3 A3 A3 A3 A3 A3 A3 (|O|, roots, h, mu, phi, f2): |O|=295882444505088
+[PASS] Lattice A4 A4 A4 A4 A4 A4 (|O|, roots, h, mu, phi, f2): |O|=716636160000000
+[PASS] Lattice A5 A5 A5 A5 D4 (|O|, roots, h, mu, phi, f2): |O|=2476694568960000
+[PASS] Lattice A6 A6 A6 A6 (|O|, roots, h, mu, phi, f2): |O|=15485790781440000
+[PASS] Lattice A7 A7 D5 D5 (|O|, roots, h, mu, phi, f2): |O|=47943914618880000
+[PASS] Lattice A8 A8 A8 (|O|, roots, h, mu, phi, f2): |O|=573416710078464000
+[PASS] Lattice A9 A9 D6 (|O|, roots, h, mu, phi, f2): |O|=1213580338790400000
+[PASS] Lattice D10 E7 E7 (|O|, roots, h, mu, phi, f2): |O|=31316197926418513920000
+[PASS] Lattice D12 D12 (|O|, roots, h, mu, phi, f2): |O|=1924703466207817236480000
+[PASS] Lattice D16 E8 (|O|, roots, h, mu, phi, f2): |O|=477676405704303732326400000
+[PASS] Lattice D24 (|O|, roots, h, mu, phi, f2): |O|=5204698426366666226930810880000
+[PASS] Lattice D4 D4 D4 D4 D4 D4 (|O|, roots, h, mu, phi, f2): |O|=108208436847575040
+[PASS] Lattice D6 D6 D6 D6 (|O|, roots, h, mu, phi, f2): |O|=6763027302973440000
+[PASS] Lattice D8 D8 D8 (|O|, roots, h, mu, phi, f2): |O|=824788751971516416000
+[PASS] Lattice E6 E6 E6 E6 (|O|, roots, h, mu, phi, f2): |O|=346657985428193280000
+[PASS] Lattice E8 E8 E8 (|O|, roots, h, mu, phi, f2): |O|=2029289625631919702016000000
+[PASS] Lattice none (|O|, roots, h, mu, phi, f2): |O|=8315553613086720000
+
+=== STEP 6: Piece A.4 — Check Rank24Masses and Rank24GenusOne in Statements.lean against RESULT_HV.json ===
+[PASS] Statements.lean Rank24Masses has 24 pairs and 24 docstring names: pairs=24, names=24
+[PASS] All 24 (order, h) pairs in Rank24Masses match RESULT_HV.json in exact docstring order: 
+[PASS] Rank24GenusOne list equals all 19 distinct Niemeier Coxeter numbers: len=19
+
+=== STEP 7: Check dim24/out/niemeier24_gram.json Gram matrices (even, symmetric, pos-def, det=1) ===
+[PASS] niemeier24_gram.json contains all 24 root systems: count=24
+[PASS] All 24 Gram matrices are 24x24, integer, symmetric, even-diagonal, positive-definite, det=1: 
+
+=== STEP 8: Check numerical summaries quoted in RESULT_HV.md and NOTE_PLUS_LOIN.md ===
+  Lattices with h <= 5: count=5, total weight=0.936848 (NOTE_PLUS_LOIN.md claims 5 lattices, 93.7%)
+  Top 3 weights sum: 0.906157 (RESULT_HV.md claims 0.906)
+  Other 15 lattices not in RESULT_HV.md table: sum=0.001516 (RESULT_HV.md claims 0.0015)
+[PASS] 5 lattices with h <= 5 weigh 93.7%: 
+[PASS] Other 15 lattices in RESULT_HV.md weigh 0.0015: 0.001516
+
+OVERALL: ALL CHECKS PASSED

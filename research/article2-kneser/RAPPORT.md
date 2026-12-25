@@ -65,7 +65,7 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
 ### Point 2 : la question redéfinie (`NOTE_PLUS_LOIN.md`, `dim24/RESULT_HV.md`)
 - La zêta d'Epstein d'un réseau de Niemeier ne voit qu'une seule des 23 directions de « frustration » : celle du nombre
   de Coxeter. Les 22 autres lui sont invisibles. C'est classique ; cela fixe de quelle direction on parle.
-- Prédictions figées avant calcul (`PREREG_HV.md`), puis calcul exact des 24 groupes. Tous les contrôles passent, après
+- Prédictions figées avant calcul (`PREREG_HV.md`), puis calcul exact de 23 groupes (celui de Leech est pris dans la littérature). Tous les contrôles passent, après
   deux échecs consignés (une formule mal recopiée dans mon code ; `qfauto` de PARI à court de mémoire, remplacé par une
   autre méthode exacte, recoupée sur 13 réseaux).
 - Verdicts : A3^8 est le réseau le plus harmonieux (42,6 % du poids), tenu. Leech moins harmonieux que 24 A1, tenu mais
@@ -73,7 +73,7 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
   prédictions chiffrées N1, N2, N3 : tenues.
 - Lecture : en poids, le genre est concentré près du point où la composante Δ s'annule ; les deux réseaux où des zéros
   rebelles sont certifiés (Leech, 24 A1) pèsent 3,1 %. La moyenne sur le genre n'a plus de composante Δ (théorème de
-  Siegel–Weil) : moyenner sur tout le genre supprime la frustration.
+  Siegel–Weil) : moyenner sur tout le genre supprime les zéros rebelles (à droite de 12), pas les autres.
 - L'ordre du groupe de Leech est pris dans la littérature, pas calculé ici ; le contrôle de masse échouerait s'il était faux.
 - Non fait : la matrice 24 × 24 des voisins (étape 3), donc D1, R1, D2, D3.
 
@@ -88,9 +88,16 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
 - Écarts à la consigne : le contrôle « équation fonctionnelle » est vrai par construction dans cette écriture et a été
   remplacé par deux contrôles qui peuvent échouer ; le relevé de la « marge » du troisième addendum n'est pas fait.
 
-### Vérification demandée
-Relecture par une autre famille de modèles : les neuf énoncés Lean, les 24 ordres de groupes, et un recomptage
-indépendant à la hauteur 160 pour trois largeurs.
+### Vérification croisée faite (agy, Gemini ; `verify_agy/REPORT.md`)
+- Lean : recompilé, mêmes axiomes ; six énoncés volontairement faussés échouent tous. Quatre limites d'adéquation notées
+  dans `lean/README.md`.
+- Les 24 ordres de groupes, la masse, les poids et les trois quantités chiffrées : retrouvés à l'identique par une autre
+  route (tables de Conway–Sloane et codes de recollement). L'ordre du groupe de Leech est confirmé.
+- WENG6 : recomptage indépendant à la hauteur 160 pour trois largeurs, mêmes comptages ; deux zéros hors de la droite
+  exhibés pour la fenêtre 1/√2.
+- **Une erreur de fond dans ma note**, corrigée : j'avais écrit que moyenner sur le genre remet les zéros sur la droite.
+  C'est faux : cela supprime seulement les zéros rebelles. Trois chiffres mal recopiés dans le résultat WENG6, corrigés.
+- Non revérifié : la hauteur 320, les 89 autres largeurs, la lecture humaine des énoncés Lean. Aucun palier posé.
 
 ## Ce qui demande votre décision
 1. Continuer malgré tout l'étape 3 comme simple reproduction de la matrice de Nebe–Venkov (contrôle de notre outil), ou non.

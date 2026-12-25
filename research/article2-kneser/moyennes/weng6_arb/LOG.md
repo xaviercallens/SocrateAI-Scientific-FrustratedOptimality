@@ -9,7 +9,7 @@ Nothing here is a proof; nothing is presented as new (`../LITTERATURE_LS.md`). N
 2. `controls.py`, first run: **two lines FAILED** (`out/controls_v1_FAILED_reference_truncated.txt`): the reference sum of
    incomplete gamma functions was cut at norm 30, which is not enough at Re s = -0.4 (gap 5e-22 against a threshold 1e-25).
    The threshold was not changed; the reference sum was extended to norm 70. Second run: all as stated (`out/controls.txt`),
-   gaps 5e-69 to 9e-76, and the mutant with the wrong dual lattice is detected (gap 0.56).
+   gaps 5e-76 to 6e-69 (corrected after verification; first written 5e-69 to 9e-76), and the mutant with the wrong dual lattice is detected (gap 0.56).
 3. Mandatory control of the preregistration, T = 80 (`cfg_trial80.json`, counts in `out/trial80_analysis.txt`): 53 zeros and
    none off the line for a = 2^(-1/2), 0.74, 0.77; 54 zeros with 4 off the line for a = 0.69; 53 with 8 off the line for
    a = 0.65. Identical to `../RESULT_WENG5_check.json`. Winding totals are integers to 4 decimals.
