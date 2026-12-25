@@ -386,3 +386,166 @@ And
               (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
                 (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
                 (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))))))
+def Article2Kneser.Statements.Rank24Masses : Prop :=
+∀ (l : List.{0} (Prod.{0, 0} Rat Rat)),
+  @Eq.{1} (List.{0} (Prod.{0, 0} Rat Rat)) l
+      (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+        (@Prod.mk.{0, 0} Rat Rat
+          (@OfNat.ofNat.{0} Rat (nat_lit 8315553613086720000) (@Rat.instOfNat (nat_lit 8315553613086720000)))
+          (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0))))
+        (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+          (@Prod.mk.{0, 0} Rat Rat
+            (@OfNat.ofNat.{0} Rat (nat_lit 4107449023856640) (@Rat.instOfNat (nat_lit 4107449023856640)))
+            (@OfNat.ofNat.{0} Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2))))
+          (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+            (@Prod.mk.{0, 0} Rat Rat
+              (@OfNat.ofNat.{0} Rat (nat_lit 413762786426880) (@Rat.instOfNat (nat_lit 413762786426880)))
+              (@OfNat.ofNat.{0} Rat (nat_lit 3) (@Rat.instOfNat (nat_lit 3))))
+            (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+              (@Prod.mk.{0, 0} Rat Rat
+                (@OfNat.ofNat.{0} Rat (nat_lit 295882444505088) (@Rat.instOfNat (nat_lit 295882444505088)))
+                (@OfNat.ofNat.{0} Rat (nat_lit 4) (@Rat.instOfNat (nat_lit 4))))
+              (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                (@Prod.mk.{0, 0} Rat Rat
+                  (@OfNat.ofNat.{0} Rat (nat_lit 716636160000000) (@Rat.instOfNat (nat_lit 716636160000000)))
+                  (@OfNat.ofNat.{0} Rat (nat_lit 5) (@Rat.instOfNat (nat_lit 5))))
+                (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                  (@Prod.mk.{0, 0} Rat Rat
+                    (@OfNat.ofNat.{0} Rat (nat_lit 2476694568960000) (@Rat.instOfNat (nat_lit 2476694568960000)))
+                    (@OfNat.ofNat.{0} Rat (nat_lit 6) (@Rat.instOfNat (nat_lit 6))))
+                  (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                    (@Prod.mk.{0, 0} Rat Rat
+                      (@OfNat.ofNat.{0} Rat (nat_lit 108208436847575040) (@Rat.instOfNat (nat_lit 108208436847575040)))
+                      (@OfNat.ofNat.{0} Rat (nat_lit 6) (@Rat.instOfNat (nat_lit 6))))
+                    (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                      (@Prod.mk.{0, 0} Rat Rat
+                        (@OfNat.ofNat.{0} Rat (nat_lit 15485790781440000) (@Rat.instOfNat (nat_lit 15485790781440000)))
+                        (@OfNat.ofNat.{0} Rat (nat_lit 7) (@Rat.instOfNat (nat_lit 7))))
+                      (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                        (@Prod.mk.{0, 0} Rat Rat
+                          (@OfNat.ofNat.{0} Rat (nat_lit 47943914618880000)
+                            (@Rat.instOfNat (nat_lit 47943914618880000)))
+                          (@OfNat.ofNat.{0} Rat (nat_lit 8) (@Rat.instOfNat (nat_lit 8))))
+                        (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                          (@Prod.mk.{0, 0} Rat Rat
+                            (@OfNat.ofNat.{0} Rat (nat_lit 573416710078464000)
+                              (@Rat.instOfNat (nat_lit 573416710078464000)))
+                            (@OfNat.ofNat.{0} Rat (nat_lit 9) (@Rat.instOfNat (nat_lit 9))))
+                          (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                            (@Prod.mk.{0, 0} Rat Rat
+                              (@OfNat.ofNat.{0} Rat (nat_lit 1213580338790400000)
+                                (@Rat.instOfNat (nat_lit 1213580338790400000)))
+                              (@OfNat.ofNat.{0} Rat (nat_lit 10) (@Rat.instOfNat (nat_lit 10))))
+                            (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                              (@Prod.mk.{0, 0} Rat Rat
+                                (@OfNat.ofNat.{0} Rat (nat_lit 6763027302973440000)
+                                  (@Rat.instOfNat (nat_lit 6763027302973440000)))
+                                (@OfNat.ofNat.{0} Rat (nat_lit 10) (@Rat.instOfNat (nat_lit 10))))
+                              (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                (@Prod.mk.{0, 0} Rat Rat
+                                  (@OfNat.ofNat.{0} Rat (nat_lit 16019260472033280000)
+                                    (@Rat.instOfNat (nat_lit 16019260472033280000)))
+                                  (@OfNat.ofNat.{0} Rat (nat_lit 12) (@Rat.instOfNat (nat_lit 12))))
+                                (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                  (@Prod.mk.{0, 0} Rat Rat
+                                    (@OfNat.ofNat.{0} Rat (nat_lit 346657985428193280000)
+                                      (@Rat.instOfNat (nat_lit 346657985428193280000)))
+                                    (@OfNat.ofNat.{0} Rat (nat_lit 12) (@Rat.instOfNat (nat_lit 12))))
+                                  (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                    (@Prod.mk.{0, 0} Rat Rat
+                                      (@OfNat.ofNat.{0} Rat (nat_lit 155103152174530560000)
+                                        (@Rat.instOfNat (nat_lit 155103152174530560000)))
+                                      (@OfNat.ofNat.{0} Rat (nat_lit 13) (@Rat.instOfNat (nat_lit 13))))
+                                    (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                      (@Prod.mk.{0, 0} Rat Rat
+                                        (@OfNat.ofNat.{0} Rat (nat_lit 824788751971516416000)
+                                          (@Rat.instOfNat (nat_lit 824788751971516416000)))
+                                        (@OfNat.ofNat.{0} Rat (nat_lit 14) (@Rat.instOfNat (nat_lit 14))))
+                                      (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                        (@Prod.mk.{0, 0} Rat Rat
+                                          (@OfNat.ofNat.{0} Rat (nat_lit 3887340541213409280000)
+                                            (@Rat.instOfNat (nat_lit 3887340541213409280000)))
+                                          (@OfNat.ofNat.{0} Rat (nat_lit 16) (@Rat.instOfNat (nat_lit 16))))
+                                        (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                          (@Prod.mk.{0, 0} Rat Rat
+                                            (@OfNat.ofNat.{0} Rat (nat_lit 31316197926418513920000)
+                                              (@Rat.instOfNat (nat_lit 31316197926418513920000)))
+                                            (@OfNat.ofNat.{0} Rat (nat_lit 18) (@Rat.instOfNat (nat_lit 18))))
+                                          (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                            (@Prod.mk.{0, 0} Rat Rat
+                                              (@OfNat.ofNat.{0} Rat (nat_lit 37172693925353226240000)
+                                                (@Rat.instOfNat (nat_lit 37172693925353226240000)))
+                                              (@OfNat.ofNat.{0} Rat (nat_lit 18) (@Rat.instOfNat (nat_lit 18))))
+                                            (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                              (@Prod.mk.{0, 0} Rat Rat
+                                                (@OfNat.ofNat.{0} Rat (nat_lit 1924703466207817236480000)
+                                                  (@Rat.instOfNat (nat_lit 1924703466207817236480000)))
+                                                (@OfNat.ofNat.{0} Rat (nat_lit 22) (@Rat.instOfNat (nat_lit 22))))
+                                              (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                                (@Prod.mk.{0, 0} Rat Rat
+                                                  (@OfNat.ofNat.{0} Rat (nat_lit 31022420086661971968000000)
+                                                    (@Rat.instOfNat (nat_lit 31022420086661971968000000)))
+                                                  (@OfNat.ofNat.{0} Rat (nat_lit 25) (@Rat.instOfNat (nat_lit 25))))
+                                                (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                                  (@Prod.mk.{0, 0} Rat Rat
+                                                    (@OfNat.ofNat.{0} Rat (nat_lit 477676405704303732326400000)
+                                                      (@Rat.instOfNat (nat_lit 477676405704303732326400000)))
+                                                    (@OfNat.ofNat.{0} Rat (nat_lit 30) (@Rat.instOfNat (nat_lit 30))))
+                                                  (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                                    (@Prod.mk.{0, 0} Rat Rat
+                                                      (@OfNat.ofNat.{0} Rat (nat_lit 2029289625631919702016000000)
+                                                        (@Rat.instOfNat (nat_lit 2029289625631919702016000000)))
+                                                      (@OfNat.ofNat.{0} Rat (nat_lit 30) (@Rat.instOfNat (nat_lit 30))))
+                                                    (@List.cons.{0} (Prod.{0, 0} Rat Rat)
+                                                      (@Prod.mk.{0, 0} Rat Rat
+                                                        (@OfNat.ofNat.{0} Rat (nat_lit 5204698426366666226930810880000)
+                                                          (@Rat.instOfNat (nat_lit 5204698426366666226930810880000)))
+                                                        (@OfNat.ofNat.{0} Rat (nat_lit 46)
+                                                          (@Rat.instOfNat (nat_lit 46))))
+                                                      (@List.nil.{0} (Prod.{0, 0} Rat Rat)))))))))))))))))))))))))) →
+    And
+      (@Eq.{1} Rat
+        (@List.sum.{0} Rat Rat.instAdd (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+          (@List.map.{0, 0} (Prod.{0, 0} Rat Rat) Rat
+            (fun (p : Prod.{0, 0} Rat Rat) =>
+              @HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                (@OfNat.ofNat.{0} Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) (@Prod.fst.{0, 0} Rat Rat p))
+            l))
+        (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+          (@OfNat.ofNat.{0} Rat (nat_lit 1027637932586061520960267)
+            (@Rat.instOfNat (nat_lit 1027637932586061520960267)))
+          (@OfNat.ofNat.{0} Rat (nat_lit 129477933340026851560636148613120000000)
+            (@Rat.instOfNat (nat_lit 129477933340026851560636148613120000000)))))
+      (And
+        (@Eq.{1} Rat
+          (@List.sum.{0} Rat Rat.instAdd
+            (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+            (@List.map.{0, 0} (Prod.{0, 0} Rat Rat) Rat
+              (fun (p : Prod.{0, 0} Rat Rat) =>
+                @HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv) (@Prod.snd.{0, 0} Rat Rat p)
+                  (@Prod.fst.{0, 0} Rat Rat p))
+              l))
+          (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+            (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+              (@OfNat.ofNat.{0} Rat (nat_lit 2730) (@Rat.instOfNat (nat_lit 2730)))
+              (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691))))
+            (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+              (@OfNat.ofNat.{0} Rat (nat_lit 1027637932586061520960267)
+                (@Rat.instOfNat (nat_lit 1027637932586061520960267)))
+              (@OfNat.ofNat.{0} Rat (nat_lit 129477933340026851560636148613120000000)
+                (@Rat.instOfNat (nat_lit 129477933340026851560636148613120000000))))))
+        (@Eq.{1} Rat
+          (@List.sum.{0} Rat Rat.instAdd
+            (@MulZeroClass.toZero.{0} Rat (@instMulZeroClassOfSemiring.{0} Rat Rat.semiring))
+            (@List.map.{0, 0} (Prod.{0, 0} Rat Rat) Rat
+              (fun (p : Prod.{0, 0} Rat Rat) =>
+                @HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                  (@HSub.hSub.{0, 0, 0} Rat Rat Rat (@instHSub.{0} Rat Rat.instSub)
+                    (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+                      (@OfNat.ofNat.{0} Rat (nat_lit 24) (@Rat.instOfNat (nat_lit 24))) (@Prod.snd.{0, 0} Rat Rat p))
+                    (@HDiv.hDiv.{0, 0, 0} Rat Rat Rat (@instHDiv.{0} Rat Rat.instDiv)
+                      (@OfNat.ofNat.{0} Rat (nat_lit 65520) (@Rat.instOfNat (nat_lit 65520)))
+                      (@OfNat.ofNat.{0} Rat (nat_lit 691) (@Rat.instOfNat (nat_lit 691)))))
+                  (@Prod.fst.{0, 0} Rat Rat p))
+              l))
+          (@OfNat.ofNat.{0} Rat (nat_lit 0) (@Rat.instOfNat (nat_lit 0)))))

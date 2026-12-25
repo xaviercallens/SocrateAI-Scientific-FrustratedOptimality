@@ -80,4 +80,15 @@ def Rank24GenusOne : Prop :=
   ∧ (∀ h ∈ ([46, 30, 25, 22, 18, 16, 14, 13, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2, 0] : List ℚ),
       |24 * (4 : ℚ) - 65520 / 691| ≤ |24 * h - 65520 / 691|)
 
+/-- Rank 24: the 24 pairs (order of the automorphism group, Coxeter number) of the Niemeier lattices, in the order
+Leech, A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1+A1, A2+A2+A2+A2+A2+A2+A2+A2+A2+A2+A2+A2, A3+A3+A3+A3+A3+A3+A3+A3, A4+A4+A4+A4+A4+A4, A5+A5+A5+A5+D4, D4+D4+D4+D4+D4+D4, A6+A6+A6+A6, A7+A7+D5+D5, A8+A8+A8, A9+A9+D6, D6+D6+D6+D6, A11+D7+E6, E6+E6+E6+E6, A12+A12, D8+D8+D8, A15+D9, D10+E7+E7, A17+E7, D12+D12, A24, D16+E8, E8+E8+E8, D24.
+The sum of the inverse orders is the Minkowski-Siegel mass, and the mass-weighted mean of the Coxeter number is 2730/691
+(equivalently: the mass-weighted mean of the cusp coefficient 24 h - 65520/691 is zero). Arithmetic on 24 pairs of integers only:
+that these integers are the orders and Coxeter numbers of the Niemeier lattices is the computation of `../dim24/`. -/
+def Rank24Masses : Prop :=
+  ∀ l : List (ℚ × ℚ), l = [(8315553613086720000, 0), (4107449023856640, 2), (413762786426880, 3), (295882444505088, 4), (716636160000000, 5), (2476694568960000, 6), (108208436847575040, 6), (15485790781440000, 7), (47943914618880000, 8), (573416710078464000, 9), (1213580338790400000, 10), (6763027302973440000, 10), (16019260472033280000, 12), (346657985428193280000, 12), (155103152174530560000, 13), (824788751971516416000, 14), (3887340541213409280000, 16), (31316197926418513920000, 18), (37172693925353226240000, 18), (1924703466207817236480000, 22), (31022420086661971968000000, 25), (477676405704303732326400000, 30), (2029289625631919702016000000, 30), (5204698426366666226930810880000, 46)] →
+    (l.map (fun p => 1 / p.1)).sum = 1027637932586061520960267 / 129477933340026851560636148613120000000
+    ∧ (l.map (fun p => p.2 / p.1)).sum = 2730 / 691 * (1027637932586061520960267 / 129477933340026851560636148613120000000)
+    ∧ (l.map (fun p => (24 * p.2 - 65520 / 691) / p.1)).sum = 0
+
 end Article2Kneser.Statements

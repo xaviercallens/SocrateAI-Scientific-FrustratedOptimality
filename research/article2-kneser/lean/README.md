@@ -5,7 +5,7 @@ of `Statements.lean` (protocol 6 bis of the brief). Not checked by a second mode
 
 | File | Role |
 |---|---|
-| `Statements.lean` | the eight statements, written with Mathlib notions only |
+| `Statements.lean` | the nine statements, written with Mathlib notions only |
 | `Main.lean` | the proofs |
 | `Challenge.lean` | the same statements with `sorry`, imported by nothing |
 | `scripts/PrintAxioms.lean`, `audit.log` | `#print axioms` of each theorem: `propext`, `Classical.choice`, `Quot.sound` only |
@@ -21,7 +21,9 @@ What is proved (for any finite set of classes with positive weights `w`, standin
    `w x (1 - μ)`, and the weights μ add up to one.
 5. `rank16`: the rank-16 matrix (14670, 18225; 12870, 20025), its mass symmetry 286 x 18225 = 405 x 12870, eigenvalues
    32895 and 1800, eigenvector (405, -286), characteristic polynomial, and the mass shares 286/691 and 405/691.
-6. `rank24GenusOne`: the arithmetic of the genus-one theta series of a rank-24 lattice with 24h roots: 196560 - 576h vectors
+6. `rank24Masses` (added after the computation of `../dim24/`): for the 24 pairs (group order, Coxeter number), the sum of the
+   inverse orders is the mass, and the mass-weighted mean of the Coxeter number is 2730/691.
+7. `rank24GenusOne`: the arithmetic of the genus-one theta series of a rank-24 lattice with 24h roots: 196560 - 576h vectors
    of norm 4; the cusp coefficient 24h - 65520/691 never vanishes; among the Niemeier Coxeter numbers it is smallest at h = 4.
 
 What is NOT formalised: lattices, neighbours, automorphism groups, theta series, modular forms. That the abstract statements

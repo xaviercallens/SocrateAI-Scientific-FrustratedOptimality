@@ -1,0 +1,15 @@
+totals and counts per window (total / on the line / off the line):
+  a = 0.65000   T=20: 5/5/0  T=40: 19/19/0  T=80: 53/45/8
+  a = 0.69000   T=20: 5/5/0  T=40: 19/19/0  T=80: 54/50/4
+  a = 2^(-1/2)  T=20: 5/5/0  T=40: 19/19/0  T=80: 53/53/0
+  a = 0.74000   T=20: 5/5/0  T=40: 19/19/0  T=80: 53/53/0
+  a = 0.77000   T=20: 5/5/0  T=40: 19/19/0  T=80: 53/53/0
+
+largest distance of a winding total from an integer: 0.0000; negative or odd off-line counts: []
+largest phase step on a contour: 0.706; points of the line with unsure sign: 0; pairs recovered by refinement: 0
+T = 20: sweep [0.74 ; 0.86]: runs with nothing off the line [(0.74, 0.77, 2)]; band retained (0.74, 0.77, 2); over the whole grid [0.68 ; 0.86]: [(0.69, 0.77, 3)]
+T = 40: sweep [0.68 ; 0.8]: runs with nothing off the line [(0.69, 0.77, 3)]; band retained (0.69, 0.77, 3); over the whole grid [0.68 ; 0.86]: [(0.69, 0.77, 3)]
+T = 80: sweep [0.68 ; 0.8]: runs with nothing off the line [(0.74, 0.77, 2)]; band retained (0.74, 0.77, 2); over the whole grid [0.68 ; 0.86]: [(0.74, 0.77, 2)]
+
+verdicts (criteria as frozen; edges are grid values, step 0.002):
+  H6c (Claude): d(20) = 0.77 -> INCONCLUSIVE (the window T = 20 holds 5 to 5 zeros, fewer than 8)

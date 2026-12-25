@@ -8,3 +8,4 @@ import Main
 #print axioms Article2Kneser.massSharesSumToOne
 #print axioms Article2Kneser.rank16
 #print axioms Article2Kneser.rank24GenusOne
+#print axioms Article2Kneser.rank24Masses

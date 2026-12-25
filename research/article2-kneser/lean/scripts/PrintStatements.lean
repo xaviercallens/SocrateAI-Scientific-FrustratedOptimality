@@ -9,3 +9,4 @@ set_option pp.all true
 #print MassSharesSumToOne
 #print Rank16
 #print Rank24GenusOne
+#print Rank24Masses

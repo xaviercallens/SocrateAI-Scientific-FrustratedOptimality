@@ -1,0 +1,8 @@
+T = 1/1 (positive witness): window 1 <= Im s <= 160: total 150.0000 -> 150, on the line 150, off the line 0, avoided-crossing candidates 1, sign-unsure points 0, largest phase step 0.197
+T = 2/1 (positive witness): window 1 <= Im s <= 160: total 185.0000 -> 185, on the line 185, off the line 0, avoided-crossing candidates 0, sign-unsure points 0, largest phase step 0.231
+T = 1/2 (observation): window 1 <= Im s <= 160: total 185.0000 -> 185, on the line 117, off the line 68, avoided-crossing candidates 4, sign-unsure points 0, largest phase step 0.260
+WITNESS: FAILED
+
+real	1m25.110s
+user	1m24.210s
+sys	0m0.061s

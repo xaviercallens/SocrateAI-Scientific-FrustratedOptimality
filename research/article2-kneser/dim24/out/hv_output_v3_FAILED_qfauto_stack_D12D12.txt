@@ -1,0 +1,31 @@
+[PASS] K0 rank 8 mass(8) = 1/696729600, |O(E8)| = 696729600
+[PASS] K0 rank 16 mass(16) = 691/277667181515243520000
+mass(24) = 1027637932586061520960267/129477933340026851560636148613120000000 = 7.9367804696677e-15
+[PASS] K4 rank 16 |O(E8+E8)| = 970864271032320000, |O(D16+)| = 685597979049984000, shares 286/691, 405/691
+[PASS] K1 root systems 24 lattices
+  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 roots    48  |O| = 4107449023856640  (15 s)
+  A11 D7 E6                    roots   288  |O| = 16019260472033280000  (267 s)
+  A12 A12                      roots   312  |O| = 155103152174530560000  (27 s)
+  A15 D9                       roots   384  |O| = 3887340541213409280000  (80 s)
+  A17 E7                       roots   432  |O| = 37172693925353226240000  (41 s)
+  A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 roots    72  |O| = 413762786426880  (17 s)
+  A24                          roots   600  |O| = 31022420086661971968000000  (618 s)
+  A3 A3 A3 A3 A3 A3 A3 A3      roots    96  |O| = 295882444505088  (34 s)
+  A4 A4 A4 A4 A4 A4            roots   120  |O| = 716636160000000  (20 s)
+  A5 A5 A5 A5 D4               roots   144  |O| = 2476694568960000  (23 s)
+  A6 A6 A6 A6                  roots   168  |O| = 15485790781440000  (15 s)
+  A7 A7 D5 D5                  roots   192  |O| = 47943914618880000  (255 s)
+  A8 A8 A8                     roots   216  |O| = 573416710078464000  (32 s)
+  A9 A9 D6                     roots   240  |O| = 1213580338790400000  (25 s)
+  D10 E7 E7                    roots   432  |O| = 31316197926418513920000  (189 s)
+Traceback (most recent call last):
+  File "<repo>/research/article2-kneser/dim24/hv.py", line 43, in <module>
+    G = gram(L[name]); t = time.time(); nr = int(pari("nroots")(G)); o = aut(G)
+                                                                         ^^^^^^
+  File "<repo>/research/article2-kneser/dim24/hv.py", line 18, in aut
+    def aut(G): return int(pari("(G) -> qfauto(G)[1]")(G))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cypari2/gen.pyx", line 4080, in cypari2.gen.Gen.__call__
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: qfauto: the PARI stack overflows (current size: 6000000000; maximum size: 6000001024)
+You can use pari.allocatemem() to change the stack size and try again

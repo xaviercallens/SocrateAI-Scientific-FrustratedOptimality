@@ -1,0 +1,35 @@
+[PASS] K0 rank 8 mass(8) = 1/696729600, |O(E8)| = 696729600
+[PASS] K0 rank 16 mass(16) = 691/277667181515243520000
+mass(24) = 1027637932586061520960267/129477933340026851560636148613120000000 = 7.9367804696677e-15
+[PASS] K4 rank 16 |O(E8+E8)| = 970864271032320000, |O(D16+)| = 685597979049984000, shares 286/691, 405/691
+[PASS] K1 root systems 24 lattices
+  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 roots    48  |O| = 4107449023856640  (357 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A11 D7 E6 
+  A11 D7 E6                    roots   288  |O| = 16019260472033280000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 16019260472033280000
+[PASS] two methods agree for A12 A12 
+  A12 A12                      roots   312  |O| = 155103152174530560000  (0 s)  qfauto (earlier run, cached); chamber method: 4 of 8 diagram automorphisms preserve the lattice, order 155103152174530560000
+[PASS] two methods agree for A15 D9 
+  A15 D9                       roots   384  |O| = 3887340541213409280000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 3887340541213409280000
+[PASS] two methods agree for A17 E7 
+  A17 E7                       roots   432  |O| = 37172693925353226240000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 37172693925353226240000
+  A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 roots    72  |O| = 413762786426880  (428 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A24 
+  A24                          roots   600  |O| = 31022420086661971968000000  (1 s)  qfauto (earlier run, cached); chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 31022420086661971968000000
+  A3 A3 A3 A3 A3 A3 A3 A3      roots    96  |O| = 295882444505088  (428 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A4 A4 A4 A4 A4 A4 
+  A4 A4 A4 A4 A4 A4            roots   120  |O| = 716636160000000  (100 s)  qfauto (earlier run, cached); chamber method: 240 of 46080 diagram automorphisms preserve the lattice, order 716636160000000
+[PASS] two methods agree for A5 A5 A5 A5 D4 
+  A5 A5 A5 A5 D4               roots   144  |O| = 2476694568960000  (5 s)  qfauto (earlier run, cached); chamber method: 48 of 2304 diagram automorphisms preserve the lattice, order 2476694568960000
+[PASS] two methods agree for A6 A6 A6 A6 
+  A6 A6 A6 A6                  roots   168  |O| = 15485790781440000  (1 s)  qfauto (earlier run, cached); chamber method: 24 of 384 diagram automorphisms preserve the lattice, order 15485790781440000
+[PASS] two methods agree for A7 A7 D5 D5 
+  A7 A7 D5 D5                  roots   192  |O| = 47943914618880000  (0 s)  qfauto (earlier run, cached); chamber method: 8 of 64 diagram automorphisms preserve the lattice, order 47943914618880000
+[PASS] two methods agree for A8 A8 A8 
+  A8 A8 A8                     roots   216  |O| = 573416710078464000  (0 s)  qfauto (earlier run, cached); chamber method: 12 of 48 diagram automorphisms preserve the lattice, order 573416710078464000
+[PASS] two methods agree for A9 A9 D6 
+  A9 A9 D6                     roots   240  |O| = 1213580338790400000  (0 s)  qfauto (earlier run, cached); chamber method: 4 of 16 diagram automorphisms preserve the lattice, order 1213580338790400000
+[PASS] two methods agree for D10 E7 E7 
+  D10 E7 E7                    roots   432  |O| = 31316197926418513920000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 31316197926418513920000
+  D12 D12                      roots   528  |O| = 1924703466207817236480000  (0 s)  chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 1924703466207817236480000
+  D16 E8                       roots   720  |O| = 477676405704303732326400000  (1 s)  chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 477676405704303732326400000
+  D24                          roots  1104  |O| = 5204698426366666226930810880000  (2 s)  chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 5204698426366666226930810880000

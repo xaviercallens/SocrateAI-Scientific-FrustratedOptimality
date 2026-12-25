@@ -13,21 +13,22 @@ Mathlib commit: 85e3a25e006c35636f0e53b0e9296caca2685bc0 (a prebuilt copy outsid
 'Article2Kneser.massSharesSumToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Article2Kneser.rank16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Article2Kneser.rank24GenusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank24Masses' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## forbidden words in Statements.lean and Main.lean (sorry, admit, axiom, native_decide, implemented_by, extern, unsafe)
 none
 
-## Challenge.lean: number of declarations that use sorry (expected 8)
-8
+## Challenge.lean: number of declarations that use sorry (expected 9)
+9
 
 ## not done
 lake comparator against Challenge.lean: not done. Second kernel (nanoda) on an export: not done.
 Clean rebuild of Mathlib from source without network: not done (prebuilt Mathlib objects were used).
 
 ## sha256 of sources
-50919cd82c428046d6ad7e98971b68e7d1a906409dadfa99c63e75d60b647ef5  Statements.lean
-b75ad50146a84c4563fb8f5e90ea8d1e002f04854ef13cfa762f7b1acaed2ef2  Main.lean
-c7c09d285198498d71122825de1de23a3f603c45d33f1fab619cb2b664ce7cff  Challenge.lean
-750a4dfd74071b9df6af74e9cca6c8ab693eac96fff7fdc8a2a16c2d6992e171  scripts/PrintAxioms.lean
-2419fd0696a9d62a88469c8c655d04bf31d220773340db5bd7d6ef2df23eb20d  scripts/PrintStatements.lean
+37b013f0be63ebf6f8d60e19b97cf6993e290d1a9a7f91687cc471d1031943cd  Statements.lean
+eeb9d11a53ead4a2f74cb37331e2c5a01bb8b1a109a6c6aaa449391c69c6640c  Main.lean
+d2bdd26e8543b4c49b59c4dc52bc88173efecb32c358f15bd19eccdc943d16f6  Challenge.lean
+01e909b5994db321d82e2741dd53adb22ed7601a5cf79e95249a060503ae141f  scripts/PrintAxioms.lean
+83530a22db59a4f15a64d51aa5062c581022ab629d8b1f7d1d92ca51dd60038c  scripts/PrintStatements.lean
 8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88  lean-toolchain

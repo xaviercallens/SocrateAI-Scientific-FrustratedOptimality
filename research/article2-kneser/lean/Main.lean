@@ -84,4 +84,9 @@ theorem rank24GenusOne : Rank24GenusOne := by
     rcases hh with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       norm_num [abs_le, abs_of_nonneg, abs_of_nonpos, le_abs]
 
+theorem rank24Masses : Rank24Masses := by
+  intro l hl
+  subst hl
+  refine ⟨by norm_num, by norm_num, by norm_num⟩
+
 end Article2Kneser

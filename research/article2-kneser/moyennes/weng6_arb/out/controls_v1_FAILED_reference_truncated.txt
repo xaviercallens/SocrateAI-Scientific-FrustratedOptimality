@@ -1,0 +1,14 @@
+[PASS] K1 product formula  r = 0.9: |difference| = 1.40e-89
+[PASS] K1 product formula  r = 1.0: |difference| = 1.78e-89
+[PASS] K1 product formula  r = 1.7: |difference| = 1.52e-89
+[PASS] K2 inversion  r = 0.9000: |difference| = 5.14e-89
+[PASS] K2 inversion  r = 1.0000: |difference| = 4.72e-89
+[PASS] K2 inversion  r = 0.7071: |difference| = 5.11e-89
+[PASS] K3 quadrature against incomplete gamma  r = 1.0, s = 0.75 + 12.0 i: |Lambda| = 2.016e-07, relative gap 1.15e-35
+[PASS] K3 quadrature against incomplete gamma  r = 1.0, s = 1.9 + 22.4 i: |Lambda| = 6.974e-14, relative gap 3.25e-29
+[FAIL] K3 quadrature against incomplete gamma  r = 1.0, s = -0.4 + 33.3 i: |Lambda| = 4.694e-21, relative gap 4.53e-22
+[PASS] K3 quadrature against incomplete gamma  r = 0.9, s = 0.75 + 12.0 i: |Lambda| = 1.529e-07, relative gap 1.27e-35
+[PASS] K3 quadrature against incomplete gamma  r = 0.9, s = 1.9 + 22.4 i: |Lambda| = 4.807e-14, relative gap 3.91e-29
+[FAIL] K3 quadrature against incomplete gamma  r = 0.9, s = -0.4 + 33.3 i: |Lambda| = 3.079e-21, relative gap 5.73e-22
+[PASS] K4 mutant (wrong dual) is detected  relative gap 5.61e-01
+CONTROLS: FAILED ['K3 quadrature against incomplete gamma', 'K3 quadrature against incomplete gamma']
