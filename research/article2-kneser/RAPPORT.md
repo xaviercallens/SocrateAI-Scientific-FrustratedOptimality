@@ -99,6 +99,18 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
   C'est faux : cela supprime seulement les zéros rebelles. Trois chiffres mal recopiés dans le résultat WENG6, corrigés.
 - Non revérifié : la hauteur 320, les 89 autres largeurs, la lecture humaine des énoncés Lean. Aucun palier posé.
 
+### Étape 3 : la matrice 24 × 24 des voisins (`dim24/RESULT_STEP3.md`), faite après votre « continue »
+- Prédictions et contrôles figés avant calcul (`PREREG_STEP3.md`). Calcul exact en 9 minutes (budget : 6 heures).
+- **Les 24 valeurs propres sont exactement celles publiées par Chenevier et Lannes.** Sommes de lignes, symétrie des
+  masses, graphe (Leech voisin de 24 A1 seulement, diamètre 5) : tout passe. C'est une reproduction, rien de nouveau.
+- La ligne de Leech n'est pas énumérée : elle est déduite de la symétrie des masses.
+- Vos prédictions : D1 (distance à A3^8 monotone en frustration) réfutée de peu, à cause d'un seul réseau (4 D6) ;
+  D2 (distance à Leech corrélée au nombre de Coxeter) tenue, 0,85, sans nouveauté ; D3 (profondeur des zéros monotone en
+  distance à Leech) réfutée. J'avais annoncé ces trois issues avant le calcul.
+- Lecture : la profondeur des zéros suit l'écart du nombre de Coxeter à 2730/691, pas la distance à Leech dans le graphe.
+- Non fait : R1 (je ne sais pas lui donner une définition défendable) et le contrôle avec T_3.
+- Pas encore relu par une autre famille de modèles.
+
 ## Ce qui demande votre décision
 1. Continuer malgré tout l'étape 3 comme simple reproduction de la matrice de Nebe–Venkov (contrôle de notre outil), ou non.
 2. Si un article 2 reste visé : redéfinir la question. L'harmonie étant la masse, seule la répartition de la « frustration »
@@ -106,5 +118,4 @@ Durée : 6 min 36 sur un cœur partagé. Le rejeu a tourné pendant la lecture d
    liées à Δ on regarde.
 3. Poursuivre le volet des moyennes (tour WENG6 en précision arbitraire), qui ne dépend pas de ce qui précède.
 
-Mise à jour du 25 décembre : les points 2 et 3 sont faits (section ci-dessus). Restent à décider : l'étape 3, la
-vérification croisée, les paliers, et si une note courte (Lean + table exacte) mérite d'être écrite.
+Mise à jour du 25 décembre : les points 2 et 3 sont faits (section ci-dessus). L'étape 3 est faite aussi. Restent à décider : les pousses, les paliers, et si une note courte (Lean + table exacte) mérite d'être écrite.

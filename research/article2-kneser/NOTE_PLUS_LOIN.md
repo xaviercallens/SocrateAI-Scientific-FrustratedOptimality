@@ -51,7 +51,7 @@ measure; a slice with the measure dr/r is not, and the numerical band was a low-
 - Could not: the decomposition as a result; "harmony" as a new invariant.
 - Could, as a short note with formal content: the Lean file (finite facts and the abstract statements) plus the exact
   table, presented as a verified reproduction with code.
-- Open, and needs the 24 x 24 matrix (step 3 of the brief, about 6 h of computation, not started): whether the 22 invisible
+- The 24 x 24 matrix is now computed (`dim24/RESULT_STEP3.md`; its 24 eigenvalues are those of the literature). Still open: whether the 22 invisible
   directions carry any signal in other invariants (theta series of degree two, for instance).
 
 ## Corrections of 25 December 2026, after the cross-family verification (`verify_agy/REPORT.md`)

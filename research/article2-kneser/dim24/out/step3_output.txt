@@ -1,0 +1,46 @@
+A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1: 31 generators (24 reflections + 7 qfauto generators); isotropic classes 8390655; orbits 7; 31 s
+   row sum 8390655; neighbours: {'A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2': 5275648, 'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1': 1651860, 'A3 A3 A3 A3 A3 A3 A3 A3': 1457280, 'none': 4096, 'D4 D4 D4 D4 D4 D4': 1771}; 31 s
+A11 D7 E6: 25 generators (24 reflections + 1 diagram automorphisms (8 tried)); isotropic classes 8390655; orbits 37; 9 s
+   row sum 8390655; neighbours: {'A7 A7 D5 D5': 3576474, 'A6 A6 A6 A6': 1824768, 'A5 A5 A5 A5 D4': 1164240, 'A9 A9 D6': 795960, 'A8 A8 A8': 506880, 'A11 D7 E6': 280296, 'D6 D6 D6 D6': 174636, 'A12 A12': 27648, 'E6 E6 E6 E6': 19404, 'D8 D8 D8': 13365, 'A15 D9': 4266, 'D10 E7 E7': 1419, 'A17 E7': 1272, 'D12 D12': 27}; 10 s
+A12 A12: 27 generators (24 reflections + 3 diagram automorphisms (8 tried)); isotropic classes 8390655; orbits 15; 11 s
+   row sum 8390655; neighbours: {'A6 A6 A6 A6': 2944656, 'A8 A8 A8': 1840410, 'A7 A7 D5 D5': 1656369, 'A9 A9 D6': 1492777, 'A11 D7 E6': 267696, 'A12 A12': 167388, 'A15 D9': 18590, 'A17 E7': 2574, 'D12 D12': 169, 'A24': 26}; 12 s
+A15 D9: 25 generators (24 reflections + 1 diagram automorphisms (4 tried)); isotropic classes 8390655; orbits 20; 9 s
+   row sum 8390655; neighbours: {'A9 A9 D6': 3395392, 'A8 A8 A8': 1647360, 'A7 A7 D5 D5': 1621620, 'A11 D7 E6': 1035216, 'A12 A12': 465920, 'D8 D8 D8': 115830, 'A15 D9': 80628, 'A17 E7': 20160, 'D10 E7 E7': 6435, 'D12 D12': 1820, 'A24': 256, 'D16 E8': 18}; 10 s
+A17 E7: 25 generators (24 reflections + 1 diagram automorphisms (2 tried)); isotropic classes 8390655; orbits 14; 9 s
+   row sum 8390655; neighbours: {'A11 D7 E6': 2951676, 'A9 A9 D6': 2756754, 'A8 A8 A8': 1750320, 'A12 A12': 616896, 'A15 D9': 192780, 'A17 E7': 77022, 'D10 E7 E7': 43758, 'A24': 1296, 'D16 E8': 153}; 10 s
+A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2: 28 generators (24 reflections + 4 qfauto generators); isotropic classes 8390655; orbits 7; 30 s
+   row sum 8390655; neighbours: {'A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2': 3994056, 'A3 A3 A3 A3 A3 A3 A3 A3': 3247695, 'A4 A4 A4 A4 A4 A4': 577368, 'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1': 531441, 'A5 A5 A5 A5 D4': 40095}; 30 s
+A24: 25 generators (24 reflections + 1 diagram automorphisms (2 tried)); isotropic classes 8390655; orbits 6; 11 s
+   row sum 8390655; neighbours: {'A12 A12': 5200300, 'A15 D9': 2042975, 'A17 E7': 1081575, 'A24': 65780, 'D24': 25}; 12 s
+A3 A3 A3 A3 A3 A3 A3 A3: 28 generators (24 reflections + 4 qfauto generators); isotropic classes 8390655; orbits 16; 44 s
+   row sum 8390655; neighbours: {'A3 A3 A3 A3 A3 A3 A3 A3': 4043560, 'A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2': 2322432, 'A4 A4 A4 A4 A4 A4': 1548288, 'A5 A5 A5 A5 D4': 330624, 'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1': 104976, 'A6 A6 A6 A6': 28672, 'D4 D4 D4 D4 D4 D4': 9072, 'A7 A7 D5 D5': 3024, 'D6 D6 D6 D6': 7}; 44 s
+A4 A4 A4 A4 A4 A4: 36 generators (24 reflections + 12 diagram automorphisms (2042 tried)); isotropic classes 8390655; orbits 16; 24 s
+   row sum 8390655; neighbours: {'A3 A3 A3 A3 A3 A3 A3 A3': 3750000, 'A4 A4 A4 A4 A4 A4': 2532780, 'A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2': 1000000, 'A5 A5 A5 A5 D4': 900000, 'A6 A6 A6 A6': 150000, 'A7 A7 D5 D5': 39375, 'D4 D4 D4 D4 D4 D4': 15625, 'A8 A8 A8': 2500, 'A9 A9 D6': 375}; 24 s
+A5 A5 A5 A5 D4: 36 generators (24 reflections + 12 diagram automorphisms (611 tried)); isotropic classes 8390655; orbits 31; 17 s
+   row sum 8390655; neighbours: {'A4 A4 A4 A4 A4 A4': 3110400, 'A3 A3 A3 A3 A3 A3 A3 A3': 2767500, 'A5 A5 A5 A5 D4': 1665828, 'A6 A6 A6 A6': 376704, 'A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2': 240000, 'A7 A7 D5 D5': 160380, 'D4 D4 D4 D4 D4 D4': 50625, 'A8 A8 A8': 11520, 'A9 A9 D6': 6156, 'D6 D6 D6 D6': 1350, 'A11 D7 E6': 180, 'E6 E6 E6 E6': 12}; 18 s
+A6 A6 A6 A6: 36 generators (24 reflections + 12 diagram automorphisms (195 tried)); isotropic classes 8390655; orbits 19; 21 s
+   row sum 8390655; neighbours: {'A4 A4 A4 A4 A4 A4': 3241350, 'A5 A5 A5 A5 D4': 2355381, 'A3 A3 A3 A3 A3 A3 A3 A3': 1500625, 'A6 A6 A6 A6': 884296, 'A7 A7 D5 D5': 314874, 'A8 A8 A8': 61740, 'A9 A9 D6': 27930, 'D6 D6 D6 D6': 2401, 'A11 D7 E6': 1764, 'A12 A12': 294}; 21 s
+A7 A7 D5 D5: 31 generators (24 reflections + 7 diagram automorphisms (64 tried)); isotropic classes 8390655; orbits 45; 10 s
+   row sum 8390655; neighbours: {'A5 A5 A5 A5 D4': 3104640, 'A4 A4 A4 A4 A4 A4': 2634240, 'A6 A6 A6 A6': 974848, 'A7 A7 D5 D5': 891828, 'A3 A3 A3 A3 A3 A3 A3 A3': 490000, 'D4 D4 D4 D4 D4 D4': 122500, 'A8 A8 A8': 76800, 'A9 A9 D6': 65408, 'D6 D6 D6 D6': 18130, 'A11 D7 E6': 10704, 'E6 E6 E6 E6': 784, 'A12 A12': 512, 'D8 D8 D8': 240, 'A15 D9': 20, 'D10 E7 E7': 1}; 11 s
+A8 A8 A8: 35 generators (24 reflections + 11 diagram automorphisms (48 tried)); isotropic classes 8390655; orbits 18; 19 s
+   row sum 8390655; neighbours: {'A5 A5 A5 A5 D4': 2667168, 'A6 A6 A6 A6': 2286144, 'A4 A4 A4 A4 A4 A4': 2000376, 'A7 A7 D5 D5': 918540, 'A8 A8 A8': 281556, 'A9 A9 D6': 210924, 'A11 D7 E6': 18144, 'A12 A12': 6804, 'D8 D8 D8': 729, 'A15 D9': 243, 'A17 E7': 27}; 20 s
+A9 A9 D6: 27 generators (24 reflections + 3 diagram automorphisms (16 tried)); isotropic classes 8390655; orbits 33; 13 s
+   row sum 8390655; neighbours: {'A5 A5 A5 A5 D4': 3016440, 'A6 A6 A6 A6': 2188800, 'A7 A7 D5 D5': 1655640, 'A4 A4 A4 A4 A4 A4': 635040, 'A8 A8 A8': 446400, 'A9 A9 D6': 328990, 'A11 D7 E6': 60300, 'D6 D6 D6 D6': 44100, 'A12 A12': 11680, 'D8 D8 D8': 2025, 'A15 D9': 1060, 'D10 E7 E7': 90, 'A17 E7': 90}; 14 s
+D10 E7 E7: 25 generators (24 reflections + 1 diagram automorphisms (4 tried)); isotropic classes 8390655; orbits 20; 13 s
+   row sum 8390655; neighbours: {'A11 D7 E6': 2774016, 'A9 A9 D6': 2322432, 'D6 D6 D6 D6': 1666980, 'A7 A7 D5 D5': 653184, 'E6 E6 E6 E6': 395136, 'D8 D8 D8': 357210, 'D10 E7 E7': 128808, 'A15 D9': 51840, 'A17 E7': 36864, 'D12 D12': 3969, 'D16 E8': 126, 'E8 E8 E8': 90}; 13 s
+D12 D12: 25 generators (24 reflections + 1 diagram automorphisms (8 tried)); isotropic classes 8390655; orbits 12; 11 s
+   row sum 8390655; neighbours: {'A11 D7 E6': 3244032, 'A12 A12': 2097152, 'D8 D8 D8': 980100, 'A15 D9': 901120, 'D6 D6 D6 D6': 853776, 'D10 E7 E7': 243936, 'D12 D12': 68558, 'D16 E8': 1980, 'D24': 1}; 12 s
+D4 D4 D4 D4 D4 D4: 28 generators (24 reflections + 4 diagram automorphisms (100001 tried)); isotropic classes 8390655; orbits 75; 188 s
+   row sum 8390655; neighbours: {'A3 A3 A3 A3 A3 A3 A3 A3': 3317760, 'A4 A4 A4 A4 A4 A4': 2359296, 'A5 A5 A5 A5 D4': 2211840, 'A7 A7 D5 D5': 276480, 'D4 D4 D4 D4 D4 D4': 172098, 'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1': 46656, 'D6 D6 D6 D6': 6480, 'D8 D8 D8': 45}; 189 s
+D6 D6 D6 D6: 36 generators (24 reflections + 12 diagram automorphisms (189 tried)); isotropic classes 8390655; orbits 18; 18 s
+   row sum 8390655; neighbours: {'A5 A5 A5 A5 D4': 3686400, 'A7 A7 D5 D5': 2557440, 'A6 A6 A6 A6': 1048576, 'D4 D4 D4 D4 D4 D4': 405000, 'A9 A9 D6': 245760, 'D6 D6 D6 D6': 197620, 'A3 A3 A3 A3 A3 A3 A3 A3': 160000, 'A11 D7 E6': 73728, 'E6 E6 E6 E6': 10368, 'D8 D8 D8': 5400, 'D10 E7 E7': 360, 'D12 D12': 3}; 18 s
+D8 D8 D8: 29 generators (24 reflections + 5 diagram automorphisms (48 tried)); isotropic classes 8390655; orbits 18; 12 s
+   row sum 8390655; neighbours: {'A7 A7 D5 D5': 4128768, 'A9 A9 D6': 1376256, 'A8 A8 A8': 1048576, 'A11 D7 E6': 688128, 'D6 D6 D6 D6': 658560, 'D4 D4 D4 D4 D4 D4': 343000, 'D8 D8 D8': 112959, 'A15 D9': 24576, 'D10 E7 E7': 9408, 'D12 D12': 420, 'D16 E8': 3, 'E8 E8 E8': 1}; 13 s
+E6 E6 E6 E6: 36 generators (24 reflections + 12 diagram automorphisms (90 tried)); isotropic classes 8390655; orbits 8; 18 s
+   row sum 8390655; neighbours: {'A7 A7 D5 D5': 5668704, 'A5 A5 A5 A5 D4': 1679616, 'D6 D6 D6 D6': 531441, 'A11 D7 E6': 419904, 'E6 E6 E6 E6': 86616, 'D10 E7 E7': 4374}; 18 s
+E8 E8 E8: 29 generators (24 reflections + 5 diagram automorphisms (6 tried)); isotropic classes 8390655; orbits 5; 15 s
+   row sum 8390655; neighbours: {'D10 E7 E7': 5832000, 'D8 D8 D8': 2460375, 'D16 E8': 54675, 'E8 E8 E8': 43605}; 15 s
+
+real	9m4.503s
+user	9m0.536s
+sys	0m3.814s
