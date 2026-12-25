@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "title": "Harmony is the Minkowski-Siegel weight: a checked reproduction of the Kneser 2-neighbour operator on the Niemeier lattices, with a Lean 4 file, three independent codes, and the predictions that failed",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "<p>Preprint, not peer reviewed, in English. Prepared with AI assistance (Claude Code as producer, agy / Gemini as cross-family verifier); the author is responsible for the content.</p><p><strong>This text claims no new mathematics.</strong> We set out to decompose each even unimodular lattice of rank 24 into a 'harmonious' and a 'frustrated' part along the eigen-directions of the Kneser neighbour operator. The literature search showed that the decomposition is classical (Nebe-Venkov, Chenevier-Lannes) and that the 'harmony' is the Minkowski-Siegel weight. The paper reports a reproduction with what is needed to check it: a Lean 4 file of nine statements (standard axioms only); the 24 automorphism-group orders and exact weights; the 24 x 24 matrix of 2-neighbours computed by three independent programs, whose 24 eigenvalues are those published by Chenevier and Lannes; the verdicts on predictions frozen before each computation, several of which are refuted; and a negative numerical result on window averages of Epstein zeta functions in rank 3 (a band of windows with all zeros on the critical line, seen up to height 80, is gone at height 160).</p><p>Limits: no epistemic tier is set; the Lean statements have not been read by a human for adequacy; two references were not accessed and are marked so; zero counts of the last part are sampled, not certified.</p>",
+    "creators": [
+      {
+        "name": "Callens, Xavier",
+        "affiliation": "SocrateAI Lab"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Niemeier lattices",
+      "Kneser neighbours",
+      "Minkowski-Siegel mass formula",
+      "Leech lattice",
+      "Lean 4",
+      "reproduction",
+      "preregistration",
+      "negative result",
+      "Epstein zeta function"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25205382",
+        "relation": "continues",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "language": "eng",
+    "version": "0.1-draft",
+    "publication_date": "2026-12-25"
+  }
+}
