@@ -1,0 +1,3 @@
+[PASS] C1 control h = 2: 12.569074758974051639
+[PASS] C1 control h = 3: 12.194126786027631873
+[PASS] C2 mutant tau(2) flipped changes the root: 12.561116671845 (gap 0.00796)
