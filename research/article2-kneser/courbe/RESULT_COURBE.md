@@ -59,3 +59,8 @@ qualifies one sentence: "Leech is the unique maximiser" is true among the 24 lat
 ## Verification requested
 A second model family: recompute three rows of the table with its own code, check the first-order expansion at the prime
 2 (1 + 2^11 + 24 = 2073), and re-read the use of Theorem B for non-lattice c.
+
+## Addendum, 25–26 December 2026 — the frozen mpmath run has ended
+`courbe_output.txt` (183 minutes): same numbers as the Arb evaluator to every digit printed. Verdicts by the frozen
+script itself: **P1 refuted** (gaps 0.0232, 0.0063, 0.00166, 0.000435 at eps = 1e-3 to 1e-6), **P2 held**. The curve is
+above the Leech value for c < -0.633. Nothing above changes.
