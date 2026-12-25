@@ -1,0 +1,52 @@
+{
+ "Z1": {
+  "equation_fonctionnelle": 4.214922545150116e-12,
+  "signe_sur_droite": 13,
+  "total": 19.0,
+  "gauche": 3.0,
+  "bande": 13.0,
+  "droite": 3.0,
+  "rebelles(Re>3/2)": -0.0,
+  "miroir(Re<0)": 0.0
+ },
+ "Z2": {
+  "equation_fonctionnelle": 5.127467209592508e-13,
+  "signe_sur_droite": 17,
+  "total": 19.0,
+  "gauche": 1.0,
+  "bande": 17.0,
+  "droite": 1.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": -0.0
+ },
+ "Z3": {
+  "equation_fonctionnelle": 4.1329115990778566e-13,
+  "signe_sur_droite": 17,
+  "total": 19.0,
+  "gauche": 1.0,
+  "bande": 17.0,
+  "droite": 1.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 0.0
+ },
+ "Z4": {
+  "equation_fonctionnelle": 1.0764531572811183e-13,
+  "signe_sur_droite": 12,
+  "total": 18.0,
+  "gauche": 3.0,
+  "bande": 12.0,
+  "droite": 3.0,
+  "rebelles(Re>3/2)": 1.0,
+  "miroir(Re<0)": 1.0
+ },
+ "Z5": {
+  "equation_fonctionnelle": 1.829982985478681e-12,
+  "signe_sur_droite": 19,
+  "total": 19.0,
+  "gauche": 0.0,
+  "bande": 19.0,
+  "droite": 0.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 0.0
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "NQ": 600,
+ "W1_F": 0.0001766676925636887,
+ "W1_r1_vs_sqrt2": 0.0009987510549018814,
+ "temoin_negatif_W1": 1.5747592232954506,
+ "W2_autodual_reel": 0.5611583038676399,
+ "W2_F_reel": 0.019258065096651487,
+ "F_zeros_sur_droite_par_signe": 7,
+ "autodual_zeros_sur_droite_par_signe": 5,
+ "F": {
+  "total": 9.0,
+  "gauche": 1.0,
+  "bande": 7.0,
+  "droite": 1.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 1.0
+ },
+ "temoin_negatif": {
+  "total": 9.0,
+  "gauche": 5.0,
+  "bande": 0.0,
+  "droite": 4.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 1.0
+ },
+ "r=0.85": {
+  "total": 8.0,
+  "gauche": 4.0,
+  "bande": -0.0,
+  "droite": 4.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 2.0
+ },
+ "r=1": {
+  "total": 9.0,
+  "gauche": 4.0,
+  "bande": 0.0,
+  "droite": 5.0,
+  "rebelles_droite(Re>3/2)": 2.0,
+  "rebelles_gauche(Re<0)": 1.0
+ },
+ "r=2^(1/4)": {
+  "total": 9.0,
+  "gauche": 2.0,
+  "bande": 5.0,
+  "droite": 2.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 1.0
+ },
+ "r=sqrt2": {
+  "total": 9.0,
+  "gauche": 5.0,
+  "bande": 0.0,
+  "droite": 4.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 2.0
+ },
+ "r=1.7": {
+  "total": 8.0,
+  "gauche": 3.0,
+  "bande": -0.0,
+  "droite": 5.0,
+  "rebelles_droite(Re>3/2)": 1.0,
+  "rebelles_gauche(Re<0)": 1.0
+ }
+}

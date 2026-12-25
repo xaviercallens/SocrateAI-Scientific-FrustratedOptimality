@@ -1,0 +1,22 @@
+start ['E8 E8 E8']
+ 2  D8 D8 D8               step 1  0s
+ 3  D10 E7 E7              step 3  0s
+ 4  A8 A8 A8               step 4  0s
+ 5  A9 A9 D6               step 8  1s
+ 6  A7 A7 D5 D5            step 12  1s
+ 7  A5 A5 A5 A5 D4         step 13  1s
+ 8  A4 A4 A4 A4 A4 A4      step 15  2s
+ 9  A11 D7 E6              step 16  2s
+10  A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 step 19  2s
+11  A3 A3 A3 A3 A3 A3 A3 A3 step 30  2s
+12  A6 A6 A6 A6            step 44  3s
+13  D4 D4 D4 D4 D4 D4      step 73  5s
+14  A12 A12                step 136  8s
+15  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 step 160  9s
+16  E6 E6 E6 E6            step 193  11s
+17  D16 E8                 step 196  11s
+18  A17 E7                 step 197  12s
+19  D6 D6 D6 D6            step 236  14s
+20  A15 D9                 step 339  19s
+21  D12 D12                step 568  32s
+exit=143

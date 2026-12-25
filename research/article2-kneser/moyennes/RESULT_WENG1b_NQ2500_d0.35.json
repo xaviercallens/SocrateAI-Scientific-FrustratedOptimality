@@ -1,0 +1,67 @@
+{
+ "NQ": 2500,
+ "delta": 0.35,
+ "W1_F": 2.0233474176253524e-12,
+ "W1_r1_vs_sqrt2": 1.1079901301634662e-13,
+ "temoin_negatif_W1": 4.633414115247807,
+ "W2_autodual_reel": 4.924100235032391e-16,
+ "W2_F_reel": 3.5880671524517525e-15,
+ "F_zeros_droite_signe": 19,
+ "autodual_zeros_droite_signe": 14,
+ "F": {
+  "total": 19.0,
+  "gauche": -0.0,
+  "bande": 19.0,
+  "droite": -0.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": -0.0
+ },
+ "temoin_negatif": {
+  "total": 19.0,
+  "gauche": 15.0,
+  "bande": 1.0,
+  "droite": 3.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 0.0
+ },
+ "r=0.85": {
+  "total": 18.0,
+  "gauche": 8.0,
+  "bande": -0.0,
+  "droite": 10.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 2.0
+ },
+ "r=1": {
+  "total": 18.0,
+  "gauche": 8.0,
+  "bande": 0.0,
+  "droite": 10.0,
+  "rebelles(Re>3/2)": 2.0,
+  "miroir(Re<0)": 0.0
+ },
+ "r=2^(1/4)": {
+  "total": 18.0,
+  "gauche": 2.0,
+  "bande": 14.0,
+  "droite": 2.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 0.0
+ },
+ "r=sqrt2": {
+  "total": 18.0,
+  "gauche": 10.0,
+  "bande": -0.0,
+  "droite": 8.0,
+  "rebelles(Re>3/2)": 0.0,
+  "miroir(Re<0)": 2.0
+ },
+ "r=1.7": {
+  "total": 18.0,
+  "gauche": 9.0,
+  "bande": 0.0,
+  "droite": 9.0,
+  "rebelles(Re>3/2)": 1.0,
+  "miroir(Re<0)": 0.0
+ }
+}
