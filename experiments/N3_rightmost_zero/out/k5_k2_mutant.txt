@@ -1,0 +1,1 @@
+K5 (mutant tau(2) = +24) : zeros temoins de F21 retrouves : [False, False, False] -> le controle K2 echoue comme attendu : PASS

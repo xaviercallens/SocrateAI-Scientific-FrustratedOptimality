@@ -29,6 +29,7 @@ Autres familles de modèles (Gemini, GPT, Mistral, …) : même procédure, sur 
 | VR-15 | Z0-d : 35 zéros hors droite de Z_{x²+5y²} ; critère d'enroulement ; re-certification | `prereg/Z0d` | `z0d.py` puis `rejeu/z0d_recert.py RESULT_Z0d.json` | 30 certifiés (lot), 35 sur 35 (rejeu) | rejeu | **due** |
 | VR-16 | N1 : les 24 ordres \|Aut\| contre Conway–Sloane, table 16.1 (édition et page à noter) | `prereg/N1` | `n1.py --a1` | masse exacte ; **table non lue dans le livre** | rejeu | **due ; humain nécessaire** |
 | VR-17 | N2 : σ_dom(h) et son recoupement avec F21 (U(h)) ; lecture du verdict N2-c | `prereg/N2` | `n2.py`, `n2_nonvac.py` (numpy et python-flint) | JSON identiques ; table de `rejeu/REJEU.md` | rejeu | **due** |
+| VR-18 | N3 : 18 zéros certifiés les plus à droite trouvés (t ≤ 1000), complétude de la fenêtre, comptes de changements de signe | `prereg/N3` | voir `experiments/N3_rightmost_zero/RESULT.md` (rejeu) | Spearman −0,9876 ; 3 617 / 311 | non | **due** |
 
 ## Brief pour un agent d'une autre famille (à coller tel quel)
 « Vous êtes un vérificateur indépendant. Dépôt public `SocrateAI-Scientific-FrustratedOptimality`, tag <TAG>. Lisez `AGENTS.md`, `LL.md` (LL-18 à LL-26), puis l'entrée <ID> de `VERIFICATION_REQUESTS.md`. Refaites le calcul ou la compilation depuis un clone neuf, avec votre propre code pour tout recalcul, essayez de réfuter, ne promouvez aucun tier, n'éditez rien d'autre que `VERIFY_<ID>_<modèle>.md`. Rendez : verdict, commandes, sorties, défauts classés, et la liste de ce que vous n'avez pas vérifié. »

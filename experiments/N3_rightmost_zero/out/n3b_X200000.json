@@ -1,0 +1,150 @@
+{
+ "X": 200000,
+ "rows": [
+  {
+   "h": 2,
+   "a1": 48,
+   "sign_changes": 130,
+   "first_change_n": 2,
+   "last_change_n": 176400,
+   "final_sign": 1
+  },
+  {
+   "h": 3,
+   "a1": 72,
+   "sign_changes": 386,
+   "first_change_n": 2,
+   "last_change_n": 166488,
+   "final_sign": 1
+  },
+  {
+   "h": 4,
+   "a1": 96,
+   "sign_changes": 1831,
+   "first_change_n": 2,
+   "last_change_n": 192853,
+   "final_sign": -1
+  },
+  {
+   "h": 5,
+   "a1": 120,
+   "sign_changes": 3543,
+   "first_change_n": 2,
+   "last_change_n": 199999,
+   "final_sign": -1
+  },
+  {
+   "h": 6,
+   "a1": 144,
+   "sign_changes": 5679,
+   "first_change_n": 2,
+   "last_change_n": 199777,
+   "final_sign": -1
+  },
+  {
+   "h": 7,
+   "a1": 168,
+   "sign_changes": 6037,
+   "first_change_n": 2,
+   "last_change_n": 199562,
+   "final_sign": -1
+  },
+  {
+   "h": 8,
+   "a1": 192,
+   "sign_changes": 483,
+   "first_change_n": 2,
+   "last_change_n": 184626,
+   "final_sign": -1
+  },
+  {
+   "h": 9,
+   "a1": 216,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 10,
+   "a1": 240,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 12,
+   "a1": 288,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 13,
+   "a1": 312,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 14,
+   "a1": 336,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 16,
+   "a1": 384,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 18,
+   "a1": 432,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 22,
+   "a1": 528,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 25,
+   "a1": 600,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 30,
+   "a1": 720,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  },
+  {
+   "h": 46,
+   "a1": 1104,
+   "sign_changes": 1,
+   "first_change_n": 2,
+   "last_change_n": 2,
+   "final_sign": -1
+  }
+ ],
+ "mutant_h7_sign_of_term": 93096
+}
