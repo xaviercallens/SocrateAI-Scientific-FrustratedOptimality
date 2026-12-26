@@ -17,6 +17,9 @@ Setting: a function `f` (think of a lattice sum `∑ q_v ‖v‖^(-2s)`, a gener
 
 EXPLICIT HYPOTHESES (nothing hidden): the remainder bound `‖f z - P z‖ ≤ ρ` and differentiability of `f` are
 assumptions; for a concrete lattice they come from a tail estimate supplied separately (not proved here).
+* `balance_near_exponent` : for weights with `c n^α ≤ a ≤ C n^α`, every pair of shells balances at a height within
+                          `log (C/c) / log (n₂/n₁)` of `α` (real arithmetic only; explains why the hypothesis above fails
+                          for series with regularly growing coefficients).
 NOT PROVED: uniqueness of the zero in each disc; absence of zeros outside the discs.
 -/
 import Mathlib
@@ -136,6 +139,44 @@ theorem twoShell_zeros_on_beat_lattice {f : ℂ → ℂ} {a b : ℂ} {l1 l2 : �
     rw [hre]; exact hdom
   exact twoShell_zero h1 hl (twoShell_beat hl hc k) hr hwr hf (fun z hz => hR z (hin z hz)) hdom'
 
+/-- **Why two shells never dominate a regular series.** If the shell weights satisfy
+`c n^α ≤ a ≤ C n^α`, the height `log (a₂/a₁) / log (n₂/n₁)` at which two shells balance is within
+`log (C/c) / log (n₂/n₁)` of `α`, whatever the two shells: all pairs balance near the same height. -/
+theorem balance_near_exponent {a1 a2 c C α n1 n2 : ℝ} (hc : 0 < c) (hn1 : 0 < n1) (h12 : n1 < n2)
+    (h1l : c * n1 ^ α ≤ a1) (h1u : a1 ≤ C * n1 ^ α) (h2l : c * n2 ^ α ≤ a2) (h2u : a2 ≤ C * n2 ^ α) :
+    |Real.log (a2 / a1) / Real.log (n2 / n1) - α| ≤ Real.log (C / c) / Real.log (n2 / n1) := by
+  have hn2 : 0 < n2 := hn1.trans h12
+  have hp1 : 0 < n1 ^ α := Real.rpow_pos_of_pos hn1 α
+  have hp2 : 0 < n2 ^ α := Real.rpow_pos_of_pos hn2 α
+  have ha1 : 0 < a1 := lt_of_lt_of_le (mul_pos hc hp1) h1l
+  have ha2 : 0 < a2 := lt_of_lt_of_le (mul_pos hc hp2) h2l
+  have hC : 0 < C := lt_of_lt_of_le hc (le_of_mul_le_mul_right (h1l.trans h1u) hp1)
+  have hL : 0 < Real.log (n2 / n1) := Real.log_pos (by rw [one_lt_div hn1]; exact h12)
+  have hLe : Real.log (n2 / n1) = Real.log n2 - Real.log n1 := Real.log_div hn2.ne' hn1.ne'
+  have hq : Real.log (a2 / a1) = Real.log a2 - Real.log a1 := Real.log_div ha2.ne' ha1.ne'
+  have hCc : Real.log (C / c) = Real.log C - Real.log c := Real.log_div hC.ne' hc.ne'
+  have l1l : Real.log c + α * Real.log n1 ≤ Real.log a1 := by
+    have := Real.log_le_log (mul_pos hc hp1) h1l
+    rwa [Real.log_mul hc.ne' hp1.ne', Real.log_rpow hn1] at this
+  have l1u : Real.log a1 ≤ Real.log C + α * Real.log n1 := by
+    have := Real.log_le_log ha1 h1u
+    rwa [Real.log_mul hC.ne' hp1.ne', Real.log_rpow hn1] at this
+  have l2l : Real.log c + α * Real.log n2 ≤ Real.log a2 := by
+    have := Real.log_le_log (mul_pos hc hp2) h2l
+    rwa [Real.log_mul hc.ne' hp2.ne', Real.log_rpow hn2] at this
+  have l2u : Real.log a2 ≤ Real.log C + α * Real.log n2 := by
+    have := Real.log_le_log ha2 h2u
+    rwa [Real.log_mul hC.ne' hp2.ne', Real.log_rpow hn2] at this
+  have key : |Real.log (a2 / a1) - α * Real.log (n2 / n1)| ≤ Real.log (C / c) := by
+    rw [abs_le, hq, hCc, hLe]
+    constructor <;> linarith
+  have hdiv : Real.log (a2 / a1) / Real.log (n2 / n1) - α
+      = (Real.log (a2 / a1) - α * Real.log (n2 / n1)) / Real.log (n2 / n1) := by
+    field_simp
+  rw [hdiv, abs_div, abs_of_pos hL]
+  gcongr
+
+#print axioms balance_near_exponent
 #print axioms twoShell_factor
 #print axioms twoShell_beat
 #print axioms twoShell_norm_lower

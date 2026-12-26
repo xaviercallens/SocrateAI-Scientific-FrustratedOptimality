@@ -1,0 +1,7 @@
+sel gemme charge : sigma0 des 15 paires entre -1.0000 et 6.2126
+cubique simple : sigma0 des 15 paires entre -1.0000 et 6.2126
+Leech : sigma0 des 15 paires entre 10.9666 et 11.0078
+Niemeier h=2 : sigma0 des 15 paires entre 10.9829 et 11.9912
+Niemeier h=8 : sigma0 des 15 paires entre 9.9654 et 11.0322
+Niemeier h=46 : sigma0 des 15 paires entre 7.2672 et 11.3643
+18 Niemeier, 270 paires : sigma0 entre 7.2672 et 11.9912 ; nombre au-dessus de 12 : 0

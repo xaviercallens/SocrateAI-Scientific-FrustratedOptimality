@@ -1,0 +1,9 @@
+T5 r3 : PASS 
+T5 tau : PASS 
+T5 Leech : PASS 
+T5 Niemeier a(1)=24h : PASS 
+T1 temoin positif Q < 1 : PASS sigma0=2.000000 q=1.11e-04 Q=0.0079 r=0.3462
+T1 zeros pres de 5 points de battement : PASS r_min=0.00144 distances=1.03e-04 3.37e-04 3.33e-04 2.77e-04 3.75e-04
+T2 temoin negatif 8q >= 1 (tel qu'ecrit au PREREG) : FAIL q=0.111
+T2' (addendum 1) meme serie non satisfaite : PASS non satisfaite (Q >= 1) Q=7.86
+T2'' (addendum 1) a(n)=4 : 8q >= 1 : PASS q=0.444
