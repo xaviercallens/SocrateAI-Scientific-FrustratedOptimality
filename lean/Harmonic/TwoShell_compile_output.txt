@@ -1,0 +1,6 @@
+'Harmonic.TwoShell.twoShell_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.TwoShell.twoShell_beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.TwoShell.twoShell_norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.TwoShell.twoShell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.TwoShell.twoShell_zeros_on_beat_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
