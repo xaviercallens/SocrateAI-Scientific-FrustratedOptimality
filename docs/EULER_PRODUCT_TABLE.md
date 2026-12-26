@@ -27,3 +27,21 @@ Rempli depuis le README et `RESULTS_LOG.md` (lecture du 25 déc., branche princi
 Aucune ligne n'a à la fois « produit eulérien : oui » et « zéros au-delà certifiés : oui ».
 **Pas d'alerte.** Le damier est le cas à expliquer dans le texte : produit eulérien *fois* un facteur
 élémentaire dont les zéros sont sur le bord, ce qui n'est pas un contre-exemple.
+
+## Complément du rejoueur (Claude Code, 26 déc. 2026) — cases « ? » relues dans le dépôt au tag v3.16.3
+
+Rédigé avec l'assistance d'une IA. Le tableau d'origine ci-dessus n'est pas modifié ; les lignes ci-dessous le précisent.
+Aucun palier n'est posé ici.
+
+| Série | Case complétée | Fichier exact | Ce que le fichier prouve, et sous quelle hypothèse |
+|---|---|---|---|
+| A2 et « Triangulaire » | **même réseau** (forme x² + xy + y²) ; les deux lignes n'en font qu'une | `lean/Harmonic/Triangular.lean`, théorème `triangular_factorisation` ; `lean/Harmonic/Chi3Mathlib.lean`, théorème `triangular_factorisation_LFunction` | Σ r(n) n^(−s) = 6·ζ(s)·L(s, χ₃) pour Re s > 1, **sous l'hypothèse explicite `eisenstein`** (r(n) = 6 Σ_{d∣n} χ₃(d), absente de Mathlib). L'en-tête du fichier dit « not independently verified; no tier set ». Le « ? » de la ligne A2 se lit donc : Lean oui, conditionnel à `eisenstein`. |
+| Damier 2D | fichier confirmé | `lean/Harmonic/Checkerboard.lean`, théorème `checkerboard_factorisation` | conditionnel à l'hypothèse explicite `jacobi` (r₂(n) = 4 Σ_{d∣n} χ₄(d), absente de Mathlib) |
+| Réseau carré ℤ² | pas de théorème propre | — | la factorisation 4·ζ·L(χ₋₄) n'apparaît que comme l'hypothèse `jacobi` de `Checkerboard.lean` ; aucun fichier ne la prouve |
+| E8 | pas de fichier Lean trouvé pour la factorisation | — | « classique » reste une citation, non relue ici |
+| 23 Niemeier à racines | zéros certifiés : **oui pour h = 2 seulement** | `experiments/F21_niemeier/RESULT.md` | zéro certifié le plus à droite pour h = 2 : 12,436035 + 1083,4179 i (bord gauche certifié 12,4350). Pour h = 3 à 46 (17 valeurs) : **aucun candidat** de partie réelle > 12,003 pour t ≤ 1500 (recherche flottante, non exhaustive). |
+| Chaîne de Fibonacci | factorisation : aucune dans le dépôt ; zéro : oui, un | `experiments/F27_fibonacci_chain/RESULT_FIBO.md`, `VERIFY.md` ; ligne F27 de `RESULTS_LOG.md` | « X (B proposé pour le zéro) », vérification V1 partielle |
+
+Contrôle de la consigne refait après complément : aucune ligne n'a à la fois « produit eulérien : oui » et
+« zéros au-delà certifiés : oui ». Les deux factorisations présentes en Lean sont **conditionnelles** à une
+identité classique posée en hypothèse : « produit eulérien : oui » y repose sur la littérature, pas sur le noyau.

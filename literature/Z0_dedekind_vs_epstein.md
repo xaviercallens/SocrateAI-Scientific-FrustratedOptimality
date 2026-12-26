@@ -52,3 +52,42 @@ ou annoncées, qui portent sur des fonctions à produit eulérien. »
 Davenport–Heilbronn 1936 (zéros de partie réelle > 1 pour h > 1) ; Potter–Titchmarsh 1935 ;
 Bombieri–Hejhal 1995 ; théorie des genres pour D = −20 (décomposition utilisée ci-dessus, vérifiée
 numériquement coefficient par coefficient jusqu'à 10⁴, non citée d'une source).
+
+## Complément du rejoueur (Claude Code, 26 déc. 2026) — énoncés lus à la source
+
+Rédigé avec l'assistance d'une IA. Lecture faite par un sous-agent (même famille de modèles que le producteur),
+énoncés seulement, pas les preuves ; **non relue par un humain**. Le texte ci-dessus n'est pas modifié. Aucun palier.
+
+| Source | Lu ? | Ce qui y est écrit |
+|---|---|---|
+| `openai/math`, commit `0a7d702ba75db81ba09de7600adeefcd637588c1` (12 déc. 2026) | oui : `CONTENTS.md`, `lean/docs/384.md` en entier, `379/382/383.md` en partie, pages 1 à 3 du manuscrit | voir ci-dessous |
+| `math.mit.edu/~drew/erh/` (mise à jour du 24 déc. 2026, 17:35 UTC) | oui, texte entier | voir ci-dessous |
+| `etblink/math`, issue 8 (13 déc. 2026) | oui, corps entier, sans interaction | une ligne de liste : « Distinguish Dedekind and lattice Epstein zeta functions. » ; l'issue se dit elle-même « not locally qualified » |
+
+**Énoncé du manuscrit (famille 384).** « Theorem 1.1 (Extended Riemann hypothesis). For every number field K, every
+zero of ζK(s) in the strip 0 < ℜs < 1 lies on the line ℜs = 1/2. » « Corollary 1.2. In the strip 0 < ℜs < 1, all zeros
+of finite-order Hecke L-functions and all zeros and poles of Artin L-functions over any number field lie on ℜs = 1/2. »
+« Our argument does not exclude poles on the critical line. » L'objet est la zêta de Dedekind, somme sur les idéaux
+entiers non nuls. Les zêtas d'Epstein n'apparaissent pas dans les pages lues.
+
+**Les familles.** 379 : géométrie tensorielle euclidienne (complexité, combinatoire). 382 : géométrie tensorielle
+arithmétique, périodes et transcendance. 383 : problèmes diophantiens. 384 : l'hypothèse de Riemann étendue pour les
+zêtas de Dedekind. Seule la famille 384 concerne des fonctions zêta ou L.
+
+**Statut, dans les mots du dépôt source.** « This collection includes results at different stages of verification.
+Not all have accompanying Lean formalizations. » « Some of the unformalized results could have issues. »
+
+**Page de vérification indépendante.** Elle porte sur la famille 384 seule : deux défis (`ExtendedRiemannHypothesis`,
+`HeckeArtin`), « all pass », cinq théorèmes sur les axiomes standards, rejeu par noyau de 2008 modules. Réserves
+écrites sur la page : « The statements checked are those in OpenAI's challenge files; whether they say what the papers
+claim is a separate question, not settled by these checks. » ; un vérificateur externe n'a pas pu tourner.
+**La page ne contient pas le mot « tensor ».**
+
+**Point laissé ouvert ci-dessus, maintenant tranché.** La phrase « les bornes tensorielles générales sont hors du
+périmètre vérifié » est **confirmée, mais elle ne concerne pas l'hypothèse de Riemann** : elle vient de
+`lean/docs/382.md` (famille 382) : « The Comparator statements do not cover the papers' general tensor bounds, adelic
+comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford–Tate conjecture for abelian
+varieties. » Elle ne restreint pas le périmètre de la famille 384.
+
+**Ce qui ne change pas.** Aucune de ces annonces ne devient une hypothèse d'un de nos énoncés ; D5 et D6 restent
+conditionnels. Nos séries sans produit eulérien ne sont ni impliquées ni contredites.
