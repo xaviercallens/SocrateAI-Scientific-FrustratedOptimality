@@ -1,0 +1,7 @@
+[PASS] b4_exact.py exits 0 and matches out/b4_exact.txt: exit=0, match_ref=True
+[PASS] First 6 non-zero shells of charged rock-salt are n = 1..6 with r3 = [6,12,8,6,24,24]
+[PASS] Exact integer inequalities in b4_exact.py match 200-bit Arb sigma0 on all 15 pairs
+[PASS] Total series count == 21
+Breakdown across 315 pairs: real_pole=296, bohr_1913=11, bohr_mean=8, other=0
+[PASS] ADDENDUM_3 count 296 + 11 + 8 = 315 verified in exact rational + 200-bit Arb arithmetic
+ALL ADDENDUM_3 & B4_EXACT CHECKS PASSED.

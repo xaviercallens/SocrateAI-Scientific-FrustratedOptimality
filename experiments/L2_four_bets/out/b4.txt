@@ -1,0 +1,14 @@
+paires hors domaine du sel gemme charge : 11
+  couches 1 2 : sigma0 = 1.000000  <= 1
+  couches 1 3 : sigma0 = 0.261860  <= 1
+  couches 1 4 : sigma0 = 0.000000  <= 1
+  couches 1 5 : sigma0 = 0.861353  <= 1
+  couches 1 6 : sigma0 = 0.773706  <= 1
+  couches 2 3 : sigma0 = -1.000000  <= 1
+  couches 2 4 : sigma0 = -1.000000  <= 1
+  couches 2 5 : sigma0 = 0.756471  <= 1
+  couches 2 6 : sigma0 = 0.630930  <= 1
+  couches 3 4 : sigma0 = -1.000000  <= 1
+  couches 5 6 : sigma0 = 0.000000  <= 1
+max sigma0 = 1.0000000000000002 ; B4 (partie numerique) : TENUE
+rappel L1 : {'hors domaine': 307, 'exclue': 8}

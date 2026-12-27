@@ -1,0 +1,32 @@
+=== B8 PART 1: SPEARMAN RECOMPUTATION & RESULT.md NUMBER AUDIT ===
+[PASS] All 18 certified real parts (to 9 decimals) and t_2 = 1735.68 in RESULT.md match cert.json identically.
+Exact Spearman calculation: sum(d^2) = 1906, n(n^2-1) = 5814, rho = -5622/5814 = -0.9669762642 (rounded 4 dec: -0.9670)
+Rank inversions (len=6): [(4, 5), (4, 6), (4, 7), (4, 8), (4, 9), (5, 6)]
+F21 h=2 control zero in b8_scan_1000_2000.txt: [(12.436035142561, 1083.4179207317, 1.33e-12)]
+Max phase step on 0.01 grid for h=4: 3.1394 rad, for h=5: 3.1399 rad (pi = 3.1416)
+
+=== B8 PART 2: INDEPENDENT RECERTIFICATION OF 4 ZEROS (h = 2, 4, 5, 46) ===
+  h= 2:
+    Pure-Arb Winding on B_inf(1e-3): [1.000000000000 +/- 2.54e-14] (contains 1: True) | shifted +0.01: [+/- 1.73e-15] (contains 0: True)
+    Complex Krawczyk on D(s0, 1e-8): K_rad = 3.153e-10 < 1e-8 -> CONTRACTED=True (unique simple zero!)
+    20-digit root: 12.440224909819998317 + 1735.6800391711296173i (|F(s0)| <= 1.90e-20, gap_to_cert=2.218e-10)
+  h= 4:
+    Pure-Arb Winding on B_inf(1e-3): [1.0000000000 +/- 2.14e-12] (contains 1: True) | shifted +0.01: [+/- 5.73e-14] (contains 0: True)
+    Complex Krawczyk on D(s0, 1e-8): K_rad = 4.209e-09 < 1e-8 -> CONTRACTED=True (unique simple zero!)
+    20-digit root: 11.503809467181157306 + 1769.9342027335565841i (|F(s0)| <= 1.14e-18, gap_to_cert=4.792e-10)
+  h= 5:
+    Pure-Arb Winding on B_inf(1e-3): [1.0000000000 +/- 6.65e-12] (contains 1: True) | shifted +0.01: [+/- 1.25e-13] (contains 0: True)
+    Complex Krawczyk on D(s0, 1e-8): K_rad = 1.643e-09 < 1e-8 -> CONTRACTED=True (unique simple zero!)
+    20-digit root: 11.538070287644212372 + 1267.6581615092190111i (|F(s0)| <= 1.82e-17, gap_to_cert=4.179e-10)
+  h=46:
+    Pure-Arb Winding on B_inf(1e-3): [1.000000000 +/- 7.02e-11] (contains 1: True) | shifted +0.01: [+/- 3.59e-12] (contains 0: True)
+    Complex Krawczyk on D(s0, 1e-8): K_rad = 8.489e-10 < 1e-8 -> CONTRACTED=True (unique simple zero!)
+    20-digit root: 11.236554702613168628 + 1968.0699771710601031i (|F(s0)| <= 8.92e-15, gap_to_cert=3.915e-10)
+
+=== B8 PART 3: MISSED-ZERO CHECK FOR h = 4 & h = 5 ON HEIGHT-100 SUB-WINDOWS ===
+  Dominance check h=4 at sigma_dom=12.722002: sum_{n>=2} |a(n)| n^(-sigma_dom) <= 96.000044 < 96 -> ZERO-FREE FOR Re(s)>=12.722002: False
+Traceback (most recent call last):
+  File "$OUT/verify_b8.py", line 306, in <module>
+    assert dom_ok
+           ^^^^^^
+AssertionError

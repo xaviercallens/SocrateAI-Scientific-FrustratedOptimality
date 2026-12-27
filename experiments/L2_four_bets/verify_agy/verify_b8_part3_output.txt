@@ -1,0 +1,8 @@
+=== B8 PART 3: MISSED-ZERO CHECK FOR h = 4 & h = 5 ON HEIGHT-100 SUB-WINDOWS ===
+  Dominance h=4 [main.rs table (rounded nearest, NOT up!) sigma=12.722002]: sum_{n>=2} a_h(n) n^(-sigma) = 96.0000444389 vs 24h=96 -> <24h: False
+  Dominance h=4 [true 6-dec ceiling sigma=12.722003]: sum_{n>=2} a_h(n) n^(-sigma) = 95.9998687047 vs 24h=96 -> <24h: True
+  Dominance h=4 [n3scan 0.01 grid right edge sigma=12.73]: sum_{n>=2} a_h(n) n^(-sigma) = 94.6104313528 vs 24h=96 -> <24h: True
+  Dominance h=5 [main.rs table (rounded nearest, NOT up!) sigma=12.607319]: sum_{n>=2} a_h(n) n^(-sigma) = 120.000057195 vs 24h=120 -> <24h: False
+  Dominance h=5 [true 6-dec ceiling sigma=12.607320]: sum_{n>=2} a_h(n) n^(-sigma) = 119.999806434 vs 24h=120 -> <24h: True
+  Dominance h=5 [n3scan 0.01 grid right edge sigma=12.61]: sum_{n>=2} a_h(n) n^(-sigma) = 119.330792553 vs 24h=120 -> <24h: True
+  Continuation of h=5 winner (11.538070 + 1267.658162i) to h=4: lands at 11.503458631 + 1267.574505404i (already found in producer's scan: True; curved LEFT below h=4's winner 11.503809!)

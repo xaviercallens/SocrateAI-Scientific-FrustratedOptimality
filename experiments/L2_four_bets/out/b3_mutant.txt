@@ -1,0 +1,13 @@
+depart h=8 : 11.488263903 + 899.023200925 i (cible 11.490659539 + 899.023299787 i) ecart 2.4e-03
+h=9 : 11.473630449 + 898.993433646 i ; ecart a la cible certifiee 2.65e-03 FAIL
+h=10 : 11.458798109 + 898.968193674 i ; ecart a la cible certifiee 2.85e-03 FAIL
+h=12 : 11.430033273 + 898.927522600 i ; ecart a la cible certifiee 3.15e-03 FAIL
+h=13 : 11.416391016 + 898.910816762 i ; ecart a la cible certifiee 3.28e-03 FAIL
+h=14 : 11.403300289 + 898.895943703 i ; ecart a la cible certifiee 3.38e-03 FAIL
+h=16 : 11.378750172 + 898.870518582 i ; ecart a la cible certifiee 3.57e-03 FAIL
+h=18 : 11.356224072 + 898.849476791 i ; ecart a la cible certifiee 3.72e-03 FAIL
+h=22 : 11.316343279 + 898.816379397 i ; ecart a la cible certifiee 3.95e-03 FAIL
+h=25 : 11.290146531 + 898.796958922 i ; ecart a la cible certifiee 4.09e-03 FAIL
+h=30 : 11.251956387 + 898.771294594 i ; ecart a la cible certifiee 4.28e-03 FAIL
+h=46 : 11.159754693 + 898.719300432 i ; ecart a la cible certifiee 4.68e-03 FAIL
+760 pas ; pire ecart 4.68e-03 ; B3 : MANQUEE

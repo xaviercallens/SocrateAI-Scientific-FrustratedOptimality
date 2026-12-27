@@ -1,0 +1,7 @@
+'Harmonic.Closures.balance_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Closures.rocksalt_low_pairs' does not depend on any axioms
+'Harmonic.Closures.rocksalt_high_pairs' depends on axioms: [propext]
+'Harmonic.Closures.bohr_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Closures.mixture_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Closures.landau_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

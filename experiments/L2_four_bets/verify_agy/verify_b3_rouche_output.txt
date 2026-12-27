@@ -1,0 +1,2 @@
+=== B3 TIER-B ROUCHE PARAMETER-TUBE CONNECTEDNESS PROOF ON h IN [8.0, 12.0] ===
+Certified 32/32 overlapping parameter-interval tubes (min |F_mid| - w_rad margin = 0.00002) in 67.20s!
