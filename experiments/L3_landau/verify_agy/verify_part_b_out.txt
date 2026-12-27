@@ -1,0 +1,46 @@
+=== 1. INDEPENDENT EULER-PENTAGONAL TAU(n) & COEFFICIENT POSITIVITY (n <= 4000 INCLUSIVE) ===
+[PASS] Euler-pentagonal tau(n) matches direct product for n <= 120: tau(1..7)=[1, -24, 252, -1472, 4830, -6048, -16744]
+[PASS] a(n) > 0 for 1 <= n <= 4000 INCLUSIVE across all 18 heights: min_h a_h(4000) = 3.9789e+41
+
+=== 2. INDEPENDENT COMPLEX & REAL BALL ENCLOSURES OF Z_h(s) ===
+
+=== 3. RECERTIFICATION OF COMPLEX ZEROS FOR h = 2..9 (ESPECIALLY h = 3, 6, 7, 8, 9) DIRECTLY ON Z_h(s) ===
+ h | src |          20-digit refined root rho* of Z_h(s) |       Winding(Z_h, 1e-3) |       Winding(Z_h, 1e-8) |      Shifted +0.01 | min |L(Delta)|
+ 2 |  B8 |      12.4402249098199983 + 1735.680039171130i | [1.00000000000 +/- 3.77e-13] |  [1.0000000 +/- 3.68e-9] |     [+/- 2.56e-14] |       1.003922
+[PASS] Complex zero of Z_2(s) certified (1e-3 square & 1e-8 micro-square)
+ 3 |  B8 |      11.8881194279233509 + 1083.322745283966i | [1.000000000 +/- 2.37e-11] |   [1.000000 +/- 3.34e-7] |     [+/- 5.78e-13] |       1.005719
+[PASS] Complex zero of Z_3(s) certified (1e-3 square & 1e-8 micro-square)
+ 4 |  B8 |      11.5038094671811573 + 1769.934202733557i | [1.000000000 +/- 1.85e-11] |   [1.000000 +/- 3.02e-7] |     [+/- 1.96e-13] |       0.999636
+[PASS] Complex zero of Z_4(s) certified (1e-3 square & 1e-8 micro-square)
+ 5 |  B8 |      11.5380702876442124 + 1267.658161509219i | [1.000000000 +/- 6.11e-11] |    [1.00000 +/- 9.87e-7] |     [+/- 1.05e-12] |       0.995056
+[PASS] Complex zero of Z_5(s) certified (1e-3 square & 1e-8 micro-square)
+ 6 |  B8 |      11.5386483010338308 + 1267.724676099946i | [1.000000000 +/- 7.64e-11] |    [1.00000 +/- 1.23e-6] |     [+/- 1.59e-12] |       0.994792
+[PASS] Complex zero of Z_6(s) certified (1e-3 square & 1e-8 micro-square)
+ 7 |  B8 |      11.5316312241622905 + 1379.502908481159i | [1.000000000 +/- 7.53e-11] |    [1.00000 +/- 1.21e-6] |     [+/- 2.17e-12] |       0.997044
+[PASS] Complex zero of Z_7(s) certified (1e-3 square & 1e-8 micro-square)
+ 8 |  B8 |      11.5203536837587175 + 1379.464023492285i | [1.000000000 +/- 8.04e-11] |    [1.00000 +/- 1.30e-6] |     [+/- 2.94e-12] |       0.996849
+[PASS] Complex zero of Z_8(s) certified (1e-3 square & 1e-8 micro-square)
+ 9 |  B8 |      11.5073782685670200 + 1379.431977875375i | [1.000000000 +/- 8.64e-11] |    [1.00000 +/- 1.40e-6] |     [+/- 3.68e-12] |       0.996680
+[PASS] Complex zero of Z_9(s) certified (1e-3 square & 1e-8 micro-square)
+
+=== 4. INDEPENDENT REAL ZEROS & INTERVAL SIGN CERTIFICATES FOR ALL 18 VALUES OF h ===
+[PASS] h= 2: Z_h < 0 on ALL of [11, 11.999] AND [left=12.439225, 11.999]: boxes_[11,11.999]=333 (max Z_h <= -55.9005), boxes_[left,11.999]=0
+[PASS] h= 3: Z_h < 0 on ALL of [11, 11.999] AND [left=11.887119, 11.999]: boxes_[11,11.999]=333 (max Z_h <= -32.1542), boxes_[left,11.999]=38
+[PASS] h= 4: Z_h < 0 on ALL of [11, 11.999] AND [left=11.502809, 11.999]: boxes_[11,11.999]=333 (max Z_h <= -8.4079), boxes_[left,11.999]=166
+[PASS] h= 5: Z_h < 0 on ALL of [11, 11.999] AND [left=11.537070, 11.999]: boxes_[11,11.999]=361 (max Z_h <= -0.0584), boxes_[left,11.999]=154
+[PASS] h= 6: unique real zero 11.013930921383 < left=11.537648301; Z_h < 0 on [left, 11.999]: boxes=154, max Z_h <= -93.1231, |diff landau.txt|=3.83e-10
+[PASS] h= 7: unique real zero 11.220020665316 < left=11.530631224; Z_h < 0 on [left, 11.999]: boxes=156, max Z_h <= -66.1664, |diff landau.txt|=3.16e-10
+[PASS] h= 8: unique real zero 11.352356681631 < left=11.519353684; Z_h < 0 on [left, 11.999]: boxes=160, max Z_h <= -37.4883, |diff landau.txt|=3.69e-10
+[PASS] h= 9: unique real zero 11.445335561809 < left=11.506378269; Z_h < 0 on [left, 11.999]: boxes=165, max Z_h <= -8.3374, |diff landau.txt|=1.91e-10
+[PASS] h=10: unique real zero 11.514527293905 > left=11.492889228 (does not conclude): |diff landau.txt|=9.53e-11
+[PASS] h=12: unique real zero 11.610969403350 > left=11.466295326 (does not conclude): |diff landau.txt|=3.50e-10
+[PASS] h=13: unique real zero 11.645992054189 > left=11.454021389 (does not conclude): |diff landau.txt|=1.89e-10
+[PASS] h=14: unique real zero 11.675182561125 > left=11.442835396 (does not conclude): |diff landau.txt|=1.25e-10
+[PASS] h=16: unique real zero 11.721092469100 > left=11.421628891 (does not conclude): |diff landau.txt|=9.98e-11
+[PASS] h=18: unique real zero 11.755580049505 > left=11.401985516 (does not conclude): |diff landau.txt|=4.95e-10
+[PASS] h=22: unique real zero 11.803982175759 > left=11.366935267 (does not conclude): |diff landau.txt|=2.41e-10
+[PASS] h=25: unique real zero 11.829306416986 > left=11.343791989 (does not conclude): |diff landau.txt|=1.39e-11
+[PASS] h=30: unique real zero 11.859531212378 > left=11.312193561 (does not conclude): |diff landau.txt|=3.78e-10
+[PASS] h=46: unique real zero 11.910309488855 > left=11.235554703 (does not conclude): |diff landau.txt|=1.45e-10
+
+ALL PART B INDEPENDENT VERIFICATION CHECKS PASSED.

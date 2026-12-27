@@ -32,7 +32,10 @@ def check(name, ok, detail=""):
 s11 = [0]*(NL+1)
 for d in range(1, NL+1):
     for m in range(d, NL+1, d): s11[m] += d**11
-check("C4 a(n) > 0 pour n <= 4000, 18 valeurs de h", all(KQ*s11[n] + (24*h-KQ)*TAU[n] > 0 for h in HS for n in range(1, NL)))
+check("C4 a(n) > 0 pour n <= 4000, 18 valeurs de h", all(KQ*s11[n] + (24*h-KQ)*TAU[n] > 0 for h in HS for n in range(1, NL+1)))
+# C5 (version 2, apres verification croisee) : la queue de Deligne est presente et domine un vrai reste
+_s = arb("11.3"); _rem = sum((abs(TAU[n])*arb(n)**(-_s) for n in range(NT+1, NL+1)), arb(0)); _rad = Lreal(_s).rad()
+check("C5 queue de Deligne de Lreal >= somme des |tau(n)| n^-s pour 600 < n <= 4000 (s = 11.3)", bool(arb(_rad) > _rem) and bool(_rem > 0), f"rayon {float(_rad):.3e}, reste {float(_rem.mid()):.3e}")
 # C1
 src = open(sys.argv[3], encoding="utf-8").read().split("def seg_arg(")[0]; ns = {}; sv = sys.argv; sys.argv = [sv[0], "none"]; exec(src, ns); sys.argv = sv
 ok = True; det = []
@@ -94,4 +97,7 @@ for h in HS:
 a_ok = all(resA.get(h, False) for h in range(2, 10)); b_ok = all(resB[h] for h in HS if h >= 10)
 print("\nL3-a (h = 2 a 9 : certificat complet) :", "TENUE" if a_ok else "MANQUEE")
 print("L3-b (h >= 10 : l'argument ne conclut pas) :", "TENUE" if b_ok else "MANQUEE")
-print("controles en echec :", fails); sys.exit(1 if fails else 0)
+# C6 (version 2) : la couverture va bien jusqu'a 12 - 1e-3 (une couverture tronquee a 11.55 doit certifier moins de boites)
+nb_full, _, _ = certify_negative(9, Q("11.506378269")); nb_cut, _, _ = certify_negative(9, Q("11.506378269"), right=Q(1155, 100))
+check("C6 couverture complete : boites jusqu'a 11.999 > boites jusqu'a 11.55", nb_full == 247 and nb_cut < nb_full, f"{nb_full} contre {nb_cut}")
+print("controles en echec :", fails); sys.exit(0 if (not fails and a_ok and b_ok) else 1)

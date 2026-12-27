@@ -1,0 +1,41 @@
+[ORIGINAL landau.py rerun] exit=0, byte_identical=True
+
+[B_M1_wrong_sign_Zreal] exit=1
+   C4 a(n) > 0 pour n <= 4000, 18 valeurs de h : PASS 
+   C1 evaluateur reel contre n3_arb.py : FAIL h=9 s=11.3: -205.933287900 / 34.325533971 ; h=4 s=11.7: -264.697230185 / -262.351167042 ; h=30 s=11.95: -2464.120889975 / -1220.812507228
+   C2 zeros reels du verificateur retrouves : FAIL h=8: aucun ; h=9: aucun ; h=10: aucun
+   C3 mutant (zero complexe fictif a gauche du zero reel, h = 9) : le certificat echoue : FAIL 0 boites non decidees
+     9 | 11.507378269 + 1379.431978 i | 11.506378269 | aucun (pas de changement de signe certifie entre 11 et 12 - 1e-3) | 247 | 0 | INFINITE de changements de signe
+   L3-a (h = 2 a 9 : certificat complet) : TENUE
+   L3-b (h >= 10 : l'argument ne conclut pas) : MANQUEE
+   controles en echec : ['C1 evaluateur reel contre n3_arb.py', 'C2 zeros reels du verificateur retrouves', 'C3 mutant (zero complexe fictif a gauche du zero reel, h = 9) : le certificat echoue']
+
+[B_M2_dropped_deligne_tail] exit=0
+   C4 a(n) > 0 pour n <= 4000, 18 valeurs de h : PASS 
+   C1 evaluateur reel contre n3_arb.py : PASS h=9 s=11.3: 34.325533971 / 34.325533971 ; h=4 s=11.7: -262.351167042 / -262.351167042 ; h=30 s=11.95: -1220.812507228 / -1220.812507228
+   C2 zeros reels du verificateur retrouves : PASS h=8: 11.352356682 ; h=9: 11.445335562 ; h=10: 11.514527294
+   C3 mutant (zero complexe fictif a gauche du zero reel, h = 9) : le certificat echoue : PASS 1494 boites non decidees
+     9 | 11.507378269 + 1379.431978 i | 11.506378269 | 11.445335562 | 247 | 0 | INFINITE de changements de signe
+   L3-a (h = 2 a 9 : certificat complet) : TENUE
+   L3-b (h >= 10 : l'argument ne conclut pas) : TENUE
+   controles en echec : []
+
+[B_M3a_incomplete_box_cover_right_11_55] exit=0
+   C4 a(n) > 0 pour n <= 4000, 18 valeurs de h : PASS 
+   C1 evaluateur reel contre n3_arb.py : PASS h=9 s=11.3: 34.325533971 / 34.325533971 ; h=4 s=11.7: -262.351167042 / -262.351167042 ; h=30 s=11.95: -1220.812507228 / -1220.812507228
+   C2 zeros reels du verificateur retrouves : PASS h=8: 11.352356682 ; h=9: 11.445335562 ; h=10: 11.514527294
+   C3 mutant (zero complexe fictif a gauche du zero reel, h = 9) : le certificat echoue : PASS 1494 boites non decidees
+     9 | 11.507378269 + 1379.431978 i | 11.506378269 | 11.445335562 | 22 | 0 | INFINITE de changements de signe
+   L3-a (h = 2 a 9 : certificat complet) : TENUE
+   L3-b (h >= 10 : l'argument ne conclut pas) : TENUE
+   controles en echec : []
+
+[B_M3b_coarse_box_L3a_fails_exit0] exit=0
+   C4 a(n) > 0 pour n <= 4000, 18 valeurs de h : PASS 
+   C1 evaluateur reel contre n3_arb.py : PASS h=9 s=11.3: 34.325533971 / 34.325533971 ; h=4 s=11.7: -262.351167042 / -262.351167042 ; h=30 s=11.95: -1220.812507228 / -1220.812507228
+   C2 zeros reels du verificateur retrouves : PASS h=8: 11.352356682 ; h=9: 11.445335562 ; h=10: 11.514527294
+   C3 mutant (zero complexe fictif a gauche du zero reel, h = 9) : le certificat echoue : PASS 1494 boites non decidees
+     9 | 11.507378269 + 1379.431978 i | 11.506378269 | 11.445335562 | 0 | 1 | non certifie
+   L3-a (h = 2 a 9 : certificat complet) : MANQUEE
+   L3-b (h >= 10 : l'argument ne conclut pas) : TENUE
+   controles en echec : []

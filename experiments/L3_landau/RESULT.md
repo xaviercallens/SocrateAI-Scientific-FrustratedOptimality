@@ -51,3 +51,25 @@ C1 évaluateur réel contre `n3_arb.py` (3 points, 9 chiffres) ; C2 zéros réel
 
 ## Demande de vérification
 Relire l'argument ; recertifier les zéros complexes de h = 3, 6, 7, 8, 9 avec un outil indépendant ; refaire les boîtes.
+
+## Corrections après vérification croisée (27 déc. 2026)
+Vérificateur : agy (famille Gemini) ; rapport dans `verify_agy/REPORT.md` (chemins de machine remplacés par des marqueurs,
+rien d'autre changé ; il couvre aussi un travail d'un autre dépôt). Verdicts : L3-a et L3-b **acceptés avec corrections** ;
+addendum 3 de L1 et `b4_exact.py` **acceptés** (les 315 classements refaits). Le texte ci-dessus est laissé tel qu'écrit.
+Ce qu'agy a fait de plus : il a recertifié les huit zéros complexes de h = 2 à 9 directement sur Z_h, sans `n3_arb.py`
+(la limite signalée plus haut est donc levée pour L3-a) ; il a certifié que Z_h n'a aucun zéro réel sur [11 ; ∞[ pour
+h = 2 à 5, et un seul dans ]11 ; 12[ pour h ≥ 6.
+1. Compléments à l'argument du PREREG (non modifié) : (i) L(Δ, s) ne s'annule pas pour Re s ≥ 11 (écart à 1 inférieur à
+   0,02), donc un zéro de G − w_h est bien un zéro de Z_h ; (ii) |L(Δ, σ)| < 1,08 près de 12 vient de la borne de Deligne ;
+   (iii) le pôle en s = 0 du facteur 1/s ne gêne pas, l'abscisse étant > 11 ; (iv) Landau s'applique dès que le signe est
+   constant au sens large, donc les changements de signe obtenus sont stricts.
+2. Contrôles trop faibles : deux mutants d'agy passaient (queue de Deligne retirée ; couverture arrêtée à 11,55), et le
+   script sortait 0 même si L3-a échouait. C4 s'arrêtait à 3 999 et non 4 000. Version 2 de `landau.py` : C4 corrigé,
+   C5 (queue contre un vrai reste) et C6 (couverture complète) ajoutés, code de sortie lié aux verdicts ;
+   `out/landau_v2.txt` : tous les contrôles passent, table identique à la première.
+3. Formulations : « le zéro complexe décroît » n'est vrai que pour h ≥ 6 ; lire partout « zéros complexes certifiés
+   **du dépôt** » ; les 18 zéros utilisés viennent tous du balayage 1000 < t ≤ 2000.
+4. Avis d'agy sur la nouveauté : le théorème de Landau et son usage pour les fonctions sommatoires sont classiques ;
+   le seuil h ≤ 9 pour ces séries est un calcul propre à ce dépôt, sans prétention de nouveauté.
+Non prouvé (rappel d'agy) : rien pour h ≥ 10 à l'infini ; la position du changement de signe suivant pour h = 9 ;
+la partie réelle maximale des zéros à toute hauteur.
