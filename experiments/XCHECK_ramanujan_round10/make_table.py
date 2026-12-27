@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import json
+import math
+from fractions import Fraction
 from pathlib import Path
 
 HERE: Path = Path(__file__).resolve().parent
@@ -16,7 +18,10 @@ def load(n: int) -> dict:
 
 
 def iv(pair: list[float], k: int = 5) -> str:
-    return f"[{pair[0]:.{k}f} ; {pair[1]:.{k}f}]"
+    """Decimal display rounded outward: the lower end down, the upper end up."""
+    lo = Fraction(math.floor(Fraction(pair[0]) * 10 ** k), 10 ** k)
+    hi = Fraction(math.ceil(Fraction(pair[1]) * 10 ** k), 10 ** k)
+    return f"[{float(lo):.{k}f} ; {float(hi):.{k}f}]"
 
 
 def main() -> None:
@@ -27,7 +32,7 @@ def main() -> None:
         out.append(f"| h{n}.py | {d['ok']} | {d['controls_failed']} / {d['controls_total']} | {d['cases']} | {d['seconds']} |")
     out += ["", "## First-shell ratio S(sigma) = (sum of the other shells) / (first shell): enclosures", "",
             "S < 1 certifies the dominance at sigma; S > 1 certifies that it fails there.", "",
-            "| quantity | enclosure | side of 1 |", "|---|---|---|"]
+            "| quantity | enclosure (rounded outward) | side of 1 |", "|---|---|---|"]
     for n in (116, 117):
         enc = load(n)["detail"]["enclosures (display)"]
         for name in sorted(enc):

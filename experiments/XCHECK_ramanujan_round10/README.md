@@ -12,7 +12,9 @@ writing them. No tier is proposed for anything new; nothing in this repository i
 
 `bash run_all.sh` (Python 3 standard library only: `fractions` and integers; about one minute; no numpy, no Arb).
 Outputs: `outputs/h*_output.json`, one JSON line each, with the controls inside. `TABLE.md` is generated from them
-by `make_table.py`; every number below is in `TABLE.md` or in an output file.
+by `make_table.py`. The enclosures, the verdicts and the counts below are in `TABLE.md` or in an output file; the
+formulas, the constants of the method and the perovskite coefficients are in the scripts' sources, and the values
+quoted from F32 and F41 are in those folders (corrected after the cross-family review, finding D2).
 
 ## What was fixed before the runs
 
@@ -47,7 +49,10 @@ dominance inequality is false at sigma (a statement about the method, not about 
    b_O = 2 a_col + 2 a_nacl (the same from the second oxygen site), and sum b_O(n) q^n = 4 theta_4(q)^2 theta_3(q^4) - 4.
    With charges (1, 5, -2) the relations fail (control). Reason: parity classes; elementary, and possibly in the
    Madelung literature (one web query, snippets only).
-6. **The two-layer rule (F28/F29) on exactly solvable sums** (`h123.py`). Eleven sums whose Dirichlet series is
+6. **The two-layer rule on exactly solvable sums** (`h123.py`). The rule tested is **rule A of F29** (first two
+   non-zero shells, half-period shift when their signs are equal), not rule B (first shell and first later shell
+   of opposite sign). On the kagome q = 0 order rule B takes the shells 1 and 4 and gives the right set; on the
+   other two differing cases rule B was not evaluated (finding D4 of the review). Eleven sums whose Dirichlet series is
    N(p^(-s)) times a plain Euler product (identity checked for n <= 4096). The rule gives the exact set of heights
    of the zeros of the factor N for 8 of them and a different set for 3: the kagome q = 0 order (layers 1 and 3,
    factor at the prime 2), the order cos(2 pi (x + 2y)/5) of Z^2 (layers 1 and 2, factor at the prime 5), and the
@@ -68,11 +73,34 @@ dominance inequality is false at sigma (a statement about the method, not about 
 - **No zero is located or excluded** below the abscissas above; nothing here bears on sup Re rho.
 - **No tier**, no article edit, no change to `RESULTS_LOG.md`, `VERIFICATION_REQUESTS.md` or any existing result.
   Whether F32 and F41 should quote the lower values is the owner's decision.
-- Verification by another model family is owed for all of it.
+- One cross-family pass is done (section below); a re-check of the corrections made after it is owed.
+
+## Cross-family verification (27 Dec 2026, after the first commit)
+
+`verification_agy/REPORT.md`: Gemini (agy), verdict **accept_with_notes**. The verifier replayed the scripts,
+re-enumerated the coefficients with its own code (python-flint) for n <= 160000 with no disagreement with the
+closed formulas, confirmed the six `> 1` claims by partial sums alone and the six `< 1` claims with the tail, wrote
+four mutants, and recomputed the perovskite sums and three rows of `h123.py`. Its four findings, each confirmed by
+the producer with one command:
+
+- **D1 (medium, open).** `h130.py` has no check of its tail at two cut-offs: a copy without the tail term exits 0
+  with all controls passing. In `h116.py` and `h117.py` the consistency check calls the tail directly and not the
+  final quantity. The scripts are kept as copied (their hashes are those of the other repository); the gap is not
+  closed here. For this run the verifier's own partial sums and upper bounds cover it.
+- **D2 (low).** The README said that every number was in `TABLE.md` or an output file; false for the formulas,
+  the method constants and the perovskite coefficients. Sentence corrected above. `h117.py` does not test
+  |a_diamond| = |a_zns|; the verifier did (n <= 160000).
+- **D3 (low).** `TABLE.md` rounded enclosures to nearest. `make_table.py` now rounds outward.
+- **D4 (information).** Rule A against rule B: item 6 corrected above.
+
+The report is committed as written, except that the absolute path of the verifier's worktree is replaced by
+`$WORKTREE` (the mutants need it restored to run). The corrections above were made after the report and are
+**not covered by it**. The report names its model "Gemini 4 Carbon (High)"; the command line asked for
+"Gemini Carbon (High)".
 
 ## Files
 
 `h115.py`, `h116.py`, `h117.py`, `h123.py`, `h130.py`: the scripts. `round5_lib.py`, `round6_lib.py`,
 `round10_lib.py`: their libraries (series arithmetic, rational intervals, lattice helpers). `hypotheses/`: the frozen
 statements with their result sections. `outputs/`: the replay of 27 Dec 2026 on this machine. `TABLE.md`,
-`make_table.py`, `run_all.sh`, `SOURCE_SHA256.txt`.
+`make_table.py`, `run_all.sh`, `SOURCE_SHA256.txt`. `verification_agy/`: the verifier's report, scripts, outputs and mutants.
