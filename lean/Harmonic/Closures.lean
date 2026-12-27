@@ -9,6 +9,8 @@ WHAT IS PROVED HERE
 * `rocksalt_low_pairs`  : for the first six shells of the charged rock-salt series (|coefficients| 6, 12, 8, 6, 24, 24)
                           the eleven pairs other than (3,5), (3,6), (4,5), (4,6) satisfy `a₂ n₁ ≤ a₁ n₂` (kernel `decide`).
 * `rocksalt_high_pairs` : those four pairs have balance height `> 3/2`, in the form `a₁² n₂³ < a₂² n₁³`.
+* `pairs_nodup`, `pairs_cover` : the two lists are without repetition and contain all 15 pairs with the right
+                          coefficients (added after review).
 * `mixture_pos`         : if `F > 0` everywhere and `F` is integrable for a non-zero measure `μ`, then `∫ F dμ > 0`
                           (the last step of the "family of potentials" argument).
 WHAT IS ONLY LINEAR ARITHMETIC OR LOGIC, WITH THE ANALYSIS AS EXPLICIT HYPOTHESES (say so when quoting)
@@ -44,6 +46,16 @@ theorem rocksalt_high_pairs : ∀ p ∈ highPairs, p.2.1 ^ 2 * p.2.2.1 ^ 3 < p.2
 
 theorem pairs_count : lowPairs.length + highPairs.length = 15 := by decide
 
+/-- |coefficient| of shell `n` of the charged rock-salt series, `n = 1..6` (0 elsewhere). -/
+def coef (n : ℕ) : ℕ := [0, 6, 12, 8, 6, 24, 24].getD n 0
+
+/-- Added after the cross-family review (a duplicated pair passed `pairs_count`): the two lists have no repetition and
+contain every pair `1 ≤ n₁ < n₂ ≤ 6`, each with the right coefficients. -/
+theorem pairs_nodup : (lowPairs ++ highPairs).Nodup := by decide
+
+theorem pairs_cover : ∀ n1 ∈ List.range 7, ∀ n2 ∈ List.range 7, 1 ≤ n1 → n1 < n2 →
+    (n1, coef n1, n2, coef n2) ∈ lowPairs ++ highPairs := by decide
+
 /-- Linear arithmetic only: `hU` is Bohr's theorem (1913), `hB` is Bohr's inequality; both are hypotheses. -/
 theorem bohr_excludes {σa σu θ σ0 r : ℝ} (hB : σa ≤ σu + 1 / 2) (hU : σu ≤ θ) (ha : σa = 3 / 2)
     (hθ : θ = σ0 - r) (hr : 0 < r) (h0 : σ0 ≤ 1) : False := by linarith
@@ -67,6 +79,9 @@ end Harmonic.Closures
 #print axioms Harmonic.Closures.balance_le_one_iff
 #print axioms Harmonic.Closures.rocksalt_low_pairs
 #print axioms Harmonic.Closures.rocksalt_high_pairs
+#print axioms Harmonic.Closures.pairs_count
+#print axioms Harmonic.Closures.pairs_nodup
+#print axioms Harmonic.Closures.pairs_cover
 #print axioms Harmonic.Closures.bohr_excludes
 #print axioms Harmonic.Closures.mixture_pos
 #print axioms Harmonic.Closures.landau_skeleton

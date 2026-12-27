@@ -1,0 +1,20 @@
+K1 evaluateur Rust contre Arb (seuil 0,1) : PASS t=2000.3: 9.27e-05 ; t=10000.7: 5.30e-05 ; t=100000.3: 4.73e-06 ; t=500000.1: 2.04e-06 ; t=999999.3: 1.10e-06 ; t=1379.405028: 2.60e-04
+K4 zero connu de h = 10 : un tour ; carre decale de 0,01 : zero tour : PASS 11.493889228 + 1379.405028 i ; tours [1.00000 +/- 1.12e-7] et [+/- 2.18e-11]
+K5 mutant (zero complexe fictif a gauche du zero reel, h = 10) : le certificat reel echoue : PASS 3673 boites non decidees
+
+ h | candidats du balayage | zero certifie (Re, Im) | Re - zero reel | boites Z<0 certifiees | non decidees | conclusion
+ 10 | 22153 (essayes : 1) | 11.524475279 + 3210.086175 i (rayon 1e-5) | +0.009948 | 241 | 0 | INFINITE de changements de signe
+ 12 | 43 (essayes : 1) | 11.621285010 + 143713.305957 i (rayon 1e-5) | +0.010316 | 189 | 0 | INFINITE de changements de signe
+ 13 | 1 (essayes : 1) | 11.650345334 + 735838.928055 i (rayon 1e-5) | +0.004353 | 177 | 0 | INFINITE de changements de signe
+ 14 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 16 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 18 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 22 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 25 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 30 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+ 46 | 0 (essayes : 0) | aucun | - | - | - | pas de zero certifie a droite du zero reel dans la fenetre
+
+L4-a (h = 10, 12, 13, 14, 16, 18 : zero certifie a droite et certificat reel) : MANQUEE [10, 12, 13]
+L4-b (h = 46 : rien trouve) : TENUE
+h = 22, 25, 30 (sans prediction) : {22: False, 25: False, 30: False}
+controles en echec : []
