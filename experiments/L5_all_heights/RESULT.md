@@ -40,3 +40,9 @@ revient à demander à ζ de prendre une valeur proche de w_h, ce que l'universa
 ## Demande de vérification
 Relire la preuve ligne à ligne (points 1 à 5 du PREREG), en particulier l'énoncé exact du théorème de Voronin, la
 géométrie des deux disques, l'inégalité de Rouché, et le raccord avec Landau ; recalculer C1 à C3.
+
+## Note du même jour : énoncé de Voronin contrôlé sur des sources secondaires
+Recherche web du 27 déc. 2026 : la forme utilisée (rayon 0 < r < 1/4, disque centré en 3/4, f continue sans zéro sur le
+disque fermé et holomorphe à l'intérieur, existence de τ pour tout ε, densité inférieure positive des τ) est celle que
+donnent MathWorld (« Voronin Universality Theorem ») et le survol de Matsumoto (arXiv:1407.4216), qui renvoient à
+Voronin, Izv. Akad. Nauk SSSR Ser. Mat. 39 (1975), 475–486. L'article d'origine n'a pas été lu.
