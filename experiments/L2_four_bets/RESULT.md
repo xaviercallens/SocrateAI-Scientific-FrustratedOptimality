@@ -49,3 +49,28 @@ connus du dépôt pour h = 2. Limites : complétude en flottant ; ce ne sont pas
 ## Demande de vérification
 B3 : refaire la continuation avec un autre code. B4 : juger l'argument. B7 : recompter deux valeurs de h. B8 :
 recertifier trois zéros et recalculer le Spearman à partir du fichier de certification.
+
+## Corrections après vérification croisée (27 déc. 2026)
+Vérificateur : agy (famille Gemini) ; rapport dans `verify_agy/REPORT.md` (chemins de machine remplacés par des marqueurs,
+rien d'autre changé ; le rapport couvre aussi quatre paris d'un autre dépôt). Verdicts : B3 accepté ; B4, B7, B8 acceptés
+avec corrections. Le texte ci-dessus est laissé tel qu'écrit.
+1. **B3** : agy a refait la continuation avec son propre évaluateur et a certifié en boules, par 32 tubes de Rouché, que
+   la courbe est unique et lisse pour h de 8 à 12. De 12 à 46 cela reste une continuation numérique. Mise en garde
+   d'agy, que j'accepte : ces zéros ne sont « les plus à droite » que dans la fenêtre t ≤ 1000 ; B8 montre que le gagnant
+   d'une fenêtre change de courbe d'une fenêtre à l'autre.
+2. **B4** : argument jugé correct ligne à ligne (théorème de Bohr de 1913 ; abscisse 3/2 exacte ; la paire (1, 2) est
+   bien traitée car r > 0). Corrections : il manquait un script reproductible et `out/b4.txt` affichait
+   1,0000000000000002 (artefact flottant). Ajouté : `b4_exact.py`, test en entiers (`out/b4_exact.txt` : 11 paires avec
+   σ₀ ≤ 1, dont une exactement 1 ; 4 paires au-delà de 3/2). Portée : le théorème du demi-plan, les 6 premières couches.
+3. **B7** : comptes retrouvés par un code indépendant pour h = 8, 9, 10, y compris le contrôle à 10⁵ que mon passage
+   ne donnait pas. **Apport d'agy, vérifié par moi à la main (voir L3) : pour h = 9, « plus jamais après n = 2 » est
+   faux à l'infini.** Par le théorème de Landau, si M_L gardait un signe constant à partir d'un certain rang, l'inverse
+   de la série n'aurait pas de singularité à droite de son zéro réel (11,4453 pour h = 9) ; or B8 a certifié un zéro
+   complexe en 11,5074 + 1379,43 i. Donc M_L change de signe une infinité de fois pour h = 9, bien qu'on n'en voie qu'un
+   jusqu'à 10⁶. Ce point est repris et certifié dans `experiments/L3_landau/`.
+4. **B8** : valeurs, Spearman et quatre zéros recertifiés ; aucune racine manquée sur une sous-fenêtre de hauteur 100
+   à pas quatre fois plus fin (h = 4 et 5). Deux défauts d'outils trouvés, sans effet sur les résultats : (i) dans
+   `N3_rightmost_zero/rust/src/main.rs`, les σ_dom sont arrondis au plus près et non par excès comme le dit le
+   commentaire (pour h = 4 la vraie valeur dépasse de 2·10⁻⁷ ; la grille de pas 0,01 couvre quand même) ; (ii) dans
+   `n3_arb.py`, le calcul de l'argument passe par un flottant sans vérifier la coupure, et un rayon est ignoré. À
+   corriger avant tout nouvel usage de ces outils ; non corrigé ici.

@@ -1,0 +1,52 @@
+=== B4: EXACT VERIFICATION OF CHARGED ROCK-SALT BALANCE HEIGHTS & L1 ACCOUNTING ===
+First 6 shells of charged rock-salt a(1..6): [-6, 12, -8, 6, -24, 24]
+Charged rock-salt pairs: 11 out-of-domain (sigma_0 <= 1.5), 4 in-domain (sigma_0 > 1.5):
+  pair (1, 2): sigma_0 = +1.000000000000 | <= 1: True | EXACT 1 (12/6 = 2/1)
+  pair (1, 3): sigma_0 = +0.261859507143 | <= 1: True | Arb [[0.26185950714291487419905422868552170859917128026376085 +/- 2.83e-54], [0.26185950714291487419905422868552170859917128026376086 +/- 3.27e-54]]
+  pair (1, 4): sigma_0 = +0.000000000000 | <= 1: True | EXACT 0
+  pair (1, 5): sigma_0 = +0.861353116147 | <= 1: True | Arb [[0.86135311614678610134021313752793126413958386415952090 +/- 4.00e-54], [0.86135311614678610134021313752793126413958386415952090 +/- 1.23e-54]]
+  pair (1, 6): sigma_0 = +0.773705614469 | <= 1: True | Arb [[0.77370561446908317374049227693564175293028371891420685 +/- 3.67e-54], [0.77370561446908317374049227693564175293028371891420686 +/- 1.12e-54]]
+  pair (2, 3): sigma_0 = -1.000000000000 | <= 1: True | EXACT -1
+  pair (2, 4): sigma_0 = -1.000000000000 | <= 1: True | EXACT -1
+  pair (2, 5): sigma_0 = +0.756470797366 | <= 1: True | Arb [[0.75647079736603002943210536096047337199194011058801031 +/- 1.54e-55], [0.75647079736603002943210536096047337199194011058801032 +/- 4.63e-54]]
+  pair (2, 6): sigma_0 = +0.630929753571 | <= 1: True | Arb [[0.63092975357145743709952711434276085429958564013188043 +/- 4.90e-54], [0.63092975357145743709952711434276085429958564013188043 +/- 3.28e-55]]
+  pair (3, 4): sigma_0 = -1.000000000000 | <= 1: True | EXACT -1
+  pair (5, 6): sigma_0 = +0.000000000000 | <= 1: True | EXACT 0
+Full L1 315-pair audit: {'pole_at_12_or_1.5': 296, 'bohr_mean_8q_ge_1': 8, 'bohr_1913_rocksalt': 11, 'other': 0} sum = 315
+
+=== B7: INDEPENDENT EXACT-INTEGER SIGN CHANGES OF M_L(x) UP TO X = 10^6 ===
+  tau(1..1000000) computed via Euler pentagonal theorem in 14.0 s
+  sigma_11(1..1000000) & Omega(1..1000000) (max_Om=19) verified in 18.4 s
+  h= 8 (done in 20.4 s):
+    X= 100000: sign_changes=  311, first_n=2, last_n=94529, sign=-1, exact_zeros=0, M_L(100000)=-2.116763e+53
+    X= 200000: sign_changes=  483, first_n=2, last_n=184626, sign=-1, exact_zeros=0, M_L(200000)=-8.086167e+56
+    X= 500000: sign_changes= 1039, first_n=2, last_n=487387, sign=-1, exact_zeros=0, M_L(500000)=-3.765646e+61
+    X=1000000: sign_changes= 1855, first_n=2, last_n=974863, sign=-1, exact_zeros=0, M_L(1000000)=-5.375174e+64
+  h= 9 (done in 19.6 s):
+    X= 100000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(100000)=-4.500453e+53
+    X= 200000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(200000)=-1.452059e+57
+    X= 500000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(500000)=-6.003831e+61
+    X=1000000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(1000000)=-1.431022e+65
+  h=10 (done in 21.2 s):
+    X= 100000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(100000)=-7.833978e+53
+    X= 200000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(200000)=-2.426061e+57
+    X= 500000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(500000)=-9.893629e+61
+    X=1000000: sign_changes=    1, first_n=2, last_n=2, sign=-1, exact_zeros=0, M_L(1000000)=-2.762142e+65
+
+=== B7 MATHEMATICAL INSIGHT: LANDAU'S THEOREM (sigma_real(h) vs sigma_complex(h)) ===
+  h= 6: sigma_real = 11.013930921 (IVT_cert=True) | max_known_complex = 11.538648301 | complex - real = +0.524717 -> INFINITELY MANY SIGN CHANGES PROVED (sigma_complex > sigma_real!)
+  h= 7: sigma_real = 11.220020665 (IVT_cert=True) | max_known_complex = 11.531631224 | complex - real = +0.311611 -> INFINITELY MANY SIGN CHANGES PROVED (sigma_complex > sigma_real!)
+  h= 8: sigma_real = 11.352356682 (IVT_cert=True) | max_known_complex = 11.520353684 | complex - real = +0.167997 -> INFINITELY MANY SIGN CHANGES PROVED (sigma_complex > sigma_real!)
+  h= 9: sigma_real = 11.445335562 (IVT_cert=True) | max_known_complex = 11.507378269 | complex - real = +0.062043 -> INFINITELY MANY SIGN CHANGES PROVED (sigma_complex > sigma_real!)
+  h=10: sigma_real = 11.514527294 (IVT_cert=True) | max_known_complex = 11.493889228 | complex - real = -0.020638 -> real zero >= known complex zeros
+  h=12: sigma_real = 11.610969403 (IVT_cert=True) | max_known_complex = 11.467295326 | complex - real = -0.143674 -> real zero >= known complex zeros
+  h=13: sigma_real = 11.645992054 (IVT_cert=True) | max_known_complex = 11.455021389 | complex - real = -0.190971 -> real zero >= known complex zeros
+  h=14: sigma_real = 11.675182561 (IVT_cert=True) | max_known_complex = 11.443835396 | complex - real = -0.231347 -> real zero >= known complex zeros
+  h=16: sigma_real = 11.721092469 (IVT_cert=True) | max_known_complex = 11.422628891 | complex - real = -0.298464 -> real zero >= known complex zeros
+  h=18: sigma_real = 11.755580050 (IVT_cert=True) | max_known_complex = 11.402985516 | complex - real = -0.352595 -> real zero >= known complex zeros
+  h=22: sigma_real = 11.803982176 (IVT_cert=True) | max_known_complex = 11.367935267 | complex - real = -0.436047 -> real zero >= known complex zeros
+  h=25: sigma_real = 11.829306417 (IVT_cert=True) | max_known_complex = 11.344791989 | complex - real = -0.484514 -> real zero >= known complex zeros
+  h=30: sigma_real = 11.859531212 (IVT_cert=True) | max_known_complex = 11.313193561 | complex - real = -0.546338 -> real zero >= known complex zeros
+  h=46: sigma_real = 11.910309489 (IVT_cert=True) | max_known_complex = 11.236554703 | complex - real = -0.673755 -> real zero >= known complex zeros
+
+Completed B4 & B7 verification in 86.08 s.

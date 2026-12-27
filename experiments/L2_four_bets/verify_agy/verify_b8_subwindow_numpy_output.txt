@@ -1,0 +1,8 @@
+=== INDEPENDENT 4x-FINER (step=0.0025) NUMPY SCAN ON [11.0, 12.7325] x [1220.0, 1320.0] (71.2s) ===
+  h=4: our 0.0025 scan found 85 zeros (max_phase_step=3.1410 rad) vs producer's 85 zeros (max_pos_diff=5.93e-11):
+    Rightmost 3 in [1220.0, 1320.0]: [(11.503458631, 1267.574505404), (11.501303607, 1243.074608651), (11.500370095, 1253.670626163)]
+    Missed by producer: [] | Missed by us: []
+  h=5: our 0.0025 scan found 85 zeros (max_phase_step=3.1289 rad) vs producer's 85 zeros (max_pos_diff=5.50e-11):
+    Rightmost 3 in [1220.0, 1320.0]: [(11.538070288, 1267.658161509), (11.511493666, 1243.009104092), (11.498849274, 1253.615225792)]
+    Missed by producer: [] | Missed by us: []
+Completed 4x-finer NumPy sub-window scan in 73.20 s.

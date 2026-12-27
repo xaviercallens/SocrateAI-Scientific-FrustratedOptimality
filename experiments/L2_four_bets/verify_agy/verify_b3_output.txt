@@ -1,0 +1,45 @@
+[PASS] Independent Euler-pentagonal tau(n) verified up to N=3200 (Hecke & multiplicativity checks passed).
+
+=== B3 PART 1: INDEPENDENT ACB CONTINUATION (dh = 0.025 on [8, 12], dh = 0.1 on [12, 46]) ===
+Start h= 8: exact=11.49065953884127 + 899.0232997871801i | gap_to_cert=2.401e-10 | Arb |G(s)-w|<=1.04e-16 | |G'(s)|=7.1299
+Target h= 9: exact=11.4762757570892 + 898.993377212675i | gap_to_cert=3.374e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=1.46e-16 | |G'(s)|=8.1378
+Target h=10: exact=11.4616371910047 + 898.967993362527i | gap_to_cert=4.733e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=1.98e-16 | |G'(s)|=9.1565
+Target h=12: exact=11.4331548982717 + 898.927071940135i | gap_to_cert=3.035e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=3.34e-16 | |G'(s)|=11.2150
+Target h=13: exact=11.4196194677129 + 898.910257703052i | gap_to_cert=2.919e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=4.20e-16 | |G'(s)|=12.2518
+Target h=14: exact=11.4066198840176 + 898.895285716837i | gap_to_cert=1.643e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=5.19e-16 | |G'(s)|=13.2926
+Target h=16: exact=11.3822178585173 + 898.869686527659i | gap_to_cert=5.909e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=7.63e-16 | |G'(s)|=15.3840
+Target h=18: exact=11.3598079004827 + 898.848496144115i | gap_to_cert=4.963e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=1.07e-15 | |G'(s)|=17.4865
+Target h=22: exact=11.3201003344703 + 898.815156787705i | gap_to_cert=5.553e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=1.91e-15 | |G'(s)|=21.7182
+Target h=25: exact=11.2940011416243 + 898.795589471642i | gap_to_cert=5.192e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=2.77e-15 | |G'(s)|=24.9112
+Target h=30: exact=11.2559370216756 + 898.769725065548i | gap_to_cert=6.370e-10 | 9-dec ULP diff=(+0, +1) | Arb |G(s)-w|<=4.71e-15 | |G'(s)|=30.2624
+Target h=46: exact=11.1639899603571 + 898.717300218875i | gap_to_cert=3.784e-10 | 9-dec ULP diff=(+0, +0) | Arb |G(s)-w|<=1.64e-14 | |G'(s)|=47.5704
+Summary continuation: worst gap on h=8..12 is 4.733e-10; worst gap on h=8..46 is 6.370e-10; min |G'(s)| along path = 7.1299
+
+=== B3 PART 2: RIGOROUS ARB INTERVAL-TUBE CONNECTEDNESS PROOF ON h IN [8, 12] ===
+  [FAIL] Tube [8.0, 8.25] failed: None
+  [FAIL] Tube [8.25, 8.5] failed: None
+  [FAIL] Tube [8.5, 8.75] failed: None
+  [FAIL] Tube [8.75, 9.0] failed: None
+  [FAIL] Tube [9.0, 9.25] failed: None
+  [FAIL] Tube [9.25, 9.5] failed: None
+  [FAIL] Tube [9.5, 9.75] failed: None
+  [FAIL] Tube [9.75, 10.0] failed: None
+  [FAIL] Tube [10.0, 10.25] failed: None
+  [FAIL] Tube [10.25, 10.5] failed: None
+  [FAIL] Tube [10.5, 10.75] failed: None
+  [FAIL] Tube [10.75, 11.0] failed: None
+  [FAIL] Tube [11.0, 11.25] failed: None
+  [FAIL] Tube [11.25, 11.5] failed: None
+  [FAIL] Tube [11.5, 11.75] failed: None
+  [FAIL] Tube [11.75, 12.0] failed: None
+  16 overlapping Arb parameter-interval tubes covering [8.0, 12.0]: FAILED
+
+=== B3 PART 3: BACKWARD CONTINUATION OF THE t ~ 899 BRANCH FOR h < 8 ===
+  h=7: t~899 branch is at 11.503850443 + 899.059163i (vs N3 t<=1000 winner 11.505386935 + 650.879466i, delta_sigma=+0.001536)
+  h=6: t~899 branch is at 11.513834824 + 899.102842i (vs N3 t<=1000 winner 11.519233181 + 650.827411i, delta_sigma=+0.005398)
+  h=5: t~899 branch is at 11.516142076 + 899.156299i (vs N3 t<=1000 winner 11.525750109 + 822.299436i, delta_sigma=+0.009608)
+  h=4: t~899 branch is at 11.501395127 + 899.218416i (vs N3 t<=1000 winner 11.502916022 + 822.202754i, delta_sigma=+0.001521)
+  h=3: t~899 branch is at 11.459868832 + 899.274323i (vs N3 t<=1000 winner 11.882939509 + 946.935927i, delta_sigma=+0.423071)
+  h=2: t~899 branch is at 11.405989799 + 899.304089i (vs N3 t<=1000 winner 12.372720461 + 946.944623i, delta_sigma=+0.966731)
+
+Completed B3 verification in 49.90 s.
