@@ -1,0 +1,67 @@
+{
+ "0.5000": {
+  "total": 19.0,
+  "sur_droite": 13,
+  "hors_droite": 6.0
+ },
+ "0.6000": {
+  "total": 19.0,
+  "sur_droite": 17,
+  "hors_droite": 2.0
+ },
+ "0.6500": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.6800": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.7000": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": -0.0
+ },
+ "0.7071": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.7150": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.7300": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.7600": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "0.8000": {
+  "total": 19.0,
+  "sur_droite": 17,
+  "hors_droite": 2.0
+ },
+ "0.9000": {
+  "total": 19.0,
+  "sur_droite": 17,
+  "hors_droite": 2.0
+ },
+ "1.0000": {
+  "total": 19.0,
+  "sur_droite": 19,
+  "hors_droite": 0.0
+ },
+ "1.1000": {
+  "total": 19.0,
+  "sur_droite": 17,
+  "hors_droite": 2.0
+ }
+}

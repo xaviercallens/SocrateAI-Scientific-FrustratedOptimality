@@ -1,0 +1,42 @@
+=== STEP 1: Build Method II (Asymmetric-Cutoff Composite Clenshaw-Curtis Mellin Evaluator, 380 bits) ===
+  [Method II build] a = 2^(-1/2)  built in 42.9s (n_u=1940)
+  [Method II build] a = 0.74      built in 86.4s (n_u=1940)
+  [Method II build] a = 0.772     built in 129.3s (n_u=1940)
+
+=== STEP 2: Active Functional Equation & Method I (540-bit Direct 3D Incomplete Gamma) Cross-Checks ===
+  [PASS] Falsifiable functional-equation check |F_a(s) - F_a(3/2-s)|/|F_a(s)| max = 2.043e-36 (PREREG threshold 1e-12)
+  [PASS] Method I (IncGamma 540b) vs Method II (ClenshawCurtis 380b) at a=2^(-1/2), s=0.75+18.5i: |F_a|=1.462e-12, rel_diff=4.218e-79 (84.3s)
+  [PASS] Method I (IncGamma 540b) vs Method II (ClenshawCurtis 380b) at a=2^(-1/2), s=0.95+88.25i: |F_a|=7.063e-60, rel_diff=2.476e-70 (118.3s)
+  [PASS] Method I (IncGamma 540b) vs Method II (ClenshawCurtis 380b) at a=0.74, s=0.82+142.0i: |F_a|=3.938e-96, rel_diff=6.092e-42 (113.4s)
+  [PASS] Method I (IncGamma 540b) vs Method II (ClenshawCurtis 380b) at a=0.772, s=0.75+115.5i: |F_a|=3.051e-78, rel_diff=8.531e-55 (79.4s)
+
+=== STEP 3: Scan Critical Line Re s = 3/4 (1 <= Im s <= 160, step 1/80 = 0.0125) ===
+  a = 2^(-1/2) : line points = 12721, unsure_sign_balls = 0, max |Im/F| (non-trivial!) = 5.738e-32
+  a = 0.74     : line points = 12721, unsure_sign_balls = 0, max |Im/F| (non-trivial!) = 1.365e-31
+  a = 0.772    : line points = 12721, unsure_sign_balls = 0, max |Im/F| (non-trivial!) = 2.504e-31
+
+=== STEP 4: Full 4-Sided Cauchy Contour [-1.75, 3.25] x [1, 160] Partitioned into 16 Sub-Strips ===
+  17 horizontal segments (421 pts each) evaluated in 347.1s
+
+  --- Sub-strip breakdown for a = 2^(-1/2) ---
+    [ 80.00,  90.00]: total=10 (raw 10.00000), on_line= 8, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [ 90.00, 100.00]: total=11 (raw 11.00000), on_line= 9, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [100.00, 110.00]: total=10 (raw 10.00000), on_line= 8, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [110.00, 120.00]: total=11 (raw 11.00000), on_line= 9, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [120.00, 130.00]: total=11 (raw 11.00000), on_line= 9, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [130.00, 140.00]: total=12 (raw 12.00000), on_line=10, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [140.00, 150.00]: total=11 (raw 11.00000), on_line= 5, OFF_LINE= 6  <-- OFF-LINE ZEROS!
+  ==> a = 2^(-1/2)  FULL WINDOW [1, 160]: total = 141, on_line = 123, off_line = 18 (max_phase_step = 0.094 rad, max_winding_err = 1.42e-14)
+
+  --- Sub-strip breakdown for a = 0.74 ---
+    [ 90.00, 100.00]: total=11 (raw 11.00000), on_line= 9, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+    [120.00, 130.00]: total=11 (raw 11.00000), on_line= 7, OFF_LINE= 4  <-- OFF-LINE ZEROS!
+    [140.00, 150.00]: total=11 (raw 11.00000), on_line= 5, OFF_LINE= 6  <-- OFF-LINE ZEROS!
+    [150.00, 160.00]: total=12 (raw 12.00000), on_line=10, OFF_LINE= 2  <-- OFF-LINE ZEROS!
+  ==> a = 0.74      FULL WINDOW [1, 160]: total = 141, on_line = 127, off_line = 14 (max_phase_step = 0.094 rad, max_winding_err = 1.42e-14)
+
+  --- Sub-strip breakdown for a = 0.772 ---
+    [140.00, 150.00]: total=11 (raw 11.00000), on_line= 5, OFF_LINE= 6  <-- OFF-LINE ZEROS!
+  ==> a = 0.772     FULL WINDOW [1, 160]: total = 141, on_line = 135, off_line = 6 (max_phase_step = 0.094 rad, max_winding_err = 7.11e-15)
+
+=== STEP 5: Locate, Certify (Winding=1 Box), and Cross-Check (540-bit Incomplete Gamma) Explicit Off-Line Zeros ===

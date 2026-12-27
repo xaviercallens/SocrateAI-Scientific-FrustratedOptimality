@@ -1,0 +1,131 @@
+=== 1. Lean and Mathlib versions ===
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+85e3a25e006c35636f0e53b0e9296caca2685bc0
+
+=== 2. SHA-256 verification against audit.log ===
+37b013f0be63ebf6f8d60e19b97cf6993e290d1a9a7f91687cc471d1031943cd  Statements.lean
+eeb9d11a53ead4a2f74cb37331e2c5a01bb8b1a109a6c6aaa449391c69c6640c  Main.lean
+d2bdd26e8543b4c49b59c4dc52bc88173efecb32c358f15bd19eccdc943d16f6  Challenge.lean
+01e909b5994db321d82e2741dd53adb22ed7601a5cf79e95249a060503ae141f  scripts/PrintAxioms.lean
+83530a22db59a4f15a64d51aa5062c581022ab629d8b1f7d1d92ca51dd60038c  scripts/PrintStatements.lean
+8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88  lean-toolchain
+
+=== 3. Forbidden words scan (Statements.lean and Main.lean) ===
+Statements.lean: code_hits=[], raw_including_comments=['constant', 'constant', 'constant', 'constant', 'constant', 'constant', 'constant']
+Main.lean: code_hits=[], raw_including_comments=[]
+
+=== 4. Compile Statements.lean ===
+Statements.lean compiled: exit 0
+
+=== 5. Compile Main.lean ===
+Main.lean compiled: exit 0, output lines: 0
+
+=== 6. Compile Challenge.lean (expect 9 sorry warnings) ===
+Challenge.lean:11:8: warning: declaration uses `sorry`
+Challenge.lean:12:8: warning: declaration uses `sorry`
+Challenge.lean:13:8: warning: declaration uses `sorry`
+Challenge.lean:14:8: warning: declaration uses `sorry`
+Challenge.lean:15:8: warning: declaration uses `sorry`
+Challenge.lean:16:8: warning: declaration uses `sorry`
+Challenge.lean:17:8: warning: declaration uses `sorry`
+Challenge.lean:18:8: warning: declaration uses `sorry`
+Challenge.lean:19:8: warning: declaration uses `sorry`
+Challenge sorry warning count: 9
+
+=== 7. #print axioms on all 9 theorems ===
+'Article2Kneser.selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.constantEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.complementStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.harmonyEqMassShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.frustrationPythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.massSharesSumToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank24GenusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article2Kneser.rank24Masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== 8. Elaborated statements (pp.all) diff against producer statements_elaborated.txt ===
+Exact match with statements_elaborated.txt!
+
+=== 9. Run Positive Control + 6 Mutants in <repo>/research/article2-kneser/verify_agy/mutants ===
+--- Testing Control0_Positive (MUST PASS) ---
+[PASS] Control0_Positive compiled with exit 0.
+--- Testing Mutant1_HarmonyUniform (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant1_HarmonyUniform failed compilation:
+Mutant1_HarmonyUniform.lean:15:65: error: unsolved goals
+X : Type
+inst✝¹ : Fintype X
+inst✝ : DecidableEq X
+w : X → ℝ
+hw : ∀ (x : X), 0 < w x
+x : X
+hW : 0 < ∑ y, w y
+h1 : ∑ y, (w y * if y = x then 1 else 0) * 1 = w x
+h2 : ∑ y, w y * (if y = x then 1 else 0) ^ 2 = w x
+h3 : ∑ y, w y * 1 ^ 2 = ∑ y, w y
+⊢ w x ^ 2 = (w x * ∑ y, w y) / ↑(Fintype.card X)
+--- Testing Mutant2_PythagorasSign (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant2_PythagorasSign failed compilation:
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant2_PythagorasSign.lean:23:2: error: unsolved goals
+case right
+X : Type
+inst✝¹ : Fintype X
+inst✝ : DecidableEq X
+w : X → ℝ
+hw : ∀ (x : X), 0 < w x
+x : X
+W : ℝ := ∑ z, w z
+hW : 0 < W
+hWdef : W = ∑ z, w z
+this :
+  ∀ (y : X),
+    w y * ((if y = x then 1 else 0) - w x / W) ^ 2 =
+      (if y = x then w y * (1 - 2 * (w x / W)) else 0) + w y * (w x / W) ^ 2
+⊢ w x * W - w x ^ 2 = w x * W + w x ^ 2
+--- Testing Mutant3_Rank16Eigen (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant3_Rank16Eigen failed compilation:
+Mutant3_Rank16Eigen.lean:17:62: error: unsolved goals
+⊢ False
+Mutant3_Rank16Eigen.lean:17:75: error: unsolved goals
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant3_Rank16Eigen.lean:18:13: error: unsolved goals
+t : ℤ
+⊢ 59211000 - t * 34695 + t ^ 2 = 59243895 - t * 34696 + t ^ 2
+--- Testing Mutant4_Rank24Inequality (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant4_Rank24Inequality failed compilation:
+Mutant4_Rank24Inequality.lean:19:2: error: unsolved goals
+case refine_2.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inr.inl
+⊢ False
+--- Testing Mutant5_Rank24Mass (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant5_Rank24Mass failed compilation:
+Mutant5_Rank24Mass.lean:16:10: error: unsolved goals
+⊢ False
+--- Testing Mutant6_DropMassSymmetry (MUST FAIL ON PROOF/TACTIC) ---
+[KILLED BY LEAN KERNEL/TACTIC] Mutant6_DropMassSymmetry failed compilation:
+Mutant6_DropMassSymmetry.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.56, w x * f x * ∑ y, N x y
+in the target expression
+  ∑ x, w x * ∑ y, N x y * f y = 0
+
+X : Type
+inst✝ : Fintype X
+w : X → ℝ
+N : X → X → ℝ
+c : ℝ
+hc : ∀ (x : X), ∑ y, N x y = c
+f : X → ℝ
+hf : ∑ x, w x * f x = 0
+this : ∀ (x : X), w x * f x * ∑ y, N x y = c * (w x * f x)
+⊢ ∑ x, w x * ∑ y, N x y * f y = 0
+Summary: positive control passed; 6 mutants killed by mathematical proof failure, 0 survived.
