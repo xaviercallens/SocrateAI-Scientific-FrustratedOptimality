@@ -1,0 +1,2231 @@
+[
+ {
+  "obj": "sel gemme charge",
+  "n1": 1,
+  "n2": 2,
+  "s0": 1.0000000000000002,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 1,
+  "n2": 3,
+  "s0": 0.2618595071429147,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 1,
+  "n2": 4,
+  "s0": 0.0,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 1,
+  "n2": 5,
+  "s0": 0.8613531161467862,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 1,
+  "n2": 6,
+  "s0": 0.7737056144690833,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 2,
+  "n2": 3,
+  "s0": -1.0000000000000004,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 2,
+  "n2": 4,
+  "s0": -1.0000000000000002,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 2,
+  "n2": 5,
+  "s0": 0.7564707973660301,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 2,
+  "n2": 6,
+  "s0": 0.6309297535714574,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 3,
+  "n2": 4,
+  "s0": -0.9999999999999998,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 3,
+  "n2": 5,
+  "s0": 2.150660103087124,
+  "q": 7.9650207264380235,
+  "n_max": 1,
+  "w": 0.5108256237659907,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 3,
+  "n2": 6,
+  "s0": 1.5849625007211567,
+  "q": 4.278391871018342,
+  "n_max": 1,
+  "w": 0.6931471805599453,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 4,
+  "n2": 5,
+  "s0": 6.212567439010781,
+  "q": 5499.691115238114,
+  "n_max": 1,
+  "w": 0.22314355131420976,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 4,
+  "n2": 6,
+  "s0": 3.41902258270291,
+  "q": 114.40808241634652,
+  "n_max": 1,
+  "w": 0.4054651081081644,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "sel gemme charge",
+  "n1": 5,
+  "n2": 6,
+  "s0": 0.0,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 1,
+  "n2": 2,
+  "s0": 1.0000000000000002,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 1,
+  "n2": 3,
+  "s0": 0.2618595071429147,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 1,
+  "n2": 4,
+  "s0": 0.0,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 1,
+  "n2": 5,
+  "s0": 0.8613531161467862,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 1,
+  "n2": 6,
+  "s0": 0.7737056144690833,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 2,
+  "n2": 3,
+  "s0": -1.0000000000000004,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 2,
+  "n2": 4,
+  "s0": -1.0000000000000002,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 2,
+  "n2": 5,
+  "s0": 0.7564707973660301,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 2,
+  "n2": 6,
+  "s0": 0.6309297535714574,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 3,
+  "n2": 4,
+  "s0": -0.9999999999999998,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 3,
+  "n2": 5,
+  "s0": 2.150660103087124,
+  "q": 7.9650207264380235,
+  "n_max": 1,
+  "w": 0.5108256237659907,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 3,
+  "n2": 6,
+  "s0": 1.5849625007211567,
+  "q": 4.278391871018342,
+  "n_max": 1,
+  "w": 0.6931471805599453,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 4,
+  "n2": 5,
+  "s0": 6.212567439010781,
+  "q": 5499.691115238114,
+  "n_max": 1,
+  "w": 0.22314355131420976,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 4,
+  "n2": 6,
+  "s0": 3.41902258270291,
+  "q": 114.40808241634652,
+  "n_max": 1,
+  "w": 0.4054651081081644,
+  "status": "exclue (8q >= 1)"
+ },
+ {
+  "obj": "cubique simple",
+  "n1": 5,
+  "n2": 6,
+  "s0": 0.0,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 2,
+  "n2": 3,
+  "s0": 10.966579039460186,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 2,
+  "n2": 4,
+  "s0": 10.983706192659351,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 2,
+  "n2": 5,
+  "s0": 10.986650493493386,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 2,
+  "n2": 6,
+  "s0": 10.989420601612462,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 2,
+  "n2": 7,
+  "s0": 10.990321666498083,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 3,
+  "n2": 4,
+  "s0": 11.007845559302192,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 3,
+  "n2": 5,
+  "s0": 11.00258210283487,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 3,
+  "n2": 6,
+  "s0": 11.002782058929437,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 3,
+  "n2": 7,
+  "s0": 11.001683440543273,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.995796327239473,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 4,
+  "n2": 6,
+  "s0": 10.999189448241207,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 4,
+  "n2": 7,
+  "s0": 10.998515675920695,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.003342292719282,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 5,
+  "n2": 7,
+  "s0": 11.00031910888171,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Leech",
+  "n1": 6,
+  "n2": 7,
+  "s0": 10.99674344133124,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 1,
+  "n2": 2,
+  "s0": 11.99116750614001,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 1,
+  "n2": 3,
+  "s0": 11.619029003865922,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 1,
+  "n2": 4,
+  "s0": 11.491548905044612,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 1,
+  "n2": 5,
+  "s0": 11.422955775215577,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 1,
+  "n2": 6,
+  "s0": 11.380225097160983,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 2,
+  "n2": 3,
+  "s0": 10.98285403228175,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 2,
+  "n2": 4,
+  "s0": 10.99193030394921,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 2,
+  "n2": 5,
+  "s0": 10.993120194050439,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 2,
+  "n2": 6,
+  "s0": 10.994763353617492,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 3,
+  "n2": 4,
+  "s0": 11.004722590383684,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 3,
+  "n2": 5,
+  "s0": 11.0012689050738,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 3,
+  "n2": 6,
+  "s0": 11.00172986000794,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.996816330299888,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 4,
+  "n2": 6,
+  "s0": 10.999606484014379,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=2",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.003021356174932,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 1,
+  "n2": 2,
+  "s0": 11.401946123976538,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 1,
+  "n2": 3,
+  "s0": 11.250286673103476,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 1,
+  "n2": 4,
+  "s0": 11.199003616383079,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 1,
+  "n2": 5,
+  "s0": 11.171041696095688,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 1,
+  "n2": 6,
+  "s0": 11.153928357846072,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 2,
+  "n2": 3,
+  "s0": 10.99102312939582,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 2,
+  "n2": 4,
+  "s0": 10.996061108789624,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 2,
+  "n2": 5,
+  "s0": 10.996369239421314,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 2,
+  "n2": 6,
+  "s0": 10.997446569780035,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 3,
+  "n2": 4,
+  "s0": 11.003161741936994,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 3,
+  "n2": 5,
+  "s0": 11.000612685674978,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 3,
+  "n2": 6,
+  "s0": 11.001204041530418,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.997326380586022,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 4,
+  "n2": 6,
+  "s0": 10.999815030986872,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=3",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.002860892914502,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 1,
+  "n2": 2,
+  "s0": 10.982637133669424,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.988754963536863,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.991420822757139,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.99231033133807,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.993367582348526,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 2,
+  "n2": 3,
+  "s0": 10.999213462773822,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.000204511844855,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 2,
+  "n2": 5,
+  "s0": 10.999627822891547,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.000137741689343,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 3,
+  "n2": 4,
+  "s0": 11.00160131705869,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.999956719019917,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 3,
+  "n2": 6,
+  "s0": 11.000678410195132,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.99783646338467,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.000023597354573,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=4",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.002700432995,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 1,
+  "n2": 2,
+  "s0": 10.65642486327778,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.785968629533386,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.830392725640365,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.853679003998534,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.868826441309833,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.007425160671538,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.00436058800295,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.002896001113312,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.002836916595784,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 3,
+  "n2": 4,
+  "s0": 11.00004131541921,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.999301004925814,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 3,
+  "n2": 6,
+  "s0": 11.000152965867313,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.99834657870223,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.000232183120929,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=5",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.002539976416253,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 1,
+  "n2": 2,
+  "s0": 10.389093521904476,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.62033995833155,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.698811467362791,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.740411807563351,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.767068489199985,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.015658352488423,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.008529412821105,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.006173831244986,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.00554414217192,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.998481736689362,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.998645543210074,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.99962770841236,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.998856726545121,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.0004407882894,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=6",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.002379523178105,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 1,
+  "n2": 2,
+  "s0": 10.162391328756904,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.480353406558281,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.587551195645295,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.644648160735295,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.68103300287459,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.023913168781306,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.012711062533688,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.009461370957203,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.008259466517552,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.996922580540287,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.997990333690302,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.999102637695804,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.999366906919757,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.000649412863437,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=7",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.002219073280378,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.965423565810129,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.359135221071773,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.491164589935218,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.561695996982575,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.606505359839032,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.032189741278225,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.016905614060308,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.012758678438972,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.010982938164831,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.995363846643468,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.997335376184301,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.998577753583321,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 4,
+  "n2": 5,
+  "s0": 10.999877119832586,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.000858056846502,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=8",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.00205862672288,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.791162888555018,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.252251690186993,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.40613801678457,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.48852883718665,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.540767042168182,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.040488202892568,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.021113145014121,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.016065812403932,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.013714606083473,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.993805534670754,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.99668067051005,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.998053055940726,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.000387365289976,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.00106672024203,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=9",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.001898183505453,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.634811050171718,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 1,
+  "n2": 3,
+  "s0": 10.15667550671743,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.330072391940925,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.423080222651688,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.481961864907143,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.048808687737319,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.025333733710132,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.01938283209667,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.016454519686025,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.992247644294318,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.996026216485749,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.997528544633989,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.000897643298392,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.001275403053489,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=10",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.001737743627903,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.363039630256516,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.991373103098256,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.198427015702864,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.309828578057097,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.380201558874319,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.065516269655289,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.033814401149213,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.026046768337148,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.021959283839418,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.989133127020803,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.994718062660732,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.996480080492693,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.001918296993939,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.001692826938033,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=12",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.00141687389181,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.243173983472952,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.91884182935159,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.140624311790827,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.26011080092115,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.335526519260519,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.073903641084241,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.038074640108702,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.029393806087063,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.024724235478123,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.987576499469824,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.994064362497372,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.995956127390789,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.002428672693915,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.001901568018038,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=13",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.001256444032936,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 1,
+  "n2": 2,
+  "s0": 9.131856960608793,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.851712467431039,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 1,
+  "n2": 4,
+  "s0": 10.08710260893483,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.214080481901712,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.294163718596167,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.082313584485194,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.042348257260866,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.032750971982438,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.02749763498758,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.986020292207339,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.993410913258684,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.995432360090051,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.002939080970613,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.002110328527802,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=14",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.001096017513238,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 1,
+  "n2": 2,
+  "s0": 8.930367747438952,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.730819847162477,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.990651851077077,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.131143867653876,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.219633721578061,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.099201749825829,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.050935954715202,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.039495936770948,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.033069984929714,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.982909137243857,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.992104766832156,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.99438538235898,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.00395999527986,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.002527907850478,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=16",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.000775174490784,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 1,
+  "n2": 2,
+  "s0": 8.751544059089097,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.624261531194684,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.905561108674519,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 1,
+  "n2": 5,
+  "s0": 10.05799225619519,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.153893049894883,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.116181903918886,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.05957815825994,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.046282165577447,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.038676753085158,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.979799659525796,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.990799621936825,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.99333914623469,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.004981039973154,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.002945564933757,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=18",
+  "n1": 5,
+  "n2": 6,
+  "s0": 11.000454344823043,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 1,
+  "n2": 2,
+  "s0": 8.444073691786583,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.442906637966539,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.760551248297256,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 1,
+  "n2": 5,
+  "s0": 9.933370744677797,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 1,
+  "n2": 6,
+  "s0": 10.041887186489117,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.150422837635018,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.077028804807929,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.05998047379329,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.049995260954935,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.973585725435239,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.98819233097796,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.991248894558789,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.007023520717786,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.003781112493,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=22",
+  "n1": 5,
+  "n2": 6,
+  "s0": 10.999812725546269,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 1,
+  "n2": 2,
+  "s0": 8.246027980528105,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.327524049371405,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.66814648899692,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 1,
+  "n2": 5,
+  "s0": 9.853990052506724,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 1,
+  "n2": 6,
+  "s0": 9.970534961444146,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.17635379061124,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.090264997465736,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.070366403230723,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.05857772594576,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.96892965834587,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.986239481081592,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.989683144633947,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.008555723917466,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.004407977490246,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=25",
+  "n1": 5,
+  "n2": 6,
+  "s0": 10.999331546134593,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 1,
+  "n2": 2,
+  "s0": 7.960001932068081,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 1,
+  "n2": 3,
+  "s0": 9.163192760525662,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.53630838235698,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 1,
+  "n2": 5,
+  "s0": 9.740785037750012,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 1,
+  "n2": 6,
+  "s0": 9.86876759298711,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.220061067424414,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.11261483264588,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.087895453641174,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.073064641056412,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.961177870206745,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.98298970422765,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.987077243891115,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.01111004908258,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.005453141959107,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=30",
+  "n1": 5,
+  "n2": 6,
+  "s0": 10.99852964718875,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 1,
+  "n2": 2,
+  "s0": 7.267193794061303,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 1,
+  "n2": 3,
+  "s0": 8.779296863755011,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 1,
+  "n2": 4,
+  "s0": 9.226944849821248,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 1,
+  "n2": 5,
+  "s0": 9.475447834398919,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 1,
+  "n2": 6,
+  "s0": 9.630168879873235,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 2,
+  "n2": 3,
+  "s0": 11.364254135083604,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 2,
+  "n2": 4,
+  "s0": 11.186695905581193,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 2,
+  "n2": 5,
+  "s0": 11.145927529079872,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 2,
+  "n2": 6,
+  "s0": 11.121040168460048,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 3,
+  "n2": 4,
+  "s0": 10.936441636668569,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 3,
+  "n2": 5,
+  "s0": 10.972631952688143,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 3,
+  "n2": 6,
+  "s0": 10.978769118333622,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 4,
+  "n2": 5,
+  "s0": 11.019289384883155,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 4,
+  "n2": 6,
+  "s0": 11.00880094450945,
+  "status": "hors domaine"
+ },
+ {
+  "obj": "Niemeier h=46",
+  "n1": 5,
+  "n2": 6,
+  "s0": 10.995964130948337,
+  "status": "hors domaine"
+ }
+]
