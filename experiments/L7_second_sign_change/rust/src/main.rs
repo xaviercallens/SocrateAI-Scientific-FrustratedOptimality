@@ -2,7 +2,8 @@
 // Same floating-point evaluator as L4 (hiscan). Written with AI assistance. Tier X.
 // Usage: census scan H T0 T1 DT S1 S2 ...   -> lines "ZERO beta gamma Re(G') Im(G') Re(L) Im(L)" and "END ..."
 //        census eval H SIGMA T              -> G and L(Delta) at one point
-//        census sum FILE AR EPS Y0 Y1 DY    -> FILE: "delta gamma Re(c) Im(c)"; first y with S_eps(y) > 0
+//        census sum FILE AR EPS Y0 Y1 DY MAJ -> FILE: "delta gamma Re(c) Im(c)"; first grid y with S_eps(y) > 0 (exact search: majors + bound on minors)
+//        census sum1 FILE AR EPS Y...       -> S_eps at given y
 use std::env; use std::f64::consts::PI;
 const HS: [(u32, f64); 10] = [(10, 11.514527294), (12, 11.610969403), (13, 11.645992054), (14, 11.675182561),
     (16, 11.721092469), (18, 11.755580050), (22, 11.803982176), (25, 11.829306417), (30, 11.859531212), (46, 11.910309489)];
@@ -82,25 +83,36 @@ fn main() {
         let (g, l) = at(a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap(), &tau);
         println!("{:.12} {:.12} {:.12} {:.12}", g.0, g.1, l.0, l.1); return;
     }
-    if a[1] == "sum" {
+    if a[1] == "sum" || a[1] == "sum1" {
+        // zeros "delta gamma Re(c) Im(c)"; S_eps(y) = AR + sum 2 Re[c exp((delta + i gamma) y + (delta + i gamma)^2 eps^2 / 2)]
         let txt = std::fs::read_to_string(&a[2]).unwrap(); let ar: f64 = a[3].parse().unwrap(); let eps: f64 = a[4].parse().unwrap();
-        let y0: f64 = a[5].parse().unwrap(); let y1: f64 = a[6].parse().unwrap(); let dy: f64 = a[7].parse().unwrap();
-        let mut zs: Vec<(f64, f64, f64, f64)> = Vec::new();   // delta, gamma, smoothed amplitude (re, im)
+        let mut zs: Vec<(f64, f64, f64, f64, f64)> = Vec::new();   // delta, gamma, smoothed amplitude (re, im), 2|c'|
         for ln in txt.lines() {
             let v: Vec<f64> = ln.split_whitespace().map(|x| x.parse().unwrap()).collect(); let (d, g) = (v[0], v[1]);
             let m = ((d * d - g * g) * eps * eps / 2.0).exp(); let ph = d * g * eps * eps; let k = (m * ph.cos(), m * ph.sin());
-            zs.push((d, g, v[2] * k.0 - v[3] * k.1, v[2] * k.1 + v[3] * k.0));
+            let c = (v[2] * k.0 - v[3] * k.1, v[2] * k.1 + v[3] * k.0); zs.push((d, g, c.0, c.1, 2.0 * (c.0 * c.0 + c.1 * c.1).sqrt()));
         }
-        let steps = ((y1 - y0) / dy).round() as u64; let every = (steps / 400).max(1); let mut first: Option<f64> = None; let mut best = f64::NEG_INFINITY;
-        for k in 0..=steps {
-            let y = y0 + k as f64 * dy; let mut s = ar; let mut env = 0.0;
-            for &(d, g, cr, ci) in &zs { let e = (d * y).exp(); let th = g * y; s += 2.0 * e * (cr * th.cos() - ci * th.sin()); env += 2.0 * e * (cr * cr + ci * ci).sqrt(); }
-            if s / ar.abs() > best { best = s / ar.abs(); }
-            if k % every == 0 { println!("Y {:.9} S/|Ar|={:.6e} env/|Ar|={:.6e} max_so_far={:.6e}", y, s / ar.abs(), env / ar.abs(), best); }
-            if s > 0.0 && first.is_none() { first = Some(y); println!("FIRST y={:.9} log10x={:.6} S/|Ar|={:.6e}", y, y / std::f64::consts::LN_10, s / ar.abs()); break; }
+        let term = |z: &(f64, f64, f64, f64, f64), y: f64| { let th = z.1 * y; 2.0 * (z.0 * y).exp() * (z.2 * th.cos() - z.3 * th.sin()) };
+        if a[1] == "sum1" { for q in &a[5..] { let y: f64 = q.parse().unwrap(); let s: f64 = ar + zs.iter().map(|z| term(z, y)).sum::<f64>(); println!("{:.17e}", s); } return; }
+        let y0: f64 = a[5].parse().unwrap(); let y1: f64 = a[6].parse().unwrap(); let dy: f64 = a[7].parse().unwrap(); let maj: usize = a[8].parse().unwrap();
+        let nb = (y1 - y0).ceil() as u64; let per = (1.0 / dy).round() as u64; let mut fulls = 0u64;
+        for b in 0..nb {
+            let ya = y0 + b as f64; let yb = ya + 1.0;
+            let mut idx: Vec<(f64, usize)> = zs.iter().enumerate().map(|(i, z)| (z.4 * (z.0 * if z.0 > 0.0 { yb } else { ya }).exp(), i)).collect();
+            idx.sort_by(|p, q| q.0.partial_cmp(&p.0).unwrap());
+            let nm = maj.min(idx.len()); let emin: f64 = idx[nm..].iter().map(|p| p.0).sum(); let env: f64 = idx.iter().map(|p| p.0).sum();
+            let majors: Vec<(f64, f64, f64, f64, f64)> = idx[..nm].iter().map(|p| zs[p.1]).collect(); let mut best = f64::NEG_INFINITY;
+            for k in 0..per {
+                let y = ya + k as f64 * dy; let sm: f64 = ar + majors.iter().map(|z| term(z, y)).sum::<f64>();
+                if sm / ar.abs() > best { best = sm / ar.abs(); }
+                if sm + emin > 0.0 {
+                    fulls += 1; let s: f64 = ar + zs.iter().map(|z| term(z, y)).sum::<f64>();
+                    if s > 0.0 { println!("FIRST y={:.9} log10x={:.6} S/|Ar|={:.6e} zeros={} full_evaluations={}", y, y / std::f64::consts::LN_10, s / ar.abs(), zs.len(), fulls); return; }
+                }
+            }
+            println!("BLOCK y=[{:.3},{:.3}] env/|Ar|<={:.4e} minor/|Ar|<={:.4e} max(S_major)/|Ar|={:.4e} full_evaluations={}", ya, yb, env / ar.abs(), emin / ar.abs(), best, fulls);
         }
-        if first.is_none() { println!("NONE up to y={} ; max S/|Ar| = {:.6e} ; zeros used {}", y1, best, zs.len()); }
-        return;
+        println!("NONE in [{}, {}] zeros={}", y0, y0 + nb as f64, zs.len()); return;
     }
     let h: u32 = a[2].parse().unwrap(); let t0: f64 = a[3].parse().unwrap(); let t1: f64 = a[4].parse().unwrap(); let dt: f64 = a[5].parse().unwrap();
     let sig: Vec<f64> = a[6..].iter().map(|x| x.parse().unwrap()).collect();
