@@ -1,0 +1,1 @@
+K6c : zeros au pas 0.01 (t <= 199.98, 19 valeurs de h) : 1029 ; absents au pas 0.005 : 0 ; en plus au pas 0.005 : 0 ; ecart max 1.3e-10 PASS

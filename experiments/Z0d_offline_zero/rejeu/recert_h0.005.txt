@@ -1,0 +1,38 @@
+témoins : 2 zeta L autour du premier zéro de zêta : 1 (attendu 1) ; carré décalé : 0 (attendu 0) ; Z_Q1 au même endroit : 0 (attendu 0) -> PASS
+ 1  0.932969697 + 15.668249531 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 2  0.937666907 + 29.983395235 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 3  0.696927045 + 36.374063686 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 4  0.823187316 + 44.000113180 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 5  0.634907602 + 46.758408657 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 195 -> CERTIFIÉ
+ 6  0.597437302 + 52.743266408 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 7  0.811172081 + 58.507737328 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 8  0.799777723 + 61.140255710 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+ 9  0.724850263 + 64.991944797 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+10  0.845467305 + 75.340005402 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+11  0.807718485 + 79.419544990 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+12  0.907993367 + 89.559827979 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+13  0.850280723 + 96.107171305 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+14  0.591212622 + 103.794593422 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 299 -> CERTIFIÉ
+15  0.627406274 + 107.264661878 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+16  0.904913311 + 110.555448397 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+17  0.834750677 + 120.876972541 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+18  0.786623108 + 124.848698496 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+19  0.708762909 + 127.378167594 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+20  0.673659721 + 135.008818964 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 214 -> CERTIFIÉ
+21  0.828750072 + 138.917374592 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+22  0.913870876 + 141.691692724 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+23  0.674777435 + 147.682906989 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+24  0.653632105 + 149.253149085 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+25  0.591563107 + 151.908219119 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+26  0.719595819 + 153.164754819 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+27  0.903218489 + 155.895046230 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+28  0.556230871 + 159.797577810 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 320 -> CERTIFIÉ
+29  0.651688636 + 166.925557713 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+30  0.954867845 + 170.131946686 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+31  0.689853962 + 180.219020648 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+32  0.894706842 + 184.497601916 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+33  0.683573421 + 186.926565870 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+34  0.763090714 + 191.070139561 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+35  0.705682685 + 198.604559011 i : enroulement 1, carré décalé de 0,02 : 0, feuilles 160 -> CERTIFIÉ
+35 certifiés sur 35 (demi-côté 1/200)
+exit 0

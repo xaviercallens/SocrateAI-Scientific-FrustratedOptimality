@@ -1,0 +1,13 @@
+{
+ "c1_identity": true,
+ "c1_mutant_fails": true,
+ "genus_split_Q1": true,
+ "genus_split_Q2": true,
+ "evaluator_vs_series_abs_diff": 1.9336642951861495e-09,
+ "X_candidates": [],
+ "B_certificats": [],
+ "c3_lower_bound_zetaK_sigma_1.05": "[0.0610501664808156862810458451250966282 +/- 2.87e-38]",
+ "c3_lower_bound_gauss_sigma_1.05": "[0.0881038771191719842298699279422630961 +/- 7.60e-38]",
+ "c3_positive": true,
+ "c3_min_abs_sum_on_line_1.05_X": 0.45341673316731285
+}
