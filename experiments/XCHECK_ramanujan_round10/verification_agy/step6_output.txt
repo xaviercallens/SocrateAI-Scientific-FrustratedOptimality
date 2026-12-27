@@ -1,0 +1,128 @@
+{
+  "perovskite_h115": {
+    "range_checked": 400,
+    "identities_hold_1_to_100": true,
+    "identities_hold_1_to_400": true,
+    "all_three_oxygen_sites_equal": true,
+    "theta_identity_for_b_O_holds_1_to_400": true,
+    "b_A_1_to_8": [
+      0,
+      -48,
+      64,
+      24,
+      0,
+      -96,
+      0,
+      48
+    ],
+    "b_B_1_to_8": [
+      -48,
+      0,
+      64,
+      96,
+      -192,
+      0,
+      0,
+      192
+    ],
+    "b_O_1_to_8": [
+      -16,
+      16,
+      0,
+      24,
+      -64,
+      32,
+      0,
+      48
+    ]
+  },
+  "solvable_three_rows_h123": {
+    "range_checked": 200,
+    "kagome_q0": {
+      "factor_p": 2,
+      "factor_N_X": "-2 + 8 X^2",
+      "roots": [
+        "1/2",
+        "-1/2"
+      ],
+      "identity_holds_1_to_200": true,
+      "first_nonzero_shells": [
+        [
+          1,
+          "-2"
+        ],
+        [
+          3,
+          "-2"
+        ],
+        [
+          4,
+          "6"
+        ],
+        [
+          7,
+          "-4"
+        ]
+      ],
+      "two_layer_agrees": false,
+      "reason": "n1=1, n2=3 => n2/n1 = 3 is not a power of p=2 (irrational period ratio ln 2 / ln 3)"
+    },
+    "uncharged_D4": {
+      "factor_p": 2,
+      "factor_N_X": "24 - 48 X",
+      "roots": [
+        "1/2"
+      ],
+      "identity_holds_1_to_200": true,
+      "first_nonzero_shells": [
+        [
+          1,
+          "24"
+        ],
+        [
+          2,
+          "24"
+        ],
+        [
+          3,
+          "96"
+        ],
+        [
+          4,
+          "24"
+        ]
+      ],
+      "two_layer_agrees": false,
+      "reason": "n1=1, n2=2 (p=2), but a(1)=24 and a(2)=24 have the same sign, so two-layer rule shifts to odd multiples of pi/ln 2 while root 1/2 > 0 gives even multiples"
+    },
+    "CuO2_from_Cu": {
+      "factor_p": 2,
+      "factor_N_X": "-8 + 8 X + 16 X^2 = 16 (X - 1/2)(X + 1)",
+      "roots": [
+        "1/2",
+        "-1"
+      ],
+      "identity_holds_1_to_200": true,
+      "first_nonzero_shells": [
+        [
+          1,
+          "-8"
+        ],
+        [
+          4,
+          "16"
+        ],
+        [
+          5,
+          "-16"
+        ],
+        [
+          8,
+          "16"
+        ]
+      ],
+      "two_layer_agrees": true,
+      "reason": "n1=1, n2=4 = 2^2 with opposite signs (-8, +16) => two-layer rule gives multiples of 2*pi/ln 4 = pi/ln 2 (classes 0 and 1 mod 2), matching union of roots +1/2 (class 0) and -1 (class 1)"
+    }
+  }
+}

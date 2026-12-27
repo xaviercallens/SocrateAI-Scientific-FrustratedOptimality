@@ -1,0 +1,9 @@
+[M1_h117_zns_density_quarter] rc=1 ok=False cf=3/3
+   own_controls_kill=True | Killed BOTH by consistent('zns at 2.2') == False (exit code 1) AND ok == False (S_zns(2.196) jumps above 1).
+[M2_h117_drop_tail_in_S] rc=2 ok=False cf=3/3
+   own_controls_kill=True | Note: consistent() and K1..K3 all still pass (consistent() does not call S()), but S_zns(2.195) drops below 1 (~0.99788) causing ok=False (exit code 2), AND Step 3's partial sum at N=160000 (>1.0003) strictly exceeds the mutant's upper bound.
+[M3_h116_drop_shell_n2] rc=1 ok=False cf=1/4
+   own_controls_kill=True | Killed BOTH by negative controls K1..K3 (controls_failed drops from 4/4 to 1/4, exit code 1) and ok=False.
+[M4_h130_drop_tail_in_D] rc=0 ok=True cf=3/3
+   own_controls_kill=False | SURVIVES h130.py's own controls (exit code 0, ok=True, controls 3/3) because h130.py lacks a two-cutoff tail consistency control and tail(M=4000) ~ 3.06e-5 is ~30x smaller than 1 - D(13.412) ~ 9.2e-4. DETECTED AND REFUTED by Step 3 recomputation: our rigorous partial-sum lower bound at M=10000 (0.9991029861) strictly exceeds the mutant's claimed upper bound (0.9990808202) by 2.217e-05.
+Saved step5_results.json
