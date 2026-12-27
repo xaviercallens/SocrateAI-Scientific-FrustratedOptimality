@@ -1,0 +1,74 @@
+sources: 109a50c3190a4dad rust/frustopt/src/bin/torus_g.rs 52581fd49036451d rust/frustopt/src/bin/cert_check_g.rs 
+== C4 regression: e8 strip [4.5975,4.6025], pad 0.25 (reference: F44 E123/w123_output.txt, nodes=106543, leaves=53272)
+== e8 M=13 strip [4.5975,4.6025] search at 4.60 pad 0.25
+e8 sigma=4.6000 CERT_NO_ZERO(f64) nodes=106543 open=0 min|Ztrunc| centre=5.1856 slack=1.9549 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 4.60: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== P4 ladder, M = 13
+== z6alt M=13 strip [3.8975,3.9025] search at 3.90 pad 0.20
+z6alt sigma=3.9000 CERT_NO_ZERO(f64) nodes=1919 open=0 min|Ztrunc| centre=4.5189 slack=0.8534 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 3.90: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== z6alt M=13 strip [3.8475,3.8525] search at 3.85 pad 0.20
+z6alt sigma=3.8500 CERT_NO_ZERO(f64) nodes=3751 open=0 min|Ztrunc| centre=4.1700 slack=1.0103 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 3.85: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== z6alt M=13 strip [3.7975,3.8025] search at 3.80 pad 0.20
+z6alt sigma=3.8000 CERT_NO_ZERO(f64) nodes=11447 open=0 min|Ztrunc| centre=3.8054 slack=1.2102 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 3.80: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== z6alt M=13 strip [3.7475,3.7525] search at 3.75 pad 0.20
+z6alt sigma=3.7500 CERT_NO_ZERO(f64) nodes=34551 open=0 min|Ztrunc| centre=3.2920 slack=1.4672 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 3.75: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== z6alt M=13 strip [3.6975,3.7025] search at 3.70 pad 0.20
+z6alt sigma=3.7000 CERT_NO_ZERO(f64) nodes=94023 open=0 min|Ztrunc| centre=2.8286 slack=1.8008 certified_volume=1.000000
+experiments/F49_z6_temoin/E3/run_torus.sh: line 16: printf: 3.70: invalid number
+search said CERT_NO_ZERO but wrote no certificate: not checked
+== C3 mutants of the checker on the z6alt certificates of the ladder (each must be refused)
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.7000.json --plant
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 47012, 'exact_partition': true}
+z6alt strip [3.6975,3.7025] M=13 N=20000 terms=984 slack=[1.678486 +/- 4.26e-12] leaves=47012 first_order=0 second_order=0 certified=False worst_lower_bound=[-3.6935403 +/- 6.29e-12]
+control C3_planted_zero_not_certified: pass
+check rc=0
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.7000.json drop_leaf
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 47011, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+check rc=2
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.7500.json --plant
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 17276, 'exact_partition': true}
+z6alt strip [3.7475,3.7525] M=13 N=20000 terms=984 slack=[1.334510 +/- 4.24e-12] leaves=17276 first_order=0 second_order=0 certified=False worst_lower_bound=[-2.7508899 +/- 5.40e-12]
+control C3_planted_zero_not_certified: pass
+check rc=0
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.7500.json drop_leaf
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 17275, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+check rc=2
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.8000.json --plant
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 5724, 'exact_partition': true}
+z6alt strip [3.7975,3.8025] M=13 N=20000 terms=984 slack=[1.069007 +/- 3.59e-12] leaves=5724 first_order=0 second_order=0 certified=False worst_lower_bound=[-3.1003922 +/- 5.19e-12]
+control C3_planted_zero_not_certified: pass
+check rc=0
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.8000.json drop_leaf
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 5723, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+check rc=2
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.8500.json --plant
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 1876, 'exact_partition': true}
+z6alt strip [3.8475,3.8525] M=13 N=20000 terms=984 slack=[0.8620443 +/- 2.13e-12] leaves=1876 first_order=0 second_order=0 certified=False worst_lower_bound=[-3.4176535 +/- 4.15e-12]
+control C3_planted_zero_not_certified: pass
+check rc=0
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.8500.json drop_leaf
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 1875, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+check rc=2
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.9000.json --plant
+control C1_complete_tree: pass {'kraft_eq_one': true, 'prefix_free': true, 'leaves': 960, 'exact_partition': true}
+z6alt strip [3.8975,3.9025] M=13 N=20000 terms=984 slack=[0.6993193 +/- 2.13e-12] leaves=960 first_order=0 second_order=0 certified=False worst_lower_bound=[-3.3400859 +/- 3.71e-12]
+control C3_planted_zero_not_certified: pass
+check rc=0
+-- experiments/F49_z6_temoin/E3/certs/M13/cert_z6alt_3.9000.json drop_leaf
+control C1_complete_tree_drop_leaf: FAIL {'kraft_eq_one': false, 'prefix_free': true, 'leaves': 959, 'exact_partition': false}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+check rc=2
+== P5(a): search at sigma = 3.4714 (just below sigma*) must stay UNDECIDED
