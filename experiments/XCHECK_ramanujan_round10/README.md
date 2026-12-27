@@ -20,7 +20,9 @@ quoted from F32 and F41 are in those folders (corrected after the cross-family r
 
 The statements `hypotheses/H*.md` were frozen in the other repository before any of these scripts ran; their sha256
 are in `hypotheses/frozen_sha256.tsv`. The tag convention of this repository (`prereg/<id>`) was **not** used: the
-freeze is a hash table in another repository, not a tag here. Float estimates made before the freeze are disclosed
+freeze is a hash table in another repository, not a tag here. In the git history of that repository
+the statements, the hash table, the scripts and the results arrive in one commit (2113f69), so the order cannot be
+checked there. Float estimates made before the freeze are disclosed
 in each hypothesis file. `SOURCE_SHA256.txt` lists the hashes of the copied scripts.
 
 ## What the scripts show
@@ -94,7 +96,7 @@ the producer with one command:
 - **D4 (information).** Rule A against rule B: item 6 corrected above.
 
 The report is committed as written, except that the absolute path of the verifier's worktree is replaced by
-`$WORKTREE` (the mutants need it restored to run). The corrections above were made after the report and are
+`$WORKTREE` (the mutants need it restored to run) and the path of its Python interpreter by `$ARB_PYTHON`. The corrections above were made after the report and are
 **not covered by it**. The report names its model "Gemini 4 Carbon (High)"; the command line asked for
 "Gemini Carbon (High)".
 
