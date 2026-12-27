@@ -1,0 +1,22 @@
+=== 4.1 Compare summarise.py stdout with second half of RESULT.md ===
+summarise.py output matches RESULT.md lines 74..154 BYTE-FOR-BYTE: PASS
+
+=== 4.2 Audit hand-written numbers & claims in RESULT.md lines 1..73 ===
+E1 ok lines = 13 (RESULT says 13), WRONG = 0 (RESULT says 0)
+E2 known output claims match RESULT.md P2 row: PASS
+E2 search certified count = 12 / 12
+Best Re row: k=1124, Re=3.432362680966756 (10d: 3.4323626810, 4d: 3.4324), Im=10188.77220782041 (2d: 10188.77), sigma* - Re = 0.039047 (4d: 0.0390)
+Smallest Re row: k=989, Re=3.399558451125912 (10d: 3.3995584511)
+Largest Im in 12 rows: k=1871, Im=16960.08 (~1.696e4)
+All 12 rows of E2 search table (k, score, Re, Im, verdict, sigma*-Re) verified: PASS
+True loss 3.65 - sigma* = 0.1785900715 (4d: 0.1786, 2d: 0.18)
+Certified strips in torus_output_run2.txt: 7
+  e8     sigma=4.6000: nodes= 106543, leaves= 53272 (2*leaves-1=106543), wlb=0.0023981738
+  z6alt  sigma=3.9000: nodes=   1919, leaves=   960 (2*leaves-1=1919), wlb=9.7419822e-4
+  z6alt  sigma=3.8500: nodes=   3751, leaves=  1876 (2*leaves-1=3751), wlb=0.0051470248
+  z6alt  sigma=3.8000: nodes=  11447, leaves=  5724 (2*leaves-1=11447), wlb=0.0041428392
+  z6alt  sigma=3.7500: nodes=  34551, leaves= 17276 (2*leaves-1=34551), wlb=1.3975975e-4
+  z6alt  sigma=3.7000: nodes=  94023, leaves= 47012 (2*leaves-1=94023), wlb=1.2876596e-4
+  z6alt  sigma=3.6500: nodes=1444947, leaves=722474 (2*leaves-1=1444947), wlb=9.1937967e-5
+certs2_sha256.txt file count: 7 (1 e8 + 6 z6alt = 7)
+torus_output_run2.txt last line is '-- probe M=19' and has no ALLDONE: PASS

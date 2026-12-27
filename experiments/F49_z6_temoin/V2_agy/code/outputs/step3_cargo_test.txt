@@ -1,0 +1,30 @@
+=== Toolchain ===
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+=== unsafe occurrences (substring and word-boundary) ===
+(zero occurrences)
+=== Clean cargo test ===
+   Compiling frustopt v0.1.0 ($REPO/rust/frustopt)
+    Finished `release` profile [optimized] target(s) in 14.50s
+     Running unittests src/bin/cert_check_g.rs ($OUT/target/release/deps/cert_check_g-249d47bc832e94e2)
+
+running 13 tests
+test tests::c2_qmax_independent_of_material_helper ... ok
+test tests::coefficients_first_terms_all_materials ... ok
+test tests::coefficients_first_terms_f46_f47_materials ... ok
+test tests::json_parser_rejects_mutants ... ok
+test tests::partition_valid_and_invalid_trees ... ok
+test tests::pi_control_passes ... ok
+test tests::tails_exceed_direct_sums_and_c2_lower_bounds ... ok
+test tests::trig_fast_vs_slow_and_u64_equivalence ... ok
+test tests::trig_known_exact_angles ... ok
+test tests::trig_random_dyadic_angles_and_identities ... ok
+test tests::wurtzite_coefficients_and_c2_guard ... ok
+test tests::z6alt_coefficients_and_tail ... ok
+test tests::zeta3_enclosure_accuracy ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.50s
+
+real 18.05
+user 25.47
+sys 0.90

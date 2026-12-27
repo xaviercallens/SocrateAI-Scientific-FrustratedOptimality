@@ -1,0 +1,29 @@
+=== 3.1 Numerical Stress-Test of |Q(sigma + i t)| / M(sigma) <= 1 ===
+Total distinct heights t in [0, 2000] per sigma: 2901
+sigma = 3.3   : M(sigma) = [7.392155821353971 +/- 1.16e-16] | max |Q|/M = [0.733359122342852 +/- 4.56e-16] at t = 163.174965 | strictly < 1 on all 2901 balls: True (violations=0, uncertain=0)
+sigma = 3.4714: M(sigma) = [4.000105127233068 +/- 4.73e-16] | max |Q|/M = [0.857980115948580 +/- 1.24e-16] at t = 163.174965 | strictly < 1 on all 2901 balls: True (violations=0, uncertain=0)
+sigma = 3.6   : M(sigma) = [3.007287031633653 +/- 2.05e-16] | max |Q|/M = [0.907873719623622 +/- 4.46e-17] at t = 163.174965 | strictly < 1 on all 2901 balls: True (violations=0, uncertain=0)
+sigma = 4     : M(sigma) = [1.837817225185363 +/- 9.16e-17] | max |Q|/M = [0.975771022028729 +/- 4.70e-16] at t = 1015.238672 | strictly < 1 on all 2901 balls: True (violations=0, uncertain=0)
+
+=== 3.2 Independent Verification of Zeros in E2/known_output.txt ===
+H83:
+  printed c             = 3.314864430569252 + 8.953504442999018 i
+  |F(c_printed)|        = [4.270139031e-15 +/- 4.96e-25]
+  Q(c_printed)          = [3.999999999999999 +/- 4.40e-16] + [3.634806459140161e-15 +/- 4.15e-31]j
+  winding # (r=1e-12)   = 1 (CERTIFIED unique simple zero near c_printed)
+  refined zero rho      = [3.3148644305692519540564890525359757 +/- 4.52e-35] + [8.9535044429990173740158983668390442 +/- 1.76e-35] i
+  |F(rho_mid)|          = [+/- 6.58e-75]
+  winding # (r=1e-35)   = 1 (CERTIFIED to 35 digits)
+  |F'(rho)| approx      = [11.33182434 +/- 1.43e-9]
+  Re(rho) < sigma*      = True  (sigma* - Re(rho) >= [0.156545497891 +/- 2.49e-13])
+H102:
+  printed c             = 3.387732633313452 + 208.479976961822189 i
+  |F(c_printed)|        = [2.779275213e-13 +/- 2.65e-23]
+  Q(c_printed)          = [4.000000000000015 +/- 2.52e-16] + [2.429770619248260e-13 +/- 7.65e-30]j
+  winding # (r=1e-12)   = 1 (CERTIFIED unique simple zero near c_printed)
+  refined zero rho      = [3.3877326333134520380612021954603913 +/- 4.45e-35] + [208.47997696182222474292948842045084 +/- 4.20e-33] i
+  |F(rho_mid)|          = [+/- 1.06e-73]
+  winding # (r=1e-35)   = 1 (CERTIFIED to 35 digits)
+  |F'(rho)| approx      = [11.23259041 +/- 6.27e-10]
+  Re(rho) < sigma*      = True  (sigma* - Re(rho) >= [0.0836772951470 +/- 4.80e-14])
+

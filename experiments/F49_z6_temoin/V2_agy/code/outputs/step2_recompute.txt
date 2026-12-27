@@ -1,0 +1,36 @@
+=== Step 2 Independent Recomputation ===
+[1a] 1D theta_3^6 Kronecker polynomial (0..=20000) done in 0.703s
+     First 12 values r6(1..=12): [12, 60, 160, 252, 312, 544, 960, 1020, 876, 1560, 2400, 2080]
+[1b] Direct 6D sorted-tuple count (0..=500) matches 1D theta_3^6 identically (0.083s)
+[1c] Jacobi sieve (1..=400000) done in 3.823s
+     Mismatches vs 1D theta_3^6 on 1..=5000 : 0
+     Mismatches vs 1D theta_3^6 on 1..=20000: 0
+
+[2] Extreme values of r6(n)/n^2 on 1 <= n <= 20000 (exact rational):
+    min r6(n)/n^2 = 22118400/2140369 = 10.333919057882076 at n = 4389 (r6(4389) = 199065600)
+    max r6(n)/n^2 = 61621056/2941445 = 20.949246373806073 at n = 19175 (r6(19175) = 7702632000)
+    empirical mean of r6(n)/n^2 on 1..=20000 = 15.503152830210
+    theoretical mean pi^3 / 2                = 15.5031383401499
+    5*pi^2 / 2                               = 24.6740110027234
+    (5*pi^2/2) / (pi^3/2) = 5 / pi           = 1.59154943091895
+    2*pi^2                                   = 19.7392088021787
+    C2 comment 16*(1-1/9-1/49-1/121-1/44)    = 715028/53361 = 13.399823841382283
+    C2 comment 4*pi^2/8 = pi^2/2             = 4.93480220054468
+    On 1..=400000: min = 10.333919057882076 (n=4389), max = 21.023604493967426 (n=392275)
+
+[3] Tail comparison at sigma = 3.6, N = 2000 (256-bit Arb, computed in 3.199s):
+    Direct sum (2001..=400000)           = [0.258873775053915 +/- 2.77e-16]
+    Remainder beyond 400000              in [0.005803661716, 0.01789997848]
+    True infinite tail (n > 2000)        in [0.2646774368, 0.2767737535]
+    Unseen 2*pi^2 mutant bound           = [0.344001624340265 +/- 3.96e-16]
+    Checker upper tail (5*pi^2/2) bound  = [0.430002030425331 +/- 2.45e-16]
+    Ratio (checker bound) / (direct sum) = 1.661049020
+    Ratio (checker bound) / (true tail)  in [1.5536229, 1.6246267]
+    Mutant 'halved' (1.25*pi^2)          = [0.215001015212665 +/- 3.78e-16]
+    Mutant 'quarter' (0.625*pi^2)        = [0.107500507606333 +/- 3.12e-16]
+    Mutant 'exponent' (2-s instead 3-s)  = [0.000215001015212665 +/- 3.78e-19]
+
+[4] Cross-check of C2 numbers in E3/torus_output_run2.txt (N = 20000):
+    sigma=3.5             : tail_upper = [0.3489432100 +/- 1.81e-11] | c2_lower = [0.1442125381 +/- 3.16e-11]
+    sigma=s1(3.90)=3.8975 : tail_upper = [0.003793419529 +/- 2.54e-13] | c2_lower = [0.001764163941 +/- 2.35e-13]
+    sigma=s1(3.65)=3.6475 : tail_upper = [0.06252922689 +/- 1.19e-12] | c2_lower = [0.02714881784 +/- 2.58e-12]
