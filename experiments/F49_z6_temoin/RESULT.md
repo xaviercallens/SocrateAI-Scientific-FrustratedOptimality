@@ -152,3 +152,38 @@ Largest real part in the table: 3.4323626810; smallest: 3.3995584511; rows: 12.
 - P5(b): 18 cases; lines with `certified=True`: 0; exit codes seen: 1.
 - lines `ALLDONE`: 0; lines with `printf: ` errors: 0; `ladder stops` lines: [].
 
+
+## After the cross-family reading (27 Dec 2026)
+Two runs of `agy` (Gemini Carbon, High) on commit `a392f52`, one on the proof and the texts, one on the Rust lines:
+both `accept_with_notes`. Reports, briefs and what the producer confirmed or refuted: `V2_agy/README.md`. The text
+above is left as it was; what it gets wrong is listed here. Nothing below changes a verdict of the table, and no tier
+is set or promoted.
+
+- **Proof.** No error found. Two compressed passages (the equality case for an infinite product in step 3, the
+  order of the choices before Rouché in step 4) are filled in `PROPOSITION.md`, in a section added at its end. That
+  section is producer text and has not been re-read.
+- **A claim of the verifier that is false.** Its report says r₆(n) < 2π² n² for every n. It is not: r₆(n)/n² =
+  21.0059 at n = 171275 (Jacobi's formula, n ≤ 200000, producer's computation). So the constant 2π² that
+  `E1/majorant.py` used in its last check was not a term-by-term bound. It is replaced by 5π²/2, which is proved;
+  `E1/majorant_output.txt` is unchanged by this (same 20 lines).
+- **Rust, comments.** "> 13.4" was false (the value is 715028/53361 = 13.39982); the bound r₆(n) ≥ 8n² holds
+  (13.3998 − 4.9349 = 8.465). The step for even n in the bound of the second divisor sum was missing. The usage
+  string and a count of materials did not know `z6alt`. All corrected; no computed value changes.
+- **Rust, tests.** Four mutants of the added lines passed the 13 tests (N replaced by N + 1 in the upper tail, which
+  is unsound at small N; the lower constant 8 replaced by 14; the C2 data emptied; `s_min` 3 replaced by 2). One
+  test is added and the two constants are named; the four mutants, and a fifth (a literal 14 typed at the use
+  site), are now refused (`LOG.md`). 14 tests pass. The corrected checker gives the same verdict line, digit for
+  digit, on the stored certificates at 3.90 and 3.70. **The source files have changed, so the hashes printed in
+  `E3/torus_output_run1.txt` and `E3/torus_output_run2.txt` are those of commit `783a871`, not of the present files.**
+- **Strip term.** The PREREG (line 56), the ADDENDUM and this file say "strip term E (Σ |a| n^{−s₁} ln n · 0.0025,
+  n ≤ 20000): 0.046 to 0.077" and "at most 0.08". The checker sums E over the 13-smooth n only (`if m == 1` in its
+  loop): by the verifier's recomputation, 0.039 to 0.059 on the ladder and 0.073 at 3.60; the numbers quoted were
+  the sum over all n, which is 0.104 at 3.60. The remark "the pad of 0.20 is almost used up at the first rung" is
+  also wrong as an explanation: at 3.90 the search slack is 0.8534 and the checker's 0.6993. These two sentences
+  were explanations, not predictions; the frozen files are not edited. Not recomputed by the producer.
+- **Wording.** "Discs of radius 10⁻⁸" (P2): the radius is fixed in `E2/zeros.py` and is not printed in
+  `E2/known_output.txt`. "Heights up to 1.7·10⁴": the largest height of the 12 certified zeros is 16960; the scan
+  itself went to about 1.81·10⁴. The column `slack` of the generated tables is the search slack, pad included.
+- **Still owed.** The 12 zeros of `E2/search_output.txt` re-certified by another family; the full replay at 3.65;
+  the M = 19 floor probes; the reading of Bombieri-Mueller and of Righetti; a second reading of what was added
+  after this one.
