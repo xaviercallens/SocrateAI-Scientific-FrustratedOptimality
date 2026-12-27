@@ -7,9 +7,10 @@ the second half are printed by `summarise.py` from the output files; the verdict
 from those tables.
 
 ## What was asked
-Open problem 6 of the article asks for a material whose abscissa σ* (supremum of the real parts of the zeros) is
-known in closed form, to measure what the Bohr-torus pipeline loses. The alternating sum of Z⁶ is proposed as such
-a witness: σ* is the root of M(σ) = 4 (`PROPOSITION.md`, hand proof, tier C; of the Bombieri–Mueller type, **not
+Open problem 6 of the article says that no theory known to the authors predicts the supremum of the real parts of the
+zeros, and that the gap between the largest zero found and the certified half-plane is open. This round uses a sum
+whose supremum σ* is given by a formula, to measure what the Bohr-torus pipeline loses. The alternating sum of Z⁶ is
+proposed as such a witness: σ* is the root of M(σ) = 4 (`PROPOSITION.md`, hand proof, tier C; of the Bombieri–Mueller type, **not
 claimed new**, the two articles are not read).
 
 ## Verdicts

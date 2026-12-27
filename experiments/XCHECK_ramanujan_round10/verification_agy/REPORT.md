@@ -69,10 +69,10 @@ Comparing every numerical sentence of `README.md` against `outputs/h*_output.jso
 ## Step 3 — Independent Coefficient Enumeration & 256-bit Arb Partial Sums
 
 - **Script & outputs**:
-  - Script: `verification_agy/step3_recompute.py` (zero imports from producer code; uses `/mnt/data/xdev-cache/venv-arb/bin/python3` with `python-flint` 256-bit `arb` and `fmpz_poly`, importing only the lab's `experiments/F32_dominance/E2_exact/coef.py`).
+  - Script: `verification_agy/step3_recompute.py` (zero imports from producer code; uses `$ARB_PYTHON` with `python-flint` 256-bit `arb` and `fmpz_poly`, importing only the lab's `experiments/F32_dominance/E2_exact/coef.py`).
   - Command:
     ```bash
-    taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step3_recompute.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step3_output.txt
+    taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step3_recompute.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step3_output.txt
     ```
   - Saved results: `verification_agy/step3_output.txt`, `verification_agy/step3_results.json` (runtime: `137.14 s`, exit code `0`).
 
@@ -146,7 +146,7 @@ Because every summand `|a_X(n)| n^(-sigma)` and `N(2m) (m/2)^(-sigma)` is non-ne
 
 - **Command**:
   ```bash
-  taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step4_tail_check.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step4_output.txt
+  taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step4_tail_check.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step4_output.txt
   ```
 - **Saved results**: `verification_agy/step4_output.txt`, `verification_agy/step4_results.json` (runtime: `51 s`, exit code `0`).
 - **Block test results (`15 / 15` `(material, sigma)` pairs pass on BOTH blocks)**:
@@ -168,7 +168,7 @@ All five `< 1` dominance claims are therefore **independently confirmed in 256-b
 
 - **Command**:
   ```bash
-  taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step5_mutants.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step5_output.txt
+  taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step5_mutants.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step5_output.txt
   ```
 - **Saved artifacts**: `verification_agy/mutants/m{1,2,3,4}_*.py`, `verification_agy/step5_output.txt`, `verification_agy/step5_results.json`.
 
@@ -185,7 +185,7 @@ All five `< 1` dominance claims are therefore **independently confirmed in 256-b
 
 - **Command**:
   ```bash
-  taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step6_h115_h123.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step6_output.txt
+  taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step6_h115_h123.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step6_output.txt
   ```
 - **Saved results**: `verification_agy/step6_output.txt`, `verification_agy/step6_results.json` (exit code `0`).
 
@@ -239,16 +239,16 @@ All commands were executed sequentially (`ONE job at a time`, each `< 2.5 min`) 
    - Command: `taskset -c 2,3 nice -n 19 bash -c 'cd experiments/XCHECK_ramanujan_round10 && sha256sum -c SOURCE_SHA256.txt'` + Python verification of `SHA256SUMS` and `hypotheses/frozen_sha256.tsv`.
    - Documented in Section 2 above (`8/8`, `29/29`, and `5/5` hashes `OK`).
 3. **Step 3 (Independent 256-bit Arb enumeration & partial sums)**:
-   - Command: `taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step3_recompute.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step3_output.txt`
+   - Command: `taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step3_recompute.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step3_output.txt`
    - Output files: `verification_agy/step3_output.txt`, `verification_agy/step3_results.json`.
 4. **Step 4 (Numerical & Arb tail-bound audit)**:
-   - Command: `taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step4_tail_check.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step4_output.txt`
+   - Command: `taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step4_tail_check.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step4_output.txt`
    - Output files: `verification_agy/step4_output.txt`, `verification_agy/step4_results.json`.
 5. **Step 5 (Mutation tests on copied scripts)**:
-   - Command: `taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step5_mutants.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step5_output.txt`
+   - Command: `taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step5_mutants.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step5_output.txt`
    - Output files: `verification_agy/mutants/m{1,2,3,4}_*.py`, `verification_agy/step5_output.txt`, `verification_agy/step5_results.json`.
 6. **Step 6 (Independent perovskite & 3 solvable sums check)**:
-   - Command: `taskset -c 2,3 nice -n 19 /mnt/data/xdev-cache/venv-arb/bin/python3 -u experiments/XCHECK_ramanujan_round10/verification_agy/step6_h115_h123.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step6_output.txt`
+   - Command: `taskset -c 2,3 nice -n 19 $ARB_PYTHON -u experiments/XCHECK_ramanujan_round10/verification_agy/step6_h115_h123.py | tee experiments/XCHECK_ramanujan_round10/verification_agy/step6_output.txt`
    - Output files: `verification_agy/step6_output.txt`, `verification_agy/step6_results.json`.
 
 ---
