@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent Step 3 verification script (Gemini 4 Carbon).
 
-Uses ONLY /mnt/data/xdev-cache/venv-arb/bin/python3 (python-flint Arb + fmpz_poly)
+Uses ONLY $ARB_PYTHON (python-flint Arb + fmpz_poly)
 and the lab's charge definitions (experiments/F32_dominance/E2_exact/coef.py for
 NaCl, CsCl, ZnS; F31/bohr.py & H116.md for col and tri3; F41 for diamond).
 Does NOT import round5_lib, round6_lib, round10_lib, or any h*.py under review.
