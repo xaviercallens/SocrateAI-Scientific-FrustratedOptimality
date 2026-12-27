@@ -1,0 +1,14 @@
+# scan t0=1000 t1=2000 dt=0.02 lines: h=10 sigma=11.480000000, h=12 sigma=11.480000000, h=13 sigma=11.480000000, h=14 sigma=11.480000000, h=16 sigma=11.480000000, h=18 sigma=11.480000000, h=22 sigma=11.480000000, h=25 sigma=11.480000000, h=30 sigma=11.480000000, h=46 sigma=11.480000000
+EVENT h=10 t=1268.160 turns=-1 G=(-3.06335,2.98490)
+EVENT h=10 t=1379.420 turns=-2 G=(-1.46425,0.17147)
+EVENT h=10 t=1920.440 turns=-3 G=(-3.23196,3.35752)
+END h=10 sigma=11.480000000 w=-1.531136 cumulative_turns=-3.0796 large_steps=1 max|G|=12.0393
+END h=12 sigma=11.480000000 w=-2.037363 cumulative_turns=-0.0644 large_steps=0 max|G|=12.0393
+END h=13 sigma=11.480000000 w=-2.290476 cumulative_turns=-0.0587 large_steps=0 max|G|=12.0393
+END h=14 sigma=11.480000000 w=-2.543590 cumulative_turns=-0.0538 large_steps=0 max|G|=12.0393
+END h=16 sigma=11.480000000 w=-3.049817 cumulative_turns=-0.0461 large_steps=0 max|G|=12.0393
+END h=18 sigma=11.480000000 w=-3.556044 cumulative_turns=-0.0403 large_steps=0 max|G|=12.0393
+END h=22 sigma=11.480000000 w=-4.568498 cumulative_turns=-0.0322 large_steps=0 max|G|=12.0393
+END h=25 sigma=11.480000000 w=-5.327839 cumulative_turns=-0.0279 large_steps=0 max|G|=12.0393
+END h=30 sigma=11.480000000 w=-6.593407 cumulative_turns=-0.0229 large_steps=0 max|G|=12.0393
+END h=46 sigma=11.480000000 w=-10.643223 cumulative_turns=-0.0145 large_steps=0 max|G|=12.0393
