@@ -1,0 +1,2 @@
+TwoShellMutant2_no_hwr.lean:71:61: error(lean.unknownIdentifier): Unknown identifier `hwr`
+rc=1

@@ -1,0 +1,35 @@
+=== 1. Independent Arithmetic Function Spot-Checks ===
+r3(1..10)  = [6, 12, 8, 6, 24, 24, 0, 12, 30, 24]
+tau(1..6)  = [1, -24, 252, -1472, 4830, -6048]
+
+=== 2. Certified Arb Classification of All 315 Pairs & 8 In-Domain q Values ===
+Total pairs = 315: out_of_domain = 307, in_domain = 8
+  sel gemme charge   | (3,5) | sigma0 =  2.15066010309 | q =   7.96502072643802 (rad <= [3.1411987938387872649380211635706339830091219600417e-49 +/- 1.27e-99]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  sel gemme charge   | (3,6) | sigma0 =  1.58496250072 | q =   4.27839187101834 (rad <= [9.5283711848770222539846770727771723502769608186430e-50 +/- 2.82e-101]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  sel gemme charge   | (4,5) | sigma0 =  6.21256743901 | q =   5499.69111523811 (rad <= [4.9635960282808245573882004511381874433488471194790e-46 +/- 2.33e-96]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  sel gemme charge   | (4,6) | sigma0 =  3.41902258270 | q =   114.408082416347 (rad <= [5.7625074075323632195433886974754356082904095135815e-48 +/- 2.82e-98]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  cubique simple     | (3,5) | sigma0 =  2.15066010309 | q =   7.96502072643802 (rad <= [3.1411987938387872649380211635706339830091219600417e-49 +/- 1.27e-99]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  cubique simple     | (3,6) | sigma0 =  1.58496250072 | q =   4.27839187101834 (rad <= [9.5283711848770222539846770727771723502769608186430e-50 +/- 2.82e-101]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  cubique simple     | (4,5) | sigma0 =  6.21256743901 | q =   5499.69111523811 (rad <= [4.9635960282808245573882004511381874433488471194790e-46 +/- 2.33e-96]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+  cubique simple     | (4,6) | sigma0 =  3.41902258270 | q =   114.408082416347 (rad <= [5.7625074075323632195433886974754356082904095135815e-48 +/- 2.82e-98]) | argmax n = 1 | global_over_all_N=True | 8q > 1: True
+
+=== 3. Closed-Form Algebraic Verification of q for (3,5), (3,6), (4,5), (4,6) ===
+  pair (3,5): r3=(8,24), sigma0=2.150660103, q(at n=1)=7.96502072644
+  pair (3,6): r3=(8,24), sigma0=1.584962501, q(at n=1)=4.27839187102
+  pair (4,5): r3=(6,24), sigma0=6.212567439, q(at n=1)=5499.69111524
+  pair (4,6): r3=(6,24), sigma0=3.419022583, q(at n=1)=114.408082416
+
+=== 4. Balance-Height Ranges Check (against out/l1_balance_ranges.txt & RESULT.md) ===
+  sel gemme charge  : [-1.0000000, 6.2125674]
+  cubique simple    : [-1.0000000, 6.2125674]
+  Leech             : [10.966579, 11.007846]
+  Niemeier h=2      : [10.982854, 11.991168]
+  Niemeier h=8      : [9.9654236, 11.032190]
+  Niemeier h=46     : [7.2671938, 11.364254]
+  All 18 Niemeier   : [7.2671938, 11.991168], < 12: True
+
+=== 5. Certified Counterexample to TwoShellMutant3_minus_r.lean ===
+  Certified sup_{|z|<=0.1} |f(z) - P(z)| <= 187.61701822280883789062500000000000000000000000000
+  Chosen rho = 200.00000000000000000000000000000000000000000000000 (hR holds: True)
+  2*rho = 400.00000000000000000000000000000000000000000000000 < mutant RHS = 1982.381922 (hdom_mutant holds: True)
+  Yet f(z) = P(-0.1)*exp(alpha*(z+0.1)) has ZERO zeros in C!

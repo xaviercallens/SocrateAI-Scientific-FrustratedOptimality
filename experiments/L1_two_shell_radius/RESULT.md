@@ -60,3 +60,24 @@ convergence (Leech 12,38 ; Niemeier) viennent de la presque-périodicité de tou
 A proposé pour les six théorèmes Lean (à faire juger : adéquation des énoncés, au moins deux mutants) ; B pour le
 tableau. **Demande** : recompiler, écrire deux mutants de l'énoncé 1 (par exemple ρ au lieu de 2ρ), recalculer q pour
 les 8 paires avec un autre code.
+
+## Corrections après vérification croisée (27 déc. 2026)
+Vérificateur : agy (famille Gemini), rapport copié dans `verify_agy/REPORT.md` (chemins de machine remplacés par des
+marqueurs, rien d'autre changé ; le rapport couvre aussi une pièce d'un autre dépôt). Verdict : **accepté avec
+corrections**. Compilation refaite (axiomes standard), `l1.py` rejoué à l'identique, les 315 classements et les 8 valeurs
+de q recalculés en arithmétique de boules, quatre mutants de l'énoncé tous refusés par Lean (deux sont faux, avec
+contre-exemple). Le texte ci-dessus est laissé tel qu'écrit ; voici ce qu'il faut y corriger.
+1. **Énoncé en prose incomplet** (« Ce qui est prouvé », point 1) : il manque les hypothèses 0 ≤ l₁ < l₂ et r > 0, qui
+   sont dans le théorème Lean. Sans 0 ≤ l₁ l'énoncé en prose est faux (contre-exemple du vérificateur).
+2. **Ordre permuté** : pour les couches (3,5), (3,6), (4,5), (4,6), q vaut **7,97 ; 4,28 ; 5 500 ; 114,4** dans cet
+   ordre. J'avais rangé les valeurs par ordre croissant sans le dire.
+3. **Palier** : la table du producteur est en flottant, donc X et non B ; c'est le calcul du vérificateur qui est en
+   boules. Aucun palier n'est posé par une IA.
+4. « 8q ≥ 1 exclut l'hypothèse » : confirmé pour le théorème du demi-plan (`twoShell_zeros_on_beat_lattice`) ; cela
+   n'exclut pas à lui seul la version sur un seul disque (`twoShell_zero`).
+5. Précisions du vérificateur : dans `twoShell_zero` l'hypothèse (l₂−l₁) r ≤ 1 est redondante et le facteur 2 vient de
+   l'usage du module minimum plutôt que de Rouché (la condition est seulement un peu plus prudente) ; les disques autour
+   des points de battement sont disjoints, donc le théorème donne bien une infinité de zéros distincts ; pour 296 des
+   307 paires hors domaine l'hypothèse est fausse et non seulement invérifiable (pôle en s = 12 pour Leech et Niemeier,
+   en s = 3/2 pour le cubique). Restent 11 paires du sel gemme chargé, non tranchées.
+Non vérifié par agy : au-delà des 6 premières couches ; aucune recherche bibliographique.
