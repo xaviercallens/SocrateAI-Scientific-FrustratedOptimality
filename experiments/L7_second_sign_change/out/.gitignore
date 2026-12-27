@@ -1,0 +1,4 @@
+*.part
+census_*.txt
+pilot_*.txt
+*.log
