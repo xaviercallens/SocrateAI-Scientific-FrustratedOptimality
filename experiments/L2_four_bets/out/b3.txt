@@ -1,0 +1,13 @@
+depart h=8 : 11.490659539 + 899.023299787 i (cible 11.490659539 + 899.023299787 i) ecart 2.4e-10
+h=9 : 11.476275757 + 898.993377213 i ; ecart a la cible certifiee 3.37e-10 PASS
+h=10 : 11.461637191 + 898.967993363 i ; ecart a la cible certifiee 4.73e-10 PASS
+h=12 : 11.433154898 + 898.927071940 i ; ecart a la cible certifiee 3.04e-10 PASS
+h=13 : 11.419619468 + 898.910257703 i ; ecart a la cible certifiee 2.92e-10 PASS
+h=14 : 11.406619884 + 898.895285717 i ; ecart a la cible certifiee 1.64e-10 PASS
+h=16 : 11.382217859 + 898.869686528 i ; ecart a la cible certifiee 5.91e-10 PASS
+h=18 : 11.359807900 + 898.848496144 i ; ecart a la cible certifiee 4.96e-10 PASS
+h=22 : 11.320100334 + 898.815156788 i ; ecart a la cible certifiee 5.55e-10 PASS
+h=25 : 11.294001142 + 898.795589472 i ; ecart a la cible certifiee 5.19e-10 PASS
+h=30 : 11.255937022 + 898.769725066 i ; ecart a la cible certifiee 6.37e-10 PASS
+h=46 : 11.163989960 + 898.717300219 i ; ecart a la cible certifiee 3.78e-10 PASS
+760 pas ; pire ecart 6.37e-10 ; B3 : TENUE

@@ -1,0 +1,5 @@
+sigma=11.3 t=1200.5 |G|=1.520200 ecart absolu=1.40e-12 rayon Arb=3.1e-16 PASS
+sigma=12.1 t=1500.25 |G|=0.470810 ecart absolu=1.21e-13 rayon Arb=9.8e-20 PASS
+sigma=11.05 t=1777.7 |G|=14.471265 ecart absolu=1.85e-11 rayon Arb=2.7e-14 PASS
+sigma=11.6 t=1999.0 |G|=1.212470 ecart absolu=1.10e-12 rayon Arb=1.6e-17 PASS
+B8 controle prealable : PASS
