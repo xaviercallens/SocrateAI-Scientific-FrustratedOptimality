@@ -1,0 +1,62 @@
+[
+  {
+    "id": "M1_h117_zns_density_quarter",
+    "mutation": "h117.py: change TAIL[\"zns\"] density from F(1, 8) to F(1, 4)",
+    "exit_code": 1,
+    "ok_field": false,
+    "controls_failed_over_total": "3/3",
+    "consistency_check": {
+      "cscl at 2.36": true,
+      "zns at 2.2": false
+    },
+    "mutant_S_zns_2.196": [
+      1.003315734473006,
+      1.004108519551017
+    ],
+    "killed_by_own_controls": true,
+    "mechanism": "Killed BOTH by consistent('zns at 2.2') == False (exit code 1) AND ok == False (S_zns(2.196) jumps above 1)."
+  },
+  {
+    "id": "M2_h117_drop_tail_in_S",
+    "mutation": "h117.py: drop + tail(x, s, ROOT) from S(x, s)",
+    "exit_code": 2,
+    "ok_field": false,
+    "controls_failed_over_total": "3/3",
+    "consistency_check": {
+      "cscl at 2.36": true,
+      "zns at 2.2": true
+    },
+    "mutant_S_zns_2.195": [
+      0.9978702807543983,
+      0.9978702807543983
+    ],
+    "step3_partial_N160000_lower_bound": 1.0003201383085252,
+    "killed_by_own_controls": true,
+    "killed_by_step3_recomputation": true,
+    "mechanism": "Note: consistent() and K1..K3 all still pass (consistent() does not call S()), but S_zns(2.195) drops below 1 (~0.99788) causing ok=False (exit code 2), AND Step 3's partial sum at N=160000 (>1.0003) strictly exceeds the mutant's upper bound."
+  },
+  {
+    "id": "M3_h116_drop_shell_n2",
+    "mutation": "h116.py: drop shell n=2 in S(x, s) (sum from n=3 instead of n=2)",
+    "exit_code": 1,
+    "ok_field": false,
+    "controls_failed_over_total": "1/4",
+    "killed_by_own_controls": true,
+    "mechanism": "Killed BOTH by negative controls K1..K3 (controls_failed drops from 4/4 to 1/4, exit code 1) and ok=False."
+  },
+  {
+    "id": "M4_h130_drop_tail_in_D",
+    "mutation": "h130.py: drop + tail.hi from D(s), returning RI(acc.lo, acc.hi)",
+    "exit_code": 0,
+    "ok_field": true,
+    "controls_failed_over_total": "3/3",
+    "mutant_D_13.412": [
+      0.9990808201872535,
+      0.9990808201872535
+    ],
+    "step3_D_13.412_partial_M10000_lower_bound": 0.9991029861081445,
+    "killed_by_own_controls": false,
+    "killed_by_step3_recomputation": true,
+    "mechanism": "SURVIVES h130.py's own controls (exit code 0, ok=True, controls 3/3) because h130.py lacks a two-cutoff tail consistency control and tail(M=4000) ~ 3.06e-5 is ~30x smaller than 1 - D(13.412) ~ 9.2e-4. DETECTED AND REFUTED by Step 3 recomputation: our rigorous partial-sum lower bound at M=10000 (0.9991029861) strictly exceeds the mutant's claimed upper bound (0.9990808202) by 2.217e-05."
+  }
+]
