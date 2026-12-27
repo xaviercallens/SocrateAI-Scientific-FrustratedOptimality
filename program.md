@@ -43,5 +43,7 @@ F3 (préenregistré le 2026-12-14, tag `prereg/F3`) : comparer σ_Leech/24 à la
 
 F6x (préenregistré le 2026-12-14, tag `prereg/F6x`, exploratoire, Tier C) : estimer sup Re ρ de Leech par le tore de Kronecker. Pour σ ∈ {12,70 ; 12,80 ; … ; 13,40}, minimiser |H_N(σ,θ)| = |Σ_{n≤400} a(n) n^{-σ} e^{iΣ_p v_p(n) θ_p}| sur θ ∈ ℝ^{78} (200 départs aléatoires, graine fixée) et comparer au reste exact R_N(σ) = Σ_{n>400} a(n) n^{-σ} (calculé via Z(σ), les a(n) étant positifs). Contrôle obligatoire : à σ = 12,696 le minimum trouvé doit être ≤ R_N (un zéro certifié existe à cette abscisse) ; sinon le test est faux et on s'arrête. Résultat : σ_K = plus grand σ où min trouvé ≤ R_N ; il estime sup Re ρ par le bas (l'optimisation ne donne que des majorants du minimum), ne certifie rien, aucune promotion.
 
+F49 (préenregistré le 2026-12-27, tag `prereg/F49`, témoin, aucun palier posé) : somme alternée de Z⁶, dont le supremum σ* des parties réelles des zéros est la racine de M(σ) = 4 (proposition de palier C, `experiments/F49_z6_temoin/PROPOSITION.md`). Prédictions P1–P5 et contrôles C1–C4 dans `experiments/F49_z6_temoin/PREREG.md` : contre-vérification Arb de σ* et de deux zéros, zéros certifiés aux hauteurs alignées (partie réelle maximale dans [3,40 ; 3,4714], aucune ≥ 3,47141), perte du pipeline du tore à M = 13 (σ_c ∈ {3,75 ; 3,80}).
+
 Avant de lancer une expérience : remplir la ligne du tableau, commiter, taguer
 `prereg/<id>`. Une métrique changée après coup doit être déclarée dans `LL.md`.
