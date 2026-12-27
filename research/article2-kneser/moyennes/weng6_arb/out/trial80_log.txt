@@ -1,0 +1,27 @@
+config {"prec": 300, "NQ": 1000, "delta_num": 35, "delta_den": 100, "xmax": 200, "a_millis": [65000, 69000, 74000, 77000], "with_inv_sqrt2": true, "q_panel": 20, "n_sub": 8, "n_central": 32, "heights": [20, 40, 80], "line_steps_per_unit": 50, "side_steps_per_unit": 20, "n_horizontal": 120, "sample_heights": [10, 30, 60, 80]}
+setup 1 s; 5 values of a from 0.65000 to 0.77000
+  panel 0/4  8 s
+  central sub-panel 1/8  35 s
+  central sub-panel 2/8  41 s
+  central sub-panel 3/8  47 s
+  central sub-panel 4/8  52 s
+  central sub-panel 5/8  58 s
+  central sub-panel 6/8  64 s
+  central sub-panel 7/8  71 s
+  central sub-panel 8/8  77 s
+family built 78 s
+horizontal t = 1 done 82 s
+horizontal t = 20 done 86 s
+horizontal t = 40 done 89 s
+horizontal t = 80 done 94 s
+side j = 0/1581 95 s
+side done 107 s
+line j = 0/3951 108 s
+line j = 3200/3951 121 s
+line done 124 s
+0.65000 T=20: 5/5/0 T=40: 19/19/0 T=80: 53/45/8 (total/on line/off line)  raw [5.0, 19.0, 53.0]
+0.69000 T=20: 5/5/0 T=40: 19/19/0 T=80: 54/50/4 (total/on line/off line)  raw [5.0, 19.0, 54.0]
+2^(-1/2) T=20: 5/5/0 T=40: 19/19/0 T=80: 53/53/0 (total/on line/off line)  raw [5.0, 19.0, 53.0]
+0.74000 T=20: 5/5/0 T=40: 19/19/0 T=80: 53/53/0 (total/on line/off line)  raw [5.0, 19.0, 53.0]
+0.77000 T=20: 5/5/0 T=40: 19/19/0 T=80: 53/53/0 (total/on line/off line)  raw [5.0, 19.0, 53.0]
+done 124 s

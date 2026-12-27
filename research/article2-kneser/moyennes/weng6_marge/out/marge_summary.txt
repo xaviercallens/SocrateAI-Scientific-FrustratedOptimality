@@ -1,0 +1,25 @@
+marge m_a(t), s = 0.80 + i t, pas 0.05 ; points dont la boule de |D| est large (> 1e-6 relatif) : 0
+a = 2^(-1/2)
+  t in [1;20] : points 381, denominateur <= 0 : 54, m < 1 : 0 (0.0 %), mediane 438.4262, max 5298.4592 a t = 3.7, min den/|h| -0.1257
+  t in [20;40] : points 401, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 400.2534, max 1204.7336 a t = 35.5, min den/|h| 0.1209
+  t in [40;80] : points 801, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 496.0286, max 2052.7415 a t = 40.95, min den/|h| 0.1644
+  t in [80;160] : points 1601, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 542.6358, max 2856.6698 a t = 122.6, min den/|h| 0.2133
+  t in [160;320] : points 3201, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 711.5183, max 4836.9812 a t = 299.25, min den/|h| 0.2528
+a = 0.74
+  t in [1;20] : points 381, denominateur <= 0 : 62, m < 1 : 0 (0.0 %), mediane 534.1643, max 9418.2987 a t = 4.1, min den/|h| -0.1283
+  t in [20;40] : points 401, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 405.1123, max 1189.3071 a t = 34.05, min den/|h| 0.0596
+  t in [40;80] : points 801, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 579.8394, max 2195.2772 a t = 74.4, min den/|h| 0.1399
+  t in [80;160] : points 1601, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 579.2525, max 3207.8791 a t = 128.9, min den/|h| 0.1551
+  t in [160;320] : points 3201, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 771.3171, max 4027.9375 a t = 278.4, min den/|h| 0.1996
+a = 0.77
+  t in [1;20] : points 381, denominateur <= 0 : 81, m < 1 : 0 (0.0 %), mediane 541.2474, max 49963.1425 a t = 4.5, min den/|h| -0.1303
+  t in [20;40] : points 401, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 426.1174, max 1393.9199 a t = 38.15, min den/|h| 0.0745
+  t in [40;80] : points 801, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 590.9143, max 1732.1657 a t = 40.75, min den/|h| 0.1036
+  t in [80;160] : points 1601, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 620.1114, max 3245.3091 a t = 141.95, min den/|h| 0.1566
+  t in [160;320] : points 3201, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 779.2513, max 4534.1408 a t = 270.85, min den/|h| 0.2049
+a = 0.80
+  t in [1;20] : points 381, denominateur <= 0 : 100, m < 1 : 0 (0.0 %), mediane 508.3157, max 14401.4373 a t = 9.3, min den/|h| -0.1321
+  t in [20;40] : points 401, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 414.9280, max 1084.7588 a t = 23.1, min den/|h| 0.0788
+  t in [40;80] : points 801, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 595.4875, max 2058.4311 a t = 72.15, min den/|h| 0.1045
+  t in [80;160] : points 1601, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 667.7988, max 4104.5464 a t = 142.05, min den/|h| 0.1387
+  t in [160;320] : points 3201, denominateur <= 0 : 0, m < 1 : 0 (0.0 %), mediane 812.8970, max 4241.1750 a t = 261.3, min den/|h| 0.2015

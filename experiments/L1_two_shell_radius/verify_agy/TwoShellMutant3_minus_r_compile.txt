@@ -1,0 +1,9 @@
+TwoShellMutant3_minus_r.lean:72:28: error: Application type mismatch: The argument
+  twoShell_norm_lower h1 hl hc hr hwr hz
+has type
+  ‖a‖ * Real.exp (-(l1 * (c.re + r))) * ((l2 - l1) * r * (1 - (l2 - l1) * r)) ≤ ‖P a b l1 l2 z‖
+but is expected to have type
+  ‖a‖ * Real.exp (-(l1 * (c.re - r))) * ((l2 - l1) * r * (1 - (l2 - l1) * r)) ≤ ‖P a b l1 l2 z‖
+in the application
+  lt_of_lt_of_le hdom (twoShell_norm_lower h1 hl hc hr hwr hz)
+rc=1

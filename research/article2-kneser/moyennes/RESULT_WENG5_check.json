@@ -1,0 +1,37 @@
+{
+ "0.7071": {
+  "total": 53.0,
+  "sur_droite": 53,
+  "hors": 0.0
+ },
+ "0.7400": {
+  "total": 53.0,
+  "sur_droite": 53,
+  "hors": 0.0
+ },
+ "0.7700": {
+  "total": 53.0,
+  "sur_droite": 53,
+  "hors": -0.0
+ },
+ "0.6900": {
+  "total": 54.0,
+  "sur_droite": 50,
+  "hors": 4.0
+ },
+ "0.6500": {
+  "total": 53.0,
+  "sur_droite": 45,
+  "hors": 8.0
+ },
+ "1.0000": {
+  "total": 53.0,
+  "sur_droite": 47,
+  "hors": 6.0
+ },
+ "1.0600": {
+  "total": 53.0,
+  "sur_droite": 51,
+  "hors": 2.0
+ }
+}

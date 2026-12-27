@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/wt-certif/z0n2/experiments/L1_two_shell_radius/l1.py", line 107, in <module>
+    ratio = math.exp(-l1*(z.real - c.real - r))*abs(1 + (b/a)*cmath.exp(-ww*z))   # = |P(z)| / (|a| e^{-l1 (Re c + r)})
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: math range error

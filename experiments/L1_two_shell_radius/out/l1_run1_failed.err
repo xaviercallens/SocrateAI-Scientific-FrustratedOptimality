@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/wt-certif/z0n2/experiments/L1_two_shell_radius/l1.py", line 103, in <module>
+    assert abs(P(c)) < 1e-9*(abs(a)+abs(b))*math.exp(abs(l2*c.real))
+                                            ~~~~~~~~^^^^^^^^^^^^^^^^
+OverflowError: math range error

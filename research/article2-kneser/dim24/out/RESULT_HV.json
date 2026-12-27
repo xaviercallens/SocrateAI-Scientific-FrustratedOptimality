@@ -1,0 +1,324 @@
+{
+ "mass24": "1027637932586061520960267/129477933340026851560636148613120000000",
+ "controls_failed": [],
+ "verdicts": {
+  "H1a (8A3 most harmonious)": "held",
+  "H1b (mu(Leech) < mu(24A1))": "held",
+  "V3 signed coordinate (Leech maximises |phi|)": "refuted",
+  "V3 share f2 (Leech maximises f2)": "refuted",
+  "Claude: argmax f2 is 12A2 or 6A4": "held",
+  "N1 in [0.15, 0.40]": "held",
+  "N2 in [0.02, 0.05]": "held",
+  "N3 in [0.02, 0.2]": "held"
+ },
+ "N1": "344466215336709962496000/1027637932586061520960267",
+ "N2": "31538282744811338496000/1027637932586061520960267",
+ "N3": "60480/1009879",
+ "lattices": [
+  {
+   "name": "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1",
+   "roots": 48,
+   "h": "2",
+   "order": 4107449023856640,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: too many diagram automorphisms, not run"
+   ],
+   "mu": "31522712171959008000000/1027637932586061520960267",
+   "phi": "674/1365",
+   "f2": "1651998454440048000/13228607708070768649"
+  },
+  {
+   "name": "A11 D7 E6",
+   "roots": 288,
+   "h": "12",
+   "order": 16019260472033280000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 16019260472033280000"
+   ],
+   "mu": "8082641116053504000/1027637932586061520960267",
+   "phi": "-927/455",
+   "f2": "50480027237173248/92600253956495380543"
+  },
+  {
+   "name": "A12 A12",
+   "roots": 312,
+   "h": "13",
+   "order": 155103152174530560000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 4 of 8 diagram automorphisms preserve the lattice, order 155103152174530560000"
+   ],
+   "mu": "834785957117952000/1027637932586061520960267",
+   "phi": "-481/210",
+   "f2": "6589558347300864/92600253956495380543"
+  },
+  {
+   "name": "A15 D9",
+   "roots": 384,
+   "h": "16",
+   "order": 3887340541213409280000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 3887340541213409280000"
+   ],
+   "mu": "33307587016704000/1027637932586061520960267",
+   "phi": "-4163/1365",
+   "f2": "3263009513727744/648201777695467663801"
+  },
+  {
+   "name": "A17 E7",
+   "roots": 432,
+   "h": "18",
+   "order": 37172693925353226240000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 37172693925353226240000"
+   ],
+   "mu": "3483146354688000/1027637932586061520960267",
+   "phi": "-1618/455",
+   "f2": "463909871665152/648201777695467663801"
+  },
+  {
+   "name": "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2",
+   "roots": 72,
+   "h": "3",
+   "order": 413762786426880,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: too many diagram automorphisms, not run"
+   ],
+   "mu": "312927932591898624000000/1027637932586061520960267",
+   "phi": "219/910",
+   "f2": "3895662687780864000/13228607708070768649"
+  },
+  {
+   "name": "A24",
+   "roots": 600,
+   "h": "25",
+   "order": 31022420086661971968000000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 31022420086661971968000000"
+   ],
+   "mu": "4173688995840/1027637932586061520960267",
+   "phi": "-2909/546",
+   "f2": "1247814107136/648201777695467663801"
+  },
+  {
+   "name": "A3 A3 A3 A3 A3 A3 A3 A3",
+   "roots": 96,
+   "h": "4",
+   "order": 295882444505088,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: too many diagram automorphisms, not run"
+   ],
+   "mu": "437599241673834240000000/1027637932586061520960267",
+   "phi": "-17/1365",
+   "f2": "14589508808160000/13228607708070768649"
+  },
+  {
+   "name": "A4 A4 A4 A4 A4 A4",
+   "roots": 120,
+   "h": "5",
+   "order": 716636160000000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 240 of 46080 diagram automorphisms preserve the lattice, order 716636160000000"
+   ],
+   "mu": "180674574584719324741632/1027637932586061520960267",
+   "phi": "-145/546",
+   "f2": "2738919888813588480/13228607708070768649"
+  },
+  {
+   "name": "A5 A5 A5 A5 D4",
+   "roots": 144,
+   "h": "6",
+   "order": 2476694568960000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 48 of 2304 diagram automorphisms preserve the lattice, order 2476694568960000"
+   ],
+   "mu": "52278522738634063872000/1027637932586061520960267",
+   "phi": "-236/455",
+   "f2": "3023124893526786048/13228607708070768649"
+  },
+  {
+   "name": "A6 A6 A6 A6",
+   "roots": 168,
+   "h": "7",
+   "order": 15485790781440000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 24 of 384 diagram automorphisms preserve the lattice, order 15485790781440000"
+   ],
+   "mu": "8361079854908571648000/1027637932586061520960267",
+   "phi": "-301/390",
+   "f2": "1070527229365321728/13228607708070768649"
+  },
+  {
+   "name": "A7 A7 D5 D5",
+   "roots": 192,
+   "h": "8",
+   "order": 47943914618880000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 8 of 64 diagram automorphisms preserve the lattice, order 47943914618880000"
+   ],
+   "mu": "2700612462901377024000/1027637932586061520960267",
+   "phi": "-1399/1365",
+   "f2": "4268369457044529408/92600253956495380543"
+  },
+  {
+   "name": "A8 A8 A8",
+   "roots": 216,
+   "h": "9",
+   "order": 573416710078464000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 12 of 48 diagram automorphisms preserve the lattice, order 573416710078464000"
+   ],
+   "mu": "225800767686574080000/1027637932586061520960267",
+   "phi": "-1163/910",
+   "f2": "3884451548497428480/648201777695467663801"
+  },
+  {
+   "name": "A9 A9 D6",
+   "roots": 240,
+   "h": "10",
+   "order": 1213580338790400000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 4 of 16 diagram automorphisms preserve the lattice, order 1213580338790400000"
+   ],
+   "mu": "106690862731906252800/1027637932586061520960267",
+   "phi": "-418/273",
+   "f2": "376343228530114560/92600253956495380543"
+  },
+  {
+   "name": "D10 E7 E7",
+   "roots": 432,
+   "h": "18",
+   "order": 31316197926418513920000,
+   "how": [
+    "qfauto (earlier run, cached)",
+    "chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 31316197926418513920000"
+   ],
+   "mu": "4134535541136000/1027637932586061520960267",
+   "phi": "-1618/455",
+   "f2": "550666454110344/648201777695467663801"
+  },
+  {
+   "name": "D12 D12",
+   "roots": 528,
+   "h": "22",
+   "order": 1924703466207817236480000,
+   "how": [
+    "chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 1924703466207817236480000"
+   ],
+   "mu": "67271626831500/1027637932586061520960267",
+   "phi": "-6236/1365",
+   "f2": "2112557071833/92600253956495380543"
+  },
+  {
+   "name": "D16 E8",
+   "roots": 720,
+   "h": "30",
+   "order": 477676405704303732326400000,
+   "how": [
+    "chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 477676405704303732326400000"
+   ],
+   "mu": "271057837050/1027637932586061520960267",
+   "phi": "-600/91",
+   "f2": "124110731250/648201777695467663801"
+  },
+  {
+   "name": "D24",
+   "roots": 1104,
+   "h": "46",
+   "order": 5204698426366666226930810880000,
+   "how": [
+    "chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 5204698426366666226930810880000"
+   ],
+   "mu": "24877125/1027637932586061520960267",
+   "phi": "-14528/1365",
+   "f2": "29680704/648201777695467663801"
+  },
+  {
+   "name": "D4 D4 D4 D4 D4 D4",
+   "roots": 144,
+   "h": "6",
+   "order": 108208436847575040,
+   "how": [
+    "glue-code count (qfauto ran out of memory)",
+    "chamber method: 2160 of 33592320 diagram automorphisms preserve the lattice, order 108208436847575040"
+   ],
+   "mu": "1196560426451890500000/1027637932586061520960267",
+   "phi": "-236/455",
+   "f2": "69193837589877000/13228607708070768649"
+  },
+  {
+   "name": "D6 D6 D6 D6",
+   "roots": 240,
+   "h": "10",
+   "order": 6763027302973440000,
+   "how": [
+    "chamber method: 24 of 384 diagram automorphisms preserve the lattice, order 6763027302973440000"
+   ],
+   "mu": "19144966823230248000/1027637932586061520960267",
+   "phi": "-418/273",
+   "f2": "9647470457925300/13228607708070768649"
+  },
+  {
+   "name": "D8 D8 D8",
+   "roots": 336,
+   "h": "14",
+   "order": 824788751971516416000,
+   "how": [
+    "chamber method: 6 of 48 diagram automorphisms preserve the lattice, order 824788751971516416000"
+   ],
+   "mu": "156983146327507500/1027637932586061520960267",
+   "phi": "-496/195",
+   "f2": "218312563463280/13228607708070768649"
+  },
+  {
+   "name": "E6 E6 E6 E6",
+   "roots": 288,
+   "h": "12",
+   "order": 346657985428193280000,
+   "how": [
+    "chamber method: 48 of 384 diagram automorphisms preserve the lattice, order 346657985428193280000"
+   ],
+   "mu": "373503391765504000/1027637932586061520960267",
+   "phi": "-927/455",
+   "f2": "333244349902464/13228607708070768649"
+  },
+  {
+   "name": "E8 E8 E8",
+   "roots": 720,
+   "h": "30",
+   "order": 2029289625631919702016000000,
+   "how": [
+    "qfauto",
+    "chamber method: 6 of 6 diagram automorphisms preserve the lattice, order 2029289625631919702016000000"
+   ],
+   "mu": "63804560820/1027637932586061520960267",
+   "phi": "-600/91",
+   "f2": "29214542500/648201777695467663801"
+  },
+  {
+   "name": "none",
+   "roots": 0,
+   "h": "0",
+   "order": 8315553613086720000,
+   "how": [
+    "LITERATURE VALUE |Co0| (not computed here); K1 then tests it"
+   ],
+   "mu": "15570572852330496000/1027637932586061520960267",
+   "phi": "1",
+   "f2": "3346849323417600/13228607708070768649"
+  }
+ ]
+}

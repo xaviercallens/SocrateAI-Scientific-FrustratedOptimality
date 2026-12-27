@@ -1,0 +1,20 @@
+[PASS] K0 rank 8 mass(8) = 1/696729600, |O(E8)| = 696729600
+[PASS] K0 rank 16 mass(16) = 691/277667181515243520000
+mass(24) = 1027637932586061520960267/129477933340026851560636148613120000000 = 7.9367804696677e-15
+[PASS] K4 rank 16 |O(E8+E8)| = 970864271032320000, |O(D16+)| = 685597979049984000, shares 286/691, 405/691
+[PASS] K1 root systems 24 lattices
+[FAIL] two methods agree for A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 
+  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 roots    48  |O| = 4107449023856640  (0 s)  qfauto (earlier run, cached); chamber method: 1 of 1 diagram automorphisms preserve the lattice, order 16777216
+Traceback (most recent call last):
+  File "<repo>/research/article2-kneser/dim24/hv.py", line 102, in <module>
+    ch = aut_chamber(G, name)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/research/article2-kneser/dim24/hv.py", line 32, in aut_chamber
+    cols = [[int(R[i][j]) * (1 if vals[j] > 0 else -1) for i in range(24)] for j in range(n)]
+                 ~~~~^^^
+  File "cypari2/gen.pyx", line 1393, in cypari2.gen.Gen.__getitem__
+IndexError: index out of range
+
+real	0m8.060s
+user	0m7.904s
+sys	0m0.139s

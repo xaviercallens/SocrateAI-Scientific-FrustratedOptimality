@@ -1,0 +1,14 @@
+# Addendum WENG4 + pré-enregistrement WENG5 (19 h 15)
+WENG4 : G1 réfutée (les paires manquantes changent de hauteur selon a : 29,4–29,9 pour a ∈ [0,80 ; 0,94] ; 32–40 pour a < 0,60 ; 18,7–20,4 et 37,5–38,9 pour a > 1,10).
+Bandes sans zéro hors droite dans la fenêtre t ≤ 40 : a ∈ [0,605 ; 0,792] et [0,944 ; 1,096].
+WENG5 : même carte jusqu'à t = 80 (δ = 0,2, coupure 60, pas 0,01 en log a). Pari H5 : les « bonnes » bandes dépendent de la fenêtre —
+aucune largeur a ∈ [0,5 ; 1,19] ne garde tous ses zéros sur la droite jusqu'à t = 80. Réfutée si une bande survit.
+Contrôle : pour t ≤ 40, retrouver les comptages de WENG4 (19 en 0,7071 et 1,0 ; 17 en 0,8 ; 13 en 0,5).
+
+## Résultat WENG5 (19 h 35) — **H5 réfutée**
+Jusqu'à t = 80 (53 zéros au total, compté par le principe de l'argument, quadrature indépendante) :
+a = 0,7071 ; 0,74 ; 0,77 : 53 sur 53 sur la droite. a = 0,69 : 4 hors droite ; a = 0,65 : 8 ; a = 1,00 : 6 ; a = 1,06 : 2.
+Carte (pas 1 % en a) : la bande sans défaut est a ∈ [0,71 ; 0,77] ; elle valait [0,605 ; 0,792] pour t ≤ 40. La seconde bande (autour de a = 1) a disparu.
+Le bord gauche est passé de 0,605 à une valeur entre 0,702 et 0,710 ; le bord de la zone stable est 0,7071.
+Mécanisme observé : les zéros quittent la droite par paires, quand deux zéros voisins s'y rejoignent ; plus on monte, plus il y a de paires serrées.
+Non conclu : deux fenêtres seulement. La bande peut converger vers [1/√2 ; ~0,77] ou continuer de rétrécir jusqu'à disparaître.

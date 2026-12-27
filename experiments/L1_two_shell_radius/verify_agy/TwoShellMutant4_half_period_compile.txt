@@ -1,0 +1,7 @@
+TwoShellMutant4_half_period.lean:112:2: error: Type mismatch
+  twoShell_zero h1 hl (twoShell_beat hl hc k) hr hwr hf (fun z hz => hR z (hin z hz)) hdom'
+has type
+  ∃ z ∈ ball (c + ↑(2 * Real.pi * ↑k / (l2 - l1)) * I) r, f z = 0
+but is expected to have type
+  ∃ z ∈ ball (c + ↑(Real.pi * ↑k / (l2 - l1)) * I) r, f z = 0
+rc=1

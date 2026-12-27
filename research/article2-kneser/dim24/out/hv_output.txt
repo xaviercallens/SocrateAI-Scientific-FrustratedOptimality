@@ -1,0 +1,87 @@
+[PASS] K0 rank 8 mass(8) = 1/696729600, |O(E8)| = 696729600
+[PASS] K0 rank 16 mass(16) = 691/277667181515243520000
+mass(24) = 1027637932586061520960267/129477933340026851560636148613120000000 = 7.9367804696677e-15
+[PASS] K4 rank 16 |O(E8+E8)| = 970864271032320000, |O(D16+)| = 685597979049984000, shares 286/691, 405/691
+[PASS] K1 root systems 24 lattices
+  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 roots    48  |O| = 4107449023856640  (358 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A11 D7 E6 
+  A11 D7 E6                    roots   288  |O| = 16019260472033280000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 16019260472033280000
+[PASS] two methods agree for A12 A12 
+  A12 A12                      roots   312  |O| = 155103152174530560000  (0 s)  qfauto (earlier run, cached); chamber method: 4 of 8 diagram automorphisms preserve the lattice, order 155103152174530560000
+[PASS] two methods agree for A15 D9 
+  A15 D9                       roots   384  |O| = 3887340541213409280000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 3887340541213409280000
+[PASS] two methods agree for A17 E7 
+  A17 E7                       roots   432  |O| = 37172693925353226240000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 37172693925353226240000
+  A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 roots    72  |O| = 413762786426880  (428 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A24 
+  A24                          roots   600  |O| = 31022420086661971968000000  (1 s)  qfauto (earlier run, cached); chamber method: 2 of 2 diagram automorphisms preserve the lattice, order 31022420086661971968000000
+  A3 A3 A3 A3 A3 A3 A3 A3      roots    96  |O| = 295882444505088  (421 s)  qfauto (earlier run, cached); chamber method: too many diagram automorphisms, not run
+[PASS] two methods agree for A4 A4 A4 A4 A4 A4 
+  A4 A4 A4 A4 A4 A4            roots   120  |O| = 716636160000000  (96 s)  qfauto (earlier run, cached); chamber method: 240 of 46080 diagram automorphisms preserve the lattice, order 716636160000000
+[PASS] two methods agree for A5 A5 A5 A5 D4 
+  A5 A5 A5 A5 D4               roots   144  |O| = 2476694568960000  (5 s)  qfauto (earlier run, cached); chamber method: 48 of 2304 diagram automorphisms preserve the lattice, order 2476694568960000
+[PASS] two methods agree for A6 A6 A6 A6 
+  A6 A6 A6 A6                  roots   168  |O| = 15485790781440000  (1 s)  qfauto (earlier run, cached); chamber method: 24 of 384 diagram automorphisms preserve the lattice, order 15485790781440000
+[PASS] two methods agree for A7 A7 D5 D5 
+  A7 A7 D5 D5                  roots   192  |O| = 47943914618880000  (0 s)  qfauto (earlier run, cached); chamber method: 8 of 64 diagram automorphisms preserve the lattice, order 47943914618880000
+[PASS] two methods agree for A8 A8 A8 
+  A8 A8 A8                     roots   216  |O| = 573416710078464000  (0 s)  qfauto (earlier run, cached); chamber method: 12 of 48 diagram automorphisms preserve the lattice, order 573416710078464000
+[PASS] two methods agree for A9 A9 D6 
+  A9 A9 D6                     roots   240  |O| = 1213580338790400000  (0 s)  qfauto (earlier run, cached); chamber method: 4 of 16 diagram automorphisms preserve the lattice, order 1213580338790400000
+[PASS] two methods agree for D10 E7 E7 
+  D10 E7 E7                    roots   432  |O| = 31316197926418513920000  (0 s)  qfauto (earlier run, cached); chamber method: 2 of 4 diagram automorphisms preserve the lattice, order 31316197926418513920000
+  D12 D12                      roots   528  |O| = 1924703466207817236480000  (0 s)  chamber method: 2 of 8 diagram automorphisms preserve the lattice, order 1924703466207817236480000
+  D16 E8                       roots   720  |O| = 477676405704303732326400000  (1 s)  chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 477676405704303732326400000
+  D24                          roots  1104  |O| = 5204698426366666226930810880000  (2 s)  chamber method: 1 of 2 diagram automorphisms preserve the lattice, order 5204698426366666226930810880000
+  D4 D4 D4 D4 D4 D4            roots   144  |O| = 108208436847575040  (386 s)  glue-code count (qfauto ran out of memory); chamber method: 2160 of 33592320 diagram automorphisms preserve the lattice, order 108208436847575040
+  D6 D6 D6 D6                  roots   240  |O| = 6763027302973440000  (1 s)  chamber method: 24 of 384 diagram automorphisms preserve the lattice, order 6763027302973440000
+  D8 D8 D8                     roots   336  |O| = 824788751971516416000  (0 s)  chamber method: 6 of 48 diagram automorphisms preserve the lattice, order 824788751971516416000
+  E6 E6 E6 E6                  roots   288  |O| = 346657985428193280000  (1 s)  chamber method: 48 of 384 diagram automorphisms preserve the lattice, order 346657985428193280000
+[PASS] two methods agree for E8 E8 E8 
+  E8 E8 E8                     roots   720  |O| = 2029289625631919702016000000  (13 s)  qfauto; chamber method: 6 of 6 diagram automorphisms preserve the lattice, order 2029289625631919702016000000
+  none                         roots     0  |O| = 8315553613086720000  (0 s)  LITERATURE VALUE |Co0| (not computed here); K1 then tests it
+[PASS] K1 mass sum 1/|O| = 1027637932586061520960267/129477933340026851560636148613120000000
+[PASS] K2 mean Coxeter number sum mu h = 2730/691
+[PASS] K3 literature values mu(D24) = 2.421e-17, max mu = 0.4258 (A3 A3 A3 A3 A3 A3 A3 A3), top three = 0.9062
+[PASS] K5 negative control K2 fails for 1000 of 1000 random permutations of h
+
+ name                          h      mu (harmony)   phi       f2 (degree-one share)   rest
+  A3 A3 A3 A3 A3 A3 A3 A3        4.0  4.258302e-01   -0.0125  1.102876e-03        0.573067
+  A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2   3.0  3.045119e-01   +0.2407  2.944877e-01        0.401000
+  A4 A4 A4 A4 A4 A4              5.0  1.758154e-01   -0.2656  2.070452e-01        0.617139
+  A5 A5 A5 A5 D4                 6.0  5.087251e-02   -0.5187  2.285293e-01        0.720598
+  A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1   2.0  3.067492e-02   +0.4938  1.248808e-01        0.844444
+  A6 A6 A6 A6                    7.0  8.136212e-03   -0.7718  8.092516e-02        0.910939
+  A7 A7 D5 D5                    8.0  2.627981e-03   -1.0249  4.609458e-02        0.951277
+  D4 D4 D4 D4 D4 D4              6.0  1.164379e-03   -0.5187  5.230621e-03        0.993605
+  A8 A8 A8                       9.0  2.197279e-04   -1.2780  5.992658e-03        0.993788
+  A9 A9 D6                      10.0  1.038215e-04   -1.5311  4.064171e-03        0.995832
+  D6 D6 D6 D6                   10.0  1.863007e-05   -1.5311  7.292884e-04        0.999252
+  none                           0.0  1.515181e-05   +1.0000  2.530009e-04        0.999732
+  A11 D7 E6                     12.0  7.865262e-06   -2.0374  5.451392e-04        0.999447
+  A12 A12                       13.0  8.123347e-07   -2.2905  7.116134e-05        0.999928
+  E6 E6 E6 E6                   12.0  3.634582e-07   -2.0374  2.519119e-05        0.999974
+  D8 D8 D8                      14.0  1.527611e-07   -2.5436  1.650306e-05        0.999983
+  A15 D9                        16.0  3.241179e-08   -3.0498  5.033941e-06        0.999995
+  D10 E7 E7                     18.0  4.023339e-09   -3.5560  8.495294e-07        0.999999
+  A17 E7                        18.0  3.389468e-09   -3.5560  7.156874e-07        0.999999
+  D12 D12                       22.0  6.546238e-11   -4.5685  2.281373e-08        1.000000
+  A24                           25.0  4.061439e-12   -5.3278  1.925040e-09        1.000000
+  D16 E8                        30.0  2.637678e-13   -6.5934  1.914693e-10        1.000000
+  E8 E8 E8                      30.0  6.208856e-14   -6.5934  4.507014e-11        1.000000
+  D24                           46.0  2.420806e-17  -10.6432  4.578930e-14        1.000000
+
+phi > 0 lattices: ['A1 A1 A1 A1 ', 'A2 A2 A2 A2 ', 'none']
+N1 = 0.335202   N2 = 0.030690   N3 = sum mu phi^2 = 0.059888
+argmax mu: A3 A3 A3 A3 A3 A3 A3 A3 ; argmax f2: A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 (f2 = 0.2945) ; argmax |phi|: D24
+mu(Leech) = 1.5152e-05, mu(24A1) = 3.0675e-02, f2(Leech) = 2.5300e-04
+  H1a (8A3 most harmonious): held
+  H1b (mu(Leech) < mu(24A1)): held
+  V3 signed coordinate (Leech maximises |phi|): refuted
+  V3 share f2 (Leech maximises f2): refuted
+  Claude: argmax f2 is 12A2 or 6A4: held
+  N1 in [0.15, 0.40]: held
+  N2 in [0.02, 0.05]: held
+  N3 in [0.02, 0.2]: held
+pairs with equal h: [('A11 D7 E6', 'E6 E6 E6 E6'), ('A17 E7', 'D10 E7 E7'), ('A5 A5 A5 A5 D4', 'D4 D4 D4 D4 D4 D4'), ('A9 A9 D6', 'D6 D6 D6 D6'), ('D16 E8', 'E8 E8 E8')]
+CONTROLS: ALL PASS

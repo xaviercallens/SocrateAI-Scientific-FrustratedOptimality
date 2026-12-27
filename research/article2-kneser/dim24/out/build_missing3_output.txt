@@ -1,0 +1,5 @@
+Golay weight distribution: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+D24+: even unimodular = 1, root system = D24, roots = 1104, norm-4 vectors = 170064, expected 196560-576h = 170064
+A24+: even unimodular = 1, root system = A24, roots = 600, norm-4 vectors = 182160, expected 196560-576h = 182160
+Leech: even unimodular = 1, root system = none, roots = 0, norm-4 vectors = 196560, expected 196560-576h = 196560
+total root systems: 24

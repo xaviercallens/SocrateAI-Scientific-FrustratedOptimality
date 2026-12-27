@@ -1,0 +1,31 @@
+{
+  "elapsed_seconds": 284.8,
+  "zeros": [
+    {
+      "a": "2^(-1/2)",
+      "re": "0.886612220661439854908197528595187750",
+      "im": "83.6998825976663087508933087177104620",
+      "re_minus_0.75": 0.13661222066143985,
+      "abs_F_ClenshawCurtis": 1.690302778578165e-154,
+      "abs_F_DirectIncGamma": 2.053448665668635e-91,
+      "abs_F_on_critical_line_same_t": 6.557901138561522e-58,
+      "rel_residual_vs_line": 3.1312589535606506e-34,
+      "box_half_width": 0.002,
+      "box_winding": 1,
+      "box_max_phase_step": 0.1253
+    },
+    {
+      "a": "2^(-1/2)",
+      "re": "1.13891851563371415962455526090141200",
+      "im": "96.5114550937777917780410476131484839",
+      "re_minus_0.75": 0.38891851563371427,
+      "abs_F_ClenshawCurtis": 8.083430309045156e-161,
+      "abs_F_DirectIncGamma": 1.6903521268531647e-99,
+      "abs_F_on_critical_line_same_t": 1.1489846112776001e-65,
+      "rel_residual_vs_line": 1.4711703797090868e-34,
+      "box_half_width": 0.002,
+      "box_winding": 1,
+      "box_max_phase_step": 0.1249
+    }
+  ]
+}

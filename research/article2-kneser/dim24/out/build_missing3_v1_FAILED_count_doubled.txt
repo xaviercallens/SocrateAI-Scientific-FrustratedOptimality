@@ -1,0 +1,7 @@
+Golay weight distribution: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+D24+: even unimodular = 1, root system = D24, roots = 1104, norm-4 vectors = 341232, expected 196560-576h = 170064
+Traceback (most recent call last):
+  File "<repo>/research/article2-kneser/dim24/build_missing3.py", line 45, in <module>
+    assert ok == 1 and n4 == 196560 - 24 * nr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

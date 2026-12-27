@@ -1,0 +1,400 @@
+{
+ "D16 E8": {
+  "row": {
+   "D16 E8": 48960,
+   "D24": 135,
+   "D12 D12": 491400,
+   "D10 E7 E7": 1921920,
+   "E8 E8 E8": 12870,
+   "D8 D8 D8": 1737450,
+   "A15 D9": 2211840,
+   "A17 E7": 1966080
+  },
+  "orbits": 12,
+  "generators": 24,
+  "extra": "0 diagram automorphisms (2 tried)",
+  "seconds": 10
+ },
+ "D24": {
+  "row": {
+   "D24": 21253,
+   "D16 E8": 1470942,
+   "D12 D12": 2704156,
+   "A24": 4194304
+  },
+  "orbits": 5,
+  "generators": 24,
+  "extra": "0 diagram automorphisms (2 tried)",
+  "seconds": 11
+ },
+ "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1": {
+  "row": {
+   "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1": 1651860,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 1457280,
+   "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": 5275648,
+   "D4 D4 D4 D4 D4 D4": 1771,
+   "none": 4096
+  },
+  "orbits": 7,
+  "generators": 31,
+  "extra": "7 qfauto generators",
+  "seconds": 31
+ },
+ "A11 D7 E6": {
+  "row": {
+   "A11 D7 E6": 280296,
+   "D10 E7 E7": 1419,
+   "A7 A7 D5 D5": 3576474,
+   "A9 A9 D6": 795960,
+   "A17 E7": 1272,
+   "A8 A8 A8": 506880,
+   "A12 A12": 27648,
+   "A15 D9": 4266,
+   "D8 D8 D8": 13365,
+   "D12 D12": 27,
+   "A6 A6 A6 A6": 1824768,
+   "D6 D6 D6 D6": 174636,
+   "A5 A5 A5 A5 D4": 1164240,
+   "E6 E6 E6 E6": 19404
+  },
+  "orbits": 37,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (8 tried)",
+  "seconds": 10
+ },
+ "A12 A12": {
+  "row": {
+   "A12 A12": 167388,
+   "A9 A9 D6": 1492777,
+   "A11 D7 E6": 267696,
+   "A17 E7": 2574,
+   "A8 A8 A8": 1840410,
+   "D12 D12": 169,
+   "A15 D9": 18590,
+   "A24": 26,
+   "A7 A7 D5 D5": 1656369,
+   "A6 A6 A6 A6": 2944656
+  },
+  "orbits": 15,
+  "generators": 27,
+  "extra": "3 diagram automorphisms (8 tried)",
+  "seconds": 12
+ },
+ "A15 D9": {
+  "row": {
+   "A15 D9": 80628,
+   "D16 E8": 18,
+   "A17 E7": 20160,
+   "A11 D7 E6": 1035216,
+   "D12 D12": 1820,
+   "A24": 256,
+   "A12 A12": 465920,
+   "A9 A9 D6": 3395392,
+   "A8 A8 A8": 1647360,
+   "A7 A7 D5 D5": 1621620,
+   "D8 D8 D8": 115830,
+   "D10 E7 E7": 6435
+  },
+  "orbits": 20,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (4 tried)",
+  "seconds": 10
+ },
+ "A17 E7": {
+  "row": {
+   "A17 E7": 77022,
+   "D16 E8": 153,
+   "A15 D9": 192780,
+   "A11 D7 E6": 2951676,
+   "A12 A12": 616896,
+   "A24": 1296,
+   "D10 E7 E7": 43758,
+   "A9 A9 D6": 2756754,
+   "A8 A8 A8": 1750320
+  },
+  "orbits": 14,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (2 tried)",
+  "seconds": 10
+ },
+ "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": {
+  "row": {
+   "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": 3994056,
+   "A4 A4 A4 A4 A4 A4": 577368,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 3247695,
+   "A5 A5 A5 A5 D4": 40095,
+   "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1": 531441
+  },
+  "orbits": 7,
+  "generators": 28,
+  "extra": "4 qfauto generators",
+  "seconds": 30
+ },
+ "A24": {
+  "row": {
+   "A24": 65780,
+   "A17 E7": 1081575,
+   "A12 A12": 5200300,
+   "A15 D9": 2042975,
+   "D24": 25
+  },
+  "orbits": 6,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (2 tried)",
+  "seconds": 12
+ },
+ "A3 A3 A3 A3 A3 A3 A3 A3": {
+  "row": {
+   "A3 A3 A3 A3 A3 A3 A3 A3": 4043560,
+   "A4 A4 A4 A4 A4 A4": 1548288,
+   "A5 A5 A5 A5 D4": 330624,
+   "A6 A6 A6 A6": 28672,
+   "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": 2322432,
+   "D4 D4 D4 D4 D4 D4": 9072,
+   "A7 A7 D5 D5": 3024,
+   "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1": 104976,
+   "D6 D6 D6 D6": 7
+  },
+  "orbits": 16,
+  "generators": 28,
+  "extra": "4 qfauto generators",
+  "seconds": 44
+ },
+ "A4 A4 A4 A4 A4 A4": {
+  "row": {
+   "A4 A4 A4 A4 A4 A4": 2532780,
+   "A5 A5 A5 A5 D4": 900000,
+   "A6 A6 A6 A6": 150000,
+   "A7 A7 D5 D5": 39375,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 3750000,
+   "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": 1000000,
+   "A8 A8 A8": 2500,
+   "D4 D4 D4 D4 D4 D4": 15625,
+   "A9 A9 D6": 375
+  },
+  "orbits": 16,
+  "generators": 36,
+  "extra": "12 diagram automorphisms (2042 tried)",
+  "seconds": 24
+ },
+ "A5 A5 A5 A5 D4": {
+  "row": {
+   "A5 A5 A5 A5 D4": 1665828,
+   "A7 A7 D5 D5": 160380,
+   "A9 A9 D6": 6156,
+   "A8 A8 A8": 11520,
+   "A6 A6 A6 A6": 376704,
+   "A4 A4 A4 A4 A4 A4": 3110400,
+   "A11 D7 E6": 180,
+   "D6 D6 D6 D6": 1350,
+   "E6 E6 E6 E6": 12,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 2767500,
+   "D4 D4 D4 D4 D4 D4": 50625,
+   "A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2 A2": 240000
+  },
+  "orbits": 31,
+  "generators": 36,
+  "extra": "12 diagram automorphisms (611 tried)",
+  "seconds": 18
+ },
+ "A6 A6 A6 A6": {
+  "row": {
+   "A6 A6 A6 A6": 884296,
+   "A11 D7 E6": 1764,
+   "A9 A9 D6": 27930,
+   "A8 A8 A8": 61740,
+   "A12 A12": 294,
+   "D6 D6 D6 D6": 2401,
+   "A7 A7 D5 D5": 314874,
+   "A5 A5 A5 A5 D4": 2355381,
+   "A4 A4 A4 A4 A4 A4": 3241350,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 1500625
+  },
+  "orbits": 19,
+  "generators": 36,
+  "extra": "12 diagram automorphisms (195 tried)",
+  "seconds": 21
+ },
+ "A7 A7 D5 D5": {
+  "row": {
+   "A7 A7 D5 D5": 891828,
+   "D8 D8 D8": 240,
+   "A15 D9": 20,
+   "D10 E7 E7": 1,
+   "A9 A9 D6": 65408,
+   "A11 D7 E6": 10704,
+   "A8 A8 A8": 76800,
+   "A12 A12": 512,
+   "A6 A6 A6 A6": 974848,
+   "A5 A5 A5 A5 D4": 3104640,
+   "D6 D6 D6 D6": 18130,
+   "E6 E6 E6 E6": 784,
+   "A4 A4 A4 A4 A4 A4": 2634240,
+   "D4 D4 D4 D4 D4 D4": 122500,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 490000
+  },
+  "orbits": 45,
+  "generators": 31,
+  "extra": "7 diagram automorphisms (64 tried)",
+  "seconds": 11
+ },
+ "A8 A8 A8": {
+  "row": {
+   "A8 A8 A8": 281556,
+   "A17 E7": 27,
+   "D8 D8 D8": 729,
+   "A15 D9": 243,
+   "A11 D7 E6": 18144,
+   "A9 A9 D6": 210924,
+   "A12 A12": 6804,
+   "A7 A7 D5 D5": 918540,
+   "A6 A6 A6 A6": 2286144,
+   "A5 A5 A5 A5 D4": 2667168,
+   "A4 A4 A4 A4 A4 A4": 2000376
+  },
+  "orbits": 18,
+  "generators": 35,
+  "extra": "11 diagram automorphisms (48 tried)",
+  "seconds": 20
+ },
+ "A9 A9 D6": {
+  "row": {
+   "A9 A9 D6": 328990,
+   "D10 E7 E7": 90,
+   "D8 D8 D8": 2025,
+   "A11 D7 E6": 60300,
+   "A7 A7 D5 D5": 1655640,
+   "A8 A8 A8": 446400,
+   "A12 A12": 11680,
+   "A15 D9": 1060,
+   "A17 E7": 90,
+   "A6 A6 A6 A6": 2188800,
+   "A5 A5 A5 A5 D4": 3016440,
+   "D6 D6 D6 D6": 44100,
+   "A4 A4 A4 A4 A4 A4": 635040
+  },
+  "orbits": 33,
+  "generators": 27,
+  "extra": "3 diagram automorphisms (16 tried)",
+  "seconds": 14
+ },
+ "D10 E7 E7": {
+  "row": {
+   "D10 E7 E7": 128808,
+   "E8 E8 E8": 90,
+   "A17 E7": 36864,
+   "D16 E8": 126,
+   "A11 D7 E6": 2774016,
+   "E6 E6 E6 E6": 395136,
+   "D12 D12": 3969,
+   "D8 D8 D8": 357210,
+   "D6 D6 D6 D6": 1666980,
+   "A9 A9 D6": 2322432,
+   "A15 D9": 51840,
+   "A7 A7 D5 D5": 653184
+  },
+  "orbits": 20,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (4 tried)",
+  "seconds": 13
+ },
+ "D12 D12": {
+  "row": {
+   "D12 D12": 68558,
+   "D16 E8": 1980,
+   "D24": 1,
+   "D10 E7 E7": 243936,
+   "A15 D9": 901120,
+   "D8 D8 D8": 980100,
+   "A11 D7 E6": 3244032,
+   "D6 D6 D6 D6": 853776,
+   "A12 A12": 2097152
+  },
+  "orbits": 12,
+  "generators": 25,
+  "extra": "1 diagram automorphisms (8 tried)",
+  "seconds": 12
+ },
+ "D4 D4 D4 D4 D4 D4": {
+  "row": {
+   "D4 D4 D4 D4 D4 D4": 172098,
+   "D8 D8 D8": 45,
+   "A7 A7 D5 D5": 276480,
+   "D6 D6 D6 D6": 6480,
+   "A5 A5 A5 A5 D4": 2211840,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 3317760,
+   "A4 A4 A4 A4 A4 A4": 2359296,
+   "A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1": 46656
+  },
+  "orbits": 75,
+  "generators": 28,
+  "extra": "4 diagram automorphisms (100001 tried)",
+  "seconds": 189
+ },
+ "D6 D6 D6 D6": {
+  "row": {
+   "D6 D6 D6 D6": 197620,
+   "D8 D8 D8": 5400,
+   "D10 E7 E7": 360,
+   "D12 D12": 3,
+   "A11 D7 E6": 73728,
+   "E6 E6 E6 E6": 10368,
+   "A7 A7 D5 D5": 2557440,
+   "A9 A9 D6": 245760,
+   "D4 D4 D4 D4 D4 D4": 405000,
+   "A5 A5 A5 A5 D4": 3686400,
+   "A6 A6 A6 A6": 1048576,
+   "A3 A3 A3 A3 A3 A3 A3 A3": 160000
+  },
+  "orbits": 18,
+  "generators": 36,
+  "extra": "12 diagram automorphisms (189 tried)",
+  "seconds": 18
+ },
+ "D8 D8 D8": {
+  "row": {
+   "D8 D8 D8": 112959,
+   "D16 E8": 3,
+   "E8 E8 E8": 1,
+   "D10 E7 E7": 9408,
+   "D12 D12": 420,
+   "A15 D9": 24576,
+   "A11 D7 E6": 688128,
+   "D6 D6 D6 D6": 658560,
+   "A9 A9 D6": 1376256,
+   "A7 A7 D5 D5": 4128768,
+   "D4 D4 D4 D4 D4 D4": 343000,
+   "A8 A8 A8": 1048576
+  },
+  "orbits": 18,
+  "generators": 29,
+  "extra": "5 diagram automorphisms (48 tried)",
+  "seconds": 13
+ },
+ "E6 E6 E6 E6": {
+  "row": {
+   "E6 E6 E6 E6": 86616,
+   "A11 D7 E6": 419904,
+   "D10 E7 E7": 4374,
+   "A7 A7 D5 D5": 5668704,
+   "D6 D6 D6 D6": 531441,
+   "A5 A5 A5 A5 D4": 1679616
+  },
+  "orbits": 8,
+  "generators": 36,
+  "extra": "12 diagram automorphisms (90 tried)",
+  "seconds": 18
+ },
+ "E8 E8 E8": {
+  "row": {
+   "E8 E8 E8": 43605,
+   "D16 E8": 54675,
+   "D8 D8 D8": 2460375,
+   "D10 E7 E7": 5832000
+  },
+  "orbits": 5,
+  "generators": 29,
+  "extra": "5 diagram automorphisms (6 tried)",
+  "seconds": 15
+ }
+}
