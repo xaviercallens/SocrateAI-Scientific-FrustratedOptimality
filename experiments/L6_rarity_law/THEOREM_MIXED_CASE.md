@@ -121,3 +121,51 @@ Pour ζ, BJ obtiennent cela pour les produits partiels (théorème 12, à partir
 Les théorèmes 5 et 6 supposent bien **une seule** paire de séries entières l, m pour tous les k (lu, page 139). Le pas qui
 manque est donc identifié exactement : refaire les théorèmes 5–6 (pages 139–154, **non lues**) avec des séries l_p, m_p
 dépendant de p, sous des bornes uniformes en p. Ce n'est pas fait ici.
+
+## Addendum 2 (29 déc. 2026) : esquisse pour la lacune (ii) — les théorèmes 5, 6 et 9 de BJ avec des séries qui dépendent de p
+
+Rédigé avec l'assistance d'une IA (Claude). **Esquisse, non relue** ; les deux addenda précédents ne sont pas modifiés.
+Pages de BJ lues pour cet addendum : 139–147 (théorème 5 et sa preuve, théorème 6), 150, 153–155 (théorèmes 9 à 11), 160.
+
+**La structure.** Pour σ > 11 et un premier p, posons z = p^(11−σ) e^(2πiθ_p) (rayon r_p = p^(11−σ) < 1, phases θ_p
+indépendantes). Le facteur local de log G est
+l_p(z) = −log(1 − z) − log(1 − p^(−11) z) + log(1 − τ(p) p^(−11) z + p^(−11) z²),
+car p^(−s) = p^(−11) · p^(11−s) et p^(11−2s) = p^(−11) (p^(11−s))². Donc
+log G_n(σ + it) = Σ_{k≤n} l_{p_k}(r_{p_k} e^(2πiθ_k)) avec θ_k = −t log p_k / 2π, et les fréquences λ_k = −log p_k/2π
+sont celles de BJ pour ζ. Par Deligne |τ(p)| p^(−11) ≤ 2 p^(−1/2), donc **l_p → l := −log(1 − z) uniformément sur
+|z| ≤ ρ₀ < 1, avec toutes les dérivées**, et l_p(z) = a_p z + q_p(z) avec a_p = 1 + p^(−11)(1 − τ(p)) → 1 et
+|q_p(z)| ≤ A₁ |z|² sur |z| ≤ ρ₀, A₁ indépendant de p. Les séries S₀ = Σ r_k², S₁, S₂ de BJ sont celles de ζ(s − 11),
+convergentes pour σ > 11,5, avec majorants convergents sur σ ≥ σ₀ > 11,5 ; r_k → 0 uniformément en σ ≥ σ₀.
+
+**Où la preuve de BJ utilise « une seule série ».** Dans le théorème 5 : (50) à (53) n'utilisent que |l(z)| ≤ A|z|,
+|m(z)| ≤ A|z|, l(0) = m(0) = 0 et une borne inférieure de |l₁| ; tout cela vaut uniformément pour les l_p (pour p assez
+grand ; un nombre fini de facteurs ne change pas les majorants, puisque la preuve n'utilise (54) que pour 11 + 2p
+facteurs pris **au-delà** d'un rang h). Le seul point non uniforme est **(54)**, |K₀(y, r)| ≤ B r^(−1/2) |y|^(−1/2)
+pour r ≤ ρ₁, que BJ citent de Jessen–Wintner (théorème 13) pour une série fixe. Dans le théorème 6 (§ 35), seules
+|l(z) − l₁ z| ≤ A₁ |z|² et |m(z) − m₁ z| ≤ A₁ |z|² servent : uniformes. Le théorème 9 suit des mêmes majorants.
+
+**(54) uniforme, par van der Corput.** K₀(y, r) = ∫₀¹ exp(i φ(θ)) dθ avec φ(θ) = Re(l_p(r e^(2πiθ)) ȳ)
+= R cos(2πθ + c) + ψ(θ), R = r |a_p| |y|. Par les inégalités de Cauchy sur |z| ≤ ρ₀, pour r ≤ ρ₀/2 et j = 1, 2, 3 :
+|ψ^(j)(θ)| ≤ C r² |y| ≤ 2C r R (car |a_p| ≥ ½ pour p ≥ p₀), C indépendant de p. Soit ρ₁ ≤ ρ₀/2 tel que 2Cρ₁ ≤ 1/10.
+- Sur les deux arcs où |cos(2πθ + c)| ≥ ½ : |φ″| ≥ 2π²R − R/10 ≥ π²R ; le lemme de van der Corput d'ordre 2 donne
+  au plus 8 (π²R)^(−1/2) par arc.
+- Sur les deux arcs restants, |sin| ≥ √3/2 : |φ′| ≥ π√3 R − R/10 ≥ πR et |φ‴| ≥ 4√3 π³ R − R/10 > 0, donc φ″ est
+  monotone et s'annule au plus une fois : chaque arc se coupe en au plus deux morceaux où φ′ est monotone ; le lemme
+  d'ordre 1 donne au plus 2/(πR) par morceau.
+Donc |K₀(y, r)| ≤ B R^(−1/2) ≤ B √2 r^(−1/2) |y|^(−1/2) pour R ≥ 1, et la borne triviale 1 suffit pour R < 1 :
+**(54) vaut avec B et ρ₁ indépendants de p ≥ p₀.**
+
+**Ce qui en découle (si l'esquisse est juste).** Les théorèmes 5, 6, 9 de BJ valent pour log G_n et log G, et, comme
+leur théorème 12 pour ζ (passage de log ζ_n à ζ_n), pour la loi de G(σ + it) pondérée par |G′(σ + it)|² : densité
+G_σ(x) continue en (x, σ) pour σ > 11,5. Par le § 9 de BJ, φ_h est alors deux fois dérivable sur ]11,5 ; +∞[ et
+**c_h(σ₁, σ₂) = ∫_{σ₁}^{σ₂} G_σ(w_h) dσ** pour toutes 11,5 < σ₁ < σ₂ : c'est exactement la formule de densité calculée
+par `l6.py` (Kac–Rice), sans coupure P. Le « hors d'un ensemble dénombrable » de la proposition peut alors être retiré.
+
+**Reste à vérifier, écrit tel quel.**
+- Le passage de la loi de log G_n à celle de G_n pondérée par |G_n′|² : chez BJ c'est le théorème 12, **non lu** (page
+  156–158) ; je suppose qu'il ne dépend que des densités du théorème 11.
+- La positivité (lacune (iv)) : le théorème 7 de BJ (densité > 0 partout si Σ r_k diverge, ici pour σ ≤ 12) donnerait
+  c_h(σ₁, σ₂) > 0 pour 11,5 < σ₁ < σ₂ ≤ 12 ; sa preuve (§ 39–40) utilise une proposition élémentaire écrite pour une
+  seule série. **Non étendue ici.**
+- Les inégalités de Cauchy pour ψ‴ et la constante C sont à écrire en détail ; le lemme de van der Corput est cité
+  sous sa forme standard (ordre 1 avec φ′ monotone : 2/λ ; ordre 2 : 8/√λ).
