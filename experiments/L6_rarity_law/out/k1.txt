@@ -1,0 +1,6 @@
+K1 : sigma = 11.52, P = 6325, 1000000 tirages ; E|Lambda'|^2 = 29.1717
+  rectangle ((-0.5, 0.5), (-0.5, 0.5)) : probabilite Fourier 0.123157 / tirage 0.123073 (ecart 0.07%) ; E[|Lambda'|^2 ; R] Fourier 1.61284 / tirage 1.61363 (ecart 0.05%)
+  rectangle ((0.0, 2.0), (1.5, 4.5)) : probabilite Fourier 0.039887 / tirage 0.040043 (ecart 0.39%) ; E[|Lambda'|^2 ; R] Fourier 1.95967 / tirage 1.97356 (ecart 0.70%)
+  rectangle ((-2.0, -0.5), (-1.0, 1.0)) : probabilite Fourier 0.202957 / tirage 0.202806 (ecart 0.07%) ; E[|Lambda'|^2 ; R] Fourier 4.60815 / tirage 4.58376 (ecart 0.53%)
+K1 : PASS
+k1 exit 0
