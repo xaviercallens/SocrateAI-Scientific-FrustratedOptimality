@@ -14,6 +14,8 @@ h = {"arb": arb, "ctx": ctx}; exec("from flint import arb, ctx\n" + defs, h)
 cnt = h["counts"]("diamond"); N41 = h["N"]
 diff = [n for n in range(1, N41 + 1) if F(cnt.get(n, 0)) != F(ABS[n])]
 print("N41 =", N41, " N117 =", N117, " coefficient mismatches for n <= N41:", len(diff), diff[:5])
+if diff or len(cnt) == 0:
+    sys.exit("FAIL: coefficient mismatch")   # V2 finding F2: a mismatch used to exit with rc = 0
 print("first shell: F41", min(cnt.items()), " h117 |a_zns(3)| =", ABS[3])
 s = arb(2196) / 1000
 first = arb(4) * (arb(3) / 4) ** (-s)
@@ -24,4 +26,10 @@ print("  F41 S = (partial+tail)/first =", ((part + t41) / first).str(10), "  wit
 t117 = g["tail"]("zns", F(2196, 1000), g["ROOT"]); p117 = g["partial"]("zns", F(2196, 1000), 4, N117); d117 = g["table"](F(2196, 1000))[3] * ABS[3]
 print("  h117 S = (partial(n<=20164)+tail)/first in [%.8f, %.8f]; tail/first in [%.6f, %.6f]" % (
     float((p117 + t117).lo / d117.hi), float((p117 + t117).hi / d117.lo), float(t117.lo / d117.hi), float(t117.hi / d117.lo)))
+def dec(x, k, up):   # outward decimal rounding of an exact fraction
+    q = F(x) * 10 ** k; n = -((-q.numerator) // q.denominator) if up else q.numerator // q.denominator
+    return "%d.%0*d" % (n // 10 ** k, k, n % 10 ** k)
+print("  h117 outward: S in [%s, %s]; partial/first in [%s, %s]" % (
+    dec(F((p117 + t117).lo) / F(d117.hi), 6, False), dec(F((p117 + t117).hi) / F(d117.lo), 6, True),
+    dec(F(p117.lo) / F(d117.hi), 6, False), dec(F(p117.hi) / F(d117.lo), 6, True)))
 print("  F41 tail/first =", (t41 / first).str(8))
