@@ -1,0 +1,20 @@
+cscl: real configurations on the first 10 primes (others +1), N = 200000: 137 with a sign change
+  sigma_R ~ 2.1244  drift(N vs N/2) +0.0001  signs +++--+---+
+  sigma_R ~ 2.1199  drift(N vs N/2) +0.0001  signs +++--++--+
+  sigma_R ~ 2.1192  drift(N vs N/2) +0.0001  signs +++--+--++
+  sigma_R ~ 2.1146  drift(N vs N/2) +0.0001  signs +++--++-++
+  sigma_R ~ 2.1111  drift(N vs N/2) +0.0001  signs +++--+----
+  sigma_R ~ 2.1064  drift(N vs N/2) +0.0001  signs +++--++---
+  sigma_R ~ 2.1060  drift(N vs N/2) +0.0001  signs +++--+--+-
+  sigma_R ~ 2.1011  drift(N vs N/2) +0.0001  signs +++--++-+-
+cscl: real configurations on the first 12 primes (others +1), N = 200000: 498 with a sign change
+  sigma_R ~ 2.1281  drift(N vs N/2) +0.0001  signs +++--+---+-+
+  sigma_R ~ 2.1244  drift(N vs N/2) +0.0001  signs +++--+---+++
+  sigma_R ~ 2.1238  drift(N vs N/2) +0.0001  signs +++--++--+-+
+  sigma_R ~ 2.1230  drift(N vs N/2) +0.0001  signs +++--+--++-+
+  sigma_R ~ 2.1218  drift(N vs N/2) +0.0001  signs +++--+---+--
+  sigma_R ~ 2.1199  drift(N vs N/2) +0.0001  signs +++--++--+++
+  sigma_R ~ 2.1192  drift(N vs N/2) +0.0001  signs +++--+--++++
+  sigma_R ~ 2.1186  drift(N vs N/2) +0.0001  signs +++--++-++-+
+theta = 0 (no twist): last sign change None drift None
+seconds 2084

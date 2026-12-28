@@ -22,3 +22,10 @@ chaque lot, publiée sur AMCP. L'import du cycle EPR et la proposition P3 attend
 | G-PB2 | NaCl, CsCl, ZnS | étage X (recherche), puis étage B (certificat) ; rapport PB1 à PB4 | coût de l'étage B au-delà de 72 h-cœur : arrêt et chiffrage (règle de F45) |
 | G-P4 | énoncé Lean du pont « zéro tordu ⇒ zéros proches » | énoncé figé, compilé comme `Prop` sans preuve, soumis à Xav | aucune preuve avant sa relecture |
 | G-P3, G-EPR | P3, import EPR | — | attendent Xav |
+
+## État au 28 déc., après midi
+- G-PC et G-PA : fusionnés par Xav (PR 63 et 65) ; la seconde V2 locale de PA est en PR 66.
+- G-PB0 : passée. G-PB1 : contrôle négatif A₂ tenu à l'étage X ; les trois autres demandent l'étage B.
+- G-PB2 : étage X fait (`RESULT_PB.md`), porte de coût passée sur le papier (`PB/EVALUATOR.md`) ; prochaine itération : étage B,
+  d'abord CsCl avec le seul premier 11 (q = 11) comme essai de bout en bout de la chaîne, puis NaCl (q = 81 345).
+- G-P4 : énoncé compilé, soumis à Xav.

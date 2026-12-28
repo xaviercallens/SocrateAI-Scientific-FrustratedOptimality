@@ -14,3 +14,5 @@ Ce que ces théorèmes ne disent pas : où sont les zéros du vrai ζ du cristal
 `BohrPoint.lean` (28 déc. 2026, lot PA de `prereg/PINCE`, proposé, V2 due) :
 - `no_real_time` : aucun t réel ne donne 2^(−it) = −1 et 3^(−it) = 1. Parent proche de `no_pow_three_eq_pow_two` et `octave_periods_incommensurable` (`TwoLayer.lean`).
 - `not_attained` : CONDITIONNEL (relèvement de Bohr `hlift` et unicité du zéro sur le tore `huniq` en hypothèses) : alors Z n'a pas de zéro sur Re s = σ. Mutants réfutés : `experiments/PINCE/PA/BohrPointMutants.lean`.
+
+`BohrBridge.lean` (28 déc. 2026, P4 de la feuille de route Pince) : **ÉNONCÉ SEUL, rien n'est prouvé.** `Statement` est une `Prop` (zéro d'une série tordue par un point du tore de Bohr, dans le demi-plan de convergence absolue ⇒ zéros de la série non tordue de parties réelles aussi proches qu'on veut, à hauteur arbitraire), avec deux mutants énoncés (`MutantNoConvergence`, `MutantNotMultiplicative`). Figé pour relecture par Xav avant toute preuve.

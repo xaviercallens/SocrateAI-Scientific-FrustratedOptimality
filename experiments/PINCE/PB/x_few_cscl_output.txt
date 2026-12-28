@@ -1,0 +1,17 @@
+cscl: configurations with 1 to 3 primes at -1 among the first 10, N = 100000
+  twisted [7, 11, 19]: sigma_R ~ 2.1145  drift(N vs N/2) 0.0002
+  twisted [11, 19, 23]: sigma_R ~ 2.0705  drift(N vs N/2) 0.0002
+  twisted [11, 17, 19]: sigma_R ~ 2.0700  drift(N vs N/2) 0.0001
+  twisted [11, 19]: sigma_R ~ 2.0647  drift(N vs N/2) 0.0001
+  twisted [11, 19, 29]: sigma_R ~ 2.0566  drift(N vs N/2) 0.0001
+  twisted [11, 13, 19]: sigma_R ~ 2.0457  drift(N vs N/2) 0.0001
+  twisted [7, 11, 23]: sigma_R ~ 1.9726  drift(N vs N/2) 0.0002
+  twisted [7, 11, 17]: sigma_R ~ 1.9710  drift(N vs N/2) 0.0001
+  twisted [5, 11, 19]: sigma_R ~ 1.9668  drift(N vs N/2) 0.0001
+  twisted [7, 11]: sigma_R ~ 1.9628  drift(N vs N/2) 0.0002
+  twisted [7, 11, 29]: sigma_R ~ 1.9352  drift(N vs N/2) 0.0001
+  twisted [11, 17, 23]: sigma_R ~ 1.9054  drift(N vs N/2) 0.0001
+best with 1 twisted: [11] sigma_R ~ 1.8828
+best with 2 twisted: [11, 19] sigma_R ~ 2.0647
+best with 3 twisted: [7, 11, 19] sigma_R ~ 2.1145
+seconds 116

@@ -1,0 +1,20 @@
+zns: real configurations on the first 10 primes (others +1), N = 200000: 274 with a sign change
+  sigma_R ~ 1.9422  drift(N vs N/2) +0.0027  signs --++++-+++
+  sigma_R ~ 1.9376  drift(N vs N/2) +0.0026  signs --++++-++-
+  sigma_R ~ 1.9322  drift(N vs N/2) +0.0032  signs --++++++++
+  sigma_R ~ 1.9273  drift(N vs N/2) +0.0028  signs --++++-+-+
+  sigma_R ~ 1.9272  drift(N vs N/2) +0.0031  signs --+++++++-
+  sigma_R ~ 1.9230  drift(N vs N/2) +0.0028  signs --++++-+--
+  sigma_R ~ 1.9165  drift(N vs N/2) +0.0033  signs --++++++-+
+  sigma_R ~ 1.9118  drift(N vs N/2) +0.0033  signs --++++++--
+zns: real configurations on the first 12 primes (others +1), N = 200000: 1028 with a sign change
+  sigma_R ~ 1.9422  drift(N vs N/2) +0.0027  signs --++++-+++++
+  sigma_R ~ 1.9376  drift(N vs N/2) +0.0026  signs --++++-++-++
+  sigma_R ~ 1.9353  drift(N vs N/2) +0.0027  signs --++++-++++-
+  sigma_R ~ 1.9322  drift(N vs N/2) +0.0032  signs --++++++++++
+  sigma_R ~ 1.9305  drift(N vs N/2) +0.0028  signs --++++-+++-+
+  sigma_R ~ 1.9303  drift(N vs N/2) +0.0027  signs --++++-++-+-
+  sigma_R ~ 1.9273  drift(N vs N/2) +0.0028  signs --++++-+-+++
+  sigma_R ~ 1.9272  drift(N vs N/2) +0.0031  signs --+++++++-++
+theta = 0 (no twist): last sign change None drift None
+seconds 2130
