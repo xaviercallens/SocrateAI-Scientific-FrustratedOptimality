@@ -3,6 +3,7 @@
 Producteur : Claude. Méthode, configurations et prédictions figées dans `ADDENDUM_PB_B_2026-12-28.md` (tag `prereg/PINCE-PB-B`,
 commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé. Première V2 (agy) : **reject** (§5) ; corrections faites
 le 28 déc. 2026, certificats refaits. Seconde V2 (agy) : **accept_with_notes** ; ses notes sur le vérificateur sont traitées (§6).
+Troisième V2 (agy), sur le vérificateur seul : **reject** ; vérificateur réécrit autour d'un schéma strict (§7), quatrième lecture due.
 
 ## 1. Ce qui est certifié
 
@@ -15,7 +16,7 @@ le 28 déc. 2026, certificats refaits. Seconde V2 (agy) : **accept_with_notes** 
 Les valeurs sont des boules Arb (les points de suspension marquent des milieux tronqués ; milieux complets dans `B/`). Leur rayon contient la queue directe, la queue en u et l'erreur de quadrature, chacune bornée
 a priori (en-tête de `pb_stageB.py`). Le vérificateur `pb_check.py` recalcule ces trois bornes à partir des paramètres stockés.
 Les rayons sont arrondis vers le haut. Il accepte les trois certificats (B1 sur `B/B1_nacl_bracket.json`, les deux bornes extraites du
-fichier à trois points, ou sur `B/B1_nacl_3_5_11_17_29.json 1.79 1.815`) et refuse les 54 mutants, les 15 certificats faux écrits par agy et 5 appels mal formés (`B/check_output.txt`, §2, §6).
+fichier à trois points, ou sur `B/B1_nacl_3_5_11_17_29.json 1.79 1.815`) et refuse les 102 mutants, les 23 certificats faux écrits par agy et 6 appels mal formés (`B/check_output.txt`, §2, §6, §7).
 
 **Conséquence, à deux conditions.** (i) La relation de Hecke de §3, dont dépendent les coefficients de toutes les séries tordues, et
 (ii) Righetti, arXiv:1601.05212, Th. B (`literature.md`), théorème publié, non refait ni formalisé ici. Sous ces deux conditions : un zéro réel de F_χ avec σ₀ > 3/2 donne des zéros de Z de parties réelles aussi proches qu'on veut de σ₀. D'où
@@ -31,7 +32,7 @@ Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,2
 | C-direct, NaCl {3, 5, 11, 17, 29}, σ = 3 | −4,03153489284 ± 2·10⁻¹² contre −4,031534892835 (somme directe flottante, sans borne de troncature rigoureuse) |
 | C-vac, NaCl, T = ∅, s = 1,75209738616538 + 9,41645709877172 i | \|Z(s)\| = 3,1·10⁻¹⁴ ; dérivée (différence centrée, h = 10⁻²⁰) ≈ −6,37 − 1,84 i ; pas de Newton 4,7·10⁻¹⁵ < 10⁻¹² : **tenu** |
 | C-vac, NaCl, T = ∅, σ = 3 | −4,788443713891422 contre −4,788443713891 (somme directe) |
-| C-mut (queue divisée par deux, PREREG, étendu après la V2) | 11 mutants par certificat (TAIL_U, TAIL_D, QERR divisés par deux ; signe recopié ; rayon sous les bornes ; q forgé ; premier ajouté à q constant ; points inversés ; points égaux ; t₀ minuscule avec N = 1 ; U réduit) et, après la seconde V2, 7 de plus (t₀ ou U en boule large, rayon nul, termes d'erreur négatifs, sign_re contradictoire, C-fourier en échec, segments mal comptés), sur B0, B1 et B2 (`PB/pb_mutants.py`) : **54 mutants sur 54 refusés** |
+| C-mut (queue divisée par deux, PREREG, étendu après la V2) | 11 mutants par certificat (TAIL_U, TAIL_D, QERR divisés par deux ; signe recopié ; rayon sous les bornes ; q forgé ; premier ajouté à q constant ; points inversés ; points égaux ; t₀ minuscule avec N = 1 ; U réduit) et, après la seconde V2, 7 de plus (t₀ ou U en boule large, rayon nul, termes d'erreur négatifs, sign_re contradictoire, C-fourier en échec, segments mal comptés), puis 16 de plus après la troisième (§7), sur B0, B1 et B2 (`PB/pb_mutants.py`) : **102 mutants sur 102 refusés** |
 | C-mut2 (facteur 2 retiré de β_p, γ_p) | −0,173512 contre −0,155745 : **échoue à C-direct, comme attendu** |
 | C-neg (A₂) | non refait à l'étage B (limite dite dans l'addendum) ; étage X : 0/1024 |
 | C-fourier (auto-contrôle) | Ŵ par restes chinois redonne W(n) à 2^{30−prec} près. Le seuil était trop strict pour le calcul NaCl à 128 bits (écart 1,3·10⁻³⁰, marqué « false ») et a été corrigé après coup. |
@@ -96,4 +97,30 @@ acceptait. Tous sont maintenant refusés (`B/check_output.txt`, dernières ligne
 | B2-F4 : termes d'erreur négatifs, sign_re contradictoire, C-fourier en échec acceptés | mineur | termes d'erreur ≥ 0, sign_re égal au signe recalculé, C-fourier exigé |
 | B2-F5 : leçon absente de `LL.md` ; milieux tronqués sans le dire ; assertion morte dans `pb_stageB.py` | note | LL-49 ; points de suspension dans §1 ; assertion retirée (sans effet sur les sorties) |
 
-Ce durcissement a été écrit après coup, par le producteur ; une troisième lecture par agy le vise (VR-23).
+Ce durcissement a été écrit après coup, par le producteur ; la troisième lecture par agy l'a percé à son tour (§7).
+
+## 7. Troisième V2 (agy), sur le vérificateur : reject, et réécriture (28 déc. 2026)
+
+Rapport : `PB/V2_agy_B3/REPORT.md` (commit relu dc1c038). Les trois certificats restent valides et acceptés ; le refus porte sur le
+vérificateur durci de §6. agy lui a fait accepter huit certificats faux et refuser deux certificats valides :
+
+- B3-F1 : Re s écrit comme une boule large ; le `max()` de Python sur des boules qui se recouvrent ne donne pas un majorant, d'où
+  Wmax et TAIL_D sous-estimés. La même construction était dans `pb_stageB.py` (sans effet ici, ses points sont des boules de rayon
+  10⁻³⁴ ; B0 rejoué à l'identique après correction).
+- B3-F2, F3 : rayon nul écrit, masqué par le rayon de conversion décimal-binaire ; précision fantaisiste ramenée à 128 bits.
+- B3-F4 : valeurs ou termes d'erreur infinis.
+- B3-F5, F6, F8 : `s` écrit comme une chaîne, T vide avec `q = true`, booléens, flottants et chiffres Unicode pris pour des entiers.
+- B3-F7 : partie imaginaire non nulle, écart C-fourier au-dessus de son seuil, termes stockés plus grands que le rayon.
+- B3-FR1, FR2 (refus à tort) : t₀ non dyadique écrit comme boule ; fin de segment 2u qui recouvre U.
+
+Plutôt que de boucher un trou de plus, `pb_check.py` est réécrit autour d'un schéma strict : clés connues seulement, types JSON
+exacts (`type(x) is int`), nombres écrits en chaînes ASCII décimales ou en boules `[m +/- r]` et finis, rayon lu dans la chaîne,
+Re s, t₀ et U de rayon relatif < 2⁻¹⁰⁰, T non vide (test de primalité avec `isqrt`), 128 ≤ prec ≤ 4096, seuil C-fourier relu,
+partie imaginaire contenant 0, Wmax, sum_abs_What, U et le nombre de segments égaux aux valeurs recalculées, rayon au moins égal au
+plus grand des termes stockés et recalculés. Une fin de segment qui recouvre U ferme le dernier segment avec la boule réunion. Les
+maxima de boules sont pris sur les bornes supérieures, ici et dans `pb_stageB.py`. Résultat (`B/check_output.txt`) : les trois
+certificats, le certificat valide FR1 et un certificat à T non trié sont acceptés ; 102 mutants (16 nouveaux), les 23 certificats
+faux d'agy et 6 appels mal formés sont refusés. FR2 est refusé pour la bonne raison : ses valeurs contiennent 0.
+
+Ce vérificateur a été attaqué trois fois et percé trois fois ; il est encore l'œuvre du producteur. Une quatrième lecture est due
+avant de le citer comme garde.

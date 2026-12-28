@@ -90,7 +90,7 @@ def make_weight(s):
         for p in T: v *= L[p][1][(a * L[p][2]) % p]
         What.append(v)
     Wmax = arb(1)
-    for p in T: Wmax *= max(abs(v) for v in L[p][0]).upper()
+    for p in T: Wmax *= amax_list([abs(v) for v in L[p][0]])
     sum_abs_What = arb(1)
     for p in T: sum_abs_What *= sum((abs(v) for v in L[p][1]), arb(0)).upper()
     return W, What, Wmax, sum_abs_What
@@ -131,6 +131,13 @@ def amax(a, b):
     """Upper bound of max(a, b) for two balls."""
     a, b = a.upper(), b.upper()
     return a if a > b else b
+
+
+def amax_list(xs):
+    """Upper bound of the max of a list of balls (28 Dec, V2 agy B3-F1: Python max() on overlapping balls is not one)."""
+    m = arb(0)
+    for x in xs: m = amax(m, x)
+    return m
 
 # ---------- the series ----------
 def F(s, t0, U, b, log):

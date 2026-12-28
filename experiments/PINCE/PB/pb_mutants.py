@@ -1,4 +1,4 @@
-"""PB stage B, mutants of a certificate (C-mut of ADDENDUM_PB_B section 4, extended after the two V2 agy passes). Each mutant is a wrong
+"""PB stage B, mutants of a certificate (C-mut of ADDENDUM_PB_B section 4, extended after the three V2 agy passes). Each mutant is a wrong
 certificate that pb_check.py must refuse. Writes B/mutants/<tag>_<name>.json.
 Usage: python -I pb_mutants.py <certificate.json> <tag>
 """
@@ -43,4 +43,21 @@ mut("negative_error_balls", lambda m: [r.update({k: "[-1000 +/- 1001]" for k in 
 mut("sign_re_contradicts", lambda m: [r.__setitem__("sign_re", -1) for r in m["values"]])
 mut("cfourier_failed", lambda m: m["controls"]["C-fourier"].__setitem__("ok", False))
 mut("segments_miscounted", lambda m: [r.__setitem__("segments", r["segments"] - 1) for r in m["values"]])
+# third pass of V2 agy (B3-F1..F8)
+mut("s_wide_ball", lambda m: m["values"][0]["s"].__setitem__(0, "[2.05 +/- 0.50]"))
+mut("prec_invalid", lambda m: m.__setitem__("prec", -99999))
+mut("value_infinite", lambda m: [r.__setitem__("value_re", "[inf +/- 1]") for r in m["values"]])
+mut("error_terms_infinite", lambda m: [r.update({k: "inf" for k in ("TAIL_D", "TAIL_U", "QERR")}) for r in m["values"]])
+mut("s_as_string", lambda m: [r.__setitem__("s", "20+9.416457i") for r in m["values"]])
+mut("T_empty_q_true", lambda m: m.update({"T": [], "q": True}))
+mut("value_im_nonzero", lambda m: [r.__setitem__("value_im", "[1000.0 +/- 0.1]") for r in m["values"]])
+mut("cfourier_diff_large", lambda m: m["controls"]["C-fourier"].__setitem__("max_abs_diff", "1e100"))
+mut("stored_TAIL_D_above_radius", lambda m: [r.__setitem__("TAIL_D", "1000.0") for r in m["values"]])
+mut("value_unbracketed", lambda m: [r.__setitem__("value_re", r["value_re"][1:-1]) for r in m["values"]])
+mut("N_boolean", lambda m: m["values"][0].__setitem__("N", True))
+mut("GLn_float", lambda m: m["values"][0].__setitem__("GLn", float(m["values"][0]["GLn"])))
+mut("q_float", lambda m: m.__setitem__("q", float(m["q"])))
+mut("N_unicode_digits", lambda m: m["values"][0].__setitem__("N", "\u0667\u0662"))
+mut("extra_key", lambda m: m["values"][0].__setitem__("value_re_alt", "1"))
+mut("Wmax_forged", lambda m: [r.__setitem__("Wmax", "-999") for r in m["values"]])
 print("mutants written for", tag, "in", out)

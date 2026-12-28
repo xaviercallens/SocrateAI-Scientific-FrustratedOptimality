@@ -1,78 +1,138 @@
 B/B0_cscl_11.json: ACCEPT  rc=0
 B/B2_cscl_7_11_19.json: ACCEPT  rc=0
 B/B1_nacl_bracket.json: ACCEPT  rc=0
+V2_agy_B3/aux_certs/aux_unsorted_T_B2.json: ACCEPT  rc=0
+V2_agy_B3/valid_refused/valid1_t0_0p3_prec128.json: ACCEPT  rc=0
 B/B1_nacl_3_5_11_17_29.json 1.79 1.815: ACCEPT 
+B/mutants/B0_cfourier_diff_large.json: REFUSE   the C-fourier difference is above its threshold 2^(30 - prec) 
 B/mutants/B0_cfourier_failed.json: REFUSE   the C-fourier control is missing or failed 
+B/mutants/B0_error_terms_infinite.json: REFUSE   s=[1.873000000 TAIL_D = 'inf' is not a decimal or a ball 
+B/mutants/B0_extra_key.json: REFUSE   point 0: keys differ from ['GLn', 'N', 'QERR', 'TAIL_D', 'TAIL_U', 'U', 'U_exact', 'Wmax', 's', 'seconds', 'segments', 'sign_re', 'sum_abs_What', 't0', 'value_im', 'value_re'] 
 B/mutants/B0_extra_prime_same_q.json: REFUSE   q = 11 differs from prod T = 143 
 B/mutants/B0_forged_q.json: REFUSE   q = 1 differs from prod T = 11 
+B/mutants/B0_GLn_float.json: REFUSE   s=[1.873000000: GLn = 40.0 is not an integer 
 B/mutants/B0_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
-B/mutants/B0_negative_error_balls.json: REFUSE   s=[1.873000000: stored TAIL_D is not a nonnegative number 
+B/mutants/B0_N_boolean.json: REFUSE   s=[1.873000000: N = True is not an integer 
+B/mutants/B0_negative_error_balls.json: REFUSE   s=[1.873000000 TAIL_D = '[-1000 +/- 1001]' is not nonnegative 
+B/mutants/B0_N_unicode_digits.json: REFUSE   s=[1.873000000: N = '٧٢' is not an integer 
+B/mutants/B0_prec_invalid.json: REFUSE   prec = -99999 is not an integer in [128, 4096] 
 B/mutants/B0_QERR_halved.json: REFUSE   s=[1.873000000: claimed QERR [3.693e-42 +/- 3.14e-46] < recomputed [7.385e-42 +/- 3.73e-46]   s=[1.893000000: claimed QERR [3.733e-42 +/- 3.77e-46] < recomputed [7.467e-42 +/- 2.48e-46] 
-B/mutants/B0_radius_below_bounds.json: REFUSE   s=[1.873000000: value radius [9.190e-44 +/- 2e-51] below the scaled error terms   s=[1.893000000: value radius [5.280e-43 +/- 3e-51] below the scaled error terms 
+B/mutants/B0_q_float.json: REFUSE   q = 11.0 differs from prod T = 11 
+B/mutants/B0_radius_below_bounds.json: REFUSE   s=[1.873000000: value radius [9.190e-44 +/- 3e-51] below the scaled error terms [6.615e-41 +/- 2.95e-46]   s=[1.893000000: value radius [5.280e-43 +/- 3e-51] below the scaled error terms [6.7
 B/mutants/B0_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 B/mutants/B0_same_sign.json: REFUSE   s=[1.893000000: stored sign_re -1 contradicts the value   no sign change between the two points 
+B/mutants/B0_s_as_string.json: REFUSE   point 0: s is not a pair [Re s, Im s] 
 B/mutants/B0_segments_miscounted.json: REFUSE   s=[1.873000000: 15 segments recomputed, 14 stored 
 B/mutants/B0_sign_re_contradicts.json: REFUSE   s=[1.873000000: stored sign_re -1 contradicts the value 
+B/mutants/B0_stored_TAIL_D_above_radius.json: REFUSE   s=[1.873000000: value radius [2.290e-28 +/- 3e-36] below the scaled error terms [8.957e+3 +/- 0.0657]   s=[1.893000000: value radius [3.650e-28 +/- 3e-36] below the scaled error terms [9.101e
+B/mutants/B0_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint 
 B/mutants/B0_t0_tiny_N1.json: REFUSE   s=[1.873000000: parameters outside the hypotheses of the bounds 
-B/mutants/B0_t0_wide_ball.json: REFUSE   t0 = '[0.500005 +/- 0.499995]' is not a plain number 
+B/mutants/B0_t0_wide_ball.json: REFUSE   s=[1.873000000 t0 = '[0.500005 +/- 0.499995]' is not pinpoint 
 B/mutants/B0_TAIL_D_halved.json: REFUSE   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 7.81e-102] < recomputed [1.793e-96 +/- 1.57e-101]   s=[1.893000000: claimed TAIL_D [8.962e-97 +/- 2.47e-101] < recomputed [1.792e-96 +/- 4.50e-10
 B/mutants/B0_TAIL_U_halved.json: REFUSE   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.50e-70] < recomputed [9.944e-66 +/- 3.00e-70]   s=[1.893000000: claimed TAIL_U [4.971e-66 +/- 9.53e-71] < recomputed [9.942e-66 +/- 1.91e-70] 
-B/mutants/B0_U_shrunk.json: REFUSE   s=[1.873000000: 13 segments recomputed, 15 stored 
-B/mutants/B0_U_wide_ball.json: REFUSE   U_exact = '[24649.917586072752 +/- 1e6]' is not a plain number 
-B/mutants/B0_value_zero_radius.json: REFUSE   s=[1.873000000: value radius [2.385e-80 +/- 1.73e-84] below the scaled error terms   s=[1.893000000: value radius [2.576e-80 +/- 2.50e-84] below the scaled error terms 
+B/mutants/B0_T_empty_q_true.json: REFUSE   T is not a nonempty set of distinct odd primes: [] 
+B/mutants/B0_U_shrunk.json: REFUSE   s=[1.873000000: stored U disagrees with U_exact 
+B/mutants/B0_U_wide_ball.json: REFUSE   s=[1.873000000 U_exact = '[24649.917586072752 +/- 1e6]' is not positive 
+B/mutants/B0_value_im_nonzero.json: REFUSE   s=[1.873000000: the imaginary part excludes 0   s=[1.893000000: the imaginary part excludes 0 
+B/mutants/B0_value_infinite.json: REFUSE   s=[1.873000000 value_re = '[inf +/- 1]' is not a decimal or a ball 
+B/mutants/B0_value_unbracketed.json: REFUSE   s=[1.873000000 value_re = '0.007659131428756325957018466 +/- 2.29e-28' is not a decimal or a ball 
+B/mutants/B0_value_zero_radius.json: REFUSE   s=[1.873000000 value_re = '[0.007659131428756325957018466 +/- 0]': the written radius is not positive 
+B/mutants/B0_Wmax_forged.json: REFUSE   s=[1.873000000: stored Wmax disagrees with the recomputed [1.0032698 +/- 2.96e-8] 
+B/mutants/B1_cfourier_diff_large.json: REFUSE   the C-fourier difference is above its threshold 2^(30 - prec) 
 B/mutants/B1_cfourier_failed.json: REFUSE   the C-fourier control is missing or failed 
+B/mutants/B1_error_terms_infinite.json: REFUSE   s=[1.790000000 TAIL_D = 'inf' is not a decimal or a ball 
+B/mutants/B1_extra_key.json: REFUSE   point 0: keys differ from ['GLn', 'N', 'QERR', 'TAIL_D', 'TAIL_U', 'U', 'U_exact', 'Wmax', 's', 'seconds', 'segments', 'sign_re', 'sum_abs_What', 't0', 'value_im', 'value_re'] 
 B/mutants/B1_extra_prime_same_q.json: REFUSE   q = 81345 differs from prod T = 1057485 
 B/mutants/B1_forged_q.json: REFUSE   q = 1 differs from prod T = 81345 
+B/mutants/B1_GLn_float.json: REFUSE   s=[1.790000000: GLn = 28.0 is not an integer 
 B/mutants/B1_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
-B/mutants/B1_negative_error_balls.json: REFUSE   s=[1.790000000: stored TAIL_D is not a nonnegative number 
+B/mutants/B1_N_boolean.json: REFUSE   s=[1.790000000: N = True is not an integer 
+B/mutants/B1_negative_error_balls.json: REFUSE   s=[1.790000000 TAIL_D = '[-1000 +/- 1001]' is not nonnegative 
+B/mutants/B1_N_unicode_digits.json: REFUSE   s=[1.790000000: N = '٧٢' is not an integer 
+B/mutants/B1_prec_invalid.json: REFUSE   prec = -99999 is not an integer in [128, 4096] 
 B/mutants/B1_QERR_halved.json: REFUSE   s=[1.790000000: claimed QERR [1.692e-14 +/- 8.44e-19] < recomputed [3.384e-14 +/- 1.69e-18]   s=[1.815000000: claimed QERR [1.699e-14 +/- 1.69e-18] < recomputed [3.398e-14 +/- 3.37e-18] 
-B/mutants/B1_radius_below_bounds.json: REFUSE   s=[1.790000000: value radius [3.450e-16 +/- 3e-24] below the scaled error terms   s=[1.815000000: value radius [3.460e-16 +/- 3e-24] below the scaled error terms 
+B/mutants/B1_q_float.json: REFUSE   q = 81345.0 differs from prod T = 81345 
+B/mutants/B1_radius_below_bounds.json: REFUSE   s=[1.790000000: value radius [3.450e-16 +/- 3e-24] below the scaled error terms [2.827e-13 +/- 4.83e-17]   s=[1.815000000: value radius [3.460e-16 +/- 3e-24] below the scaled error terms [2.9
 B/mutants/B1_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 B/mutants/B1_same_sign.json: REFUSE   s=[1.815000000: stored sign_re -1 contradicts the value   no sign change between the two points 
+B/mutants/B1_s_as_string.json: REFUSE   point 0: s is not a pair [Re s, Im s] 
 B/mutants/B1_segments_miscounted.json: REFUSE   s=[1.790000000: 41 segments recomputed, 40 stored 
 B/mutants/B1_sign_re_contradicts.json: REFUSE   s=[1.790000000: stored sign_re -1 contradicts the value 
+B/mutants/B1_stored_TAIL_D_above_radius.json: REFUSE   s=[1.790000000: value radius [5.160e-13 +/- 3e-21] below the scaled error terms [8.356e+3 +/- 0.139]   s=[1.815000000: value radius [6.590e-13 +/- 3e-21] below the scaled error terms [8.537e+
+B/mutants/B1_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint 
 B/mutants/B1_t0_tiny_N1.json: REFUSE   s=[1.790000000: parameters outside the hypotheses of the bounds 
-B/mutants/B1_t0_wide_ball.json: REFUSE   t0 = '[0.500005 +/- 0.499995]' is not a plain number 
+B/mutants/B1_t0_wide_ball.json: REFUSE   s=[1.790000000 t0 = '[0.500005 +/- 0.499995]' is not pinpoint 
 B/mutants/B1_TAIL_D_halved.json: REFUSE   s=[1.790000000: claimed TAIL_D [1.137e-96 +/- 4.63e-102] < recomputed [2.274e-96 +/- 9.23e-102]   s=[1.815000000: claimed TAIL_D [1.121e-96 +/- 7.03e-101] < recomputed [2.242e-96 +/- 1.41e-10
 B/mutants/B1_TAIL_U_halved.json: REFUSE   s=[1.790000000: claimed TAIL_U [7.866e-57 +/- 2.46e-61] < recomputed [1.573e-56 +/- 2.50e-60]   s=[1.815000000: claimed TAIL_U [7.792e-57 +/- 4.55e-61] < recomputed [1.558e-56 +/- 4.91e-60] 
-B/mutants/B1_U_shrunk.json: REFUSE   s=[1.790000000: 39 segments recomputed, 41 stored 
-B/mutants/B1_U_wide_ball.json: REFUSE   U_exact = '[1348006009359.914 +/- 1e6]' is not a plain number 
-B/mutants/B1_value_zero_radius.json: REFUSE   s=[1.790000000: value radius [3.946e-42 +/- 5.65e-47] below the scaled error terms   s=[1.815000000: value radius [1.015e-40 +/- 2.13e-44] below the scaled error terms 
+B/mutants/B1_T_empty_q_true.json: REFUSE   T is not a nonempty set of distinct odd primes: [] 
+B/mutants/B1_U_shrunk.json: REFUSE   s=[1.790000000: stored U disagrees with U_exact 
+B/mutants/B1_U_wide_ball.json: REFUSE   s=[1.790000000 U_exact = '[1348006009359.914 +/- 1e6]' is not pinpoint 
+B/mutants/B1_value_im_nonzero.json: REFUSE   s=[1.790000000: the imaginary part excludes 0   s=[1.815000000: the imaginary part excludes 0 
+B/mutants/B1_value_infinite.json: REFUSE   s=[1.790000000 value_re = '[inf +/- 1]' is not a decimal or a ball 
+B/mutants/B1_value_unbracketed.json: REFUSE   s=[1.790000000 value_re = '0.095770295471 +/- 5.16e-13' is not a decimal or a ball 
+B/mutants/B1_value_zero_radius.json: REFUSE   s=[1.790000000 value_re = '[0.095770295471 +/- 0]': the written radius is not positive 
+B/mutants/B1_Wmax_forged.json: REFUSE   s=[1.790000000: stored Wmax disagrees with the recomputed [1.2724184 +/- 1.94e-8] 
+B/mutants/B2_cfourier_diff_large.json: REFUSE   the C-fourier difference is above its threshold 2^(30 - prec) 
 B/mutants/B2_cfourier_failed.json: REFUSE   the C-fourier control is missing or failed 
+B/mutants/B2_error_terms_infinite.json: REFUSE   s=[2.100000000 TAIL_D = 'inf' is not a decimal or a ball 
+B/mutants/B2_extra_key.json: REFUSE   point 0: keys differ from ['GLn', 'N', 'QERR', 'TAIL_D', 'TAIL_U', 'U', 'U_exact', 'Wmax', 's', 'seconds', 'segments', 'sign_re', 'sum_abs_What', 't0', 'value_im', 'value_re'] 
 B/mutants/B2_extra_prime_same_q.json: REFUSE   q = 1463 differs from prod T = 19019 
 B/mutants/B2_forged_q.json: REFUSE   q = 1 differs from prod T = 1463 
+B/mutants/B2_GLn_float.json: REFUSE   s=[2.100000000: GLn = 40.0 is not an integer 
 B/mutants/B2_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
-B/mutants/B2_negative_error_balls.json: REFUSE   s=[2.100000000: stored TAIL_D is not a nonnegative number 
+B/mutants/B2_N_boolean.json: REFUSE   s=[2.100000000: N = True is not an integer 
+B/mutants/B2_negative_error_balls.json: REFUSE   s=[2.100000000 TAIL_D = '[-1000 +/- 1001]' is not nonnegative 
+B/mutants/B2_N_unicode_digits.json: REFUSE   s=[2.100000000: N = '٧٢' is not an integer 
+B/mutants/B2_prec_invalid.json: REFUSE   prec = -99999 is not an integer in [128, 4096] 
 B/mutants/B2_QERR_halved.json: REFUSE   s=[2.100000000: claimed QERR [6.293e-35 +/- 3.70e-39] < recomputed [1.259e-34 +/- 4.74e-38]   s=[2.130000000: claimed QERR [6.408e-35 +/- 4.81e-39] < recomputed [1.282e-34 +/- 4.97e-38] 
-B/mutants/B2_radius_below_bounds.json: REFUSE   s=[2.100000000: value radius [4.680e-36 +/- 3e-44] below the scaled error terms   s=[2.130000000: value radius [3.560e-36 +/- 3e-44] below the scaled error terms 
+B/mutants/B2_q_float.json: REFUSE   q = 1463.0 differs from prod T = 1463 
+B/mutants/B2_radius_below_bounds.json: REFUSE   s=[2.100000000: value radius [4.680e-36 +/- 3e-44] below the scaled error terms [1.331e-33 +/- 1.06e-37]   s=[2.130000000: value radius [3.560e-36 +/- 3e-44] below the scaled error terms [1.3
 B/mutants/B2_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 B/mutants/B2_same_sign.json: REFUSE   s=[2.130000000: stored sign_re -1 contradicts the value   no sign change between the two points 
+B/mutants/B2_s_as_string.json: REFUSE   point 0: s is not a pair [Re s, Im s] 
 B/mutants/B2_segments_miscounted.json: REFUSE   s=[2.100000000: 29 segments recomputed, 28 stored 
 B/mutants/B2_sign_re_contradicts.json: REFUSE   s=[2.100000000: stored sign_re -1 contradicts the value 
+B/mutants/B2_stored_TAIL_D_above_radius.json: REFUSE   s=[2.100000000: value radius [3.280e-28 +/- 3e-36] below the scaled error terms [1.058e+4 +/- 4.98]   s=[2.130000000: value radius [3.190e-28 +/- 3e-36] below the scaled error terms [1.078e+4
+B/mutants/B2_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint 
 B/mutants/B2_t0_tiny_N1.json: REFUSE   s=[2.100000000: parameters outside the hypotheses of the bounds 
-B/mutants/B2_t0_wide_ball.json: REFUSE   t0 = '[0.500005 +/- 0.499995]' is not a plain number 
+B/mutants/B2_t0_wide_ball.json: REFUSE   s=[2.100000000 t0 = '[0.500005 +/- 0.499995]' is not pinpoint 
 B/mutants/B2_TAIL_D_halved.json: REFUSE   s=[2.100000000: claimed TAIL_D [8.993e-97 +/- 3.25e-101] < recomputed [1.799e-96 +/- 4.65e-100]   s=[2.130000000: claimed TAIL_D [8.986e-97 +/- 6.37e-102] < recomputed [1.797e-96 +/- 2.13e-10
 B/mutants/B2_TAIL_U_halved.json: REFUSE   s=[2.100000000: claimed TAIL_U [5.969e-61 +/- 3.99e-65] < recomputed [1.194e-60 +/- 1.21e-64]   s=[2.130000000: claimed TAIL_U [5.967e-61 +/- 3.72e-65] < recomputed [1.193e-60 +/- 3.26e-64] 
-B/mutants/B2_U_shrunk.json: REFUSE   s=[2.100000000: 27 segments recomputed, 29 stored 
-B/mutants/B2_U_wide_ball.json: REFUSE   U_exact = '[436032392.1800409 +/- 1e6]' is not a plain number 
-B/mutants/B2_value_zero_radius.json: REFUSE   s=[2.100000000: value radius [1.845e-81 +/- 1.16e-85] below the scaled error terms   s=[2.130000000: value radius [8.697e-81 +/- 3.14e-85] below the scaled error terms 
+B/mutants/B2_T_empty_q_true.json: REFUSE   T is not a nonempty set of distinct odd primes: [] 
+B/mutants/B2_U_shrunk.json: REFUSE   s=[2.100000000: stored U disagrees with U_exact 
+B/mutants/B2_U_wide_ball.json: REFUSE   s=[2.100000000 U_exact = '[436032392.1800409 +/- 1e6]' is not pinpoint 
+B/mutants/B2_value_im_nonzero.json: REFUSE   s=[2.100000000: the imaginary part excludes 0   s=[2.130000000: the imaginary part excludes 0 
+B/mutants/B2_value_infinite.json: REFUSE   s=[2.100000000 value_re = '[inf +/- 1]' is not a decimal or a ball 
+B/mutants/B2_value_unbracketed.json: REFUSE   s=[2.100000000 value_re = '0.01080173806163369331819664 +/- 3.28e-28' is not a decimal or a ball 
+B/mutants/B2_value_zero_radius.json: REFUSE   s=[2.100000000 value_re = '[0.01080173806163369331819664 +/- 0]': the written radius is not positive 
+B/mutants/B2_Wmax_forged.json: REFUSE   s=[2.100000000: stored Wmax disagrees with the recomputed [1.0063757 +/- 4.80e-8] 
 command line 'B/B0_cscl_11.json 999': REFUSE   usage: pb_check.py <certificate.json> [s_a s_b] 
 command line 'B/B0_cscl_11.json 998 999 extra': REFUSE   usage: pb_check.py <certificate.json> [s_a s_b] 
-command line 'B/B1_nacl_3_5_11_17_29.json [1.80+/-0.05] 99': REFUSE   s_a = '[1.80+/-0.05]' is not a plain number 
+command line 'B/B1_nacl_3_5_11_17_29.json [1.80+/-0.05] 99': REFUSE   s_a = '[1.80+/-0.05]' is not a decimal or a ball 
 command line 'B/B1_nacl_3_5_11_17_29.json 1.815 1.79': REFUSE   command line: s_a < s_b is required 
 command line 'B/B1_nacl_3_5_11_17_29.json 1.79 99': REFUSE   command line: 99.0000 matches 0 points of the certificate 
-V2_agy_B2/custom_mutants/new1_wide_t0_ball_GLn1_zero_QERR.json: REFUSE   t0 = '[0.500005 +/- 0.499995]' is not a plain number 
-V2_agy_B2/custom_mutants/new2_wide_U_exact_ball_GLn1_zero_QERR.json: REFUSE   U_exact = '[24650 +/- 1000]' is not a plain number 
-V2_agy_B2/custom_mutants/new3_zero_radius_value_re_masked_by_prec128.json: REFUSE   s=[1.873000000: value radius [2.385e-80 +/- 1.73e-84] below the scaled error terms   s=[1.893000000: value radius [2.576e-80 +/- 2.50e-84] below the scaled error terms 
+command line 'V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json 2.54 2.61': REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint 
+V2_agy_B2/custom_mutants/new1_wide_t0_ball_GLn1_zero_QERR.json: REFUSE   s=[1.873000000 t0 = '[0.500005 +/- 0.499995]' is not pinpoint 
+V2_agy_B2/custom_mutants/new2_wide_U_exact_ball_GLn1_zero_QERR.json: REFUSE   s=[1.873000000 U_exact = '[24650 +/- 1000]' is not pinpoint 
+V2_agy_B2/custom_mutants/new3_zero_radius_value_re_masked_by_prec128.json: REFUSE   s=[1.873000000 value_re = '[0.007659131428756325957018466 +/- 0]': the written radius is not positive 
 V2_agy_B2/custom_mutants/new4_contradictory_metadata_and_negative_bounds.json: REFUSE   the C-fourier control is missing or failed 
-V2_agy_B2/custom_mutants/new5_even_prime_2_in_T.json: REFUSE   T is not a set of distinct odd primes: [2, 11] 
-V2_agy_B2/custom_mutants/new6_carmichael_561_in_T.json: REFUSE   T is not a set of distinct odd primes: [561] 
-V2_agy_B2/custom_mutants/new7_tiny_nonzero_imag_s.json: REFUSE   a point is not real 
-V2_agy_B2/custom_mutants/new8_B1_radius_between_1x_and_16x_QERR.json: REFUSE   s=[1.790000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms   s=[1.815000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms 
+V2_agy_B2/custom_mutants/new5_even_prime_2_in_T.json: REFUSE   T is not a nonempty set of distinct odd primes: [2, 11] 
+V2_agy_B2/custom_mutants/new6_carmichael_561_in_T.json: REFUSE   T is not a nonempty set of distinct odd primes: [561] 
+V2_agy_B2/custom_mutants/new7_tiny_nonzero_imag_s.json: REFUSE   point 0 is not real 
+V2_agy_B2/custom_mutants/new8_B1_radius_between_1x_and_16x_QERR.json: REFUSE   s=[1.790000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms [2.827e-13 +/- 4.83e-17]   s=[1.815000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms [2.9
 V2_agy_B2/adapted_first_pass_mutants/loophole1_unchecked_q_adapted.json: REFUSE   q = 1 differs from prod T = 1463 
 V2_agy_B2/adapted_first_pass_mutants/loophole2a_reversed_bracket_adapted.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 V2_agy_B2/adapted_first_pass_mutants/loophole2b_identical_s_opposite_values_adapted.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 V2_agy_B2/adapted_first_pass_mutants/loophole3_negative_tail_d_zero_radius_adapted.json: REFUSE   s=[1.790000000: parameters outside the hypotheses of the bounds 
-V2_agy_B2/adapted_first_pass_mutants/wrong_B0_different_T_stored_bounds_adapted.json: REFUSE   s=[1.873000000: parameters outside the hypotheses of the bounds 
+V2_agy_B2/adapted_first_pass_mutants/wrong_B0_different_T_stored_bounds_adapted.json: REFUSE   s=[1.873000000: stored Wmax disagrees with the recomputed [1.0052933 +/- 2.98e-8] 
 V2_agy_B2/adapted_first_pass_mutants/wrong_B0_T11_13_same_q_stored_bounds_adapted.json: REFUSE   q = 11 differs from prod T = 143 
-V2_agy_B2/adapted_first_pass_mutants/wrong_B1_radius_shrunk_10x_adapted.json: REFUSE   s=[1.790000000: value radius [5.160e-14 +/- 3e-22] below the scaled error terms   s=[1.815000000: value radius [6.590e-14 +/- 2e-21] below the scaled error terms 
+V2_agy_B2/adapted_first_pass_mutants/wrong_B1_radius_shrunk_10x_adapted.json: REFUSE   s=[1.790000000: value radius [5.160e-14 +/- 3e-22] below the scaled error terms [2.827e-13 +/- 4.83e-17]   s=[1.815000000: value radius [6.590e-14 +/- 3e-21] below the scaled error terms [2.9
+V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint 
+V2_agy_B3/wrong_certs/wc2_explicit_zero_radius_at_prec256.json: REFUSE   s=[1.873000000: stored U disagrees with U_exact 
+V2_agy_B3/wrong_certs/wc3_negative_prec_clamped128_zero_radius.json: REFUSE   prec = -99999 is not an integer in [128, 4096] 
+V2_agy_B3/wrong_certs/wc4_infinite_value_re_and_error_bounds.json: REFUSE   s=[1.873000000 TAIL_D = 'inf' is not a decimal or a ball 
+V2_agy_B3/wrong_certs/wc5_complex_s_string_indexing_20_plus_9p416i.json: REFUSE   point 0: s is not a pair [Re s, Im s] 
+V2_agy_B3/wrong_certs/wc6_empty_T_untwisted_boolean_q.json: REFUSE   T is not a nonempty set of distinct odd primes: [] 
+V2_agy_B3/wrong_certs/wc7_nonreal_value_im_failed_cfourier_diff_unbracketed.json: REFUSE   the C-fourier difference is above its threshold 2^(30 - prec) 
+V2_agy_B3/wrong_certs/wc8_json_types_floats_booleans_unicode_digits.json: REFUSE   q = 11.0 differs from prod T = 11 
+V2_agy_B3/valid_refused/valid2_t0_10_U_1638p4.json: REFUSE   s=[1.873000000: value interval contains 0   s=[1.873000000: stored sign_re 0 contradicts the value   s=[1.893000000: value interval contains 0   s=[1.893000000: stored sign_re 0 contradicts t

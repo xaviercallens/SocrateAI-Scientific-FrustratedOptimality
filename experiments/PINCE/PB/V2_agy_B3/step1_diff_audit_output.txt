@@ -1,0 +1,18 @@
+=== 1. Original B2-F1..F4 PoCs against dc1c038 pb_check.py ===
+  new1_wide_t0_ball_GLn1_zero_QERR.json: rc=1 -> REFUSE |   t0 = '[0.500005 +/- 0.499995]' is not a plain number
+  new2_wide_U_exact_ball_GLn1_zero_QERR.json: rc=1 -> REFUSE |   U_exact = '[24650 +/- 1000]' is not a plain number
+  new3_zero_radius_value_re_masked_by_prec128.json: rc=1 -> REFUSE |   s=[1.873000000: value radius [2.385e-80 +/- 1.73e-84] below the scaled error terms |   s=[1.893000000: value radius [2.576e-80 +/- 2.50e-84] below the scaled error terms
+  new4_contradictory_metadata_and_negative_bounds.json: rc=1 -> REFUSE |   the C-fourier control is missing or failed
+  B0_cscl_11.json 999: rc=1 -> REFUSE |   usage: pb_check.py <certificate.json> [s_a s_b]
+  B0_cscl_11.json 998 999 extra: rc=1 -> REFUSE |   usage: pb_check.py <certificate.json> [s_a s_b]
+  B1_nacl_3_5_11_17_29.json - 0.05] 99: rc=1 -> REFUSE |   s_a = '[1.80 +/- 0.05]' is not a plain number
+  B1_nacl_3_5_11_17_29.json 1.815 1.79: rc=1 -> REFUSE |   command line: s_a < s_b is required
+  B1_nacl_3_5_11_17_29.json 1.79 99: rc=1 -> REFUSE |   command line: 99.0000 matches 0 points of the certificate
+
+=== 2. Valid certificates generated directly by pb_stageB.py but REFUSED by dc1c038 pb_check.py ===
+  valid1_t0_0p3_prec128.json:
+    pb_stageB.py rc=0
+    pb_check.py  rc=1 -> REFUSE |   t0 = '[0.29999999999999998889776975374843459576 +/- 3.69e-39]' is not a plain number
+  valid2_t0_10_U_1638p4.json:
+    pb_stageB.py rc=0
+    pb_check.py  rc=1 -> REFUSE |   s=[1.873000000: segment end 2u = U is not decided

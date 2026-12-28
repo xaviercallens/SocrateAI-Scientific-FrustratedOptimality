@@ -1,0 +1,41 @@
+=== 1. Valid Stage-B Certificates (must all ACCEPT, rc=0) ===
+  B/B0_cscl_11.json: rc=0 -> ACCEPT
+  B/B2_cscl_7_11_19.json: rc=0 -> ACCEPT
+  B/B1_nacl_bracket.json: rc=0 -> ACCEPT
+  B/B1_nacl_3_5_11_17_29.json 1.79 1.815: rc=0 -> ACCEPT
+
+=== 2. Producer Mutants in PB/B/mutants/ (must all REFUSE, rc=1) ===
+  Tested 55 files in PB/B/mutants/: 55/55 REFUSED (rc=1).
+    sample B0_QERR_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed QERR [3.693e-42 +/- 3.14e-46] < recomputed [7.385e-42 +/- 3.73e-46] |   s=[
+    sample B0_TAIL_D_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 7.81e-102] < recomputed [1.793e-96 +/- 1.57e-101] |  
+    sample B0_TAIL_U_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.50e-70] < recomputed [9.944e-66 +/- 3.00e-70] |   s
+    sample B0_U_shrunk.json: rc=1 -> REFUSE |   s=[1.873000000: 13 segments recomputed, 15 stored
+    sample B0_U_wide_ball.json: rc=1 -> REFUSE |   U_exact = '[24649.917586072752 +/- 1e6]' is not a plain number
+    sample B0_cfourier_failed.json: rc=1 -> REFUSE |   the C-fourier control is missing or failed
+    sample B2_t0_wide_ball.json: rc=1 -> REFUSE |   t0 = '[0.500005 +/- 0.499995]' is not a plain number
+    sample B2_value_zero_radius.json: rc=1 -> REFUSE |   s=[2.100000000: value radius [1.845e-81 +/- 1.16e-85] below the scaled error terms |   s=[2.1300000
+    sample Cmut2_cscl_11.json: rc=1 -> REFUSE |   need exactly two points, found 1
+
+=== 3. Earlier V2_agy_B2 Custom & Adapted Mutants (must all REFUSE, rc=1) ===
+  V2_agy_B2/custom_mutants/new1_wide_t0_ball_GLn1_zero_QERR.json: rc=1 -> REFUSE |   t0 = '[0.500005 +/- 0.499995]' is not a plain number
+  V2_agy_B2/custom_mutants/new2_wide_U_exact_ball_GLn1_zero_QERR.json: rc=1 -> REFUSE |   U_exact = '[24650 +/- 1000]' is not a plain number
+  V2_agy_B2/custom_mutants/new3_zero_radius_value_re_masked_by_prec128.json: rc=1 -> REFUSE |   s=[1.873000000: value radius [2.385e-80 +/- 1.73e-84] below the scaled error terms |   s=[1.8930000
+  V2_agy_B2/custom_mutants/new4_contradictory_metadata_and_negative_bounds.json: rc=1 -> REFUSE |   the C-fourier control is missing or failed
+  V2_agy_B2/custom_mutants/new5_even_prime_2_in_T.json: rc=1 -> REFUSE |   T is not a set of distinct odd primes: [2, 11]
+  V2_agy_B2/custom_mutants/new6_carmichael_561_in_T.json: rc=1 -> REFUSE |   T is not a set of distinct odd primes: [561]
+  V2_agy_B2/custom_mutants/new7_tiny_nonzero_imag_s.json: rc=1 -> REFUSE |   a point is not real
+  V2_agy_B2/custom_mutants/new8_B1_radius_between_1x_and_16x_QERR.json: rc=1 -> REFUSE |   s=[1.790000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms |   s=[1.815000000:
+  V2_agy_B2/adapted_first_pass_mutants/loophole1_unchecked_q_adapted.json: rc=1 -> REFUSE |   q = 1 differs from prod T = 1463
+  V2_agy_B2/adapted_first_pass_mutants/loophole2a_reversed_bracket_adapted.json: rc=1 -> REFUSE |   the points are not in increasing order s_a < s_b (or overlap)
+  V2_agy_B2/adapted_first_pass_mutants/loophole2b_identical_s_opposite_values_adapted.json: rc=1 -> REFUSE |   the points are not in increasing order s_a < s_b (or overlap)
+  V2_agy_B2/adapted_first_pass_mutants/loophole3_negative_tail_d_zero_radius_adapted.json: rc=1 -> REFUSE |   s=[1.790000000: parameters outside the hypotheses of the bounds
+  V2_agy_B2/adapted_first_pass_mutants/wrong_B0_T11_13_same_q_stored_bounds_adapted.json: rc=1 -> REFUSE |   q = 11 differs from prod T = 143
+  V2_agy_B2/adapted_first_pass_mutants/wrong_B0_different_T_stored_bounds_adapted.json: rc=1 -> REFUSE |   s=[1.873000000: parameters outside the hypotheses of the bounds
+  V2_agy_B2/adapted_first_pass_mutants/wrong_B1_radius_shrunk_10x_adapted.json: rc=1 -> REFUSE |   s=[1.790000000: value radius [5.160e-14 +/- 3e-22] below the scaled error terms |   s=[1.815000000:
+
+=== 4. Certificate Unchanged Check (SHA-256) & SHA256SUMS Verification ===
+  B/B0_cscl_11.json: sha256=e1cea3e0a019fc3a256d7a7448bbdf362f1614109bc9fabe724d659edb90eb48
+  B/B1_nacl_3_5_11_17_29.json: sha256=b2c48c207825a1c34a4c6612330164ac5e156d4d8febe3185efa3c776badb4c8
+  B/B1_nacl_bracket.json: sha256=f35082d286125a804a5e21f443835150da5a47f9d820b64f7c02b10f204fc5ea
+  B/B2_cscl_7_11_19.json: sha256=2450fd166d0e9ce65a5ec841acef51b0dc1d4e4f92e311091583f4003464ba72
+  sha256sum -c --quiet SHA256SUMS: rc=0  
