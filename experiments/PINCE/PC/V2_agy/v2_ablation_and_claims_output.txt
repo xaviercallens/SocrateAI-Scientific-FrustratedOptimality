@@ -1,0 +1,26 @@
+[1] Independent 3D enumeration of |a_zns(n)| for 0 <= n <= 20,164...
+[2] Task 3a: Testing algebraic coordinate equivalence (F41 quarter-units vs h117 integer-units vs F32)...
+    Coordinate scaling identity verified (< 10^-70).
+    At s = 2.2065 (k=4413):
+      F32/E2_exact margin (int units) = [0.000339457269424 +/- 9.82e-18]
+      F32/E1 (+1e-8) margin           = [0.000339457915569 +/- 3.26e-16] (diff = [6.46145e-10 +/- 3.36e-16])
+      F41 margin = 4^s * F32/E2_exact = [0.00723153486399058 +/- 2.37e-19]
+[3] Task 3b: Factorial 3x3 ablation across Tail Method x Cutoff N on F41's 1/2000 grid...
+    1_Z3_density1_N19881_141sq                     -> k_hi = 4413 (4413/2000 = 2.2065), S_UB(k_hi) = [0.999132750031 +/- 4.69e-13]
+    2_Z3_density1_N20000_F41_actual                -> k_hi = 4413 (4413/2000 = 2.2065), S_UB(k_hi) = [0.999041718353 +/- 9.80e-14]
+    3_Z3_density1_N20164_142sq_h117N               -> k_hi = 4413 (4413/2000 = 2.2065), S_UB(k_hi) = [0.998917809405 +/- 4.87e-13]
+    4_CubeIntegral_mod4_dens1_8_N20000_F41N        -> k_hi = 4392 (4392/2000 = 2.1960), S_UB(k_hi) = [0.999545365886 +/- 6.28e-14]
+    5_Abel_tail3_dens1_8_N19881_141sq_below_F41N   -> k_hi = 4392 (4392/2000 = 2.1960), S_UB(k_hi) = [0.999257359443 +/- 1.71e-13]
+    6_Abel_tail3_dens1_8_N20164_142sq_h117_actual  -> k_hi = 4392 (4392/2000 = 2.1960), S_UB(k_hi) = [0.999253897086 +/- 4.24e-13]
+[4] Task 4: Exhaustive verification of hashes, replay outputs, pc_bridge_output.txt, PC.md, and RESULT_PC.md...
+    Hash checks: 6/6 RESULT_PC.md hashes OK; all PINCE entries in root SHA256SUMS OK.
+    Replay checks: h117_replay_output.json type-strict equal (except seconds=7.7 vs 11.2); f41_v3_replay_output.txt lines 1..12 identical.
+    Rounding audit highlights:
+      S_zns(2.195): exact 142^2 bounds = [1.000884695175, 1.001284748950]
+        outward 6dp = ('1.000884', '1.001285'), PC.md:37 wrote [1,000885 ; 1,001285] (lower bound rounded UP/inward by +3.05e-7)
+      S_zns(2.196): exact 142^2 bounds = [0.998857504547, 0.999253897086]
+        outward 6dp = ('0.998857', '0.999254'), PC.md:37,47 wrote [0,998858 ; 0,999254] (lower bound rounded UP/inward by +4.95e-7)
+      tail/first(2.196): exact 142^2 bounds = [0.0029834670, 0.0033798595]
+        outward 6dp = ('0.002983', '0.003380'), pc_bridge_output.txt & PC.md:47 wrote [0.002983, 0.003380] (lower bound rounded UP/inward from 0.002983467... -> 0.002983 is actually DOWN/outward, upper bound 0.003379859... -> 0.003380 is UP/outward!)
+
+ALL CHECKS PASSED in 12.47s. Wrote $REPO/experiments/PINCE/PC/V2_agy/v2_ablation_and_claims_results.json

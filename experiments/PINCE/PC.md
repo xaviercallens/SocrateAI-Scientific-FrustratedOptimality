@@ -1,7 +1,7 @@
 # PC — Blende : 2,196 (PR 57) ou 2,2065 (F41) ?
 
 28 déc. 2026. Producteur : Claude (Claude Code, machine de Xav). Lot PC du PREREG `prereg/PINCE` (sha256
-ad87494ed4f984b3…). Lecture et rejeu seulement. Aucun palier n'est posé ; la vérification V2 (agy) est due.
+ad87494ed4f984b3…). Lecture et rejeu seulement. Aucun palier n'est posé ; V2 faite par agy sur 3eb59c9 : accept_with_notes (fin du fichier).
 `paper/` n'a pas été touché.
 
 ## Réponse
@@ -32,7 +32,7 @@ F32 (`experiments/F32_dominance/E1/dom_arb.py:9-14`, `80afd14`) fait le même ca
 
 1. **h117.py** (PR 57), `python3 h117.py` dans `experiments/XCHECK_ramanujan_round10/` : rc = 0 en 8 s. La sortie
    est identique à `outputs/h117_output.json`, au champ `seconds` près (`PC/h117_replay_output.json`).
-   S_zns(2,195) ∈ [1,000885 ; 1,001285] > 1 et S_zns(2,196) ∈ [0,998858 ; 0,999254] < 1 ; témoin K3 : S_zns(2,2065) ∈ [0,97793 ; 0,97830].
+   S_zns(2,195) ∈ [1,000884 ; 1,001285] > 1 et S_zns(2,196) ∈ [0,998857 ; 0,999254] < 1 ; témoin K3 : S_zns(2,2065) ∈ [0,97793 ; 0,97830].
 2. **dom_diamond_v3.py** (F41), python-flint 0.9.0, 200 bits, sur une copie isolée : rc = 0 en 43 s. La sortie est
    identique à `E1/v3_run_output.txt` ; seule la ligne de durée ajoutée par `time` diffère (`PC/f41_v3_replay_output.txt`).
    k = 4413, σ_dom = 2,2065, marge [0,007231534864 ± 9,44e-15] ; tous les contrôles passent.
@@ -43,7 +43,7 @@ F32 (`experiments/F32_dominance/E1/dom_arb.py:9-14`, `80afd14`) fait le même ca
 | | partielle / premier terme | queue / premier terme | S |
 |---|---|---|---|
 | F41 | 0,99586 (n ≤ 20 000) | 0,026496 | 1,02235 > 1, marge négative |
-| h117 | (n ≤ 20 164) | [0,002983 ; 0,003380] | [0,998858 ; 0,999254] < 1 |
+| h117 | [0,995874 ; 0,995875] (n ≤ 20 164) | [0,002983 ; 0,003380] | [0,998857 ; 0,999254] < 1 |
 
 Sans queue, F41 donnerait déjà 0,99586 < 1. Tout l'écart vient donc de la queue : 0,0265 / 0,0032 ≈ 8, soit le
 rapport des densités (ℤ³ entier contre 1/8).
@@ -74,3 +74,12 @@ PC1 est donc **tenue par sa seconde branche**. Son cadre (« même quantité ⇒
 ## Non fait
 
 PA et PB ne sont pas commencés (arrêt à la fin du lot PC). `estim_nacl.py` est copié tel que reçu ; il n'est **pas** exécuté.
+
+## Vérification V2 et corrections (28 déc. 2026)
+
+Rapport : `PC/V2_agy/REPORT.md` (agy, Gemini Carbon High, commit 3eb59c9). Verdict : **accept_with_notes**. agy a redérivé `tail3` sur
+papier (encadrement valable des deux côtés), l'a testé jusqu'à n = 10⁶, a recalculé S avec deux bibliothèques et confirme que tout l'écart vient de la queue.
+Corrigé ensuite : deux bornes basses arrondies vers l'intérieur (1,000885 → 1,000884 ; 0,998858 → 0,998857) ; `pc_bridge.py` rendait
+rc = 0 même avec un coefficient faussé (il échoue maintenant : mutant rejoué, rc = 1) et n'imprimait pas la somme partielle de h117.
+Note F3 (sans effet sur le résultat) : F32 ajoute 1e-8 aussi au premier coefficient, ce qui décale sa marge de +6,5·10⁻¹⁰ du mauvais côté.
+Ces corrections sont du texte de producteur : elles ne sont pas couvertes par le rapport.

@@ -1,0 +1,31 @@
+{
+  "mutants": {
+    "M1_pc_bridge_corrupt_shell11": {
+      "first_output_line": "N41 = 20000  N117 = 20164  coefficient mismatches for n <= N41: 1 [11]",
+      "killed_by_exit_code": false,
+      "rc": 0
+    },
+    "M2_h117_optimistic_density_1_16": {
+      "killed_by_exit_code": true,
+      "rc": 1,
+      "zns_consistent_71_vs_142": false
+    }
+  },
+  "replays": {
+    "dom_diamond_v3_isolated": {
+      "byte_identical": true,
+      "rc": 0,
+      "wall_seconds": 39.08
+    },
+    "h117": {
+      "exact_match_except_seconds": true,
+      "rc": 0,
+      "wall_seconds": 5.83
+    },
+    "pc_bridge": {
+      "byte_identical": true,
+      "rc": 0,
+      "wall_seconds": 10.47
+    }
+  }
+}
