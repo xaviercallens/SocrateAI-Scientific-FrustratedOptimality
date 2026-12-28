@@ -1,0 +1,49 @@
+Grille : |xi| <= 20.0, pas 0.125, 59 abscisses de 11.5 a 12.4 ; coupures P : [2000, 6325, 10000, 89443, 100000, 632456, 1000000, 3162278, 10000000, 100000000]
+K2 normalisation (probabilite du grand rectangle = 1 a 1e-6) et bord de grille negligeable : FAIL max |1 - p| = 8.4e-06, bord 2.0e-02
+
+ h | fenetre | P | densite c (zeros par unite de hauteur) | attendu | observe (candidats du balayage L4) | rapport
+ 10 | ]2e+03, 2e+04] | 6325 | 1.0844e-02 | 195.20 | 110 | 1.775 (part sous le plancher 38%)
+ 10 | ]2e+04, 4e+05] | 89443 | 1.8997e-02 | 7219.01 | 7125 | 1.013 (part sous le plancher 38%)
+ 10 | ]4e+05, 1e+06] | 632456 | 2.5216e-02 | 15129.38 | 14918 | 1.014 (part sous le plancher 38%)
+ 12 | ]2e+03, 2e+04] | 6325 | 1.2650e-04 | 2.28 | 0 | nan (part sous le plancher 40%)
+ 12 | ]2e+04, 4e+05] | 89443 | 1.8692e-04 | 71.03 | 8 | 8.879 (part sous le plancher 40%)
+ 12 | ]4e+05, 1e+06] | 632456 | 2.1403e-04 | 128.42 | 35 | 3.669 (part sous le plancher 40%)
+ 13 | ]2e+03, 2e+04] | 6325 | 8.7310e-06 | 0.16 | 0 | nan (part sous le plancher 44%)
+ 13 | ]2e+04, 4e+05] | 89443 | 1.2638e-05 | 4.80 | 0 | nan (part sous le plancher 44%)
+ 13 | ]4e+05, 1e+06] | 632456 | 1.4096e-05 | 8.46 | 1 | 8.458 (part sous le plancher 44%)
+
+L6-a : h = 10, trois comptes a un facteur 2 pres : oui ; h = 12, total attendu 201.73 pour 43 observes, a un facteur 3 pres : non
+L6-a : MANQUEE
+
+Constat (sans effet sur le verdict) : attendu par fenetre selon la coupure P
+ h = 10 ]2e+03, 2e+04] observe 110 : P=2e+03: 136 ; P=6e+03: 195 ; P=1e+04: 220 ; P=9e+04: 342 ; P=1e+05: 348 ; P=6e+05: 454 ; P=1e+06: 480 ; P=3e+06: 545 ; P=1e+07: 610 ; P=1e+08: 735
+ h = 10 ]2e+04, 4e+05] observe 7125 : P=2e+03: 2.87e+03 ; P=6e+03: 4.12e+03 ; P=1e+04: 4.64e+03 ; P=9e+04: 7.22e+03 ; P=1e+05: 7.35e+03 ; P=6e+05: 9.58e+03 ; P=1e+06: 1.01e+04 ; P=3e+06: 1.15e+04 ; P=1e+07: 1.29e+04 ; P=1e+08: 1.55e+04
+ h = 10 ]4e+05, 1e+06] observe 14918 : P=2e+03: 4.54e+03 ; P=6e+03: 6.51e+03 ; P=1e+04: 7.32e+03 ; P=9e+04: 1.14e+04 ; P=1e+05: 1.16e+04 ; P=6e+05: 1.51e+04 ; P=1e+06: 1.6e+04 ; P=3e+06: 1.82e+04 ; P=1e+07: 2.03e+04 ; P=1e+08: 2.45e+04
+ h = 12 ]2e+03, 2e+04] observe 0 : P=2e+03: 1.63 ; P=6e+03: 2.28 ; P=1e+04: 2.51 ; P=9e+04: 3.36 ; P=1e+05: 3.4 ; P=6e+05: 3.85 ; P=1e+06: 3.94 ; P=3e+06: 4.11 ; P=1e+07: 4.25 ; P=1e+08: 4.42
+ h = 12 ]2e+04, 4e+05] observe 8 : P=2e+03: 34.5 ; P=6e+03: 48.1 ; P=1e+04: 52.9 ; P=9e+04: 71 ; P=1e+05: 71.8 ; P=6e+05: 81.3 ; P=1e+06: 83.1 ; P=3e+06: 86.9 ; P=1e+07: 89.7 ; P=1e+08: 93.4
+ h = 12 ]4e+05, 1e+06] observe 35 : P=2e+03: 54.4 ; P=6e+03: 75.9 ; P=1e+04: 83.5 ; P=9e+04: 112 ; P=1e+05: 113 ; P=6e+05: 128 ; P=1e+06: 131 ; P=3e+06: 137 ; P=1e+07: 142 ; P=1e+08: 147
+ h = 13 ]2e+03, 2e+04] observe 0 : P=2e+03: 0.11 ; P=6e+03: 0.157 ; P=1e+04: 0.173 ; P=9e+04: 0.227 ; P=1e+05: 0.229 ; P=6e+05: 0.254 ; P=1e+06: 0.258 ; P=3e+06: 0.266 ; P=1e+07: 0.271 ; P=1e+08: 0.278
+ h = 13 ]2e+04, 4e+05] observe 0 : P=2e+03: 2.33 ; P=6e+03: 3.32 ; P=1e+04: 3.65 ; P=9e+04: 4.8 ; P=1e+05: 4.84 ; P=6e+05: 5.36 ; P=1e+06: 5.44 ; P=3e+06: 5.61 ; P=1e+07: 5.73 ; P=1e+08: 5.86
+ h = 13 ]4e+05, 1e+06] observe 1 : P=2e+03: 3.68 ; P=6e+03: 5.24 ; P=1e+04: 5.77 ; P=9e+04: 7.58 ; P=1e+05: 7.65 ; P=6e+05: 8.46 ; P=1e+06: 8.59 ; P=3e+06: 8.86 ; P=1e+07: 9.05 ; P=1e+08: 9.26
+
+Constat : part des zeros a droite de 11.99 (integrale jusqu'a 12.40), h = 10 : P=6e+03: +0.01% ; P=9e+04: +-0.00% ; P=6e+05: +-0.01%
+
+L6-b : fenetre ]1e6, 1e7], P = 3162278
+ h | densite c | attendu sur 9e6 | intervalle de Poisson a 95 % | hauteur typique du premier zero (1/c) | part sous le plancher
+ 14 | 6.913e-07 | 6.22 | [2, 12] | 1.45e+06 | 51%
+ 16 | 1.142e-08 | 0.103 | [0, 1] | 8.75e+07 | 64%
+ 18 | 1.070e-08 | 0.0963 | [0, 1] | 9.34e+07 | 65%
+ 22 | 1.461e-09 | 0.0131 | [0, 0] | 6.85e+08 | 60%
+ 25 | 4.558e-10 | 0.0041 | [0, 0] | 2.19e+09 | 75%
+ 30 | 5.697e-11 | 0.000513 | [0, 0] | 1.76e+10 | 77%
+ 46 | 1.942e-10 | 0.00175 | [0, 0] | 5.15e+09 | 61%
+K4 mutant sans |Lambda'|^2 : sort de la fenetre facteur 2 pour h = 10 : PASS rapports [0.0195, 0.0084, 0.0071]
+K3 : calcul incomplet 2 abscisses sur 13
+Constat : pas en abscisse 0.01 contre 0.02 sur c(10, P = 89443) : ecart relatif 4.40e-03
+K1 : sigma = 11.52, P = 6325, 1000000 tirages ; E|Lambda'|^2 = 29.1717
+  rectangle ((-0.5, 0.5), (-0.5, 0.5)) : probabilite Fourier 0.123157 / tirage 0.123073 (ecart 0.07%) ; E[|Lambda'|^2 ; R] Fourier 1.61284 / tirage 1.61363 (ecart 0.05%)
+  rectangle ((0.0, 2.0), (1.5, 4.5)) : probabilite Fourier 0.039887 / tirage 0.040043 (ecart 0.39%) ; E[|Lambda'|^2 ; R] Fourier 1.95967 / tirage 1.97356 (ecart 0.70%)
+  rectangle ((-2.0, -0.5), (-1.0, 1.0)) : probabilite Fourier 0.202957 / tirage 0.202806 (ecart 0.07%) ; E[|Lambda'|^2 ; R] Fourier 4.60815 / tirage 4.58376 (ecart 0.53%)
+K1 : PASS
+k1 exit 0
+controles en echec : ['K2 normalisation (probabilite du grand rectangle = 1 a 1e-6) et bord de grille negligeable']
