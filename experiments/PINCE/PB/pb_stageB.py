@@ -127,9 +127,14 @@ def small_sum(s, What, nodes):
         parts = pool.map(_partial, [(S, cuts[k], cuts[k + 1], ns) for k in range(4 * jobs)])
     return sum((acb(arb(r), arb(i)) for r, i in parts), acb(0))
 
+def amax(a, b):
+    """Upper bound of max(a, b) for two balls."""
+    a, b = a.upper(), b.upper()
+    return a if a > b else b
+
 # ---------- the series ----------
 def F(s, t0, U, b, log):
-    s = acb(s); sig = s.real.lower()
+    s = acb(s); sig = s.real.lower(); sigU = s.real.upper()
     assert sig > arb(1.5), "Re s must exceed 3/2"
     W, What, Wmax, SAW = make_weight(s)
     t0 = arb(t0); N = len(b) - 1
@@ -140,14 +145,15 @@ def F(s, t0, U, b, log):
         y = PI * n * t0
         direct += W(n) * b[n] * (PI * n) ** (-s) * acb(y).gamma_upper(s)
     e = (-PI * t0).exp()
-    assert (PI * N * t0) > 2 * (sig - 1)
-    ratio = e * (1 + arb(1) / N).sqrt()
-    TAIL_D = Wmax * 108 / PI * t0 ** (sig - 1) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio)
+    assert t0 > 0 and (PI * N * t0) > 2 * (sigU - 1)
+    ratio = e * (1 + arb(1) / N).sqrt(); assert ratio < 1
+    TAIL_D = Wmax * 108 / PI * amax(t0 ** (sig - 1), t0 ** (sigU - 1)) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio)
     # t < t0, u = 1/t in [1/t0, U]
     c = PI / (4 * q * q); assert (c / t0) >= 1 or True
-    U = arb(U); assert c * U >= 1
+    U_exact = repr(float(U)); U = arb(U_exact); assert c * U >= 1
     # Gauss-Legendre on [u, 2u] with the a-priori bound of Trefethen (ATAP, Thm 19.3):
-    # |I - I_n| <= (64/15) M rho^(-2n) / (rho^2 - 1) * (half length), M = sup of |f| on the Bernstein ellipse E_rho.
+    # |I - I_n| <= (64/15) M rho^(-2n) / (rho^2 - 1) * (half length), M = sup of |f| on the Bernstein ellipse E_rho, where I_n
+    # has n + 1 nodes: with GLn nodes, n = GLn - 1 (fixed 28 Dec after V2 agy F1; the first version used n = GLn, 16 times too small).
     # On E_rho (rho = 4) around [u, 2u]: Re z >= 0.4375 u, |z| <= 2.5625 u.  For Re z > 0 the Poisson bounds above hold with
     # |z| in place of u and E(Re z) <= min(sqrt(pi/(c Re z))/2, e^(-c Re z)/(1 - e^(-3 c Re z))).
     RHO = arb(4); GLn = int(opt.get("gl", 40)); GL = [arb.legendre_p_root(GLn, k, weight=True) for k in range(GLn)]
@@ -160,25 +166,25 @@ def F(s, t0, U, b, log):
         rez = arb(u1) * arb("0.4375"); absz = arb(u2) * arb("1.28125")
         E = Ebound(rez)
         phi = 8 * absz ** arb(1.5) * E ** 3 if X == "nacl" else arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
-        return rez ** (-sig - 1) * phase * SAW * phi
+        return amax(rez ** (-sig - 1), rez ** (-sigU - 1)) * phase * SAW * phi
     nodes = []; u1 = 1 / t0; nseg = 0; QERR = arb(0)
     while u1 < U:
         u2 = min(u1 * 2, U); h = (u2 - u1) / 2; m = (u2 + u1) / 2
         for xk, wk in GL:
             u = m + h * xk
             nodes.append((1 / acb(u), h * wk * (-(s + 1) * acb(u).log()).exp()))
-        QERR += arb(64) / 15 * Mbound(u1, u2) * RHO ** (-2 * GLn) / (RHO ** 2 - 1) * h
+        QERR += arb(64) / 15 * Mbound(u1, u2) * RHO ** (-2 * (GLn - 1)) / (RHO ** 2 - 1) * h
         u1 = u2; nseg += 1
     small = small_sum(s, What, nodes)
-    small += acb(arb(0, QERR), arb(0, QERR))
+    QERR = QERR.upper(); small += acb(arb(0, QERR), arb(0, QERR))
     K = arb(64) if X == "nacl" else arb(75)
     TAIL_U = SAW * K / c * (-c * U).exp()
     lam = direct + small - W(0) * t0 ** s / s
-    tail = TAIL_D + TAIL_U
+    tail = (TAIL_D + TAIL_U).upper()
     lam += acb(arb(0, tail), arb(0, tail))
     val = lam * PI ** s * s.rgamma()
-    log.update({"t0": str(t0), "N": N, "U": U.str(5), "segments": nseg, "TAIL_D": TAIL_D.str(5), "TAIL_U": TAIL_U.str(5),
-                "Wmax": Wmax.str(8), "sum_abs_What": SAW.str(8), "QERR": QERR.str(5), "GLn": GLn})
+    log.update({"t0": str(t0), "N": N, "U": U.str(5), "U_exact": U_exact, "segments": nseg, "TAIL_D": TAIL_D.str(20),
+                "TAIL_U": TAIL_U.str(20), "Wmax": Wmax.str(8), "sum_abs_What": SAW.str(8), "QERR": QERR.str(20), "GLn": GLn})
     return val
 
 def main():

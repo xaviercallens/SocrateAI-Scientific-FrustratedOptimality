@@ -1,20 +1,20 @@
 	Command being timed: "taskset -c 4-7 nice -n 19 $PY -I pb_stageB.py nacl 3,5,11,17,29 B/B1_nacl_3_5_11_17_29.json 1.79 1.815 3 --jobs=4 --prec=128 --gl=28"
-	User time (seconds): 11823.52
-	System time (seconds): 0.96
-	Percent of CPU this job got: 244%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:20:37
+	User time (seconds): 12304.68
+	System time (seconds): 1.08
+	Percent of CPU this job got: 237%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:26:21
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 58516
+	Maximum resident set size (kbytes): 58904
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 157980
-	Voluntary context switches: 469
-	Involuntary context switches: 2289380
+	Minor (reclaiming a frame) page faults: 157538
+	Voluntary context switches: 439
+	Involuntary context switches: 2480089
 	Swaps: 0
-	File system inputs: 280
+	File system inputs: 272
 	File system outputs: 56
 	Socket messages sent: 0
 	Socket messages received: 0

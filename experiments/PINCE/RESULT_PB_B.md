@@ -1,7 +1,8 @@
 # PB, étage B — certificats Arb de racines réelles de séries tordues (28 déc. 2026)
 
 Producteur : Claude. Méthode, configurations et prédictions figées dans `ADDENDUM_PB_B_2026-12-28.md` (tag `prereg/PINCE-PB-B`,
-commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé ; V2 (agy) due.
+commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé. Première V2 (agy) : **reject** (§5) ; corrections faites
+le 28 déc. 2026, certificats refaits ; seconde V2 due.
 
 ## 1. Ce qui est certifié
 
@@ -9,14 +10,15 @@ commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé ; V
 |---|---|---|---|---|---|---|---|
 | B0 | CsCl | {11} | F(1,873) = +0,0076591314287563 ± 3·10⁻²⁸ | F(1,893) = −0,0075861581734336 ± 4·10⁻²⁸ | dans (1,873 ; 1,893) | 1,8549 | tenue |
 | B2 | CsCl | {7, 11, 19} | F(2,10) = +0,0108017380616337 ± 4·10⁻²⁸ | F(2,13) = −0,0106961684236386 ± 4·10⁻²⁸ | dans (2,10 ; 2,13) | 1,8549 | tenue |
-| B1 | NaCl | {3, 5, 11, 17, 29} | F(1,79) = +0,0957702954708 ± 5·10⁻¹⁴ | F(1,815) = −0,0855524747354 ± 5·10⁻¹⁴ | dans (1,79 ; 1,815) | 1,7521 | tenue (non aveugle : configuration du PREREG 0.3) |
+| B1 | NaCl | {3, 5, 11, 17, 29} | F(1,79) = +0,095770295471 ± 6·10⁻¹³ | F(1,815) = −0,085552474735 ± 7·10⁻¹³ | dans (1,79 ; 1,815) | 1,7521 | tenue (non aveugle : configuration du PREREG 0.3) |
 
 Les valeurs sont des boules Arb. Leur rayon contient la queue directe, la queue en u et l'erreur de quadrature, chacune bornée
 a priori (en-tête de `pb_stageB.py`). Le vérificateur `pb_check.py` recalcule ces trois bornes à partir des paramètres stockés.
-Il accepte les trois certificats (B1 sur `B/B1_nacl_bracket.json`, les deux bornes seules) et refuse les huit mutants (`B/check_output.txt`).
+Les rayons sont arrondis vers le haut. Il accepte les trois certificats (B1 sur `B/B1_nacl_bracket.json`, les deux bornes extraites du
+fichier à trois points, ou sur `B/B1_nacl_3_5_11_17_29.json 1.79 1.815`) et refuse les 33 mutants (`B/check_output.txt`, §2).
 
-**Conséquence (conditionnelle à un théorème publié, non formalisé).** Righetti, arXiv:1601.05212, Th. B (`literature.md`) s'applique
-ici : un zéro réel de F_χ avec σ₀ > 3/2 donne des zéros de Z de parties réelles aussi proches qu'on veut de σ₀. D'où
+**Conséquence, à deux conditions.** (i) La relation de Hecke de §3, dont dépendent les coefficients de toutes les séries tordues, et
+(ii) Righetti, arXiv:1601.05212, Th. B (`literature.md`), théorème publié, non refait ni formalisé ici. Sous ces deux conditions : un zéro réel de F_χ avec σ₀ > 3/2 donne des zéros de Z de parties réelles aussi proches qu'on veut de σ₀. D'où
 **σ*(CsCl) ≥ 2,10**, contre le demi-plan sans zéro certifié 2,310 : la pince de CsCl est **[2,10 ; 2,310]**.
 Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,24 : la pince de NaCl est **[1,79 ; 2,24]**. Cette configuration était déjà nommée dans le PREREG (0.3) : ce certificat n'est pas une prédiction aveugle. L'énoncé Lean de ce pont (`lean/Harmonic/BohrBridge.lean`, P4) n'est pas prouvé.
 
@@ -26,10 +28,10 @@ Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,2
 |---|---|
 | C-direct, CsCl {11}, σ = 3 | évaluateur −0,155744710333978 ; somme directe (flottant, N = 3·10⁵) −0,155744710334 |
 | C-direct, CsCl {7, 11, 19}, σ = 3 | −0,147210978413810 contre −0,147210978415 |
-| C-direct, NaCl {3, 5, 11, 17, 29}, σ = 3 | −4,031534892839 ± 4·10⁻¹³ contre −4,031534892835 |
+| C-direct, NaCl {3, 5, 11, 17, 29}, σ = 3 | −4,03153489284 ± 2·10⁻¹² contre −4,031534892835 (somme directe flottante, sans borne de troncature rigoureuse) |
 | C-vac, NaCl, T = ∅, s = 1,75209738616538 + 9,41645709877172 i | \|Z(s)\| = 3,1·10⁻¹⁴ ; dérivée (différence centrée, h = 10⁻²⁰) ≈ −6,37 − 1,84 i ; pas de Newton 4,7·10⁻¹⁵ < 10⁻¹² : **tenu** |
 | C-vac, NaCl, T = ∅, σ = 3 | −4,788443713891422 contre −4,788443713891 (somme directe) |
-| C-mut (queue divisée par deux, PREREG) | TAIL_U, TAIL_D, QERR divisés par deux, et signe recopié, sur B0 et B2 : **8 mutants sur 8 refusés** |
+| C-mut (queue divisée par deux, PREREG, étendu après la V2) | 11 mutants par certificat (TAIL_U, TAIL_D, QERR divisés par deux ; signe recopié ; rayon sous les bornes ; q forgé ; premier ajouté à q constant ; points inversés ; points égaux ; t₀ minuscule avec N = 1 ; U réduit), sur B0, B1 et B2 (`PB/pb_mutants.py`) : **33 mutants sur 33 refusés** |
 | C-mut2 (facteur 2 retiré de β_p, γ_p) | −0,173512 contre −0,155745 : **échoue à C-direct, comme attendu** |
 | C-neg (A₂) | non refait à l'étage B (limite dite dans l'addendum) ; étage X : 0/1024 |
 | C-fourier (auto-contrôle) | Ŵ par restes chinois redonne W(n) à 2^{30−prec} près. Le seuil était trop strict pour le calcul NaCl à 128 bits (écart 1,3·10⁻³⁰, marqué « false ») et a été corrigé après coup. |
@@ -52,7 +54,29 @@ Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,2
 
 ## 4. Coût mesuré
 
-B0 : 2 s ; B2 : 147 s sur 4 cœurs ; NaCl : 3 points (1,79 ; 1,815 ; 3) en 1 h 21 sur 4 cœurs, 3,3 heures-cœur en tout, soit environ 1,1 heure-cœur par point (plafond : 24 par point, 72 pour le lot), à 128 bits et 28 nœuds de Gauss–Legendre.
+Après correction : B0 : moins de 1 s par point ; B2 : 120 s sur 4 cœurs ; NaCl : 3 points (1,79 ; 1,815 ; 3) en 1 h 26 sur 4 cœurs, 3,4 heures-cœur en tout, soit environ 1,1 heure-cœur par point (plafond : 24 par point, 72 pour le lot), à 128 bits et 28 nœuds de Gauss–Legendre.
 
 Reproduire : `$PY -I PB/pb_stageB.py cscl 11 B0.json 1.873 1.893` ; `$PY -I PB/pb_stageB.py cscl 7,11,19 B2.json 2.10 2.13 --jobs=4` ;
-`$PY -I PB/pb_stageB.py nacl 3,5,11,17,29 B1.json 1.79 1.815 3 --jobs=4 --prec=128 --gl=28` ; `$PY -I PB/pb_check.py <certificat>`.
+`$PY -I PB/pb_stageB.py nacl 3,5,11,17,29 B1.json 1.79 1.815 3 --jobs=4 --prec=128 --gl=28` ; `$PY -I PB/pb_check.py <certificat> [s_a s_b]`
+(les deux points sont à donner pour un fichier à trois points) ; `$PY -I PB/pb_mutants.py <certificat à deux points> <étiquette>`.
+
+## 5. Première V2 (agy) : reject, et corrections (28 déc. 2026)
+
+Rapport : `PB/V2_agy_B/REPORT.md` (commit relu 745038b ; chemins locaux masqués). La V2 confirme l'aveuglement, TAIL_D, TAIL_U, la
+majoration Mbound et les valeurs (26 chiffres sur B0, 22 sur B2, 5 à 7 sur les trois par une somme directe sans Hecke). Elle rejette
+les certificats pour les raisons suivantes, toutes traitées ici. Les signes et les encadrements restaient vrais, avec une marge
+supérieure à 10¹¹.
+
+| constat | gravité | correction |
+|---|---|---|
+| F1 : borne de quadrature 16 fois trop petite. Une règle à GLn nœuds est la règle I_n de Trefethen avec n = GLn − 1 : le facteur est ρ^{−2(GLn−1)}, pas ρ^{−2 GLn}. Sur B1, QERR dominait et dépassait les rayons publiés. | majeur | exposant corrigé dans `pb_stageB.py` et `pb_check.py` ; B0, B1, B2 refaits. Rayons de B1 : 5·10⁻¹⁴ → 6 et 7·10⁻¹³ ; σ = 3 : 2·10⁻¹². |
+| F2 : trous du vérificateur (q non relu, points inversés ou égaux, TAIL_D négatif hors domaine, U tronqué, marge 0,999) | moyen | `pb_check.py` réécrit : q = ∏T, premiers impairs distincts, deux points réels s_a < s_b, domaine des bornes (t₀ > 0, πNt₀ > 2(σ_sup − 1), rapport < 1), U stocké exact (`U_exact`), arrondis vers l'extérieur, sans marge. Les anciens certificats sans `U_exact` sont refusés. Chaque trou est un mutant (§2). |
+| F3 : mauvaise extrémité de boule pour rez < 1 dans Mbound et TAIL_D | mineur | on prend le maximum des deux extrémités (`amax`). |
+| F4 : §1 ne nommait qu'une condition ; rayon de σ = 3 arrondi vers le bas (4,08 → 4) ; commande de reproduction inopérante sur le fichier à trois points | mineur | deux conditions nommées ; arrondis vers le haut ; `pb_check.py <certificat> s_a s_b`. |
+| F5 : écarts à l'addendum non dits | note | voir ci-dessous. |
+
+**Écarts à l'addendum (F5).** L'addendum n'est pas modifié ; les écarts sont dits ici. (a) L'addendum annonçait `acb.integral` à 256 bits ;
+le code utilise Gauss–Legendre avec une borne de Bernstein écrite à la main, à 128 bits pour B1 (256 bits, la valeur par défaut, pour B0
+et B2). (b) L'addendum annonçait C-direct à N = 200 000 avec borne de troncature ; `cdirect_float.py` somme en flottant double
+jusqu'à N = 300 000, sans borne de troncature rigoureuse. C-direct est donc un contrôle de cohérence, pas une certification.
+(c) Le seuil de l'auto-contrôle C-fourier a été changé après coup (§2).

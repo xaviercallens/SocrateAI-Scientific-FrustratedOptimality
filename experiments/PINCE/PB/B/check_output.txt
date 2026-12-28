@@ -1,21 +1,37 @@
-B/B0_cscl_11.json: ACCEPT 
- rc=0
-B/B2_cscl_7_11_19.json: ACCEPT 
- rc=0
-B/mutants/B0_QERR_halved.json: REFUSE   s=[1.873000000: claimed QERR [2.308e-43 +/- 5.01e-48] < recomputed [4.616e-43 +/- 1.43e-47]   s=[1.893000000: claimed QERR [2.333e-43 +/- 3.51e-47] < r
- rc=1
+B/B0_cscl_11.json: ACCEPT  rc=0
+B/B2_cscl_7_11_19.json: ACCEPT  rc=0
+B/B1_nacl_bracket.json: ACCEPT  rc=0
+B/B1_nacl_3_5_11_17_29.json 1.79 1.815: ACCEPT 
+B/mutants/B0_extra_prime_same_q.json: REFUSE   q = 11 differs from prod T = 143 
+B/mutants/B0_forged_q.json: REFUSE   q = 1 differs from prod T = 11 
+B/mutants/B0_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
+B/mutants/B0_QERR_halved.json: REFUSE   s=[1.873000000: claimed QERR [3.693e-42 +/- 3.14e-46] < recomputed [7.385e-42 +/- 3.73e-46]   s=[1.893000000: claimed QERR [3.733e-42 +/- 3.77e-46] < recomputed [7.467e-42 +/- 2.48e-46] 
+B/mutants/B0_radius_below_bounds.json: REFUSE   s=[1.873000000: value radius [1.367e-43 +/- 4.16e-47] below the scaled error terms   s=[1.893000000: value radius [1.021e-42 +/- 2.58e-46] below the scaled error terms 
+B/mutants/B0_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 B/mutants/B0_same_sign.json: REFUSE   no sign change between the two points 
- rc=1
-B/mutants/B0_TAIL_D_halved.json: REFUSE   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 3e-105] < recomputed [1.793e-96 +/- 1.57e-101]   s=[1.893000000: claimed TAIL_D [8.962e-97 +/- 3e-105] < 
- rc=1
-B/mutants/B0_TAIL_U_halved.json: REFUSE   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.51e-70] < recomputed [9.938e-66 +/- 3.84e-70]   s=[1.893000000: claimed TAIL_U [4.971e-66 +/- 1.01e-70]
- rc=1
-B/mutants/B2_QERR_halved.json: REFUSE   s=[2.100000000: claimed QERR [3.933e-36 +/- 1.01e-40] < recomputed [7.866e-36 +/- 2.12e-40]   s=[2.130000000: claimed QERR [4.005e-36 +/- 3.01e-40] < r
- rc=1
+B/mutants/B0_t0_tiny_N1.json: REFUSE   s=[1.873000000: parameters outside the hypotheses of the bounds 
+B/mutants/B0_TAIL_D_halved.json: REFUSE   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 7.81e-102] < recomputed [1.793e-96 +/- 1.57e-101]   s=[1.893000000: claimed TAIL_D [8.962e-97 +/- 2.47e-101] < recomputed [1.792e-96 +/- 4.50e-10
+B/mutants/B0_TAIL_U_halved.json: REFUSE   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.50e-70] < recomputed [9.944e-66 +/- 3.00e-70]   s=[1.893000000: claimed TAIL_U [4.971e-66 +/- 9.53e-71] < recomputed [9.942e-66 +/- 1.91e-70] 
+B/mutants/B0_U_shrunk.json: REFUSE   s=[1.873000000: claimed TAIL_U [9.944e-66 +/- 3.00e-70] < recomputed [1.297e-13 +/- 1.62e-17]   s=[1.873000000: value radius [2.290e-28 +/- 3e-36] below the scaled error terms   s=[1.89300000
+B/mutants/B1_extra_prime_same_q.json: REFUSE   q = 81345 differs from prod T = 1057485 
+B/mutants/B1_forged_q.json: REFUSE   q = 1 differs from prod T = 81345 
+B/mutants/B1_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
+B/mutants/B1_QERR_halved.json: REFUSE   s=[1.790000000: claimed QERR [1.692e-14 +/- 8.44e-19] < recomputed [3.384e-14 +/- 1.69e-18]   s=[1.815000000: claimed QERR [1.699e-14 +/- 1.69e-18] < recomputed [3.398e-14 +/- 3.37e-18] 
+B/mutants/B1_radius_below_bounds.json: REFUSE   s=[1.790000000: value radius [3.450e-16 +/- 3e-24] below the scaled error terms   s=[1.815000000: value radius [3.460e-16 +/- 3e-24] below the scaled error terms 
+B/mutants/B1_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
+B/mutants/B1_same_sign.json: REFUSE   no sign change between the two points 
+B/mutants/B1_t0_tiny_N1.json: REFUSE   s=[1.790000000: parameters outside the hypotheses of the bounds 
+B/mutants/B1_TAIL_D_halved.json: REFUSE   s=[1.790000000: claimed TAIL_D [1.137e-96 +/- 4.63e-102] < recomputed [2.274e-96 +/- 9.23e-102]   s=[1.815000000: claimed TAIL_D [1.121e-96 +/- 7.03e-101] < recomputed [2.242e-96 +/- 1.41e-10
+B/mutants/B1_TAIL_U_halved.json: REFUSE   s=[1.790000000: claimed TAIL_U [7.866e-57 +/- 2.46e-61] < recomputed [1.573e-56 +/- 2.50e-60]   s=[1.815000000: claimed TAIL_U [7.792e-57 +/- 4.55e-61] < recomputed [1.558e-56 +/- 4.91e-60] 
+B/mutants/B1_U_shrunk.json: REFUSE   s=[1.790000000: claimed TAIL_U [1.573e-56 +/- 2.50e-60] < recomputed [0.0002052 +/- 1.99e-8]   s=[1.790000000: value radius [5.160e-13 +/- 4e-21] below the scaled error terms   s=[1.815000000
+B/mutants/B2_extra_prime_same_q.json: REFUSE   q = 1463 differs from prod T = 19019 
+B/mutants/B2_forged_q.json: REFUSE   q = 1 differs from prod T = 1463 
+B/mutants/B2_identical_points.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
+B/mutants/B2_QERR_halved.json: REFUSE   s=[2.100000000: claimed QERR [6.293e-35 +/- 3.70e-39] < recomputed [1.259e-34 +/- 4.74e-38]   s=[2.130000000: claimed QERR [6.408e-35 +/- 4.81e-39] < recomputed [1.282e-34 +/- 4.97e-38] 
+B/mutants/B2_radius_below_bounds.json: REFUSE   s=[2.100000000: value radius [4.680e-36 +/- 1.16e-41] below the scaled error terms   s=[2.130000000: value radius [3.560e-36 +/- 1.32e-41] below the scaled error terms 
+B/mutants/B2_reversed_bracket.json: REFUSE   the points are not in increasing order s_a < s_b (or overlap) 
 B/mutants/B2_same_sign.json: REFUSE   no sign change between the two points 
- rc=1
-B/mutants/B2_TAIL_D_halved.json: REFUSE   s=[2.100000000: claimed TAIL_D [8.992e-97 +/- 5.01e-101] < recomputed [1.799e-96 +/- 4.65e-100]   s=[2.130000000: claimed TAIL_D [8.986e-97 +/- 3e-105]
- rc=1
-B/mutants/B2_TAIL_U_halved.json: REFUSE   s=[2.100000000: claimed TAIL_U [5.969e-61 +/- 5.01e-65] < recomputed [1.195e-60 +/- 7.19e-65]   s=[2.130000000: claimed TAIL_U [5.966e-61 +/- 5.01e-65]
- rc=1
-B1_nacl_bracket: ACCEPT
+B/mutants/B2_t0_tiny_N1.json: REFUSE   s=[2.100000000: parameters outside the hypotheses of the bounds 
+B/mutants/B2_TAIL_D_halved.json: REFUSE   s=[2.100000000: claimed TAIL_D [8.993e-97 +/- 3.25e-101] < recomputed [1.799e-96 +/- 4.65e-100]   s=[2.130000000: claimed TAIL_D [8.986e-97 +/- 6.37e-102] < recomputed [1.797e-96 +/- 2.13e-10
+B/mutants/B2_TAIL_U_halved.json: REFUSE   s=[2.100000000: claimed TAIL_U [5.969e-61 +/- 3.99e-65] < recomputed [1.194e-60 +/- 1.21e-64]   s=[2.130000000: claimed TAIL_U [5.967e-61 +/- 3.72e-65] < recomputed [1.193e-60 +/- 3.26e-64] 
+B/mutants/B2_U_shrunk.json: REFUSE   s=[2.100000000: claimed TAIL_U [1.194e-60 +/- 1.21e-64] < recomputed [1.557e-8 +/- 3.51e-13]   s=[2.100000000: value radius [3.280e-28 +/- 3e-36] below the scaled error terms   s=[2.130000000

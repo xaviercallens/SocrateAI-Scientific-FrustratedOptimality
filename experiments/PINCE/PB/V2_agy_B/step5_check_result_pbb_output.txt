@@ -1,0 +1,24 @@
+=== 1. Cross-check Section 1 Table (Certified Brackets) ===
+  B0 s=1.873  : JSON=[0.007659131428756325957018466 +/- 2.29e-28]     | formatted_mid=+0.0076591314287563 (doc=+0.0076591314287563) | JSON_rad=2.290e-28 vs doc_rad=3.0e-28 (rad<=doc_rad: True)
+  B0 s=1.893  : JSON=[-0.007586158173433573748234063 +/- 3.65e-28]    | formatted_mid=-0.0075861581734336 (doc=-0.0075861581734336) | JSON_rad=3.650e-28 vs doc_rad=4.0e-28 (rad<=doc_rad: True)
+  B2 s=2.10   : JSON=[0.01080173806163369331819664 +/- 3.28e-28]      | formatted_mid=+0.0108017380616337 (doc=+0.0108017380616337) | JSON_rad=3.280e-28 vs doc_rad=4.0e-28 (rad<=doc_rad: True)
+  B2 s=2.13   : JSON=[-0.01069616842363858876172503 +/- 3.19e-28]     | formatted_mid=-0.0106961684236386 (doc=-0.0106961684236386) | JSON_rad=3.190e-28 vs doc_rad=4.0e-28 (rad<=doc_rad: True)
+  B1 s=1.79   : JSON=[0.0957702954708 +/- 5.00e-14]                   | formatted_mid=+0.0957702954708 (doc=+0.0957702954708) | JSON_rad=5.000e-14 vs doc_rad=5.0e-14 (rad<=doc_rad: True)
+  B1 s=1.815  : JSON=[-0.0855524747354 +/- 4.99e-14]                  | formatted_mid=-0.0855524747354 (doc=-0.0855524747354) | JSON_rad=4.990e-14 vs doc_rad=5.0e-14 (rad<=doc_rad: True)
+
+=== 2. Cross-check Section 2 Controls ===
+  C-direct CsCl {11} s=3      : -0.155744710333978 vs doc -0.155744710333978 | float: cscl T=(11,): direct twisted sum at s = 3, N = 300000: -0.155744710334
+  C-direct CsCl {7,11,19} s=3 : -0.147210978413810 vs doc -0.147210978413810 | float: cscl T=(7, 11, 19): direct twisted sum at s = 3, N = 300000: -0.147210978415
+  C-direct NaCl {3..29} s=3   : -4.031534892839 +/- 4.08e-13 vs doc -4.031534892839 +/- 4e-13 (note: 4.08e-13 rounded down to 4e-13!) | float: nacl T=(3, 5, 11, 17, 29): direct twisted sum at s = 3, N = 300000: -4.031534892835
+  C-vac NaCl T=() s=3         : -4.788443713891422 vs doc -4.788443713891422 | float: nacl T=(): direct twisted sum at s = 3, N = 300000: -4.788443713891
+  C-vac |Z(s0)|               : [3.10687e-14 +/- 4.12e-20] (doc: 3,1e-14)
+  C-vac Z'(s0) centered h=1e-20: ([-6.37086 +/- 4.44e-6]) + ([-1.83838 +/- 1.77e-6])i (doc: -6,37 - 1,84 i)
+  C-vac Newton step |Z/Z'|    : [4.68551e-15 +/- 7.83e-23] (doc: 4,7e-15 < 1e-12)
+  C-mut2 CsCl {11} nofactor2  : -0.173512 vs -0.155745 (doc: -0,173512 contre -0,155745)
+  C-fourier B1 NaCl           : {'max_abs_diff': '[1.2932e-30 +/- 3.60e-35]', 'ok': False} (doc: 1,3e-30, false)
+
+=== 3. Cross-check Section 4 Timings & Reproduction Commands ===
+  B0 total line: total 2s (doc: 2 s)
+  B2 total line: total 147s (doc: 147 s)
+  B1 NaCl CPU core-hours: 3.2846 h (1.0949 h/pt; doc: 3,3 h, ~1,1 h/pt; elapsed 1:20:37 ~ 1 h 21)
+  pb_check.py on 3-point B1_nacl_3_5_11_17_29.json -> rc=1: REFUSE |   no sign change between the two points

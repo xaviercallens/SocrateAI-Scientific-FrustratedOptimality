@@ -1,0 +1,30 @@
+=== 1. FLINT / Arb Semantics Checks ===
+  |th[1] - th2_direct| = [4.5128e-76 +/- 4.48e-81]
+  |th[2] - th3_direct| = [7.6168e-76 +/- 1.76e-81]
+  ball_x = [1e+0 +/- 0.251] -> arb(0, ball_x) = [+/- 1.26] rad = 1.250000003725290298461914062500000000000000000000000000000000000000000000000
+  str(90) round-trip contains original: True
+
+=== 2. Counterexample to RHO**(-2*GLn) in Trefethen ATAP Thm 19.3 ===
+  GLn= 1 (m= 2): actual |I - I_GLn| = [1.3333333 +/- 3.34e-8] | pb_stageB bound = [0.14277778 +/- 2.23e-9] (VIOLATED by [9.3385 +/- 2.15e-5]x!) | 16x corrected bound = [2.2844444 +/- 4.45e-8] (valid: True)
+  GLn= 2 (m= 4): actual |I - I_GLn| = [1.4222222 +/- 2.23e-8] | pb_stageB bound = [0.14222439 +/- 2.37e-9] (VIOLATED by [9.9998 +/- 4.75e-5]x!) | 16x corrected bound = [2.2755903 +/- 2.23e-8] (valid: True)
+  GLn=28 (m=56): actual |I - I_GLn| = [1.5570784 +/- 3.05e-8] | pb_stageB bound = [0.14222222 +/- 2.23e-9] (VIOLATED by [10.948 +/- 2.08e-4]x!) | 16x corrected bound = [2.2755556 +/- 4.45e-8] (valid: True)
+  GLn=40 (m=80): actual |I - I_GLn| = [1.5611302 +/- 3.68e-8] | pb_stageB bound = [0.14222222 +/- 2.23e-9] (VIOLATED by [10.977 +/- 3.04e-4]x!) | 16x corrected bound = [2.2755556 +/- 4.45e-8] (valid: True)
+
+=== 3. Dense Sampling of Integrand on Shifted Bernstein Ellipse m + h*E_4 ===
+  cscl T=[11] [1.0, 2.0]: min_Re_z=[0.437500 +/- 3e-11] (>= 0.437500), max_|z|=2.56250 (<= 2.56250), max_|f|=[10.7515 +/- 2.44e-5] <= Mbound=[3.41166e+6 +/- 2.39]
+  cscl T=[11] [64.0, 128.0]: min_Re_z=[28.0000 +/- 3e-9] (>= 28.0000), max_|z|=164.000 (<= 164.000), max_|f|=[0.000809864 +/- 1.05e-10] <= Mbound=[28.3411 +/- 2.42e-5]
+  cscl T=[11] [16384.0, 24650.0]: min_Re_z=[11734.4 +/- 0.0251] (>= 7168.00), max_|z|=[29299.6 +/- 0.0250] (<= [31582.8 +/- 0.0125]), max_|f|=[5.35735e-41 +/- 2.78e-48] <= Mbound=[1.15962e-24 +/- 1.85e-30]
+  nacl T=[3, 5] [1.0, 2.0]: min_Re_z=[0.437500 +/- 3e-11] (>= 0.437500), max_|z|=2.56250 (<= 2.56250), max_|f|=[9.98141 +/- 8.54e-7] <= Mbound=[1.64258e+7 +/- 21.1]
+  nacl T=[3, 5] [256.0, 512.0]: min_Re_z=[112.000 +/- 3e-8] (>= 112.000), max_|z|=656.000 (<= 656.000), max_|f|=[9.58685e-6 +/- 4.08e-12] <= Mbound=[1.03560 +/- 4.90e-6]
+
+=== 4. Impact of 16x QERR Correction on Certified JSON Files ===
+  File: B0_cscl_11.json (prec=256)
+    s=[1.8730000: stored v.rad=[2.290e-28 +/- 3e-36] | 1*QERR*scale=[4.134e-42 +/- 4.70e-46] | 16*QERR*scale=[6.615e-41 +/- 1.52e-45] | exceeds stored v.rad? False | corrected v.rad=[2.290e-28 +/- 3e-36] | sign safe? True
+    s=[1.8930000: stored v.rad=[3.650e-28 +/- 2e-36] | 1*QERR*scale=[4.247e-42 +/- 3.95e-46] | 16*QERR*scale=[6.796e-41 +/- 1.69e-45] | exceeds stored v.rad? False | corrected v.rad=[3.650e-28 +/- 2e-36] | sign safe? True
+  File: B2_cscl_7_11_19.json (prec=256)
+    s=[2.1000000: stored v.rad=[3.280e-28 +/- 3e-36] | 1*QERR*scale=[8.318e-35 +/- 1.15e-39] | 16*QERR*scale=[1.331e-33 +/- 1.02e-37] | exceeds stored v.rad? False | corrected v.rad=[3.280e-28 +/- 1.25e-33] | sign safe? True
+    s=[2.1300000: stored v.rad=[3.190e-28 +/- 3e-36] | 1*QERR*scale=[8.637e-35 +/- 1.66e-39] | 16*QERR*scale=[1.382e-33 +/- 1.07e-37] | exceeds stored v.rad? False | corrected v.rad=[3.190e-28 +/- 1.30e-33] | sign safe? True
+  File: B1_nacl_3_5_11_17_29.json (prec=128)
+    s=[1.7900000: stored v.rad=[5.000e-14 +/- 3e-22] | 1*QERR*scale=[1.767e-14 +/- 1.86e-18] | 16*QERR*scale=[2.827e-13 +/- 4.98e-17] | exceeds stored v.rad? True | corrected v.rad=[3.151e-13 +/- 2.22e-17] | sign safe? True
+    s=[1.8150000: stored v.rad=[4.990e-14 +/- 3e-22] | 1*QERR*scale=[1.813e-14 +/- 2.96e-18] | 16*QERR*scale=[2.901e-13 +/- 2.73e-17] | exceeds stored v.rad? True | corrected v.rad=[3.219e-13 +/- 5.73e-18] | sign safe? True
+    s=3.00000000: stored v.rad=[4.080e-13 +/- 3e-21] | 1*QERR*scale=[6.243e-14 +/- 3.09e-19] | 16*QERR*scale=[9.989e-13 +/- 1.52e-17] | exceeds stored v.rad? True | corrected v.rad=[1.344e-12 +/- 4.55e-16] | sign safe? True

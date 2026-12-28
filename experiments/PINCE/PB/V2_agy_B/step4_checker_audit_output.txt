@@ -1,0 +1,23 @@
+=== 1. Replay Producer Certificates & 8 Producer Mutants ===
+  [VALID]  B0_cscl_11.json            -> rc=0 : ACCEPT
+  [VALID]  B2_cscl_7_11_19.json       -> rc=0 : ACCEPT
+  [VALID]  B1_nacl_bracket.json       -> rc=0 : ACCEPT
+  [MUTANT] B0_QERR_halved.json        -> rc=1 : REFUSE |   s=[1.873000000: claimed QERR [2.308e-43 +/- 5.01e-48] < recomputed [4.616e-43 +/- 1.43e-47] |   s=[
+  [MUTANT] B0_TAIL_D_halved.json      -> rc=1 : REFUSE |   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 3e-105] < recomputed [1.793e-96 +/- 1.57e-101] |   s=
+  [MUTANT] B0_TAIL_U_halved.json      -> rc=1 : REFUSE |   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.51e-70] < recomputed [9.938e-66 +/- 3.84e-70] |   s
+  [MUTANT] B0_same_sign.json          -> rc=1 : REFUSE |   no sign change between the two points
+  [MUTANT] B2_QERR_halved.json        -> rc=1 : REFUSE |   s=[2.100000000: claimed QERR [3.933e-36 +/- 1.01e-40] < recomputed [7.866e-36 +/- 2.12e-40] |   s=[
+  [MUTANT] B2_TAIL_D_halved.json      -> rc=1 : REFUSE |   s=[2.100000000: claimed TAIL_D [8.992e-97 +/- 5.01e-101] < recomputed [1.799e-96 +/- 4.65e-100] |  
+  [MUTANT] B2_TAIL_U_halved.json      -> rc=1 : REFUSE |   s=[2.100000000: claimed TAIL_U [5.969e-61 +/- 5.01e-65] < recomputed [1.195e-60 +/- 7.19e-65] |   s
+  [MUTANT] B2_same_sign.json          -> rc=1 : REFUSE |   no sign change between the two points
+
+=== 2. Required New Wrong Certificates (Must Be Refused) ===
+  wrong_B1_radius_shrunk_10x.json        -> rc=1 : REFUSE |   s=[1.790000000: value radius [5.000e-15 +/- 3e-23] below the scaled error terms |   s=[1.815000000: value radius [4.990e-15 +/- 3e-23] below the scaled error terms
+  wrong_B0_different_T_stored_bounds.json -> rc=1 : REFUSE |   s=[1.873000000: claimed TAIL_D [1.793e-96 +/- 1.58e-101] < recomputed [1.797e-96 +/- 4.00e-100] |   s=[1.873000000: claimed TAIL_U [9.944e-66 +/- 3.00e-70] < recomputed [5.396e+6 +/- 36.2] |   s=[1.873000000: claimed QERR [4.616e-43 +/- 5.76e-48] < recomputed [2.563e-39 +/- 9.26e-44] |   s=[1.873000000: value radius [2.290e-28 +/- 3e-36] below the scaled error terms |   s=[1.893000000: claimed TAIL_D [1.792e-96 +/- 4.50e-100] < recomputed [1.796e-96 +/- 2.89e-100] |   s=[1.893000000: claimed TAIL_U [9.942e-66 +/- 1.91e-70] < recomputed [5.394e+6 +/- 2.59e+2] |   s=[1.893000000: claimed QERR [4.667e-43 +/- 2.80e-47] < recomputed [2.592e-39 +/- 4.50e-43] |   s=[1.893000000: value radius [3.650e-28 +/- 2e-36] below the scaled error terms
+  wrong_B0_T11_13_same_q_stored_bounds   -> rc=1 : REFUSE |   s=[1.873000000: claimed TAIL_D [1.793e-96 +/- 1.58e-101] < recomputed [1.797e-96 +/- 4.00e-100] |   s=[1.873000000: claimed TAIL_U [9.944e-66 +/- 3.00e-70] < recomputed [2.679e-65 +/- 1.73e-69] |   s=[1.873000000: claimed QERR [4.616e-43 +/- 5.76e-48] < recomputed [1.244e-42 +/- 3.35e-46] |   s=[1.893000000: claimed TAIL_D [1.792e-96 +/- 4.50e-100] < recomputed [1.796e-96 +/- 2.89e-100] |   s=[1.893000000: claimed TAIL_U [9.942e-66 +/- 1.91e-70] < recomputed [2.678e-65 +/- 3.26e-69] |   s=[1.893000000: claimed QERR [4.667e-43 +/- 2.80e-47] < recomputed [1.258e-42 +/- 1.12e-46]
+
+=== 3. Adversarial Loophole Proofs in pb_check.py ===
+  loophole1_unchecked_q.json (T=[7,11,19], forged q=1) -> rc=0 : ACCEPT
+  loophole2a_reversed_bracket.json (s_a=1.893 > s_b=1.873) -> rc=0 : ACCEPT
+  loophole2b_identical_s_opposite_values.json (s_a == s_b) -> rc=0 : ACCEPT
+  loophole3_negative_tail_d_zero_radius.json (v.rad() == 0!) -> rc=0 : ACCEPT
