@@ -1,0 +1,42 @@
+=== STEP 2: RED-TEAM NEW WRONG CERTIFICATES AGAINST e861727 pb_check.py ===
+Certified root sigma_0 of cscl T=[11]: [1.882892453404397509424294841067323019803428000, 1.882892453404397509424294841067323019803428004]
+
+[wc1] (S, MAJOR, 2-arg, unmodified pb_stageB.py): rc=0 (ACCEPT)
+  stored s_0      = [1.88289245340439750942429484107 +/- 4.01e-30]
+  stored value_re = [1.008704922e-30 +/- 2.98e-40] (claims > 0 at mid(s_0))
+  true F_chi(mid(s_0)) = [-2.0409997597917168054e-30 +/- 7.76e-51] (< 0! Bracket [mid(s_0), 1.893] has 0 roots!)
+
+[wc2] (S, MEDIUM, 4-arg CLI 1.88289245340439750942429484110 1.893): rc=0 (ACCEPT)
+  stored row0 s[0] = [1.88289245340439750942429484106 +/- 4.5e-29] (true F_chi(mid) = +5.58e-30 > 0, honestly in value_re)
+  queried CLI s_a  = 1.88289245340439750942429484110 > sigma_0 -> true F_chi(s_a) = [-2.49137848749597e-29 +/- 2.11e-45] < 0 (0 roots in [s_a, s_b]!)
+
+Adjacent 128-bit floats around sigma_0:
+  m128_lo   = 1.882892453404397509424294841067323019803360335 -> F = [5.15899224761e-41 +/- 1.23e-53] (> 0)
+  m128_half = 1.882892453404397509424294841067323019806299071 -> F = [-2.18897921839e-39 +/- 4.92e-51]
+  m128_hi   = 1.882892453404397509424294841067323019809237806 -> F = [-4.42954835927e-39 +/- 4.08e-51] (< 0)
+
+[wc3] (S, MEDIUM, 2-arg, plain-decimal bracket has 0 roots): rc=0 (ACCEPT)
+  written plain-decimal s endpoints: [1.88289245340439750942429484106732301980486354, 1.893]
+  true F_chi at exact s_plain = [-1.09449310557781e-39 +/- 9.22e-55] (same sign as other endpoint -> 0 roots in written decimal interval!)
+
+[wc4] (S, MEDIUM, 2-arg, B4-F4 prec=128->4096 edit ALONE flips [mid(s_0), mid(s_1)] to false): rc=0 (ACCEPT)
+  true F_chi(mid_4096(s_0)) = [-1.09449310557781e-39 +/- 9.22e-55], true F_chi(mid_4096(s_1)) = [-0.00758615817343357 +/- 3.75e-18] (SAME sign -> 0 roots in [mid(s_0), mid(s_1)]!)
+
+[wc5] (M, MINOR, 2-arg, 89%-overlapping s_0 and s_1 balls): rc=0 (ACCEPT)
+
+[wc6] (M, MINOR, 2-arg, prec=128 impossible sub-ulp vr=1e-75 under O(1) cancellation): rc=0 (ACCEPT)
+  [aux B4-F4 interaction] B4 wc3 (vr=1e-85 at s=1.873) + B4-F4 (prec=4096, diff=0): rc=0 (ACCEPT)
+
+[wc7] (M, MINOR, 2-arg, value_im zero-radius & 1e100000 ball + row mismatch + control chars): rc=0 (ACCEPT)
+
+[wc8] (M, MINOR, 4-arg 1.79 1.815, unselected row Re s=0.25, negative Wmax/U, zero bounds/radius): rc=0 (ACCEPT)
+
+=== SUMMARY OF 8 NEW WRONG CERTIFICATES ===
+  wc1  | (S) Soundness [MAJOR]  | wc1_unmodified_stageB_31digit_s_false_bracket_and_ball.json  -> rc=0 (ACCEPT)
+  wc2  | (S) Soundness [MEDIUM] | wc2_4arg_cli_overlap_false_root_bracket_true_mid_balls.json 1.88289245340439750942429484110 1.893 -> rc=0 (ACCEPT)
+  wc3  | (S) Soundness [MEDIUM] | wc3_plain_decimal_s_prec128_rounding_false_written_bracket.json  -> rc=0 (ACCEPT)
+  wc4  | (S) Soundness [MEDIUM] | wc4_B4_F4_prec_inflation_alone_flips_mid_bracket_to_false.json  -> rc=0 (ACCEPT)
+  wc5  | (M) Metadata [MINOR]   | wc5_overlapping_s_balls_undecided_interval_order.json  -> rc=0 (ACCEPT)
+  wc6  | (M) Metadata [MINOR]   | wc6_prec128_catastrophic_cancellation_impossible_1e75_radius.json  -> rc=0 (ACCEPT)
+  wc7  | (M) Metadata [MINOR]   | wc7_value_im_zero_radius_huge_ball_and_schema_anomalies.json  -> rc=0 (ACCEPT)
+  wc8  | (M) Metadata [MINOR]   | wc8_4arg_unselected_row_divergent_domain_negative_Wmax_zero_bounds.json 1.79 1.815 -> rc=0 (ACCEPT)

@@ -1,0 +1,28 @@
+=== TASK 1A: Certify CsCl T={11} root sigma_0 at 333-bit Arb precision ===
+  F_chi(lo) = [1.59229799241972643756229110023e-46 +/- 4.46e-76] positive? True
+  F_chi(hi) = [-3.65290105328602490571246630961e-45 +/- 4.58e-75] negative? True
+  Certified exact rational root bracket [ROOT_LO, ROOT_HI] width ~ 5e-45
+
+=== TASK 1B: pb_stageB.py input-ball -> stored decimal s-ball -> checker _sig containment ===
+  Verified 224 exact rational 4-stage inclusions:
+  s_in (pb_stageB) <= I_JSON(s.str(30)) <= checker _sig <= [outward_lo, outward_hi] : 100% PASS
+
+=== TASK 1C: Stress-test outward() across 2,000 adversarial endpoints & precisions ===
+  Verified 4583 adversarial outward() roundings in exact Fraction arithmetic: 100% PASS
+
+=== TASK 1D: End-to-end unmodified pb_stageB.py near-root & boundary test ===
+  pb_stageB --prec=128 on 31-digit s near root -> pb_check: rc=0 ACCEPT |   real root of F in [1.88289245340439750942429484106598981, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  Exact root containment in printed hull: True
+
+=== TASK 2: Re-run Fifth-Pass Wrong Certificates (V2_agy_B5/wrong_certs) ===
+  wc1 (2-arg, was B5-F1 MAJOR S): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.333e-30, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.88289245340439750942429484106598981, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc2 (2-arg default): REFUSE (rc=1) | REFUSE |   need exactly two points, found 3 (give s_a s_b)
+  wc2 (4-arg intended, was B5-F2 MEDIUM S): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=5.232e-29, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.88289245340439750942429484101499981, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc3 (2-arg, was B5-F3 MEDIUM S): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.898e-34, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000019] (outward hull of the two s balls)
+  wc4 (2-arg, was B5-F4 MEDIUM S): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.898e-34, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000019] (outward hull of the two s balls)
+  wc5 (2-arg, was B5-F5 MINOR M): REFUSE (rc=1) | REFUSE |   the s balls are not disjoint and in increasing order s_a < s_b
+  wc6 (2-arg, was B5-F6 MINOR M): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.898e-34, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000019] (outward hull of the two s balls)
+  wc7 (2-arg, was B5-F7 MINOR M): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=9.892e-03, margin_hi=1.011e-02) | ACCEPT |   real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc8 (2-arg default): REFUSE (rc=1) | REFUSE |   need exactly two points, found 3 (give s_a s_b)
+  wc8 (4-arg intended, was B5-F8 MINOR M): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.800e-34, margin_hi=1.800e-34) | ACCEPT |   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)
+  B5-FR1 valid_17points (4-arg 1.87 1.90): ACCEPT (rc=0) | hull_contains_true_root=True (margin_lo=1.289e-02, margin_hi=1.711e-02) | ACCEPT |   real root of F in [1.86999999999999999999999999999999951, 1.90000000000000000000000000000000049] (outward hull of the two s balls)

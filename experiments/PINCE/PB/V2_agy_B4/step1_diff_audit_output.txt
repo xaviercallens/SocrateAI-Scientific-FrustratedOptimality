@@ -1,0 +1,19 @@
+=== 1. Re-test V2_agy_B3/wrong_certs (B3-F1..F8) ===
+wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json: rc=1 -> REFUSE |   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint
+wc2_explicit_zero_radius_at_prec256.json: rc=1 -> REFUSE |   s=[1.873000000: stored U disagrees with U_exact
+wc3_negative_prec_clamped128_zero_radius.json: rc=1 -> REFUSE |   prec = -99999 is not an integer in [128, 4096]
+wc4_infinite_value_re_and_error_bounds.json: rc=1 -> REFUSE |   s=[1.873000000 TAIL_D = 'inf' is not a decimal or a ball
+wc5_complex_s_string_indexing_20_plus_9p416i.json: rc=1 -> REFUSE |   point 0: s is not a pair [Re s, Im s]
+wc6_empty_T_untwisted_boolean_q.json: rc=1 -> REFUSE |   T is not a nonempty set of distinct odd primes: []
+wc7_nonreal_value_im_failed_cfourier_diff_unbracketed.json: rc=1 -> REFUSE |   the C-fourier difference is above its threshold 2^(30 - prec)
+wc8_json_types_floats_booleans_unicode_digits.json: rc=1 -> REFUSE |   q = 11.0 differs from prod T = 11
+wc1 (4-arg 2.54 2.61): rc=1 -> REFUSE |   point 0 Re s = '[2.05 +/- 0.50]' is not pinpoint
+
+=== 2. Re-test V2_agy_B3/valid_refused (B3-FR1..FR2) + non-zero FR2 sibling ===
+valid1_t0_0p3_prec128.json: rc=0 -> ACCEPT
+valid2_t0_10_U_1638p4.json: rc=1 -> REFUSE |   s=[1.873000000: value interval contains 0 |   s=[1.873000000: stored sign_re 0 contradicts the value |   s=[1.893000000: value interval contains 0 |   s=[1.893000000: stored sign_re 0 contradicts the value |   no sign change between the two points
+valid_B3_FR2_t0_10_U_26214p4_accepted.json (stageB rc=0): check rc=0 -> ACCEPT
+
+=== 3. New False Refusals of Valid pb_stageB.py Certificates ===
+valid_fr1_31digit_s.json (stageB rc=0): check rc=1 -> REFUSE |   point 0 Re s = '[1.87312345678901234567890123457 +/- 2.21e-30]' is not pinpoint
+valid_fr2_multipoint_with_complex_control.json 1.873 1.893 (stageB rc=0): check rc=1 -> REFUSE |   point 2 is not real

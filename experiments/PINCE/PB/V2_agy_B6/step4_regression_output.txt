@@ -1,0 +1,28 @@
+=== TASK 4A: SHA256SUMS & Stage B Certificates Acceptance ===
+  sha256sum -c --quiet SHA256SUMS: rc=0  
+  B/B0_cscl_11.json: ACCEPT (rc=0)
+    hull=[1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward pad: lo=1.900e-34, hi=1.900e-34)
+  B/B2_cscl_7_11_19.json: ACCEPT (rc=0)
+    hull=[2.09999999999999999999999999999999949, 2.13000000000000000000000000000000031] (outward pad: lo=2.100e-34, hi=2.100e-34)
+  B/B1_nacl_bracket.json: ACCEPT (rc=0)
+    hull=[1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward pad: lo=1.800e-34, hi=1.800e-34)
+  B/B1_nacl_3_5_11_17_29.json 1.79 1.815: ACCEPT (rc=0)
+    hull=[1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward pad: lo=1.800e-34, hi=1.800e-34)
+
+=== TASK 4B: Valid Auxiliary / False-Refusal Regression Certificates (Passes 3-5) ===
+  V2_agy_B3/aux_certs/aux_unsorted_T_B2.json: ACCEPT (rc=0)
+  V2_agy_B3/valid_refused/valid1_t0_0p3_prec128.json: ACCEPT (rc=0)
+  V2_agy_B4/aux_certs/aux_unsorted_T_B1_nacl.json: ACCEPT (rc=0)
+  V2_agy_B4/valid_refused/valid_B3_FR2_t0_10_U_26214p4_accepted.json: ACCEPT (rc=0)
+  V2_agy_B4/valid_refused/valid_fr1_31digit_s.json: ACCEPT (rc=0)
+  V2_agy_B4/valid_refused/valid_fr2_multipoint_with_complex_control.json 1.873 1.893: ACCEPT (rc=0)
+  V2_agy_B5/valid_refused/valid_17points_4arg_refused.json 1.87 1.90: ACCEPT (rc=0)
+  Valid auxiliary certificates accepted: 7/7
+
+=== TASK 4C: PB/B/mutants Full Suite ===
+  PB/B/mutants refused: 127/127
+
+=== TASK 4D: Earlier Wrong Certificates (Passes 2, 3, 4) & Malformed CLI Calls ===
+  Passes 2-4 wrong certificates refused (excl. B4-wc4): 33/33
+  V2_agy_B4/wrong_certs/wc4 (stated B4-F4 limitation): ACCEPT (rc=0), hull=[1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048]
+  Malformed CLI invocations refused: 7/7

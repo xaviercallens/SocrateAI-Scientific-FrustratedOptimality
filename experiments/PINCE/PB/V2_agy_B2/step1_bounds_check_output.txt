@@ -1,0 +1,40 @@
+=== 1. Trefethen ATAP Thm 19.3 check on g(w) = T_{2*GLn}(w), rho = 4 ===
+  GLn= 1 (n= 0): |I - I_GL| = 1.33333333, new_bound = 2.28444444 (valid=True), old_bound = 0.14277778 (valid=False)
+  GLn= 2 (n= 1): |I - I_GL| = 1.42222222, new_bound = 2.27559028 (valid=True), old_bound = 0.14222439 (valid=False)
+  GLn= 4 (n= 3): |I - I_GL| = 1.48607710, new_bound = 2.27555556 (valid=True), old_bound = 0.14222222 (valid=False)
+  GLn=10 (n= 9): |I - I_GL| = 1.53385190, new_bound = 2.27555556 (valid=True), old_bound = 0.14222222 (valid=False)
+  GLn=28 (n=27): |I - I_GL| = 1.55707837, new_bound = 2.27555556 (valid=True), old_bound = 0.14222222 (valid=False)
+  GLn=40 (n=39): |I - I_GL| = 1.56113016, new_bound = 2.27555556 (valid=True), old_bound = 0.14222222 (valid=False)
+
+=== 2. Ebound(x) and TAIL_D / TAIL_U inequality checks ===
+  PASS: E(x) < a1(x) and E(x) < a2(x) for all tested c*x in [1e-6, 50]; E(u) < 2*exp(-c*u) for c*u >= 1.
+  PASS: Gamma(sigma, y) <= 2 y^(sigma-1) e^-y verified across boundary y = 2(sigma - 1).
+
+=== 3. F3 check: amax / up on ball exponents when base < 1 vs base > 1 ===
+  base=0.4375            : amax(b^(-s-1))=11.94169097, ball.upper()=11.94169104 (diff=-7.29e-08)
+  base=0.875             : amax(b^(-s-1))=1.49271137, ball.upper()=1.492711373 (diff=-2.29e-09)
+  base=1.0               : amax(b^(-s-1))=1, ball.upper()=1 (diff=0.00e+00)
+  base=1.75              : amax(b^(-s-1))=0.2206974264, ball.upper()=0.2206974272 (diff=-8.17e-10)
+  base=[0.4375 +/- 0.01] : amax(b^(-s-1))=12.79945999, ball.upper()=12.79945999 (diff=0.00e+00)
+  base=[2.5 +/- 0.1]     : amax(b^(-s-1))=0.09406534466, ball.upper()=0.09520153893 (diff=-1.14e-03)
+
+=== 4. Empirical Bernstein ellipse E_4 & GL error check on B0 (CsCl T={11}, s=1.873) ===
+  seg [1.0, 2.0]: emp_sup_E4 = 1.0752e+01 <= Mbound = 3.4117e+06 | GL4 err = 1.4993e-05 <= QERR4 = 1.1846e+02
+  seg [16.0, 32.0]: emp_sup_E4 = 5.7882e-03 <= Mbound = 1.4010e+03 | GL4 err = 2.1223e-07 <= QERR4 = 7.7833e-01
+  seg [256.0, 512.0]: emp_sup_E4 = 2.8471e-05 <= Mbound = 2.0535e-01 | GL4 err = 9.9351e-09 <= QERR4 = 1.8253e-03
+  seg [16384.0, 24649.9]: emp_sup_E4 = 5.3557e-41 <= Mbound = 1.1596e-24 | GL4 err = 3.1519e-52 <= QERR4 = 3.3282e-25
+
+=== 5. Independent bound recomputation vs stored JSONs (at 256-bit prec) ===
+  File: experiments/PINCE/PB/B/B0_cscl_11.json (prec=256, q=11)
+    s= 1.873: QERR_stored=7.3854e-42 vs rec=7.3854e-42 | scaled_req_rad=6.6150e-41 <= stored_v.rad=2.2900e-28 (ok=True)
+    s= 1.893: QERR_stored=7.4668e-42 vs rec=7.4668e-42 | scaled_req_rad=6.7958e-41 <= stored_v.rad=3.6500e-28 (ok=True)
+  File: experiments/PINCE/PB/B/B2_cscl_7_11_19.json (prec=256, q=1463)
+    s= 2.100: QERR_stored=1.2585e-34 vs rec=1.2585e-34 | scaled_req_rad=1.3309e-33 <= stored_v.rad=3.2800e-28 (ok=True)
+    s= 2.130: QERR_stored=1.2815e-34 vs rec=1.2815e-34 | scaled_req_rad=1.3819e-33 <= stored_v.rad=3.1900e-28 (ok=True)
+  File: experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json (prec=128, q=81345)
+    s= 1.790: QERR_stored=3.3838e-14 vs rec=3.3838e-14 | scaled_req_rad=2.8275e-13 <= stored_v.rad=5.1600e-13 (ok=True)
+    s= 1.815: QERR_stored=3.3983e-14 vs rec=3.3983e-14 | scaled_req_rad=2.9012e-13 <= stored_v.rad=6.5900e-13 (ok=True)
+    s= 3.000: QERR_stored=6.4430e-14 vs rec=6.4430e-14 | scaled_req_rad=9.9886e-13 <= stored_v.rad=1.6600e-12 (ok=True)
+  File: experiments/PINCE/PB/B/B1_nacl_bracket.json (prec=128, q=81345)
+    s= 1.790: QERR_stored=3.3838e-14 vs rec=3.3838e-14 | scaled_req_rad=2.8275e-13 <= stored_v.rad=5.1600e-13 (ok=True)
+    s= 1.815: QERR_stored=3.3983e-14 vs rec=3.3983e-14 | scaled_req_rad=2.9012e-13 <= stored_v.rad=6.5900e-13 (ok=True)

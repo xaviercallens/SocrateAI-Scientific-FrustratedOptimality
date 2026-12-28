@@ -1,0 +1,22 @@
+WC1: checker TAIL_D=[3.1514031 +/- 3.87e-9] < claimed=[3.3038066 +/- 3.78e-8] < true(1.55)=[3.4562100 +/- 2.85e-8]
+  default run: rc=0 (ACCEPT) | narrowed CLI [2.54, 2.61]: rc=0 (ACCEPT)
+WC2 (prec=256, explicit '+/- 0'): rc=0 (ACCEPT)
+WC3 (prec=-99999 clamped to 128, GLn=42, explicit '+/- 0'): rc=0 (ACCEPT)
+WC4 (value_re='[+/-inf +/- 1]', TAIL_D/U/QERR='inf'): rc=0 (ACCEPT)
+WC5 (s='20+9.416457i' and '30+9.416457i'): rc=0 (ACCEPT)
+WC6 (T=[], q=true): rc=0 (ACCEPT)
+WC7 (value_im=1000i, max_abs_diff=1e100, TAIL_D=1000>>rad): rc=0 (ACCEPT)
+WC8 (Unicode digits + booleans + truncated floats): rc=0 (ACCEPT)
+
+=== Auxiliary Diagnostics ===
+Aux A (Unsorted T=[19,11,7], q=1463): rc=0 (ACCEPT)
+
+SUMMARY: 8 distinct wrong certificates ACCEPTED (rc=0) by dc1c038 pb_check.py:
+  - wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json: rc=0 (and CLI 2.54 2.61 rc=0) -> ACCEPT
+  - wc2_explicit_zero_radius_at_prec256.json: rc=0 -> ACCEPT
+  - wc3_negative_prec_clamped128_zero_radius.json: rc=0 -> ACCEPT
+  - wc4_infinite_value_re_and_error_bounds.json: rc=0 -> ACCEPT
+  - wc5_complex_s_string_indexing_20_plus_9p416i.json: rc=0 -> ACCEPT
+  - wc6_empty_T_untwisted_boolean_q.json: rc=0 -> ACCEPT
+  - wc7_nonreal_value_im_failed_cfourier_diff_unbracketed.json: rc=0 -> ACCEPT
+  - wc8_json_types_floats_booleans_unicode_digits.json: rc=0 -> ACCEPT

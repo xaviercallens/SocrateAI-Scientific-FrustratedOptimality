@@ -1,0 +1,31 @@
+=== 1. Running pb_check.py on the four required certificate invocations ===
+  pb_check.py experiments/PINCE/PB/B/B0_cscl_11.json -> rc=0 (expected 0): ACCEPT
+  pb_check.py experiments/PINCE/PB/B/B2_cscl_7_11_19.json -> rc=0 (expected 0): ACCEPT
+  pb_check.py experiments/PINCE/PB/B/B1_nacl_bracket.json -> rc=0 (expected 0): ACCEPT
+  pb_check.py experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json 1.79 1.815 -> rc=0 (expected 0): ACCEPT
+  pb_check.py experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json -> rc=1 (expected 1): REFUSE |   need exactly two points, found 3
+  pb_check.py experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json 1.815 3 -> rc=1 (expected 1): REFUSE |   no sign change between the two points
+
+=== 2. Re-running B0 with pb_stageB.py into V2_agy_B2/replay_B0_cscl_11.json ===
+  PASS: B0 replay matches experiments/PINCE/PB/B/B0_cscl_11.json bitwise on all 15 non-timing fields.
+
+=== 3. Checking stored radii vs corrected scaled bounds (at certificate precision) ===
+  experiments/PINCE/PB/B/B0_cscl_11.json (prec=256):
+    s= 1.873: scaled_bound=6.6150e-41, im_rad=6.6200e-41, stored_re_rad=2.2900e-28, |mid|/rad=3.34e+25
+    s= 1.893: scaled_bound=6.7958e-41, im_rad=6.8000e-41, stored_re_rad=3.6500e-28, |mid|/rad=2.08e+25
+  experiments/PINCE/PB/B/B2_cscl_7_11_19.json (prec=256):
+    s= 2.100: scaled_bound=1.3309e-33, im_rad=1.3400e-33, stored_re_rad=3.2800e-28, |mid|/rad=3.29e+25
+    s= 2.130: scaled_bound=1.3819e-33, im_rad=1.3900e-33, stored_re_rad=3.1900e-28, |mid|/rad=3.35e+25
+  experiments/PINCE/PB/B/B1_nacl_bracket.json (prec=128):
+    s= 1.790: scaled_bound=2.8275e-13, im_rad=2.8300e-13, stored_re_rad=5.1600e-13, |mid|/rad=1.86e+11
+    s= 1.815: scaled_bound=2.9012e-13, im_rad=2.9100e-13, stored_re_rad=6.5900e-13, |mid|/rad=1.30e+11
+  experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json (prec=128):
+    s= 1.790: scaled_bound=2.8275e-13, im_rad=2.8300e-13, stored_re_rad=5.1600e-13, |mid|/rad=1.86e+11
+    s= 1.815: scaled_bound=2.9012e-13, im_rad=2.9100e-13, stored_re_rad=6.5900e-13, |mid|/rad=1.30e+11
+    s= 3.000: scaled_bound=9.9886e-13, im_rad=9.9900e-13, stored_re_rad=1.6600e-12, |mid|/rad=2.43e+12
+
+=== 4. Independent non-GL log-midpoint theta-Mellin check (t0=0.72 and t0=1.37, prec=333) ===
+  B0 s=1.87300000000000000000000000000: indep(t0=0.72)=[0.007659131428756325957018466228 +/- 3.64e-31] | |t0=0.72 - t0=1.37|=1.12e-51 | |indep - cert_mid|=2.28e-28 <= cert_rad=2.29e-28
+  B0 s=1.89300000000000000000000000000: indep(t0=0.72)=[-0.007586158173433573748234062635 +/- 1.54e-31] | |t0=0.72 - t0=1.37|=1.15e-51 | |indep - cert_mid|=3.65e-28 <= cert_rad=3.65e-28
+  C-direct CsCl {11} s=3: |indep - cert_mid| = 2.93e-26 <= cert_rad = 2.93e-26
+  C-vac NaCl s0: |indep_re - cert_re|=9.71e-34 (rad=2.52e-33), |indep_im - cert_im|=1.05e-33 (rad=2.61e-33)
