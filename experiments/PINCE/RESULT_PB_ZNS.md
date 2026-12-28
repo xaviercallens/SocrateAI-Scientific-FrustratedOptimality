@@ -1,7 +1,7 @@
 # PB, étage B pour ZnS — certificat Arb d'une racine réelle d'une série tordue (28 déc. 2026)
 
 Producteur : Claude. Méthode, configuration et prédiction figées dans `ADDENDUM_PB_ZNS_2026-12-28.md` (tag `prereg/PINCE-PB-ZNS`,
-commit 707b44f, poussé avant tout calcul ZnS de l'étage B). Aucun palier n'est posé. **V2 (agy) due** (VR-24). `paper/` non touché.
+commit 707b44f, poussé avant tout calcul ZnS de l'étage B). Aucun palier n'est posé. V2 (agy, VR-24, commit eec31cd) : **accept_with_notes**, aucune faille de soundness (§4 bis). `paper/` non touché.
 
 ## 1. Ce qui est certifié
 
@@ -30,7 +30,7 @@ et le terme polaire en s = 3/2 (`EVALUATOR.md` §3). Ce n'est pas fait : la pinc
 |---|---|---|---|
 | C-bound | borne de §2 tenue pour les 1 463 valeurs de a et c′u ∈ {1, 2, 5, 10, 20, 40} ; la borne écrite avec c doit échouer | 8 778 couples, borne tenue partout (rapport max 7,4·10⁻⁷) ; bras faux : 2 160 couples la dépassent, **le contrôle discrimine** | `PB/zns_cbound.py`, `PB/zns_cbound_output.txt` |
 | C-direct | F_χ(3) contre la somme directe flottante (N = 300 000) à 10⁻¹⁰ | −0,11091326700755… contre −0,110913267008 ; T = ∅ : −0,13304942972832… contre −0,133049429728 | `B/Cdirect_zns_7_11_19*`, `PB/cdirect_float_output.txt` |
-| C-vac | ZnS, T = ∅, zéro de `data/zeros/zns.json` : \|Z\| < 10⁻¹², pas de Newton < 10⁻¹² | \|Z(s₀)\| = 1,45·10⁻¹⁹, pas de Newton 1,9·10⁻²² | `B/Cvac_zns*` |
+| C-vac | ZnS, T = ∅, zéro de `data/zeros/zns.json` : \|Z\| < 10⁻¹², pas de Newton < 10⁻¹² | \|Z(s₀)\| = 1,45·10⁻¹⁹, pas de Newton 1,9·10⁻¹⁹ (corrigé après la V2 : 10⁻²² venait d'un pas h mal recopié) | `B/Cvac_zns*` |
 | C-mut | les mutants de `pb_mutants.py` et le mutant ZnS (queue en u écrite avec les constantes de CsCl) refusés | 43 sur 43 refusés, dont le mutant ZnS (« claimed TAIL_U 4,2·10⁻²⁶⁹ < recomputed 2,7·10⁻⁶⁰ ») | `B/mutants/Z1_*`, `B/check_output.txt` (fin) |
 | C-fourier | auto-contrôle de l'étage B | écart 0 | `B/Z1_zns_7_11_19.json` |
 
@@ -46,6 +46,16 @@ rejoués avec le vérificateur étendu ; aucun verdict ne change.
   certificat de ZnS relabellisé « cscl » garderait des queues supérieures aux bornes de CsCl et serait accepté ; les valeurs se
   rejouent par `pb_stageB.py`, c'est la vérification croisée qui couvre ce point.
 - C-direct reste un contrôle de cohérence en flottant, sans borne rigoureuse de troncature, comme à l'étage B.
+
+## 4 bis. V2 agy (VR-24) : accept_with_notes
+
+Rapport : `PB/V2_agy_Z/REPORT.md`. agy a redérivé la borne de la queue en u (somme de Gauss de θ₄ nulle pour tout a, période duale 2q,
+K = 42), sa version complexe sur l'ellipse, la convention b(n) contre `data/zeros/zns.json` et la q-expansion de Φ_a ; il a refait
+F(1,855) et F(1,880) avec son propre code (224 bits, t₀ = 1,25, Clenshaw–Curtis) : mêmes signes, boules qui se recouvrent. Huit
+certificats faux ZnS : sept refusés ; le huitième est accepté avec un encadrement **vrai** (limites (M) déjà dites). Notes mineures,
+toutes corrigées : F1 fichiers `.sha256` sans nom de fichier (corrigé pour les trois addenda ZnS) ; F2 pas de Newton de C-vac
+sous-estimé d'un facteur 10³ (h = 10⁻¹⁴ et non 10⁻¹⁷ ; vraie valeur 1,9·10⁻¹⁹, le contrôle passe toujours) ; F3 limites (M)
+connues ; F4 ligne d'usage de `pb_stageB.py` périmée.
 
 ## 4. Coût et reproduction
 

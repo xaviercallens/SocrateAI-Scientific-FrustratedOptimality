@@ -24,7 +24,7 @@ Tail bounds (Re s = sig > 3/2):
           dual period 2q and a vanishing k = 0 Gauss term, so with E' built on c' = pi/(16 q^2) (E <= E'):
           |Phi_a(1/u)| <= u^(3/2) E' ((3/4)(1 + 2E')^2 + E'^2/2), K = 42, c replaced by c', default U = 160/c'.
 Usage: python -I pb_stageB.py <crystal> <T as 11 or 3,5,11 or -> <out.json> <s1> [<s2> ...]   (s like 1.87 or 1.75+9.41i)
-       options --t0=<float>, --U=<float> (default 160*4q^2/pi), --dry (controls only)
+       options --t0=<float>, --U=<float> (default 160*4q^2/pi; 160*16q^2/pi = 160/c' for zns), --dry (controls only)
 """
 import sys, json, time, math, os
 from flint import arb, acb, ctx

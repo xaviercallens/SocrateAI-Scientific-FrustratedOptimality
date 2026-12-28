@@ -1,0 +1,12 @@
+data/zeros/zns.json convention: {"coords": "doubled, n = |x|^2", "Theta": "(th3(4t)^3 + th4(4t)^3 - th2(4t)^3)/2", "Theta_inv": "(t/4)^(3/2)(th3(t/4)^3 + th2(t/4)^3 - th4(t/4)^3)/2", "q": "+1 on 2D3, -1 on 2D3+(1,1,1)"}
+1. Exact integer equality verified for all 1 <= n <= 400: 3D lattice == formal q-expansion == pb_stageB b(n).
+   First nonzero shells (n, b(n)) for n <= 44: [(3, -4), (8, 12), (11, -12), (16, 6), (19, -12), (24, 24), (27, -16), (32, 12), (35, -24), (40, 24), (43, -12)]
+2. Direct Arb evaluation of Phi_a(t=0.35) vs 1 + sum_{n<=400} b(n) e(an/q) e^(-pi n t) across 9 residues a mod 1463: max |diff| = [1.5725e-75 +/- 1.13e-80].
+3. Numerical Fourier-mode extraction of b(n) (0 <= n <= 44) directly from modular_theta values: all 45 coefficients match integers within aliasing bound (max err [1.0649e-20 +/- 4.93e-26] < 1e-17).
+4. Hecke relation b(p^2 n) = (p + 1 - (-n/p)) b(n) - p b(n/p^2) verified exactly for ZnS across p in {3,5,7,11,13,17,19} and n <= 600.
+5. Audit of Cvac_zns.json vs data/zeros/zns.json:
+   Actual perturbation h = s1 - s0 = [1.000000000e-14 +/- 3e-28] (NOT 1e-17 as written in Cvac_zns_output.txt:6!)
+   |Z(s0)|               = [1.44991588e-19 +/- 6.03e-28]
+   |(Z(s1)-Z(s0))/h|     = [0.7800141428 +/- 2.27e-11] (matches data/zeros/zns.json abs_fprime = [0.78001414 +/- 2.83e-9])
+   True Newton step      = [1.85883281e-19 +/- 6.54e-28] (still << 1e-12, but 1000x larger than 1.9e-22 reported in RESULT_PB_ZNS.md:33)
+STEP 3 VERIFICATION: PASS
