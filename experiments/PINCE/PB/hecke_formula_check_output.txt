@@ -1,0 +1,13 @@
+nacl p=3 s=3.0: direct -4.419638282846  formula -4.419638282846  diff +3.65e-13
+nacl p=3 s=4.0: direct -5.185447198923  formula -5.185447198923  diff -8.88e-16
+nacl p=7 s=3.0: direct -4.812508510560  formula -4.812508510561  diff +4.89e-13
+nacl p=7 s=4.0: direct -5.347546176986  formula -5.347546176986  diff -1.78e-15
+nacl p=11 s=3.0: direct -4.755189232729  formula -4.755189232729  diff +5.84e-13
+nacl p=11 s=4.0: direct -5.342430260539  formula -5.342430260539  diff +0.00e+00
+cscl p=3 s=3.0: direct +0.392393362594  formula +0.392393362594  diff +2.45e-13
+cscl p=3 s=4.0: direct +0.123168757593  formula +0.123168757593  diff -5.55e-17
+cscl p=7 s=3.0: direct -0.189653027321  formula -0.189653027321  diff +1.69e-13
+cscl p=7 s=4.0: direct -0.073524401141  formula -0.073524401141  diff +0.00e+00
+cscl p=11 s=3.0: direct -0.155744710334  formula -0.155744710334  diff +1.68e-14
+cscl p=11 s=4.0: direct -0.070311781048  formula -0.070311781048  diff -1.39e-17
+max |diff| = 5.84e-13

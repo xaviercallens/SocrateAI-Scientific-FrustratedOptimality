@@ -1,0 +1,17 @@
+zns: configurations with 1 to 3 primes at -1 among the first 10, N = 100000
+  twisted [2, 3, 17]: sigma_R ~ 1.9396  drift(N vs N/2) 0.0038
+  twisted [2, 3]: sigma_R ~ 1.9291  drift(N vs N/2) 0.0044
+  twisted [2, 3, 29]: sigma_R ~ 1.9240  drift(N vs N/2) 0.0044
+  twisted [2, 3, 23]: sigma_R ~ 1.9132  drift(N vs N/2) 0.0046
+  twisted [2, 3, 13]: sigma_R ~ 1.8965  drift(N vs N/2) 0.005
+  twisted [7, 11, 19]: sigma_R ~ 1.8673  drift(N vs N/2) 0.0002
+  twisted [11, 17, 19]: sigma_R ~ 1.8548  drift(N vs N/2) 0.0002
+  twisted [5, 11, 19]: sigma_R ~ 1.8444  drift(N vs N/2) 0.0001
+  twisted [11, 19, 23]: sigma_R ~ 1.8396  drift(N vs N/2) 0.0002
+  twisted [11, 19, 29]: sigma_R ~ 1.8332  drift(N vs N/2) 0.0002
+  twisted [11, 19]: sigma_R ~ 1.8302  drift(N vs N/2) 0.0002
+  twisted [2, 3, 19]: sigma_R ~ 1.8282  drift(N vs N/2) 0.0075
+best with 1 twisted: [11] sigma_R ~ 1.6349
+best with 2 twisted: [2, 3] sigma_R ~ 1.9291
+best with 3 twisted: [2, 3, 17] sigma_R ~ 1.9396
+seconds 119

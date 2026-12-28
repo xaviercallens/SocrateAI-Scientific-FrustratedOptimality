@@ -1,0 +1,17 @@
+nacl: configurations with 4 to 6 primes at -1 among the first 10, N = 100000
+  twisted [3, 5, 11, 17, 29]: sigma_R ~ 1.8027  drift(N vs N/2) 0.0003
+  twisted [3, 5, 11, 13, 17, 29]: sigma_R ~ 1.7988  drift(N vs N/2) 0.0002
+  twisted [3, 5, 11, 17, 19, 29]: sigma_R ~ 1.7979  drift(N vs N/2) 0.0002
+  twisted [3, 5, 11, 17, 23, 29]: sigma_R ~ 1.7899  drift(N vs N/2) 0.0005
+  twisted [3, 5, 11, 13, 29]: sigma_R ~ 1.7507  drift(N vs N/2) 0.0003
+  twisted [3, 5, 11, 29]: sigma_R ~ 1.7505  drift(N vs N/2) 0.0003
+  twisted [3, 5, 11, 13, 19, 29]: sigma_R ~ 1.7497  drift(N vs N/2) 0.0003
+  twisted [3, 5, 11, 17]: sigma_R ~ 1.7491  drift(N vs N/2) 0.0003
+  twisted [3, 5, 11, 19, 29]: sigma_R ~ 1.7437  drift(N vs N/2) 0.0003
+  twisted [5, 11, 17, 23, 29]: sigma_R ~ 1.7419  drift(N vs N/2) 0.0006
+  twisted [3, 5, 11, 13, 17]: sigma_R ~ 1.7413  drift(N vs N/2) 0.0001
+  twisted [3, 5, 11, 17, 19]: sigma_R ~ 1.7397  drift(N vs N/2) 0.0001
+best with 4 twisted: [3, 5, 11, 29] sigma_R ~ 1.7505
+best with 5 twisted: [3, 5, 11, 17, 29] sigma_R ~ 1.8027
+best with 6 twisted: [3, 5, 11, 13, 17, 29] sigma_R ~ 1.7988
+seconds 131

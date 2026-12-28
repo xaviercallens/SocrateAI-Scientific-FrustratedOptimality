@@ -1,0 +1,14 @@
+[PASS] r3: direct 3D/2D lattice enumeration == x_scan/x_a2 for all 0 <= n <= 500
+[PASS] nacl: direct 3D/2D lattice enumeration == x_scan/x_a2 for all 0 <= n <= 500
+[PASS] cscl: direct 3D/2D lattice enumeration == x_scan/x_a2 for all 0 <= n <= 500
+[PASS] zns: direct 3D/2D lattice enumeration == x_scan/x_a2 for all 0 <= n <= 500
+[PASS] a2: direct 3D/2D lattice enumeration == x_scan/x_a2 for all 0 <= n <= 500
+[PASS] nacl: f22c_e1 Theta(t) q-series == x_scan for all 0 <= n <= 500
+[PASS] cscl: f22c_e1 Theta(t) q-series == x_scan for all 0 <= n <= 500
+[PASS] zns: f22c_e1 Theta(t) q-series == x_scan for all 0 <= n <= 500
+[INFO] FFT precision check at N=200000: {'M': 200000, 'L': 1048576, 'max_r3': 10728, 'max_fft_rounding_err': 3.637978807091713e-12}
+  first nonzero nacl (n<=24): [(1, -6), (2, 12), (3, -8), (4, 6), (5, -24), (6, 24), (8, 12), (9, -30), (10, 24), (11, -24), (12, 8), (13, -24), (14, 48), (16, 6), (17, -48), (18, 36), (19, -24), (20, 24), (21, -48), (22, 24), (24, 24)]
+  first nonzero cscl (n<=24): [(3, -8), (4, 6), (8, 12), (11, -24), (12, 8), (16, 6), (19, -24), (20, 24), (24, 24)]
+  first nonzero zns (n<=24): [(3, -4), (8, 12), (11, -12), (16, 6), (19, -12), (24, 24)]
+  first nonzero a2 (n<=24): [(1, 6), (3, 6), (4, 6), (7, 12), (9, 6), (12, 6), (13, 12), (16, 6), (19, 12), (21, 12)]
+ALL STEP 1 CHECKS PASSED.

@@ -1,0 +1,2 @@
+a2: 0 of 1024 real configurations on the first 10 primes change sign on [1.05, 2.4] (prediction 0), N = 200000
+seconds 905
