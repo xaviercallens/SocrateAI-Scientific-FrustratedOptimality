@@ -1,0 +1,69 @@
+=== Baseline on clean crate copy ===
+Baseline exit=0 (17.56s)
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+
+=== M1_swap_chi_e_and_chi_d: Swap chi(e) and chi(d) in r6_jacobi (line 764) ===
+Result: CAUGHT (test failed) | exit=101 | time=6.23s
+  test tests::tails_exceed_direct_sums_and_c2_lower_bounds ... FAILED
+  test tests::z6alt_coefficients_and_tail ... FAILED
+  thread 'tests::tails_exceed_direct_sums_and_c2_lower_bounds' (2135599) panicked at src/bin/cert_check_g.rs:771:9:
+  r6(2) must be positive
+  thread 'tests::z6alt_coefficients_and_tail' (2135604) panicked at src/bin/cert_check_g.rs:771:9:
+  r6(2) must be positive
+  test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+
+=== M2_invert_sign_rule: Invert alternating sign rule in exact_coefs (line 741): (-1)^(n+1) r6(n) ===
+Result: CAUGHT (test failed) | exit=101 | time=6.52s
+  test tests::z6alt_coefficients_and_tail ... FAILED
+  thread 'tests::z6alt_coefficients_and_tail' (2135651) panicked at src/bin/cert_check_g.rs:2564:9:
+  assertion `left == right` failed
+  test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+=== M3_plus_second_divisor_sum: Flip -4*chi(d) to +4*chi(d) in r6_jacobi (line 764) ===
+Result: CAUGHT (test failed) | exit=101 | time=6.17s
+  test tests::z6alt_coefficients_and_tail ... FAILED
+  thread 'tests::z6alt_coefficients_and_tail' (2135718) panicked at src/bin/cert_check_g.rs:2561:9:
+  assertion `left == right` failed
+  test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+=== M4_c2_lower_const_8_to_14: Replace C2 lower-bound constant 8.0 by 14.0 (invalid lower bound: r6(1)/1^2 = 12 < 14, r6(4389)/4389^2 = 10.334 < 14) (line 1022) ===
+Result: SURVIVED (all 13 tests passed) | exit=0 | time=7.72s
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.37s
+
+=== M5_upper_tail_N_plus_1: Replace N^(3-sig) by (N+1)^(3-sig) in tail_upper (unsound integral direction) (line 841) ===
+Result: SURVIVED (all 13 tests passed) | exit=0 | time=7.73s
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+
+=== M6_c2_guard_zeroed: Disable Z6Alt C2 lower bound completely (empty N..2N counts and 0.0 beyond-2N factor) (lines 967-970, 1022) ===
+Result: SURVIVED (all 13 tests passed) | exit=0 | time=7.59s
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.35s
+
+=== M7_s_min_3_to_2: Lower Z6Alt s_min from 3/1 to 2/1 (below abscissa of absolute convergence 3) (line 541) ===
+Result: SURVIVED (all 13 tests passed) | exit=0 | time=7.60s
+  test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.37s
+
+Worktree cleanliness check (`git status --porcelain`): CLEAN (empty)
+
+=== Quantitative Analysis of Surviving Mutants ===
+[M4 explanation] At N=2000, sigma=3.6:
+  s_exact (2001..=4000) = 0.0918876678800
+  beyond (const=8)      = 0.0919681828930 -> tl(8)  = 0.183855850773
+  beyond (const=14)     = 0.160944320063 -> tl(14) = 0.252831987943
+  tail_upper            = 0.430002030425
+  Any C2 constant c < 29.411421 satisfies tl(c) < tu at (N=2000, sigma=3.6)!
+  Why M4 is NOT equivalent: r6(n) >= 14 n^2 is false (e.g. r6(1)/1^2 = 12, r6(4389)/4389^2 = 10.3339). At run-time on N=20000, sigma=3.5, tl(14) = 0.20077 < 0.34894 = tu, whereas if c=25, C2 would spuriously abort valid certificates.
+
+[M5 explanation] Replacing N^(3-sig) by (N+1)^(3-sig):
+  At test point (N=2000, sigma=3.6): tu_orig = 0.430002030425, tu_M5 = 0.429873081394 (ratio (2001/2000)^(-0.6) = 0.9997001199)
+  Still > dsum(2001..400000) = 0.25887378 and > tl(8) = 0.183910 because 5*pi^2/2 has a 1.59x cushion over mean pi^3/2.
+  Refutation of equivalence (unsoundness at valid C0 parameters M=2, N=2, sigma=8):
+    Mutated tail_upper(N=2, sigma=8) = (5*pi^2/2)*3^(-5)/5 = 0.0203078279858
+    Single omitted term n=3: r6(3)*3^(-8) = 160/6561       = 0.0243865264441
+    Partial true tail sum_{n=3..500} r6(n)*n^(-8)          = 0.0296433392490
+    => M5 underestimates the true tail by 28.4% at (N=2, sigma=8)!
+
+[M6 explanation] Zeroing out Z6Alt's C2 lower bound (tl = 0):
+  Unlike wurtzite_coefficients_and_c2_guard (line 2628: assert!(tu.scale(0.5).hi < tl.lo)), no test for Z6Alt asserts tl > 0 or that C2 rejects a scaled-down Z6Alt tail_upper.
+
+[M7 explanation] Changing Material::Z6Alt.s_min() from 3/1 to 2/1:
+  Material::s_min(), Material::s_ref(), and Material::parse("z6alt") are only called in main(), never in mod tests.

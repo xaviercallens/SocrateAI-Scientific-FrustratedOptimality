@@ -1,0 +1,58 @@
+[1] Built torus_g and cert_check_g in 8.19s
+
+[2] 13-smooth integers in 1..=20000: 985 (non-smooth: 19015)
+
+    Strip term E and slack breakdown (M=13, N=20000, hw=0.0025):
+    s=3.90   (s1=3.89750): E_smooth=0.0389299 | E_all=0.0458564 | search_slack(pad=0.20)=0.853400 | checker_slack=0.69931933
+    s=3.85   (s1=3.84750): E_smooth=0.0428991 | E_all=0.0516464 | search_slack(pad=0.20)=1.01027 | checker_slack=0.86204433
+    s=3.80   (s1=3.79750): E_smooth=0.0474226 | E_all=0.0585329 | search_slack(pad=0.20)=1.21022 | checker_slack=1.0690069
+    s=3.75   (s1=3.74750): E_smooth=0.0526008 | E_all=0.0667998 | search_slack(pad=0.20)=1.46724 | checker_slack=1.3345103
+    s=3.70   (s1=3.69750): E_smooth=0.0585567 | E_all=0.0768226 | search_slack(pad=0.20)=1.80079 | checker_slack=1.6784857
+    s=3.65   (s1=3.64750): E_smooth=0.0654421 | E_all=0.0891039 | search_slack(pad=0.20)=2.23851 | checker_slack=2.1292248
+    s=3.60   (s1=3.59750): E_smooth=0.0734452 | E_all=0.104324 | search_slack(pad=0.20)=2.82046 | checker_slack=2.7277442
+    s=3.55   (s1=3.54750): E_smooth=0.0828011 | E_all=0.123410 | search_slack(pad=0.20)=3.60610 | checker_slack=3.5349761
+    s=3.50   (s1=3.49750): E_smooth=0.0938064 | E_all=0.147647 | search_slack(pad=0.20)=4.68622 | checker_slack=4.6440228
+    s=3.4714 (s1=3.46890): E_smooth=0.100984 | E_all=0.164487 | search_slack(pad=0.20)=5.48851 | checker_slack=5.4675387
+
+    Non-smooth mode search slack at s=3.70, pad=0 (PREREG dry run): 3.61980
+
+[3] Re-run dry-run non-smooth at 3.90 (rc=0): z6alt sigma=3.9000 CERT_NO_ZERO(f64) nodes=1167 open=0 min|Ztrunc| centre=4.2459 slack=1.6716 certified_volume=1.000000
+
+[4] End-to-end replay of C4 (e8 4.60) and z6alt rungs 3.90, 3.85, 3.80, 3.75, 3.70:
+  -- e8 s=4.60 (51.50s): search_rc=0, check_rc=0, sha256_match=True
+     search: e8 sigma=4.6000 CERT_NO_ZERO(f64) nodes=106543 open=0 min|Ztrunc| centre=5.1856 slack=1.9549 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_4.5': '[0.25499478 +/- 1.14e-13]', 'lower_4.5': '[0.21723916 +/- 7.02e-14]', 'tail_s1': '[0.081248051 +/- 3.62e-14]', 'lower_s1': '[0.069474794 +/- 2.63e-14]'}
+     check : e8 strip [4.5975,4.6025] M=13 N=20000 terms=733 slack=[1.819757 +/- 2.15e-12] leaves=53272 first_order=20344 second_order=32928 certified=True worst_lower_bound=[0.0023981738 +/- 3.97e-12]
+     check : control STRIP_CERTIFIED: pass
+  -- z6alt s=3.90 (2.15s): search_rc=0, check_rc=0, sha256_match=True
+     search: z6alt sigma=3.9000 CERT_NO_ZERO(f64) nodes=1919 open=0 min|Ztrunc| centre=4.5189 slack=0.8534 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_3.5': '[0.34894321 +/- 6.00e-15]', 'lower_3.5': '[0.14421254 +/- 1.16e-13]', 'tail_s1': '[0.0037934195 +/- 7.03e-17]', 'lower_s1': '[0.0017641639 +/- 2.26e-15]'}
+     check : z6alt strip [3.8975,3.9025] M=13 N=20000 terms=985 slack=[0.6993193 +/- 2.13e-12] leaves=960 first_order=864 second_order=96 certified=True worst_lower_bound=[9.7419822e-4 +/- 4.12e-12]
+     check : control STRIP_CERTIFIED: pass
+     controls: --plant rc=0 (certified=False: True), drop_leaf rc=2, --sound rc=0, P5(b) rcs=[1, 1, 1]
+  -- z6alt s=3.85 (3.25s): search_rc=0, check_rc=0, sha256_match=True
+     search: z6alt sigma=3.8500 CERT_NO_ZERO(f64) nodes=3751 open=0 min|Ztrunc| centre=4.1700 slack=1.0103 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_3.5': '[0.34894321 +/- 6.00e-15]', 'lower_3.5': '[0.14421254 +/- 1.16e-13]', 'tail_s1': '[0.0065913918 +/- 1.28e-16]', 'lower_s1': '[0.0030274488 +/- 3.40e-15]'}
+     check : z6alt strip [3.8475,3.8525] M=13 N=20000 terms=985 slack=[0.8620443 +/- 2.13e-12] leaves=1876 first_order=1248 second_order=628 certified=True worst_lower_bound=[0.0051470248 +/- 4.19e-12]
+     check : control STRIP_CERTIFIED: pass
+     controls: --plant rc=0 (certified=False: True), drop_leaf rc=2, --sound rc=0, P5(b) rcs=[1, 1, 1]
+  -- z6alt s=3.80 (8.49s): search_rc=0, check_rc=0, sha256_match=True
+     search: z6alt sigma=3.8000 CERT_NO_ZERO(f64) nodes=11447 open=0 min|Ztrunc| centre=3.8054 slack=1.2102 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_3.5': '[0.34894321 +/- 6.00e-15]', 'lower_3.5': '[0.14421254 +/- 1.16e-13]', 'tail_s1': '[0.011493112 +/- 2.32e-16]', 'lower_s1': '[0.0052103427 +/- 6.17e-15]'}
+     check : z6alt strip [3.7975,3.8025] M=13 N=20000 terms=985 slack=[1.069007 +/- 3.59e-12] leaves=5724 first_order=1948 second_order=3776 certified=True worst_lower_bound=[0.0041428392 +/- 5.75e-12]
+     check : control STRIP_CERTIFIED: pass
+     controls: --plant rc=0 (certified=False: True), drop_leaf rc=2, --sound rc=0, P5(b) rcs=[1, 1, 1]
+  -- z6alt s=3.75 (24.29s): search_rc=0, check_rc=0, sha256_match=True
+     search: z6alt sigma=3.7500 CERT_NO_ZERO(f64) nodes=34551 open=0 min|Ztrunc| centre=3.2920 slack=1.4672 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_3.5': '[0.34894321 +/- 6.00e-15]', 'lower_3.5': '[0.14421254 +/- 1.16e-13]', 'tail_s1': '[0.020119104 +/- 3.37e-16]', 'lower_s1': '[0.0089967811 +/- 1.07e-14]'}
+     check : z6alt strip [3.7475,3.7525] M=13 N=20000 terms=985 slack=[1.334510 +/- 4.24e-12] leaves=17276 first_order=4700 second_order=12576 certified=True worst_lower_bound=[1.3975975e-4 +/- 6.40e-12]
+     check : control STRIP_CERTIFIED: pass
+     controls: --plant rc=0 (certified=False: True), drop_leaf rc=2, --sound rc=0, P5(b) rcs=[1, 1, 1]
+  -- z6alt s=3.70 (66.93s): search_rc=0, check_rc=0, sha256_match=True
+     search: z6alt sigma=3.7000 CERT_NO_ZERO(f64) nodes=94023 open=0 min|Ztrunc| centre=2.8286 slack=1.8008 certified_volume=1.000000
+     check : control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_3.5': '[0.34894321 +/- 6.00e-15]', 'lower_3.5': '[0.14421254 +/- 1.16e-13]', 'tail_s1': '[0.035377498 +/- 6.38e-16]', 'lower_s1': '[0.015594036 +/- 1.67e-14]'}
+     check : z6alt strip [3.6975,3.7025] M=13 N=20000 terms=985 slack=[1.678486 +/- 4.26e-12] leaves=47012 first_order=5092 second_order=41920 certified=True worst_lower_bound=[1.2876596e-4 +/- 6.74e-12]
+     check : control STRIP_CERTIFIED: pass
+     controls: --plant rc=0 (certified=False: True), drop_leaf rc=2, --sound rc=0, P5(b) rcs=[1, 1, 1]
+
+Total Step 5 verification time: 183.82s

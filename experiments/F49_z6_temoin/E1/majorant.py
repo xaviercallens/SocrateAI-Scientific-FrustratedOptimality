@@ -96,10 +96,12 @@ s0 = acb(arb("3.7"), arb("11.3"))
 lhs = z.F(s0)
 rhs = -16 * (1 - acb(2) ** (3 - s0)) * s0.dirichlet_l(z.CHI) * (s0 - 2).zeta() * (1 - z.Q(s0) / 4)
 show("F = -16 (1 - 2^(3-s)) L(s) zeta(s-2) (1 - Q/4) at 3.7 + 11.3 i", bool(abs(lhs - rhs) < arb(10) ** -40))
-# F against the direct sum of (-1)^n r6(n) n^-s at s = 9 (n <= 400, tail bound 2 pi^2 N^(3-s)/(s-3))
+# F against the direct sum of (-1)^n r6(n) n^-s at s = 9 (n <= 400, tail bound (5 pi^2/2) N^(3-s)/(s-3)).
+# Until the cross-family reading (V2_agy/, 27 Dec 2026) the constant here was 2 pi^2 = 19.73921, which is not a bound
+# term by term: r6(n)/n^2 = 21.0059 at n = 171275. 5 pi^2/2 = 24.674011 is proved (see cert_check_g.rs); rounded up.
 co = z.r6(400)
 direct = sum(arb((-1) ** n * co[n]) / arb(n) ** 9 for n in range(1, 401))
-tail = arb("19.73921") * arb(400) ** (-6) / 6
+tail = arb("24.67402") * arb(400) ** (-6) / 6
 show("F(9) equals the direct sum of (-1)^n r6(n) n^-9 to within the tail bound", bool(abs(z.F(acb(9)).real - direct) < tail))
 show("r6(1..6) = 12, 60, 160, 252, 312, 544", co[1:7] == [12, 60, 160, 252, 312, 544])
 

@@ -75,6 +75,7 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
         // F49: r6(m) = 16 sum_{d|m} chi(m/d) d^2 - 4 sum_{d|m} chi(d) d^2 <= (16 + 4) m^2 sum_{e odd} e^-2 = (5 pi^2 / 2) m^2
         // (each sum is at most the sum of d^2 over the d with m/d odd, resp. d odd, and both are <= m^2 pi^2/8), and
         // sum_{m > N} m^{2-sig} <= N^{3-sig}/(sig-3) for sig > 3. 5 pi^2 / 2 = 24.674011... rounded up.
+        // (V2, agy: for the second sum and m even, write m = 2^a m' with m' odd; the d that count divide m'.)
         "z6alt" => 24.67402 * n.powf(3.0 - sig) / (sig - 3.0),
         "wurtzite" => { let r = n.sqrt(); let h = 123f64.sqrt() / 2.0; // proven Voronoi covering radius sqrt(41/96)*sqrt(72), cell vol 216
             (r / (r - h)).powf(2.0 * sig) * 4.0 * PI * (r - h).powf(3.0 - 2.0 * sig) / (216.0 * (2.0 * sig - 3.0)) }
