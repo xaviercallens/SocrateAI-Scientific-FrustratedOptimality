@@ -1,7 +1,7 @@
 # PA — Leech : σ* est-il atteint par un zéro ?
 
 28 déc. 2026. Producteur : Claude (Claude Code, machine de Xav). Lot PA du PREREG `prereg/PINCE` (sha256 ad87494ed4f984b3…).
-Aucun palier n'est posé ; V2 faite par agy le 28 déc. : accept_with_notes (section 7). `paper/` n'a pas été touché. Aucun calcul de certification n'a été lancé.
+Aucun palier n'est posé ; deux V2 faites par agy le 28 déc. : accept_with_notes toutes deux (section 7). `paper/` n'a pas été touché. Aucun calcul de certification n'a été lancé.
 
 Notations de `experiments/F8_decisive/A3_leech_sup/CERTIFICATE.md` (ci-après A3) : l_p, c_{p,k}, m_p, A(σ) = l_2(σ, π),
 M(σ) = Σ_{p≥3} m_p(σ), h = A − M, G_σ(z) = exp Σ_p l_p(p^{−σ} z_p) ; pour σ > 12 (domaine d'A3:17-19, 27, où ζ(s)ζ(s−11) ≠ 0
@@ -88,6 +88,10 @@ pas trouvé d'énoncé sur l'atteinte de σ* pour Leech. **Non lus** : Bombieri�
 La non-atteinte par cas d'égalité est un argument court ; il peut être connu pour des fonctions voisines. Ne pas écrire « nouveau » avant ces lectures.
 
 ## 7. Contre-vérification V2 (agy, autre famille, 28 déc.)
+
+Deux V2 indépendantes existent. L'une, faite sur une machine distante, est entrée dans `main` par la PR 65 (`PA/V2_agy/`,
+accept_with_notes, mpmath 60 chiffres, deux mutants Lean). L'autre, locale, est décrite ci-dessous.
+
 
 Rapport : `PA/V2_agy_local/REPORT.md` (chemins machine masqués par `$REPO`, `$PY`, `$LOCK`, `$PATH_MASKED`), brief `BRIEF.md` et
 `BRIEF_continuation.md` (la première session a atteint sa limite de 40 min avant d'écrire le rapport ; une session courte l'a écrit
