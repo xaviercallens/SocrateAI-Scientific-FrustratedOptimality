@@ -1,10 +1,11 @@
 # PA — Leech : σ* est-il atteint par un zéro ?
 
 28 déc. 2026. Producteur : Claude (Claude Code, machine de Xav). Lot PA du PREREG `prereg/PINCE` (sha256 ad87494ed4f984b3…).
-Aucun palier n'est posé ; V2 (agy) due. `paper/` n'a pas été touché. Aucun calcul de certification n'a été lancé.
+Aucun palier n'est posé ; V2 faite par agy le 28 déc. : accept_with_notes (section 7). `paper/` n'a pas été touché. Aucun calcul de certification n'a été lancé.
 
 Notations de `experiments/F8_decisive/A3_leech_sup/CERTIFICATE.md` (ci-après A3) : l_p, c_{p,k}, m_p, A(σ) = l_2(σ, π),
-M(σ) = Σ_{p≥3} m_p(σ), h = A − M, G_σ(z) = exp Σ_p l_p(p^{−σ} z_p) ; Z(σ+it) = 0 ⇔ G_σ((p^{−it})_p) = 1.
+M(σ) = Σ_{p≥3} m_p(σ), h = A − M, G_σ(z) = exp Σ_p l_p(p^{−σ} z_p) ; pour σ > 12 (domaine d'A3:17-19, 27, où ζ(s)ζ(s−11) ≠ 0
+et Σ_p m_p(σ) < ∞), Z(σ+it) = 0 ⇔ G_σ((p^{−it})_p) = 1. Plus bas, l_p(z_p) abrège l_p(p^{−σ*} z_p). Tout ce qui suit a lieu à σ ≥ σ₀ > 12,8.
 
 ## 1. Verdict de PA1 : cas (b) à la lettre, mais (a) s'en déduit
 
@@ -12,7 +13,8 @@ M(σ) = Σ_{p≥3} m_p(σ), h = A − M, G_σ(z) = exp Σ_p l_p(p^{−σ} z_p) ;
   attained by a zero or only approached. » Il certifie un encadrement et utilise θ* = (z_2 = −1, z_p = +1) comme point
   extrémal. **PA1 (pari sur (b)) est tenue à la lettre.**
 - **Citation à corriger** : `program/FRONTIER_DIRECTIONS_2026-12.md:121` dit « By F8-A3, σ* is uniquely attained on T^∞ ».
-  A3 ne le dit pas. Non modifié ici.
+  A3 ne le dit pas. Non modifié ici. Le PREREG lui-même (§0.1, lignes 8-9) reprend la même affirmation ; il n'est pas
+  modifié (règle du PREREG), la correction est notée ici (constat F-01 de la V2).
 - **Mais les lemmes d'A3 contiennent déjà l'unicité.** Il suffit de lire leurs cas d'égalité (section 2). Le PREREG
   s'attendait à un recouvrement du tore en dimension infinie ; l'argument proposé n'en a pas besoin.
 
@@ -60,7 +62,9 @@ Le lemme arithmétique n'est pas neuf dans le dépôt : `octave_periods_incommen
    A3 mesure 815 s pour l'exclusion complète ; B(y) seul est un calcul court.
 3. **Lean** : le cas d'égalité comme lemme abstrait (coefficients ≥ 0 sommables, premier coefficient > 0), puis P2.
    Cela remplacerait `huniq` par des hypothèses numériques. Budget non mesuré.
-4. **Bras faux.** (1) Même argument à σ ≤ 12,6 : B(y) < 0 (déjà dans `lemma_min_pi_output.txt`), l'argument doit s'arrêter.
+4. **Bras faux.** (1) Même argument à σ ≤ 12,6 : `lemma_min_pi_output.txt` donne seulement une borne inférieure négative de B(y), donc « B > 0 »
+   n'y est pas certifié et l'argument doit s'arrêter ; B(y) < 0 lui-même est établi par l'encadrement bilatère de la V2
+   (B(2^{−12,6}) = −899 178 834,32…, changement de signe en σ_B ≈ 12,7707 ; constat F-02).
    (2) Fonction plantée où le minimum de |l_2| est pris en deux points conjugués : le vérificateur doit refuser l'unicité.
    (3) Fonction dont σ* est atteint : (1 − 2^{−s})ζ(s) − (3/4)ζ(s), zéros sur Re s = 2 (Righetti, arXiv:1506.05716, p. 4) ;
    la chaîne ne doit pas y conclure « non atteint ».
@@ -82,3 +86,20 @@ Righetti (arXiv:1506.05716v2, texte relu en ligne) définit σ* comme borne sup�
 séparément « σ* est la partie réelle d'un zéro » et « ne l'est pas », sans trancher en général. Deux recherches (alphaXiv, web) n'ont
 pas trouvé d'énoncé sur l'atteinte de σ* pour Leech. **Non lus** : Bombieri–Ghosh 2011, Bombieri–Mueller 2008, thèse de Righetti.
 La non-atteinte par cas d'égalité est un argument court ; il peut être connu pour des fonctions voisines. Ne pas écrire « nouveau » avant ces lectures.
+
+## 7. Contre-vérification V2 (agy, autre famille, 28 déc.)
+
+Rapport : `PA/V2_agy/REPORT.md` (chemins machine masqués par `$REPO`, `$PY`, `$LOCK`, `$PATH_MASKED`), brief `BRIEF.md` et
+`BRIEF_continuation.md` (la première session a atteint sa limite de 40 min avant d'écrire le rapport ; une session courte l'a écrit
+à partir de ses sorties). **Verdict : accept_with_notes.** La V2 ne trouve aucune faille dans la section 2 :
+- recalcul indépendant (mpmath.iv, N = 300 000) de h(s_neg) < 0 < h(s_pos) ; m₂ + M = 0,6358 < 2π à σ = 12,8 ;
+- 2^σ h(σ) strictement croissante sur [12,8 ; ∞) : la racine de h y est unique ;
+- recouvrement de θ₂ ∈ [0 ; π − 10⁻⁵] : |l₂| − M ≥ 1,6·10⁻¹⁴ ; aucune seconde configuration réelle, 200 départs aléatoires
+  sur T¹⁰ sans second zéro ; près de σ*, les zéros approchent θ* par paires conjuguées en √ε (repli d'un col, pas de zéro à σ*) ;
+- B(y) par quatre méthodes (Fraction, mpmath.iv, forme close, Arb) ; c_{2,k} recalculés ;
+- Lean : `BohrPoint.lean` et les mutants recompilés ; `V2_BohrPointAudit.lean` ajoute le lemme d'égalité abstrait en dimension
+  infinie (`infinite_prime_real_part_uniqueness`), la satisfiabilité conjointe de `hlift` et `huniq`, et trois mutants (M4 à M6)
+  réfutés, axiomes standard.
+Constats : F-01 (PREREG §0.1, noté en section 1), F-02 (borne unilatérale, corrigé en section 4), F-03 (domaine σ > 12, corrigé
+dans les notations), F-04 (positif : `not_attained` non vide, et l'unicité aux premiers impairs y est indispensable).
+La preuve de la section 2 reste **proposée** : une V2 ne pose pas de palier. Le palier est à poser par Xav.
