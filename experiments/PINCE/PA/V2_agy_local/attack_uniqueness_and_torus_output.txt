@@ -1,0 +1,43 @@
+    [1a] Sparse p2 = p1^2 (775 Jacobi terms) done in 0.19s
+    [1b] NTT p4 = p2^2 done in 3.99s
+    [1c] NTT p8 = p4^2 done in 7.42s
+[1] Computed tau(1..300000) + spf in pure Python stdlib in 11.73s (verified against direct prod^24 up to n=60 and Ramanujan congruence mod 691).
+
+[2] Lemma E branch bound at sigma = 12.8 (mpmath.iv, N=10000, 0.65s):
+    m_2(12.8) = [0.342058794847564218, 0.342058794847564218]
+    M(12.8)   = [0.293737032399904944, 0.293737032399904944]
+    m_2 + M   = [0.635795827247469162, 0.635795827247469162] < 2*pi: True
+
+[3] Independent mpmath.iv check of h(s_neg) < 0 < h(s_pos) at N=300000 (31.89s):
+    s_neg = 12.92634170047337144332771610312760299617
+    h(s_neg) in [-1.515505322e-31, -1.503750217e-31]  certified < 0: True
+    s_pos = 12.92634170047337144332771610312856856191
+    h(s_pos) in [8.655674598e-32, 8.773225652e-32]  certified > 0: True
+
+[3b] Analytic uniqueness of the root sigma_0 of h on [12.8, inf):
+    Certified alternating-pair ratio in d/dsigma[2^sigma A(sigma)] on [12.8, inf): <= 0.5749228826 < 1 for ALL m >= 1!
+    => 2^sigma A(sigma) is strictly increasing and 2^sigma M(sigma) is strictly decreasing on [12.8, inf),
+       so 2^sigma h(sigma) is STRICTLY INCREASING on [12.8, inf): sigma_0 is the UNIQUE root of h on [12.8, inf)!
+    sigma* midpoint = 12.92634170047337144332771610312809
+    A(sigma*) ~ M(sigma*) ~ 0.2367478950143230852, m_2(sigma*) + M(sigma*) ~ 0.545285399120484
+
+[4] Multi-front search for a SECOND torus zero z != theta* at sigma*:
+  (4a) mpmath.iv cover of theta_2 in [0, pi - 1e-5] (733 boxes): |ell_2(sigma*, theta_2)| - M(sigma*) >= 1.6058624e-14 > 0 everywhere!
+  (4b) All 1024 real sign configs on primes<=29 (with z_p=+1 for p>=31): |Lambda(theta*)| = 6.939e-18; closest other config has |Lambda| = 3.047559e-03 at signs [-1, 1, 1, 1, 1, 1, 1, 1, 1, -1].
+  (4c) 200 random-start complex-phase minimizations on T^10: 0/200 entered theta* basin; remaining 200 hit strictly positive real-sign critical points with |Lambda| >= 5.185370e-04 > 0 (zero secondary roots found!).
+       Constrained min_{||theta - theta*||_inf >= 0.5} |Lambda_{sigma*}| on T^10 (Im-balanced) = 1.860664e-04 > 0
+       Constrained min_{||theta - theta*||_inf >= 0.1} |Lambda_{sigma*}| on T^10 (Im-balanced) = 7.592128e-06 > 0
+       Constrained min_{||theta - theta*||_inf >= 0.01} |Lambda_{sigma*}| on T^10 (Im-balanced) = 7.598343e-08 > 0
+       Constrained min_{||theta - theta*||_inf >= 0.001} |Lambda_{sigma*}| on T^10 (Im-balanced) = 7.598404e-10 > 0
+  (4d) Fold bifurcation tracking (z_p = 1 for p >= 5) as eps = sigma* - sigma -> 0^+:
+       eps = 1e- 4: theta_2 - pi = +0.015562277 (1.55623*sqrt(eps)), theta_3 = +0.02405387 (2.40539*sqrt(eps)) [conjugate pair +/-]
+       eps = 1e- 8: theta_2 - pi = +0.00015562972 (1.5563*sqrt(eps)), theta_3 = +0.00024053719 (2.40537*sqrt(eps)) [conjugate pair +/-]
+       eps = 1e-12: theta_2 - pi = +1.5562972e-6 (1.5563*sqrt(eps)), theta_3 = +2.4053719e-6 (2.40537*sqrt(eps)) [conjugate pair +/-]
+       eps = 1e-16: theta_2 - pi = +1.5562972e-8 (1.5563*sqrt(eps)), theta_3 = +2.4053719e-8 (2.40537*sqrt(eps)) [conjugate pair +/-]
+       eps = 1e-20: theta_2 - pi = +1.5562877e-10 (1.55629*sqrt(eps)), theta_3 = +2.4053572e-10 (2.40536*sqrt(eps)) [conjugate pair +/-]
+
+[5] False-arm diagnostics (PA.md section 4.4):
+  Arm (3) Righetti p. 4: Z_R(2 + 0i) = 0.000e+00 (sigma* = 2 IS attained at t = 2*pi*k/log 2). Diagnostic catches failure at TWO gates: c_{p,1} = 0 for all p >= 3 (odd primes cancel => infinite torus zero set {z_2=1} x T^{primes>=3}) AND extremal phase is z_2 = +1 (not -1).
+  Arm (2) Planted conjugate-minimum model: |ell_2(pi)| = 1.1000, true min |ell_2| = 0.4796 at conjugate pair theta = +/- 1.8755 != pi => P2 equality gate rejects uniqueness!
+
+Wrote experiments/PINCE/PA/V2_agy/attack_uniqueness_and_torus.json
