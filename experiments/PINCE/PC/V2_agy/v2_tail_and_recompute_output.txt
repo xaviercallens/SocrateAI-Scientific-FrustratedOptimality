@@ -1,0 +1,41 @@
+[1] Independent 3D point-by-point enumeration for 1 <= n <= 25000...
+    Done in 7.90s. First nonzero shells (n, a_zns(n)): [(3, -4), (8, 12), (11, -12), (16, 6), (19, -12), (24, 24), (27, -16), (32, 12), (35, -24)]
+[2] Independent 1D mod-4 residue polynomials (fmpz_poly) up to N_max = 1000000 = 1000^2...
+    Done in 13.15s. 0 mismatches across 0..1000000 (3D, mod-4 poly, closed r_3).
+    Nonzero shells: n<=20000 -> 4794; n<=20164 -> 4834; n<=1000000 -> 239586.
+[3] Testing continuous pointwise ball-counting inequality (T2) on [13, 1000000]...
+    Done in 3.92s. Continuous T2 verified on [13, 1000000]:
+      c = 3.4642:   min(W(n-1) - W_LB(n)) = 28.919461 at n=16; min(W_UB(n) - W(n)) = 156.016741 at n=13
+      c = 2*sqrt3:  min(W(n-1) - W_LB(n)) = 28.919417 at n=16; min(W_UB(n) - W(n)) = 156.009017 at n=13
+[4] Recomputing S_zns(sigma) and multi-cutoff tail tests in Arb (256-bit) AND mpmath.iv (100 digits)...
+  sigma = 2.195 (3.64s):
+    partial(n<=20164)/first  = [0.997870280754398 +/- 3.12e-16]
+    partial(n<=1000^2)/first = [1.00086830689586 +/- 4.28e-15]
+    S(N=142^2, c=3.4642)     in [1.0008846951753257, 1.0012847489497347]
+    S_true (via N=1000^2)    in [[1.00107940214530 +/- 3.96e-15], [1.00108316943679 +/- 4.82e-15]]
+  sigma = 2.1955 (3.77s):
+    partial(n<=20164)/first  = [0.996871442403288 +/- 3.75e-16]
+    partial(n<=1000^2)/first = [0.999854554072271 +/- 1.63e-17]
+    S(N=142^2, c=3.4642)     in [0.99987034238982784, 1.000268561314371]
+    S_true (via N=1000^2)    in [[1.00006415955989 +/- 1.62e-16], [1.00006790225997 +/- 3.47e-15]]
+  sigma = 2.196 (3.82s):
+    partial(n<=20164)/first  = [0.995874037584605 +/- 8.01e-17]
+    partial(n<=1000^2)/first = [0.998842309652641 +/- 2.36e-16]
+    S(N=142^2, c=3.4642)     in [0.99885750454657057, 0.9992538970855762]
+    S_true (via N=1000^2)    in [[0.999050435999904 +/- 8.83e-17], [0.999054154269556 +/- 2.44e-16]]
+  sigma = 2.200 (3.96s):
+    partial(n<=20164)/first  = [0.987946070132389 +/- 4.89e-16]
+    partial(n<=1000^2)/first = [0.990798275635951 +/- 1.97e-16]
+    S(N=142^2, c=3.4642)     in [0.99080895168015443, 0.99119103317103812]
+    S_true (via N=1000^2)    in [[0.990994942153774 +/- 3.30e-17], [0.990998470649917 +/- 4.83e-16]]
+  sigma = 2.2065 (3.91s):
+    partial(n<=20164)/first  = [0.975254761483999 +/- 4.19e-16]
+    partial(n<=1000^2)/first = [0.977928042067722 +/- 2.18e-16]
+    S(N=142^2, c=3.4642)     in [0.97793218709502267, 0.97829211276814696]
+    S_true (via N=1000^2)    in [[0.978107429135488 +/- 1.46e-16], [0.978110669740567 +/- 2.12e-16]]
+[5] Bracketing the true infinite-series dominance threshold sigma_dom_true via N = 1,000,000...
+    Certified at N=1,000,000 (6.89s): sigma_dom_true in [2.1955295430, 2.1955355431] (midpoint ~ 2.1955325431)
+      S_LB(2.1955295430) = [1.00000422050 +/- 3.25e-12] > 1
+      S_UB(2.1955355431) = [0.999995788648 +/- 1.48e-14] < 1
+
+ALL CHECKS PASSED in 50.98s. Wrote $REPO/experiments/PINCE/PC/V2_agy/v2_tail_and_recompute_results.json
