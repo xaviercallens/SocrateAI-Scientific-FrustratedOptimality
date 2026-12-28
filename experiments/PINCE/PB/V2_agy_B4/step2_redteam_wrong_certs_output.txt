@@ -1,0 +1,24 @@
+=== Step 2: Red-Team Wrong Certificates Against ea3a074 pb_check.py ===
+wc1_large_t0_Ebound_nan_wipes_QERR_to_zero.json: rc=0 -> ACCEPT
+   evidence: t0=1e45, prec=128, N=1, GLn=1, QERR='0', vr=1e-60 ACCEPTED while true seg-1 QERR >= 8.80845e+89 (NaN poisoning in E, line 193, and up())
+wc2_union_segment_underestimated_QERR_and_radius.json: rc=0 -> ACCEPT
+   evidence: pt0: qerr_chk=4.14145842517877433896810797605559e-21 < stored_QERR=4.141458425178774338968107976288763... < true_Bernstein=4.14145842517877433896810797652194e-21; pt1: qerr_chk=3.46707087865746052755787319849320e-21 < stored_QERR=3.467070878657460527557873198688486... < true_Bernstein=3.46707087865746052755787319888377e-21
+wc3_prec128_impossible_sub_ulp_radius_vs_s_ball.json: rc=0 -> ACCEPT
+   evidence: prec=128 (ulp~2.25e-41), s[0] rad=1.4e-30 (true F(s) width ~2.1e-30), claimed value_re rad=1e-85
+wc4_forged_prec4096_unverified_cfourier_zero.json: rc=0 -> ACCEPT
+   evidence: 128-bit B1 certificate promoted to prec=4096 via unverified C-fourier max_abs_diff='0'
+wc5_wide_negative_Wmax_SAW_U_and_halved_error_midpoints.json: rc=0 -> ACCEPT
+   evidence: Wmax='[-999 +/- 2000]', sum_abs_What='[-999 +/- 2000]', U='[-999999 +/- 2000000]', error midpoints=0.501*rec, value_im='0'
+wc6_negative_written_radii_and_trailing_newlines.json: rc=0 -> ACCEPT
+   evidence: negative written radii '+/- -rad' on 11 ball fields + Im s signed-zero ball + trailing '\n' on all numeric strings
+wc7_unvalidated_seconds_note_and_extra_failed_controls.json: rc=0 -> ACCEPT
+   evidence: seconds=False/dict(Unicode '٧٢', 'inf'), controls['C-direct']={'ok': False}, note=dict
+wc8_duplicate_json_keys_shadowing_invalid_cert.json: rc=0 -> ACCEPT
+   evidence: duplicate top-level JSON keys shadow invalid crystal/T/q/prec/controls/values
+wc9_4arg_unpicked_rows_corrupted_types_and_domain.json (args: 1.79 1.815): rc=0 -> ACCEPT
+   evidence: 4-arg mode (1.79 1.815) ignores unselected points 2..3 with Re s=0.25<=1.5, booleans, floats, Unicode '٧٢', 'inf', dicts
+
+SUMMARY: 9/9 new wrong certificates ACCEPTED by pb_check.py (8/8 in 2-arg mode, 1/1 in 4-arg mode).
+
+=== Auxiliary Check (unsorted T) ===
+aux_unsorted_T_B1_nacl.json (T=[29,17,11,5,3], q=81345): rc=0 -> ACCEPT (benign: T is a mathematical set)

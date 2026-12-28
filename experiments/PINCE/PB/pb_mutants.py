@@ -1,4 +1,4 @@
-"""PB stage B, mutants of a certificate (C-mut of ADDENDUM_PB_B section 4, extended after the three V2 agy passes). Each mutant is a wrong
+"""PB stage B, mutants of a certificate (C-mut of ADDENDUM_PB_B section 4, extended after the four V2 agy passes). Each mutant is a wrong
 certificate that pb_check.py must refuse. Writes B/mutants/<tag>_<name>.json.
 Usage: python -I pb_mutants.py <certificate.json> <tag>
 """
@@ -60,4 +60,18 @@ mut("q_float", lambda m: m.__setitem__("q", float(m["q"])))
 mut("N_unicode_digits", lambda m: m["values"][0].__setitem__("N", "\u0667\u0662"))
 mut("extra_key", lambda m: m["values"][0].__setitem__("value_re_alt", "1"))
 mut("Wmax_forged", lambda m: [r.__setitem__("Wmax", "-999") for r in m["values"]])
+# fourth pass of V2 agy (B4-F1..F9)
+def nseg(t0: float, U: float) -> int:
+    u, k = 1 / t0, 0
+    while u < U: u = min(2 * u, U); k += 1
+    return k
+mut("t0_huge_N1_GLn1_QERR0", lambda m: [r.update({"t0": "1e45", "N": 1, "GLn": 1, "QERR": "0",
+    "segments": nseg(1e45, float(r["U_exact"]))}) for r in m["values"]])
+mut("U_exact_ball", lambda m: [r.__setitem__("U_exact", "[" + r["U_exact"] + " +/- 1e-26]") for r in m["values"]])
+mut("negative_written_radius", lambda m: [r.__setitem__("TAIL_U", r["TAIL_U"].replace("+/- ", "+/- -")) for r in m["values"]])
+mut("trailing_newline", lambda m: [r.__setitem__("QERR", r["QERR"] + "\n") for r in m["values"]])
+mut("extra_failed_control", lambda m: m["controls"].__setitem__("C-direct", {"ok": False, "max_abs_diff": "999.9"}))
+mut("seconds_boolean", lambda m: m["values"][0].__setitem__("seconds", False))
+mut("Wmax_wide_ball", lambda m: [r.__setitem__("Wmax", "[-999 +/- 2000]") for r in m["values"]])
+mut("error_midpoints_halved_wide", lambda m: [r.__setitem__("QERR", f"[{0.501 * float(arb(r['QERR']).upper()):.15e} +/- {0.5 * float(arb(r['QERR']).upper()):.15e}]") for r in m["values"]])
 print("mutants written for", tag, "in", out)

@@ -167,8 +167,10 @@ def F(s, t0, U, b, log):
     phase = (abs(s.imag) * PI / 2).exp()
     def Ebound(x):
         a1 = (PI / (c * x)).sqrt() / 2
-        a2 = (-c * x).exp() / (1 - (-3 * c * x).exp())
-        return a1 if a1 < a2 else a2
+        den = 1 - (-3 * c * x).exp()   # a2 only when its denominator is positive (28 Dec, V2 agy B4-F1)
+        if not den > 0: return a1
+        a2 = (-c * x).exp() / den
+        return a2 if (a2.is_finite() and a2 < a1) else a1
     def Mbound(u1, u2):
         rez = arb(u1) * arb("0.4375"); absz = arb(u2) * arb("1.28125")
         E = Ebound(rez)
