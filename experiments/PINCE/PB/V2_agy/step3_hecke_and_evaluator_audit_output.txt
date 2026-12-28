@@ -1,0 +1,36 @@
+=== 3.1 Extended Hecke Identity & Crystal Transfer Check (Exact FLINT fmpz_poly) ===
+  [INFO] Computed exact r_3(0..2102500) via FLINT fmpz_poly in 3.62s
+  [PASS] r3(4n) == r3(n) for all 1 <= n <= 525625
+  [PASS] Hecke relation holds identically on r3   for all p in [3, 5, 7, 11, 13, 17, 19, 23, 29] (n up to 20,000 for small p, >=2,500 for p=29)
+  [PASS] Hecke relation holds identically on nacl for all p in [3, 5, 7, 11, 13, 17, 19, 23, 29] (n up to 20,000 for small p, >=2,500 for p=29)
+  [PASS] Hecke relation holds identically on cscl for all p in [3, 5, 7, 11, 13, 17, 19, 23, 29] (n up to 20,000 for small p, >=2,500 for p=29)
+  [PASS] Hecke relation holds identically on zns  for all p in [3, 5, 7, 11, 13, 17, 19, 23, 29] (n up to 20,000 for small p, >=2,500 for p=29)
+  [INFO] p=2 non-naive on nacl: first n with b(4n) != b(n) is n=1 (b(n)=-6, b(4n)=6)
+  [INFO] p=2 non-naive on cscl: first n with b(4n) != b(n) is n=1 (b(n)=0, b(4n)=6)
+  [INFO] p=2 non-naive on zns : first n with b(4n) != b(n) is n=2 (b(n)=0, b(4n)=12)
+
+=== 3.2 Full Verification of EVALUATOR.md Eq. (23) + Eq. (25) + Multi-Prime + ZnS 2-adic ===
+  [PASS] nacl (p=3,7,11 at s=3.5): both E_1 Eq.(25) and F Eq.(23) match direct sum within < 1e-11
+  [PASS] cscl (p=3,7,11 at s=3.5): both E_1 Eq.(25) and F Eq.(23) match direct sum within < 1e-11
+  [PASS] zns  (p=3,7,11 at s=3.5): both E_1 Eq.(25) and F Eq.(23) match direct sum within < 1e-11
+  [PASS] Multi-prime periodic reduction cscl T=[7, 11, 19] (period Q=11704) at s=3.5: direct=-0.107019650738, periodic=-0.107019650738, |diff|=5.27e-16
+  [PASS] Multi-prime periodic reduction zns T=[2, 3, 17] (period Q=1632) at s=3.5: direct=+0.074636208928, periodic=+0.074636208927, |diff|=1.06e-12
+
+=== 3.3 Quantitative Audit of Polar Terms (EVALUATOR.md:33-34) & Certified Arb Signs ===
+  [CsCl {11}, s=3.5] meta={'Q': '88', 'W(0)': '[-1.000000000 +/- 1e-14]', 'w_hat(0)': '[0.1022728672 +/- 2.51e-11]', 'W_tilde(0) [true s=3/2 pole]': '[+/- 5.86e-47]', 'assembly_err': '[+/- 5.78e-43]'}
+    Arb theta-Mellin = [-0.108911656117262 +/- 2.22e-18], direct(N=250000) = -0.108911656117, diff = +1.67e-15
+    -> FLAW 1a (s=0 polar term): W(0) = [-1.000000000 +/- 1e-14] != w_hat(0) = [0.1022728672 +/- 2.51e-11]!
+    CsCl {11} Arb F_chi(1.8820) = [0.000681374270894 +/- 3.46e-16]  (certified sign: +)
+    CsCl {11} Arb F_chi(1.88289) = [1.87054685192e-6 +/- 1.75e-18]  (certified sign: +)
+    CsCl {11} Arb F_chi(1.8835) = [-0.000462772254686 +/- 5.57e-17]  (certified sign: -)
+
+  [ZnS {2, 3}, s=3.5] meta={'Q': '96', 'W(0)': '0', 'w_hat(0)': '[-0.03156158586 +/- 3.73e-12]', 'W_tilde(0) [true s=3/2 pole]': '[-0.03418474828 +/- 6.38e-13]', 'assembly_err': '[+/- 2.86e-43]'}
+    Arb theta-Mellin = [0.0746832175639836 +/- 2.68e-17], direct(N=250000) = +0.074683217567, diff = -2.90e-12
+    -> FLAW 1b (s=3/2 polar term): True s=3/2 pole coeff W_tilde(0) = [-0.03418474828 +/- 6.38e-13] != 0 (whereas F22c's ZnS pole at s=3/2 is 0, and w_hat(0) = [-0.03156158586 +/- 3.73e-12])!
+    ZnS {2, 3} Arb F_chi(1.930) = [-0.0122433859178 +/- 1.22e-14]  (certified sign: -)
+    ZnS {2, 3} Arb F_chi(1.936) = [-0.00513056812657 +/- 1.97e-15]  (certified sign: -)
+    ZnS {2, 3} Arb F_chi(1.937) = [-0.00397264568492 +/- 1.25e-15]  (certified sign: -)
+
+  [ZnS {2, 3, 17}, Q=1632, s=1.946]: W(0)=0, w_hat(0)=[-0.03483590131 +/- 4.29e-12], true s=3/2 pole coeff W_tilde(0)=[-0.03727276505 +/- 3.75e-12] (NON-ZERO!)
+
+ALL STEP 3 CHECKS COMPLETED SUCCESSFULLY in 102.95s.

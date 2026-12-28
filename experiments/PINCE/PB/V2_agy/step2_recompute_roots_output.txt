@@ -1,0 +1,80 @@
+=== Crystal Twisted Roots at N = 50000 ===
+
+  [RESULT_PB best NaCl] crystal=nacl, neg_primes=[3, 5, 11, 17, 29], claimed=1.8028
+    scheme=hann    : root=1.802908  (diff vs claimed: +0.000108, |diff|<=0.005? True)  F'(root)=-7.2353
+    scheme=dvp     : root=1.802974  (diff vs claimed: +0.000174, |diff|<=0.005? True)  F'(root)=-7.2388
+    scheme=cesaro1 : root=1.802656  (diff vs claimed: -0.000144, |diff|<=0.005? True)  F'(root)=-7.2286
+    scheme=sharp   : root=1.803011  (diff vs claimed: +0.000211, |diff|<=0.005? True)  F'(root)=-7.2411
+    scheme=riesz2  : root=1.802362  (diff vs claimed: -0.000438, |diff|<=0.005? True)  F'(root)=-7.2197
+
+  [RESULT_PB best CsCl (12 primes)] crystal=cscl, neg_primes=[7, 11, 17, 19, 23, 31], claimed=2.1281
+    scheme=hann    : root=2.128220  (diff vs claimed: +0.000120, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=dvp     : root=2.128225  (diff vs claimed: +0.000125, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=cesaro1 : root=2.128015  (diff vs claimed: -0.000085, |diff|<=0.005? True)  F'(root)=-0.7159
+    scheme=sharp   : root=2.128217  (diff vs claimed: +0.000117, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=riesz2  : root=2.127807  (diff vs claimed: -0.000293, |diff|<=0.005? True)  F'(root)=-0.7157
+
+  [RESULT_PB best ZnS] crystal=zns, neg_primes=[2, 3, 17], claimed=1.9422
+    scheme=hann    : root=1.940722  (diff vs claimed: -0.001478, |diff|<=0.005? True)  F'(root)=+1.0161
+    scheme=dvp     : root=1.942792  (diff vs claimed: +0.000592, |diff|<=0.005? True)  F'(root)=+1.0246
+    scheme=cesaro1 : root=1.938942  (diff vs claimed: -0.003258, |diff|<=0.005? True)  F'(root)=+1.0128
+    scheme=sharp   : root=1.943673  (diff vs claimed: +0.001473, |diff|<=0.005? True)  F'(root)=+1.0289
+    scheme=riesz2  : root=1.935779  (diff vs claimed: -0.006421, |diff|<=0.005? False)  F'(root)=+1.0037
+
+  [RESULT_PB/EVALUATOR CsCl 1-prime] crystal=cscl, neg_primes=[11], claimed=1.8828
+    scheme=hann    : root=1.882895  (diff vs claimed: +0.000095, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=dvp     : root=1.882895  (diff vs claimed: +0.000095, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=cesaro1 : root=1.882793  (diff vs claimed: -0.000007, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=sharp   : root=1.882888  (diff vs claimed: +0.000088, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=riesz2  : root=1.882692  (diff vs claimed: -0.000108, |diff|<=0.005? True)  F'(root)=-0.7625
+
+  [EVALUATOR CsCl 3-prime] crystal=cscl, neg_primes=[7, 11, 19], claimed=2.1145
+    scheme=hann    : root=2.114670  (diff vs claimed: +0.000170, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=dvp     : root=2.114676  (diff vs claimed: +0.000176, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=cesaro1 : root=2.114501  (diff vs claimed: +0.000001, |diff|<=0.005? True)  F'(root)=-0.7170
+    scheme=sharp   : root=2.114678  (diff vs claimed: +0.000178, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=riesz2  : root=2.114328  (diff vs claimed: -0.000172, |diff|<=0.005? True)  F'(root)=-0.7169
+=== Crystal Twisted Roots at N = 100000 ===
+
+  [RESULT_PB best NaCl] crystal=nacl, neg_primes=[3, 5, 11, 17, 29], claimed=1.8028
+    scheme=hann    : root=1.802975  (diff vs claimed: +0.000175, |diff|<=0.005? True)  F'(root)=-7.2390
+    scheme=dvp     : root=1.803009  (diff vs claimed: +0.000209, |diff|<=0.005? True)  F'(root)=-7.2410
+    scheme=cesaro1 : root=1.802833  (diff vs claimed: +0.000033, |diff|<=0.005? True)  F'(root)=-7.2348
+    scheme=sharp   : root=1.803014  (diff vs claimed: +0.000214, |diff|<=0.005? True)  F'(root)=-7.2413
+    scheme=riesz2  : root=1.802670  (diff vs claimed: -0.000130, |diff|<=0.005? True)  F'(root)=-7.2295
+
+  [RESULT_PB best CsCl (12 primes)] crystal=cscl, neg_primes=[7, 11, 17, 19, 23, 31], claimed=2.1281
+    scheme=hann    : root=2.128220  (diff vs claimed: +0.000120, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=dvp     : root=2.128217  (diff vs claimed: +0.000117, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=cesaro1 : root=2.128116  (diff vs claimed: +0.000016, |diff|<=0.005? True)  F'(root)=-0.7160
+    scheme=sharp   : root=2.128215  (diff vs claimed: +0.000115, |diff|<=0.005? True)  F'(root)=-0.7161
+    scheme=riesz2  : root=2.128014  (diff vs claimed: -0.000086, |diff|<=0.005? True)  F'(root)=-0.7159
+
+  [RESULT_PB best ZnS] crystal=zns, neg_primes=[2, 3, 17], claimed=1.9422
+    scheme=hann    : root=1.943083  (diff vs claimed: +0.000883, |diff|<=0.005? True)  F'(root)=+1.0266
+    scheme=dvp     : root=1.944559  (diff vs claimed: +0.002359, |diff|<=0.005? True)  F'(root)=+1.0337
+    scheme=cesaro1 : root=1.941802  (diff vs claimed: -0.000398, |diff|<=0.005? True)  F'(root)=+1.0235
+    scheme=sharp   : root=1.945188  (diff vs claimed: +0.002988, |diff|<=0.005? True)  F'(root)=+1.0372
+    scheme=riesz2  : root=1.939553  (diff vs claimed: -0.002647, |diff|<=0.005? True)  F'(root)=+1.0157
+
+  [RESULT_PB/EVALUATOR CsCl 1-prime] crystal=cscl, neg_primes=[11], claimed=1.8828
+    scheme=hann    : root=1.882892  (diff vs claimed: +0.000092, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=dvp     : root=1.882890  (diff vs claimed: +0.000090, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=cesaro1 : root=1.882841  (diff vs claimed: +0.000041, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=sharp   : root=1.882895  (diff vs claimed: +0.000095, |diff|<=0.005? True)  F'(root)=-0.7624
+    scheme=riesz2  : root=1.882792  (diff vs claimed: -0.000008, |diff|<=0.005? True)  F'(root)=-0.7624
+
+  [EVALUATOR CsCl 3-prime] crystal=cscl, neg_primes=[7, 11, 19], claimed=2.1145
+    scheme=hann    : root=2.114676  (diff vs claimed: +0.000176, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=dvp     : root=2.114679  (diff vs claimed: +0.000179, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=cesaro1 : root=2.114590  (diff vs claimed: +0.000090, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=sharp   : root=2.114679  (diff vs claimed: +0.000179, |diff|<=0.005? True)  F'(root)=-0.7171
+    scheme=riesz2  : root=2.114502  (diff vs claimed: +0.000002, |diff|<=0.005? True)  F'(root)=-0.7170
+
+=== A2 Negative Control (N = 50000) ===
+  scheme=hann    : sign_changes=0/1024 on [1.05, 2.40], global_min(F_chi)=+5.257511 (at neg_primes=[3, 7, 13, 19])
+  scheme=dvp     : sign_changes=0/1024 on [1.05, 2.40], global_min(F_chi)=+5.259511 (at neg_primes=[3, 7, 13, 19])
+  scheme=cesaro1 : sign_changes=0/1024 on [1.05, 2.40], global_min(F_chi)=+5.255454 (at neg_primes=[3, 7, 13, 19])
+  scheme=sharp   : sign_changes=0/1024 on [1.05, 2.40], global_min(F_chi)=+5.260232 (at neg_primes=[3, 7, 13, 19])
+
+Elapsed: 47.17s
