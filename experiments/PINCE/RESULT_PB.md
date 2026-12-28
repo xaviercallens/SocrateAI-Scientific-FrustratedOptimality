@@ -1,6 +1,6 @@
 # RESULT_PB — lot PB de « Pince », étage X et conception de l'étage B (28 déc. 2026)
 
-Producteur : Claude (machine de Xav). PREREG `prereg/PINCE` (sha256 ad87494ed4f984b3…). Aucun palier posé ; V2 (agy) due.
+Producteur : Claude (machine de Xav). PREREG `prereg/PINCE` (sha256 ad87494ed4f984b3…). Aucun palier posé. V2 (agy, 28 déc.) : **accept_with_notes** (`PB/V2_agy/REPORT.md` ; notes N1–N3 traitées, voir `PB/EVALUATOR.md` §6).
 `paper/` non touché. **Rien n'est certifié dans ce lot** : c'est l'étage X (flottant) et la conception chiffrée de l'étage B.
 
 ## Verdict court
@@ -57,5 +57,5 @@ et **rien n'est prouvé**. Aucune preuve ne sera écrite avant la relecture de l
 L'étage B (aucun certificat) ; PB2 avec des angles complexes ; la source écrite de la relation de Hecke (vérifiée seulement par
 force brute) ; Bohr 1918.
 
-Reproduire : `python3 -I PB/x_scan.py nacl 200000` (et `cscl`, `zns` ; environ 35 min sur 2 cœurs) ; `python3 -I PB/x_few.py <cristal> 100000`
+Reproduire : `python3 -I PB/x_scan.py nacl 200000` (et `cscl`, `zns` ; environ 35 min **par cristal** sur 2 cœurs, depuis `experiments/PINCE/PB/`, où les JSON sont écrits) ; `python3 -I PB/x_few.py <cristal> 100000`
 (avec `RMIN=4 RMAX=6` pour la seconde passe NaCl) ; `python3 -I PB/x_a2.py 200000` ; `python3 -I PB/hecke_check.py` ; `python3 -I PB/hecke_formula_check.py`.

@@ -24,11 +24,20 @@ def Statement : Prop :=
   ∀ s₀ : ℂ, α < s₀.re → LSeries (fun n => b n * χ n) s₀ = 0 →
   ∀ ε : ℝ, 0 < ε → ∀ T : ℝ, ∃ ρ : ℂ, |ρ.re - s₀.re| < ε ∧ T < ρ.im ∧ LSeries b ρ = 0
 
-/-- Mutant M1 (no absolute convergence): the hypothesis on `α` is dropped. Expected false or unprovable. -/
+/-- Mutant M1 (no absolute convergence): the hypothesis on `α` is dropped. NOT a valid mutant (V2 agy, N2): Mathlib sets
+`LSeries b ρ = 0` when `b` is not summable at `ρ`, so M1 is equivalent to `Statement`. Kept for the record; M1b replaces it. -/
 def MutantNoConvergence : Prop :=
   ∀ (b : ℕ → ℂ), ∀ χ : ℕ → ℂ, TorusPoint χ →
   ∀ s₀ : ℂ, LSeries (fun n => b n * χ n) s₀ = 0 →
   ∀ ε : ℝ, 0 < ε → ∀ T : ℝ, ∃ ρ : ℂ, |ρ.re - s₀.re| < ε ∧ T < ρ.im ∧ LSeries b ρ = 0
+
+/-- Mutant M1b (no absolute convergence, junk value excluded): as M1, but the zeros must lie where `b` is summable.
+False: for `b n = n ^ n` and `χ = 1` the series is summable nowhere and `LSeries` is `0` everywhere, so the hypothesis holds and the
+conclusion fails. -/
+def MutantNoConvergenceSummable : Prop :=
+  ∀ (b : ℕ → ℂ), ∀ χ : ℕ → ℂ, TorusPoint χ →
+  ∀ s₀ : ℂ, LSeries (fun n => b n * χ n) s₀ = 0 →
+  ∀ ε : ℝ, 0 < ε → ∀ T : ℝ, ∃ ρ : ℂ, |ρ.re - s₀.re| < ε ∧ T < ρ.im ∧ LSeriesSummable b ρ ∧ LSeries b ρ = 0
 
 /-- Mutant M2 (θ not multiplicative): any unimodular sequence. Expected false: χ can kill a coefficient pattern
 that Z does not share. -/

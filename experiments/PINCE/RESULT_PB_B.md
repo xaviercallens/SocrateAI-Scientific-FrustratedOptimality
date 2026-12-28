@@ -39,8 +39,10 @@ Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,2
 - **La relation de Hecke** r₃(p²n) = (p + 1 − (−n/p)) r₃(n) − p r₃(n/p²) n'est **vérifiée ici que par force brute** (n ≤ 4000).
   Elle découle de ce que θ³ engendre M_{3/2}(Γ₀(4)), qui est de dimension 1, et de la formule de T(p²) en poids demi-entier
   (Shimura 1973 ; Koblitz, GTM 97, ch. IV §3). Les numéros exacts de proposition sont **à vérifier dans le texte**. Tous les
-  certificats de l'étage B en dépendent. Les contrôles C-direct à 10⁻¹² rendent une erreur de formule très improbable, mais ce
-  n'est pas une preuve.
+  certificats de l'étage B en dépendent. Les contrôles C-direct à 10⁻¹¹ rendent une erreur de formule très improbable. La V2 d'agy
+  de l'étage X (`PB/V2_agy/REPORT.md`, étape 3) la redérive pour tout n et la transporte à b(n) pour p impair ; c'est un second
+  raisonnement, pas une source relue. La même V2 a relevé une erreur de termes polaires dans `EVALUATOR.md` (N1) ; l'évaluateur de
+  l'étage B utilisait déjà la bonne forme, −W(0) t₀^s / s.
 - Les nœuds de Gauss–Legendre sont des boules Arb (`arb.legendre_p_root`) ; la borne d'erreur de quadrature est celle de
   Trefethen (ATAP, Th. 19.3), avec une majoration de l'intégrande sur l'ellipse de Bernstein tirée de la formule de Poisson.
   Cette majoration est écrite à la main : c'est le point à relire en premier.

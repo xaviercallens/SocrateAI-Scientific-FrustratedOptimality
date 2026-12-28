@@ -36,7 +36,10 @@ On écrit w(n) = Σ_{a mod q} ŵ(a) e(an/q). Alors Σ_x w(|x|²) e^{−πτ|x|²
 variable. Pour les petits τ, on applique la formule de Poisson coordonnée par coordonnée :
 θ(a/q + iτ) = (q√τ)^{−1} Σ_k G(a, k; q) e^{−πk²/(q²τ)}, où G est une somme de Gauss quadratique à terme linéaire.
 On coupe en τ₀ ≈ 1/q comme dans `F22c`. Le côté direct et le côté dual convergent alors exponentiellement. Les termes polaires
-(s = 3/2, s = 0) se calculent explicitement : ils valent ŵ(0) fois ceux de `F22c`.
+(s = 3/2, s = 0) se calculent explicitement. **Erratum (V2 agy, N1)** : ils ne valent pas ŵ(0) fois ceux de `F22c`. Le terme en s = 0
+est −W(0) τ₀^s / s, et W(0) ≠ ŵ(0) dès CsCl {11}. Le terme en s = 3/2 a pour coefficient W̃(0) = Q^{−3} Σ_{x mod Q} W(|x|²) ; il est nul
+pour des premiers impairs (les termes k = 0 se compensent) mais pas si 2 est tordu (≈ −0,0373 pour ZnS {2, 3, 17}). L'évaluateur de
+l'étage B (`pb_stageB.py`) utilise −W(0) t₀^s / s et intègre le côté dual sans inversion, sans terme en s = 3/2 ; ZnS est reporté.
 
 Coût d'un point σ : de l'ordre de q·√q·Q évaluations, avec Q ≈ 200 nœuds de quadrature validée (Arb).
 
@@ -51,7 +54,7 @@ Les meilleures configurations de l'étage X (`x_few_*`) sont :
 | cristal | premiers tordus (−1) | σ_R (étage X) | q_T | coût estimé par point σ | au-dessus du zéro certifié de l'article 1 ? |
 |---|---|---|---|---|---|
 | CsCl | 11 | 1,883 | 11 | négligeable | oui (1,8549) |
-| CsCl | 7, 11, 19 | 2,114 | 1 463 | ~10⁷ évaluations, minutes | oui |
+| CsCl | 7, 11, 19 | 2,115 | 1 463 | ~10⁷ évaluations, minutes | oui |
 | ZnS | 2, 3, 17 | 1,940 | 51 (+ 2-adique) | négligeable | oui (1,7617) |
 | NaCl | 3, 5, 11, 17, 29 | 1,803 | 81 345 | ~5·10⁹ évaluations, quelques heures-cœur | oui (1,7521) |
 
@@ -69,3 +72,10 @@ ce qui n'est pas mesuré.
 - Mutant : une queue divisée par deux (`TAIL/2`) doit faire échouer au moins un certificat de signe près de la racine.
 - Négatif : A₂ (produit eulérien) : aucune torsion réelle ne change de signe pour σ > 1 (étage X : `x_a2.py`).
 - Bras faux mathématique : si la relation de Hecke était fausse pour un n hors de la plage testée, la comparaison directe à σ = 3 la détecterait.
+
+## 6. V2 (agy, 28 déc.) : accept_with_notes
+
+`V2_agy/REPORT.md`. Coefficients, racines d'étage X (quatre lissages, N = 5·10⁴ et 10⁵) et contrôle A₂ refaits sans écart. La relation
+de Hecke r₃(p²n) est redérivée pour tout n (θ³ engendre M_{3/2}(Γ₀(4)), de dimension 1 ; T(p²) de Shimura) et transportée à b(n) pour p
+impair. Notes : N1 (termes polaires, corrigé ci-dessus), N2 (mutant M1 de `BohrBridge.lean`, corrigé), N3 (couverture de
+`hecke_formula_check.py`, arrondi 2,114 → 2,115, durée par cristal).
