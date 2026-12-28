@@ -1,0 +1,15 @@
+=== VR-27 STEP 4: STAGE-B COMPLEX HECKE EVALUATOR & DUAL CERTIFICATE PROTOTYPE (256-BIT ARB) ===
+[OK] C-fourier (complex angles, q=15): max_abs_diff = [2.02297e-74 +/- 1.14e-80]
+[OK] C-direct (s=3.5, N_dir=60000): |F_TM - F_dir| = [2.66760e-13 +/- 3.70e-19] << tail_bound [0.000900000 +/- 3e-14]
+[OK] C-deriv  (s=3.5, dF/dphi_3)    : |dF_TM - dF_dir| = [9.17374e-13 +/- 2.77e-19]
+[OK] C-mutant (naive real D=(1-x)(1-px)): |F_mut - F_dir| = [0.0172037 +/- 2.04e-8] >> tail_bound (DISCRIMINATING!)
+
+[OK] Precomputed cached dual theta table Psi_a for NaCl T=[3, 5, 11] (q=165) at sigma=1.70 in 6.77s
+  Candidate non-real zero at sigma = 1.70: phi = ([-2.463569493 +/- 2.35e-10], [-2.924945044 +/- 9.58e-12], [2.670000000 +/- 3e-14]) rad
+  |F_chi(1.70, phi0)| <= [7.6666955e-33 +/- 1.78e-41], Stage-B bounds at midpoint: {'Wmax': '[1.19055 +/- 3.31e-6]', 'SAW': '[10.6139 +/- 1.83e-5]', 'TAIL_D': '[3.11127e-94 +/- 1.59e-100]', 'TAIL_U': '[7.67035e-63 +/- 1.09e-69]', 'QERR': '[7.03606e-34 +/- 2.22e-40]'}
+  [CERT A: 2D Krawczyk Ball] r = 1e-6, max|K(X)-x0| = [6.4291684e-10 +/- 4.43e-19] < r, det J(X) = [0.558 +/- 5.88e-4], CERTIFIED = True [0.01s]
+  [Pitfall check] Naive uncentered F(seg_0) radius = [1.41845e-5 +/- 1.94e-12] >> r=1e-6 (swallows 0 = True)
+  [CERT B: 16-Seg Centered Phase-Loop Winding] 0 not in F(dX) = True, winding = [1.00000000000000 +/- 3e-20], CERTIFIED = True [0.29s]
+  [CERT C: Point-Only Kantorovich] H_max <= [3358.62 +/- 5.46e-4], beta <= [2.50964 +/- 4.74e-6], eta <= [1.73115e-32 +/- 4.90e-38], h = beta*L*eta = [4.12715e-28 +/- 2.27e-34] <= 0.5 -> CERTIFIED = True, root radius <= [1.73115e-32 +/- 4.90e-38] rad
+
+[DONE] Step 4 Stage-B prototype & controls verified in 10.82s!

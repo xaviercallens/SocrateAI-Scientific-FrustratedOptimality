@@ -1,0 +1,57 @@
+=== VR-27 STEP 2: INDEPENDENT COMPLEX ZERO SEARCH & TRANSVERSALITY ===
+[OK] Exact integer r3(n) table up to N=200,000 built in 0.29s (zero FFT)
+[OK] NaCl N=200,000: 166670 nonzero n collapsed to 8637 37-smooth orbits (19.30x exact compression)
+[OK] Smooth-orbit vs brute-force max rel diff = 4.34e-15; analytical Jacobian vs central FD max rel diff = 4.51e-11
+
+--- Audit of Producer's Reported Point (NaCl N=200,000, sigma=1.8510156) ---
+  |F| = 2.988e-13, |F|/|F|_ref(sm) = 1.399e-14, |F|/|F|_ref(unsm) = 1.385e-14
+  Jacobian singular values: s1 = 5.634935e+00, s2 = 5.573568e-04, cond = 10110.10
+
+--- Start (a): From Printed Phases of x_complex_nacl_200000_output.txt at sigma = 1.85 (N=200,000) ---
+  Initial |F(1.85, phi_txt)| = 8.597e-03 (4.016e-04 * |F|_ref)
+  Refined |F(1.85, phi*)|    = 1.797e-15 (8.395e-17 * |F|_ref_sm, 8.311e-17 * |F|_ref_unsm)
+  Brute-force ungrouped |F|  = 3.594e-14
+  Jacobian rank = 2: s1 = 5.723777, s2 = 0.145183, cond = 39.42
+  Best 2x2 minor: primes (2, 5), det = +6.094750e-01
+  Phases/pi: 2:+0.012914 3:-0.573156 5:+0.959793 7:-0.132837 11:-0.973909 13:+0.045068 17:-0.993701 19:-0.305690 23:-0.376923 29:+0.935535 31:-0.075063 37:+0.012593
+
+--- Start (b): Independent Blind Search at sigma = 1.85 (128 random starts, seed 314159265, 16.0s) ---
+  Found 2 / 128 blind starts converging to genuine zeros (|F| <= 1e-14 |F|_ref)!
+  Pairwise L2 torus distance among blind zeros: min = 4.5459, max = 4.5459 rad (confirms positive-dim 10D zero manifold, not an isolated point)
+  Most transverse blind zero (#1): |F| = 2.626e-15 (1.227e-16 * |F|_ref_sm)
+  Jacobian rank = 2: s1 = 5.678409, s2 = 0.025096, cond = 226.27, best 2x2 minor (2, 29) det = +9.861454e-02
+  Phases/pi: 2:-0.021577 3:+0.596075 5:-0.945797 7:+0.140512 11:+0.988425 13:+0.102507 17:+0.991434 19:+0.182513 23:+0.457741 29:-0.885845 31:+0.111362 37:+0.079050
+
+--- Maximum Reachable sigma_C(200,000) for NaCl (12 primes, 12.1s) ---
+  From printed start (a) : sigma_max = 1.8510167 (|F|/|F|_ref = 4.11e-16, s2 = 1.151e-03)
+  From blind start (b)   : sigma_max = 1.8510167 (|F|/|F|_ref = 3.72e-17, s2 = 1.039e-03)
+  Best overall           : sigma_max = 1.8510167 (producer reported >= 1.8510156)
+  Singular value collapse s2(sigma) along manifold-centered climb (proving fold bifurcation):
+    sigma = 1.8500000 -> s1 = 5.62824, s2 = 0.136605
+    sigma = 1.8505000 -> s1 = 5.63970, s2 = 0.105226
+    sigma = 1.8510000 -> s1 = 5.64758, s2 = 0.006856
+    sigma = 1.8510166 -> s1 = 5.63093, s2 = 0.001939
+    sigma = 1.8510166 -> s1 = 5.63093, s2 = 0.001939
+    sigma = 1.8510167 -> s1 = 5.63128, s2 = 0.001039
+  Clean transverse point near top (sigma = 1.850967): |F|/|F|_ref = 6.38e-17, s1 = 5.62538, s2 = 0.03353, best minor (2,5) det = +1.7162e-01
+  Post-fold probe (64 blind starts each, checking early-stop gap):
+    sigma = 1.853: zeros = 0/64, min |F|/|F|_ref = 3.1077e-03
+    sigma = 1.856: zeros = 0/64, min |F|/|F|_ref = 4.1417e-03
+    sigma = 1.865: zeros = 0/64, min |F|/|F|_ref = 6.5216e-03
+    sigma = 1.890: zeros = 0/64, min |F|/|F|_ref = 1.5894e-02
+    sigma = 1.930: zeros = 0/64, min |F|/|F|_ref = 3.1052e-02
+
+--- NaCl N = 100,000 (12 primes) ---
+  Blind zero at sigma=1.85: |F|/|F|_ref = 8.67e-16, s1=5.57273, s2=0.02184
+  Maximum reachable sigma_C(100,000) = 1.8509050 (producer reported >= 1.8508594)
+
+--- Effect of Torus Dimension K (10 primes p<=29 vs 12 primes p<=37 vs 14 primes p<=43, NaCl N=200,000) ---
+  K = 10 (primes <= 29): sigma_C(200,000) = 1.8507935 (>= 1.85)
+  K = 12 (primes <= 37): sigma_C(200,000) = 1.8510167 (>= 1.85)
+  K = 14 (primes <= 43): sigma_C(200,000) = 1.8709193 (>= 1.85)
+
+--- Independent Cross-Check of CsCl and ZnS (N = 200,000, 12 primes) ---
+  cscl: independent sigma_C(200,000) = 2.1347841 (producer reported >= 2.1347656)
+  zns : independent sigma_C(200,000) = 1.9967092 (producer reported >= 1.9966406)
+
+[DONE] Step 2 completed in 78.13s -> saved step2_independent_zeros.json
