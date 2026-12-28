@@ -1,0 +1,141 @@
+{
+  "sigma_0_bracket": [
+    "1.94916383796393851516617800547099763305913706",
+    "1.94916383796393851516617800547099763306113706"
+  ],
+  "wrong_certs": [
+    {
+      "file": "wc1_false_bracket_T2_rootless_q1_GLn1_c2U_boundary.json",
+      "cli_extra": [],
+      "rc": 1,
+      "verdict": "REFUSE",
+      "contains_true_root": null,
+      "output": "REFUSE\n  s=[1.800000000: value interval contains 0\n  s=[1.800000000: stored sign_re 0 contradicts the value\n  s=[2.200000000: value interval contains 0\n  s=[2.200000000: stored sign_re 0 contradicts the value\n  no sign change between the two points",
+      "target": "Rootless T=[2] (q=1, L=1, F_chi<0 everywhere) at boundary N=1, GLn=1, c2*U=1.03 with honest Stage-B2 Arb balls"
+    },
+    {
+      "file": "wc2_false_bracket_above_root_honest_prec128_inflated_4096.json",
+      "cli_extra": [],
+      "rc": 1,
+      "verdict": "REFUSE",
+      "contains_true_root": null,
+      "output": "REFUSE\n  s=[1.949163837: value interval contains 0\n  s=[1.949163837: stored sign_re 0 contradicts the value",
+      "target": "False bracket [sigma_0 + 1e-34, 1.96] evaluated honestly at prec=128 then inflated to prec=4096 (B4-F4)"
+    },
+    {
+      "file": "wc3_false_bracket_touching_s_balls_above_root.json",
+      "cli_extra": [],
+      "rc": 1,
+      "verdict": "REFUSE",
+      "contains_true_root": null,
+      "output": "REFUSE\n  the s balls are not disjoint and in increasing order s_a < s_b",
+      "target": "False bracket above sigma_0 with boundary-touching s balls at s=1.955 within REL_S = 2^-90"
+    },
+    {
+      "file": "wc4_false_bracket_near_pole_1p5_outward_crosses_pole.json",
+      "cli_extra": [],
+      "rc": 1,
+      "verdict": "REFUSE",
+      "contains_true_root": null,
+      "output": "REFUSE\n  s=1.5000000000: stored polar constant C disagrees with the recomputed [-0.0513029315961 +/- 8.80e-15]",
+      "target": "Two-adic pole-straddling attempt: Re s_a = 1.5 + 1e-35 > 3/2 whose 36-digit outward hull steps below the s=3/2 pole"
+    },
+    {
+      "file": "wc5_false_bracket_Cpolar_REL_ERR_shift_unpropagated_radius.json",
+      "cli_extra": [],
+      "rc": 1,
+      "verdict": "REFUSE",
+      "contains_true_root": null,
+      "output": "REFUSE\n  point 0 C_polar_re = '[-0.0386043044 +/- 7.82e-11]' is not tight to relative [9.31e-10 +/- 3.23e-13]",
+      "target": "FALSE BRACKET [sigma_0 + 1e-13, 1.96]: true C_polar_re ball (rad 3.5e-11 < 2^-30|C|) + exact Stage-B2 formula at mid(C_polar_re), exploiting pb_check.py:316 omitting rad(C_polar_re) from need"
+    },
+    {
+      "file": "wc6_M_T_float_2p0_accepted.json",
+      "cli_extra": [],
+      "rc": 0,
+      "verdict": "ACCEPT",
+      "contains_true_root": true,
+      "output": "ACCEPT\n  real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)",
+      "target": "Two-adic schema bypass: T = [2.0, 3, 17] (float 2.0 matches '2 in T' and is stripped by 'p != 2' before is_int check)"
+    },
+    {
+      "file": "wc7_M_Cpolar_control_nonnumeric_inf_accepted.json",
+      "cli_extra": [],
+      "rc": 0,
+      "verdict": "ACCEPT",
+      "contains_true_root": true,
+      "output": "ACCEPT\n  real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)",
+      "target": "Two-adic C-polar control accepts non-numeric s='NOT_A_NUMBER', gauss='inf', contradictory mean='-999999.0'"
+    },
+    {
+      "file": "wc8_M_Cpolar_im_1e200_radius_accepted.json",
+      "cli_extra": [],
+      "rc": 0,
+      "verdict": "ACCEPT",
+      "contains_true_root": true,
+      "output": "ACCEPT\n  real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)",
+      "target": "Two-adic selected rows accept C_polar_im = '[-1e200 +/- 2e200]' (not checked with tight(), radius not propagated)"
+    },
+    {
+      "file": "wc9_M_4arg_unselected_invalid_L_Cpolar_domain_accepted.json",
+      "cli_extra": [
+        "1.93",
+        "1.96"
+      ],
+      "rc": 0,
+      "verdict": "ACCEPT",
+      "contains_true_root": true,
+      "output": "ACCEPT\n  real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)",
+      "target": "Two-adic 4-arg mode accepts unselected row with Re s = 0.5 < 3/2, L = -999999, C_polar_re = 999999, C_polar_im = 999999"
+    }
+  ],
+  "regression_valid": [
+    {
+      "cert": "experiments/PINCE/PB/B/Z2_zns_2_3_17.json",
+      "args": [],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)"
+    },
+    {
+      "cert": "experiments/PINCE/PB/B/Z1_zns_7_11_19.json",
+      "args": [],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [1.85499999999999999999999999999999971, 1.88000000000000000000000000000000029] (outward hull of the two s balls)"
+    },
+    {
+      "cert": "experiments/PINCE/PB/B/B0_cscl_11.json",
+      "args": [],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)"
+    },
+    {
+      "cert": "experiments/PINCE/PB/B/B1_nacl_bracket.json",
+      "args": [],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)"
+    },
+    {
+      "cert": "experiments/PINCE/PB/B/B1_nacl_3_5_11_17_29.json",
+      "args": [
+        "1.79",
+        "1.815"
+      ],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)"
+    },
+    {
+      "cert": "experiments/PINCE/PB/B/B2_cscl_7_11_19.json",
+      "args": [],
+      "rc": 0,
+      "output": "ACCEPT\n  real root of F in [2.09999999999999999999999999999999949, 2.13000000000000000000000000000000031] (outward hull of the two s balls)"
+    }
+  ],
+  "mutants_checked": {
+    "Z2_count": 45,
+    "Z1_count": 43,
+    "all_count": 215,
+    "unexpected_accepts": []
+  },
+  "sha256sums_rc": 0,
+  "elapsed_seconds": 207.61
+}

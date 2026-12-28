@@ -1,0 +1,26 @@
+HEAD commit:                 eec31cd3f7f23cd21d70b6de335392458ed95bf4
+Tag object prereg/...:       955fc34dcedf426171ead8c02512a44af044ce3a
+Tagged commit:               707b44f6d1b8387e5859ec1c95ac428cb15d966d
+Base commit (VR-23 close):   a34101469fd211d5ba039672a972fb8f9b058bcb
+Ancestry a341014 -> prereg/PINCE-PB-ZNS -> eec31cd: OK
+PINCE non-Stage-X ZnS files at tag commit: []
+Files changed between prereg/PINCE-PB-ZNS and HEAD: 63
+   A	experiments/PINCE/PB/B/Cdirect_zns_7_11_19.json
+   A	experiments/PINCE/PB/B/Cdirect_zns_7_11_19_output.txt
+   A	experiments/PINCE/PB/B/Cvac_zns.json
+   A	experiments/PINCE/PB/B/Cvac_zns_output.txt
+   A	experiments/PINCE/PB/B/Z1_zns_7_11_19.json
+   A	experiments/PINCE/PB/B/Z1_zns_7_11_19_output.txt
+   A	experiments/PINCE/PB/B/Z1_zns_time.txt
+   A	experiments/PINCE/PB/B/mutants/Z1_zns_TAIL_U_cscl_constants.json
+   M	experiments/PINCE/PB/pb_check.py
+   M	experiments/PINCE/PB/pb_mutants.py
+   M	experiments/PINCE/PB/pb_stageB.py
+   A	experiments/PINCE/PB/zns_cbound.py
+   A	experiments/PINCE/PB/zns_cbound_output.txt
+   A	experiments/PINCE/RESULT_PB_ZNS.md
+git diff prereg/PINCE-PB-ZNS..HEAD on addendum & .sha256: EMPTY (unchanged)
+Computed SHA-256 of addendum: 404b74341a3cbe7d8b5a119f71687f6880d8d28f2fc89de52757c39f77b2880a
+Recorded in .md.sha256:       404b74341a3cbe7d8b5a119f71687f6880d8d28f2fc89de52757c39f77b2880a
+Global SHA256SUMS verification: 3657 files checked, 0 mismatches
+STEP 1 VERIFICATION: PASS

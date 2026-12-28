@@ -1,0 +1,11 @@
+=== STEP 2: ZnS u-tail and complex Bernstein-ellipse QERR verification (q = 1463, prec = 333) ===
+1a. Exact algebraic pairwise cancellation G(8a+q; 2q) = 0 verified for all 1463 residues a mod q.
+    Divisors d = gcd(8a+q, 2q) encountered: [1, 7, 11, 19, 77, 133, 209, 1463]; (2q)/d ≡ 2 (mod 4) for all 1463 residues.
+1b. Arb Gauss sum check on 12 representatives (covering all 8 gcd divisors): max |G(m; 2q)| <= [4.3317e-89 +/- 3.49e-94], max |G(m, k=2; 2q)| <= [4.3489e-89 +/- 1.60e-94] (all enclose 0).
+2. Exact complex-z Poisson identity (with k=0 omitted in th4!) matches modular_theta within [6.9347e-82 +/- 4.37e-87].
+3a. Complex Bernstein-ellipse E_4 verification (3696 (segment, theta, a) evaluations): all satisfied; max |Phi_a(1/z)|/B_point = [2.2732e-8 +/- 1.13e-13], max |Phi_a(1/z)|/B_segment = [8.8574e-13 +/- 3.59e-18].
+3b. Full C-bound independent check (8778 pairs): 0 failures (max ratio [7.3557e-7 +/- 3.54e-12]); false arm (c = 4c') exceeded on 2160 pairs (matches reported 2160).
+4. Constant K check for c'u >= 1: tight K = [2.5637148 +/- 4.49e-8] <= addendum derivation 41.500 <= K = 42: OK.
+5. Z1 point 0 (s=[1.85500 +/- 3e-10]): stored TAIL_U=[2.69317e-60 +/- 4.59e-66], stored QERR=[5.11692e-34 +/- 1.94e-41], c'*U=[160.000 +/- 1e-8]
+5. Z1 point 1 (s=[1.88000 +/- 3e-10]): stored TAIL_U=[2.69023e-60 +/- 3.66e-66], stored QERR=[5.18404e-34 +/- 1.19e-40], c'*U=[160.000 +/- 1e-8]
+STEP 2 VERIFICATION: PASS

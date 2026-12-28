@@ -1,0 +1,34 @@
+1. Locating certified true root sigma_0 of F_chi(s) for ZnS T={2,3,17}...
+   Certified sigma_0 in [1.94916383796393851516617800547099763305914, 1.94916383796393851516617800547099763306114] [103.1s]
+
+2. Generating & testing adversarial two-adic wrong certificates...
+  [REFUSE rc=1] wc1_false_bracket_T2_rootless_q1_GLn1_c2U_boundary.json (contains_sigma0=None)
+    -> REFUSE |   no sign change between the two points
+  [REFUSE rc=1] wc2_false_bracket_above_root_honest_prec128_inflated_4096.json (contains_sigma0=None)
+    -> REFUSE |   s=[1.949163837: stored sign_re 0 contradicts the value
+  [REFUSE rc=1] wc3_false_bracket_touching_s_balls_above_root.json (contains_sigma0=None)
+    -> REFUSE |   the s balls are not disjoint and in increasing order s_a < s_b
+  [REFUSE rc=1] wc4_false_bracket_near_pole_1p5_outward_crosses_pole.json (contains_sigma0=None)
+    -> REFUSE |   s=1.5000000000: stored polar constant C disagrees with the recomputed [-0.0513029315961 +/- 8.80e-15]
+  [REFUSE rc=1] wc5_false_bracket_Cpolar_REL_ERR_shift_unpropagated_radius.json (contains_sigma0=None)
+    -> REFUSE |   point 0 C_polar_re = '[-0.0386043044 +/- 7.82e-11]' is not tight to relative [9.31e-10 +/- 3.23e-13]
+  [ACCEPT rc=0] wc6_M_T_float_2p0_accepted.json (contains_sigma0=True)
+    -> ACCEPT |   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)
+  [ACCEPT rc=0] wc7_M_Cpolar_control_nonnumeric_inf_accepted.json (contains_sigma0=True)
+    -> ACCEPT |   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)
+  [ACCEPT rc=0] wc8_M_Cpolar_im_1e200_radius_accepted.json (contains_sigma0=True)
+    -> ACCEPT |   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)
+  [ACCEPT rc=0] wc9_M_4arg_unselected_invalid_L_Cpolar_domain_accepted.json (contains_sigma0=True)
+    -> ACCEPT |   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)
+
+3. Non-regression checks on Z2, Z1, B0, B1, B2 and mutants...
+  VALID Z2_zns_2_3_17.json  -> rc=0:   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)
+  VALID Z1_zns_7_11_19.json  -> rc=0:   real root of F in [1.85499999999999999999999999999999971, 1.88000000000000000000000000000000029] (outward hull of the two s balls)
+  VALID B0_cscl_11.json  -> rc=0:   real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  VALID B1_nacl_bracket.json  -> rc=0:   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)
+  VALID B1_nacl_3_5_11_17_29.json 1.79 1.815 -> rc=0:   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)
+  VALID B2_cscl_7_11_19.json  -> rc=0:   real root of F in [2.09999999999999999999999999999999949, 2.13000000000000000000000000000000031] (outward hull of the two s balls)
+  Mutants refused: Z2=45/45, Z1=43/43, ALL=215/215
+  SHA256SUMS check: rc=0  
+
+ALL TASK 4 CHECKS COMPLETED in 207.61s.

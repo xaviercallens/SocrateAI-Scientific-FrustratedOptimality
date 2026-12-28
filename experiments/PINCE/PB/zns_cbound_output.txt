@@ -1,0 +1,8 @@
+c'u =  1: max_a |Phi_a| / bound = [7.3557e-7 +/- 3.54e-12]   bound = [3.3804e+10 +/- 3.71e+5]   c-bound = [5.3139e+8 +/- 60.6]
+c'u =  2: max_a |Phi_a| / bound = [1.6079e-7 +/- 4.77e-12]   bound = [1.6869e+10 +/- 1.95e+4]   c-bound = [2.5646e+7 +/- 88.8]
+c'u =  5: max_a |Phi_a| / bound = [5.3189e-10 +/- 3.84e-15]   bound = [2.0887e+9 +/- 2.07e+4]   c-bound = [622.03 +/- 4.94e-3]
+c'u = 10: max_a |Phi_a| / bound = [2.4553e-14 +/- 7.02e-20]   bound = [3.8760e+7 +/- 28.3]   c-bound = [3.6264e-6 +/- 4.66e-11]
+c'u = 20: max_a |Phi_a| / bound = [5.0613e-23 +/- 1.05e-28]   bound = [4976.3 +/- 0.0205]   c-bound = [4.3575e-23 +/- 1.56e-28]
+c'u = 40: max_a |Phi_a| / bound = [2.1502e-40 +/- 2.40e-45]   bound = [2.9011e-5 +/- 1.73e-10]   c-bound = [2.2244e-57 +/- 4.82e-62]
+checked 8778 (a, u) pairs; true bound holds everywhere
+false arm (c instead of c'): 2160 pairs exceed it -> discriminates

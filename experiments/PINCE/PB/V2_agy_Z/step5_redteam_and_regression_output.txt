@@ -1,0 +1,26 @@
+=== STEP 5A: Locate true root sigma_0 of ZnS T = {11} at 333-bit precision ===
+Certified ZnS T={11} root sigma_0 in [1.63497935663047602088104574961575347565199692 +/- 9.70e-46]
+
+=== STEP 5B: Run 8 adversarial wrong ZnS certificates against pb_check.py ===
+  wc_zns_1_cscl_exponent_false_bracket: rc=1 -> REFUSE (s=1.6400000000: claimed TAIL_U [340.6 +/- 0.0352] < recomputed [2.229e+4 +/- 4.20])
+  wc_zns_2_even_prime_2_in_T_2_3_17: rc=1 -> REFUSE (T is not a nonempty set of distinct odd primes: [2, 3, 17])
+  wc_zns_3_omitted_th4_term_in_QERR: rc=1 -> REFUSE (s=1.6400000000: claimed QERR [1.316e-7 +/- 7.62e-12] < recomputed [1.527e-7 +/- 4.37e-11])
+  wc_zns_4_K41p5_shaved_TAIL_U_at_cU1: rc=1 -> REFUSE (s=1.6400000000: claimed TAIL_U [2.494e+4 +/- 3.07] < recomputed [2.524e+4 +/- 2.63])
+  wc_zns_5_touching_s_balls_above_root: rc=1 -> REFUSE (the s balls are not disjoint and in increasing order s_a < s_b)
+  wc_zns_6_honest_s_near_1p5_outward_below_abscissa: rc=1 -> REFUSE (the printed lower end 1.49999999999999999999999999999999986 does not exceed 3/2 (sixth V2, B6-F1))
+  wc_zns_7_B2_cscl_relabelled_zns: rc=1 -> REFUSE (s=[2.100000000: claimed TAIL_U [1.194e-60 +/- 1.21e-64] < recomputed [3.488e-8 +/- 2.42e-12])
+  wc_zns_8_combined_B4F4_B6F4_near_root: rc=0 -> ACCEPT (real root of F in [1.63497935663047602088104574961564984, 1.65000000000000000000000000000000017] (outward hull of the two s balls))
+    Printed hull contains true ZnS T={11} root? True (lower margin = 1.036e-31)
+  [Contract-limit check RESULT_PB_ZNS.md:44] Z1 relabelled 'cscl' (forged CsCl midpoints): rc=0 (ACCEPT)
+Adversarial ZnS red-team summary: 0 (S) soundness failures; 7/7 (S)-attempts REFUSED; 1 (M) metadata-only acceptance with TRUE hull.
+
+=== STEP 5C: Confirm acceptance of original Z1 and earlier certificates (B0, B1 bracket, B1 4-arg, B2) ===
+  Z1_zns_7_11_19: rc=0 -> ACCEPT   real root of F in [1.85499999999999999999999999999999971, 1.88000000000000000000000000000000029] (outward hull of the two s balls)
+  B0_cscl_11: rc=0 -> ACCEPT   real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  B1_nacl_bracket: rc=0 -> ACCEPT   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)
+  B1_nacl_4arg: rc=0 -> ACCEPT   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls)
+  B2_cscl_7_11_19: rc=0 -> ACCEPT   real root of F in [2.09999999999999999999999999999999949, 2.13000000000000000000000000000000031] (outward hull of the two s balls)
+
+=== STEP 5D: Confirm refusal of all producer mutants (43 Z1 mutants + 126 B0/B1/B2 mutants + 1 Cmut2 = 170 total) ===
+  All 43/43 Z1 mutants and all 170/170 total producer mutants REFUSED (rc=1).
+STEP 5 VERIFICATION: PASS

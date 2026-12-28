@@ -1,0 +1,34 @@
+=== STEP 4: Independent ZnS Stage-B Arb Evaluator ===
+prec = 224 bits, T = [7, 11, 19], q = 1463, t0 = 1.25000, N = 80, U = 799071093.000 (c'*U = [73.3038 +/- 2.86e-5]), CC_M = 56
+Clenshaw-Curtis (57 nodes) weights verified positive & exact on T_0..T_56 [0.1s]
+Prepared 30 segments, 1710 Clenshaw-Curtis nodes; launching 2-worker dual evaluation over 732 conjugate-paired modes...
+Dual theta evaluation completed [53.9s]. Assembling certified balls and comparing with Z1_zns_7_11_19.json...
+
+--- s = 1.855 ---
+  direct (t0=1.25): [-4.271956439367097902673943e-6 +/- 2.75e-31]
+  dual   (t0=1.25): [-0.8145389625756096183848104 +/- 2.30e-26]
+  -pole  (t0=1.25): [0.8155003657922230403856772 +/- 4.97e-26]
+  TAIL_D = [1.41915e-134 +/- 3.56e-140], TAIL_U = [1.20762e-22 +/- 4.44e-28], QERR_CC = [1.36171e-20 +/- 4.12e-26]
+  Indep F_chi(1.855) = [0.008448324408496813 +/- 1.35e-19]  (certified sign = +1)
+  Z1/ref F_chi(1.855)= [0.008448324408496812986262797 +/- 3.68e-28]
+  Balls overlap: True | |mid_indep - mid_Z1| = [3.66437e-28 +/- 4.06e-34]
+
+--- s = 1.880 ---
+  direct (t0=1.25): [-4.298620272294246140602846e-6 +/- 4.14e-31]
+  dual   (t0=1.25): [-0.8100382110078591111719045 +/- 1.40e-26]
+  -pole  (t0=1.25): [0.8091573346932525607885283 +/- 2.70e-26]
+  TAIL_D = [1.42463e-134 +/- 3.78e-140], TAIL_U = [1.20631e-22 +/- 3.46e-28], QERR_CC = [1.38729e-20 +/- 4.20e-26]
+  Indep F_chi(1.880) = [-0.007973248080236710 +/- 5.52e-19]  (certified sign = -1)
+  Z1/ref F_chi(1.880)= [-0.007973248080236710425205849 +/- 5.01e-28]
+  Balls overlap: True | |mid_indep - mid_Z1| = [4.99559e-28 +/- 2.49e-34]
+
+--- s = 3.0 ---
+  direct (t0=1.25): [-6.007198738117476322518890e-6 +/- 2.89e-31]
+  dual   (t0=1.25): [-0.6581899055679139669778631 +/- 3.77e-26]
+  -pole  (t0=1.25): [0.6510416666666666666666667 +/- 3.34e-26]
+  TAIL_D = [1.80082e-134 +/- 2.47e-140], TAIL_U = [1.19449e-22 +/- 4.83e-28], QERR_CC = [3.70546e-20 +/- 1.99e-26]
+  Indep F_chi(3.0) = [-0.110913267007551898 +/- 9.74e-19]  (certified sign = -1)
+  Z1/ref F_chi(3.0)= [-0.1109132670075518976031528 +/- 1.11e-26]
+  Balls overlap: True | |mid_indep - mid_Z1| = [1.09002e-26 +/- 3.40e-32]
+
+STEP 4 VERIFICATION: PASS (certified F_chi(1.855) > 0 and F_chi(1.880) < 0 independently in 53.9s)

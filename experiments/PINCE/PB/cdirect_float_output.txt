@@ -2,3 +2,5 @@ nacl T=(): direct twisted sum at s = 3, N = 300000: -4.788443713891
 nacl T=(3, 5, 11, 17, 29): direct twisted sum at s = 3, N = 300000: -4.031534892835
 cscl T=(11,): direct twisted sum at s = 3, N = 300000: -0.155744710334
 cscl T=(7, 11, 19): direct twisted sum at s = 3, N = 300000: -0.147210978415
+zns T=(): direct twisted sum at s = 3, N = 300000: -0.133049429728
+zns T=(7, 11, 19): direct twisted sum at s = 3, N = 300000: -0.110913267008
