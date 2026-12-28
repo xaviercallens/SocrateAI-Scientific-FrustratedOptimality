@@ -1,0 +1,68 @@
+{
+  "N_tau": 300000,
+  "branch_bound_12_8": {
+    "m2_plus_M": [
+      "0.635795827247469162",
+      "0.635795827247469162"
+    ],
+    "less_than_2pi": true
+  },
+  "h_sign_bracket": {
+    "s_neg": "12.92634170047337144332771610312760299617",
+    "h_s_neg": [
+      "-1.5155053219574e-31",
+      "-1.5037502165245e-31"
+    ],
+    "h_s_neg_lt_0": true,
+    "s_pos": "12.92634170047337144332771610312856856191",
+    "h_s_pos": [
+      "8.6556745975804e-32",
+      "8.7732256519093e-32"
+    ],
+    "h_s_pos_gt_0": true
+  },
+  "analytic_uniqueness_of_h_root_on_12_8_inf": {
+    "alternating_pair_ratio_bound": "0.574922882609",
+    "strictly_less_than_1": true
+  },
+  "torus_search": {
+    "iv_cover_boxes_theta2": 733,
+    "iv_min_margin_outside_1e_5": "1.60586237e-14",
+    "sign_configs_1024_min_other": 0.0030475587121113062,
+    "random_200_T10_converged_to_theta_star": 0,
+    "random_200_T10_min_other_critical_val": 0.0005185370436508584,
+    "constrained_shell_mins": {
+      "0.5": 0.00018606642897084165,
+      "0.1": 7.592127650688172e-06,
+      "0.01": 7.598343119388983e-08,
+      "0.001": 7.598403722625822e-10
+    },
+    "fold_bifurcation": [
+      {
+        "eps_exp": 4,
+        "dtheta2": "0.0155622774628",
+        "theta3": "0.0240538701201"
+      },
+      {
+        "eps_exp": 8,
+        "dtheta2": "0.000155629723103",
+        "theta3": "0.000240537187856"
+      },
+      {
+        "eps_exp": 12,
+        "dtheta2": "1.55629723798e-6",
+        "theta3": "2.40537187704e-6"
+      },
+      {
+        "eps_exp": 16,
+        "dtheta2": "1.55629723703e-8",
+        "theta3": "2.40537187557e-8"
+      },
+      {
+        "eps_exp": 20,
+        "dtheta2": "1.55628771838e-10",
+        "theta3": "2.4053571638e-10"
+      }
+    ]
+  }
+}
