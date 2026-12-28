@@ -169,3 +169,16 @@ par `l6.py` (Kac–Rice), sans coupure P. Le « hors d'un ensemble dénombrable 
   seule série. **Non étendue ici.**
 - Les inégalités de Cauchy pour ψ‴ et la constante C sont à écrire en détail ; le lemme de van der Corput est cité
   sous sa forme standard (ordre 1 avec φ′ monotone : 2/λ ; ordre 2 : 8/√λ).
+
+## Addendum 3 (29 déc. 2026) : le passage de log G_n à G_n (théorème 12 de BJ) est lu
+
+Rédigé avec l'assistance d'une IA (Claude). Les addenda précédents ne sont pas modifiés.
+Pages 156–158 lues. Le théorème 12 de BJ passe de la loi de log ζ_n à celle de ζ_n par la seule application x ↦ eˣ :
+μ(E) = μ_log(log E), ν(E) = ∫_{log E} e^(2 Re x) ν_log(dx), densités F(x) = |x|^(−2) Σ_{log x} F_log(log x) et
+G(x) = Σ_{log x} G_log(log x), sommes convergentes grâce aux majorants K e^(−λ|x|²) du théorème 6. La preuve n'utilise que
+les densités, leur continuité en (x, σ) et ces majorants : **elle s'applique telle quelle à G_n**, dès que les théorèmes 5,
+6, 9 valent pour log G_n (addendum 2). L'identification des lois sur le tore avec les lois asymptotiques de G_n(σ + it)
+(§ 45 et § 50 de BJ) n'utilise que l'indépendance linéaire des log p, la même ici.
+Il reste donc, pour la lacune (ii) : la relecture de l'esquisse de l'addendum 2 (estimation (54) uniforme). La positivité
+(lacune (iv)) reste ouverte : la preuve du théorème 7 (§ 38–40) utilise la convexité des courbes θ ↦ l(r e^(2πiθ)) et une
+proposition sur deux facteurs ; l'extension à des l_p distincts n'est pas faite.
