@@ -14,7 +14,9 @@
     scaled by pi^s / Gamma(s); each imaginary-part ball contains 0;
 (3) the two signs are opposite and equal to the stored sign_re.
 Two-adic mode (ADDENDUM_PB_ZNS2): crystal zns with 2 in T, written by pb_stageB2.py; q = product of the odd primes; the
-    checker recomputes SA, Wmax, L = ord_q(4), the polar constant C (by the density) and the bounds with c2 = pi/(64 q^2), K = 38.
+    checker recomputes SA, Wmax, L = ord_q(4), the polar constant C (by the density) and the bounds with c2 = pi/(64 q^2), K = 38;
+    after V2 agy VR-25 (F2-F5): the value radius covers the uncertainty of C, T entries are exact ints, C-polar numbers are read,
+    and L, C, Re s > 3/2 are checked on every row.
 What it certifies (fifth V2 pass, B5-F1..F4): each value ball encloses F at SOME real point of its stored s ball (pb_stageB.py
 evaluates on its input ball, which the stored decimal ball contains), the error bounds being uniform over the s ball; the two s
 balls are disjoint and ordered; hence, by the intermediate value theorem, F has a real root in the closed hull
@@ -128,6 +130,8 @@ X, T, q, prec = d["crystal"], d["T"], d["q"], d["prec"]
 if X not in ("nacl", "cscl", "zns"): refuse(f"unknown crystal {X!r}")
 # Two-adic mode (ADDENDUM_PB_ZNS2, tags prereg/PINCE-PB-ZNS2 and -ZNS2b): ZnS with 2 in T, written by pb_stageB2.py; q is then
 # the product of the odd primes of T and the row carries L = ord_q(4) and the polar constant C of Theta(1/u) ~ C u^(3/2).
+# V2 agy VR-25 F3: JSON 2.0 == 2 in Python, so the exact int type of every entry is checked first
+if type(T) is list and not all(is_int(p) for p in T): refuse(f"T has a non-integer entry: {T!r}")
 TWO = type(T) is list and 2 in T and X == "zns"
 TO = [p for p in T if p != 2] if TWO else T
 if type(T) is not list or not T or not all(is_odd_prime(p) for p in TO) or len(set(T)) != len(T):
@@ -145,6 +149,9 @@ if TWO:
     if type(cp) is not list or not cp or not all(type(e) is dict and set(e) == {"s", "gauss", "mean", "ok"} and e["ok"] is True
                                                   and all(type(e[k]) is str and e[k].isascii() for k in ("s", "gauss", "mean")) for e in cp):
         refuse("the C-polar control is malformed or failed")
+    for i, e_ in enumerate(cp):   # VR-25 F4: the control's numbers are finite and the two values agree
+        g_, m_ = num(e_["gauss"], f"C-polar {i} gauss"), num(e_["mean"], f"C-polar {i} mean"); num(e_["s"], f"C-polar {i} s")
+        if not g_.overlaps(m_): refuse(f"C-polar {i}: gauss and mean disagree")
 cf = d["controls"]["C-fourier"]
 if type(cf) is not dict or set(cf) != {"max_abs_diff", "ok"} or cf["ok"] is not True:
     refuse("the C-fourier control is missing or failed")
@@ -161,7 +168,8 @@ for i, r in enumerate(rows):
     if type(r) is not dict or set(r) != keys: refuse(f"point {i}: keys differ from {sorted(keys)}")
     if TWO:
         if not is_int(r["L"]): refuse(f"point {i}: L is not an integer")
-        tight(r["C_polar_re"], f"point {i} C_polar_re", REL_ERR); num(r["C_polar_im"], f"point {i} C_polar_im")
+        cre = tight(r["C_polar_re"], f"point {i} C_polar_re", REL_ERR); cim = num(r["C_polar_im"], f"point {i} C_polar_im")
+        if not (cim.contains(0) and cim.rad() <= abs(cre.mid()) * REL_ERR): refuse(f"point {i}: C_polar_im is not a tight ball around 0 (VR-25 F2)")
     if type(r["s"]) is not list or len(r["s"]) != 2: refuse(f"point {i}: s is not a pair [Re s, Im s]")
     r["_sig"] = pinpoint(r["s"][0], f"point {i} Re s", REL_S)
     r["_im"] = num(r["s"][1], f"point {i} Im s")
@@ -258,6 +266,14 @@ def two_adic(sig: arb) -> tuple:
     return SA, Wm, finite(C, "C"), L
 
 
+if TWO:   # VR-25 F5: L, C and Re s > 3/2 are checked on every row, selected or not
+    for i, r in enumerate(d["values"]):
+        if not r["_sig"].lower() > arb(1.5): refuse(f"point {i}: Re s <= 3/2")
+        _, _, Ci, Li = two_adic(r["_sig"])
+        if r["L"] != Li or not num(r["C_polar_re"], f"point {i} C").overlaps(Ci):
+            refuse(f"point {i}: stored L or polar constant C disagrees with the recomputed values")
+
+
 why, signs = [], []
 for row in rows:
     # the value ball encloses F at some point of the stored s ball; the bounds are taken over the whole s ball
@@ -324,6 +340,10 @@ for row in rows:
     if not vi.contains(0): why.append(f"{tag}: the imaginary part excludes 0")
     scale = finite((PI ** sig * acb(sig).rgamma().real).upper(), "pi^s / Gamma(s)")
     need = (up(tail_d + tail_u + qerr, stored) * scale).upper()
+    if TWO:   # VR-25 F2: the value depends on C through C U^(3/2-s)/(s-3/2); the stored C's uncertainty must fit in the radius
+        cball = num(row["C_polar_re"], f"{tag} C").union(Crec)
+        dC = (abs(cball - Crec).upper() + cball.rad() + num(row["C_polar_im"], f"{tag} C im").rad() * 2)
+        need = (need + dC * up(U ** (arb(1.5) - sl), U ** (arb(1.5) - su)) / (sl - arb(1.5)) * scale).upper()
     need = up(need, abs(v.mid()) * arb(2) ** (-prec))
     if not vr >= need: why.append(f"{tag}: value radius {vr.str(4)} below the scaled error terms {need.str(4)}")
     if not (v > 0 or v < 0): why.append(f"{tag}: value interval contains 0")

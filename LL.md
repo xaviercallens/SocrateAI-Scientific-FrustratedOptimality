@@ -342,7 +342,7 @@ PINCE-PB étage B, V2 agy (VR-23) : la borne d'erreur de Gauss–Legendre utilis
 
 PINCE-PB, ZnS avec 2 tordu : le contrôle C-direct figé (somme directe flottante à N = 3·10⁵, seuil 10⁻⁹) a échoué (2,7·10⁻⁹) alors
 que l'évaluateur Arb était juste. χ₂ n'est pas périodique et casse les compensations qui rendaient la troncature petite dans les lots
-précédents ; la somme converge comme N^{−1/2}. Le même jour, le bras faux de C-bound (la borne écrite avec un exposant 4 fois trop
+précédents ; plus exactement (V2 agy, VR-25), la torsion par 2 crée un pôle en s = 3/2 et la queue vaut (4π/3) C(3/2) N^{−3/2}, ce qui rend le seuil figé impossible à tenir (une première version de cette leçon disait N^{−1/2}, à tort). Le même jour, le bras faux de C-bound (la borne écrite avec un exposant 4 fois trop
 grand) n'a jamais échoué, parce que R(u) décroît bien plus vite que la borne ne le suppose. **Règle : un seuil de référence se fixe
 après avoir mesuré sa convergence sur un cas déjà certifié de la même famille, pas en recopiant celui du lot précédent ; un échec
 de contrôle figé se rapporte tel quel, et on ne le remplace que par un addendum daté avant le calcul de la prédiction ; un bras faux

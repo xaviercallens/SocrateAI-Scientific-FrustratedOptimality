@@ -291,3 +291,13 @@ B/mutants/Z2_Wmax_wide_ball.json: REFUSE   point 0 Wmax = '[-999 +/- 2000]' is n
 B/mutants/Z2_zns2_C_doubled.json: REFUSE   s=[1.930000000: stored polar constant C disagrees with the recomputed [-0.0388993610642 +/- 3.61e-14]  rc=1
 B/mutants/Z2_zns2_TAIL_U_4c2.json: REFUSE   s=[1.930000000: claimed TAIL_U [4.511e-272 +/- 1.19e-276] < recomputed [5.220e-63 +/- 3.01e-67]   s=[1.960000000: claimed TAIL_U [4.475e-272 +/- 3.08e-277] < recomputed [5.178e-63 +/- 4.69e-67]  rc=1
 B/mutants/Z2_zns_TAIL_U_cscl_constants.json: REFUSE   s=[1.930000000: claimed TAIL_U [3.178e-1106 +/- 4.20e-1110] < recomputed [5.220e-63 +/- 3.01e-67]   s=[1.960000000: claimed TAIL_U [3.152e-1106 +/- 1.19e-1110] < recomputed [5.178e-63 +/- 4.69e-67]  rc=1
+--- VR-25 (agy, accept_with_notes): its nine two-adic wrong certificates, all refused after the fixes of F2-F5; the 290 calls above rerun, 0 verdict changed
+V2_agy_Z2/wrong_certs/wc1_false_bracket_T2_rootless_q1_GLn1_c2U_boundary.json: REFUSE   s=[1.800000000: value interval contains 0   s=[1.800000000: stored sign_re 0 contradicts the value   s=[2.200000000: value interval contains 0   s=[2.200000000: stored sign_re 0 contradicts the value   no sign change between the two points  rc=1
+V2_agy_Z2/wrong_certs/wc2_false_bracket_above_root_honest_prec128_inflated_4096.json: REFUSE   s=[1.949163837: value radius [8.010e-34 +/- 3e-41] below the scaled error terms [2.962e-33 +/- 4.56e-37]   s=[1.949163837: value interval contains 0   s=[1.949163837: stored sign_re 0 contradicts the value  rc=1
+V2_agy_Z2/wrong_certs/wc3_false_bracket_touching_s_balls_above_root.json: REFUSE   the s balls are not disjoint and in increasing order s_a < s_b  rc=1
+V2_agy_Z2/wrong_certs/wc4_false_bracket_near_pole_1p5_outward_crosses_pole.json: REFUSE   the printed lower end 1.49999999999999999999999999999999986 does not exceed 3/2 (sixth V2, B6-F1)  rc=1
+V2_agy_Z2/wrong_certs/wc5_false_bracket_Cpolar_REL_ERR_shift_unpropagated_radius.json: REFUSE   s=[1.949163837: value radius [5.780e-36 +/- 3e-44] below the scaled error terms [1.603e-12 +/- 2.03e-16]  rc=1
+V2_agy_Z2/wrong_certs/wc6_M_T_float_2p0_accepted.json: REFUSE   T has a non-integer entry: [2.0, 3, 17]  rc=1
+V2_agy_Z2/wrong_certs/wc7_M_Cpolar_control_nonnumeric_inf_accepted.json: REFUSE   C-polar 0 gauss = 'inf' is not a decimal or a ball  rc=1
+V2_agy_Z2/wrong_certs/wc8_M_Cpolar_im_1e200_radius_accepted.json: REFUSE   point 0: C_polar_im is not a tight ball around 0 (VR-25 F2)  rc=1
+V2_agy_Z2/wrong_certs/wc9_M_4arg_unselected_invalid_L_Cpolar_domain_accepted.json 1.93 1.96: REFUSE   point 2: C_polar_im is not a tight ball around 0 (VR-25 F2)  rc=1

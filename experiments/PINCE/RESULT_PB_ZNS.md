@@ -74,7 +74,7 @@ Z1 : 3 min 44 s de mur, 224 s utilisateur (`B/Z1_zns_time.txt`), sous le plafond
 
 Méthode et prédiction figées dans `ADDENDUM_PB_ZNS2_2026-12-28.md` (tag `prereg/PINCE-PB-ZNS2`, commit fd8728a) ; contrôle C-direct
 remplacé, avant le calcul de Z2, par `ADDENDUM_PB_ZNS2b_2026-12-28.md` (tag `prereg/PINCE-PB-ZNS2b`, commit 6d51f32). Évaluateur
-`PB/pb_stageB2.py`. Aucun palier posé. **V2 (agy) due** (VR-25).
+`PB/pb_stageB2.py`. Aucun palier posé. V2 (agy, VR-25, commit d80861b) : **accept_with_notes**, aucune faille de soundness sous le contrat du vérificateur (§9).
 
 ## 5. Ce qui est certifié
 
@@ -110,6 +110,35 @@ aucun verdict ne change.
 R(u) décroît bien plus vite que e^{−c″u} : au point c″u = 20, |R| ≈ 3·10⁻³⁰ contre e^{−20} ≈ 2·10⁻⁹. La période duale vraie est donc
 plus petite que 4q, ou les premiers termes duaux s'annulent. La borne reste vraie (elle est seulement pessimiste) : la conclusion n'en
 dépend pas. Mais le contrôle n'a pas montré qu'il pouvait échouer. C'est un point à faire relire en V2, pas une faille trouvée.
+
+## 9. V2 agy (VR-25) : accept_with_notes
+
+Rapport : `PB/V2_agy_Z2/REPORT.md`. agy a redérivé la réduction 2-adique, C (sommes de Gauss contre densité, accord à 3·10⁻⁷⁶) et la
+borne de R(u). Il a refait F(1,93) et F(1,96) en 320 bits, avec un autre découpage (θ₃, θ₄ mod q) et trois valeurs de t₀ : mêmes
+valeurs, mêmes signes. Il localise la racine : **σ₀ ≈ 1,949163837963938515166178005471** (39 chiffres, `V2_agy_Z2/`).
+
+- **Remplacement de C-direct** : agy juge qu'il était exigé de le dater et de le dire, et qu'il n'est **pas** un déplacement de but.
+  Ni la prédiction ni l'évaluateur n'ont changé (l'historique git le montre). Surtout, il montre que le seuil figé était impossible
+  à tenir pour la vraie valeur : la torsion par 2 crée un pôle en s = 3/2, de résidu 2πC(3/2), et la queue de la somme tronquée à s = 3
+  vaut (4π/3) C(3/2) N^{−3/2}. Pour T = {2}, C(3/2) = −3/28, d'où −(π/7) N^{−3/2} = −2,7313·10⁻⁹ à N = 3·10⁵ : c'est l'écart observé à
+  4 chiffres près.
+- **Erratum (F1)** : `ADDENDUM_PB_ZNS2b` §2, qui est figé et n'est donc pas modifié, écrit que la décroissance est en N^{−1/2} avec
+  des écarts 2,7 → 1,1 → 0,1·10⁻⁹. Les vrais écarts sont 2,73·10⁻⁹, 4,49·10⁻¹⁰ et 8,64·10⁻¹¹, en N^{−3/2}. LL-50 est corrigé.
+- **Pourquoi le bras faux de C-bound n'a pas mordu** (§7) : la phase e(cn²/(4q)) a la période primale 2q. Les termes duaux impairs
+  s'annulent, et R décroît exactement en e^{−4c″u}, avec le préfacteur 1,666·10⁻⁴ u^{3/2}. Le bras faux, écrit avec 4c″, était donc
+  une borne vraie. Un bras faux en 5c″ échoue en 2 points sur 6, en 8c″ en 4 sur 6 (`V2_agy_Z2/task2_rederivation_checks_output.txt`).
+- **Vérificateur** : neuf certificats faux. Quatre sont refusés. Les cinq acceptés relèvent de (M) sous le contrat, mais un seul
+  donnait un encadrement faux : wc5 (F2), où la valeur était calculée au milieu d'une boule de C sans en propager le rayon.
+  `pb_stageB2.py` ne fait pas cela, mais un producteur externe le pourrait. Corrections faites, et les neuf sont maintenant refusés :
+  - F2 : le rayon de la valeur doit contenir l'incertitude sur C, multipliée par U^{3/2−σ}/(σ − 3/2) et par π^s/Γ(s). C_polar_im doit
+    être une boule serrée autour de 0.
+  - F3 : chaque entrée de T est un entier exact (2.0 refusé).
+  - F4 : les nombres du contrôle C-polar sont lus et doivent concorder.
+  - F5 : L, C et Re s > 3/2 sont vérifiés sur toutes les lignes, sélectionnées ou non.
+
+  Les 290 appels antérieurs ont été rejoués : aucun verdict ne change (`B/check_output.txt`, fin).
+- Note : agy n'a pas vu les tags sur `origin` depuis son arbre de travail. Ils y ont pourtant été poussés au moment du gel
+  (`git ls-remote origin refs/tags/prereg/PINCE-PB-ZNS2*`).
 
 ## 8. Coût et reproduction
 
