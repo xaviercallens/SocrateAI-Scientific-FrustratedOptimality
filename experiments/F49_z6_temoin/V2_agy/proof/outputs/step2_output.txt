@@ -1,0 +1,99 @@
+=== 2.1 Exact rational Taylor coefficients (n = 0..12) ===
+f_2(z) n=0..12 exact match: PASS
+  [z^ 0] f_2 = 1
+  [z^ 1] f_2 = 3
+  [z^ 2] f_2 = 27
+  [z^ 3] f_2 = 219
+  [z^ 4] f_2 = 1755
+  [z^ 5] f_2 = 14043
+  [z^ 6] f_2 = 112347
+  [z^ 7] f_2 = 898779
+  [z^ 8] f_2 = 7190235
+  [z^ 9] f_2 = 57521883
+  [z^10] f_2 = 460175067
+  [z^11] f_2 = 3681400539
+  [z^12] f_2 = 29451204315
+g_3(y) n=0..12 exact match: PASS
+  [y^ 0] g_3 = 1
+  [y^ 1] g_3 = 16
+  [y^ 2] g_3 = 128
+  [y^ 3] g_3 = 1168
+  [y^ 4] g_3 = 10496
+  [y^ 5] g_3 = 94480
+  [y^ 6] g_3 = 850304
+  [y^ 7] g_3 = 7652752
+  [y^ 8] g_3 = 68874752
+  [y^ 9] g_3 = 619872784
+  [y^10] g_3 = 5578855040
+  [y^11] g_3 = 50209695376
+  [y^12] g_3 = 451887258368
+g_7(y) n=0..12 exact match: PASS
+  [y^ 0] g_7 = 1
+  [y^ 1] g_7 = 96
+  [y^ 2] g_7 = 4608
+  [y^ 3] g_7 = 225888
+  [y^ 4] g_7 = 11068416
+  [y^ 5] g_7 = 542352480
+  [y^ 6] g_7 = 26575271424
+  [y^ 7] g_7 = 1302188299872
+  [y^ 8] g_7 = 63807226693632
+  [y^ 9] g_7 = 3126554107988064
+  [y^10] g_7 = 153201151291415040
+  [y^11] g_7 = 7506856413279337056
+  [y^12] g_7 = 367835964250687515648
+
+=== 2.2 Majorant M(sigma): closed form vs Euler product (P = 2000000) ===
+Count of primes p <= 2000000 with p == 3 (mod 4): 74516
+sigma = 3.2:
+  M_closed(sigma)      = [13.8071771063498513756560652780 +/- 3.47e-29]
+  M_Euler_P(sigma)     = [13.6044523545314473816744594272 +/- 4.78e-29]
+  actual (M - M_P)/M_P = [0.01490135336 +/- 1.05e-12]
+  rigorous tail bound  = 0 < (M - M_P)/M_P <= [0.02685148233 +/- 1.74e-12]
+  certified M in [M_P, M_P * (1 + tail_ub)]: PASS
+sigma = 3.47141:
+  M_closed(sigma)      = [3.99999924253337117329687397474 +/- 4.33e-30]
+  M_Euler_P(sigma)     = [3.99944554742150693356853584464 +/- 1.80e-30]
+  actual (M - M_P)/M_P = [0.0001384429680 +/- 1.88e-14]
+  rigorous tail bound  = 0 < (M - M_P)/M_P <= [0.0002209137434 +/- 4.83e-14]
+  certified M in [M_P, M_P * (1 + tail_ub)]: PASS
+sigma = 3.5:
+  M_closed(sigma)      = [3.72005182930796115245249582729 +/- 2.50e-30]
+  M_Euler_P(sigma)     = [3.71972920790546177987995558591 +/- 2.87e-30]
+  actual (M - M_P)/M_P = [8.673249704e-5 +/- 4.01e-15]
+  rigorous tail bound  = 0 < (M - M_P)/M_P <= [0.0001376748170 +/- 1.06e-15]
+  certified M in [M_P, M_P * (1 + tail_ub)]: PASS
+sigma = 4:
+  M_closed(sigma)      = [1.83781722518536309152085176970 +/- 3.27e-30]
+  M_Euler_P(sigma)     = [1.83781716570695507237952534007 +/- 2.69e-30]
+  actual (M - M_P)/M_P = [3.236361545e-8 +/- 4.32e-19]
+  rigorous tail bound  = 0 < (M - M_P)/M_P <= [4.939204917e-8 +/- 1.85e-18]
+  certified M in [M_P, M_P * (1 + tail_ub)]: PASS
+sigma = 6:
+  M_closed(sigma)      = [1.07887542175669145996058588823 +/- 4.68e-30]
+  M_Euler_P(sigma)     = [1.07887542175669145995755469803 +/- 6.09e-31]
+  actual (M - M_P)/M_P = [2.809583149e-21 +/- 4.12e-31]
+  rigorous tail bound  = 0 < (M - M_P)/M_P <= [4.356003996e-21 +/- 4.01e-33]
+  certified M in [M_P, M_P * (1 + tail_ub)]: PASS
+
+=== 2.3 Root sigma* of M(sigma) = 4 ===
+M(3.4714099284605) = [4.00000000000593480794949100057 +/- 1.83e-31]  (> 4: True)
+M(3.4714099284611) = [3.99999999999958190318787469862 +/- 4.94e-30]  (< 4: True)
+Refined certified sigma* = [3.471409928461060512852515711946975247227 +/- 4.94e-40]
+Producer bracket [3.4714099284605, 3.4714099284611] contains sigma*: PASS
+
+=== 2.4 F(5) and F(9): zeta/L formula vs direct sum with convolution r_6(n) ===
+Pure-Python 6-fold convolution matches FLINT polynomial convolution for all n <= 25000: PASS
+Sample r_6(1..8) = [12, 60, 160, 252, 312, 544, 960, 1020]
+F(5):
+  zeta/L formula       = [-10.601533905410081953481856869949130 +/- 9.04e-35]
+  direct sum (N=200000) = [-10.601533905410081125639873546998538 +/- 4.20e-34]
+  |formula - partial|  = [8.278419833e-16 +/- 2.30e-26]
+  rigorous tail bound  = [3.272520576e-10 +/- 5.00e-20]
+  certified |formula - partial| <= tail_ub: PASS
+F(9):
+  zeta/L formula       = [-11.890103410498115059481277507786872 +/- 3.77e-34]
+  direct sum (N=200000) = [-11.890103410498115059481277507786872 +/- 3.76e-34]
+  |formula - partial|  = [5.173927186e-37 +/- 3.17e-47]
+  rigorous tail bound  = [1.229670732e-31 +/- 2.51e-41]
+  certified |formula - partial| <= tail_ub: PASS
+

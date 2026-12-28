@@ -1,0 +1,40 @@
+=== Toolchain ===
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Mathlib pinned rev: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+
+=== 1. Compile lean/Harmonic/BohrPoint.lean ===
+'Harmonic.BohrPoint.no_real_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.not_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== 2. leanchecker -v Harmonic.BohrPoint ===
+replaying Harmonic.BohrPoint
+exit=0
+
+=== 3. Compile experiments/PINCE/PA/BohrPointMutants.lean ===
+'Harmonic.BohrPoint.Mutants.M1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.Mutants.M2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.Mutants.M3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== 4. leanchecker -v BohrPointMutants ===
+replaying BohrPointMutants
+exit=0
+
+=== 5. V2 Adversarial Mutant M4 (m4_drop_huniq.lean) — expect NONZERO exit ===
+experiments/PINCE/PA/V2_agy/mutants/m4_drop_huniq.lean:9:41: error: Type mismatch
+  rfl
+has type
+  ?m.34 = ?m.34
+but is expected to have type
+  x✝² = fun p => if ↑p = 2 then -1 else 1
+exit=1
+
+=== 6. V2 Adversarial Mutant M5 (m5_two_four.lean) — expect NONZERO exit ===
+experiments/PINCE/PA/V2_agy/mutants/m5_two_four.lean:7:2: error: Type mismatch
+  no_real_time
+has type
+  ¬∃ t, 2 ^ (-(I * ↑t)) = -1 ∧ 3 ^ (-(I * ↑t)) = 1
+but is expected to have type
+  ¬∃ t, 2 ^ (-(I * ↑t)) = -1 ∧ 4 ^ (-(I * ↑t)) = 1
+exit=1

@@ -1,0 +1,9 @@
+EXIT_CODE=0
+ experiments/XCHECK_ramanujan_round10/TABLE.md                 | 10 +++++-----
+ experiments/XCHECK_ramanujan_round10/outputs/h115_output.json |  2 +-
+ experiments/XCHECK_ramanujan_round10/outputs/h116_output.json |  2 +-
+ experiments/XCHECK_ramanujan_round10/outputs/h117_output.json |  2 +-
+ experiments/XCHECK_ramanujan_round10/outputs/h123_output.json |  2 +-
+ experiments/XCHECK_ramanujan_round10/outputs/h130_output.json |  2 +-
+ 6 files changed, 10 insertions(+), 10 deletions(-)
+?? experiments/XCHECK_ramanujan_round10/verification_agy/

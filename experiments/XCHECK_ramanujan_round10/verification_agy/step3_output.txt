@@ -1,0 +1,28 @@
+[1/4] Literal 3D point-by-point enumeration calling coef.py q() up to N = 3600...
+      done in 13.44s
+[2/4] Exact fmpz_poly 3D enumeration up to N_POLY = 160000...
+      done in 27.66s
+      Internal cross-check (literal 3D loop == fmpz_poly on 1..3600): ALL 6 EXACT
+      |a_diamond(n)| vs |a_zns(n)| on 1..160000: first disagreement = None
+      Formula check nacl  on 1..160000: first_disagreement = None
+      Formula check col   on 1..160000: first_disagreement = None
+      Formula check tri3  on 1..160000: first_disagreement = None
+      Formula check cscl  on 1..160000: first_disagreement = None
+      Formula check zns   on 1..160000: first_disagreement = None
+[3/4] Computing certified 256-bit Arb partial sums and block sums...
+      S_nacl(2.289) [claim > 1]: partial(20164)=[1.000313752 +/- 4.91e-10] (>1: True) | partial(160000)=[1.000742712 +/- 8.64e-11] (>1: True) | 1 - partial(160000) = [-0.0007427121 +/- 1.37e-11]
+      S_nacl(2.290) [claim < 1]: partial(20164)=[0.9986820243 +/- 1.16e-11] (>1: False) | partial(160000)=[0.9991064293 +/- 2.64e-11] (>1: False) | 1 - partial(160000) = [0.0008935707 +/- 2.64e-11]
+      S_col(2.530) [claim > 1]: partial(20164)=[1.000996454 +/- 4.64e-10] (>1: True) | partial(160000)=[1.001045984 +/- 8.23e-11] (>1: True) | 1 - partial(160000) = [-0.001045984 +/- 8.23e-11]
+      S_col(2.531) [claim < 1]: partial(20164)=[0.9995726833 +/- 1.52e-11] (>1: False) | partial(160000)=[0.9996216905 +/- 6.37e-12] (>1: False) | 1 - partial(160000) = [0.0003783095 +/- 6.36e-12]
+      S_tri3(1.945) [claim > 1]: partial(20164)=[0.9974374020 +/- 4.00e-11] (>1: False) | partial(160000)=[1.006787271 +/- 4.61e-12] (>1: True) | 1 - partial(160000) = [-0.006787271 +/- 4.61e-12]
+      S_tri3(1.955) [claim < 1]: partial(20164)=[0.9722845574 +/- 4.54e-11] (>1: False) | partial(160000)=[0.9806782053 +/- 2.62e-11] (>1: False) | 1 - partial(160000) = [0.01932179 +/- 4.73e-9]
+      S_cscl(2.361) [claim > 1]: partial(20164)=[1.000013273 +/- 4.40e-10] (>1: True) | partial(160000)=[1.000512603 +/- 2.54e-10] (>1: True) | 1 - partial(160000) = [-0.0005126033 +/- 4.66e-11]
+      S_cscl(2.362) [claim < 1]: partial(20164)=[0.9987110124 +/- 3.76e-11] (>1: False) | partial(160000)=[0.9992055935 +/- 2.77e-11] (>1: False) | 1 - partial(160000) = [0.0007944065 +/- 2.77e-11]
+      S_zns(2.195) [claim > 1]: partial(20164)=[0.9978702808 +/- 4.57e-11] (>1: False) | partial(160000)=[1.000320138 +/- 3.09e-10] (>1: True) | 1 - partial(160000) = [-0.0003201383 +/- 8.53e-12]
+      S_zns(2.196) [claim < 1]: partial(20164)=[0.9958740376 +/- 1.54e-11] (>1: False) | partial(160000)=[0.9983004691 +/- 4.21e-11] (>1: False) | 1 - partial(160000) = [0.001699531 +/- 5.80e-11]
+      Arb partial sums done in 62.78s
+[4/4] Computing Leech counts up to M = 10000 and partial sums of D...
+      D_Leech(13.411) [claim > 1]: partial(4000)=[1.000035836 +/- 1.37e-10] (>1: True) | partial(10000)=[1.000058179 +/- 2.71e-10] | 1 - partial(10000) = [-5.817927e-5 +/- 5.8e-15] | partial+tail_up(10000) = [1.000066636 +/- 1.84e-11]
+      D_Leech(13.412) [claim < 1]: partial(4000)=[0.9990808202 +/- 1.28e-11] (>1: False) | partial(10000)=[0.9991029861 +/- 8.15e-12] | 1 - partial(10000) = [0.0008970139 +/- 8.15e-12] | partial+tail_up(10000) = [0.9991113652 +/- 4.01e-11]
+      Leech done in 3.06s
+Saved $WORKTREE/experiments/XCHECK_ramanujan_round10/verification_agy/step3_results.json in 137.14s

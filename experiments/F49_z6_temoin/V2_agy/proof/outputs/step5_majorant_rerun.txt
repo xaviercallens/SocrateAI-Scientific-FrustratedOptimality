@@ -1,0 +1,20 @@
+M(3.46) = [4.12483238724820 +/- 4.99e-15]   M(3.48) = [3.91120879347484 +/- 6.65e-16]
+ok    P1a: M(3.48) < 4 < M(3.46)
+ok    K1 fails: M(3.44) < 4
+ok    K2 fails: M(3.50) > 4
+ok    K3 fails: M(3.48) < 4 with (1 - 2^(2-sigma)) to the first power
+sigma* in [3.4714099284605, 3.4714099284611]  (35 bisection steps; M(lo) > 4 > M(hi) certified at the two ends)
+ok    P1b: sigma* enclosed to 1e-12
+sigma = 5: product over p < 200000 = [1.215367806 +/- 3.76e-10], times tail bound = [1.215367806 +/- 3.15e-10], closed form = [1.215367806 +/- 3.75e-10]
+ok    assembly at sigma = 5: product <= closed form <= product * tail bound
+sigma = 87/25: product over p < 200000 = [3.909552360 +/- 9.14e-11], times tail bound = [4.003660400 +/- 3.25e-10], closed form = [3.911208793 +/- 4.75e-10]
+ok    assembly at sigma = 87/25: product <= closed form <= product * tail bound
+ok    f_2: coefficients are 1, then 3(8^n - 1)/7 > 0 (first 40)
+ok    g_p: coefficients are 1, then 2(p^2-1)(p^(2n) - (-1)^n)/(p^2+1) > 0 (24 primes 3 mod 4 below 200, first 40)
+ok    F = -16 (1 - 2^(3-s)) L(s) zeta(s-2) (1 - Q/4) at 3.7 + 11.3 i
+ok    F(9) equals the direct sum of (-1)^n r6(n) n^-9 to within the tail bound
+ok    r6(1..6) = 12, 60, 160, 252, 312, 544
+dominance threshold sigma_dom in [3.8837527645, 3.8837527651]
+ok    sigma_dom enclosed to 1e-9
+E1: ALL OK
+E1 exit 0

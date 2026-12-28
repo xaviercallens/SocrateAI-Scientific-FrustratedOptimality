@@ -2,6 +2,8 @@
 //! Materials: cb2d  a(n)=(-1)^n r2(n) (2D checkerboard, abscissa 1, zeros on sigma=1);
 //!   cb2dshift a(n)= r2(n) (n odd), -3 r2(n) (n even) = coefficients of (1-2^{2-s}) 4 zeta(s) beta(s) (zeros exactly on sigma=2, t=k T2);
 //!   e8  a(n)=240 sigma3(n/2) (n even), Z = 240 2^-s zeta(s) zeta(s-3) (abscissa 4, Euler product: no zeros for sigma>4);
+//!   z6alt (F49) a(n)=(-1)^n r6(n), Z = -16(1-2^{3-s})L(s,chi_-4)zeta(s-2) + 4(1-2^{1-s})zeta(s)L(s-2,chi_-4): a difference of two
+//!     Euler products (abscissa 3); r6 by exact convolution of r2, checked at start against Jacobi's divisor formula;
 //!   nacl, cscl, zns as torus.rs (3D lattice tail).
 //! Deterministic branch-and-bound on the Bohr torus (F33 tool). For Z(s)=sum a(n) n^-s on Re s=sigma it bounds
 //! min over theta of |sum_{n<=M} a(n) n^-sigma e^{-i K(n).theta}| from below (K = prime exponents), subtracts the
@@ -22,6 +24,20 @@ fn coefs(kind: &str, n_max: usize) -> Vec<f64> {
                 let (d1, d2, d3) = (3 * m1 + o1, 3 * m2 + o2, 8 * m3 + o3);
                 let n = 8 * (d1 * d1 - d1 * d2 + d2 * d2) + 3 * d3 * d3;
                 if n > 0 && n as usize <= n_max { a[n as usize] += q; } } } } }
+        return a;
+    }
+    if kind == "z6alt" {
+        let mut r2 = vec![0f64; n_max + 1];
+        for x in -r..=r { for y in -r..=r { let n = (x * x + y * y) as usize; if n <= n_max { r2[n] += 1.0; } } }
+        let conv = |u: &Vec<f64>, v: &Vec<f64>| { let mut w = vec![0f64; n_max + 1];
+            for i in 0..=n_max { if u[i] != 0.0 { for j in 0..=(n_max - i) { w[i + j] += u[i] * v[j]; } } } w };
+        let r4 = conv(&r2, &r2); let r6 = conv(&r4, &r2);
+        let chi = |d: usize| -> f64 { match d % 4 { 1 => 1.0, 3 => -1.0, _ => 0.0 } };
+        for n in 1..=n_max.min(3000) {   // Jacobi: r6(n) = 16 sum_{d|n} chi(n/d) d^2 - 4 sum_{d|n} chi(d) d^2 (all values exact in f64: below 2^53)
+            let jac: f64 = (1..=n).filter(|d| n % d == 0).map(|d| (16.0 * chi(n / d) - 4.0 * chi(d)) * (d * d) as f64).sum();
+            assert!(r6[n] == jac, "z6alt: convolution and Jacobi's formula differ at n = {}", n); }
+        assert!(r6[1] == 12.0 && r6[2] == 60.0 && r6[3] == 160.0 && r6[4] == 252.0);
+        for n in 1..=n_max { a[n] = if n % 2 == 0 { r6[n] } else { -r6[n] }; }
         return a;
     }
     if kind == "e8" {
@@ -56,6 +72,11 @@ fn tail(kind: &str, sig: f64, n: f64) -> f64 {
         "cb2d" | "cb2dshift" => { let mult = if kind == "cb2d" { 1.0 } else { 3.0 }; let r = n.sqrt(); let h = 2f64.sqrt() / 2.0;
             mult * (r / (r - h)).powf(2.0 * sig) * 2.0 * PI * (r - h).powf(2.0 - 2.0 * sig) / (2.0 * sig - 2.0) }
         "e8" => { let m0 = (n / 2.0).floor(); 240.0 * 2f64.powf(-sig) * 1.2020569031595944  /* zeta(3) rounded UP (V2 finding, agy) */ * m0.powf(4.0 - sig) / (sig - 4.0) }
+        // F49: r6(m) = 16 sum_{d|m} chi(m/d) d^2 - 4 sum_{d|m} chi(d) d^2 <= (16 + 4) m^2 sum_{e odd} e^-2 = (5 pi^2 / 2) m^2
+        // (each sum is at most the sum of d^2 over the d with m/d odd, resp. d odd, and both are <= m^2 pi^2/8), and
+        // sum_{m > N} m^{2-sig} <= N^{3-sig}/(sig-3) for sig > 3. 5 pi^2 / 2 = 24.674011... rounded up.
+        // (V2, agy: for the second sum and m even, write m = 2^a m' with m' odd; the d that count divide m'.)
+        "z6alt" => 24.67402 * n.powf(3.0 - sig) / (sig - 3.0),
         "wurtzite" => { let r = n.sqrt(); let h = 123f64.sqrt() / 2.0; // proven Voronoi covering radius sqrt(41/96)*sqrt(72), cell vol 216
             (r / (r - h)).powf(2.0 * sig) * 4.0 * PI * (r - h).powf(3.0 - 2.0 * sig) / (216.0 * (2.0 * sig - 3.0)) }
         "cuprite" => 2.0 * tail_z3(sig, n),

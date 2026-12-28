@@ -465,6 +465,9 @@ enum Material {
     PerovB,   // same, origin B
     PerovO,   // same, origin O
     Wurtzite, // F48 ideal wurtzite ZnS (c/a = sqrt(8/3), u = 3/8), integer norm n = 72|x|^2 = 8(D1^2-D1D2+D2^2)+3D3^2
+    // F49 addition (producer: Claude; V2 by another family owed): alternating sum of Z^6, a(n) = (-1)^n r6(n), abscissa 3.
+    // Coefficients here by Jacobi's divisor formula (the search binary uses convolution of r2 instead).
+    Z6Alt,
 }
 
 impl Material {
@@ -484,6 +487,7 @@ impl Material {
             "perovB" => Some(Material::PerovB),
             "perovO" => Some(Material::PerovO),
             "wurtzite" => Some(Material::Wurtzite),
+            "z6alt" => Some(Material::Z6Alt),
             _ => None,
         }
     }
@@ -504,6 +508,7 @@ impl Material {
             Material::PerovB => "perovB",
             Material::PerovO => "perovO",
             Material::Wurtzite => "wurtzite",
+            Material::Z6Alt => "z6alt",
         }
     }
 
@@ -533,6 +538,7 @@ impl Material {
             Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO | Material::Wurtzite => Rat { num: 3, den: 2 },
             Material::Cb2D | Material::Cb2DShift => Rat { num: 1, den: 1 },
             Material::E8 => Rat { num: 4, den: 1 },
+            Material::Z6Alt => Rat { num: 3, den: 1 },
         }
     }
 
@@ -543,6 +549,7 @@ impl Material {
             Material::Cs | Material::Fcc | Material::Bcc | Material::Cuprite | Material::PerovA | Material::PerovB | Material::PerovO | Material::Wurtzite => (Rat { num: 11, den: 5 }, "2.2"),
             Material::Cb2D | Material::Cb2DShift => (Rat { num: 3, den: 2 }, "1.5"),
             Material::E8 => (Rat { num: 9, den: 2 }, "4.5"),
+            Material::Z6Alt => (Rat { num: 7, den: 2 }, "3.5"),
         }
     }
 }
@@ -642,7 +649,7 @@ const WURTZITE_OFFSETS: [(i64, i64, i64, i128); 4] = [
     (1, 2, 7, -1),
 ];
 
-/// Independent exact integer coefficient enumerator for all 14 materials.
+/// Independent exact integer coefficient enumerator for all 15 materials.
 fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
     let mut a = vec![0i128; n_max + 1];
     match mat {
@@ -728,8 +735,49 @@ fn exact_coefs(mat: Material, n_max: usize) -> Vec<i128> {
                 a[2 * m] = 240 * sig3[m];
             }
         }
+        Material::Z6Alt => {
+            let r6 = r6_jacobi(n_max);
+            for n in 1..=n_max {
+                a[n] = if n % 2 == 0 { r6[n] as i128 } else { -(r6[n] as i128) };
+            }
+        }
     }
     a
+}
+
+/// F49. The two constants of the bounds 8 n^2 <= r6(n) <= (5 pi^2 / 2) n^2 (n >= 1), used by `TailC2Data::lower_bound` and by
+/// `tail_upper`. They are named so that the unit tests compare the same numbers with r6(n)/n^2 (V2 by agy, 27 Dec 2026: with
+/// the literals written twice, a lower constant changed to 14 in the code was seen by no test).
+const Z6ALT_LOWER: f64 = 8.0;
+const Z6ALT_UPPER_OVER_PI2: f64 = 2.5;
+
+/// r6(n) for n <= n_max by Jacobi's formula r6(n) = 16 sum_{d|n} chi(n/d) d^2 - 4 sum_{d|n} chi(d) d^2, chi = chi_{-4}.
+/// (F49. The unit test `z6alt_coefficients_and_tail` compares it with the direct count of points of Z^6.)
+fn r6_jacobi(n_max: usize) -> Vec<u128> {
+    let chi = |d: usize| -> i128 {
+        match d % 4 {
+            1 => 1,
+            3 => -1,
+            _ => 0,
+        }
+    };
+    let mut acc = vec![0i128; n_max + 1];
+    for d in 1..=n_max {
+        let d2 = (d as i128) * (d as i128);
+        let mut n = d;
+        let mut e = 1usize;
+        while n <= n_max {
+            acc[n] += (16 * chi(e) - 4 * chi(d)) * d2;
+            n += d;
+            e += 1;
+        }
+    }
+    let mut out = vec![0u128; n_max + 1];
+    for n in 1..=n_max {
+        assert!(acc[n] > 0, "r6({}) must be positive", n);
+        out[n] = acc[n] as u128;
+    }
+    out
 }
 
 /// Rigorous enclosure of zeta(3) = sum_{k>=1} 1/k^3 by exact partial sum + integral comparison:
@@ -792,6 +840,15 @@ fn tail_upper(mat: Material, sig: Iv, n_max: usize, pi: Iv, zeta3: Iv) -> Iv {
             let two_neg_s = iv_pow(Iv::point(2.0), -sig);
             let m0_pwr = iv_pow(Iv::point(m0), Iv::point(4.0) - sig);
             (two_neg_s * zeta3 * m0_pwr / (sig - Iv::point(4.0))).scale(240.0)
+        }
+        Material::Z6Alt => {
+            // r6(n) <= (16 + 4) n^2 sum_{e odd} e^-2 = (5 pi^2 / 2) n^2: in Jacobi's formula each of the two divisor sums is
+            // at most n^2 sum_{e odd} e^-2 = n^2 pi^2 / 8 in absolute value. And sum_{n > N} n^(2-sig) <= N^(3-sig)/(sig-3).
+            // (V2, agy: for the second sum and n even the step was missing. Write n = 2^a m with m odd: the d that count are
+            // the divisors of m, and sum_{d|m} d^2 = m^2 sum_{f|m} f^-2 < m^2 pi^2/8 <= n^2 pi^2/8. For the first sum the e
+            // that count are the odd e = n/d, so it is n^2 |sum chi(e)/e^2| < n^2 pi^2/8 directly.)
+            let pwr = iv_pow(Iv::point(n_max as f64), Iv::point(3.0) - sig);
+            (pi * pi).scale(Z6ALT_UPPER_OVER_PI2) * pwr / (sig - Iv::point(3.0))
         }
     }
 }
@@ -915,6 +972,12 @@ impl TailC2Data {
                     counts.push((2 * m, 240u128 * sig3[m]));
                 }
             }
+            Material::Z6Alt => {
+                let r6 = r6_jacobi(two_n);
+                for n in (n_max + 1)..=two_n {
+                    counts.push((n, r6[n]));
+                }
+            }
         }
         TailC2Data { counts, n_max, mat, c2_qmax }
     }
@@ -959,6 +1022,14 @@ impl TailC2Data {
                 let two_neg_s = iv_pow(Iv::point(2.0), -sig);
                 let pwr = iv_pow(n1, Iv::point(4.0) - sig);
                 (two_neg_s * pwr / (sig - Iv::point(4.0))).scale(240.0)
+            }
+            Material::Z6Alt => {
+                // r6(n) >= 8 n^2: 16 sum_{e|n} chi(e)/e^2 >= 16 (1 - 1/9 - 1/49 - 1/121 - 1/44) = 715028/53361 > 13.39 (the
+                // last term bounds the e = 3 mod 4, e >= 15, by an integral) and 4 |sum_{d|n} chi(d) d^2| <= 4 n^2 pi^2/8
+                // < 4.94 n^2; 13.39 - 4.94 = 8.45. (The comment said "> 13.4" until V2 by agy: the value is 13.39982.)
+                // sum_{n > 2N} n^(2-sig) >= (2N+1)^(3-sig)/(sig-3).
+                let n1 = Iv::point((2 * self.n_max + 1) as f64);
+                (iv_pow(n1, Iv::point(3.0) - sig) / (sig - Iv::point(3.0))).scale(Z6ALT_LOWER)
             }
         };
         s_exact + beyond
@@ -1775,7 +1846,7 @@ fn fail_control(name: &str) -> ! {
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() != 5 && args.len() != 6 {
-        eprintln!("usage: cert_check_g <nacl|cscl|zns|cb2d|cb2dshift|e8|cs|fcc|bcc|cuprite|perovA|perovB|perovO|wurtzite> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]");
+        eprintln!("usage: cert_check_g <nacl|cscl|zns|cb2d|cb2dshift|e8|cs|fcc|bcc|cuprite|perovA|perovB|perovO|wurtzite|z6alt> <cert.json> <s1> <s2> [--plant|drop_leaf|--sound]");
         process::exit(2);
     }
     let mat = match Material::parse(&args[1]) {
@@ -2450,6 +2521,8 @@ mod tests {
             (Material::PerovO, Rat::parse("2.01").unwrap(), 2000, 20000),
             // agy's wurtzite case (its tail is the proven Voronoi bound; sizes as chosen by agy)
             (Material::Wurtzite, Rat::parse("2.2").unwrap(), 500, 5000),
+            // F49 (producer code, V2 owed)
+            (Material::Z6Alt, Rat::parse("3.6").unwrap(), 2000, 20000),
         ];
 
         for &(mat, s_rat, nc, nb) in &cases {
@@ -2476,6 +2549,105 @@ mod tests {
                 direct
             );
         }
+    }
+
+    /// F49. Jacobi's formula against the direct count of the points of Z^6 (norm <= 40), the first values, the sign rule,
+    /// the two bounds 8 n^2 <= r6(n) <= (5 pi^2 / 2) n^2 used by the tail and by C2, and three tail mutants that the
+    /// direct-sum leg must see at n_cut = 2000 (constant halved; exponent of n off by one; constant divided by 4).
+    /// Margin of the bound (LL-43): r6(n)/n^2 has mean value pi^3/2 = 15.50, so the bound exceeds the true tail by a
+    /// factor about 1.59. A mutant that keeps the constant above pi^3/2 is therefore NOT seen by any direct sum: the
+    /// constant 2 pi^2 = 19.74 (second divisor sum of Jacobi's formula forgotten) is such a case, measured here as
+    /// 0.3440 against a direct sum of 0.2589 over 2001..400000. It is unproven term by term but not a wrong tail.
+    #[test]
+    fn z6alt_coefficients_and_tail() {
+        let nb = 40usize;
+        let mut direct = vec![0u128; nb + 1];
+        let r = 6i64;
+        for a in -r..=r { for b in -r..=r { for c in -r..=r { for d in -r..=r { for e in -r..=r { for f in -r..=r {
+            let n = (a * a + b * b + c * c + d * d + e * e + f * f) as usize;
+            if n >= 1 && n <= nb { direct[n] += 1; }
+        } } } } } }
+        let jac = r6_jacobi(20000);
+        assert_eq!(&jac[1..=nb], &direct[1..=nb]);
+        assert_eq!(&jac[1..=8], &[12, 60, 160, 252, 312, 544, 960, 1020]);
+        let co = exact_coefs(Material::Z6Alt, 12);
+        assert_eq!(&co[1..=6], &[-12, 60, -160, 252, -312, 544]);
+        let pi = interval::pi();
+        let c_up = (pi * pi).scale(Z6ALT_UPPER_OVER_PI2).lo;
+        let (mut rmin, mut rmax) = (f64::INFINITY, 0f64);
+        for n in 1..=20000usize {
+            let q = jac[n] as f64 / (n as f64 * n as f64);
+            rmin = rmin.min(q);
+            rmax = rmax.max(q);
+        }
+        assert!(rmin >= Z6ALT_LOWER && rmax <= c_up, "r6(n)/n^2 in [{}, {}], bounds {} and {}", rmin, rmax, Z6ALT_LOWER, c_up);
+        // The lower constant is not far above what is needed: 12 = r6(1) is already below 14 (a mutant of V2).
+        assert!(rmin < 12.5);
+        let z3 = zeta3_iv();
+        let s = Rat::parse("3.6").unwrap().to_iv();
+        let (nc, big) = (2000usize, 400000usize);
+        let jb = r6_jacobi(big);
+        let mut dsum = Iv::ZERO;
+        for n in (nc + 1)..=big {
+            dsum = dsum + u128_to_iv(jb[n]) * n_pow_neg(n, s);
+        }
+        let tu = tail_upper(Material::Z6Alt, s, nc, pi, z3);
+        assert!(tu.lo > dsum.hi);
+        let nf = Iv::point(nc as f64);
+        let m_const = (pi * pi).scale(1.25) * iv_pow(nf, Iv::point(3.0) - s) / (s - Iv::point(3.0));
+        let unseen = (pi * pi).scale(2.0) * iv_pow(nf, Iv::point(3.0) - s) / (s - Iv::point(3.0));
+        assert!(unseen.lo > dsum.hi, "the 2 pi^2 constant is documented as not seen by the direct sum");
+        let m_exp = (pi * pi).scale(2.5) * iv_pow(nf, Iv::point(2.0) - s) / (s - Iv::point(3.0));
+        let m_quarter = tu.scale(0.25);
+        for (name, m) in [("halved", m_const), ("exponent", m_exp), ("quarter", m_quarter)] {
+            assert!(m.hi < dsum.lo, "tail mutant '{}' not seen: {:?} vs direct {:?}", name, m, dsum);
+        }
+    }
+
+    /// F49, after the cross-family reading (V2 by agy, 27 Dec 2026). Four mutants of the z6alt lines passed every test:
+    /// N replaced by N + 1 in the upper tail (unsound at small N: the tail was tested at N = 2000 only, where the margin
+    /// 5/pi of the constant hides it); the lower constant 8 replaced by 14; the C2 data emptied; `s_min` 3 replaced by 2.
+    /// The second is covered by the named constants and the test above; the three others here.
+    #[test]
+    fn z6alt_guards_found_by_v2() {
+        assert_eq!(Material::Z6Alt.s_min(), Rat { num: 3, den: 1 });
+        assert_eq!(Material::Z6Alt.s_ref().0, Rat { num: 7, den: 2 });
+        assert!(Material::parse("z6alt") == Some(Material::Z6Alt) && Material::Z6Alt.name() == "z6alt");
+        let pi = interval::pi();
+        let z3 = zeta3_iv();
+        // Upper tail at small N and large sigma, where the first omitted term carries the sum.
+        let jac = r6_jacobi(4000);
+        for &(nc, s_rat) in &[(2usize, Rat { num: 8, den: 1 }), (3, Rat { num: 6, den: 1 }), (5, Rat { num: 9, den: 2 }), (10, Rat { num: 18, den: 5 })] {
+            let s = s_rat.to_iv();
+            let mut dsum = Iv::ZERO;
+            for n in (nc + 1)..=4000usize {
+                dsum = dsum + u128_to_iv(jac[n]) * n_pow_neg(n, s);
+            }
+            let tu = tail_upper(Material::Z6Alt, s, nc, pi, z3);
+            assert!(tu.lo > dsum.hi, "z6alt tail upper at N = {}: {:?} <= direct {:?}", nc, tu, dsum);
+        }
+        // The C2 lower bound is neither empty nor above a direct sum: at N = 2000, sigma = 3.6.
+        let s = Rat { num: 18, den: 5 }.to_iv();
+        let c2 = TailC2Data::build(Material::Z6Alt, 2000);
+        assert_eq!(c2.counts.len(), 2000);
+        let tl = c2.lower_bound(s, pi);
+        let tu = tail_upper(Material::Z6Alt, s, 2000, pi, z3);
+        assert!(tl.lo > tu.scale(0.4).hi, "C2 lower bound {:?} is below 0.4 x tail upper {:?}", tl, tu);
+        let jb = r6_jacobi(400000);
+        let mut dsum = Iv::ZERO;
+        for n in 2001..=400000usize {
+            dsum = dsum + u128_to_iv(jb[n]) * n_pow_neg(n, s);
+        }
+        assert!(tl.hi < dsum.lo, "C2 lower bound {:?} exceeds the direct sum {:?}", tl, dsum);
+        // No direct sum sees a lower constant between 8 and about 14.5 (r6(n)/n^2 has mean pi^3/2 = 15.50, and the least
+        // value 10.33 is reached at isolated n). So the value is also compared with the formula written with the named
+        // constant: a literal typed at the use site is then seen. This restates the code; it proves nothing about 8.
+        let mut s_exact = Iv::ZERO;
+        for n in 2001..=4000usize {
+            s_exact = s_exact + u128_to_iv(jb[n]) * n_pow_neg(n, s);
+        }
+        let want = s_exact + (iv_pow(Iv::point(4001.0), Iv::point(3.0) - s) / (s - Iv::point(3.0))).scale(Z6ALT_LOWER);
+        assert!((tl.lo - want.lo).abs() < 1e-12 && (tl.hi - want.hi).abs() < 1e-12, "C2 lower bound {:?}, formula {:?}", tl, want);
     }
 
     #[test]
