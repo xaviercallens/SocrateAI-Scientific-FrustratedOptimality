@@ -1,0 +1,16 @@
+'Harmonic.BohrPoint.V2Audit.infinite_prime_real_part_uniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Harmonic.BohrPoint.V2Audit.not_attained_hypotheses_jointly_satisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Harmonic.BohrPoint.V2Audit.V2_M4_commensurable_eight_four_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Harmonic.BohrPoint.V2Audit.V2_M5_not_attained_conjugate_pair_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Harmonic.BohrPoint.V2Audit.V2_M6_not_attained_righetti_factor_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=0 seconds=250

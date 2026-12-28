@@ -1,0 +1,3 @@
+'Harmonic.BohrPoint.no_real_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.not_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=38
