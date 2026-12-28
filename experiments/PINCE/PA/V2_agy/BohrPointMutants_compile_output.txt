@@ -1,0 +1,4 @@
+'Harmonic.BohrPoint.Mutants.M1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.Mutants.M2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.BohrPoint.Mutants.M3_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=114
