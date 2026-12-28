@@ -34,7 +34,7 @@ B/mutants/B0_seconds_boolean.json: REFUSE   point 0: seconds = False is not a fi
 B/mutants/B0_segments_miscounted.json: REFUSE   s=[1.873000000: 15 segments recomputed, 14 stored 
 B/mutants/B0_sign_re_contradicts.json: REFUSE   s=[1.873000000: stored sign_re -1 contradicts the value 
 B/mutants/B0_stored_TAIL_D_above_radius.json: REFUSE   s=[1.873000000: value radius [2.290e-28 +/- 3e-36] below the scaled error terms [8.957e+3 +/- 0.0657]   s=[1.893000000: value radius [3.650e-28 +/- 3e-36] below the scaled error terms [9.101e
-B/mutants/B0_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.67e-19 +/- 3.62e-22] 
+B/mutants/B0_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
 B/mutants/B0_t0_huge_N1_GLn1_QERR0.json: REFUSE   s=[1.873000000: claimed QERR 0 < recomputed [1.212e+90 +/- 4.75e+86]   s=[1.873000000: value radius [2.290e-28 +/- 3e-36] below the scaled error terms [1.086e+91 +/- 5.46e+85]   s=[1.89300000
 B/mutants/B0_t0_tiny_N1.json: REFUSE   s=[1.873000000: parameters outside the hypotheses of the bounds 
 B/mutants/B0_t0_wide_ball.json: REFUSE   point 0 t0 = '[0.500005 +/- 0.499995]' is not tight to relative [7.89e-31 +/- 1.40e-34] 
@@ -76,7 +76,7 @@ B/mutants/B1_seconds_boolean.json: REFUSE   point 0: seconds = False is not a fi
 B/mutants/B1_segments_miscounted.json: REFUSE   s=[1.790000000: 41 segments recomputed, 40 stored 
 B/mutants/B1_sign_re_contradicts.json: REFUSE   s=[1.790000000: stored sign_re -1 contradicts the value 
 B/mutants/B1_stored_TAIL_D_above_radius.json: REFUSE   s=[1.790000000: value radius [5.160e-13 +/- 3e-21] below the scaled error terms [8.356e+3 +/- 0.139]   s=[1.815000000: value radius [6.590e-13 +/- 3e-21] below the scaled error terms [8.537e+
-B/mutants/B1_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.67e-19 +/- 3.62e-22] 
+B/mutants/B1_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
 B/mutants/B1_t0_huge_N1_GLn1_QERR0.json: REFUSE   s=[1.790000000: claimed QERR 0 < recomputed [3.896e+99 +/- 2.63e+95]   s=[1.790000000: value radius [5.160e-13 +/- 3e-21] below the scaled error terms [3.256e+100 +/- 3.37e+96]   s=[1.8150000
 B/mutants/B1_t0_tiny_N1.json: REFUSE   s=[1.790000000: parameters outside the hypotheses of the bounds 
 B/mutants/B1_t0_wide_ball.json: REFUSE   point 0 t0 = '[0.500005 +/- 0.499995]' is not tight to relative [7.89e-31 +/- 1.40e-34] 
@@ -118,7 +118,7 @@ B/mutants/B2_seconds_boolean.json: REFUSE   point 0: seconds = False is not a fi
 B/mutants/B2_segments_miscounted.json: REFUSE   s=[2.100000000: 29 segments recomputed, 28 stored 
 B/mutants/B2_sign_re_contradicts.json: REFUSE   s=[2.100000000: stored sign_re -1 contradicts the value 
 B/mutants/B2_stored_TAIL_D_above_radius.json: REFUSE   s=[2.100000000: value radius [3.280e-28 +/- 3e-36] below the scaled error terms [1.058e+4 +/- 4.98]   s=[2.130000000: value radius [3.190e-28 +/- 3e-36] below the scaled error terms [1.078e+4
-B/mutants/B2_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.67e-19 +/- 3.62e-22] 
+B/mutants/B2_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
 B/mutants/B2_t0_huge_N1_GLn1_QERR0.json: REFUSE   s=[2.100000000: claimed QERR 0 < recomputed [3.633e+107 +/- 4.32e+103]   s=[2.100000000: value radius [3.280e-28 +/- 3e-36] below the scaled error terms [3.842e+108 +/- 3.63e+104]   s=[2.1300
 B/mutants/B2_t0_tiny_N1.json: REFUSE   s=[2.100000000: parameters outside the hypotheses of the bounds 
 B/mutants/B2_t0_wide_ball.json: REFUSE   point 0 t0 = '[0.500005 +/- 0.499995]' is not tight to relative [7.89e-31 +/- 1.40e-34] 
@@ -140,7 +140,7 @@ command line 'B/B0_cscl_11.json 998 999 extra': REFUSE   usage: pb_check.py <cer
 command line 'B/B1_nacl_3_5_11_17_29.json [1.80+/-0.05] 99': REFUSE   s_a = '[1.80+/-0.05]' is not a decimal or a ball 
 command line 'B/B1_nacl_3_5_11_17_29.json 1.815 1.79': REFUSE   command line: s_a < s_b is required 
 command line 'B/B1_nacl_3_5_11_17_29.json 1.79 99': REFUSE   command line: 99.0000 matches 0 real points of the certificate 
-command line 'V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json 2.54 2.61': REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.67e-19 +/- 3.62e-22] 
+command line 'V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json 2.54 2.61': REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
 command line 'V2_agy_B4/wrong_certs/wc9_4arg_unpicked_rows_corrupted_types_and_domain.json 1.79 1.815': REFUSE   point 2: N = True is not an integer 
 V2_agy_B2/custom_mutants/new1_wide_t0_ball_GLn1_zero_QERR.json: REFUSE   point 0 t0 = '[0.500005 +/- 0.499995]' is not tight to relative [7.89e-31 +/- 1.40e-34] 
 V2_agy_B2/custom_mutants/new2_wide_U_exact_ball_GLn1_zero_QERR.json: REFUSE   point 0: U_exact is not a plain decimal 
@@ -157,7 +157,7 @@ V2_agy_B2/adapted_first_pass_mutants/loophole3_negative_tail_d_zero_radius_adapt
 V2_agy_B2/adapted_first_pass_mutants/wrong_B0_different_T_stored_bounds_adapted.json: REFUSE   s=[1.873000000: stored Wmax disagrees with the recomputed [1.0052933 +/- 2.98e-8] 
 V2_agy_B2/adapted_first_pass_mutants/wrong_B0_T11_13_same_q_stored_bounds_adapted.json: REFUSE   q = 11 differs from prod T = 143 
 V2_agy_B2/adapted_first_pass_mutants/wrong_B1_radius_shrunk_10x_adapted.json: REFUSE   s=[1.790000000: value radius [5.160e-14 +/- 3e-22] below the scaled error terms [2.827e-13 +/- 4.83e-17]   s=[1.815000000: value radius [6.590e-14 +/- 3e-21] below the scaled error terms [2.9
-V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.67e-19 +/- 3.62e-22] 
+V2_agy_B3/wrong_certs/wc1_wide_s_ball_underestimated_Wmax_TAIL_D.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
 V2_agy_B3/wrong_certs/wc2_explicit_zero_radius_at_prec256.json: REFUSE   s=[1.873000000: stored U disagrees with U_exact 
 V2_agy_B3/wrong_certs/wc3_negative_prec_clamped128_zero_radius.json: REFUSE   prec = -99999 is not an integer in [128, 4096] 
 V2_agy_B3/wrong_certs/wc4_infinite_value_re_and_error_bounds.json: REFUSE   point 0 TAIL_D = 'inf' is not a decimal or a ball 
@@ -176,7 +176,7 @@ V2_agy_B4/wrong_certs/wc7_unvalidated_seconds_note_and_extra_failed_controls.jso
 V2_agy_B4/wrong_certs/wc8_duplicate_json_keys_shadowing_invalid_cert.json: REFUSE   duplicate JSON keys ['T', 'controls', 'crystal', 'prec', 'q', 'values'] 
 V2_agy_B4/wrong_certs/wc9_4arg_unpicked_rows_corrupted_types_and_domain.json: REFUSE   point 2: N = True is not an integer 
 V2_agy_B4/valid_refused/valid_fr2_multipoint_with_complex_control.json: REFUSE   need exactly two points, found 3 (give s_a s_b) 
---- fifth pass (V2_agy_B5): with the hull semantics an ACCEPT prints a bracket that must contain a root
+--- fifth and sixth passes: with the hull semantics an ACCEPT prints a bracket that must contain a root
 V2_agy_B5/wrong_certs/wc1_unmodified_stageB_31digit_s_false_bracket_and_ball.json: ACCEPT   real root of F in [1.88289245340439750942429484106598981, 1.89300000000000000000000000000000049] (outward hull of the two s balls) 
 V2_agy_B5/wrong_certs/wc2_4arg_cli_overlap_false_root_bracket_true_mid_balls.json: REFUSE   need exactly two points, found 3 (give s_a s_b) 
 V2_agy_B5/wrong_certs/wc3_plain_decimal_s_prec128_rounding_false_written_bracket.json: ACCEPT   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000019] (outward hull of the two s balls) 
@@ -187,4 +187,15 @@ V2_agy_B5/wrong_certs/wc7_value_im_zero_radius_huge_ball_and_schema_anomalies.js
 V2_agy_B5/wrong_certs/wc8_4arg_unselected_row_divergent_domain_negative_Wmax_zero_bounds.json: REFUSE   need exactly two points, found 3 (give s_a s_b) 
 V2_agy_B5/aux_certs/b4_wc3_reopened_by_B4_F4_prec4096.json: ACCEPT   real root of F in [1.87299999999999999999999999999859981, 1.89300000000000000000000000000140019] (outward hull of the two s balls) 
 V2_agy_B5/aux_certs/baseline_true_at_mid128_before_B4_F4_edit.json: ACCEPT   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000019] (outward hull of the two s balls) 
+V2_agy_B6/wrong_certs/wc10_S_attempt_GLn1_union_segment_underestimated_QERR.json: REFUSE   s=1.873: claimed QERR [1.011e+4 +/- 2.36] < recomputed [1.031e+4 +/- 3.93]   s=1.873: value radius [9.053e+4 +/- 3.54] below the scaled error terms [8.636e+42 +/- 1.69e+38]   s=1.893: claimed QERR [9.760e+3 +/- 
+V2_agy_B6/wrong_certs/wc1_s_near_1p5_outward_hull_crosses_abscissa_3_over_2.json: REFUSE   the printed lower end 1.49999999999999999999999999999999986 does not exceed 3/2 (sixth V2, B6-F1) 
+V2_agy_B6/wrong_certs/wc2_4arg_max_REL_S_ball_cli_query_above_root_hull_wide.json: REFUSE   point 0 Re s = '[1.8828924534043975095 +/- 1.6e-18]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
+V2_agy_B6/wrong_certs/wc3_B4_F4_prec4096_near_36digit_boundary_honest_decimal.json: ACCEPT   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000049] (outward hull of the two s balls) 
+V2_agy_B6/wrong_certs/wc4_large_t0_1e20_prec128_far_from_root_pole_cancellation.json: ACCEPT   real root of F in [1.87299999999999999999999999999999981, 1.89300000000000000000000000000000019] (outward hull of the two s balls) 
+V2_agy_B6/wrong_certs/wc5_4arg_unselected_complex_control_missing_phase_zero_bounds.json: REFUSE   need exactly two points, found 3 (give s_a s_b) 
+V2_agy_B6/wrong_certs/wc6_inflated_stored_tails_1e67x_and_duplicate_unselected_balls.json: REFUSE   point 2 Re s = '[2.5000000000000000000 +/- 1.0e-18]' is not tight to relative [8.08e-28 +/- 2.07e-31] 
+V2_agy_B6/wrong_certs/wc7_S_attempt_boundary_touching_s_balls_above_root.json: REFUSE   point 0 Re s = '[1.9999999999999999997831595655028991131985094398260116577148437500000000000000000 +/- 2.1684043449710088680149056017398834228515625000000000000000000000000000000000000e-19]' is not tight to rela
+V2_agy_B6/wrong_certs/wc8_S_attempt_above_36digit_grid_honest_stageB_prec128_plus_B4_F4.json: REFUSE   s=[1.882892453: value interval contains 0   s=[1.882892453: stored sign_re 0 contradicts the value   no sign change between the two points 
+V2_agy_B6/wrong_certs/wc9_S_attempt_4arg_cli_overlapping_but_not_contained_above_root.json: REFUSE   need exactly two points, found 3 (give s_a s_b) 
 command line 'V2_agy_B5/wrong_certs/wc2 1.88289245340439750942429484110 1.893': ACCEPT   real root of F in [1.88289245340439750942429484101499981, 1.89300000000000000000000000000000049] (outward hull of the two s balls) 
+command line 'V2_agy_B5/wrong_certs/wc8 1.79 1.815': ACCEPT   real root of F in [1.78999999999999999999999999999999952, 1.81500000000000000000000000000000048] (outward hull of the two s balls) 

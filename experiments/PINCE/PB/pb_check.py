@@ -25,7 +25,7 @@ F4 point selection); pass 2 (B2-F1..F4); pass 3 (B3-F1..F8, FR1-FR2: strict sche
 bounds and comparisons, Bernstein-ellipse constants computed from each segment, plain U, unsigned radii and full-string matches,
 duplicate keys, validation of unselected points, complex control points allowed outside the bracket); pass 5 (B5-F1..F5: the
 bracket is the outward hull of the s balls, which must be disjoint; command-line points must lie in a stored ball; up to
-10000 points).
+10000 points); pass 6 (accept_with_notes): printed lower end > 3/2, REL_S = 2^-90.
 Exit 0 = ACCEPT, 1 = REFUSE. Usage: python -I pb_check.py <certificate.json> [s_a s_b]   (default: the file's two points)
 """
 import sys, json, math, re
@@ -139,7 +139,7 @@ if type(cf) is not dict or set(cf) != {"max_abs_diff", "ok"} or cf["ok"] is not 
 cfd = num(cf["max_abs_diff"], "C-fourier max_abs_diff")
 if not (cfd.lower() >= 0 and cfd < arb(2) ** (30 - prec)): refuse("the C-fourier difference is negative or above 2^(30 - prec)")
 
-REL_S, REL_T0, REL_ERR = arb(2) ** -60, arb(2) ** -100, arb(2) ** -30
+REL_S, REL_T0, REL_ERR = arb(2) ** -90, arb(2) ** -100, arb(2) ** -30
 
 # (0) every point, selected or not
 rows = d["values"]
@@ -196,7 +196,7 @@ def lhat_abs_sum(p: int, sig: arb) -> tuple:
 
 why, signs = [], []
 for row in rows:
-    # the value is certified at the midpoint of the stored s; bounds are taken over the whole s ball, which contains it
+    # the value ball encloses F at some point of the stored s ball; the bounds are taken over the whole s ball
     sig = row["_sig"]; sl, su = sig.lower(), sig.upper(); tag = f"s={row['s'][0][:12]}"
     if not sl > arb(1.5): refuse(f"{tag}: Re s <= 3/2")
     N, GLn = row["N"], row["GLn"]
@@ -267,6 +267,9 @@ def outward(x: arb, down: bool) -> str:
     refuse("cannot round the bracket outward")
 
 
-if not why: why = [f"real root of F in [{outward(rows[0]['_sig'].lower(), True)}, {outward(rows[1]['_sig'].upper(), False)}] (outward hull of the two s balls)"]
+if not why:
+    lo = outward(rows[0]['_sig'].lower(), True)
+    if not arb(lo) > arb(1.5): refuse(f"the printed lower end {lo} does not exceed 3/2 (sixth V2, B6-F1)")
+    why = [f"real root of F in [{lo}, {outward(rows[1]['_sig'].upper(), False)}] (outward hull of the two s balls)"]
 print("ACCEPT" if why[0].startswith("real root") else "REFUSE", *why, sep="\n  ")
 sys.exit(0 if why[0].startswith("real root") else 1)

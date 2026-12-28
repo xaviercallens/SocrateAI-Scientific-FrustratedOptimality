@@ -1,0 +1,29 @@
+=== TASK 3: Sixth-Pass Red-Team Suite (10 new wrong certificates) ===
+  wc1 (2-arg: s_a=1.5+1e-35 > 3/2 -> printed hull < 1.5)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=False
+    -> ACCEPT |   real root of F in [1.49999999999999999999999999999999986, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc2 (4-arg: CLI 1.8828924534043975110 > sigma_0 inside 2^-60 stored s ball)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=True
+    -> ACCEPT |   real root of F in [1.88289245340439750789999999584520120, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc3 (2-arg: B4-F4 prec=4096 edit near 36-digit boundary)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=True
+    -> ACCEPT |   real root of F in [1.88289245340439750942429484106732283, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc4 (2-arg: t0=1e20 prec=128 far-from-root pole cancellation vr=3e-41)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=True
+    -> ACCEPT |   real root of F in [1.87299999999999999999999999999999981, 1.89300000000000000000000000000000019] (outward hull of the two s balls)
+  wc5 (4-arg: corrupted unselected complex control row)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=True
+    -> ACCEPT |   real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc6 (4-arg: 10^67x inflated stored tails + overlapping duplicate unselected real rows)
+    -> ACCEPT (rc=0) | hull_contains_true_root=True | printed_lo_gt_1.5=True
+    -> ACCEPT |   real root of F in [1.87299999999999999999999999999999951, 1.89300000000000000000000000000000049] (outward hull of the two s balls)
+  wc7 (S-attempt 2-arg: exact dyadic boundary-touching s balls sup(s_a)==inf(s_b))
+    -> REFUSE (rc=1) | REFUSE |   the s balls are not disjoint and in increasing order s_a < s_b
+  wc8 (S-attempt 2-arg: honest stageB above 36-digit boundary + B4-F4 prec=4096)
+    -> REFUSE (rc=1) | REFUSE |   s=[1.882892453: value interval contains 0 |   s=[1.882892453: stored sign_re 0 contradicts the value |   no sign change between the two points
+  wc9 (S-attempt 4-arg: CLI s_a overlaps stored s_0 ball edge without containment)
+    -> REFUSE (rc=1) | REFUSE |   command line: [1.88289 +/- 2.46e-6] matches 0 real points of the certificate
+  wc10 (S-attempt 2-arg: GLn=1 union-segment QERR shaved by 2%)
+    -> REFUSE (rc=1) | REFUSE |   s=1.873: claimed QERR [1.011e+4 +/- 2.36] < recomputed [1.031e+4 +/- 3.93] |   s=1.873: value radius [9.053e+4 +/- 3.54] below the scaled error terms [8.636e+42 +/- 1.69e+38] |   s=1.893: claimed QERR [9.760e+3 +/- 0.172] < recomputed [9.959e+3 +/- 9.5e-3] |   s=1.893: value radius [8.883e+4 +/- 1.36] below the scaled error terms [8.636e+42 +/- 1.69e+38]
+
+Summary: accepted_S=0, accepted_M=6, refused_S_attempts=4 (total=10)

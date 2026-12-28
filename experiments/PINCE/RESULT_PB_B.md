@@ -3,8 +3,8 @@
 Producteur : Claude. Méthode, configurations et prédictions figées dans `ADDENDUM_PB_B_2026-12-28.md` (tag `prereg/PINCE-PB-B`,
 commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé. Première V2 (agy) : **reject** (§5) ; corrections faites
 le 28 déc. 2026, certificats refaits. Seconde V2 (agy) : **accept_with_notes** ; ses notes sur le vérificateur sont traitées (§6).
-Troisième, quatrième et cinquième V2 (agy), sur le vérificateur seul : **reject** ; vérificateur réécrit (§7) puis corrigé (§8, §9),
-sixième lecture due.
+Troisième, quatrième et cinquième V2 (agy), sur le vérificateur seul : **reject** ; vérificateur réécrit (§7) puis corrigé (§8, §9).
+Sixième V2 (agy) : **accept_with_notes**, aucun trou qui laisse passer un encadrement faux ; limites connues en §10.
 Les certificats eux-mêmes n'ont été mis en cause par aucune de ces quatre dernières passes.
 
 ## 1. Ce qui est certifié
@@ -175,5 +175,27 @@ s'entendent donc à 10⁻³³ près. Plafond porté à 10 000 points.
 
 Résultat (`B/check_output.txt`) : les trois certificats et six certificats valides d'agy sont acceptés ; 126 mutants, 7 appels mal
 formés et tous les certificats faux des passes 2 à 4 (sauf la limite dite wc4 de §8) sont refusés. Les huit certificats de la
-cinquième passe sont soit refusés, soit acceptés avec une enveloppe qui contient la racine placée par agy. Cette lecture de la sortie
-est la mienne ; une sixième passe doit la confirmer.
+cinquième passe sont soit refusés, soit acceptés avec une enveloppe qui contient la racine placée par agy. La sixième passe l'a
+confirmé (§10).
+
+## 10. Sixième V2 (agy) : accept_with_notes ; fin de la boucle et limites connues (28 déc. 2026)
+
+Rapport : `PB/V2_agy_B6/REPORT.md` (commit relu ec7700f). Le contrat de §9 est jugé sain : `pb_stageB.py` évalue sur une boule
+contenue dans la boule de s stockée, l'enveloppe imprimée est arrondie vers l'extérieur, et la limite B4-F4 ne peut plus rendre une
+enveloppe fausse. Les quatre trous (S) de la cinquième passe sont fermés. Sur dix nouveaux certificats faux, quatre tentatives (S)
+sont refusées ; les six autres, acceptés, impriment une enveloppe qui contient la vraie racine : métadonnées seulement (M).
+
+Corrigé après coup : la borne inférieure imprimée doit dépasser 3/2 (B6-F1) ; les boules de s doivent être précises à 2⁻⁹⁰ (B6-F2) ;
+commentaire périmé et appel à quatre arguments de wc8 dans `B/check_output.txt` (B6-F5).
+
+La boucle de vérification du vérificateur s'arrête ici : six passes, aucun trou (S) restant. **Limites connues, toutes (M)**, qui
+ne peuvent pas rendre faux un encadrement imprimé :
+- C-fourier et la précision déclarée ne sont pas recalculés (B4-F4).
+- Le plancher de rayon 2^−prec |milieu| ne voit pas les annulations internes de l'évaluation (B6-F3) : un rayon trop petit est,
+  comme un milieu déplacé, une affirmation de l'évaluation, que seule une réévaluation indépendante peut juger.
+- En mode à quatre arguments, les points non sélectionnés ne passent que le contrôle de schéma ; les termes d'erreur stockés peuvent
+  dépasser les bornes recalculées, pourvu que le rayon les couvre (B6-F4).
+
+Bilan du vérificateur (`B/check_output.txt`) : les trois certificats et les certificats valides d'agy sont acceptés ; 126 mutants
+et 7 appels mal formés sont refusés ; les certificats faux d'agy des six passes sont refusés ou acceptés avec une enveloppe vraie,
+sauf wc4 de la quatrième passe (limite B4-F4, valeurs vraies).
