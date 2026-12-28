@@ -93,3 +93,31 @@ Une recherche d'études numériques comparant des comptes de zéros hors de la d
 Bohr–Jessen n'a rien trouvé (elle a remonté des études numériques de la fonction de Davenport–Heilbronn qui comptent ces
 zéros sans les comparer à la constante). **Une requête sans résultat n'est pas une preuve d'absence** : la question
 « la mesure de l'écart à hauteur finie est-elle nouvelle ? » reste ouverte, à reprendre avec MathSciNet ou zbMATH.
+
+## Addendum 1 (28 déc. 2026) : lacune (i) fermée par lecture ; ce que donne le théorème sans dérivabilité
+
+Rédigé avec l'assistance d'une IA (Claude). Le texte au-dessus n'est pas modifié.
+
+**Lecture faite.** L'énoncé complet du théorème 1 de BJ (pages 110–112) et le § 9 (pages 107–109) ont été lus.
+- Hypothèses, mot pour mot dans l'ordre de BJ : −∞ ≤ α < α₀ < β₀ < β ≤ +∞ et γ₀ réel ; f_n presque périodiques dans
+  [α, β], convergeant uniformément dans [α₀, β₀] vers f ; aucune identiquement nulle ; f prolongeable en fonction régulière
+  dans la demi-bande α < σ < β, t > γ₀ ; f_n → f en moyenne d'indice p > 0 dans [α, β]. Ce sont exactement les cinq
+  vérifications de l'étape 4 (avec α = 11,5, 12 < α₀ < β₀ < β = +∞, γ₀ = 1). BJ font le même choix β = +∞ pour ζ (§ 27).
+- Conclusions : φ_f existe uniformément et φ_{f_n} → φ_f ; φ_f est convexe ; les mouvements moyens vérifient
+  φ_f′(σ − 0) ≤ c⁻, c⁺ ≤ φ_f′(σ + 0) ; **et, pour toute bande α < σ₁ < σ₂ < β, les fréquences relatives inférieure et
+  supérieure des zéros vérifient (inégalités (10) de BJ)**
+  (φ_f′(σ₂ − 0) − φ_f′(σ₁ + 0))/2π ≤ H̲ ≤ H̄ ≤ (φ_f′(σ₂ + 0) − φ_f′(σ₁ − 0))/2π ;
+  la formule de Jensen H = (φ_f′(σ₂) − φ_f′(σ₁))/2π vaut aux points de dérivabilité. La lacune (i) est donc fermée :
+  la conclusion citée à l'étape 4 est dans l'énoncé.
+
+**Conséquence, pour toute bande et sans rien de plus.** Par les inégalités (10), pour **toutes** 11,5 < σ₁ < σ₂ (pas seulement
+hors d'un ensemble dénombrable), liminf et limsup de N_h(σ₁, σ₂ ; T)/T sont encadrés par les dérivées à gauche et à droite
+de φ_h. En particulier, avec le point 3 : la densité des zéros de Z_h à droite de σ₁ est comprise entre
+−φ_h′(σ₁ + 0)/2π et −φ_h′(σ₁ − 0)/2π.
+
+**Lacune (ii), précisée.** Le § 9 montre que φ_f est deux fois dérivable, de dérivée seconde 2π G_σ(x) (pour f − x), dès que la
+loi ν_σ de f(σ + it) pondérée par |f′(σ + it)|² est absolument continue, de densité G_σ(x) **continue en (x, σ) ensemble**.
+Pour ζ, BJ obtiennent cela pour les produits partiels (théorème 12, à partir des théorèmes 5 et 6) puis passent à la limite.
+Les théorèmes 5 et 6 supposent bien **une seule** paire de séries entières l, m pour tous les k (lu, page 139). Le pas qui
+manque est donc identifié exactement : refaire les théorèmes 5–6 (pages 139–154, **non lues**) avec des séries l_p, m_p
+dépendant de p, sous des bornes uniformes en p. Ce n'est pas fait ici.
