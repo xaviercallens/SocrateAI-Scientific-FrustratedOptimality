@@ -10,3 +10,7 @@ Théorèmes (`TwoLayer.lean`), tous sur le JOUET à deux couches, pas sur une fo
 - `octave_add_fifth` (log 2 + log 3/2 = log 3), `pythagorean_comma` ((3/2)^12 ≠ 2^7), `no_pow_three_eq_pow_two`, `octave_periods_incommensurable` : T₂ = 2π/log 2 et T₃ = 2π/log 3 sont incommensurables (k₁T₂ ≠ k₂T₃).
 - `naclCoef_one/two/three` : les trois premières couches du sel comptées par le noyau (−6, 12, −8) ; `nacl_toy_zeros` : le jouet −6·1^(−s) + 12·2^(−s) s'annule exactement en 1 + 2πik/log 2 (l'octave).
 Ce que ces théorèmes ne disent pas : où sont les zéros du vrai ζ du cristal (ils sont près de t = kT mais à Re s ≈ 1,6-1,8, pas 1 ; le jouet fixe l'espacement, pas la partie réelle), ni qu'un zéro existe : cela demande Rouché sur le reste de la série, pas dans Mathlib.
+
+`BohrPoint.lean` (28 déc. 2026, lot PA de `prereg/PINCE`, proposé, V2 due) :
+- `no_real_time` : aucun t réel ne donne 2^(−it) = −1 et 3^(−it) = 1. Parent proche de `no_pow_three_eq_pow_two` et `octave_periods_incommensurable` (`TwoLayer.lean`).
+- `not_attained` : CONDITIONNEL (relèvement de Bohr `hlift` et unicité du zéro sur le tore `huniq` en hypothèses) : alors Z n'a pas de zéro sur Re s = σ. Mutants réfutés : `experiments/PINCE/PA/BohrPointMutants.lean`.
