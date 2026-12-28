@@ -89,7 +89,7 @@ La non-atteinte par cas d'égalité est un argument court ; il peut être connu 
 
 ## 7. Contre-vérification V2 (agy, autre famille, 28 déc.)
 
-Rapport : `PA/V2_agy/REPORT.md` (chemins machine masqués par `$REPO`, `$PY`, `$LOCK`, `$PATH_MASKED`), brief `BRIEF.md` et
+Rapport : `PA/V2_agy_local/REPORT.md` (chemins machine masqués par `$REPO`, `$PY`, `$LOCK`, `$PATH_MASKED`), brief `BRIEF.md` et
 `BRIEF_continuation.md` (la première session a atteint sa limite de 40 min avant d'écrire le rapport ; une session courte l'a écrit
 à partir de ses sorties). **Verdict : accept_with_notes.** La V2 ne trouve aucune faille dans la section 2 :
 - recalcul indépendant (mpmath.iv, N = 300 000) de h(s_neg) < 0 < h(s_pos) ; m₂ + M = 0,6358 < 2π à σ = 12,8 ;
