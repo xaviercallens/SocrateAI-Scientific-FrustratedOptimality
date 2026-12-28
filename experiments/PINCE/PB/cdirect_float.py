@@ -9,7 +9,8 @@ r3 = np.rint(np.fft.irfft(np.fft.rfft(r1, L) ** 3, L)[:N + 1]).astype(np.int64)
 n = np.arange(N + 1)
 B = {"nacl": np.where(n % 2 == 0, 1, -1) * r3}
 q = np.zeros(N + 1, dtype=np.int64); q[::4] = r3[: N // 4 + 1]; B["cscl"] = q - np.where(n % 8 == 3, r3, 0)
-for X, T in (("nacl", ()), ("nacl", (3, 5, 11, 17, 29)), ("cscl", (11,)), ("cscl", (7, 11, 19))):
+qz = q.copy(); qz[n % 8 != 0] = 0; B["zns"] = qz - np.where(n % 8 == 3, r3 // 2, 0)   # ADDENDUM_PB_ZNS (28 Dec)
+for X, T in (("nacl", ()), ("nacl", (3, 5, 11, 17, 29)), ("cscl", (11,)), ("cscl", (7, 11, 19)), ("zns", ()), ("zns", (7, 11, 19))):
     b = B[X].astype(float); b[0] = 0; chi = np.ones(N + 1)
     for p in T:
         m = n.copy(); m[0] = 1; v = np.zeros(N + 1, dtype=int)

@@ -7,6 +7,7 @@ Weight.  F_chi(s) = sum_n b(n) W(n) n^-s,  W(n) = prod_{p in T} l_p(n mod p),  l
 Theta.  Theta_W(t) = sum_X c(X) W(|X|^2) e^{-pi t |X|^2} = sum_a What(a) Phi_a(t), with theta_3(tau) = sum_m e^{pi i m^2 tau}:
   nacl: X in Z^3, c = (-1)^{|X|^2}:                 Phi_a = th3(1 + 2a/q + i t)^3
   cscl: X in 2Z^3 (c = +1) u (2Z+1)^3 (c = -1):     Phi_a = th3(tau)^3 - th2(tau)^3, tau = 8a/q + 4 i t
+  zns:  X in 2D3 (c = +1) u 2D3+(1,1,1) (c = -1):   Phi_a = (th3^3 + th4^3 - th2^3)/2 at the same tau
 Mellin.  pi^-s Gamma(s) F(s) = int_0^oo t^(s-1) (Theta_W(t) - W(0)) dt, split at t0:
   t > t0 : sum_{n >= 1} W(n) b(n) (pi n)^-s Gamma(s, pi n t0)            (n <= N, tail TAIL_D)
   t < t0 : int_{1/t0}^U u^(-s-1) Theta_W(1/u) du - W(0) t0^s / s         (u > U: tail TAIL_U)
@@ -19,6 +20,9 @@ Tail bounds (Re s = sig > 3/2):
           cscl: the k = 0 terms of the two cosets are equal (both are the Gauss sum G(a; q)) and cancel in th3^3 - th2^3,
           |Phi_a(1/u)| <= (3/2) u^(3/2) E (1 + 2E)^2.  With u^(1/2 - sig) <= 1 and E <= 2 e^(-c u), c = pi/(4q^2):
           TAIL_U <= sum_a |What(a)| * K * (1/c) e^(-c U),  K = 8*8 (nacl), (3/2)*2*25 (cscl).
+          zns (ADDENDUM_PB_ZNS_2026-12-28.md, tag prereg/PINCE-PB-ZNS): Phi_a = (th3^3 + th4^3 - th2^3)/2; th4 = th3(tau + 1) has
+          dual period 2q and a vanishing k = 0 Gauss term, so with E' built on c' = pi/(16 q^2) (E <= E'):
+          |Phi_a(1/u)| <= u^(3/2) E' ((3/4)(1 + 2E')^2 + E'^2/2), K = 42, c replaced by c', default U = 160/c'.
 Usage: python -I pb_stageB.py <crystal> <T as 11 or 3,5,11 or -> <out.json> <s1> [<s2> ...]   (s like 1.87 or 1.75+9.41i)
        options --t0=<float>, --U=<float> (default 160*4q^2/pi), --dry (controls only)
 """
@@ -30,7 +34,7 @@ argv = [a for a in sys.argv[1:] if not a.startswith("--")]
 opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
 X, Targ, OUT = argv[0], argv[1], argv[2]
 T = [] if Targ == "-" else [int(p) for p in Targ.split(",")]
-assert X in ("nacl", "cscl") and all(p % 2 == 1 and all(p % d for d in range(2, int(p ** .5) + 1)) for p in T)
+assert X in ("nacl", "cscl", "zns") and all(p % 2 == 1 and all(p % d for d in range(2, int(p ** .5) + 1)) for p in T)
 q = 1
 for p in T: q *= p
 PI = arb.pi(); I = acb(0, 1)
@@ -63,6 +67,8 @@ def r3_table(N):
 def b_table(N):
     r3 = r3_table(N)
     if X == "nacl": return [(-1) ** n * r3[n] for n in range(N + 1)]
+    if X == "zns":   # doubled coords: 2 D3 (c = +1) u (2 D3 + (1,1,1)) (c = -1); r3 is even on n = 3 mod 8
+        return [(r3[n // 4] if n % 8 == 0 else 0) - (r3[n] // 2 if n % 8 == 3 else 0) for n in range(N + 1)]
     return [(r3[n // 4] if n % 4 == 0 else 0) - (r3[n] if n % 8 == 3 else 0) for n in range(N + 1)]
 
 # ---------- weights ----------
@@ -100,6 +106,7 @@ def Phi(a, t):
         th = acb(0).modular_theta(1 + acb(2 * a) / q + I * t)
         return th[2] ** 3
     th = acb(0).modular_theta(acb(8 * a) / q + 4 * I * t)
+    if X == "zns": return (th[2] ** 3 + th[3] ** 3 - th[1] ** 3) / 2
     return th[2] ** 3 - th[1] ** 3
 
 def Theta(What, t):
@@ -157,6 +164,7 @@ def F(s, t0, U, b, log):
     TAIL_D = Wmax * 108 / PI * amax(t0 ** (sig - 1), t0 ** (sigU - 1)) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio)
     # t < t0, u = 1/t in [1/t0, U]
     c = PI / (4 * q * q)
+    if X == "zns": c = c / 4   # theta_4 has period 2q in the dual variable (ADDENDUM_PB_ZNS 2): c' = pi/(16 q^2)
     U_exact = repr(float(U)); U = arb(U_exact); assert c * U >= 1
     # Gauss-Legendre on [u, 2u] with the a-priori bound of Trefethen (ATAP, Thm 19.3):
     # |I - I_n| <= (64/15) M rho^(-2n) / (rho^2 - 1) * (half length), M = sup of |f| on the Bernstein ellipse E_rho, where I_n
@@ -174,7 +182,9 @@ def F(s, t0, U, b, log):
     def Mbound(u1, u2):
         rez = arb(u1) * arb("0.4375"); absz = arb(u2) * arb("1.28125")
         E = Ebound(rez)
-        phi = 8 * absz ** arb(1.5) * E ** 3 if X == "nacl" else arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
+        if X == "nacl": phi = 8 * absz ** arb(1.5) * E ** 3
+        elif X == "cscl": phi = arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
+        else: phi = absz ** arb(1.5) * E * (arb("0.75") * (1 + 2 * E) ** 2 + E ** 2 / 2)
         return amax(rez ** (-sig - 1), rez ** (-sigU - 1)) * phase * SAW * phi
     nodes = []; u1 = 1 / t0; nseg = 0; QERR = arb(0)
     while u1 < U:
@@ -186,7 +196,7 @@ def F(s, t0, U, b, log):
         u1 = u2; nseg += 1
     small = small_sum(s, What, nodes)
     QERR = QERR.upper(); small += acb(arb(0, QERR), arb(0, QERR))
-    K = arb(64) if X == "nacl" else arb(75)
+    K = arb({"nacl": 64, "cscl": 75, "zns": 42}[X])
     TAIL_U = SAW * K / c * (-c * U).exp()
     lam = direct + small - W(0) * t0 ** s / s
     tail = (TAIL_D + TAIL_U).upper()
@@ -198,7 +208,7 @@ def F(s, t0, U, b, log):
 
 def main():
     sl = [parse_s(z) for z in argv[3:]]
-    t0 = float(opt.get("t0", 1.0)); U = float(opt.get("U", 160 * 4 * q * q / math.pi))
+    t0 = float(opt.get("t0", 1.0)); U = float(opt.get("U", 160 * (16 if X == "zns" else 4) * q * q / math.pi))
     N = int(220 / (math.pi * t0)) + 2
     b = b_table(N)
     res = {"crystal": X, "T": T, "q": q, "prec": ctx.prec, "controls": {}, "values": []}

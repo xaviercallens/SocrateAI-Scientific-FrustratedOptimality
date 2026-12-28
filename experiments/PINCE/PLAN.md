@@ -28,4 +28,7 @@ chaque lot, publiée sur AMCP. L'import du cycle EPR et la proposition P3 attend
 - G-PB0 : passée. G-PB1 : contrôle négatif A₂ tenu à l'étage X ; les trois autres demandent l'étage B.
 - G-PB2 : étage X fait (`RESULT_PB.md`), porte de coût passée sur le papier (`PB/EVALUATOR.md`) ; prochaine itération : étage B,
   d'abord CsCl avec le seul premier 11 (q = 11) comme essai de bout en bout de la chaîne, puis NaCl (q = 81 345).
+- G-PB2, soir du 28 déc. : étage B fait pour CsCl (σ* ≥ 2,10) et NaCl (σ* ≥ 1,79), `RESULT_PB_B.md`, V2 accept_with_notes ;
+  ZnS avec premiers impairs {7, 11, 19} : σ* ≥ 1,855 (`RESULT_PB_ZNS.md`, tag `prereg/PINCE-PB-ZNS`), V2 due (VR-24).
+  Reste : torsion par 2 de ZnS (T = {2, 3, 17}, étage X 1,9422), qui demande la réduction 2-adique et le terme en s = 3/2.
 - G-P4 : énoncé compilé, soumis à Xav.

@@ -74,4 +74,12 @@ mut("extra_failed_control", lambda m: m["controls"].__setitem__("C-direct", {"ok
 mut("seconds_boolean", lambda m: m["values"][0].__setitem__("seconds", False))
 mut("Wmax_wide_ball", lambda m: [r.__setitem__("Wmax", "[-999 +/- 2000]") for r in m["values"]])
 mut("error_midpoints_halved_wide", lambda m: [r.__setitem__("QERR", f"[{0.501 * float(arb(r['QERR']).upper()):.15e} +/- {0.5 * float(arb(r['QERR']).upper()):.15e}]") for r in m["values"]])
+# ZnS (ADDENDUM_PB_ZNS section 4): the tail in u written with the CsCl constants (K = 75, c = pi/(4 q^2)) must be refused
+if d["crystal"] == "zns":
+    from flint import ctx
+    ctx.prec = d["prec"]
+    def cscl_tail(r: dict) -> None:
+        c = arb.pi() / (4 * d["q"] ** 2)
+        r["TAIL_U"] = (arb(r["sum_abs_What"]).mid() * 75 / c * (-c * arb(r["U_exact"])).exp()).str(40)
+    mut("zns_TAIL_U_cscl_constants", lambda m: [cscl_tail(r) for r in m["values"]])
 print("mutants written for", tag, "in", out)

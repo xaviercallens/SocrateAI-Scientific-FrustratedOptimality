@@ -1,7 +1,7 @@
 """PB stage B, checker. Reads a certificate written by pb_stageB.py and accepts a bracket of two real points s_a < s_b only if
 (0) the whole certificate (every point, selected or not) has exactly the schema pb_stageB.py writes: known keys only, no duplicate
     keys, JSON types exact, numbers written as ASCII decimal strings or Arb balls "[mid +/- rad]" with an unsigned radius, every
-    number finite; crystal nacl or cscl, T a nonempty set of distinct odd primes, q = prod T, 128 <= prec <= 4096, the only
+    number finite; crystal nacl, cscl or zns, T a nonempty set of distinct odd primes, q = prod T, 128 <= prec <= 4096, the only
     control C-fourier passed at its threshold 2^(30 - prec); both bracket points real, pinpoint and > 3/2, s_a < s_b; the
     parameters satisfy the hypotheses of the tail bounds (t0 > 0, pi N t0 > 2 (sigma - 1), geometric ratio < 1, c U >= 1,
     GLn >= 1); U is the plain decimal pb_stageB.py writes;
@@ -123,7 +123,7 @@ if type(d) is not dict: refuse("the certificate is not a JSON object")
 if not TOP_KEYS <= set(d) <= TOP_KEYS | TOP_OPTIONAL: refuse(f"top-level keys {sorted(d)} differ from {sorted(TOP_KEYS)}")
 if "note" in d and (type(d["note"]) is not str or not d["note"].isascii()): refuse("note is not an ASCII string")
 X, T, q, prec = d["crystal"], d["T"], d["q"], d["prec"]
-if X not in ("nacl", "cscl"): refuse(f"unknown crystal {X!r}")
+if X not in ("nacl", "cscl", "zns"): refuse(f"unknown crystal {X!r}")
 if type(T) is not list or not T or not all(is_odd_prime(p) for p in T) or len(set(T)) != len(T):
     refuse(f"T is not a nonempty set of distinct odd primes: {T!r}")
 qq = 1
@@ -207,12 +207,13 @@ for row in rows:
         if not num(row[k], f"{tag} {k}").overlaps(rec): refuse(f"{tag}: stored {k} disagrees with the recomputed {rec.str(8)}")
     t0 = num(row["t0"], f"{tag} t0"); U = num(row["U_exact"], f"{tag} U_exact")
     if not num(row["U"], f"{tag} U").overlaps(U): refuse(f"{tag}: stored U disagrees with U_exact")
-    c = PI / (4 * q * q)
+    # zns (ADDENDUM_PB_ZNS 2): theta_4 = theta_3(tau + 1) has dual period 2q, so its Poisson exponent is pi/(16 q^2)
+    c = PI / (16 * q * q) if X == "zns" else PI / (4 * q * q)
     ratio = (-PI * t0).exp() * (1 + arb(1) / N).sqrt()
     if not (t0 > 0 and PI * N * t0 > 2 * (su - 1) and ratio < 1 and c * U >= 1):
         refuse(f"{tag}: parameters outside the hypotheses of the bounds")
     tail_d = finite(Wm * 108 / PI * up(t0 ** (sl - 1), t0 ** (su - 1)) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio), "TAIL_D")
-    tail_u = finite(SAW * (64 if X == "nacl" else 75) / c * (-c * U).exp(), "TAIL_U")
+    tail_u = finite(SAW * {"nacl": 64, "cscl": 75, "zns": 42}[X] / c * (-c * U).exp(), "TAIL_U")
     # QERR: sum over the segments [u1, u2], u2 = min(2 u1, U), from 1/t0 to U, of (64/15) M rho^-2(GLn-1) / (rho^2 - 1) h, rho = 4,
     # M bounding the integrand on the Bernstein ellipse E_4 around [u1, u2]: with m = (u1 + u2)/2, h = (u2 - u1)/2, on E_4
     # Re z >= m - (17/8) h and |z| <= m + (17/8) h  (for u2 = 2 u1: 0.4375 u1 and 2.5625 u1). A segment end 2 u1 that overlaps U
@@ -233,7 +234,9 @@ for row in rows:
         den = 1 - (-3 * c * rez).exp()
         a2 = (-c * rez).exp() / den if den > 0 else None
         E = a2 if (a2 is not None and a2.is_finite() and a2 < a1) else a1
-        phi = 8 * absz ** arb(1.5) * E ** 3 if X == "nacl" else arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
+        if X == "nacl": phi = 8 * absz ** arb(1.5) * E ** 3
+        elif X == "cscl": phi = arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
+        else: phi = absz ** arb(1.5) * E * ((1 + 2 * E) ** 2 * 3 / 4 + E * E / 2)   # (1/2)[(3/2) E (1+2E)^2 + E^3], E built on c'
         qerr += arb(64) / 15 * up(rez ** (-sl - 1), rez ** (-su - 1)) * SAW * phi * arb(4) ** (-2 * (GLn - 1)) / 15 * hu
         u1 = u2
         if last: break
