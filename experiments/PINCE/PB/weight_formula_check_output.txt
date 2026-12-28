@@ -1,0 +1,9 @@
+nacl T=(3, 5) s=3.0: twisted -4.083037434673  weight formula -4.083037434671  diff -1.42e-12
+nacl T=(3, 5) s=4.0: twisted -5.113546345433  weight formula -5.113546345433  diff +8.88e-16
+nacl T=(3, 5, 11) s=3.0: twisted -4.053283458593  weight formula -4.053283458596  diff +2.84e-12
+nacl T=(3, 5, 11) s=4.0: twisted -5.110547957607  weight formula -5.110547957607  diff +8.88e-16
+cscl T=(7, 11) s=3.0: twisted -0.154103759839  weight formula -0.154103759839  diff +4.42e-13
+cscl T=(7, 11) s=4.0: twisted -0.070258312034  weight formula -0.070258312034  diff +4.16e-17
+cscl T=(7, 11, 19) s=3.0: twisted -0.147210978415  weight formula -0.147210978414  diff -1.32e-12
+cscl T=(7, 11, 19) s=4.0: twisted -0.069891441265  weight formula -0.069891441265  diff +5.55e-17
+max |diff| = 2.84e-12
