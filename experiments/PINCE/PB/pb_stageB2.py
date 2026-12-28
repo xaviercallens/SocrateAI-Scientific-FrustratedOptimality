@@ -200,4 +200,5 @@ def main() -> None:
     print(f"total {time.time() - T0:.0f}s")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -13,6 +13,8 @@
     2^-prec times its midpoint, excludes 0, and its radius is at least the larger of the stored and the recomputed error terms
     scaled by pi^s / Gamma(s); each imaginary-part ball contains 0;
 (3) the two signs are opposite and equal to the stored sign_re.
+Two-adic mode (ADDENDUM_PB_ZNS2): crystal zns with 2 in T, written by pb_stageB2.py; q = product of the odd primes; the
+    checker recomputes SA, Wmax, L = ord_q(4), the polar constant C (by the density) and the bounds with c2 = pi/(64 q^2), K = 38.
 What it certifies (fifth V2 pass, B5-F1..F4): each value ball encloses F at SOME real point of its stored s ball (pb_stageB.py
 evaluates on its input ball, which the stored decimal ball contains), the error bounds being uniform over the s ball; the two s
 balls are disjoint and ordered; hence, by the intermediate value theorem, F has a real root in the closed hull
@@ -124,15 +126,25 @@ if not TOP_KEYS <= set(d) <= TOP_KEYS | TOP_OPTIONAL: refuse(f"top-level keys {s
 if "note" in d and (type(d["note"]) is not str or not d["note"].isascii()): refuse("note is not an ASCII string")
 X, T, q, prec = d["crystal"], d["T"], d["q"], d["prec"]
 if X not in ("nacl", "cscl", "zns"): refuse(f"unknown crystal {X!r}")
-if type(T) is not list or not T or not all(is_odd_prime(p) for p in T) or len(set(T)) != len(T):
-    refuse(f"T is not a nonempty set of distinct odd primes: {T!r}")
+# Two-adic mode (ADDENDUM_PB_ZNS2, tags prereg/PINCE-PB-ZNS2 and -ZNS2b): ZnS with 2 in T, written by pb_stageB2.py; q is then
+# the product of the odd primes of T and the row carries L = ord_q(4) and the polar constant C of Theta(1/u) ~ C u^(3/2).
+TWO = type(T) is list and 2 in T and X == "zns"
+TO = [p for p in T if p != 2] if TWO else T
+if type(T) is not list or not T or not all(is_odd_prime(p) for p in TO) or len(set(T)) != len(T):
+    refuse(f"T is not a nonempty set of distinct odd primes (plus 2 for zns): {T!r}")
 qq = 1
-for p in T: qq *= p
+for p in TO: qq *= p
 if not is_int(q) or q != qq: refuse(f"q = {q!r} differs from prod T = {qq}")
 if not is_int(prec) or not 128 <= prec <= 4096: refuse(f"prec = {prec!r} is not an integer in [128, 4096]")
 ctx.prec = prec
 PI = arb.pi()
-if type(d["controls"]) is not dict or set(d["controls"]) != {"C-fourier"}: refuse("controls must hold exactly C-fourier")
+if type(d["controls"]) is not dict or set(d["controls"]) != ({"C-fourier", "C-polar"} if TWO else {"C-fourier"}):
+    refuse("controls must hold exactly C-fourier" + (" and C-polar" if TWO else ""))
+if TWO:
+    cp = d["controls"]["C-polar"]
+    if type(cp) is not list or not cp or not all(type(e) is dict and set(e) == {"s", "gauss", "mean", "ok"} and e["ok"] is True
+                                                  and all(type(e[k]) is str and e[k].isascii() for k in ("s", "gauss", "mean")) for e in cp):
+        refuse("the C-polar control is malformed or failed")
 cf = d["controls"]["C-fourier"]
 if type(cf) is not dict or set(cf) != {"max_abs_diff", "ok"} or cf["ok"] is not True:
     refuse("the C-fourier control is missing or failed")
@@ -145,7 +157,11 @@ REL_S, REL_T0, REL_ERR = arb(2) ** -90, arb(2) ** -100, arb(2) ** -30
 rows = d["values"]
 if type(rows) is not list or not 2 <= len(rows) <= 10000: refuse("values is not a list of 2 to 10000 points")
 for i, r in enumerate(rows):
-    if type(r) is not dict or set(r) != ROW_KEYS: refuse(f"point {i}: keys differ from {sorted(ROW_KEYS)}")
+    keys = ROW_KEYS | ({"L", "C_polar_re", "C_polar_im"} if TWO else set())
+    if type(r) is not dict or set(r) != keys: refuse(f"point {i}: keys differ from {sorted(keys)}")
+    if TWO:
+        if not is_int(r["L"]): refuse(f"point {i}: L is not an integer")
+        tight(r["C_polar_re"], f"point {i} C_polar_re", REL_ERR); num(r["C_polar_im"], f"point {i} C_polar_im")
     if type(r["s"]) is not list or len(r["s"]) != 2: refuse(f"point {i}: s is not a pair [Re s, Im s]")
     r["_sig"] = pinpoint(r["s"][0], f"point {i} Re s", REL_S)
     r["_im"] = num(r["s"][1], f"point {i} Im s")
@@ -194,26 +210,81 @@ def lhat_abs_sum(p: int, sig: arb) -> tuple:
     return finite(tot, "sum |lhat|").upper(), upmax([abs(v) for v in vals])
 
 
+def two_adic(sig: arb) -> tuple:
+    """For the two-adic mode: SA = sum |Vh| + sum |Wh| / 2, Wmax = max(max |Vt|, max |W| / 2), the polar constant C by the density
+    (1/8)[mean_{x mod 4q} Vt(|x|^2) - (1/2) mean_{y mod q} W(|y|^2)], and L = ord_q(4); written separately from pb_stageB2.py."""
+    L = 1
+    while pow(4, L, q) != 1 % q: L += 1
+    M = 4 * q
+    W = [arb(1)] * q
+    for p in TO:
+        x = arb(p) ** (-2 * sig); D = (1 - x) * (1 - p * x)
+        lp = [1 + 2 * x * (p + 1 - p * x) / D + (-2 / D if r == 0 else 0) - 2 * x / D * leg(-r, p) for r in range(p)]
+        W = [W[n] * lp[n % p] for n in range(q)]
+    D4 = 1 - arb(4) ** (-L * sig)
+    V = []
+    for r in range(M):
+        if r % 2: V.append(sum((arb(4) ** (-(i + 1) * sig) * W[(r * 4 ** (i + 2)) % q] for i in range(L)), arb(0)) / D4)
+        elif r % 4 == 2: V.append(-sum((arb(4) ** (-i * sig) * W[(r * 4 ** (i + 1)) % q] for i in range(L)), arb(0)) / D4)
+        else: V.append(arb(0))
+    def dft_abs(vals: list, n: int, mult: int) -> arb:
+        tot = arb(0)
+        for k in range(n):
+            z = acb(0)
+            for r in range(n): z += acb(vals[r]) * acb(0, -2 * PI * ((k * r) % n) / n).exp()
+            tot += abs(z / n)
+        return tot
+    SA = finite(dft_abs(V, M, 1) + dft_abs(W, q, 1) / 2, "SA").upper()
+    Wm = up(upmax([abs(v) for v in V]), upmax([abs(w) / 2 for w in W]))
+    sq = [0] * M
+    for x in range(M): sq[(x * x) % M] += 1
+    c3 = [0] * M
+    two = [0] * M
+    for a in range(M):
+        if sq[a]:
+            for b in range(M):
+                if sq[b]: two[(a + b) % M] += sq[a] * sq[b]
+    for a in range(M):
+        if two[a]:
+            for b in range(M):
+                if sq[b]: c3[(a + b) % M] += two[a] * sq[b]
+    sqq = [0] * q
+    for x in range(q): sqq[(x * x) % q] += 1
+    cq = [0] * q
+    for a in range(q):
+        for b in range(q):
+            for c_ in range(q): cq[(a + b + c_) % q] += sqq[a] * sqq[b] * sqq[c_]
+    C = (sum((V[r] * c3[r] for r in range(M)), arb(0)) / M ** 3 - sum((W[r] * cq[r] for r in range(q)), arb(0)) / (2 * q ** 3)) / 8
+    return SA, Wm, finite(C, "C"), L
+
+
 why, signs = [], []
 for row in rows:
     # the value ball encloses F at some point of the stored s ball; the bounds are taken over the whole s ball
     sig = row["_sig"]; sl, su = sig.lower(), sig.upper(); tag = f"s={row['s'][0][:12]}"
     if not sl > arb(1.5): refuse(f"{tag}: Re s <= 3/2")
     N, GLn = row["N"], row["GLn"]
-    SAW, Wm = arb(1), arb(1)
-    for p in T:
-        a_, m_ = lhat_abs_sum(p, sig); SAW *= a_; Wm *= m_
+    if TWO:
+        SAW, Wm, Crec, Lrec = two_adic(sig)
+        if row["L"] != Lrec: refuse(f"{tag}: stored L = {row['L']!r} differs from ord_q(4) = {Lrec}")
+        if not (num(row["C_polar_re"], f"{tag} C").overlaps(Crec) and num(row["C_polar_im"], f"{tag} C im").contains(0)):
+            refuse(f"{tag}: stored polar constant C disagrees with the recomputed {Crec.str(12)}")
+    else:
+        SAW, Wm = arb(1), arb(1)
+        for p in T:
+            a_, m_ = lhat_abs_sum(p, sig); SAW *= a_; Wm *= m_
     for k, rec in (("Wmax", Wm), ("sum_abs_What", SAW)):
         if not num(row[k], f"{tag} {k}").overlaps(rec): refuse(f"{tag}: stored {k} disagrees with the recomputed {rec.str(8)}")
     t0 = num(row["t0"], f"{tag} t0"); U = num(row["U_exact"], f"{tag} U_exact")
     if not num(row["U"], f"{tag} U").overlaps(U): refuse(f"{tag}: stored U disagrees with U_exact")
     # zns (ADDENDUM_PB_ZNS 2): theta_4 = theta_3(tau + 1) has dual period 2q, so its Poisson exponent is pi/(16 q^2)
-    c = PI / (16 * q * q) if X == "zns" else PI / (4 * q * q)
+    # two-adic zns (ADDENDUM_PB_ZNS2 3): theta_3(c/(2q) + 4it) has dual period 4q: pi/(64 q^2)
+    c = PI / (64 * q * q) if TWO else (PI / (16 * q * q) if X == "zns" else PI / (4 * q * q))
     ratio = (-PI * t0).exp() * (1 + arb(1) / N).sqrt()
     if not (t0 > 0 and PI * N * t0 > 2 * (su - 1) and ratio < 1 and c * U >= 1):
         refuse(f"{tag}: parameters outside the hypotheses of the bounds")
     tail_d = finite(Wm * 108 / PI * up(t0 ** (sl - 1), t0 ** (su - 1)) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio), "TAIL_D")
-    tail_u = finite(SAW * {"nacl": 64, "cscl": 75, "zns": 42}[X] / c * (-c * U).exp(), "TAIL_U")
+    tail_u = finite(SAW * (38 if TWO else {"nacl": 64, "cscl": 75, "zns": 42}[X]) / c * (-c * U).exp(), "TAIL_U")
     # QERR: sum over the segments [u1, u2], u2 = min(2 u1, U), from 1/t0 to U, of (64/15) M rho^-2(GLn-1) / (rho^2 - 1) h, rho = 4,
     # M bounding the integrand on the Bernstein ellipse E_4 around [u1, u2]: with m = (u1 + u2)/2, h = (u2 - u1)/2, on E_4
     # Re z >= m - (17/8) h and |z| <= m + (17/8) h  (for u2 = 2 u1: 0.4375 u1 and 2.5625 u1). A segment end 2 u1 that overlaps U
@@ -236,6 +307,7 @@ for row in rows:
         E = a2 if (a2 is not None and a2.is_finite() and a2 < a1) else a1
         if X == "nacl": phi = 8 * absz ** arb(1.5) * E ** 3
         elif X == "cscl": phi = arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
+        elif TWO: phi = absz ** arb(1.5) * E * (1 + 2 * E) ** 2 * 3 / 4   # |R| bound of ADDENDUM_PB_ZNS2 3
         else: phi = absz ** arb(1.5) * E * ((1 + 2 * E) ** 2 * 3 / 4 + E * E / 2)   # (1/2)[(3/2) E (1+2E)^2 + E^3], E built on c'
         qerr += arb(64) / 15 * up(rez ** (-sl - 1), rez ** (-su - 1)) * SAW * phi * arb(4) ** (-2 * (GLn - 1)) / 15 * hu
         u1 = u2

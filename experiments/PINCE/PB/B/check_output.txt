@@ -244,3 +244,50 @@ B/mutants/Z1_value_zero_radius.json: REFUSE   s=[1.855000000: value radius 0 bel
 B/mutants/Z1_Wmax_forged.json: REFUSE   s=[1.855000000: stored Wmax disagrees with the recomputed [1.0176337 +/- 1.11e-8]  rc=1
 B/mutants/Z1_Wmax_wide_ball.json: REFUSE   point 0 Wmax = '[-999 +/- 2000]' is not tight to relative [1.00e-6 +/- 1e-13]  rc=1
 B/mutants/Z1_zns_TAIL_U_cscl_constants.json: REFUSE   s=[1.855000000: claimed TAIL_U [4.156e-269 +/- 1.14e-273] < recomputed [2.693e-60 +/- 1.66e-64]   s=[1.880000000: claimed TAIL_U [4.151e-269 +/- 3.52e-273] < recomputed [2.690e-60 +/- 2.27e-64]  rc=1
+--- ZnS with 2 twisted (ADDENDUM_PB_ZNS2 and ZNS2b, 28 Dec): Z2 and its 45 mutants; the 244 calls above rerun with the two-adic checker, 0 verdict changed
+B/Z2_zns_2_3_17.json: ACCEPT   real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] (outward hull of the two s balls)  rc=0
+B/mutants/Z2_cfourier_diff_large.json: REFUSE   the C-fourier difference is negative or above 2^(30 - prec)  rc=1
+B/mutants/Z2_cfourier_failed.json: REFUSE   the C-fourier control is missing or failed  rc=1
+B/mutants/Z2_error_midpoints_halved_wide.json: REFUSE   point 0 QERR = '[3.437997966699833e-38 +/- 3.431135695309214e-38]' is not tight to relative [9.31e-10 +/- 3.23e-13]  rc=1
+B/mutants/Z2_error_terms_infinite.json: REFUSE   point 0 TAIL_D = 'inf' is not a decimal or a ball  rc=1
+B/mutants/Z2_extra_failed_control.json: REFUSE   controls must hold exactly C-fourier and C-polar  rc=1
+B/mutants/Z2_extra_key.json: REFUSE   point 0: keys differ from ['C_polar_im', 'C_polar_re', 'GLn', 'L', 'N', 'QERR', 'TAIL_D', 'TAIL_U', 'U', 'U_exact', 'Wmax', 's', 'seconds', 'segments', 'sign_re', 'sum_abs_What', 't0', 'value_im', 'value_re']  rc=1
+B/mutants/Z2_extra_prime_same_q.json: REFUSE   q = 51 differs from prod T = 663  rc=1
+B/mutants/Z2_forged_q.json: REFUSE   q = 1 differs from prod T = 51  rc=1
+B/mutants/Z2_GLn_float.json: REFUSE   point 0: GLn = 40.0 is not an integer  rc=1
+B/mutants/Z2_identical_points.json: REFUSE   the s balls are not disjoint and in increasing order s_a < s_b  rc=1
+B/mutants/Z2_N_boolean.json: REFUSE   point 0: N = True is not an integer  rc=1
+B/mutants/Z2_negative_error_balls.json: REFUSE   point 0 TAIL_D = '[-1000 +/- 1001]' is not tight to relative [9.31e-10 +/- 3.23e-13]  rc=1
+B/mutants/Z2_negative_written_radius.json: REFUSE   point 0 TAIL_U = '[5.2203003869459009264e-63 +/- -2.45e-83]' is not a decimal or a ball  rc=1
+B/mutants/Z2_N_unicode_digits.json: REFUSE   point 0: N = '٧٢' is not an integer  rc=1
+B/mutants/Z2_prec_invalid.json: REFUSE   prec = -99999 is not an integer in [128, 4096]  rc=1
+B/mutants/Z2_QERR_halved.json: REFUSE   s=[1.930000000: claimed QERR [3.431e-38 +/- 1.36e-42] < recomputed [6.862e-38 +/- 2.72e-42]   s=[1.960000000: claimed QERR [3.464e-38 +/- 3.18e-42] < recomputed [6.927e-38 +/- 3.66e-42]  rc=1
+B/mutants/Z2_q_float.json: REFUSE   q = 51.0 differs from prod T = 51  rc=1
+B/mutants/Z2_radius_below_bounds.json: REFUSE   s=[1.930000000: value radius [1.380e-39 +/- 3e-47] below the scaled error terms [6.429e-37 +/- 2.94e-41]   s=[1.960000000: value radius [1.110e-39 +/- 3e-47] below the scaled error terms [6.639e-37 +/- 3.47e-42]  rc=1
+B/mutants/Z2_reversed_bracket.json: REFUSE   the s balls are not disjoint and in increasing order s_a < s_b  rc=1
+B/mutants/Z2_same_sign.json: REFUSE   s=[1.960000000: stored sign_re 1 contradicts the value   no sign change between the two points  rc=1
+B/mutants/Z2_s_as_string.json: REFUSE   point 0: s is not a pair [Re s, Im s]  rc=1
+B/mutants/Z2_seconds_boolean.json: REFUSE   point 0: seconds = False is not a finite nonnegative number  rc=1
+B/mutants/Z2_segments_miscounted.json: REFUSE   s=[1.930000000: 24 segments recomputed, 23 stored  rc=1
+B/mutants/Z2_sign_re_contradicts.json: REFUSE   s=[1.960000000: stored sign_re -1 contradicts the value  rc=1
+B/mutants/Z2_stored_TAIL_D_above_radius.json: REFUSE   s=[1.930000000: value radius [3.880e-27 +/- 3e-35] below the scaled error terms [9.368e+3 +/- 0.190]   s=[1.960000000: value radius [2.930e-27 +/- 3e-35] below the scaled error terms [9.584e+3 +/- 0.321]  rc=1
+B/mutants/Z2_s_wide_ball.json: REFUSE   point 0 Re s = '[2.05 +/- 0.50]' is not tight to relative [8.08e-28 +/- 2.07e-31]  rc=1
+B/mutants/Z2_t0_huge_N1_GLn1_QERR0.json: REFUSE   s=[1.930000000: claimed QERR 0 < recomputed [4.421e+96 +/- 2.39e+92]   s=[1.930000000: value radius [3.880e-27 +/- 3e-35] below the scaled error terms [4.141e+97 +/- 4.53e+93]   s=[1.960000000: claimed QERR 0 < recomputed [9.991e+97 +/- 8.83e+92]   s=[1.960000000: value radius [2.930e-27 +/- 3e-35] below the scaled error terms [9.575e+98 +/- 3.01e+93]  rc=1
+B/mutants/Z2_t0_tiny_N1.json: REFUSE   s=[1.930000000: parameters outside the hypotheses of the bounds  rc=1
+B/mutants/Z2_t0_wide_ball.json: REFUSE   point 0 t0 = '[0.500005 +/- 0.499995]' is not tight to relative [7.89e-31 +/- 1.40e-34]  rc=1
+B/mutants/Z2_TAIL_D_halved.json: REFUSE   s=[1.930000000: claimed TAIL_D [1.106e-96 +/- 3.35e-100] < recomputed [2.211e-96 +/- 3.32e-100]   s=[1.960000000: claimed TAIL_D [1.093e-96 +/- 4.56e-100] < recomputed [2.185e-96 +/- 8.84e-101]  rc=1
+B/mutants/Z2_TAIL_U_halved.json: REFUSE   s=[1.930000000: claimed TAIL_U [2.610e-63 +/- 1.51e-67] < recomputed [5.220e-63 +/- 3.01e-67]   s=[1.960000000: claimed TAIL_U [2.589e-63 +/- 2.35e-67] < recomputed [5.178e-63 +/- 4.69e-67]  rc=1
+B/mutants/Z2_T_empty_q_true.json: REFUSE   T is not a nonempty set of distinct odd primes (plus 2 for zns): []  rc=1
+B/mutants/Z2_trailing_newline.json: REFUSE   point 0 QERR = '[6.8622713906184280091e-38 +/- 4.72e-58]\n' is not a decimal or a ball  rc=1
+B/mutants/Z2_U_exact_ball.json: REFUSE   point 0: U_exact is not a plain decimal  rc=1
+B/mutants/Z2_U_shrunk.json: REFUSE   s=[1.930000000: stored U disagrees with U_exact  rc=1
+B/mutants/Z2_U_wide_ball.json: REFUSE   point 0: U_exact is not a plain decimal  rc=1
+B/mutants/Z2_value_im_nonzero.json: REFUSE   s=[1.930000000: the imaginary part excludes 0   s=[1.960000000: the imaginary part excludes 0  rc=1
+B/mutants/Z2_value_infinite.json: REFUSE   point 0 value_re = '[inf +/- 1]' is not a decimal or a ball  rc=1
+B/mutants/Z2_value_unbracketed.json: REFUSE   point 0 value_re = '-0.02179204482747192198270256 +/- 3.88e-27' is not a decimal or a ball  rc=1
+B/mutants/Z2_value_zero_radius.json: REFUSE   s=[1.930000000: value radius 0 below the scaled error terms [6.429e-37 +/- 2.94e-41]   s=[1.960000000: value radius 0 below the scaled error terms [6.639e-37 +/- 3.47e-42]  rc=1
+B/mutants/Z2_Wmax_forged.json: REFUSE   s=[1.930000000: stored Wmax disagrees with the recomputed [1.2373575 +/- 2.37e-8]  rc=1
+B/mutants/Z2_Wmax_wide_ball.json: REFUSE   point 0 Wmax = '[-999 +/- 2000]' is not tight to relative [1.00e-6 +/- 1e-13]  rc=1
+B/mutants/Z2_zns2_C_doubled.json: REFUSE   s=[1.930000000: stored polar constant C disagrees with the recomputed [-0.0388993610642 +/- 3.61e-14]  rc=1
+B/mutants/Z2_zns2_TAIL_U_4c2.json: REFUSE   s=[1.930000000: claimed TAIL_U [4.511e-272 +/- 1.19e-276] < recomputed [5.220e-63 +/- 3.01e-67]   s=[1.960000000: claimed TAIL_U [4.475e-272 +/- 3.08e-277] < recomputed [5.178e-63 +/- 4.69e-67]  rc=1
+B/mutants/Z2_zns_TAIL_U_cscl_constants.json: REFUSE   s=[1.930000000: claimed TAIL_U [3.178e-1106 +/- 4.20e-1110] < recomputed [5.220e-63 +/- 3.01e-67]   s=[1.960000000: claimed TAIL_U [3.152e-1106 +/- 1.19e-1110] < recomputed [5.178e-63 +/- 4.69e-67]  rc=1

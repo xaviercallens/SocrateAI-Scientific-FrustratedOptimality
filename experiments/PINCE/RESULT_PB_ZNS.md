@@ -57,3 +57,55 @@ Z1 : 3 min 44 s de mur, 224 s utilisateur (`B/Z1_zns_time.txt`), sous le plafond
     $PY -I pb_mutants.py B/Z1_zns_7_11_19.json Z1
 
 `$PY` est un Python avec python-flint 0.9.
+
+---
+
+# Z2 — ZnS avec la torsion par 2, T = {2, 3, 17} (28 déc. 2026, soir)
+
+Méthode et prédiction figées dans `ADDENDUM_PB_ZNS2_2026-12-28.md` (tag `prereg/PINCE-PB-ZNS2`, commit fd8728a) ; contrôle C-direct
+remplacé, avant le calcul de Z2, par `ADDENDUM_PB_ZNS2b_2026-12-28.md` (tag `prereg/PINCE-PB-ZNS2b`, commit 6d51f32). Évaluateur
+`PB/pb_stageB2.py`. Aucun palier posé. **V2 (agy) due** (VR-25).
+
+## 5. Ce qui est certifié
+
+| id | cristal | T | F_χ(σ_a) | F_χ(σ_b) | racine réelle certifiée | prédiction |
+|---|---|---|---|---|---|---|
+| Z2 | ZnS | {2, 3, 17} | F(1,93) = −0,0217920448274719… ± 4·10⁻²⁷ | F(1,96) = +0,0111946669204536… ± 3·10⁻²⁷ | dans (1,93 ; 1,96) | tenue |
+
+Termes d'erreur à 1,93 : TAIL_D ≈ 2,2·10⁻⁹⁶, TAIL_U ≈ 5,2·10⁻⁶³, QERR ≈ 6,9·10⁻³⁸ (24 segments, U = 160/c″ ≈ 8,5·10⁶, L = 4).
+`pb_check.py` (mode 2-adique) accepte : « real root of F in [1.92999999999999999999999999999999951, 1.96000000000000000000000000000000050] ».
+Signe à grand σ : le premier terme est b(3)χ(3)3^{−s} = +4·3^{−s} > 0, cohérent avec F(1,96) > 0.
+
+**Conséquence, aux deux mêmes conditions** (Hecke pour les premiers impairs, force brute ; Righetti Th. B) : **σ*(ZnS) ≥ 1,93**
+(à 10⁻³³ près). La pince de ZnS passe de [1,855 ; 2,200] à **[1,93 ; 2,200]**, largeur 0,27. La réduction 2-adique elle-même
+n'utilise que r₃(4m) = r₃(m), qui est exacte.
+
+## 6. Contrôles
+
+| contrôle | obtenu | fichier |
+|---|---|---|
+| identité 2-adique (flottant, avant gel) | écart ≤ 2·10⁻¹⁵ à s = 4 pour quatre T | `PB/zns2_identity_check_output.txt` |
+| C-fourier | 2,8·10⁻⁷⁴ | `B/Z2_zns_2_3_17.json` |
+| C-polar | C par les sommes de Gauss et par la densité se recouvrent à 10⁻²² près (C(1,93) = −0,0388993610642…) | idem, `controls` |
+| **C-direct (forme figée)** | **échec** : écarts 2,7·10⁻⁹ (T = {2}) et 1,3·10⁻⁹ (T = {2, 3, 17}) contre le seuil 10⁻⁹ ; cause : la référence tronquée à N = 3·10⁵ | `B/Cdirect_zns2_*`, `ADDENDUM_PB_ZNS2b` §1 |
+| C-direct′ (second addendum, avant Z2) | référence à N = 3·10⁶ : écarts 8,6·10⁻¹¹ et 4,1·10⁻¹¹, passe | `PB/zns2_cdirect_convergence_output.txt` |
+| C-bound | borne tenue aux six points (rapport ≤ 4·10⁻⁷) ; **bras faux (4c″) : 0 échec, le contrôle ne discrimine pas** | `PB/zns2_cbound_output.txt` |
+| C-mut | 45 sur 45 refusés, dont C doublé et TAIL_U écrit avec 4c″ | `B/mutants/Z2_*`, `B/check_output.txt` (fin) |
+
+Non-régression : les 244 appels antérieurs (B0, B1, B2, Z1, leurs mutants, certificats d'agy) rejoués avec le vérificateur 2-adique ;
+aucun verdict ne change.
+
+## 7. Ce que le bras faux non discriminant veut dire
+
+R(u) décroît bien plus vite que e^{−c″u} : au point c″u = 20, |R| ≈ 3·10⁻³⁰ contre e^{−20} ≈ 2·10⁻⁹. La période duale vraie est donc
+plus petite que 4q, ou les premiers termes duaux s'annulent. La borne reste vraie (elle est seulement pessimiste) : la conclusion n'en
+dépend pas. Mais le contrôle n'a pas montré qu'il pouvait échouer. C'est un point à faire relire en V2, pas une faille trouvée.
+
+## 8. Coût et reproduction
+
+Z2 : 39 s de mur (`B/Z2_zns_time.txt`). Depuis `experiments/PINCE/PB/` :
+
+    $PY -I pb_stageB2.py 2,3,17 B/Z2_zns_2_3_17.json 1.93 1.96
+    $PY -I pb_check.py B/Z2_zns_2_3_17.json
+    $PY -I zns2_cbound.py
+    python3 -I zns2_identity_check.py ; python3 -I zns2_cdirect_convergence.py 2,3,17

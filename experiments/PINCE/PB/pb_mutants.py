@@ -82,4 +82,13 @@ if d["crystal"] == "zns":
         c = arb.pi() / (4 * d["q"] ** 2)
         r["TAIL_U"] = (arb(r["sum_abs_What"]).mid() * 75 / c * (-c * arb(r["U_exact"])).exp()).str(40)
     mut("zns_TAIL_U_cscl_constants", lambda m: [cscl_tail(r) for r in m["values"]])
+# ZnS with 2 twisted (ADDENDUM_PB_ZNS2 section 5): a polar constant off by a factor 2, and TAIL_U written with 4 c2
+if d["crystal"] == "zns" and 2 in d["T"]:
+    from flint import ctx
+    ctx.prec = d["prec"]
+    mut("zns2_C_doubled", lambda m: [r.__setitem__("C_polar_re", (2 * arb(r["C_polar_re"])).str(40, radius=True)) for r in m["values"]])
+    def tail_4c2(r: dict) -> None:
+        c = 4 * arb.pi() / (64 * d["q"] ** 2)
+        r["TAIL_U"] = (arb(r["sum_abs_What"]).mid() * 38 / c * (-c * arb(r["U_exact"])).exp()).str(40)
+    mut("zns2_TAIL_U_4c2", lambda m: [tail_4c2(r) for r in m["values"]])
 print("mutants written for", tag, "in", out)

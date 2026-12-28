@@ -30,5 +30,6 @@ chaque lot, publiée sur AMCP. L'import du cycle EPR et la proposition P3 attend
   d'abord CsCl avec le seul premier 11 (q = 11) comme essai de bout en bout de la chaîne, puis NaCl (q = 81 345).
 - G-PB2, soir du 28 déc. : étage B fait pour CsCl (σ* ≥ 2,10) et NaCl (σ* ≥ 1,79), `RESULT_PB_B.md`, V2 accept_with_notes ;
   ZnS avec premiers impairs {7, 11, 19} : σ* ≥ 1,855 (`RESULT_PB_ZNS.md`, tag `prereg/PINCE-PB-ZNS`), V2 due (VR-24).
-  Reste : torsion par 2 de ZnS (T = {2, 3, 17}, étage X 1,9422), qui demande la réduction 2-adique et le terme en s = 3/2.
+  Torsion par 2 faite ensuite : T = {2, 3, 17}, σ*(ZnS) ≥ 1,93 (`RESULT_PB_ZNS.md` §5–8), V2 due (VR-25). Les trois cristaux ont
+  leur pince fermée : NaCl [1,79 ; 2,24], CsCl [2,10 ; 2,310], ZnS [1,93 ; 2,200]. PB2 (angles complexes) reste ouvert.
 - G-P4 : énoncé compilé, soumis à Xav.
