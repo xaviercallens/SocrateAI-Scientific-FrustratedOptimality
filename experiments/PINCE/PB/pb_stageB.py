@@ -22,9 +22,9 @@ Tail bounds (Re s = sig > 3/2):
 Usage: python -I pb_stageB.py <crystal> <T as 11 or 3,5,11 or -> <out.json> <s1> [<s2> ...]   (s like 1.87 or 1.75+9.41i)
        options --t0=<float>, --U=<float> (default 160*4q^2/pi), --dry (controls only)
 """
-import sys, json, time, math
+import sys, json, time, math, os
 from flint import arb, acb, ctx
-ctx.prec = 256
+ctx.prec = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--prec=")), 256))
 T0 = time.time()
 argv = [a for a in sys.argv[1:] if not a.startswith("--")]
 opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
@@ -68,6 +68,8 @@ def b_table(N):
 # ---------- weights ----------
 def coeffs(p, s):
     x = acb(p) ** (-2 * s); D = (1 - x) * (1 - p * x)
+    if os.environ.get("PB_MUTANT") == "nofactor2":   # C-mut2 of the addendum: must fail C-direct
+        return 1 + x * (p + 1 - p * x) / D, -1 / D, -x / D
     return 1 + 2 * x * (p + 1 - p * x) / D, -2 / D, -2 * x / D
 
 def make_weight(s):
@@ -103,6 +105,28 @@ def Phi(a, t):
 def Theta(What, t):
     return sum((What[a] * Phi(a, t) for a in range(q)), acb(0))
 
+def _partial(args):
+    s_str, lo, hi, nodes_str = args
+    s = acb(arb(s_str[0]), arb(s_str[1])); What = make_weight(s)[1]
+    nodes = [(acb(arb(a), arb(b)), acb(arb(c), arb(d))) for a, b, c, d in nodes_str]
+    tot = acb(0)
+    for a in range(lo, hi):
+        tot += What[a] * sum((wf * Phi(a, t) for t, wf in nodes), acb(0))
+    return tot.real.str(90, radius=True), tot.imag.str(90, radius=True)
+
+def small_sum(s, What, nodes):
+    """sum_a What(a) sum_nodes wf * Phi_a(t), split over a-ranges in worker processes (--jobs=k) when q is large."""
+    jobs = int(opt.get("jobs", 1))
+    if jobs == 1 or q < 200:
+        return sum((What[a] * sum((wf * Phi(a, t) for t, wf in nodes), acb(0)) for a in range(q)), acb(0))
+    import multiprocessing as mp
+    S = (s.real.str(90, radius=True), s.imag.str(90, radius=True))
+    ns = [(t.real.str(90, radius=True), t.imag.str(90, radius=True), w.real.str(90, radius=True), w.imag.str(90, radius=True)) for t, w in nodes]
+    cuts = [q * k // (4 * jobs) for k in range(4 * jobs + 1)]
+    with mp.get_context("fork").Pool(jobs) as pool:
+        parts = pool.map(_partial, [(S, cuts[k], cuts[k + 1], ns) for k in range(4 * jobs)])
+    return sum((acb(arb(r), arb(i)) for r, i in parts), acb(0))
+
 # ---------- the series ----------
 def F(s, t0, U, b, log):
     s = acb(s); sig = s.real.lower()
@@ -137,14 +161,15 @@ def F(s, t0, U, b, log):
         E = Ebound(rez)
         phi = 8 * absz ** arb(1.5) * E ** 3 if X == "nacl" else arb(1.5) * absz ** arb(1.5) * E * (1 + 2 * E) ** 2
         return rez ** (-sig - 1) * phase * SAW * phi
-    small = acb(0); u1 = 1 / t0; nseg = 0; QERR = arb(0)
+    nodes = []; u1 = 1 / t0; nseg = 0; QERR = arb(0)
     while u1 < U:
         u2 = min(u1 * 2, U); h = (u2 - u1) / 2; m = (u2 + u1) / 2
         for xk, wk in GL:
             u = m + h * xk
-            small += h * wk * (-(s + 1) * acb(u).log()).exp() * Theta(What, 1 / acb(u))
+            nodes.append((1 / acb(u), h * wk * (-(s + 1) * acb(u).log()).exp()))
         QERR += arb(64) / 15 * Mbound(u1, u2) * RHO ** (-2 * GLn) / (RHO ** 2 - 1) * h
         u1 = u2; nseg += 1
+    small = small_sum(s, What, nodes)
     small += acb(arb(0, QERR), arb(0, QERR))
     K = arb(64) if X == "nacl" else arb(75)
     TAIL_U = SAW * K / c * (-c * U).exp()
@@ -168,7 +193,7 @@ def main():
     for n in list(range(0, min(q, 40))) + [q + 1, 7 * q + 3]:
         v = sum((What[a] * (2 * PI * I * acb(a * n) / q).exp() for a in range(q)), acb(0))
         worst = max(worst, abs(v - W(n)).upper())
-    res["controls"]["C-fourier"] = {"max_abs_diff": worst.str(5), "ok": bool(worst < arb(10) ** -40)}
+    res["controls"]["C-fourier"] = {"max_abs_diff": worst.str(5), "ok": bool(worst < arb(2) ** (30 - ctx.prec))}
     print("C-fourier", res["controls"]["C-fourier"], f"[{time.time() - T0:.0f}s]", flush=True)
     if "dry" in opt:
         json.dump(res, open(OUT, "w"), indent=1); return

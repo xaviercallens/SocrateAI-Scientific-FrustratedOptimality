@@ -1,0 +1,21 @@
+B/B0_cscl_11.json: ACCEPT 
+ rc=0
+B/B2_cscl_7_11_19.json: ACCEPT 
+ rc=0
+B/mutants/B0_QERR_halved.json: REFUSE   s=[1.873000000: claimed QERR [2.308e-43 +/- 5.01e-48] < recomputed [4.616e-43 +/- 1.43e-47]   s=[1.893000000: claimed QERR [2.333e-43 +/- 3.51e-47] < r
+ rc=1
+B/mutants/B0_same_sign.json: REFUSE   no sign change between the two points 
+ rc=1
+B/mutants/B0_TAIL_D_halved.json: REFUSE   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 3e-105] < recomputed [1.793e-96 +/- 1.57e-101]   s=[1.893000000: claimed TAIL_D [8.962e-97 +/- 3e-105] < 
+ rc=1
+B/mutants/B0_TAIL_U_halved.json: REFUSE   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.51e-70] < recomputed [9.938e-66 +/- 3.84e-70]   s=[1.893000000: claimed TAIL_U [4.971e-66 +/- 1.01e-70]
+ rc=1
+B/mutants/B2_QERR_halved.json: REFUSE   s=[2.100000000: claimed QERR [3.933e-36 +/- 1.01e-40] < recomputed [7.866e-36 +/- 2.12e-40]   s=[2.130000000: claimed QERR [4.005e-36 +/- 3.01e-40] < r
+ rc=1
+B/mutants/B2_same_sign.json: REFUSE   no sign change between the two points 
+ rc=1
+B/mutants/B2_TAIL_D_halved.json: REFUSE   s=[2.100000000: claimed TAIL_D [8.992e-97 +/- 5.01e-101] < recomputed [1.799e-96 +/- 4.65e-100]   s=[2.130000000: claimed TAIL_D [8.986e-97 +/- 3e-105]
+ rc=1
+B/mutants/B2_TAIL_U_halved.json: REFUSE   s=[2.100000000: claimed TAIL_U [5.969e-61 +/- 5.01e-65] < recomputed [1.195e-60 +/- 7.19e-65]   s=[2.130000000: claimed TAIL_U [5.966e-61 +/- 5.01e-65]
+ rc=1
+B1_nacl_bracket: ACCEPT
