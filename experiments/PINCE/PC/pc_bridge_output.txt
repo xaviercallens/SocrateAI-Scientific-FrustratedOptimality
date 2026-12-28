@@ -1,0 +1,7 @@
+N41 = 20000  N117 = 20164  coefficient mismatches for n <= N41: 0 []
+first shell: F41 (3, 4)  h117 |a_zns(3)| = 4
+s = 2.196 (units n/4): first [7.523595827 +/- 4.84e-10]  partial(n<=20000, n!=3) [7.492417623 +/- 4.08e-10]  F41 tail [0.1993459108 +/- 2.38e-12]
+  F41 S = (partial+tail)/first = [1.022352039 +/- 1.93e-10]   without tail: [0.9958559437 +/- 2.71e-11]
+  h117 S = (partial(n<=20164)+tail)/first in [0.99885750, 0.99925390]; tail/first in [0.002983, 0.003380]
+  h117 outward: S in [0.998857, 0.999254]; partial/first in [0.995874, 0.995875]
+  F41 tail/first = [0.026496095 +/- 1.36e-10]

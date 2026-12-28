@@ -23,6 +23,8 @@ FILES=(
  "lean/Harmonic/ZeroCount.lean Harmonic.ZeroCount"
  "lean/Harmonic/ZeroUpperBound.lean Harmonic.ZeroUpperBound"
  "lean/Harmonic/ZeroCountTwoSided.lean Harmonic.ZeroCountTwoSided"
+ "lean/Harmonic/BohrPoint.lean Harmonic.BohrPoint"
+ "experiments/PINCE/PA/BohrPointMutants.lean Harmonic.BohrPointMutants"
 )
 fail=0
 for entry in "${FILES[@]}"; do
