@@ -1,0 +1,20 @@
+=== STEP 4: ACCEPTANCE & REGRESSION SUITE ON e861727 ===
+
+0. Repository integrity: sha256sum -c --quiet SHA256SUMS rc=0; committed B/*.json diff lines=0
+
+1. Valid Stage-B certificates & valid auxiliary certificates:
+  B/B0_cscl_11.json: rc=0 (ACCEPT)
+  B/B2_cscl_7_11_19.json: rc=0 (ACCEPT)
+  B/B1_nacl_bracket.json: rc=0 (ACCEPT)
+  B/B1_nacl_3_5_11_17_29.json 1.79 1.815: rc=0 (ACCEPT)
+  V2_agy_B3/valid_refused/valid1_t0_0p3_prec128.json: rc=0 (ACCEPT)
+  V2_agy_B3/aux_certs/aux_unsorted_T_B2.json: rc=0 (ACCEPT)
+  V2_agy_B4/aux_certs/aux_unsorted_T_B1_nacl.json: rc=0 (ACCEPT)
+  V2_agy_B4/valid_refused/valid_B3_FR2_t0_10_U_26214p4_accepted.json: rc=0 (ACCEPT)
+  V2_agy_B4/valid_refused/valid_fr1_31digit_s.json: rc=0 (ACCEPT)
+  V2_agy_B4/valid_refused/valid_fr2_multipoint_with_complex_control.json 1.873 1.893: rc=0 (ACCEPT)
+
+2. Producer mutants (PB/B/mutants/*.json): 127/127 refused (rc=1)
+3. V2_agy_B3/wrong_certs/*.json: 8/8 refused in 2-arg mode (+ wc1 in 4-arg mode refused, rc=1)
+4. V2_agy_B4/wrong_certs/*.json: 8/9 refused (rc=1); accepted: ['wc4_forged_prec4096_unverified_cfourier_zero.json'] (stated B4-F4 limitation)
+5. V2_agy_B2 suites: 15/15 refused; malformed CLI calls: 7/7 refused (rc=1)

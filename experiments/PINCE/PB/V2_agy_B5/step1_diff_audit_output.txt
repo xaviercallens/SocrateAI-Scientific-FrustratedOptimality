@@ -1,0 +1,25 @@
+=== STEP 1: DIFF AUDIT (ea3a074 -> e861727) ===
+
+--- 1. B4 wrong_certs status under e861727 pb_check.py ---
+  wc1_large_t0_Ebound_nan_wipes_QERR_to_zero.json : rc=1 (REFUSE) s=[1.873000000: claimed QERR 0 < recomputed [1.212e+90 +/- 4.75e+86] | s=[1.873000000: value radius [1.000e-60 +/- 3e-68] below the scaled error terms [1.086e+91 +/- 5.46e+85]
+  wc2_union_segment_underestimated_QERR_and_radius.json : rc=1 (REFUSE) point 0: U_exact is not a plain decimal
+  wc3_prec128_impossible_sub_ulp_radius_vs_s_ball.json : rc=1 (REFUSE) s=[1.873000000: value radius [1.000e-85 +/- 3e-93] below the scaled error terms [2.251e-41 +/- 1.84e-45] | s=[1.893000000: value radius [1.000e-85 +/- 3e-93] below the scaled error terms [2.229e-41 +/- 3.72e-45]
+  wc4_forged_prec4096_unverified_cfourier_zero.json : rc=0 (ACCEPT) 
+  wc5_wide_negative_Wmax_SAW_U_and_halved_error_midpoints.json : rc=1 (REFUSE) point 0 U = '[-999999 +/- 2000000]' is not tight to relative [0.00100 +/- 3e-10]
+  wc6_negative_written_radii_and_trailing_newlines.json : rc=1 (REFUSE) C-fourier max_abs_diff = '[1.9061e-74 +/- -9.41e-80]\n' is not a decimal or a ball
+  wc7_unvalidated_seconds_note_and_extra_failed_controls.json : rc=1 (REFUSE) note is not an ASCII string
+  wc8_duplicate_json_keys_shadowing_invalid_cert.json : rc=1 (REFUSE) duplicate JSON keys ['T', 'controls', 'crystal', 'prec', 'q', 'values']
+  wc9_4arg_unpicked_rows_corrupted_types_and_domain.json 1.79 1.815: rc=1 (REFUSE) point 2: N = True is not an integer
+
+--- 2. B4 valid_refused certificates under e861727 pb_check.py ---
+  valid_B3_FR2_t0_10_U_26214p4_accepted.json : rc=0 -> ACCEPT
+  valid_fr1_31digit_s.json : rc=0 -> ACCEPT
+  valid_fr2_multipoint_with_complex_control.json 1.873 1.893: rc=0 -> ACCEPT
+  valid_fr2_multipoint_with_complex_control.json : rc=1 -> REFUSE   need exactly two points, found 3 (give s_a s_b)
+
+--- 3. Confirm pb_stageB.py Ebound invariance on B0 (cscl 11, 1.873 1.893) ---
+  pb_stageB.py replay rc=0, bit-identical non-timing fields to B/B0_cscl_11.json: True, pb_check rc=0 (ACCEPT)
+
+--- 4. False Refusal check: valid 17-point pb_stageB.py grid certificate in 4-arg mode ---
+  pb_stageB.py (17 pts) rc=0, pt7(1.87) value_re=[0.01002850986237957102577495 +/- 3.68e-27] (sign=1), pt10(1.90) value_re=[-0.01270106945364622422800886 +/- 4.11e-27] (sign=-1)
+  pb_check.py ... 1.87 1.90 rc=1 -> REFUSE   values is not a list of 2 to 16 points

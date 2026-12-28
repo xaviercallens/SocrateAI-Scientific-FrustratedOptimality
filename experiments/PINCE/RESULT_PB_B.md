@@ -3,8 +3,9 @@
 Producteur : Claude. Méthode, configurations et prédictions figées dans `ADDENDUM_PB_B_2026-12-28.md` (tag `prereg/PINCE-PB-B`,
 commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé. Première V2 (agy) : **reject** (§5) ; corrections faites
 le 28 déc. 2026, certificats refaits. Seconde V2 (agy) : **accept_with_notes** ; ses notes sur le vérificateur sont traitées (§6).
-Troisième et quatrième V2 (agy), sur le vérificateur seul : **reject** ; vérificateur réécrit (§7) puis corrigé (§8), cinquième lecture due.
-Les certificats eux-mêmes n'ont été mis en cause par aucune de ces trois dernières passes.
+Troisième, quatrième et cinquième V2 (agy), sur le vérificateur seul : **reject** ; vérificateur réécrit (§7) puis corrigé (§8, §9),
+sixième lecture due.
+Les certificats eux-mêmes n'ont été mis en cause par aucune de ces quatre dernières passes.
 
 ## 1. Ce qui est certifié
 
@@ -22,8 +23,8 @@ trente-deuxième relève d'une limite dite en §8).
 
 **Conséquence, à deux conditions.** (i) La relation de Hecke de §3, dont dépendent les coefficients de toutes les séries tordues, et
 (ii) Righetti, arXiv:1601.05212, Th. B (`literature.md`), théorème publié, non refait ni formalisé ici. Sous ces deux conditions : un zéro réel de F_χ avec σ₀ > 3/2 donne des zéros de Z de parties réelles aussi proches qu'on veut de σ₀. D'où
-**σ*(CsCl) ≥ 2,10**, contre le demi-plan sans zéro certifié 2,310 : la pince de CsCl est **[2,10 ; 2,310]**.
-Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,24 : la pince de NaCl est **[1,79 ; 2,24]**. Cette configuration était déjà nommée dans le PREREG (0.3) : ce certificat n'est pas une prédiction aveugle. L'énoncé Lean de ce pont (`lean/Harmonic/BohrBridge.lean`, P4) n'est pas prouvé.
+**σ*(CsCl) ≥ 2,10** (à 10⁻³³ près, §9), contre le demi-plan sans zéro certifié 2,310 : la pince de CsCl est **[2,10 ; 2,310]**.
+Pour NaCl : **σ*(NaCl) ≥ 1,79** (à 10⁻³³ près), contre le demi-plan sans zéro certifié 2,24 : la pince de NaCl est **[1,79 ; 2,24]**. Cette configuration était déjà nommée dans le PREREG (0.3) : ce certificat n'est pas une prédiction aveugle. L'énoncé Lean de ce pont (`lean/Harmonic/BohrBridge.lean`, P4) n'est pas prouvé.
 
 ## 2. Contrôles (addendum §4)
 
@@ -155,3 +156,24 @@ C-fourier demanderait de refaire les q = 81 345 coefficients de Fourier de B1, c
 
 Résultat (`B/check_output.txt`) : les trois certificats et cinq certificats valides d'agy sont acceptés ; 126 mutants (8 nouveaux),
 31 des 32 certificats faux d'agy (wc4 mis à part) et 7 appels mal formés sont refusés.
+
+## 9. Cinquième V2 (agy) : reject sur ce que certifie le vérificateur, et correction (28 déc. 2026)
+
+Rapport : `PB/V2_agy_B5/REPORT.md` (commit relu e861727). Certificats intacts. On a demandé à agy de classer chaque trou : (S) le
+fichier accepté implique un encadrement faux, (M) métadonnée seule. Quatre trous (S), tous à l'échelle 10⁻³⁰ autour d'une racine
+placée exprès : le vérificateur disait certifier F au milieu binaire de chaque s stocké, alors que `pb_stageB.py` évalue sur sa
+boule d'entrée, et que ce milieu dépend de la précision déclarée et de l'arrondi décimal-binaire (B5-F1, F3, F4) ; la sélection par
+la ligne de commande acceptait un point voisin (B5-F2). Quatre trous (M) : boules de s qui se recouvrent, plancher de rayon,
+partie imaginaire, points non sélectionnés ; un refus à tort au-delà de 16 points.
+
+**Correction.** Le vérificateur certifie maintenant ce que le calcul établit vraiment : chaque boule de valeur contient F en un point
+réel de la boule de s stockée (les bornes d'erreur valent sur toute la boule), les deux boules de s sont disjointes et ordonnées,
+donc F a une racine réelle dans l'enveloppe fermée [inf s_a, sup s_b], qu'il imprime arrondie vers l'extérieur. Les points de la
+ligne de commande ne font que choisir les points stockés dont la boule les contient. Pour les trois certificats l'enveloppe est
+l'intervalle annoncé élargi de 5·10⁻³⁴ de chaque côté, par exemple [2,0999…9949 ; 2,1300…0031] pour B2. Les bornes inférieures de σ*
+s'entendent donc à 10⁻³³ près. Plafond porté à 10 000 points.
+
+Résultat (`B/check_output.txt`) : les trois certificats et six certificats valides d'agy sont acceptés ; 126 mutants, 7 appels mal
+formés et tous les certificats faux des passes 2 à 4 (sauf la limite dite wc4 de §8) sont refusés. Les huit certificats de la
+cinquième passe sont soit refusés, soit acceptés avec une enveloppe qui contient la racine placée par agy. Cette lecture de la sortie
+est la mienne ; une sixième passe doit la confirmer.

@@ -13,13 +13,19 @@
     2^-prec times its midpoint, excludes 0, and its radius is at least the larger of the stored and the recomputed error terms
     scaled by pi^s / Gamma(s); each imaginary-part ball contains 0;
 (3) the two signs are opposite and equal to the stored sign_re.
-What it certifies is the value at the midpoint of each stored s (an exact binary number), from which the bracket follows by the
-intermediate value theorem. It cannot check the midpoints of the values, nor that the declared precision was the one used:
+What it certifies (fifth V2 pass, B5-F1..F4): each value ball encloses F at SOME real point of its stored s ball (pb_stageB.py
+evaluates on its input ball, which the stored decimal ball contains), the error bounds being uniform over the s ball; the two s
+balls are disjoint and ordered; hence, by the intermediate value theorem, F has a real root in the closed hull
+[lower(s_a), upper(s_b)], which is printed with outward rounding. It certifies nothing at a decimal written on the command line or
+at a midpoint; the command-line points only select the stored points whose balls contain them.
+It cannot check the midpoints of the values, nor that the declared precision was the one used:
 both are the evaluation's claims, and an independent recomputation is the V2's job.
 History (28 Dec 2026, VR-23): V2 agy pass 1 (F1 Gauss-Legendre exponent n = GLn - 1, F2 well-formedness, F3 outward endpoints,
 F4 point selection); pass 2 (B2-F1..F4); pass 3 (B3-F1..F8, FR1-FR2: strict schema); pass 4 (B4-F1..F9, FR1-FR2: NaN-safe
 bounds and comparisons, Bernstein-ellipse constants computed from each segment, plain U, unsigned radii and full-string matches,
-duplicate keys, validation of unselected points, s pinpoint to 2^-95, complex control points allowed outside the bracket).
+duplicate keys, validation of unselected points, complex control points allowed outside the bracket); pass 5 (B5-F1..F5: the
+bracket is the outward hull of the s balls, which must be disjoint; command-line points must lie in a stored ball; up to
+10000 points).
 Exit 0 = ACCEPT, 1 = REFUSE. Usage: python -I pb_check.py <certificate.json> [s_a s_b]   (default: the file's two points)
 """
 import sys, json, math, re
@@ -133,11 +139,11 @@ if type(cf) is not dict or set(cf) != {"max_abs_diff", "ok"} or cf["ok"] is not 
 cfd = num(cf["max_abs_diff"], "C-fourier max_abs_diff")
 if not (cfd.lower() >= 0 and cfd < arb(2) ** (30 - prec)): refuse("the C-fourier difference is negative or above 2^(30 - prec)")
 
-REL_S, REL_T0, REL_ERR = arb(2) ** -95, arb(2) ** -100, arb(2) ** -30
+REL_S, REL_T0, REL_ERR = arb(2) ** -60, arb(2) ** -100, arb(2) ** -30
 
 # (0) every point, selected or not
 rows = d["values"]
-if type(rows) is not list or not 2 <= len(rows) <= 16: refuse("values is not a list of 2 to 16 points")
+if type(rows) is not list or not 2 <= len(rows) <= 10000: refuse("values is not a list of 2 to 10000 points")
 for i, r in enumerate(rows):
     if type(r) is not dict or set(r) != ROW_KEYS: refuse(f"point {i}: keys differ from {sorted(ROW_KEYS)}")
     if type(r["s"]) is not list or len(r["s"]) != 2: refuse(f"point {i}: s is not a pair [Re s, Im s]")
@@ -166,14 +172,14 @@ if len(sys.argv) == 4:
     if not pick[0] < pick[1]: refuse("command line: s_a < s_b is required")
     sel = []
     for z in pick:
-        hit = [r for r in real if r["_sig"].overlaps(z)]
+        hit = [r for r in real if r["_sig"].contains(z)]
         if len(hit) != 1: refuse(f"command line: {z.str(6)} matches {len(hit)} real points of the certificate")
         sel.append(hit[0])
     rows = sel
 if len(rows) != 2: refuse(f"need exactly two points, found {len(rows)} (give s_a s_b)")
 for r in rows:
     if not r["_im"] == 0: refuse("a bracket point is not real")
-if not rows[0]["_sig"].mid() < rows[1]["_sig"].mid(): refuse("the points are not in increasing order s_a < s_b")
+if not rows[0]["_sig"] < rows[1]["_sig"]: refuse("the s balls are not disjoint and in increasing order s_a < s_b")
 
 
 def lhat_abs_sum(p: int, sig: arb) -> tuple:
@@ -249,5 +255,18 @@ for row in rows:
     signs.append(1 if v > 0 else -1)
     if row["sign_re"] != signs[-1]: why.append(f"{tag}: stored sign_re {row['sign_re']!r} contradicts the value")
 if len(signs) == 2 and signs[0] == signs[1]: why.append("no sign change between the two points")
-print("REFUSE" if why else "ACCEPT", *why, sep="\n  ")
-sys.exit(1 if why else 0)
+
+
+def outward(x: arb, down: bool) -> str:
+    """A 36-digit decimal that is <= x (down) or >= x (up), checked in ball arithmetic."""
+    y, step = x, abs(x) * arb(10) ** -34
+    for _ in range(4):
+        t = y.str(36, radius=False)
+        if (arb(t) <= x) if down else (arb(t) >= x): return t
+        y = y - step if down else y + step
+    refuse("cannot round the bracket outward")
+
+
+if not why: why = [f"real root of F in [{outward(rows[0]['_sig'].lower(), True)}, {outward(rows[1]['_sig'].upper(), False)}] (outward hull of the two s balls)"]
+print("ACCEPT" if why[0].startswith("real root") else "REFUSE", *why, sep="\n  ")
+sys.exit(0 if why[0].startswith("real root") else 1)
