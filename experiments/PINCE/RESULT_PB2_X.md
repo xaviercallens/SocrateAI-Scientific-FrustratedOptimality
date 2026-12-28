@@ -21,8 +21,9 @@ Les phases au zéro sont stables entre les deux N (à 0,01·π près, sauf p = 1
 - **NaCl : σ_C ≥ 1,85 pour les deux N.** L'étage X va dans le sens de PB2, **de justesse** : la marge est de 1·10⁻³, dix fois la
   dérive. PB2 reste non tranchée : seul un certificat (étage B) peut la trancher.
 - **Contrôle positif** passé : σ_C ≥ σ_R pour les trois cristaux.
-- **Contrôle négatif A₂** passé, mais seulement sur [1,75 ; 2,40] et pour N = 100 000. Le protocole demandait σ ≥ 1,05 : le script
-  a gardé la grille des cristaux. **Écart au protocole**, dit ici. Le contrôle reste informatif sur la fenêtre où sont les résultats.
+- **Contrôle négatif A₂** passé. Le premier passage ne couvrait que [1,75 ; 2,40] (le script gardait la grille des cristaux,
+  **écart au protocole**). Rejoué ensuite sur toute la fenêtre figée [1,05 ; 2,40], N = 100 000 : aucun zéro
+  (`PB/x_complex_a2_100000_lo1.05_output.txt`).
 - **Bras concurrent** (« les phases n'apportent rien », σ_C − σ_R < 0,005) : il **perd** pour NaCl et ZnS. Pour CsCl, +0,007 : il
   perd aussi, mais de peu.
 

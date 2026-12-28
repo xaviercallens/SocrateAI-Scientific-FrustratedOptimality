@@ -65,7 +65,7 @@ for sig in grid:
     if X == "a2" and z is not None: print(f"a2: zero found at sigma = {sig}", flush=True)
 out = {"crystal": X, "N": N, "primes": P}
 if last is None:
-    print(f"{X} N={N}: no zero found on [1.75, 2.40]"); out["sigma_C"] = None
+    print(f"{X} N={N}: no zero found on [{LO}, 2.40]"); out["sigma_C"] = None
 else:
     lo, hi, wl = last, last + 0.01, warm
     while hi - lo > 1e-4:
