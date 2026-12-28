@@ -115,7 +115,7 @@ Script & raw output: `experiments/PINCE/PB/V2_agy_B3/step3_regression_suite.py`,
 ## Commands Run
 
 ```bash
-PY=/mnt/data/xdev-cache/venv-arb/bin/python
+PY=<python with python-flint>
 timeout 240 taskset -c 2,3 nice -n 19 $PY -I experiments/PINCE/PB/V2_agy_B3/step1_diff_audit.py
 timeout 240 taskset -c 2,3 nice -n 19 $PY -I experiments/PINCE/PB/V2_agy_B3/step2_redteam_wrong_certs.py
 timeout 240 taskset -c 2,3 nice -n 19 $PY -I experiments/PINCE/PB/V2_agy_B3/step3_regression_suite.py
