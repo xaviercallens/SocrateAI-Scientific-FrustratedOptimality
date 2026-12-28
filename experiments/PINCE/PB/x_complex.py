@@ -55,12 +55,14 @@ def zero_at(sig, warm=None):
             phi = phi + step
     return None
 
-grid = np.round(np.arange(1.75, 2.4001, 0.01), 4)
+LO = float(sys.argv[3]) if len(sys.argv) > 3 else 1.75   # A2 control of the protocol: python -I x_complex.py a2 100000 1.05
+grid = np.round(np.arange(LO, 2.4001, 0.01), 4)
 last, warm = None, None
 for sig in grid:
     z = zero_at(sig, warm)
     if z is not None: last, warm = sig, z
     elif last is not None and sig > last + 0.03: break
+    if X == "a2" and z is not None: print(f"a2: zero found at sigma = {sig}", flush=True)
 out = {"crystal": X, "N": N, "primes": P}
 if last is None:
     print(f"{X} N={N}: no zero found on [1.75, 2.40]"); out["sigma_C"] = None
@@ -74,4 +76,4 @@ else:
     print(f"{X} N={N}: sigma_C >= {lo:.4f} (no zero found at {hi:.4f}); phases/pi at the zero:", " ".join(f"{p}:{x / np.pi:+.3f}" for p, x in zip(P, ph)))
     out.update({"sigma_C": lo, "phases_over_pi": [float(x / np.pi) for x in ph]})
 print(f"seconds {time.time() - T0:.0f}", flush=True)
-json.dump(out, open(f"x_complex_{X}_{N}.json", "w"), indent=1)
+json.dump(out, open(f"x_complex_{X}_{N}" + ("" if LO == 1.75 else f"_lo{LO}") + ".json", "w"), indent=1)

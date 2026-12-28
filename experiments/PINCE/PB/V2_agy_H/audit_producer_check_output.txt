@@ -1,0 +1,3 @@
+[1] Unmodified replay of hecke_proof_check.py: rc=0, byte-identical to hecke_proof_check_output.txt: True
+[2] Documented CLI `hecke_proof_check.py 10000`: rc=1, stderr_tail='ValueError: operands could not be broadcast together with shapes (20001,) (10001,)'
+[3] Failure exit-code audit (r3[9] perturbed): stdout_tail='SOMETHING FAILED', rc=0 (BUG: rc=0 despite failure!)
