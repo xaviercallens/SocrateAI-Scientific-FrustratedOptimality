@@ -1,0 +1,42 @@
+=== 1. Re-running all producer mutants in experiments/PINCE/PB/B/mutants/ ===
+  Found 34 JSON files in experiments/PINCE/PB/B/mutants/
+  [01/33] B0_QERR_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed QERR [3.693e-42 +/- 3.14e-46] < recomputed [7.385e-42 +/- 3.73e-46] |   s=[
+  [02/33] B0_TAIL_D_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed TAIL_D [8.965e-97 +/- 7.81e-102] < recomputed [1.793e-96 +/- 1.57e-101] |  
+  [03/33] B0_TAIL_U_halved.json: rc=1 -> REFUSE |   s=[1.873000000: claimed TAIL_U [4.972e-66 +/- 1.50e-70] < recomputed [9.944e-66 +/- 3.00e-70] |   s
+  [04/33] B0_U_shrunk.json: rc=1 -> REFUSE |   s=[1.873000000: claimed TAIL_U [9.944e-66 +/- 3.00e-70] < recomputed [1.297e-13 +/- 1.62e-17] |   s
+  [05/33] B0_extra_prime_same_q.json: rc=1 -> REFUSE |   q = 11 differs from prod T = 143
+  [06/33] B0_forged_q.json: rc=1 -> REFUSE |   q = 1 differs from prod T = 11
+  [31/33] B2_reversed_bracket.json: rc=1 -> REFUSE |   the points are not in increasing order s_a < s_b (or overlap)
+  [32/33] B2_same_sign.json: rc=1 -> REFUSE |   no sign change between the two points
+  [33/33] B2_t0_tiny_N1.json: rc=1 -> REFUSE |   s=[2.100000000: parameters outside the hypotheses of the bounds
+  [34/33] Cmut2_cscl_11.json: rc=1 -> REFUSE |   need exactly two points, found 1
+  Summary: 34/34 refused, 0 accepted.
+
+=== 2. First-pass custom mutants (V2_agy_B/custom_mutants/) adapted to U_exact + 16x QERR ===
+  loophole1_unchecked_q_adapted.json: rc=1 -> REFUSE |   q = 1 differs from prod T = 1463
+  loophole2a_reversed_bracket_adapted.json: rc=1 -> REFUSE |   the points are not in increasing order s_a < s_b (or overlap)
+  loophole2b_identical_s_opposite_values_adapted.json: rc=1 -> REFUSE |   the points are not in increasing order s_a < s_b (or overlap)
+  loophole3_negative_tail_d_zero_radius_adapted.json: rc=1 -> REFUSE |   s=[1.790000000: parameters outside the hypotheses of the bounds
+  wrong_B0_T11_13_same_q_stored_bounds_adapted.json: rc=1 -> REFUSE |   q = 11 differs from prod T = 143
+  wrong_B0_different_T_stored_bounds_adapted.json: rc=1 -> REFUSE |   s=[1.873000000: parameters outside the hypotheses of the bounds
+  wrong_B1_radius_shrunk_10x_adapted.json: rc=1 -> REFUSE |   s=[1.790000000: value radius [5.160e-14 +/- 3e-22] below the scaled error terms |   s=[1.815000000: value radius [6.590e-14 +/- 2e-21] below the scaled error terms
+
+=== 3. Testing 8 NEW adversarial wrong certificates designed against rewritten pb_check.py ===
+  new1_wide_t0_ball_GLn1_zero_QERR.json: rc=0 [ACCEPTED (BYPASS!)] -> ACCEPT
+  new2_wide_U_exact_ball_GLn1_zero_QERR.json: rc=0 [ACCEPTED (BYPASS!)] -> ACCEPT
+  new3_zero_radius_value_re_masked_by_prec128.json: rc=0 [ACCEPTED (BYPASS!)] -> ACCEPT
+  new4_contradictory_metadata_and_negative_bounds.json: rc=0 [ACCEPTED (BYPASS!)] -> ACCEPT
+  new5_even_prime_2_in_T.json: rc=1 [REFUSED (OK)] -> REFUSE |   T is not a set of distinct odd primes: [2, 11]
+  new6_carmichael_561_in_T.json: rc=1 [REFUSED (OK)] -> REFUSE |   T is not a set of distinct odd primes: [561]
+  new7_tiny_nonzero_imag_s.json: rc=1 [REFUSED (OK)] -> REFUSE |   a point is not real
+  new8_B1_radius_between_1x_and_16x_QERR.json: rc=1 [REFUSED (OK)] -> REFUSE |   s=[1.790000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms |   s=[1.815000000: value radius [2.500e-13 +/- 3e-21] below the scaled error terms
+
+=== 4. Testing CLI argument selection edge cases on 3-point B1_nacl_3_5_11_17_29.json ===
+  pb_check.py B1_nacl_3_5_11_17_29.json ['1.79', '1.815']: rc=0 -> ACCEPT
+  pb_check.py B1_nacl_3_5_11_17_29.json ['1.815', '1.79']: rc=0 -> ACCEPT
+  pb_check.py B1_nacl_3_5_11_17_29.json ['1.79']: rc=1 -> REFUSE |   need exactly two points, found 3
+  pb_check.py B0_cscl_11.json ['999']: rc=0 -> ACCEPT
+  pb_check.py B0_cscl_11.json ['998', '999', 'extra']: rc=0 -> ACCEPT
+  pb_check.py B1_nacl_3_5_11_17_29.json ['[1.80 +/- 0.05]', '99']: rc=0 -> ACCEPT
+
+Summary of NEW wrong certificates: 4/8 ACCEPTED by pb_check.py: ['new1_wide_t0_ball_GLn1_zero_QERR.json', 'new2_wide_U_exact_ball_GLn1_zero_QERR.json', 'new3_zero_radius_value_re_masked_by_prec128.json', 'new4_contradictory_metadata_and_negative_bounds.json']

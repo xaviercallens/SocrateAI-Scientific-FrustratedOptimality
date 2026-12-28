@@ -149,7 +149,7 @@ def F(s, t0, U, b, log):
     ratio = e * (1 + arb(1) / N).sqrt(); assert ratio < 1
     TAIL_D = Wmax * 108 / PI * amax(t0 ** (sig - 1), t0 ** (sigU - 1)) * arb(N + 1).sqrt() * (-PI * t0 * N).exp() / (1 - ratio)
     # t < t0, u = 1/t in [1/t0, U]
-    c = PI / (4 * q * q); assert (c / t0) >= 1 or True
+    c = PI / (4 * q * q)
     U_exact = repr(float(U)); U = arb(U_exact); assert c * U >= 1
     # Gauss-Legendre on [u, 2u] with the a-priori bound of Trefethen (ATAP, Thm 19.3):
     # |I - I_n| <= (64/15) M rho^(-2n) / (rho^2 - 1) * (half length), M = sup of |f| on the Bernstein ellipse E_rho, where I_n

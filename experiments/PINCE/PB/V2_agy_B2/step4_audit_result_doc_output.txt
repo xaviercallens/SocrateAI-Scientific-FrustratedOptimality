@@ -1,0 +1,19 @@
+=== 1. Auditing RESULT_PB_B.md §1 (Certified brackets, upward-rounded radii, dual conditions) ===
+  OK: B0_cscl_11.json[0] -> +0,0076591314287563 ± 3·10⁻²⁸ (doc_rad 3.00e-28 >= json_rad 2.29e-28)
+  OK: B0_cscl_11.json[1] -> −0,0075861581734336 ± 4·10⁻²⁸ (doc_rad 4.00e-28 >= json_rad 3.65e-28)
+  OK: B2_cscl_7_11_19.json[0] -> +0,0108017380616337 ± 4·10⁻²⁸ (doc_rad 4.00e-28 >= json_rad 3.28e-28)
+  OK: B2_cscl_7_11_19.json[1] -> −0,0106961684236386 ± 4·10⁻²⁸ (doc_rad 4.00e-28 >= json_rad 3.19e-28)
+  OK: B1_nacl_bracket.json[0] -> +0,095770295471 ± 6·10⁻¹³ (doc_rad 6.00e-13 >= json_rad 5.16e-13)
+  OK: B1_nacl_bracket.json[1] -> −0,085552474735 ± 7·10⁻¹³ (doc_rad 7.00e-13 >= json_rad 6.59e-13)
+  OK: Both conditions (Hecke relation and Righetti Th. B) explicitly named in §1.
+
+=== 2. Auditing RESULT_PB_B.md §2 (Controls C-direct, C-vac, C-mut, C-mut2, C-fourier) ===
+  OK: B1 s=3 radius 1.66e-12 rounded UPWARD to 2e-12.
+  OK: All four C-direct float N=300,000 sums match cdirect_float_output.txt.
+  OK: C-vac |Z(s0)| = 3.107e-14 (doc: 3,1e-14), Z'(s0) = -6.37 -1.84i, Newton = 4.686e-15 (doc: 4,7e-15)
+  OK: check_output.txt records 4 ACCEPT lines and 33/33 refused mutants.
+
+=== 3. Auditing RESULT_PB_B.md §4 (Timings & Reproduce commands) and §5 (Addendum deviations) ===
+  OK: Timings -> B0=[0.4, 0.4]s (<1s/pt), B2=120.0s (doc: 120s), B1 elapsed=1:26:21 (doc: 1 h 26), CPU=3.42 core-h (1.14/pt, doc: 3,4 & 1,1)
+  OK: All reproduce commands in RESULT_PB_B.md §4 work from experiments/PINCE/ (generated 11 mutants in scratch).
+  OK: All three addendum deviations (GL vs acb.integral + 128-bit B1; C-direct float N=300,000 without rigorous truncation bound; C-fourier threshold) are explicitly disclosed in §5.

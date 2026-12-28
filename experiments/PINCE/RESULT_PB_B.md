@@ -2,20 +2,20 @@
 
 Producteur : Claude. Méthode, configurations et prédictions figées dans `ADDENDUM_PB_B_2026-12-28.md` (tag `prereg/PINCE-PB-B`,
 commit f81902f), avant le premier calcul de racine. Aucun palier n'est posé. Première V2 (agy) : **reject** (§5) ; corrections faites
-le 28 déc. 2026, certificats refaits ; seconde V2 due.
+le 28 déc. 2026, certificats refaits. Seconde V2 (agy) : **accept_with_notes** ; ses notes sur le vérificateur sont traitées (§6).
 
 ## 1. Ce qui est certifié
 
 | id | cristal | T (premiers à −1) | F_χ(σ_a) | F_χ(σ_b) | racine réelle certifiée | zéro certifié de l'article 1 | prédiction |
 |---|---|---|---|---|---|---|---|
-| B0 | CsCl | {11} | F(1,873) = +0,0076591314287563 ± 3·10⁻²⁸ | F(1,893) = −0,0075861581734336 ± 4·10⁻²⁸ | dans (1,873 ; 1,893) | 1,8549 | tenue |
-| B2 | CsCl | {7, 11, 19} | F(2,10) = +0,0108017380616337 ± 4·10⁻²⁸ | F(2,13) = −0,0106961684236386 ± 4·10⁻²⁸ | dans (2,10 ; 2,13) | 1,8549 | tenue |
+| B0 | CsCl | {11} | F(1,873) = +0,0076591314287563… ± 3·10⁻²⁸ | F(1,893) = −0,0075861581734336… ± 4·10⁻²⁸ | dans (1,873 ; 1,893) | 1,8549 | tenue |
+| B2 | CsCl | {7, 11, 19} | F(2,10) = +0,0108017380616337… ± 4·10⁻²⁸ | F(2,13) = −0,0106961684236386… ± 4·10⁻²⁸ | dans (2,10 ; 2,13) | 1,8549 | tenue |
 | B1 | NaCl | {3, 5, 11, 17, 29} | F(1,79) = +0,095770295471 ± 6·10⁻¹³ | F(1,815) = −0,085552474735 ± 7·10⁻¹³ | dans (1,79 ; 1,815) | 1,7521 | tenue (non aveugle : configuration du PREREG 0.3) |
 
-Les valeurs sont des boules Arb. Leur rayon contient la queue directe, la queue en u et l'erreur de quadrature, chacune bornée
+Les valeurs sont des boules Arb (les points de suspension marquent des milieux tronqués ; milieux complets dans `B/`). Leur rayon contient la queue directe, la queue en u et l'erreur de quadrature, chacune bornée
 a priori (en-tête de `pb_stageB.py`). Le vérificateur `pb_check.py` recalcule ces trois bornes à partir des paramètres stockés.
 Les rayons sont arrondis vers le haut. Il accepte les trois certificats (B1 sur `B/B1_nacl_bracket.json`, les deux bornes extraites du
-fichier à trois points, ou sur `B/B1_nacl_3_5_11_17_29.json 1.79 1.815`) et refuse les 33 mutants (`B/check_output.txt`, §2).
+fichier à trois points, ou sur `B/B1_nacl_3_5_11_17_29.json 1.79 1.815`) et refuse les 54 mutants, les 15 certificats faux écrits par agy et 5 appels mal formés (`B/check_output.txt`, §2, §6).
 
 **Conséquence, à deux conditions.** (i) La relation de Hecke de §3, dont dépendent les coefficients de toutes les séries tordues, et
 (ii) Righetti, arXiv:1601.05212, Th. B (`literature.md`), théorème publié, non refait ni formalisé ici. Sous ces deux conditions : un zéro réel de F_χ avec σ₀ > 3/2 donne des zéros de Z de parties réelles aussi proches qu'on veut de σ₀. D'où
@@ -31,7 +31,7 @@ Pour NaCl : **σ*(NaCl) ≥ 1,79**, contre le demi-plan sans zéro certifié 2,2
 | C-direct, NaCl {3, 5, 11, 17, 29}, σ = 3 | −4,03153489284 ± 2·10⁻¹² contre −4,031534892835 (somme directe flottante, sans borne de troncature rigoureuse) |
 | C-vac, NaCl, T = ∅, s = 1,75209738616538 + 9,41645709877172 i | \|Z(s)\| = 3,1·10⁻¹⁴ ; dérivée (différence centrée, h = 10⁻²⁰) ≈ −6,37 − 1,84 i ; pas de Newton 4,7·10⁻¹⁵ < 10⁻¹² : **tenu** |
 | C-vac, NaCl, T = ∅, σ = 3 | −4,788443713891422 contre −4,788443713891 (somme directe) |
-| C-mut (queue divisée par deux, PREREG, étendu après la V2) | 11 mutants par certificat (TAIL_U, TAIL_D, QERR divisés par deux ; signe recopié ; rayon sous les bornes ; q forgé ; premier ajouté à q constant ; points inversés ; points égaux ; t₀ minuscule avec N = 1 ; U réduit), sur B0, B1 et B2 (`PB/pb_mutants.py`) : **33 mutants sur 33 refusés** |
+| C-mut (queue divisée par deux, PREREG, étendu après la V2) | 11 mutants par certificat (TAIL_U, TAIL_D, QERR divisés par deux ; signe recopié ; rayon sous les bornes ; q forgé ; premier ajouté à q constant ; points inversés ; points égaux ; t₀ minuscule avec N = 1 ; U réduit) et, après la seconde V2, 7 de plus (t₀ ou U en boule large, rayon nul, termes d'erreur négatifs, sign_re contradictoire, C-fourier en échec, segments mal comptés), sur B0, B1 et B2 (`PB/pb_mutants.py`) : **54 mutants sur 54 refusés** |
 | C-mut2 (facteur 2 retiré de β_p, γ_p) | −0,173512 contre −0,155745 : **échoue à C-direct, comme attendu** |
 | C-neg (A₂) | non refait à l'étage B (limite dite dans l'addendum) ; étage X : 0/1024 |
 | C-fourier (auto-contrôle) | Ŵ par restes chinois redonne W(n) à 2^{30−prec} près. Le seuil était trop strict pour le calcul NaCl à 128 bits (écart 1,3·10⁻³⁰, marqué « false ») et a été corrigé après coup. |
@@ -80,3 +80,20 @@ le code utilise Gauss–Legendre avec une borne de Bernstein écrite à la main,
 et B2). (b) L'addendum annonçait C-direct à N = 200 000 avec borne de troncature ; `cdirect_float.py` somme en flottant double
 jusqu'à N = 300 000, sans borne de troncature rigoureuse. C-direct est donc un contrôle de cohérence, pas une certification.
 (c) Le seuil de l'auto-contrôle C-fourier a été changé après coup (§2).
+
+## 6. Seconde V2 (agy) : accept_with_notes (28 déc. 2026)
+
+Rapport : `PB/V2_agy_B2/REPORT.md` (commit relu 924e51c). F1 à F5 sont jugés résolus : l'exposant ρ^{−2(GLn−1)} est redérivé, Mbound et
+TAIL_D sont confirmés, B0 est rejoué bit pour bit et recalculé par un évaluateur indépendant (tanh-sinh à 333 bits) à l'intérieur de
+chaque boule. Les certificats ne sont pas en cause. La V2 a en revanche percé le vérificateur seul, avec quatre certificats faux qu'il
+acceptait. Tous sont maintenant refusés (`B/check_output.txt`, dernières lignes) :
+
+| constat | gravité | correction dans `pb_check.py` |
+|---|---|---|
+| B2-F1 : t₀ ou U écrits comme boules larges : la boucle des segments s'arrête sur une comparaison indécise et QERR vaut 0 | moyen | t₀ et U doivent être des nombres simples (pas de boule, rayon relatif < 2⁻¹⁰⁰) ; chaque comparaison de segment doit être décidée ; le nombre de segments doit être celui stocké |
+| B2-F2 : précision de travail fixée à 128 bits : un rayon nul écrit à 256 bits devient un rayon de conversion | moyen | précision = celle du certificat ; rayon explicite et positif exigé |
+| B2-F3 : arguments de ligne de commande mal formés, absents ou inversés acceptés | mineur | exactement 0 ou 2 points, s_a < s_b, chacun désignant un seul point du certificat |
+| B2-F4 : termes d'erreur négatifs, sign_re contradictoire, C-fourier en échec acceptés | mineur | termes d'erreur ≥ 0, sign_re égal au signe recalculé, C-fourier exigé |
+| B2-F5 : leçon absente de `LL.md` ; milieux tronqués sans le dire ; assertion morte dans `pb_stageB.py` | note | LL-49 ; points de suspension dans §1 ; assertion retirée (sans effet sur les sorties) |
+
+Ce durcissement a été écrit après coup, par le producteur ; une troisième lecture par agy le vise (VR-23).
