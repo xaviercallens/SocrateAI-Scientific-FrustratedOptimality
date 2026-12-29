@@ -21,7 +21,7 @@
 \title{\textbf{Demi-plans sans zéro des sommes de réseau chargées\\ et zéros du sel gemme alignés sur les battements}\\[0.4em]
 \large Calcul certifié (arithmétique de boules) et énoncés vérifiés par le noyau (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Version du 24 décembre 2026, relue et approuvée par l'auteur,\\ \small qui répond de son contenu ; non relue par des pairs.\\
+\small Version du 29 décembre 2026, relue et approuvée par l'auteur,\\ \small qui répond de son contenu ; non relue par des pairs.\\
 \small Traduction de la version anglaise (\nolinkurl{paper/article_charged_lattice_zeros.tex}), qui fait foi.\\
 \small Préparé avec l'aide d'une IA (Claude, Anthropic) ; voir la section~\ref{sec:disclosure}.}
 \date{}
@@ -576,15 +576,16 @@ Aucun palier n'est posé sur ces résultats.
 
 \section{Données, code et déclaration}\label{sec:disclosure}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Code et données.} Tout est dans le dépôt \texttt{SocrateAI-Scientific-FrustratedOptimality}, version 3.16.3 (tag git \texttt{v3.16.3}), qui contient cet article. DOI de concept Zenodo
-\href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382} ; la version 3.16.3 est déposée sur Zenodo
-avec le DOI \href{https://doi.org/10.5281/zenodo.25485659}{10.5281/zenodo.25485659}. Une prépublication de cet article est sur alphaXiv (AI Track),
+\item \emph{Code et données.} Tout est dans le dépôt \texttt{SocrateAI-Scientific-FrustratedOptimality}, version 3.18.0 (tag git \texttt{v3.18.0}), qui contient cet article. DOI de concept Zenodo
+\href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382} ; la version 3.18.0 est déposée sur Zenodo
+avec le DOI \href{https://doi.org/10.5281/zenodo.25763319}{10.5281/zenodo.25763319}. Une prépublication de cet article est sur alphaXiv (AI Track),
 \url{https://www.alphaxiv.org/abs/2612.charged-lattice-sums-zero-free}.
 \item \emph{Où regarder.} Demi-plans : \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} et \nolinkurl{F42_smooth_torus}.
 Zéros : \nolinkurl{F22b_crystal_zeros} et \nolinkurl{F22c_crystals_why}. Alignement : \nolinkurl{F37_harmonic_localisation} et
 \nolinkurl{F40_beat_outofsample}. Lean : \nolinkurl{lean/Harmonic}. Le journal de labo daté du programme, avec les tours ratés et les
 rétractations, est \nolinkurl{paper/optimisation_frustree_programme_fr.tex}.
 \item \emph{Outils.} Lean v4.34.0-rc2 ; Mathlib \texttt{85e3a25e} ; python-flint (Arb).
+\item \emph{Relecture humaine et objectif.} Cette version a été relue par l'auteur le 29 décembre 2026. L'auteur est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique. L'objectif de ce travail est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
 \item \emph{Aide de l'IA.} Les calculs, preuves et textes ont été produits avec un modèle d'IA (Claude, Anthropic) et vérifiés par un modèle
 d'une autre famille (Gemini, Google), sous la direction de l'auteur. L'auteur a relu et approuvé l'article, est responsable de son contenu et n'a encore fixé aucun niveau
 de confiance. Cette traduction a été faite par le même modèle producteur ; en cas de divergence, la version anglaise fait foi.
