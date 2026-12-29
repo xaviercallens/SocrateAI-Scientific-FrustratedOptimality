@@ -1,0 +1,6 @@
+worker 1 done
+helper done
+worker 0 done
+helper done
+worker 1 done
+worker 0 done
