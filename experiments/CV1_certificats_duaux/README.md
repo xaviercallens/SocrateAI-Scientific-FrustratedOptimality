@@ -108,4 +108,6 @@ modification : les chemins de la machine sont remplacés par `<OUT>`, `<checkout
   marge sur la valeur propre du certificat, comme celle des cycles. Près de la frontière, l'écart du SDP est
   quadratique dans cette marge et peut passer sous TOL_VAL. Notre tirage n'a donné aucun désaccord, mais la
   relecture a trouvé un tel graphe dans le sien (valeur propre −1,3·10⁻⁶).
+  Le tour `../CV1b_marge_valeur_propre/` refait ce contrôle avec la marge, sur un nouveau tirage :
+  0 désaccord, toutes les prédictions tenues.
 
