@@ -83,7 +83,7 @@ def local(p, s, phi, deriv=False):
     """l_p(r) for r mod p (or dl_p/dphi_p if deriv), and its DFT lhat_p(b) = (1/p) sum_r l_p(r) e(-br/p)."""
     x = acb(p) ** (-2 * s)
     z = (I * acb(phi)).exp()
-    zz = z.conj() if MUTANT == "conj" else z
+    zz = z.conjugate() if MUTANT == "conj" else z
     z2 = zz * zz
     if MUTANT == "realD":
         D, dD = (1 - x) * (1 - p * x), acb(0)
@@ -190,7 +190,8 @@ def table(T, s_str, d, jobs, t0, GLn, lo, hi, chunk=20000):
         if not os.path.exists(path): tasks.append((T, s_str, t0, GLn, a0, min(a0 + chunk, hi), path))
     print(f"table: q={q}, a in [{lo},{hi}), {len(tasks)} chunks to do, jobs={jobs}", flush=True)
     import multiprocessing as mp
-    with mp.get_context("fork").Pool(jobs) as pool:
+    # "fork" where available (Linux, as frozen); "spawn" on Windows, which has no fork (portability only, 2026-12-29)
+    with mp.get_context("fork" if "fork" in mp.get_all_start_methods() else "spawn").Pool(jobs) as pool:
         for n, sec in pool.imap_unordered(_chunk, tasks):
             print(f"  chunk of {n} a: {sec:.0f}s ({sec / n * 1e3:.1f} ms per a)", flush=True)
 
@@ -238,7 +239,7 @@ class Evaluator:
         for r, v in self.D.items(): direct += w.W(r) * v
         small = w.What(0) * self.Psi[0]
         for a in range(1, len(self.Psi)):
-            small += w.What(a) * self.Psi[a] + w.What(self.q - a) * self.Psi[a].conj()
+            small += w.What(a) * self.Psi[a] + w.What(self.q - a) * self.Psi[a].conjugate()
         qerr = (w.SAW * self.qerr_unit).upper()
         tail = (w.Wmax * self.tail_d_unit + w.SAW * self.tail_u_unit).upper()
         lam = direct + small - w.W(0) * self.pole
@@ -346,7 +347,7 @@ def controls(out):
     Ts = [3, 5, 11, 17, 29, 41]; qs = prod(Ts); nodes = setup(qs, acb(arb("1.855")), 2.0 ** -16, 8)[0][:40]
     worst = arb(0)
     for a in (1, 2, 7, 1000, 12345, 99991, 700001, 1111111, 1500000, 1667571, 1667572, 3):
-        worst = amax(worst, abs(psi(qs - a, qs, nodes) - psi(a, qs, nodes).conj()))
+        worst = amax(worst, abs(psi(qs - a, qs, nodes) - psi(a, qs, nodes).conjugate()))
     res["C-conj"] = {"max_abs_diff": worst.str(5), "ok": bool(worst < arb("1e-20"))}
     print("C-conj", res["C-conj"], flush=True)
     # C-pos: end-to-end certificate on a small case: T = {3, 5, 11}, sigma = 1.70, phi_11 = 2.67 fixed, from a coarse grid
