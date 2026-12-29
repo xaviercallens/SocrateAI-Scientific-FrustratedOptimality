@@ -1104,7 +1104,7 @@ kernel.
 relaxation \cite{GW95} is exact at $x$ if and only if
 \[ Z_x=\operatorname{Diag}(x\circ Jx)-J\succeq0 . \]
 Complementary slackness fixes the dual, so there is nothing to search for, only something to test
-\cite{Ban15,DP93}. In the gauge $x=\mathbf 1$, $Z_x=L_{\mathrm{sat}}-L_{\mathrm{viol}}$ is a signed Laplacian.
+\cite{DP93,HLW21}; the strict version, $\lambda_2(Z_x)>0$, gives uniqueness \cite{Ban15}. In the gauge $x=\mathbf 1$, $Z_x=L_{\mathrm{sat}}-L_{\mathrm{viol}}$ is a signed Laplacian.
 Exactness becomes a question about circuits: does the network of satisfied bonds dominate the network of violated
 bonds?
 
@@ -1114,13 +1114,17 @@ frustrated cycle, exactness is equivalent to the series-resistance criterion
 \[ \frac{1}{w_{\min}}\;\ge\;\sum_{j\neq\min}\frac{1}{w_j}, \]
 in both directions and for every length \cite{HLW21}. A Lean formalisation of the dual side (the certificate form is
 positive $\Leftrightarrow$ the criterion holds; failure at equal weights) is proposed in \texttt{CV1}. The primal
-side, in Born space, is formalised in FrustratedMatter. On a general graph, two bounds follow in two lines from
-classical facts \cite{SS11}, using the effective resistance $R_{\mathrm{sat}}(e)$ of the satisfied network:
+side, in Born space, is formalised in FrustratedMatter. On a general graph, exactness is the positivity of a signed
+Laplacian, already characterised in control theory \cite{ZB14,WJSJC18}: $L_{\mathrm{sat}}-L_{\mathrm{viol}}\succeq0$ if and
+only if both ends of every violated bond lie in one component of the satisfied network and
+$W_{\mathrm{viol}}^{-1}\succeq B_{\mathrm{viol}}^\top L_{\mathrm{sat}}^{+}B_{\mathrm{viol}}$. Its diagonal and its trace give two bounds in terms of
+the effective resistance $R_{\mathrm{sat}}(e)$ of the satisfied network ($+\infty$ across two components):
 \begin{itemize}[nosep]
 \item a necessary bound, $w_eR_{\mathrm{sat}}(e)\le1$ for every violated bond~$e$;
 \item a sufficient bound, $\sum_ew_eR_{\mathrm{sat}}(e)\le1$.
 \end{itemize}
-No novelty is claimed for these bounds.
+They follow at once from \cite{WJSJC18}; no novelty is claimed. Our first literature search missed these
+papers; the second-family review of \texttt{CV1} found them.
 
 \paragraph{The keystone: KEPA.} The two pillars are the bottom-up route (physics, mathematics) and the top-down route
 (AI, data). The KEPA project (repository \texttt{SocrateAI-Scientific-Kepa}) is where they meet. A JEPA world model
@@ -1137,7 +1141,7 @@ planning. KEPA's programme article describes this arch.
 
 \section{Limitations and disclosure}
 
-\paragraph{Human review and aim (29 December 2026).} The author read this version again. He is a mathematician by training, not by profession, and a specialist in neuro-symbolic AI; this is not a review by a professional mathematician. The aim of the programme is the method (preregistration, certified computation, kernel-checked statements, verification by a second model family, failures kept on record) more than the results themselves.
+\paragraph{Human review and aim (29 December 2026).} The author read this version again. The perspective section (Section~\ref{sec:convergence}, v3.19) was added after that reading and has not been reviewed by him. He is a mathematician by training, not by profession, and a specialist in neuro-symbolic AI; this is not a review by a professional mathematician. The aim of the programme is the method (preregistration, certified computation, kernel-checked statements, verification by a second model family, failures kept on record) more than the results themselves.
 
 The certified computations have not been re-run by a person outside the project. Our literature searches used
 zbMATH and citation trails; MathSciNet and Google Scholar were not available, and most physics sources of
@@ -1291,6 +1295,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{Tsi80} B.~S.~Tsirelson, \emph{Quantum generalizations of Bell's inequality}, Lett.\ Math.\ Phys.\ 4 (1980) 93--100.
 \bibitem{CHTW04} R.~Cleve, P.~H{\o}yer, B.~Toner, J.~Watrous, \emph{Consequences and limits of nonlocal strategies}, Proc.\ 19th IEEE CCC (2004) 236--249; arXiv:quant-ph/0404076.
 \bibitem{HLW21} D.~Hong, H.~Lee, A.~Wei, \emph{Optimal solutions and ranks in the max-cut SDP}, arXiv:2109.02238 (2021) (th.~2).
-\bibitem{SS11} D.~A.~Spielman, N.~Srivastava, \emph{Graph sparsification by effective resistances}, SIAM J.\ Comput.\ 40 (2011) 1913--1926; arXiv:0803.0929.
+\bibitem{ZB14} D.~Zelazo, M.~B\"urger, \emph{On the definiteness of the weighted Laplacian and its connection to effective resistance}, Proc.\ 53rd IEEE CDC (2014) 2895--2900; arXiv:1408.2187 (Thm.~III.3).
+\bibitem{WJSJC18} J.~Wei, A.~Johansson, H.~Sandberg, K.~H.~Johansson, J.~Chen, \emph{Optimal weight allocation of dynamic distribution networks and positive semi-definiteness of signed Laplacians}, arXiv:1803.05640 (2018) (Thm.~3).
 \end{thebibliography}
 \end{document}

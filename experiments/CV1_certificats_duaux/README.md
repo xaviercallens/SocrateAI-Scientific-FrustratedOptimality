@@ -30,7 +30,10 @@ Le SDP dual (min Σy sous Diag(y) − J ⪰ 0) est résolu avec SCS 3.4.0, à un
   (2√2 = 2,8284271247). Le certificat a une valeur propre minimale de −0,618 : il échoue, comme le prévoit
   le critère (1 ≥ 3 est faux).
 - **D. Témoins négatifs.**
-  - Un critère faux (Σw au lieu de Σ1/w) est en désaccord sur 260 cas.
+  - Un critère faux (w_min ≤ Σ des autres w, les poids au lieu de leurs inverses) est en désaccord sur
+    260 cas. *Témoin faible :* dès trois liaisons, ce critère est toujours vrai ; il répond donc
+    « exact » partout et se trompe exactement sur les 260 cas inexacts. Il ne teste que la réponse
+    constante (signalé par la relecture de seconde famille).
   - Un certificat muté (y multiplié par 0,9) échoue sur 99 cas où le vrai passe.
 
 La loi des poids (modules log-uniformes dans [0,2 ; 5], signes au hasard, n ≤ 8) est choisie **hors** des
@@ -67,7 +70,7 @@ Fichier `lean/SeriesCriterion.lean`, compilé avec `lake env lean` dans un proje
   - Sens direct : témoin d = 1/w.
   - Sens réciproque : lemme de Sedrakyan de Mathlib (`Finset.sq_sum_div_le_sum_sq_div`).
 - `cycle_certificate_psd_iff` : la forme quadratique du certificat du cycle frustré (jauge où une seule
-  liaison est violée) est positive ⟺ critère en série. C'est la **nécessité** pour toute longueur.
+  liaison est violée) est positive ⟺ critère en série. C'est l'**équivalence**, dans les deux sens, pour toute longueur.
 - `equal_weights_not_psd` : à poids égaux, le certificat échoue sur tout cycle frustré d'au moins trois
   liaisons.
 
@@ -84,3 +87,25 @@ les deux sens. Ce dossier le formalise ; il ne le revendique pas.
 
 Le lemme du certificat (x dans le noyau de Diag(x∘Jx) − J) se trouve chez Bandeira, arXiv:1504.03987,
 lemme 2.2. L'unicité du dual est chez Delorme–Poljak (1993) et de Carli Silva–Tunçel (2019).
+
+## Relecture par une seconde famille (29 déc. 2026)
+
+Deux relectures par Gemini (agy), sur le commit 4e3b700, rendent le même verdict : **accepté avec notes**.
+Les deux ont tourné en même temps par erreur (deux lancements du même brief) ; chacune a sa graine, son
+code et ses mutants. Leurs rapports et scripts sont dans `review_agy/run1` et `review_agy/run2`. Seule
+modification : les chemins de la machine sont remplacés par `<OUT>`, `<checkout>`, `<cache>`,
+`<lean-project>` et `$HOME`.
+
+- **Confirmé :** rejeu octet pour octet ; recalcul indépendant (Clarabel en primal et Burer–Monteiro,
+  autres graines, cycles 3 à 10, graphes jusqu'à n = 9, aucune famille WP5) sans désaccord ; Lean compilé
+  avec les seuls axiomes standard ; six nouveaux mutants qui échouent, et leurs négations prouvées en Lean
+  (fichiers recompilés ici : sortie 0, mêmes axiomes).
+- **Corrigé dans la note et ce README :** la condition b ∈ im L du §4 ; l'attribution du §1 (le lemme 2.2
+  de Bandeira est la version stricte, pour l'unicité) ; la littérature du §4 (Wei et al. 2018, Zelazo et
+  Bürger 2014, Chen et al.) ; l'unicité inutile dans le corollaire ±J ; « creuses » pour une famille dense ;
+  la portée du test nécessaire ; la description du témoin négatif ; « nécessité » au lieu d'« équivalence ».
+- **Limite connue, non corrigée (un nouveau tour serait nécessaire) :** le contrôle des graphes n'a pas de
+  marge sur la valeur propre du certificat, comme celle des cycles. Près de la frontière, l'écart du SDP est
+  quadratique dans cette marge et peut passer sous TOL_VAL. Notre tirage n'a donné aucun désaccord, mais la
+  relecture a trouvé un tel graphe dans le sien (valeur propre −1,3·10⁻⁶).
+

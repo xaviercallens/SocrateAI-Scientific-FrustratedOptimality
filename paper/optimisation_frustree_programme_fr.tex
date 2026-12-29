@@ -1164,7 +1164,7 @@ discrète dans son noyau.
 \paragraph{Le certificat est forcé \tier{L}.} On maximise $x^\top Jx$ sur $x\in\{\pm1\}^n$. La relaxation de
 Goemans--Williamson \cite{GW95} est exacte en $x$ si et seulement si
 \[ Z_x=\operatorname{Diag}(x\circ Jx)-J\succeq0 . \]
-La complémentarité fixe le dual : il n'y a rien à chercher, seulement à tester \cite{Ban15,DP93}. Dans la jauge
+La complémentarité fixe le dual : il n'y a rien à chercher, seulement à tester \cite{DP93,HLW21} ; la version stricte, $\lambda_2(Z_x)>0$, donne l'unicité \cite{Ban15}. Dans la jauge
 $x=\mathbf 1$, $Z_x=L_{\mathrm{sat}}-L_{\mathrm{viol}}$ est un laplacien signé. L'exactitude devient une question
 d'électricité : le réseau des liaisons satisfaites domine-t-il celui des liaisons violées ?
 
@@ -1174,13 +1174,17 @@ Goemans--Williamson d'un $4$-cycle signé frustré. Sur les signes, il vaut $2$ 
 \[ \frac{1}{w_{\min}}\;\ge\;\sum_{j\neq\min}\frac{1}{w_j}, \]
 dans les deux sens et pour toute longueur \cite{HLW21}. Une formalisation Lean du côté dual (forme du certificat
 positive $\Leftrightarrow$ critère ; échec à poids égaux) est proposée dans \texttt{CV1}. Le côté primal, dans l'espace
-de Born, est formalisé dans FrustratedMatter. Sur un graphe quelconque, deux bornes par la résistance effective
-$R_{\mathrm{sat}}(e)$ du réseau satisfait se déduisent en deux lignes de faits classiques \cite{SS11} :
+de Born, est formalisé dans FrustratedMatter. Sur un graphe quelconque, l'exactitude est la positivité d'un laplacien
+signé, déjà caractérisée en automatique \cite{ZB14,WJSJC18} : $L_{\mathrm{sat}}-L_{\mathrm{viol}}\succeq0$ si et seulement si les
+deux extrémités de chaque liaison violée sont dans une même composante du réseau satisfait et
+$W_{\mathrm{viol}}^{-1}\succeq B_{\mathrm{viol}}^\top L_{\mathrm{sat}}^{+}B_{\mathrm{viol}}$. Sa diagonale et sa trace donnent deux bornes par la résistance
+effective $R_{\mathrm{sat}}(e)$ du réseau satisfait ($+\infty$ entre deux composantes) :
 \begin{itemize}[nosep]
 \item une borne nécessaire, $w_eR_{\mathrm{sat}}(e)\le1$ pour chaque liaison violée~$e$ ;
 \item une borne suffisante, $\sum_ew_eR_{\mathrm{sat}}(e)\le1$.
 \end{itemize}
-Aucune nouveauté n'est revendiquée pour ces bornes.
+Elles découlent aussitôt de \cite{WJSJC18} ; aucune nouveauté n'est revendiquée. Notre première recherche de
+littérature avait manqué ces articles ; la relecture de \texttt{CV1} par une seconde famille de modèles les a trouvés.
 
 \paragraph{La clé de voûte : KEPA.} Les deux piliers sont la voie ascendante (physique, mathématiques) et la voie
 descendante (IA, données). Le projet KEPA (dépôt \texttt{SocrateAI-Scientific-Kepa}) est l'endroit où ils se
@@ -1197,7 +1201,7 @@ revendiqué entre les zéros de sa fonction zêta et la planification. L'article
 
 \section{Limites et déclaration}
 
-\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
+\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) a été ajoutée après cette relecture et n'a pas été relue par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
 
 Les calculs certifiés n'ont pas été réexécutés par une personne extérieure au projet. Nos recherches bibliographiques ont
 utilisé zbMATH et le suivi des citations ; MathSciNet et Google Scholar n'étaient pas accessibles, et la plupart des sources de
@@ -1352,6 +1356,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{Tsi80} B.~S.~Tsirelson, \emph{Quantum generalizations of Bell's inequality}, Lett.\ Math.\ Phys.\ 4 (1980) 93--100.
 \bibitem{CHTW04} R.~Cleve, P.~H{\o}yer, B.~Toner, J.~Watrous, \emph{Consequences and limits of nonlocal strategies}, Proc.\ 19th IEEE CCC (2004) 236--249; arXiv:quant-ph/0404076.
 \bibitem{HLW21} D.~Hong, H.~Lee, A.~Wei, \emph{Optimal solutions and ranks in the max-cut SDP}, arXiv:2109.02238 (2021) (th.~2).
-\bibitem{SS11} D.~A.~Spielman, N.~Srivastava, \emph{Graph sparsification by effective resistances}, SIAM J.\ Comput.\ 40 (2011) 1913--1926; arXiv:0803.0929.
+\bibitem{ZB14} D.~Zelazo, M.~B\"urger, \emph{On the definiteness of the weighted Laplacian and its connection to effective resistance}, Proc.\ 53rd IEEE CDC (2014) 2895--2900; arXiv:1408.2187 (Thm.~III.3).
+\bibitem{WJSJC18} J.~Wei, A.~Johansson, H.~Sandberg, K.~H.~Johansson, J.~Chen, \emph{Optimal weight allocation of dynamic distribution networks and positive semi-definiteness of signed Laplacians}, arXiv:1803.05640 (2018) (Thm.~3).
 \end{thebibliography}
 \end{document}
