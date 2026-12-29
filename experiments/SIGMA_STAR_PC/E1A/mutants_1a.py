@@ -7,7 +7,7 @@ The unmodified checker must satisfy T1 and T2. Each unsound mutant must violate 
 Usage: python3 -I mutants.py <python> <dry cert>"""
 import json, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(here, "check_cert_1a.py")).read()
-outdir = os.path.join(here, "M1"); os.makedirs(outdir, exist_ok=True)
+outdir = os.path.join(here, "..", "M1"); os.makedirs(outdir, exist_ok=True)   # addendum a1 (VR-31 D1): three levels below the repo root, so that the mutants find repro/
 py, cert = sys.argv[1], sys.argv[2]
 # crafted non-covering certificate: change the axis of the deepest leaf's last symbol, keep its side
 c = json.load(open(cert)); L = c["leaves"]; i = max(range(len(L)), key=lambda k: len(L[k]))
@@ -37,10 +37,11 @@ for name, (old, new) in MUTANTS.items():
     assert src.count(old) == 1, name
     f = os.path.join(outdir, f"mut_{name}.py"); open(f, "w").write(src.replace(old, new))
     r1, f1 = run(f, cert, "--sound")
-    why = f"T1 rc={r1} FAIL {f1}" if r1 != 0 else None
+    why = f"T1 rc={r1} FAIL {f1}" if (r1 == 2 and f1) else None   # a1 (D1): only a named control failure counts; a crash is not a catch
+    if r1 not in (0, 2) or (r1 == 2 and not f1): print(f"{name:28} CRASHED (rc={r1})", flush=True); continue
     if why is None:
         r2, f2 = run(f, crafted, "")
-        if r2 != 2: why = f"T2 rc={r2}: crafted non-cover accepted"
+        if r2 != 2 or "C1_complete_tree" not in f2: why = f"T2 rc={r2} {f2}: crafted non-cover not rejected by C1"   # a1 (D2)
     caught += why is not None
     print(f"{name:28} {'CAUGHT (' + why + ')' if why else 'NOT CAUGHT'}", flush=True)
 print(f"mutants caught: {caught}/{len(MUTANTS)}", "ALL_CAUGHT" if caught == len(MUTANTS) and base_ok else "GATE_FAILS")
