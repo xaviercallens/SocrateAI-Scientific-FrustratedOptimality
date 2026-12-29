@@ -1,8 +1,8 @@
 # PB2, étage B (certificat d'un zéro complexe de NaCl) : résultat (29 déc. 2026)
 
 Producteur : Claude. Protocole figé avant tout calcul certifié : `ADDENDUM_PB2_B_2026-12-29.md`, tag `prereg/PINCE-PB2-B`
-(commit 27d67c1). Arithmétique par boules (Arb, python-flint 0.9.0). **Aucun palier posé** (AGENTS.md, règle 3) ; V2 agy demandée
-(VR-28, §6).
+(commit 27d67c1). Arithmétique par boules (Arb, python-flint 0.9.0). **Aucun palier posé** (AGENTS.md, règle 3). V2 agy (VR-28) :
+**accept_with_notes** (§9).
 
 PB2 (PREREG, pari 50/50) : « avec des angles complexes, Re s₀ ≥ 1,85 pour NaCl ».
 
@@ -49,8 +49,9 @@ petit devant la marge.
 s = 3,5 écart 1,1·10⁻¹² < queue 1,4·10⁻³ ; C-deriv ≤ 3·10⁻¹⁸ ; C-t₀ boules identiques à 12 chiffres ; C-conj 7,8·10⁻³² ;
 C-pos certifié (r = 10⁻⁶, sur T = {3, 5, 11}, σ = 1,70) ; C-false refusé. **ALL CONTROLS OK.**
 
-Mutants (`pb2_mutant_realD_output.txt`, `pb2_mutant_conj_output.txt`) : `realD` échoue à C-chain (2,5·10⁻²) et aux deux C-direct
-(1,6·10⁻² et 0,11) ; `conj` échoue à C-chain (1,7·10⁻³) et aux deux C-direct (8,1·10⁻⁵ et 1,7·10⁻²). Comme prévu.
+Mutants (`pb2_mutant_realD_output.txt`, `pb2_mutant_conj_output.txt`) : `realD` échoue à C-chain (1,7·10⁻³) et aux deux C-direct
+(8,1·10⁻⁵ et 1,7·10⁻²) ; `conj` échoue à C-chain (2,5·10⁻²) et aux deux C-direct (1,6·10⁻² et 0,11). Comme prévu.
+(Erratum : la première version de ce paragraphe intervertissait les chiffres des deux mutants ; relevé par la V2, D1.)
 
 À noter pour la V2 : C-deriv, C-t₀, C-pos et C-false passent aussi sous mutant (ils ne testent pas le poids contre une référence
 extérieure) ; seuls C-chain et C-direct discriminent, ce qui est conforme au protocole (§4, dernière ligne).
@@ -97,7 +98,7 @@ La table (150 Mo) n'est pas versionnée (§8) ; ses empreintes sont dans `PB/PB2
 - Krawczyk ne fait varier que (φ₃, φ₅) ; les quatre autres phases sont des nombres exacts. C'est un énoncé d'existence en un point
   du tore, ce qui suffit pour Righetti Th. B.
 - Le pont de Righetti (Th. B) est un théorème publié, ni refait ni formalisé ici.
-- V2 demandée à agy (VR-28), selon l'addendum §8.
+- V2 faite par agy (VR-28) : accept_with_notes (§9).
 
 ## 7. Reproduire
 
@@ -113,3 +114,27 @@ python -I PB/pb2_stageB.py cert 3,5,11,17,29,41 1.855 table start.json cert.json
 - Aucun « σ_C = 1,86 » : le certificat porte sur σ₀ = 1,855 et sur T* seulement.
 - Rien sur le tore entier, ni sur CsCl ou ZnS.
 - Rien dans `paper/`.
+
+## 9. V2 agy (VR-28) : accept_with_notes
+
+Rapport : `PB/V2_agy_PB2_B/REPORT.md` (Gemini, autre famille ; worktree séparé, son propre code, sans importer `pb2_stageB.py`).
+
+- **Recalculé indépendamment, tout concorde.** Facteur local et identité des chaînes (300/300 identités rationnelles exactes, sommes
+  Arb ≤ 7·10⁻⁵⁹) ; empreintes et structure des 84 fichiers de la table ; 502 Ψ_a recalculés à 160 bits (graine 2026122901, dont
+  a = 0 et a = (q − 1)/2) : 502/502 boules qui se recouvrent ; côté direct (r₃ par `fmpz_poly`, N = 4 589 368) : F au départ et
+  bornes identiques à tous les chiffres imprimés ; **Krawczyk refait : échoue à 10⁻⁶, réussit à 10⁻⁵**, au centre publié comme au
+  centre arrondi à 13 chiffres du §1 (‖I − R J(X)‖_∞ ≤ 0,030). QERR, TAIL_D, TAIL_U et la symétrie sur les 720 nœuds jugés sains.
+- **D1 (moyen)** : chiffres des deux mutants intervertis au §3. **Corrigé** (erratum au §3).
+- **D2 (moyen)** : angles morts des contrôles. C-deriv ne teste que φ₃ et les milieux ; C-false ne teste qu'un point à 50 r ; un
+  mutant qui met QERR = TAIL = 0 passe tous les contrôles ; C-conj ne couvre que 40 nœuds à GLn = 8. Le certificat n'en dépend pas,
+  puisque la V2 a recalculé les bornes et la symétrie complète. **Retenu** pour le prochain protocole : un mutant « bornes nulles »
+  et un C-false à quelques r du zéro, comme contrôles permanents.
+- **D3 (mineur)** : durcissements de `pb2_stageB.py` (assertions s réel et GLn ≥ 2, `amax` sûr face aux NaN, `min` sur des boules).
+  Non appliqués ici, le script étant figé ; à reprendre au prochain gel. **D3.1 contesté** : la V2 dit que `--prec` serait ignoré
+  par les workers sous `spawn`. Vérifié ici : `spawn` transmet `sys.argv` ; avec `--prec=64`, les workers sortent `nan`
+  (64 bits ne suffisent pas), avec 128 des boules finies. L'option est donc bien appliquée.
+- **D4 (mineur)** : déjà déclarés (§4), et arrondis du centre sans effet (vérifié par la V2).
+- **Non vérifié par la V2** : les 1 667 071 autres entrées de la table (seulement empreintes, indexation et finitude), Righetti
+  Th. B, FLINT lui-même et les empreintes de la roue PyPI, l'exploration d'avant le gel.
+
+Aucun palier n'est posé : la promotion de ce résultat demande le verdict de Xav (AGENTS.md, règle 3).
