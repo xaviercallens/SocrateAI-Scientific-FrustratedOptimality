@@ -1,0 +1,2 @@
+a2 N=100000: no zero found on [1.75, 2.40]
+seconds 1602

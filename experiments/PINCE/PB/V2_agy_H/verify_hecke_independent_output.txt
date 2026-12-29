@@ -1,0 +1,73 @@
+[1] Computing exact integer r_3(n) up to M = 2,500,000 by two independent float-free methods...
+    FLINT fmpz_poly: 5.21s | Direct int64: 20.76s
+    Exact int64 SHA-256 match on all 2,500,001 entries (7e6aa4be9fddb4b8...): PASS
+    Gauss-Hurwitz 12*(H(4n) - 2*H(n)) exact match on 1 <= n <= 2,000 (0.90s): PASS
+    Float64 FFT audit at M = 2,000,000: max |fft_float - exact_int| = 1.455e-11, max r_3(n) = 36480, rint==exact: True
+
+[2] Checking (H) across ALL 248 odd primes p <= 1579 with p^2*n <= 2,500,000:
+    M = 1,000,000: 167 odd primes (3..997),   202,048 (p,n) pairs per weight x 5 weights = 1,010,240 checks -> 0 failures | nonzero b(n/p^2) hits: {'r3': 12082, 'nacl': 12082, 'cscl': 4835, 'zns': 3476, 'zns_chi2': 3476}
+    M = 2,000,000: 222 odd primes (3..1409),   404,216 (p,n) pairs per weight x 5 weights = 2,021,080 checks -> 0 failures | nonzero b(n/p^2) hits: {'r3': 24159, 'nacl': 24159, 'cscl': 9664, 'zns': 6945, 'zns_chi2': 6945}
+    M = 2,500,000: 248 odd primes (3..1579),   505,317 (p,n) pairs per weight x 5 weights = 2,526,585 checks -> 0 failures | nonzero b(n/p^2) hits: {'r3': 30198, 'nacl': 30198, 'cscl': 12081, 'zns': 8683, 'zns_chi2': 8683}
+
+[3] Targeted exact int64 test of b(n/p^2) != 0 branch for ALL odd p <= 47 (up to p^2*n = 78,074,896):
+    r2_big[0..20,000,000] built & 406 high-p^4 checks up to p^2*n = 78,074,896 completed in 1.70s: 0 failures
+    nonzero b(n/p^2) hits across all 14 primes p <= 47: {'r3': 77, 'nacl': 77, 'cscl': 56, 'zns': 42, 'zns_chi2': 42}
+    +p false-arm failures across all 14 primes p <= 47: {'r3': 77, 'nacl': 77, 'cscl': 56, 'zns': 42, 'zns_chi2': 42}
+
+[4] Verifier's OWN 5 false arms (p <= 47, p^2*n <= 2,000,000):
+  * FA1_sign_outside: (-1)^lambda placed OUTSIDE Legendre symbol: -(n/p) instead of (-n/p)
+      r3       : failures =   71,943 | failed primes (6/14) = [5, 13, 17, 29, 37, 41] | zero-diff primes = [3, 7, 11, 19, 23, 31, 43, 47]
+      nacl     : failures =   71,943 | failed primes (6/14) = [5, 13, 17, 29, 37, 41] | zero-diff primes = [3, 7, 11, 19, 23, 31, 43, 47]
+      cscl     : failures =   28,787 | failed primes (6/14) = [5, 13, 17, 29, 37, 41] | zero-diff primes = [3, 7, 11, 19, 23, 31, 43, 47]
+      zns      : failures =   20,693 | failed primes (6/14) = [5, 13, 17, 29, 37, 41] | zero-diff primes = [3, 7, 11, 19, 23, 31, 43, 47]
+      zns_chi2 : failures =   20,693 | failed primes (6/14) = [5, 13, 17, 29, 37, 41] | zero-diff primes = [3, 7, 11, 19, 23, 31, 43, 47]
+  * FA2_p_power_mid: Wrong middle power p^lambda = p instead of p^{lambda-1} = 1: (p + 1 - p*(-n/p))*b(n) - p*b(n/p^2)
+      r3       : failures =  247,787 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      nacl     : failures =  247,787 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      cscl     : failures =   99,139 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      zns      : failures =   71,259 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      zns_chi2 : failures =   71,259 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+  * FA3_no_legendre: Omitting middle Gauss-sum term: (p + 1)*b(n) - p*b(n/p^2)
+      r3       : failures =  247,787 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      nacl     : failures =  247,787 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      cscl     : failures =   99,139 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      zns      : failures =   71,259 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+      zns_chi2 : failures =   71,259 | failed primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | zero-diff primes = []
+  * FA4_unit_sub: Wrong 3rd-term power p^{lambda-1}=1 instead of p^{k-2}=p: (p + 1 - (-n/p))*b(n) - b(n/p^2)
+      r3       : failures =   24,159 | failed primes (11/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] | zero-diff primes = [41, 43, 47]
+      nacl     : failures =   24,159 | failed primes (11/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] | zero-diff primes = [41, 43, 47]
+      cscl     : failures =    9,664 | failed primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | zero-diff primes = [29, 31, 37, 41, 43, 47]
+      zns      : failures =    6,945 | failed primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | zero-diff primes = [29, 31, 37, 41, 43, 47]
+      zns_chi2 : failures =    6,945 | failed primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | zero-diff primes = [29, 31, 37, 41, 43, 47]
+  * FA5_undoubled_2n: Undoubled sublattice weight [2|n]r3(n/2) - [n=3 mod 8]r3(n) violating 4=2^2 in Section 3
+      total failures = 103,396; failed on p = [3, 5, 11, 13, 19, 29, 37, 43] (p ≡ ±3 mod 8); held on p = [7, 17, 23, 31, 41, 47] (p ≡ ±1 mod 8, where (2/p)=+1)
+
+[5] Audit of HECKE.md Section 4 false arms (BF1, BF2, BF3) and p = 2 at M = 2,000,000:
+  * BF1_pos_leg: (n/p) instead of (-n/p)
+      r3       : failures =  175,844 | active primes (8/14) = [3, 7, 11, 19, 23, 31, 43, 47] | silent primes = [5, 13, 17, 29, 37, 41]
+      nacl     : failures =  175,844 | active primes (8/14) = [3, 7, 11, 19, 23, 31, 43, 47] | silent primes = [5, 13, 17, 29, 37, 41]
+      cscl     : failures =   70,352 | active primes (8/14) = [3, 7, 11, 19, 23, 31, 43, 47] | silent primes = [5, 13, 17, 29, 37, 41]
+      zns      : failures =   50,566 | active primes (8/14) = [3, 7, 11, 19, 23, 31, 43, 47] | silent primes = [5, 13, 17, 29, 37, 41]
+      zns_chi2 : failures =   50,566 | active primes (8/14) = [3, 7, 11, 19, 23, 31, 43, 47] | silent primes = [5, 13, 17, 29, 37, 41]
+  * BF2_plus_p: +p*b(n/p^2) instead of -p*b(n/p^2)
+      r3       : failures =   24,159 | active primes (11/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] | silent primes = [41, 43, 47]
+      nacl     : failures =   24,159 | active primes (11/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37] | silent primes = [41, 43, 47]
+      cscl     : failures =    9,664 | active primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | silent primes = [29, 31, 37, 41, 43, 47]
+      zns      : failures =    6,945 | active primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | silent primes = [29, 31, 37, 41, 43, 47]
+      zns_chi2 : failures =    6,945 | active primes (8/14) = [3, 5, 7, 11, 13, 17, 19, 23] | silent primes = [29, 31, 37, 41, 43, 47]
+  * BF3_p_minus_1: (p - 1 - (-n/p))*b(n) - p*b(n/p^2)
+      r3       : failures =  330,646 | active primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | silent primes = []
+      nacl     : failures =  330,646 | active primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | silent primes = []
+      cscl     : failures =  132,274 | active primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | silent primes = []
+      zns      : failures =   95,074 | active primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | silent primes = []
+      zns_chi2 : failures =   95,074 | active primes (14/14) = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] | silent primes = []
+
+[6] Check p = 2 behavior (4*n <= 2,000,000):
+    r3(4n) == r3(n) for all 1 <= n <= 500,000: True
+    r3       : b(4n) != b(n) count =       0 | naive p=2 (H) failures = 312,500
+    nacl     : b(4n) != b(n) count = 187,500 | naive p=2 (H) failures = 359,375
+    cscl     : b(4n) != b(n) count = 312,500 | naive p=2 (H) failures = 390,625
+    zns      : b(4n) != b(n) count = 234,375 | naive p=2 (H) failures = 261,719
+    zns_chi2 : b(4n) != b(n) count = 234,375 | naive p=2 (H) failures = 261,719
+
+ALL INDEPENDENT CHECKS PASSED in 36.13s.
