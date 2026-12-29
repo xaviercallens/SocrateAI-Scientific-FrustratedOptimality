@@ -783,6 +783,8 @@ Three literature and analogy sweeps produced eight ranked hypotheses, written do
 \end{itemize}
 H1 links the two indices on a natural finite family (we found no earlier such link in the sources we read): in $\mathrm{II}_{24}$ the scale-optimal lattice is the arithmetically most frustrated one. H2 is a scale-side counterpart: a two-scale potential that is completely monotone can have a lattice ground state that is neither FCC nor BCC.
 
+\paragraph{Sign changes of the inverted Niemeier sums (added on 29 December 2026).} Write $1/Z_h(s)=\sum m(n)n^{-s}$ for the Dirichlet inverse of the lattice sum of a Niemeier lattice of Coxeter number $h$ and $M_h(x)=\sum_{n\le x}m(n)$. An exact count up to $x=10^6$ finds between $173$ and $16\,996$ sign changes for $h=2,\dots,8$ and exactly one (at $n=2$) for each value $h\ge9$. Landau's theorem, together with a complex zero of $Z_h$ certified in ball arithmetic and a certificate that no real zero lies to its right, shows that $M_h$ nevertheless changes sign infinitely often for $h=2,\dots,9$ (\texttt{experiments/L3\_landau}; checked by a model of another family, accepted with corrections; Tier B proposed for the certificates, not set). The case $h\ge10$ is \emph{not} claimed here: a proof for all heights and a law for the number of zeros responsible are under review, and their method is classical \cite{BJ48}.
+
 \section{Large-scale geometry of dual-scale ground states (F11--F12)}\label{sec:geom}
 This section concerns the self-dual two-scale Gaussian $f_a(r^2)=e^{-\pi a r^2}+a^{-3/2}e^{-\pi r^2/a}$. It is completely monotone in $r^2$. For a three-dimensional lattice $L$ of covolume one, Poisson summation turns its lattice energy into $\theta_L(a)+\theta_{L^*}(a)$, up to a constant. Every item below was checked by an independent verifier who re-ran the computations, and every verdict was ``accept with notes''; the reports are in \texttt{experiments/F11\_rust\_phase} and \texttt{experiments/F12\_tropical}. Luo and Wei~\cite{LW26} leave open the case of Gaussian mixtures whose support crosses the FCC/BCC transition. We found no lattice ground state other than FCC or BCC for a completely monotone potential in dimension three in the sources we read. That is not a novelty claim.
 \begin{itemize}
@@ -1227,5 +1229,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{CKS09} Cohn, Kumar, Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116; arXiv:0911.2169.
 \bibitem{NakRMJ23} T.~Nakamura, \emph{On zeros of bilateral Hurwitz and periodic zeta and zeta star functions}, Rocky Mountain J.\ Math.\ 53 (2023) 157--176 (abstract read).
 \bibitem{PT21} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull.\ London Math.\ Soc.\ 53 (2021) 792--797; arXiv:2004.09765.
+\bibitem{BJ48} V.~Borchsenius, B.~Jessen, \emph{Mean motions and values of the Riemann zeta function}, Acta Math. 80 (1948) 97--166.
+
 \end{thebibliography}
 \end{document}
