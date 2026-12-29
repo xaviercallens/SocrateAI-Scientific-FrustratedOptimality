@@ -106,8 +106,9 @@ Sepulcre–Vidal. C'est une lecture, sans calcul.
 - Contre-vérification : lecture indépendante par agy.
 - **Issue (VR-29) : prédiction tenue pour les quatre sources lues** (aucune ne traite une somme ternaire ou chargée), **mais le
   bras faux mord par une autre source** : Proskurin (2011) donne une borne basse numérique de σ* pour la fonction d'Epstein
-  ternaire non chargée. La revendication est donc ramenée à « sommes chargées, et bornes certifiées ». **À proposer à Xav** :
-  citer Proskurin dans l'article 1, §5 (changement dans `paper/`, accord à demander).
+  ternaire non chargée. La revendication est donc ramenée à « sommes chargées, et bornes certifiées ». **Fait le 29 déc.**,
+  avec l'accord écrit de Xav (« Oui va y et fusionne », 18 h 54) : Proskurin cité dans l'article 1, §5 (EN, FR ; Pr11, Pr15, marqués
+  † et « lu par le vérificateur, pas par nous »).
 
 **P-C (recherche, plus risquée). σ* exact pour NaCl par une structure locale.** Le poids de Hecke tordu de PB2 (`pb2_stageB.py`)
 se factorise prime par prime sur les chaînes p^j m. Cela ressemble à un produit eulérien « par classe de m ». Question : la
