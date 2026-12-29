@@ -1,0 +1,224 @@
+=== ORIGINAL_SeriesCriterion (<checkout>/experiments/CV1_certificats_duaux/lean/SeriesCriterion.lean) ===
+EXIT_CODE=0
+
+=== COPY_WITH_PRINT_AXIOMS (<OUT>/lean_check/SeriesCriterion_axioms.lean) ===
+'Convergence.series_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convergence.cycle_certificate_psd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convergence.equal_weights_not_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+
+=== EXISTING_M1 (<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean) ===
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:40:35: error: Application type mismatch: The argument
+  this
+has type
+  (a * ∑ j ∈ range n, 1 / w j) * ∑ j ∈ range n, 1 / w j ≤ 1 * ∑ j ∈ range n, 1 / w j
+but is expected to have type
+  (a * ∑ j ∈ range n, w j) * ∑ i ∈ range n, 1 / w i ≤ 1 * ∑ i ∈ range n, 1 / w i
+in the application
+  le_of_mul_le_mul_right this
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:41:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ range n, 1 / w i
+in the target expression
+  a * ∑ j ∈ range n, w j ≤ 1
+
+case mp.inr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+hpos : ∀ j ∈ range n, 0 < 1 / w j
+h : ∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2
+hS : ∑ j ∈ range n, w j * (1 / w j) ^ 2 = ∑ j ∈ range n, 1 / w j
+h1 : a * (∑ j ∈ range n, 1 / w j) ^ 2 ≤ ∑ j ∈ range n, 1 / w j
+hS0 : 0 = ∑ i ∈ range n, 1 / w i
+⊢ a * ∑ j ∈ range n, w j ≤ 1
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:60:74: error: Application type mismatch: The argument
+  hcrit
+has type
+  a * ∑ j ∈ range n, w j ≤ 1
+but is expected to have type
+  a * ∑ j ∈ range n, 1 / w j ≤ 1
+in the application
+  mul_le_mul_of_nonneg_left hcrit
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a * ∑ j ∈ range n, w j ≤ 1
+in the target expression
+  (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j ≤ 1
+
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+⊢ (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j ≤ 1
+EXIT_CODE=1
+
+=== EXISTING_M2 (<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M2_strict.lean) ===
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M2_strict.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a * ∑ j ∈ range n, 1 / w j ≤ 1
+in the target expression
+  (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j < 1
+
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+⊢ (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j < 1
+EXIT_CODE=1
+
+=== EXISTING_M3 (<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M3_one_bond.lean) ===
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M3_one_bond.lean:92:27: error: mod_cast has type
+  1 ≤ n
+but is expected to have type
+  2 ≤ n
+EXIT_CODE=1
+
+=== NEW_M4_weakest_bond_sufficient (<OUT>/lean_check/M4_weakest_bond_sufficient.lean) ===
+<OUT>/lean_check/M4_weakest_bond_sufficient.lean:20:4: error: linarith failed to find a contradiction
+case mp
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ
+j : ℕ
+hj : j < n
+h1 : 0 ≤ cycleForm n w a fun k => if k ≤ j then 0 else 1
+a✝ : w j < a
+⊢ False
+failed
+<OUT>/lean_check/M4_weakest_bond_sufficient.lean:23:4: error: linarith failed to find a contradiction
+case mpr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ j < n, a ≤ w j
+φ : ℕ → ℝ
+a✝ : ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2 - a * (φ n - φ 0) ^ 2 < 0
+⊢ False
+failed
+EXIT_CODE=1
+
+=== NEW_M5_nonneg_weights_div_zero (<OUT>/lean_check/M5_nonneg_weights_div_zero.lean) ===
+<OUT>/lean_check/M5_nonneg_weights_div_zero.lean:13:72: error: Application type mismatch: The argument
+  hw j (mem_range.mp hj)
+has type
+  0 ≤ w j
+but is expected to have type
+  0 < w j
+in the application
+  one_div_pos.mpr (hw j (mem_range.mp hj))
+<OUT>/lean_check/M5_nonneg_weights_div_zero.lean:17:4: error: linarith failed to find a contradiction
+case mp
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 ≤ w j
+a : ℝ
+ha : 0 ≤ a
+hpos : ∀ j ∈ range n, 0 < 1 / w j
+h : ∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2
+h1 : a * (∑ j ∈ range n, 1 / w j) ^ 2 ≤ ∑ j ∈ range n, w j * (1 / w j) ^ 2
+a✝ : 1 < a * ∑ j ∈ range n, 1 / w j
+⊢ False
+failed
+<OUT>/lean_check/M5_nonneg_weights_div_zero.lean:19:4: error: linarith failed to find a contradiction
+case mpr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 ≤ w j
+a : ℝ
+ha : 0 ≤ a
+hpos : ∀ j ∈ range n, 0 < 1 / w j
+hcrit : a * ∑ j ∈ range n, 1 / w j ≤ 1
+d : ℕ → ℝ
+a✝ : ∑ j ∈ range n, w j * d j ^ 2 < a * (∑ j ∈ range n, d j) ^ 2
+⊢ False
+failed
+EXIT_CODE=1
+
+=== NEW_M6_off_by_one_closing_vertex (<OUT>/lean_check/M6_off_by_one_closing_vertex.lean) ===
+<OUT>/lean_check/M6_off_by_one_closing_vertex.lean:59:4: error: linarith failed to find a contradiction
+case mp
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ
+d : ℕ → ℝ
+h1 : 0 ≤ ∑ x ∈ range n, w x * d x ^ 2 - a * (∑ j ∈ range (n - 1), d j) ^ 2
+a✝ : ∑ j ∈ range n, w j * d j ^ 2 < a * (∑ j ∈ range n, d j) ^ 2
+⊢ False
+failed
+<OUT>/lean_check/M6_off_by_one_closing_vertex.lean:64:4: error: linarith failed to find a contradiction
+case mpr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2
+φ : ℕ → ℝ
+h1 : a * (φ n - φ 0) ^ 2 ≤ ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2
+a✝ : ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2 - a * (φ (n - 1) - φ 0) ^ 2 < 0
+⊢ False
+failed
+EXIT_CODE=1
+
+=== MACHINE_REFUTATIONS_M1_TO_M6 (<OUT>/lean_check/Counterexamples_verified.lean) ===
+<OUT>/lean_check/Counterexamples_verified.lean:27:4: error: No goals to be solved
+<OUT>/lean_check/Counterexamples_verified.lean:30:2: error: No goals to be solved
+<OUT>/lean_check/Counterexamples_verified.lean:26:10: warning: This simp argument is unused:
+  Finset.sum_range_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<OUT>/lean_check/Counterexamples_verified.lean:29:8: warning: This simp argument is unused:
+  Finset.sum_range_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hlhs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<OUT>/lean_check/Counterexamples_verified.lean:62:19: warning: This simp argument is unused:
+  Finset.sum_range_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cycleForm] at hlhs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<OUT>/lean_check/Counterexamples_verified.lean:70:44: error: unsolved goals
+h :
+  ∀ (n : ℕ) (w : ℕ → ℝ),
+    (∀ j < n, 0 ≤ w j) →
+      ∀ (a : ℝ),
+        0 ≤ a →
+          ((∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2) ↔
+            a * ∑ j ∈ range n, 1 / w j ≤ 1)
+hinst : (∀ (d : ℕ → ℝ), 1 * (∑ j ∈ range 1, d j) ^ 2 ≤ ∑ j ∈ range 1, 0 * d j ^ 2) ↔ 1 * ∑ j ∈ range 1, 1 / 0 ≤ 1
+hrhs : 1 * ∑ j ∈ range 1, 1 / 0 ≤ 1
+hlhs : 1 ≤ 0
+⊢ False
+<OUT>/lean_check/Counterexamples_verified.lean:90:2: error: No goals to be solved
+<OUT>/lean_check/Counterexamples_verified.lean:89:8: warning: This simp argument is unused:
+  Finset.sum_range_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hrhs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ConvergenceAudit.M1_is_false' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ConvergenceAudit.M2_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceAudit.M3_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceAudit.M4_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceAudit.M5_is_false' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ConvergenceAudit.M6_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=1
+
