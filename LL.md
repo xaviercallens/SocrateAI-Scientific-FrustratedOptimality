@@ -347,3 +347,13 @@ grand) n'a jamais échoué, parce que R(u) décroît bien plus vite que la borne
 après avoir mesuré sa convergence sur un cas déjà certifié de la même famille, pas en recopiant celui du lot précédent ; un échec
 de contrôle figé se rapporte tel quel, et on ne le remplace que par un addendum daté avant le calcul de la prédiction ; un bras faux
 qui ne mord pas se dit, sans changer la borne.** Fichiers : `experiments/PINCE/ADDENDUM_PB_ZNS2b_2026-12-28.md`, `RESULT_PB_ZNS.md` §6–7.
+
+## LL-51 (29 déc. 2026) — un script figé se lance de bout en bout avant le tag
+
+PINCE-PB2, étage B : `pb2_stageB.py` a été figé (tag `prereg/PINCE-PB2-B`) avec trois appels `acb.conj()`, méthode que python-flint 0.9.0 n'a pas (c'est `conjugate()`). Le script figé plantait donc dès C-conj et dans F ; les contrôles n'ont pu tourner qu'après correction. La correction a d'abord été faite sur une seule machine sans être poussée ; quand celle-ci est tombée, il a fallu la refaire. **Règle : avant de poser un tag `prereg/`, chaque mode du script figé (contrôles, table, certificat) se lance au moins une fois sur un cas minuscule, avec la version de bibliothèque de `repro/requirements.lock` ; toute correction après le gel est poussée tout de suite et déclarée dans le RESULT.** Correction : `experiments/PINCE/PB/pb2_stageB.py`, `RESULT_PB2_B.md` §4.
+
+## LL-52 (29 déc. 2026) — verdict de palier pour PB2 étape B, donné par Xav
+
+Xav, dans le fil du projet, 29 déc. 2026, 18 h 18 (heure de Paris), en réponse à la demande de fusionner la PR 80 et de poser le palier : « Oui fusionne j accepte le pallier ». C'est un verdict humain (AGENTS.md, règle 3), pas une relecture humaine des calculs.
+
+**PB2 étape B** (`experiments/PINCE/RESULT_PB2_B.md`) — **tier B** : existence d'un zéro de F_φ(1,855) sur T* = {3, 5, 11, 17, 29, 41}, certifiée en Arb par Krawczyk 2D (r = 10⁻⁵), script et sorties archivés, recalculée par une autre famille (agy, VR-28, accept_with_notes). **Conséquence** σ*(NaCl) ≥ 1,855, donc PB2 tranchée **oui** et pince de NaCl [1,855 ; 2,24] : tier B **sous** le théorème B de Righetti (énoncé lu dans arXiv:1601.05212 ; Bohr 1918 non lu ; non formalisé en Lean) et la relation de Hecke (`PB/HECKE.md`, VR-26). Si l'un de ces deux appuis tombe, la conséquence retombe en C ; le certificat lui-même reste B.

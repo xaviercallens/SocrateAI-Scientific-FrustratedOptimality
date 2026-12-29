@@ -1,0 +1,68 @@
+{
+  "CLEAN": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "realD": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "conj": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "bad_deriv_p3": {
+    "C-deriv": false,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "bad_deriv_p5": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "bad_pole": {
+    "C-deriv": true,
+    "C-t0": false,
+    "C-pos": false,
+    "C-false": true
+  },
+  "no_conj_sym": {
+    "C-deriv": true,
+    "C-t0": false,
+    "C-pos": false,
+    "C-false": true
+  },
+  "bad_scale": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "zero_bounds": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "kraw_drop_M": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  },
+  "kraw_no_box": {
+    "C-deriv": true,
+    "C-t0": true,
+    "C-pos": true,
+    "C-false": true
+  }
+}
