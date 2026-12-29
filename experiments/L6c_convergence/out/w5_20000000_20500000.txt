@@ -1,0 +1,11 @@
+# scan t0=20000000 t1=20500000 dt=0.04 lines: h=10 sigma=11.516527294, h=12 sigma=11.612969403, h=13 sigma=11.647992054, h=14 sigma=11.677182561, h=16 sigma=11.723092469, h=18 sigma=11.757580050, h=22 sigma=11.805982176, h=25 sigma=11.831306417, h=30 sigma=11.861531212, h=46 sigma=11.912309489
+END h=10 sigma=11.516527294 w=-1.531136 cumulative_turns=-18649.2113 large_steps=8252 max|G|=60.6943
+END h=12 sigma=11.612969403 w=-2.037363 cumulative_turns=-72.0714 large_steps=54 max|G|=31.7075
+END h=13 sigma=11.647992054 w=-2.290476 cumulative_turns=-1.0475 large_steps=1 max|G|=25.7179
+END h=14 sigma=11.677182561 w=-2.543590 cumulative_turns=-0.0330 large_steps=0 max|G|=21.8233
+END h=16 sigma=11.723092469 w=-3.049817 cumulative_turns=-0.0174 large_steps=0 max|G|=17.1646
+END h=18 sigma=11.757580050 w=-3.556044 cumulative_turns=-0.0098 large_steps=0 max|G|=14.5318
+END h=22 sigma=11.805982176 w=-4.568498 cumulative_turns=-0.0032 large_steps=0 max|G|=11.7214
+END h=25 sigma=11.831306417 w=-5.327839 cumulative_turns=-0.0011 large_steps=0 max|G|=10.5609
+END h=30 sigma=11.861531212 w=-6.593407 cumulative_turns=0.0004 large_steps=0 max|G|=9.3900
+END h=46 sigma=11.912309489 w=-10.643223 cumulative_turns=0.0014 large_steps=0 max|G|=7.8302
