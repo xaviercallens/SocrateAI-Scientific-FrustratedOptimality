@@ -347,3 +347,7 @@ grand) n'a jamais échoué, parce que R(u) décroît bien plus vite que la borne
 après avoir mesuré sa convergence sur un cas déjà certifié de la même famille, pas en recopiant celui du lot précédent ; un échec
 de contrôle figé se rapporte tel quel, et on ne le remplace que par un addendum daté avant le calcul de la prédiction ; un bras faux
 qui ne mord pas se dit, sans changer la borne.** Fichiers : `experiments/PINCE/ADDENDUM_PB_ZNS2b_2026-12-28.md`, `RESULT_PB_ZNS.md` §6–7.
+
+## LL-51 (29 déc. 2026) — un script figé se lance de bout en bout avant le tag
+
+PINCE-PB2, étage B : `pb2_stageB.py` a été figé (tag `prereg/PINCE-PB2-B`) avec trois appels `acb.conj()`, méthode que python-flint 0.9.0 n'a pas (c'est `conjugate()`). Le script figé plantait donc dès C-conj et dans F ; les contrôles n'ont pu tourner qu'après correction. La correction a d'abord été faite sur une seule machine sans être poussée ; quand celle-ci est tombée, il a fallu la refaire. **Règle : avant de poser un tag `prereg/`, chaque mode du script figé (contrôles, table, certificat) se lance au moins une fois sur un cas minuscule, avec la version de bibliothèque de `repro/requirements.lock` ; toute correction après le gel est poussée tout de suite et déclarée dans le RESULT.** Correction : `experiments/PINCE/PB/pb2_stageB.py`, `RESULT_PB2_B.md` §4.
