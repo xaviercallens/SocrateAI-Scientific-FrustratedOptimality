@@ -72,9 +72,9 @@ avoir des bandes sans zéro sous σ*. Aucun texte du dépôt ne devrait écrire 
 
 ## 3. Propositions (chacune avec pré-enregistrement, contre-vérification et bras faux)
 
-**P-A. Citer Platt–Trudgian (et Spira) dans l'article 1.** Changement dans `paper/` : **demande l'accord écrit de Xav**, je n'y
-touche pas. Texte proposé pour §5 : « Torus boxes checked in interval arithmetic were used by Platt and Trudgian to certify
-zero-free half-planes of partial sums of ζ; our Theorem 1 applies the same idea to series without Euler product. »
+**P-A. Citer Platt–Trudgian dans l'article 1.** **Fait le 29 déc. 2026**, avec l'accord écrit de Xav (« Oui va y », 18 h 34) : §5 de
+`paper/article_charged_lattice_zeros.tex` et de sa traduction, référence PlT16, PDF recompilés (xelatex MiKTeX). Phrase ajoutée : « Torus boxes checked in interval arithmetic were used by Platt and Trudgian to certify
+zero-free half-planes of partial sums of ζ; Theorem 1 applies the same idea to series without Euler product. »
 - Contre-vérification : agy lit Platt–Trudgian §2 et confirme ou corrige l'analogie.
 - Bras faux : si agy juge que leur méthode couvre déjà notre lemme 8 (bornes B₁, B₂), la revendication de méthode de
   l'article 1 tombe, et pas seulement sa citation.
