@@ -86,7 +86,7 @@ Le premier bloc de svr2 avait été mesuré à 80 ms par a ; ici, 8 ms, sur tous
 charge) ; je ne l'ai pas analysée.
 
 La table (150 Mo) n'est pas versionnée (§8) ; ses empreintes sont dans `PB/PB2_B/table_SHA256SUMS.txt` (SHA-256 de ce fichier :
-46f044b8b34e8f18802f60382e9765bf0ef3fa9fa86cd2b72d0595ce88c98840). Elle se régénère par la commande du §7.
+60346ba931f8505a735142b2a15e5f9f3fe3e5c5c906d92a6c4547c03d50bff1). Elle se régénère par la commande du §7.
 
 ## 6. Ce qui n'est pas certifié, et ce que la V2 doit attaquer
 
