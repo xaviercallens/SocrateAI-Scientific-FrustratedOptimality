@@ -1,0 +1,41 @@
+{
+  "controls": {
+    "C_fourier_max_diff": "[2.02297e-74 +/- 1.14e-80]",
+    "C_direct_diff": "[2.66760e-13 +/- 3.70e-19]",
+    "C_direct_tail_bound": "[0.000900000 +/- 3e-14]",
+    "C_deriv_diff": "[9.17374e-13 +/- 2.77e-19]",
+    "C_mutant_real_D_diff": "[0.0172037 +/- 2.04e-8]"
+  },
+  "demo_nacl_T_3_5_11_sigma_1.70": {
+    "q": 165,
+    "theta_cache_seconds": 6.77,
+    "phi0_rad": [
+      "-2.46356949276515147",
+      "-2.92494504399044226",
+      "2.67000000000000000"
+    ],
+    "abs_F_at_phi0_upper": "[7.6666955e-33 +/- 1.78e-41]",
+    "naive_uncentered_winding_swallows_zero": true,
+    "cert_A_krawczyk": {
+      "box_radius": "1e-6",
+      "max_K_offset": "[6.4291684e-10 +/- 4.43e-19]",
+      "det_J_box": "[0.558 +/- 5.88e-4]",
+      "certified": true
+    },
+    "cert_B_centered_winding": {
+      "segments": 16,
+      "zero_free_boundary": true,
+      "winding_ball": "[1.00000000000 +/- 3e-17]",
+      "certified": true
+    },
+    "cert_C_point_only_kantorovich": {
+      "H_max_d2F": "[3358.6205 +/- 4.56e-5]",
+      "beta_invJ_fro": "[2.5096353 +/- 3.24e-8]",
+      "eta_newton_step": "[1.7311451e-32 +/- 6.59e-41]",
+      "h_kantorovich": "[4.1271477e-28 +/- 3.52e-36]",
+      "certified_root_radius": "[1.7311451e-32 +/- 6.59e-41]",
+      "certified": true
+    }
+  },
+  "elapsed_seconds": 10.82
+}

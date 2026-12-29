@@ -1,0 +1,66 @@
+=== VR-27 STEP 1: PREREGISTRATION & PROTOCOL DEVIATION AUDIT ===
+HEAD commit           : 1b77fcd055a0e7718c3404228d49605c4302e739
+Tag object            : 0b7a7351d7505bd00cf671f1aa4b151381d348e3
+Tag target commit     : 487d60b512b8fb4e08775e4c826c874a5e961828
+Tag is ancestor of HEAD: True
+x_complex / RESULT_PB2_X files at tag commit: []
+
+--- Chronological Commit Timeline Touching PB2 Files ---
+487d60b | 2026-12-28 22:51:35 +0100 | PINCE PB2 stage X (complex angles): frozen protocol before any computation
+    A	experiments/PINCE/ADDENDUM_PB2_X_2026-12-28.md
+    A	experiments/PINCE/ADDENDUM_PB2_X_2026-12-28.md.sha256
+b0de565 | 2026-12-28 23:48:59 +0100 | PINCE-PB: proof of the Hecke relation of r3 (Shimura T_{p^2}, dim M_3/2(G0(4)) = 1), exact check with false arms; PB2 stage-X search script
+    A	experiments/PINCE/PB/x_complex.py
+70b0611 | 2026-12-28 23:55:10 +0100 | PINCE PB2 stage X: complex angles, NaCl sigma_C ~ 1.851 (>= 1.85 narrowly), CsCl 2.135, ZnS 1.997; A2 control clean
+    A	experiments/PINCE/PB/x_complex_a2_100000.json
+    A	experiments/PINCE/PB/x_complex_cscl_100000.json
+    A	experiments/PINCE/PB/x_complex_cscl_100000_output.txt
+    A	experiments/PINCE/PB/x_complex_cscl_200000.json
+    A	experiments/PINCE/PB/x_complex_cscl_200000_output.txt
+    A	experiments/PINCE/PB/x_complex_nacl_100000.json
+    A	experiments/PINCE/PB/x_complex_nacl_100000_output.txt
+    A	experiments/PINCE/PB/x_complex_nacl_200000.json
+    A	experiments/PINCE/PB/x_complex_nacl_200000_output.txt
+    A	experiments/PINCE/PB/x_complex_zns_100000.json
+    A	experiments/PINCE/PB/x_complex_zns_100000_output.txt
+    A	experiments/PINCE/PB/x_complex_zns_200000.json
+    A	experiments/PINCE/PB/x_complex_zns_200000_output.txt
+    A	experiments/PINCE/RESULT_PB2_X.md
+1b77fcd | 2026-12-29 00:12:16 +0100 | PINCE-PB Hecke: V2 agy VR-26 accept_with_notes archived; F1-F4 fixed (exit code, fourth false arm, 2-twisted ZnS weight, attribution)
+    M	experiments/PINCE/PB/x_complex.py
+    A	experiments/PINCE/PB/x_complex_a2_100000_lo1.05_output.txt
+    A	experiments/PINCE/PB/x_complex_a2_100000_output.txt
+
+Diff of ADDENDUM_PB2_X since tag: EMPTY (unchanged)
+ADDENDUM SHA-256 actual  : b635f3e715d6d3b95cffe2bd38c60a7e0dfd2d7ab91f55c0697b971220b36f0f
+ADDENDUM SHA-256 recorded: b635f3e715d6d3b95cffe2bd38c60a7e0dfd2d7ab91f55c0697b971220b36f0f
+
+--- Committed x_complex* Files in experiments/PINCE/PB/ ---
+  x_complex.py                               |  4074 B | sha256=bd971d1757cf...
+  x_complex_a2_100000.json                   |   136 B | sha256=f678dfbbcb0e... -> crystal=a2, N=100000, sigma_C=None
+  x_complex_a2_100000_lo1.05_output.txt      |     0 B | sha256=e3b0c44298fc... -> [EMPTY 0-BYTE FILE]
+  x_complex_a2_100000_output.txt             |    56 B | sha256=c0250e228fb4... -> 'a2 N=100000: no zero found on [1.75, 2.40]'
+  x_complex_cscl_100000.json                 |   439 B | sha256=8158555f3c4b... -> crystal=cscl, N=100000, sigma_C=2.13453125
+  x_complex_cscl_100000_output.txt           |   211 B | sha256=d7ef6b8b7ac2... -> 'cscl N=100000: sigma_C >= 2.1345 (no zero found at 2.1346); phases/pi at the zero: 2:-0.078 3:-0.221 5:+0.064 7:+0.569 11:+0.775 13:+0.068 17:-0.899 19:+0.776 23:+0.590 29:+0.037 31:+0.618 37:+0.079'
+  x_complex_cscl_200000.json                 |   441 B | sha256=106a93425ba2... -> crystal=cscl, N=200000, sigma_C=2.134765625
+  x_complex_cscl_200000_output.txt           |   211 B | sha256=4c281deb9a37... -> 'cscl N=200000: sigma_C >= 2.1348 (no zero found at 2.1348); phases/pi at the zero: 2:-0.079 3:-0.224 5:+0.065 7:+0.564 11:+0.772 13:+0.070 17:-0.895 19:+0.772 23:+0.579 29:+0.039 31:+0.601 37:+0.084'
+  x_complex_nacl_100000.json                 |   453 B | sha256=71cdc4af357a... -> crystal=nacl, N=100000, sigma_C=1.8508593750000002
+  x_complex_nacl_100000_output.txt           |   211 B | sha256=d1c8a26f67e3... -> 'nacl N=100000: sigma_C >= 1.8509 (no zero found at 1.8509); phases/pi at the zero: 2:+0.019 3:-0.598 5:+0.942 7:-0.134 11:-0.984 13:+0.044 17:-0.999 19:-0.259 23:-0.373 29:+0.932 31:-0.073 37:+0.012'
+  x_complex_nacl_200000.json                 |   445 B | sha256=05a426ecea07... -> crystal=nacl, N=200000, sigma_C=1.851015625
+  x_complex_nacl_200000_output.txt           |   212 B | sha256=98be5ae9ce8e... -> 'nacl N=200000: sigma_C >= 1.8510 (no zero found at 1.8511); phases/pi at the zero: 2:+0.019 3:-0.598 5:+0.941 7:-0.135 11:-0.982 13:+0.047 17:-0.999 19:-0.309 23:-0.378 29:+0.932 31:-0.075 37:+0.013'
+  x_complex_zns_100000.json                  |   441 B | sha256=43c5598bb83e... -> crystal=zns, N=100000, sigma_C=1.9953125
+  x_complex_zns_100000_output.txt            |   210 B | sha256=32d02342f004... -> 'zns N=100000: sigma_C >= 1.9953 (no zero found at 1.9954); phases/pi at the zero: 2:-0.164 3:-0.611 5:+0.195 7:+0.152 11:+0.423 13:+0.111 17:-0.941 19:+0.397 23:+0.193 29:+0.194 31:+0.161 37:+0.107'
+  x_complex_zns_200000.json                  |   442 B | sha256=494330d6235e... -> crystal=zns, N=200000, sigma_C=1.996640625
+  x_complex_zns_200000_output.txt            |   210 B | sha256=1215c309b221... -> 'zns N=200000: sigma_C >= 1.9966 (no zero found at 1.9967); phases/pi at the zero: 2:-0.165 3:-0.617 5:+0.191 7:+0.151 11:+0.417 13:+0.109 17:-0.943 19:+0.390 23:+0.190 29:+0.166 31:+0.157 37:+0.101'
+
+=== SUMMARY OF PROTOCOL DEVIATIONS DETECTED ===
+- D1 [MEDIUM] (experiments/PINCE/PB/x_complex.py:58,68 & RESULT_PB2_X.md:23-24):
+    Negative control A2 was only run on [1.75, 2.40] and only at N=100,000, whereas frozen protocol §2 & §4 require N in {100,000, 200,000} and sigma >= 1.05 ([1.05, 2.40]). Low sigma near 1.05 is precisely where Dirichlet truncation errors peak.
+- D2 [MINOR] (experiments/PINCE/PB/x_complex_a2_100000_lo1.05_output.txt:1 & x_complex.py:58-79):
+    Commit 1b77fcd (whose message mentions only VR-26 Hecke) silently patched x_complex.py post-result to accept argv[3]=LO, added x_complex_a2_100000_output.txt (omitted in 70b0611), and committed an empty 0-byte file x_complex_a2_100000_lo1.05_output.txt (with no matching _lo1.05.json). Also line 68 still hardcodes 'no zero found on [1.75, 2.40]' even when LO != 1.75.
+- D3 [MINOR] (experiments/PINCE/PB/x_complex.py:42,63):
+    Undisclosed early-exit rule `elif last is not None and sig > last + 0.03: break` aborts the [LO, 2.40] scan after 4 consecutive grid steps without a zero (not in frozen protocol §2, which specifies scanning [1.75, 2.40] at step 0.01), and warm-starting prepends [warm] as a 66th start making per-sigma search path-dependent.
+- D4 [MINOR] (experiments/PINCE/PB/x_complex.py:25,41 vs ADDENDUM_PB2_X_2026-12-28.md:16):
+    Protocol §2 defines |F|_ref = sum_{n<=N} |b(n)| n^-sigma (unsmoothed), whereas x_complex.py:41 computes ref = sum_{n<=N} |b(n)| (1 - n/N)^2 n^-sigma (Riesz-smoothed). Since (1-n/N)^2 < 1, the code uses a strictly tighter tolerance than written.
+- D5 [MINOR] (experiments/PINCE/ADDENDUM_PB2_X_2026-12-28.md:10 vs PREREG_PINCE.md:64 & AGENTS.md:45):
+    PREREG_PINCE.md:64 specified scanning primes <= 29 (10 primes), whereas ADDENDUM_PB2_X froze 12 primes (2..37) before PB2 computation; preregistration lives in experiments/PINCE/ADDENDUM_PB2_X_2026-12-28.md rather than program.md (AGENTS.md Rule 5); RESULT_PB2_X.md:13 compares both N against sigma_R(200,000) only; and x_complex.py:76 formats both lo and hi to 4 decimals (`sigma_C >= 1.8509 (no zero found at 1.8509)`).

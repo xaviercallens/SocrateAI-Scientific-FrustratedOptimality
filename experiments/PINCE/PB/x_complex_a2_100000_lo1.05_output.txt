@@ -1,0 +1,3 @@
+a2 N=100000: no zero found on [1.05, 2.40]
+seconds 2875
+(the run printed "[1.75, 2.40]": a hard-coded label, fixed afterwards in x_complex.py; the grid started at 1.05, see the json)

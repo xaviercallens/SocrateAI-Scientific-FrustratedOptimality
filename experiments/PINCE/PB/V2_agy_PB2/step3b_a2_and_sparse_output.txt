@@ -1,0 +1,18 @@
+=== VR-27 STEP 3b: FULL [1.05, 2.40] A2 CONTROL (16 STARTS) & MINIMAL-CONDUCTOR SUBSETS ===
+  A2 (riesz2       , N= 50000, 136 pts in [1.05, 2.40], 16 starts): zeros = 0 [], min |F|/|F|_ref = 1.2155e-01 (at sigma=1.05) [25.5s]
+  A2 (riesz2       , N=100000, 136 pts in [1.05, 2.40], 16 starts): zeros = 0 [], min |F|/|F|_ref = 1.1960e-01 (at sigma=1.05) [30.7s]
+  A2 (riesz2       , N=200000, 136 pts in [1.05, 2.40], 16 starts): zeros = 0 [], min |F|/|F|_ref = 1.1774e-01 (at sigma=1.05) [37.1s]
+  A2 (unsmoothed_k0, N=100000, 136 pts in [1.05, 2.40], 16 starts): zeros = 0 [], min |F|/|F|_ref = 1.1595e-01 (at sigma=1.05) [30.8s]
+
+--- Minimal-Conductor Subsets T for NaCl Stage-B Certificate Design (N = 200,000) ---
+  T = [2, 3, 5, 11, 17, 29]          | q_odd =     81345 (mod=   325380) | sigma_C(200k) = 1.842384 (< 1.85)
+  T = [2, 3, 5, 7, 11, 17, 23, 29]   | q_odd =  13096545 (mod= 52386180) | sigma_C(200k) = 1.849808 (< 1.85)
+  T = [2, 3, 5, 11, 17, 19, 23, 29]  | q_odd =  35547765 (mod=142191060) | sigma_C(200k) = 1.845437 (< 1.85)
+  T = [2, 3, 5, 7, 11, 17, 19, 23, 29] | q_odd = 248834355 (mod=995337420) | sigma_C(200k) = 1.850742 (>= 1.85!)
+  T = [2, 3, 5, 11, 17, 29, 41]      | q_odd =   3335145 (mod= 13340580) | sigma_C(200k) = 1.862353 (>= 1.85!)
+  T = [3, 5, 11, 17, 29, 41]         | q_odd =   3335145 (mod=  3335145) | sigma_C(200k) = 1.860853 (>= 1.85!)
+  T = [3, 5, 11, 29, 41]             | q_odd =    196185 (mod=   196185) | sigma_C(200k) = 1.814551 (< 1.85)
+  T = [3, 5, 7, 11, 29, 41]          | q_odd =   1373295 (mod=  1373295) | sigma_C(200k) = 1.816059 (< 1.85)
+  T = [3, 5, 11, 17, 41, 43]         | q_odd =   4945215 (mod=  4945215) | sigma_C(200k) = 1.826938 (< 1.85)
+
+[DONE] Step 3b completed in 143.30s -> saved step3b_a2_and_sparse.json
