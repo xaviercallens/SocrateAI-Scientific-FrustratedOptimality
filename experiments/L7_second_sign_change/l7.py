@@ -13,7 +13,7 @@ def resid(b, g, gp, L): return 1/(complex(b, g)*KK*L*gp)
 low = []; reals = []; head = open(f"{OUT}/low_zeros.txt").readline()
 for l in open(f"{OUT}/low_zeros.txt"):
     v = l.split()
-    if v[0] == "REAL": reals.append((float(v[1]), 1/(float(v[1])*KK*float(v[5])*float(v[2]))))
+    if v[0] == "REAL": reals.append((float(v[1]), 1/(float(v[1])*KK*float(v[5])*float(v[3]))))   # colonnes : s, 0, Re G', Im G', Re L, Im L (une premiere version lisait la colonne 2 : division par zero, journal garde)
     if v[0] == "ZERO": low.append((float(v[1]), float(v[2]), resid(float(v[1]), float(v[2]), complex(float(v[3]), float(v[4])), complex(float(v[5]), float(v[6])))))
 nlow = int(head.split("zeros trouves :")[1].split(";")[0]); wind = float(head.split("2 pi :")[1])
 check("K-a (bas) zeros trouves = variation d'argument sur le bord", abs(wind - nlow) < 0.01, f"{nlow} zeros, variation {wind:.4f}")
@@ -34,7 +34,7 @@ def dedupe(zs):
         if any(abs(z[1]-q[1]) < 2e-3 and abs(z[0]-q[0]) < 2e-5 for q in out[-8:]): continue
         out.append(z)
     return out
-files = [f"{OUT}/pilot_300_20000.txt"] + sorted(glob.glob(f"{OUT}/census_*.txt"), key=lambda p: int(os.path.basename(p).split("_")[1]))
+files = [f"{OUT}/pilot_300_20000.txt"] + sorted(glob.glob(f"{OUT}/census_[0-9]*.txt"), key=lambda p: int(os.path.basename(p).split("_")[1]))
 high = []; worst = 0.0; covered = []
 print("\n fichier | droite : zeros trouves a droite / tours perdus")
 for p in files:

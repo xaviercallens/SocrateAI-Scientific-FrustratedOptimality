@@ -1,0 +1,10 @@
+K-a (bas) zeros trouves = variation d'argument sur le bord : PASS 340 zeros, variation 340.0000
+zero reel 11.445335562 ; A_r = -2.909756967e-04 ; autres zeros reels dans [10.5, 11.99] : []
+Traceback (most recent call last):
+  File "<repo>/experiments/L7_second_sign_change/l7.py", line 37, in <module>
+    files = [f"{OUT}/pilot_300_20000.txt"] + sorted(glob.glob(f"{OUT}/census_*.txt"), key=lambda p: int(os.path.basename(p).split("_")[1]))
+                                             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/experiments/L7_second_sign_change/l7.py", line 37, in <lambda>
+    files = [f"{OUT}/pilot_300_20000.txt"] + sorted(glob.glob(f"{OUT}/census_*.txt"), key=lambda p: int(os.path.basename(p).split("_")[1]))
+                                                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'done.txt'
