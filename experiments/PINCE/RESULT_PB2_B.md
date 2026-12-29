@@ -1,8 +1,8 @@
 # PB2, étage B (certificat d'un zéro complexe de NaCl) : résultat (29 déc. 2026)
 
 Producteur : Claude. Protocole figé avant tout calcul certifié : `ADDENDUM_PB2_B_2026-12-29.md`, tag `prereg/PINCE-PB2-B`
-(commit 27d67c1). Arithmétique par boules (Arb, python-flint 0.9.0). **Aucun palier posé** (AGENTS.md, règle 3). V2 agy (VR-28) :
-**accept_with_notes** (§9).
+(commit 27d67c1). Arithmétique par boules (Arb, python-flint 0.9.0). V2 agy (VR-28) : **accept_with_notes** (§9).
+**Palier B posé par Xav le 29 déc. 2026** (LL-52) ; la conséquence σ*(NaCl) ≥ 1,855 l'est sous Righetti Th. B.
 
 PB2 (PREREG, pari 50/50) : « avec des angles complexes, Re s₀ ≥ 1,85 pour NaCl ».
 
@@ -137,4 +137,4 @@ Rapport : `PB/V2_agy_PB2_B/REPORT.md` (Gemini, autre famille ; worktree séparé
 - **Non vérifié par la V2** : les 1 667 071 autres entrées de la table (seulement empreintes, indexation et finitude), Righetti
   Th. B, FLINT lui-même et les empreintes de la roue PyPI, l'exploration d'avant le gel.
 
-Aucun palier n'est posé : la promotion de ce résultat demande le verdict de Xav (AGENTS.md, règle 3).
+Palier B posé ensuite par Xav (LL-52).

@@ -32,5 +32,5 @@ chaque lot, publiée sur AMCP. L'import du cycle EPR et la proposition P3 attend
   ZnS avec premiers impairs {7, 11, 19} : σ* ≥ 1,855 (`RESULT_PB_ZNS.md`, tag `prereg/PINCE-PB-ZNS`), V2 due (VR-24).
   Torsion par 2 faite ensuite : T = {2, 3, 17}, σ*(ZnS) ≥ 1,93 (`RESULT_PB_ZNS.md` §5–8), V2 due (VR-25). Les trois cristaux ont
   leur pince fermée : NaCl [1,79 ; 2,24], CsCl [2,10 ; 2,310], ZnS [1,93 ; 2,200]. PB2 (angles complexes) reste ouvert.
-- G-PB2, 29 déc. : étage B de PB2 certifié sur T* = {3, 5, 11, 17, 29, 41} à σ₀ = 1,855 (`RESULT_PB2_B.md`) ; V2 agy (VR-28) accept_with_notes : NaCl passe à [1,855 ; 2,24] et PB2 est tranchée oui, sous Righetti Th. B ; palier à poser par Xav.
+- G-PB2, 29 déc. : étage B de PB2 certifié sur T* = {3, 5, 11, 17, 29, 41} à σ₀ = 1,855 (`RESULT_PB2_B.md`) ; V2 agy (VR-28) accept_with_notes : NaCl passe à [1,855 ; 2,24] et PB2 est tranchée oui, sous Righetti Th. B ; palier B posé par Xav (LL-52).
 - G-P4 : énoncé compilé, soumis à Xav.
