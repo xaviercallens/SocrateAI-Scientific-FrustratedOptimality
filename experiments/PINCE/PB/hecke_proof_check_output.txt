@@ -1,0 +1,27 @@
+r3: relation holds for all p in 3..47, p^2 n <= 2000000: True
+   false arm (n/p) for (-n/p): non-equivalent on p in [3, 7, 11, 19, 23, 31, 43, 47]; holds for [] (must be empty)
+   false arm +p for -p: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]; holds for [] (must be empty)
+   false arm p-1 for p+1: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; holds for [] (must be empty)
+   false arm -(n/p) for (-n/p): non-equivalent on p in [5, 13, 17, 29, 37, 41]; holds for [] (must be empty)
+nacl: relation holds for all p in 3..47, p^2 n <= 2000000: True
+   false arm (n/p) for (-n/p): non-equivalent on p in [3, 7, 11, 19, 23, 31, 43, 47]; holds for [] (must be empty)
+   false arm +p for -p: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]; holds for [] (must be empty)
+   false arm p-1 for p+1: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; holds for [] (must be empty)
+   false arm -(n/p) for (-n/p): non-equivalent on p in [5, 13, 17, 29, 37, 41]; holds for [] (must be empty)
+cscl: relation holds for all p in 3..47, p^2 n <= 2000000: True
+   false arm (n/p) for (-n/p): non-equivalent on p in [3, 7, 11, 19, 23, 31, 43, 47]; holds for [] (must be empty)
+   false arm +p for -p: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23]; holds for [] (must be empty)
+   false arm p-1 for p+1: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; holds for [] (must be empty)
+   false arm -(n/p) for (-n/p): non-equivalent on p in [5, 13, 17, 29, 37, 41]; holds for [] (must be empty)
+zns: relation holds for all p in 3..47, p^2 n <= 2000000: True
+   false arm (n/p) for (-n/p): non-equivalent on p in [3, 7, 11, 19, 23, 31, 43, 47]; holds for [] (must be empty)
+   false arm +p for -p: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23]; holds for [] (must be empty)
+   false arm p-1 for p+1: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; holds for [] (must be empty)
+   false arm -(n/p) for (-n/p): non-equivalent on p in [5, 13, 17, 29, 37, 41]; holds for [] (must be empty)
+zns_chi2: relation holds for all p in 3..47, p^2 n <= 2000000: True
+   false arm (n/p) for (-n/p): non-equivalent on p in [3, 7, 11, 19, 23, 31, 43, 47]; holds for [] (must be empty)
+   false arm +p for -p: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23]; holds for [] (must be empty)
+   false arm p-1 for p+1: non-equivalent on p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; holds for [] (must be empty)
+   false arm -(n/p) for (-n/p): non-equivalent on p in [5, 13, 17, 29, 37, 41]; holds for [] (must be empty)
+p = 2 control (not claimed; r3(4n) = r3(n) instead): naive formula holds: False | r3(4n) == r3(n): True
+ALL AS PREDICTED
