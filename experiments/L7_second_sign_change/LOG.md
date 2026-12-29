@@ -14,3 +14,5 @@ Rédigé avec l'assistance d'une IA (Claude).
 - Lu avant la fin, dans `out/l7.txt` : K-a (haut) **FAIL** (pire écart 14,26 %), K-b **FAIL** (deux lignes), K-c PASS,
   K-d PASS, K-e [T1e5] PASS, K-e [T1e6] **FAIL** (2,93·10⁻⁹ contre 10⁻⁹). Somme T = 10⁵ : premier y = 38,103 ;
   log₁₀ x₂(10⁵) = 16,55. Aucun verdict de L7-a ou L7-b n'est écrit avant la fin de la somme T = 10⁶.
+- 29 déc. 2026, 23 h : la somme T = 10⁶ tourne de nouveau (L6c fini) ; 23 h 49 de CPU sur le cœur 4 à cet instant. Pas de sortie
+  intermédiaire, durée restante inconnue.
