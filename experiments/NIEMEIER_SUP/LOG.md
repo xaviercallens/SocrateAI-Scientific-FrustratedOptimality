@@ -15,3 +15,9 @@
 - 2026-12-30. Sur ordre de Xav, demandes VR-32 (vérification) et VR-33 (littérature) écrites pour agy : `V2_agy/BRIEF.md`,
   `LIT_agy/BRIEF.md`, enveloppe `V2_agy/amcp_event.json`. L'enveloppe **n'est pas publiée** sur le bus AMCP : la session du
   producteur n'a pas d'accès au broker ; signature et émission à faire sur node1 (`agora-share`).
+- 2026-12-30. VR-32 (accept_with_notes) et VR-33 rendues par agy et fusionnées (PR #91, #93). Relecture non aveugle : les résultats avaient été donnés à agy avant la consigne.
+- 2026-12-30. Défauts D1–D6 traités (tableau dans `RESULT_NIEMEIER_SUP.md`) : `PREUVE_N1.md`, `temoins.py` et `TEMOINS.json` ajoutés ; `certify.py`, `search_zero.py`
+  et `prefiltre/pre.c` corrigés **après** la V2, puis rejoués (mêmes encadrements). La V2 porte sur les versions du commit `f44f7a5`. `RESULT_NIEMEIER_SUP.json` n'a pas changé.
+- 2026-12-30. **Doublon trouvé en traitant les défauts** : H1 (`../F9_frontier/H1/`, 14 déc.) donnait déjà la forme close et les deux encadrements. LL-55 n'avait relevé que
+  F21 et N3, alors que F21 renvoie lui-même à H1. Voir LL-57.
+- Le témoin positif du pré-enregistrement avait été remplacé par −log G(12,8) sans que ce soit dit (D2). Écart déclaré ici. Le PREREG, figé, n'est pas modifié.
