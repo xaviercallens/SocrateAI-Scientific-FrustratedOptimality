@@ -28,7 +28,7 @@
   ],
   "access_right": "open",
   "language": "eng",
-  "notes": "Status of every claim is listed in README.md, RESULTS_LOG.md and in the article (Table 3). No tier is set on v3.18.0 results. Read by the author (a mathematician by training, not by profession, specialist in neuro-symbolic AI); the aim is the method more than the result; human peer review is still pending. Corrections welcome via GitHub issues.",
-  "version": "3.18.0",
+  "notes": "Status of every claim is listed in README.md, RESULTS_LOG.md and in the article (Table 3). No tier is set on new v3.19.0 results except PB2 stage B (tier B set by the author). Read by the author (a mathematician by training, not by profession, specialist in neuro-symbolic AI); the aim is the method more than the result; human peer review is still pending. Corrections welcome via GitHub issues.",
+  "version": "3.19.0",
   "publication_date": "2026-12-24"
 }

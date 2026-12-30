@@ -196,3 +196,61 @@ $certs = "D:\xdev\optfrust-pb2b-run\pc1a\certs"
 ```
 
 Verdict: **accept_with_notes**
+
+---
+
+## Follow-up D5
+
+*Completed `2026-12-30` after the producer finalized `[2.065, 2.070]` (`E1A/verdicts/nacl_2.065_2.070.txt`) and applied addendum a1 to the mutant gate (`E1A/mutants_1a.py`, `E1A/mutants_a1_output.txt`).*
+
+### 1. Independent Re-Verification of `[2.065, 2.070]` (`cert_nacl_2.0675.json`)
+
+Using the exact unchanged checker `V2_agy_1A/v2_task3_independent_checker.py` (128-bit Arb, zero imports from producer code, independent octant NaCl coefficients, independent stack-based guillotine partition check, multiplicative DP + 30-leaf cross-check against direct per-term 128-bit Arb and 55-digit pure-Python `Decimal`), run at `BelowNormal` priority (`OPENBLAS_NUM_THREADS=1`, 4 workers, elapsed `412.92s`), output saved to `V2_agy_1A/v2_task3_2.065_2.070_output.txt`:
+
+- **Certified:** **YES** (`certified=True`, exit code `0`)
+- **Worst lower bound (128-bit Arb):** **`[3.87828265390e-5 +/- 3.55e-17]`** (leaf `idx=313902`, `order=1`, `depth=19`)
+- **55-digit pure-Python `Decimal` cross-check (worst leaf):** `0.000038782826539035` (`dec_slack = 1.3319208207902476` vs `arb_slack = [1.33192082079 +/- 2.48e-13]`)
+- **30-leaf cross-check (15 worst + 15 random):** `Max |DP - DirectArb| = 0.000e+00`, `Max |DP - Decimal55| = 0.000e+00`, `all_dec_positive = True`
+
+#### Comparison with Producer (`E1A/verdicts/nacl_2.065_2.070.txt`)
+
+| Metric | Independent V2 (`v2_task3_2.065_2.070_output.txt`, 128-bit Arb) | Producer (`E1A/verdicts/nacl_2.065_2.070.txt`, 96-bit Arb) | Match |
+|---|---|---|---|
+| Strip & certificate | `[2.065, 2.070]`, `cert_nacl_2.0675.json` (`36,209,488` B) | `[2.065, 2.070]`, `cert_nacl_2.0675.json` | Exact |
+| SHA-256 | `abc5d8b303659834d272561fcc9a45fa4b260f715b2cf04d2988c9fff0aa3b1f` | `abc5d8b303659834d272561fcc9a45fa4b260f715b2cf04d2988c9fff0aa3b1f` | Exact |
+| Parameters & smooth terms | `M=13`, `N=20000`, `smooth_nonzero=852` | `M=13`, `N=20000`, `terms=852` | Exact |
+| Exact partition | `ok=True` (`1.94s`), `max_depth=33`, `leaves=655,422` | `C1_complete_tree: pass` (`kraft='1'`, `exact_partition=True`, `nodes=1,310,843 = 2*leaves - 1`) | Exact |
+| `slack` | `[1.331920821 +/- 2.10e-10]` (`NS=[1.2573194 +/- 2.25e-8]`, `T=[0.042665953 +/- 1.24e-10]`, `E=[0.031935490 +/- 3.76e-10]`) | `[1.33192 +/- 8.21e-7]` | Consistent (V2 ball inside producer ball) |
+| Leaf split (`1st` / `2nd` / `total`) | `7,402` / `648,020` / `655,422` | `7,402` / `648,020` / `655,422` | Exact |
+| **Certified?** | **YES** (`certified=True`, `rc=0`) | **YES** (`certified=True`, `STRIP_CERTIFIED: pass`, `rc=0`) | Exact |
+| **Worst lower bound** | **`[3.87828265390e-5 +/- 3.55e-17]`** (idx `313902`, o1) | **`[3.8782827e-5 +/- 4.61e-13]`** | Exact to all 8 reported producer digits |
+
+This extends the gapless, independently verified certified zero-free band to **`[2.065, 2.240]`** (21 consecutive strips, zero gaps; lowest strip `[2.065, 2.070]` now independently re-verified). Finding **D5** on `[2.065, 2.070]` is **closed**.
+
+### 2. Audit of Fixed Mutant Gate (`E1A/mutants_a1_output.txt`, Read-Only Review)
+
+Reading `E1A/mutants_1a.py` (addendum a1) and `E1A/mutants_a1_output.txt` (without re-executing producer scripts) confirms that both **D1** and **D2** are fixed:
+- `outdir` is now `os.path.join(here, "..", "M1")` (three levels below repo root, resolving `repro/prereg_guard.py` cleanly).
+- T1 accepts only a named control failure (`r1 == 2 and f1`); crashes (`r1 not in (0, 2)` or empty `f1`) are flagged `CRASHED` and not counted as catches.
+- T2 checks `r2 != 2 or "C1_complete_tree" not in f2`, explicitly detecting a `C1_complete_tree` bypass even when the mutant exits `rc=2` on `STRIP_CERTIFIED`.
+- `E1A/mutants_a1_output.txt` reports `baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree'] -> OK` and `mutants caught: 9/9 ALL_CAUGHT`, matching V2's independent fixed-path audit (`v2_mutant_gate_output.txt` Part B) line-for-line:
+  - `drop_quadratic_remainder`, `plus_linear_term`, `drop_first_order_variation`: `CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])`
+  - `E_not_added_to_slack`, `E_zero`, `nonsmooth_dropped`, `nonsmooth_zeroed`: `CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])`
+  - `tail_halved`: `CAUGHT (T1 rc=2 FAIL ['C2_tail_formula_exceeds_lower_bound_of_true_tail'])`
+  - `partition_bypassed`: `CAUGHT (T2 rc=2 ['STRIP_CERTIFIED']: crafted non-cover not rejected by C1)`
+
+Findings **D1** and **D2** are **closed**.
+
+### 3. Follow-up D5 Reproducibility Command & Updated Status
+
+```powershell
+[System.Diagnostics.Process]::GetCurrentProcess().PriorityClass = 'BelowNormal'
+$env:OPENBLAS_NUM_THREADS = "1"
+$py = "D:\xdev\optfrust-pb2b-run\venv\Scripts\python.exe"
+$v2 = "D:\xdev\optfrust-pb2b\experiments\SIGMA_STAR_PC\V2_agy_1A"
+$cert = "D:\xdev\optfrust-pb2b-run\pc1a\certs\cert_nacl_2.0675.json"
+& $py -I "$v2\v2_task3_independent_checker.py" $cert 2.065 2.070 4 | Tee-Object -FilePath "$v2\v2_task3_2.065_2.070_output.txt"
+```
+
+**Updated status:** **D1, D2, D5 closed.** **D3** (weak false arm `[1.850, 1.860]`) and **D4** (stitching `[2.065, 2.240]` onto F33 `[2.24, 2.29]`, whose independent V2 leaf check remains open, for any unbounded half-plane claim $\operatorname{Re} s \ge 2.065$) remain as disclosure notes (`accept_with_notes` for the half-plane claim; **`[2.065, 2.240]` itself is unconditionally certified and independently verified**).
+

@@ -21,7 +21,7 @@ mais la vérification croisée des feuilles de F33 est toujours due. Sans F33, c
 | [2,15 ; 2,16] | 0,01 | 20 570 | 5,726·10⁻⁶ (la plus serrée) | oui |
 | [2,10 ; 2,11] | 0,01 | 90 092 | 3,40·10⁻⁵ | relevé seulement |
 | [2,070 ; 2,075] | 0,005 | 386 056 | 1,923·10⁻⁵ | oui |
-| [2,065 ; 2,070] | 0,005 | 655 422 | 3,878·10⁻⁵ | voir §5, D5 |
+| [2,065 ; 2,070] | 0,005 | 655 422 | 3,878·10⁻⁵ | oui (suivi D5) |
 | [2,060 ; 2,065], [2,055 ; 2,060], [2,050 ; 2,055] | 0,005 | — | proposeur non décidé (20 millions de nœuds) | — |
 
 Toutes les bandes et sorties : `E1A/verdicts/` (SHA-256 de chaque certificat, ligne de recherche, sortie du vérificateur).
@@ -59,7 +59,7 @@ L'estimation standard (marge nulle vers 2,05–2,06 avant le terme de bande) ét
 
 agy (Gemini, autre famille) a écrit son propre vérificateur (aucun import du mien, 128 bits, contrôle croisé en décimal à
 55 chiffres) et refait **trois certificats complets** : [2,070 ; 2,075] (386 056 feuilles), [2,150 ; 2,160] et [2,230 ; 2,240] ;
-mêmes bornes que les miennes à toutes les décimales publiées. Il a vérifié la continuité des 20 bandes de [2,070 ; 2,24], les
+mêmes bornes que les miennes à toutes les décimales publiées ; puis [2,065 ; 2,070] (suivi D5). Il a vérifié la continuité des 20 bandes de [2,070 ; 2,24], les
 SHA-256, les coefficients de NaCl (deux énumérations exactes, 0 écart), la règle de pad, et que rien dans l'argument de F42 n'est
 propre à CsCl ou ZnS. Notes :
 - **D1 (majeur) : la porte des mutants était vide.** Le dossier des mutants était un niveau trop bas : chaque mutant plantait à
@@ -72,8 +72,9 @@ propre à CsCl ou ZnS. Notes :
   détecté par T2 sous la forme corrigée.
 - D3 (moyen) : bras faux faible. Dit au §4.
 - D4 (moyen) : le demi-plan dépend de F33, dont la V2 est due. Dit au §1.
-- D5 (mineur) : la bande [2,065 ; 2,070] n'était pas finie au moment de la V2. Relecture complète demandée à agy ; résultat ajouté
-  ci-dessous dès qu'il arrive. **Tant qu'elle n'est pas faite, la partie vérifiée par une autre famille s'arrête à 2,070.**
+- D5 (mineur) : la bande [2,065 ; 2,070] n'était pas finie au moment de la V2. **Fait ensuite** (« Follow-up D5 » du rapport) :
+  agy l'a refaite en entier avec son vérificateur (655 422 feuilles) : certifiée, borne 3,87828·10⁻⁵, identique à la mienne. Les
+  quatre certificats refaits par agy couvrent donc la bande la plus basse, la plus serrée et la plus haute.
 - D6 (mineur) : « diff : 7 lignes » (c'est +7/−4) ; docstring qui cite encore `check_cert42.py` ; bornes arrondies dans le texte.
 
 ## 6. Écarts déclarés
