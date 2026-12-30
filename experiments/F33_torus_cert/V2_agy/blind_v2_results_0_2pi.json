@@ -1,0 +1,649 @@
+{
+  "started_utc": "2026-12-30T08:23:44Z",
+  "flint_version": "0.9.0",
+  "prec_bits": 256,
+  "pi_self_test": {
+    "ok": true,
+    "detail": "diff=[+/- 1.55e-76]"
+  },
+  "nacl_strips": [
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.245.json",
+      "sha256": "52456b541b2672c60e64eed6989d005752189ce7672abb0a77e7209db4ae267c",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.245,
+      "pad": 0.2,
+      "strip": [
+        "2.24",
+        "2.25"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 21540,
+        "n_internal": 21539,
+        "max_depth": 22,
+        "kraft": "1"
+      },
+      "n_leaves": 21540,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.6423347138940020752127130031031161556899760918475532028833753527002397488 +/- 7.58e-74]",
+      "tail_T": "[0.0199118547252155448788127092446117945202992072281704166539588429816376757326 +/- 4.98e-77]",
+      "fixed_slack": "[0.6622465686192176200915257123477279502102752990757236195373341956818774245 +/- 4.33e-74]",
+      "worst_leaf_idx": 10682,
+      "worst_leaf_depth": 10,
+      "worst_margin_ball": "[0.2 +/- 0.0939]",
+      "worst_margin_lower_str": "0.106191477158235",
+      "worst_zm_abs": "[4.6 +/- 0.0870]",
+      "worst_lip": "[3.7 +/- 0.0447]",
+      "min_center_zm_lower": "2.11116323993",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 3.274
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.255.json",
+      "sha256": "8988e100b3d3edeba3928867bd2ef6f08ba5bdc4a485988cbc4e7f6e378705a7",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.255,
+      "pad": 0.2,
+      "strip": [
+        "2.25",
+        "2.26"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 14532,
+        "n_internal": 14531,
+        "max_depth": 21,
+        "kraft": "1"
+      },
+      "n_leaves": 14532,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.6130966399304293243743371887366316534787580518845477320892481770182640265 +/- 3.37e-74]",
+      "tail_T": "[0.01809260442753494219101655534406446471346664230628240765096278043566285920477 +/- 7.49e-78]",
+      "fixed_slack": "[0.6311892443579642665653537440806961181922246941908301397402109574539268857 +/- 2.90e-74]",
+      "worst_leaf_idx": 6063,
+      "worst_leaf_depth": 10,
+      "worst_margin_ball": "[0.2 +/- 0.0844]",
+      "worst_margin_lower_str": "0.115632305114443",
+      "worst_zm_abs": "[4.4 +/- 0.0797]",
+      "worst_lip": "[3.6 +/- 0.0614]",
+      "min_center_zm_lower": "2.21256380528",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 2.094
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.265.json",
+      "sha256": "58a096edaf00f4ee980c126e251e43864be93560e871a21f444bb180308349c5",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.265,
+      "pad": 0.2,
+      "strip": [
+        "2.26",
+        "2.27"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 9516,
+        "n_internal": 9515,
+        "max_depth": 20,
+        "kraft": "1"
+      },
+      "n_leaves": 9516,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.5852550739528428352641780818153655080851418985381716020054702991188958121 +/- 6.11e-74]",
+      "tail_T": "[0.0164424933804387485741223106425173561979988228868308855628238702537258688165 +/- 5.26e-77]",
+      "fixed_slack": "[0.6016975673332815838383003924578828642831407214250024875682941693726216809 +/- 7.76e-74]",
+      "worst_leaf_idx": 4749,
+      "worst_leaf_depth": 7,
+      "worst_margin_ball": "[0.2 +/- 0.0849]",
+      "worst_margin_lower_str": "0.115136670923209",
+      "worst_zm_abs": "[6.1 +/- 0.0574]",
+      "worst_lip": "[5.3 +/- 0.0826]",
+      "min_center_zm_lower": "2.25662568584",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 1.412
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.275.json",
+      "sha256": "8fa583ef16b4352558dc4fb6a6621c71a9b75ed672e71a265c546dcb358d998d",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.275,
+      "pad": 0.2,
+      "strip": [
+        "2.27",
+        "2.28"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 6382,
+        "n_internal": 6381,
+        "max_depth": 20,
+        "kraft": "1"
+      },
+      "n_leaves": 6382,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.5587397164579852893630031012201809915018489252976356136626722849447105852 +/- 3.85e-74]",
+      "tail_T": "[0.0149454659482180682716362147782590174224939292119629962881531738083996937912 +/- 1.44e-77]",
+      "fixed_slack": "[0.5736851824062033576346393159984400089243428545095986099508254587531102790 +/- 4.73e-74]",
+      "worst_leaf_idx": 3136,
+      "worst_leaf_depth": 11,
+      "worst_margin_ball": "[0.2 +/- 0.0823]",
+      "worst_margin_lower_str": "0.117753814560889",
+      "worst_zm_abs": "[3.9 +/- 0.0518]",
+      "worst_lip": "[3.1 +/- 0.0568]",
+      "min_center_zm_lower": "2.22016346827",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 0.956
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.285.json",
+      "sha256": "ffedc4159d79564e2eee44eb3da294c3afbfb6b49ae3fc2e1e01ea0fc03b354f",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.285,
+      "pad": 0.2,
+      "strip": [
+        "2.28",
+        "2.29"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 4512,
+        "n_internal": 4511,
+        "max_depth": 18,
+        "kraft": "1"
+      },
+      "n_leaves": 4512,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.5334840041191299895816880002598069710447013432124852032591944645349410435 +/- 7.42e-74]",
+      "tail_T": "[0.0135870288785002242543320077433380196396620540563755405742500657290174619401 +/- 5.48e-77]",
+      "fixed_slack": "[0.5470710329976302138360200080031449906843633972688607438334445302639585055 +/- 3.81e-74]",
+      "worst_leaf_idx": 2161,
+      "worst_leaf_depth": 11,
+      "worst_margin_ball": "[0.2 +/- 0.0787]",
+      "worst_margin_lower_str": "0.121317831812782",
+      "worst_zm_abs": "[3.8 +/- 0.0460]",
+      "worst_lip": "[3.1 +/- 0.0837]",
+      "min_center_zm_lower": "2.33324042335",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 0.672
+    }
+  ],
+  "nacl_controls": {
+    "cert_nacl_2.240_point_2.24": {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.240.json",
+      "sha256": "2426472a736503432b9a90ea1665c4973f65d5816f9f49b7184cce28e1a58769",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.24,
+      "pad": 0.05,
+      "strip": [
+        "2.24",
+        "2.24"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 15064,
+        "n_internal": 15063,
+        "max_depth": 21,
+        "kraft": "1"
+      },
+      "n_leaves": 15064,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.6423347138940020752127130031031161556899760918475532028833753527002397488 +/- 7.58e-74]",
+      "tail_T": "[0.0199118547252155448788127092446117945202992072281704166539588429816376757326 +/- 4.98e-77]",
+      "fixed_slack": "[0.6622465686192176200915257123477279502102752990757236195373341956818774245 +/- 4.33e-74]",
+      "worst_leaf_idx": 3592,
+      "worst_leaf_depth": 18,
+      "worst_margin_ball": "[0.0500616793432980103273241485400306526739184019787350177126552666420955543 +/- 5.82e-74]",
+      "worst_margin_lower_str": "0.050061679343298",
+      "worst_zm_abs": "[2.47228443594098404588314316276985355882340323710025856788226913811041397966 +/- 5.38e-75]",
+      "worst_lip": "[1.759976187978468415464293301882094955939209536045799930632279675786441000906 +/- 8.85e-76]",
+      "min_center_zm_lower": "2.18309898998",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 2.31
+    },
+    "cert_nacl_2.245_point_2.24_C6": {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.245.json",
+      "sha256": "52456b541b2672c60e64eed6989d005752189ce7672abb0a77e7209db4ae267c",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.245,
+      "pad": 0.2,
+      "strip": [
+        "2.24",
+        "2.24"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 21540,
+        "n_internal": 21539,
+        "max_depth": 22,
+        "kraft": "1"
+      },
+      "n_leaves": 21540,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.6423347138940020752127130031031161556899760918475532028833753527002397488 +/- 7.58e-74]",
+      "tail_T": "[0.0199118547252155448788127092446117945202992072281704166539588429816376757326 +/- 4.98e-77]",
+      "fixed_slack": "[0.6622465686192176200915257123477279502102752990757236195373341956818774245 +/- 4.33e-74]",
+      "worst_leaf_idx": 10682,
+      "worst_leaf_depth": 10,
+      "worst_margin_ball": "[0.1406405143629706291279896451112855471904055020205616093247212505569066888 +/- 4.40e-74]",
+      "worst_margin_lower_str": "0.140640514362971",
+      "worst_zm_abs": "[4.54751376514917499690741109638357261128978583480948248877561203113633923953 +/- 4.75e-75]",
+      "worst_lip": "[3.74462668216698674768789573892455911388910503371319725991355658489755512623 +/- 2.41e-75]",
+      "min_center_zm_lower": "2.12104584383",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 3.205
+    },
+    "cert_nacl_2.245_planted_a1_zero_C3": {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_nacl_2.245.json",
+      "sha256": "52456b541b2672c60e64eed6989d005752189ce7672abb0a77e7209db4ae267c",
+      "domain": "0_2pi",
+      "material": "nacl",
+      "M": 30,
+      "N": 4000,
+      "dim": 10,
+      "sigma_search": 2.245,
+      "pad": 0.2,
+      "strip": [
+        "2.24",
+        "2.25"
+      ],
+      "plant_zero_a1": true,
+      "partition": {
+        "ok": true,
+        "n_leaves": 21540,
+        "n_internal": 21539,
+        "max_depth": 22,
+        "kraft": "1"
+      },
+      "n_leaves": 21540,
+      "n_failed": 1660,
+      "certified": false,
+      "mid_sum": "[0.6423347138940020752127130031031161556899760918475532028833753527002397488 +/- 7.58e-74]",
+      "tail_T": "[0.0199118547252155448788127092446117945202992072281704166539588429816376757326 +/- 4.98e-77]",
+      "fixed_slack": "[0.6622465686192176200915257123477279502102752990757236195373341956818774245 +/- 4.33e-74]",
+      "worst_leaf_idx": 10745,
+      "worst_leaf_depth": 7,
+      "worst_margin_ball": "[-6e+0 +/- 0.579]",
+      "worst_margin_lower_str": "-5.60366888759813",
+      "worst_zm_abs": "[0.7 +/- 0.0361]",
+      "worst_lip": "[6e+0 +/- 0.505]",
+      "min_center_zm_lower": "0.668727358803",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 3.148
+    }
+  },
+  "f32_nacl_dominance": {
+    "N": 20000,
+    "a1_abs": 6,
+    "c1_N4000_pass": true,
+    "c1_N4000_bound": "[0.0292664285950431743137554590953136240976882685382751193726628935099024439584 +/- 5.97e-77]",
+    "c1_N4000_exact_N_to_2N": "[0.010387182055206568706621620222370588282762875976089384417165756821517432423 +/- 4.69e-76]",
+    "c1_N20000_pass": true,
+    "c1_N20000_bound": "[0.0090747224879616072114539255438099555511729810755503714612572661154939930076 +/- 2.66e-77]",
+    "c1_N20000_exact_N_to_2N": "[0.003366405010777724250738004581395208663402107742301546196731216699256498992 +/- 5.04e-76]",
+    "sigma_2.2900_certified": true,
+    "sigma_2.2900_margin_ball": "[0.00462314594636158085970515937424196133355161883629661367012498034381573 +/- 2.85e-72]",
+    "sigma_2.2900_margin_lower": "0.00462314594636158",
+    "sigma_2.2900_rest": "[5.99207185023686593219882413257496987600625321862904797068423836333542563 +/- 2.61e-72]",
+    "sigma_2.2900_tail": "[0.00330500381677248694147070805078816266019516253465541564563665632075863976209 +/- 5.54e-78]",
+    "sigma_dom_grid_0.0005": "2.2900",
+    "sigma_dom_exact_N20000": "2.289529233005",
+    "sigma_dom_exact_N40000": "2.289521780494",
+    "grid_around_2.29": [
+      {
+        "sigma": "2.2850",
+        "certified": false,
+        "margin_lower": "-0.04476937525"
+      },
+      {
+        "sigma": "2.2855",
+        "certified": false,
+        "margin_lower": "-0.03980113743"
+      },
+      {
+        "sigma": "2.2860",
+        "certified": false,
+        "margin_lower": "-0.03483937373"
+      },
+      {
+        "sigma": "2.2865",
+        "certified": false,
+        "margin_lower": "-0.02988407177"
+      },
+      {
+        "sigma": "2.2870",
+        "certified": false,
+        "margin_lower": "-0.02493521922"
+      },
+      {
+        "sigma": "2.2875",
+        "certified": false,
+        "margin_lower": "-0.01999280376"
+      },
+      {
+        "sigma": "2.2880",
+        "certified": false,
+        "margin_lower": "-0.01505681311"
+      },
+      {
+        "sigma": "2.2885",
+        "certified": false,
+        "margin_lower": "-0.01012723502"
+      },
+      {
+        "sigma": "2.2890",
+        "certified": false,
+        "margin_lower": "-0.005204057268"
+      },
+      {
+        "sigma": "2.2895",
+        "certified": false,
+        "margin_lower": "-0.0002872676647"
+      },
+      {
+        "sigma": "2.2900",
+        "certified": true,
+        "margin_lower": "0.004623145946"
+      },
+      {
+        "sigma": "2.2905",
+        "certified": true,
+        "margin_lower": "0.009527195691"
+      },
+      {
+        "sigma": "2.2910",
+        "certified": true,
+        "margin_lower": "0.01442489367"
+      },
+      {
+        "sigma": "2.2915",
+        "certified": true,
+        "margin_lower": "0.01931625194"
+      },
+      {
+        "sigma": "2.2920",
+        "certified": true,
+        "margin_lower": "0.02420128254"
+      },
+      {
+        "sigma": "2.2925",
+        "certified": true,
+        "margin_lower": "0.02907999747"
+      },
+      {
+        "sigma": "2.2930",
+        "certified": true,
+        "margin_lower": "0.03395240872"
+      },
+      {
+        "sigma": "2.2935",
+        "certified": true,
+        "margin_lower": "0.03881852821"
+      },
+      {
+        "sigma": "2.2940",
+        "certified": true,
+        "margin_lower": "0.04367836787"
+      },
+      {
+        "sigma": "2.2945",
+        "certified": true,
+        "margin_lower": "0.04853193958"
+      },
+      {
+        "sigma": "2.2950",
+        "certified": true,
+        "margin_lower": "0.0533792552"
+      }
+    ],
+    "elapsed_s": 10.942
+  },
+  "col_strips": [
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_col_2.485.json",
+      "sha256": "28723908f214e319d6d79062640da51edf924d67326f1736fa5a4b10d9f77eb4",
+      "domain": "0_2pi",
+      "material": "col",
+      "M": 40,
+      "N": 20000,
+      "dim": 12,
+      "sigma_search": 2.485,
+      "pad": 0.05,
+      "strip": [
+        "2.48",
+        "2.49"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 57062,
+        "n_internal": 57061,
+        "max_depth": 27,
+        "kraft": "1"
+      },
+      "n_leaves": 57062,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.0853739535010322400116160439285826912046750654929485292965098592022345496 +/- 3.16e-74]",
+      "tail_T": "[0.000407760089246867106164615734744558567219814471888815138110999006911349214811 +/- 8.88e-79]",
+      "fixed_slack": "[0.0857817135902791071177806596633272497718948799648373444346208582091458988 +/- 1.92e-74]",
+      "worst_leaf_idx": 20683,
+      "worst_leaf_depth": 15,
+      "worst_margin_ball": "[+/- 0.0685]",
+      "worst_margin_lower_str": "0.0283273444948618",
+      "worst_zm_abs": "[0.8 +/- 0.0157]",
+      "worst_lip": "[0.7 +/- 0.0457]",
+      "min_center_zm_lower": "0.371114718728",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 11.556
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_col_2.495.json",
+      "sha256": "c224bb75c6a3ab9424aa9b05ffb6f80f119fcc657740e7b4c7f89c57a5e02ba7",
+      "domain": "0_2pi",
+      "material": "col",
+      "M": 40,
+      "N": 20000,
+      "dim": 12,
+      "sigma_search": 2.495,
+      "pad": 0.05,
+      "strip": [
+        "2.49",
+        "2.50"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 30280,
+        "n_internal": 30279,
+        "max_depth": 26,
+        "kraft": "1"
+      },
+      "n_leaves": 30280,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.0814554506613794409747530127147056940768403825777375838048418551681292216 +/- 2.62e-74]",
+      "tail_T": "[0.000365672249838354257120680625477940114088254717742886483264203457630111349287 +/- 5.18e-79]",
+      "fixed_slack": "[0.0818211229112177952318736933401836341909286372954804702881060586257593330 +/- 6.05e-74]",
+      "worst_leaf_idx": 2,
+      "worst_leaf_depth": 6,
+      "worst_margin_ball": "[+/- 0.0817]",
+      "worst_margin_lower_str": "0.023388800044656",
+      "worst_zm_abs": "[2.2 +/- 0.0174]",
+      "worst_lip": "[2.1 +/- 0.0462]",
+      "min_center_zm_lower": "0.387706993613",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 5.562
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_col_2.505.json",
+      "sha256": "401f4c7315a3ec890c4d759802a2510f72d3a233b904133f529a9f3dbf32285c",
+      "domain": "0_2pi",
+      "material": "col",
+      "M": 40,
+      "N": 20000,
+      "dim": 12,
+      "sigma_search": 2.505,
+      "pad": 0.05,
+      "strip": [
+        "2.50",
+        "2.51"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 16022,
+        "n_internal": 16021,
+        "max_depth": 25,
+        "kraft": "1"
+      },
+      "n_leaves": 16022,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.0777240894792444302189021346594374503794813934534840048423248806126054979 +/- 3.49e-74]",
+      "tail_T": "[0.000327962059892780157513915573818397629337615027806785139673217882495142433066 +/- 2.82e-79]",
+      "fixed_slack": "[0.0780520515391372103764160502332558480088190084812907899819980984951006403 +/- 3.40e-74]",
+      "worst_leaf_idx": 5735,
+      "worst_leaf_depth": 11,
+      "worst_margin_ball": "[+/- 0.0740]",
+      "worst_margin_lower_str": "0.0283258830201777",
+      "worst_zm_abs": "[1.1 +/- 0.0190]",
+      "worst_lip": "[1e+0 +/- 0.0467]",
+      "min_center_zm_lower": "0.405091031455",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 2.924
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_col_2.515.json",
+      "sha256": "497769faa602efed5fd35e165cd6840f40652219e3d5f1202122bc6f9fa3181f",
+      "domain": "0_2pi",
+      "material": "col",
+      "M": 40,
+      "N": 20000,
+      "dim": 12,
+      "sigma_search": 2.515,
+      "pad": 0.05,
+      "strip": [
+        "2.51",
+        "2.52"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 8272,
+        "n_internal": 8271,
+        "max_depth": 24,
+        "kraft": "1"
+      },
+      "n_leaves": 8272,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.0741704999063981284248213849638769343268708661975880567224268491427215922 +/- 5.13e-74]",
+      "tail_T": "[0.000294170174968536672828716241743774433739430961834841297733158150585125109593 +/- 6.11e-79]",
+      "fixed_slack": "[0.0744646700813666650976501012056207087606102971594228980201600072933067173 +/- 6.09e-74]",
+      "worst_leaf_idx": 4,
+      "worst_leaf_depth": 6,
+      "worst_margin_ball": "[+/- 0.0750]",
+      "worst_margin_lower_str": "0.0223073539203028",
+      "worst_zm_abs": "[2.12 +/- 8.79e-3]",
+      "worst_lip": "[2.0 +/- 0.0207]",
+      "min_center_zm_lower": "0.41075089993",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 1.607
+    },
+    {
+      "cert": "/home/antigravity/xaviercallens/SocrateAI-Scientific-FrustratedOptimality/experiments/F33_torus_cert/E1/certs/cert_col_2.525.json",
+      "sha256": "612fa5930cdcce55de04f4a5546888a36a1d93d1ab0372a7b4c1e7b9f49ea469",
+      "domain": "0_2pi",
+      "material": "col",
+      "M": 40,
+      "N": 20000,
+      "dim": 12,
+      "sigma_search": 2.525,
+      "pad": 0.05,
+      "strip": [
+        "2.52",
+        "2.53"
+      ],
+      "plant_zero_a1": false,
+      "partition": {
+        "ok": true,
+        "n_leaves": 5064,
+        "n_internal": 5063,
+        "max_depth": 22,
+        "kraft": "1"
+      },
+      "n_leaves": 5064,
+      "n_failed": 0,
+      "certified": true,
+      "mid_sum": "[0.0707858072173927258178344423556358739777290329789464250232022246339204635 +/- 4.73e-74]",
+      "tail_T": "[0.000263885937903567070367288342867988421461595054903932257634035015466910216632 +/- 7.06e-79]",
+      "fixed_slack": "[0.0710496931552962928882017306985038623991906280338503572808362596493873737 +/- 6.40e-74]",
+      "worst_leaf_idx": 1793,
+      "worst_leaf_depth": 7,
+      "worst_margin_ball": "[+/- 0.0763]",
+      "worst_margin_lower_str": "0.0228046525899457",
+      "worst_zm_abs": "[1.8 +/- 0.0285]",
+      "worst_lip": "[1.7 +/- 0.0543]",
+      "min_center_zm_lower": "0.456347616389",
+      "soundness_samples": 200,
+      "soundness_violations": 0,
+      "elapsed_s": 0.975
+    }
+  ],
+  "finished_utc": "2026-12-30T08:24:35Z"
+}

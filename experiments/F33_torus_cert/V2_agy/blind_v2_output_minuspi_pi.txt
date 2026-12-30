@@ -1,0 +1,26 @@
+[2026-12-30T08:21:34Z] START independent V2 blind check (flint prec=256)
+PI self-test: ok=True (diff=[+/- 1.55e-76])
+
+=== 1. NaCl strips [2.24, 2.29] (100% leaf-by-leaf) ===
+  [2.24, 2.25] cert_nacl_2.245.json: certified=False leaves=21540 failed=40 worst_lo=-3.8098740679704 sound_viol=0/200 (3.064s)
+  [2.25, 2.26] cert_nacl_2.255.json: certified=False leaves=14532 failed=36 worst_lo=-3.63480167607452 sound_viol=0/200 (2.048s)
+  [2.26, 2.27] cert_nacl_2.265.json: certified=False leaves=9516 failed=28 worst_lo=-3.46426248686023 sound_viol=0/200 (1.324s)
+  [2.27, 2.28] cert_nacl_2.275.json: certified=False leaves=6382 failed=26 worst_lo=-3.29809843151524 sound_viol=0/200 (0.874s)
+  [2.28, 2.29] cert_nacl_2.285.json: certified=False leaves=4512 failed=24 worst_lo=-3.13615859055985 sound_viol=0/200 (0.652s)
+
+=== 2. NaCl C6 point strips & C3 planted zero ===
+  cert_nacl_2.240 [2.24,2.24]: certified=False leaves=15064 worst_lo=-3.78916547226942 min_center_ZM=3.36657401579 (2.102s)
+  C6 cert_nacl_2.245 [2.24,2.24]: certified=False worst_lo=-3.78916547226942 (3.03s)
+  C3 planted a(1)=0 [2.24,2.25]: certified=False failed=3562/21540 worst_lo=-5.63294745325375 (3.167s)
+
+=== 3. F32 NaCl dominance junction (Re s >= 2.29) ===
+  C1(N=4000)=True C1(N=20000)=True sigma=2.2900 certified=True margin_lo=0.00462314594636158 sigma_dom_grid=2.2900 exact_N20000=2.289529233005 (10.982s)
+
+=== 4. col strips [2.48, 2.53] (100% leaf-by-leaf) ===
+  [2.48, 2.49] cert_col_2.485.json: certified=False leaves=57062 failed=24 worst_lo=-1.75501730595009 sound_viol=0/200 (10.872s)
+  [2.49, 2.50] cert_col_2.495.json: certified=False leaves=30280 failed=20 worst_lo=-1.69301294001919 sound_viol=0/200 (5.554s)
+  [2.50, 2.51] cert_col_2.505.json: certified=False leaves=16022 failed=20 worst_lo=-1.63236968091587 sound_viol=0/200 (3.017s)
+  [2.51, 2.52] cert_col_2.515.json: certified=False leaves=8272 failed=22 worst_lo=-1.57304981507237 sound_viol=0/200 (1.548s)
+  [2.52, 2.53] cert_col_2.525.json: certified=False leaves=5064 failed=16 worst_lo=-1.51501689112431 sound_viol=0/200 (0.968s)
+
+[2026-12-30T08:22:24Z] FROZEN blind results -> /tmp/v2_f33/blind_v2_results.json (sha256=87a0d2ecb938e0cc086194b517aea44d271845f9154142dfd2b422679da296f5)
