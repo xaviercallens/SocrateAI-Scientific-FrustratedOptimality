@@ -1107,7 +1107,7 @@ de queue sur les nombres premiers manque encore.
 \emph{Limites.} Le jouet explique l'espacement et non l'existence (CsCl a des zéros alors que son jouet est à $\sigma_0=-1$) ; la règle des intervalles est en partie a posteriori ; les vraies fonctions de cristaux ne se factorisent pas, ce qui pousse en dimension trois les zéros à droite de $1$ (« inharmonicité », comme les partiels relevés d'une corde de piano raide : analogie seulement).
 
 \paragraph{Version 3.13 : demi-plans sans zéro pour des ordres chargés (proposé, non vérifié hors de la famille de modèles du producteur ; contrôle inter-familles dû).}
-Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé ; corrigé en v3.22 : l'intervalle $(2{,}530 ; 2{,}53078\ldots)$ n'est pas certifié, section~\ref{sec:closing})}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
+Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé ; corrigé en v3.22 : les certificats archivés couvrent seulement $2{,}48\le\mathrm{Re}\,s\le2{,}53$ et $\mathrm{Re}\,s\ge2{,}531$, section~\ref{sec:closing})}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
 
 \paragraph{Version 3.15 : demi-plans certifiés pour CsCl et la blende, recensement hors échantillon de l'alignement (rejoués par une seconde famille de modèles ; tiers proposés, posés par l'auteur seul).}
 \emph{Demi-plans} (\nolinkurl{experiments/F42_smooth_torus}). Certificats lissés sur le tore de Bohr avec une borne d'ordre deux, vérifiés par un programme Arb indépendant ; les neuf mutants défaillants du vérificateur sont tous attrapés. Pour CsCl, les onze bandes $2{,}310\le\sigma\le2{,}365$ sont certifiées ; avec la borne de dominance $2{,}363$, la somme chargée de CsCl n'a aucun zéro pour $\Re s\ge2{,}310$. Pour la blende, seules les deux bandes du haut sont certifiées : les six bandes sous $2{,}200$ échouent en Arb alors qu'une recherche flottante non fiable les avait acceptées. Le demi-plan est donc $\Re s\ge2{,}200$ (avec la borne de dominance $2{,}2065$), et non la cible $2{,}17$.
@@ -1157,7 +1157,7 @@ palier B ; la conséquence l'est sous ces deux appuis et retombe en C si l'un d'
 lissés sur le tore de Bohr, la méthode de la version~3.15, couvrent 21 bandes contiguës : aucun zéro pour
 $2{,}065\le\Re s\le2{,}24$. Avec les demi-plans de la version~3.13, cela donne $\sigma^*(\mathrm{NaCl})\le2{,}065$ ;
 cela s'appuie sur la bande $[2{,}24 ; 2{,}29]$ du tour sur le tore de Bohr, dont la vérification croisée feuille par
-feuille, due quand ceci a été écrit, a depuis été faite par une seconde famille de modèles (section~\ref{sec:closing}). Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
+feuille, due quand ceci a été écrit, a depuis été faite par une seconde famille de modèles (section~\ref{sec:closing}) ; si l'un des appuis tombe, il reste la bande sans zéro $[2{,}065 ; 2{,}24]$. Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
 $[1{,}855 ; 2{,}065]$, contre $[1{,}79 ; 2{,}24]$ avant ; les zéros flottants trouvés jusqu'ici, jusqu'à
 $\Re s\approx1{,}934$, sont dedans. Détails : \nolinkurl{experiments/PINCE}, \nolinkurl{experiments/SIGMA_STAR_PC}.
 
@@ -1228,26 +1228,39 @@ revendiqué entre les zéros de sa fonction zêta et la planification. L'article
 
 \section{Clôture du programme (v3.22)}\label{sec:closing}
 Cette version clôt le journal de labo. Rien ci-dessous n'est nouveau : on trie par statut ce que disent les sections
-précédentes.
-\paragraph{Posé par l'auteur.} Palier~A : les jalons Lean sur le réseau de Leech (zéros dans le demi-plan, les
-$51$ disques, un zéro avec $\Re s>12{,}6864$ ; LL-14 du dépôt), chacun vérifié par un second agent. Palier~B : les
-tours F18 (E1--E3) et F22b dans leur couverture déclarée (LL-21, par délégation) ; les deux bornes de la pince
-$\sigma^*(\mathrm{NaCl})\in[1{,}855 ; 2{,}065]$ (LL-52, LL-56), la borne basse sous le théorème~B de Righetti et la
-relation de Hecke. La vérification croisée feuille par feuille de la bande $[2{,}24 ; 2{,}29]$ du tore de Bohr, due
-quand la borne haute a été posée, a depuis été faite par une seconde famille de modèles : la chaîne
-$[2{,}065 ; +\infty)$ n'a plus de maillon non vérifié.
-\paragraph{Corrigé à la clôture.} La même vérification a trouvé que, pour l'ordre en colonnes, le demi-plan de la
-version~3.13 n'est pas continu : entre la dernière bande certifiée ($2{,}530$) et la borne de dominance,
-l'intervalle $(2{,}530 ; 2{,}53078\ldots)$ n'est pas certifié. L'ordre en colonnes n'a donc pas de zéro pour
-$2{,}48\le\Re s\le2{,}53$ et pour $\Re s\ge2{,}531$ seulement (palier B proposé) ; NaCl n'est pas touché.
-\paragraph{Proposé, non posé.} Tout le reste, notamment l'encadrement A3 de Leech, la section de convergence et ses
-fichiers Lean (section~\ref{sec:convergence}), et une formule close du bord des zéros des réseaux de Niemeier
-$A_1^{24}$ et $A_2^{12}$ ($12{,}5690747\ldots$ et $12{,}1941267\ldots$ ; trois lemmes prouvés à la main, recalculés
-par une seconde famille ; la méthode générale est connue, les valeurs n'ont pas été trouvées dans les sources
-consultées).
-\paragraph{Resté ouvert.} L'atteinte de $\sigma^*$ (Leech, NaCl) ; l'écart $[1{,}855 ; 2{,}065]$ ; le trou de
-l'ordre en colonnes ; un calcul sur le second changement de signe d'une somme lissée sur les zéros (L7) tournait
-encore à la clôture, et son résultat, quel qu'il soit, sera consigné dans le dépôt, pas dans cet article. Chaque
+précédentes. Dans les sections~\ref{sec:status} à \ref{sec:phys}, les étiquettes \tier{B} nues (et « A,
+conditionnel ») des versions~3.1 à 3.18 indiquent la nature de la preuve, pas un palier posé par l'auteur ; selon les
+règles du dépôt, seuls les éléments du paragraphe suivant portent un verdict de l'auteur (\nolinkurl{LL.md}).
+\paragraph{Posé par l'auteur.} Palier~A (LL-14) : les jalons Lean sur le réseau de Leech, chacun vérifié par un second
+agent, dont le demi-plan sans zéro $\Re s\ge13{,}412$, des zéros explicites et une infinité de zéros dans $\Re s>12$,
+les $51$ disques avec un zéro de partie réelle $>12{,}6864$, les énoncés figés de F1, et le pont M5 de comptage des
+vecteurs sous une base de confiance nommée (la bibliothèque tierce TauCeti). Palier~B (LL-21, par délégation, dans la
+couverture déclarée) : F18 (E1--E3), les inégalités Arb certifiées de F18b, F18c et F18e (les demi-plans sans zéro qui
+s'en déduisent restent au palier~C), et les trois zéros de cristaux de F22b ; F18 et F18b--e n'ont été vérifiés que
+par la même famille de modèles et retombent en C si une vérification d'une autre famille trouve un défaut. Palier~B
+(LL-52, LL-56) : les deux bornes de la pince $\sigma^*(\mathrm{NaCl})\in[1{,}855 ; 2{,}065]$, chacune sous ses appuis :
+la borne basse sous le théorème~B de Righetti et la relation de Hecke ; la borne haute sous la bande du tore de Bohr
+$[2{,}24 ; 2{,}29]$ (F33) et la dominance de la première couche pour $\Re s\ge2{,}29$ (F32), toutes deux au palier~B
+proposé. Depuis la pose de la borne haute, une seconde famille de modèles a vérifié chaque étage de la chaîne
+$[2{,}065 ; +\infty)$ : le vérificateur et $4$ des $21$ bandes feuille par feuille sur $[2{,}065 ; 2{,}24]$, les $5$
+bandes feuille par feuille sur $[2{,}24 ; 2{,}29]$, et la dominance à $2{,}29$.
+\paragraph{Corrigé à la clôture.} La même vérification a trouvé que le demi-plan de l'ordre en colonnes de la
+version~3.13 n'est pas continu. Les certificats archivés couvrent seulement $2{,}48\le\Re s\le2{,}53$ (F33) et
+$\Re s\ge2{,}531$ (F32) ; l'intervalle $(2{,}530 ; 2{,}531)$ n'est pas couvert, et la dominance de la première couche
+elle-même échoue sur $(2{,}530 ; 2{,}53078\ldots)$. NaCl n'est pas touché.
+\paragraph{Proposé, non posé.} Tout le reste, notamment : l'encadrement A3 de Leech ; une preuve, avec des théorèmes
+Lean conditionnels, que le $\sigma^*$ du réseau de Leech n'est pas atteint (\nolinkurl{experiments/PINCE}, tour PA ;
+palier~C proposé, relu par une seconde famille) ; la section de convergence et ses fichiers Lean
+(section~\ref{sec:convergence}) ; et la formule close du bord des zéros des réseaux de Niemeier $A_1^{24}$ et
+$A_2^{12}$ de la section~\ref{sec:f9} ($12{,}5690747\ldots$ et $12{,}1941267\ldots$ ; \nolinkurl{experiments/NIEMEIER_SUP} :
+trois lemmes prouvés à la main, relus, et les deux racines recalculées en PARI/GP par une seconde famille, qui a aussi
+complété une étape esquissée ; la décomposition de $Z_N$ et la méthode générale du tore de Bohr sont connues, les
+valeurs n'ont pas été trouvées dans des recherches web et arXiv, où zbMATH n'a pas été interrogé).
+\paragraph{Resté ouvert.} L'atteinte de $\sigma^*(\mathrm{NaCl})$, et une preuve formelle sans condition que celui de
+Leech n'est pas atteint ; l'écart $[1{,}855 ; 2{,}065]$ ; l'intervalle de l'ordre en colonnes ci-dessus. Une estimation
+exploratoire (palier~X) du deuxième changement de signe de la somme de Niemeier inversée $M_9(x)$ (L7,
+section~\ref{sec:f9}), par une somme lissée sur les zéros, tournait encore à la clôture ; trois de ses contrôles figés
+avaient déjà échoué. Son résultat, quel qu'il soit, sera consigné dans le dépôt, pas dans cet article. Chaque
 résultat, échec et verdict est dans \nolinkurl{RESULTS_LOG.md}, \nolinkurl{LL.md} et \nolinkurl{RETRACTIONS.md}.
 
 \section{Limites et déclaration}
