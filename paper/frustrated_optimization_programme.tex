@@ -29,7 +29,7 @@ zeros of the Leech zeta function, a physical reading, and a Rust solver}
 \author{SocrateAI Lab --- lab journal of the programme (dated record of every round; the article built from it is \texttt{paper/article\_charged\_lattice\_zeros.tex}), prepared with Claude (Anthropic)\\
 \small Repositories: \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.20, 30 December 2026 --- read by the author up to version 3.18, not peer reviewed}
+\date{Version 3.22 (final), 30 December 2026 --- read by the author up to version 3.18, not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,7 @@ material is claimed. We end with possible uses and ranked directions. Language m
 symbolic checkers decide, every claim carries a status; nothing here is peer reviewed, and
 novelty is not confirmed. Version 3.10 adds a zero-free half-plane $\Re s\ge1.1323$ for a non-lattice
 zeta function ($q=5$) and three certified zeros of crystal lattice sums (Sect.~\ref{sec:further}). Version 3.11 adds
-certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}). Version 3.12 adds a harmonic reading of crystal zeros (beating partials, musical intervals) with Lean~4 theorems on the two-partial toy and a preregistered hold-out test. Version 3.15 adds Arb-certified zero-free half-planes for CsCl and zinc blende and an out-of-sample census of charged NaCl zeros, both replayed by a second model family (Sect.~\ref{sec:further}). Version 3.19 adds a perspective (Sect.~\ref{sec:convergence}): CHSH, frustrated Max-Cut and the pentagon share one dual certificate, and the KEPA project is the keystone; this section states no new result. Version 3.20 records the second-family review of that section (accepted with notes, all applied), a pre-registered re-check with an eigenvalue margin (no disagreement), the integration upstream of our tenth contribution to an external repository, and a pincer $[1.855,2.065]$ for $\sigma^*$ of charged NaCl (both ends tier B under their stated supports; Sect.~\ref{sec:further}).
+certified first zeros of zinc blende and CsCl, a Fibonacci-chain zero re-certified, and Lean~4 modules for the $q=5$ criterion (Sect.~\ref{sec:further}). Version 3.12 adds a harmonic reading of crystal zeros (beating partials, musical intervals) with Lean~4 theorems on the two-partial toy and a preregistered hold-out test. Version 3.15 adds Arb-certified zero-free half-planes for CsCl and zinc blende and an out-of-sample census of charged NaCl zeros, both replayed by a second model family (Sect.~\ref{sec:further}). Version 3.19 adds a perspective (Sect.~\ref{sec:convergence}): CHSH, frustrated Max-Cut and the pentagon share one dual certificate, and the KEPA project is the keystone; this section states no new result. Version 3.20 records the second-family review of that section (accepted with notes, all applied), a pre-registered re-check with an eigenvalue margin (no disagreement), the integration upstream of our tenth contribution to an external repository, and a pincer $[1.855,2.065]$ for $\sigma^*$ of charged NaCl (both ends tier B under their stated supports; Sect.~\ref{sec:further}). Version 3.22 closes the journal: it sorts the results by status, records the cross-check of the last link of the NaCl chain and corrects a gap in the column-order half-plane (Sect.~\ref{sec:closing}).
 \end{abstract}
 
 \section{Introduction: what ``frustrated'' means here}
@@ -1047,7 +1047,7 @@ verification (retraction R10). The inequality itself is not proved in Lean; a ta
 \emph{Limits.} The toy explains spacing and not existence (CsCl has zeros although its toy sits at $\sigma_0=-1$); the interval rule is partly post hoc; the real crystal functions are not factorised, which is why in three dimensions the zeros are pushed to the right of $1$ ("inharmonic", like the sharpened partials of a stiff piano string: an analogy only).
 
 \paragraph{Version 3.13: zero-free half-planes for charged orders (proposed, not verified by anyone but the producer's model family; cross-family check owed).}
-For the NaCl and column orders the first-shell dominance inequality gives, in Arb with an explicit $\mathbb{Z}^3$ tail, zero-free half-planes $\mathrm{Re}\,s\ge2.29$ (NaCl), $2.531$ (column), $2.363$ (CsCl), $2.2065$ (zinc blende) \emph{(tier B proposed; a same-family reader accepted NaCl and pent2 with notes)}. A Rust branch-and-bound on the Bohr torus proposes box trees and an independent Arb checker re-derives them: NaCl has no zero for $\mathrm{Re}\,s\ge2.24$ and the column order for $\mathrm{Re}\,s\ge2.48$ \emph{(tier B proposed)}. The first NaCl run was not certified because the preregistered padding was too small; a post hoc, disclosed addendum fixed it. For CsCl and zinc blende the same method certified nothing (two preregistered runs). These are upper bounds on the abscissa of the last rebel zero (observed at $\mathrm{Re}\,s\approx1.77$ for NaCl and $2.27$ for the column order); the gap is open. Four zeros of the five-state order \texttt{pent2} are certified by Rouch\'e (tier B proposed, same-family accept with notes). Lean~4 files $\mathrm{Checkerboard}$ and $\mathrm{Triangular}$ prove the factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ and $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ for $\mathrm{Re}\,s>1$ under the classical two-square and Eisenstein identities as explicit hypotheses (standard axioms). No novelty is claimed; see \nolinkurl{experiments/LIT_REVIEW_2026-12}. Details and failures: \nolinkurl{RESULTS_LOG.md}.
+For the NaCl and column orders the first-shell dominance inequality gives, in Arb with an explicit $\mathbb{Z}^3$ tail, zero-free half-planes $\mathrm{Re}\,s\ge2.29$ (NaCl), $2.531$ (column), $2.363$ (CsCl), $2.2065$ (zinc blende) \emph{(tier B proposed; a same-family reader accepted NaCl and pent2 with notes)}. A Rust branch-and-bound on the Bohr torus proposes box trees and an independent Arb checker re-derives them: NaCl has no zero for $\mathrm{Re}\,s\ge2.24$ and the column order for $\mathrm{Re}\,s\ge2.48$ \emph{(tier B proposed; corrected in v3.22: the interval $(2.530,2.53078\ldots)$ is not certified, Sect.~\ref{sec:closing})}. The first NaCl run was not certified because the preregistered padding was too small; a post hoc, disclosed addendum fixed it. For CsCl and zinc blende the same method certified nothing (two preregistered runs). These are upper bounds on the abscissa of the last rebel zero (observed at $\mathrm{Re}\,s\approx1.77$ for NaCl and $2.27$ for the column order); the gap is open. Four zeros of the five-state order \texttt{pent2} are certified by Rouch\'e (tier B proposed, same-family accept with notes). Lean~4 files $\mathrm{Checkerboard}$ and $\mathrm{Triangular}$ prove the factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ and $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ for $\mathrm{Re}\,s>1$ under the classical two-square and Eisenstein identities as explicit hypotheses (standard axioms). No novelty is claimed; see \nolinkurl{experiments/LIT_REVIEW_2026-12}. Details and failures: \nolinkurl{RESULTS_LOG.md}.
 
 \paragraph{Version 3.15: certified half-planes for CsCl and zinc blende, an out-of-sample alignment census (replayed by a second model family; tiers proposed, set by the author only).}
 \emph{Half-planes} (\nolinkurl{experiments/F42_smooth_torus}). Smoothed Bohr-torus certificates with a second-order bound, checked by an independent Arb program; all nine unsound mutants of the checker are caught. For CsCl all eleven strips $2.310\le\sigma\le2.365$ are certified; with the dominance bound $2.363$, the charged CsCl sum has no zero for $\Re s\ge2.310$. For zinc blende only the two top strips are certified: the six strips below $2.200$ fail in Arb although an untrusted floating-point search had accepted them, so the half-plane is $\Re s\ge2.200$ (with the dominance bound $2.2065$), not the target $2.17$.
@@ -1095,7 +1095,7 @@ the consequence is tier B under these two supports and falls back to C if either
 \emph{Upper end \tier{B}, set by the author on 30 December 2026 (second-family review accepted with notes).} Smoothed Bohr-torus certificates,
 the method of version~3.15, cover 21 contiguous strips: no zero with $2.065\le\Re s\le2.24$. With the half-planes of
 version~3.13 this gives $\sigma^*(\mathrm{NaCl})\le2.065$; it relies on the strip $[2.24,2.29]$ of the Bohr-torus round,
-whose leaf-by-leaf cross-check is still owed; if that strip falls, what remains certified is the zero-free strip $[2.065,2.24]$. Below $2.065$ the method, at this truncation, stops without deciding.
+whose leaf-by-leaf cross-check, owed when this was written, has since been done by a second model family (Sect.~\ref{sec:closing}). Below $2.065$ the method, at this truncation, stops without deciding.
 The pincer is thus $[1.855,2.065]$, against $[1.79,2.24]$ before; the floating-point zeros found so far, up to
 $\Re s\approx1.934$, lie inside. Details: \nolinkurl{experiments/PINCE}, \nolinkurl{experiments/SIGMA_STAR_PC}.
 
@@ -1163,6 +1163,27 @@ exploratory \tier{X}; one training attempt did not succeed. KEPA's Leech lattice
 sections, but for another question (quantisation). No link is claimed between the zeros of its zeta function and
 planning. KEPA's programme article describes this arch.
 
+\section{Closing the programme (v3.22)}\label{sec:closing}
+This version closes the lab journal. Nothing below is new; it sorts what earlier sections state by status.
+\paragraph{Set by the author.} Tier~A: the Lean milestones on the Leech lattice (zeros in the half-plane, the
+$51$ disks, a zero with $\Re s>12.6864$; LL-14 of the repository), each verified by a second agent. Tier~B: rounds F18
+(E1--E3) and F22b in their declared coverage (LL-21, by delegation); the two ends of the pincer
+$\sigma^*(\mathrm{NaCl})\in[1.855,2.065]$ (LL-52, LL-56), the lower end under Righetti's Theorem~B and the Hecke
+relation. The leaf-by-leaf cross-check of the Bohr-torus strip $[2.24,2.29]$, owed when the upper end was set, has
+since been done by a second model family, so the chain $[2.065,+\infty)$ has no unchecked link.
+\paragraph{Corrected at closing.} The same cross-check found that for the column order the half-plane of
+version~3.13 is not continuous: between the last certified strip ($2.530$) and the dominance bound the interval
+$(2.530,2.53078\ldots)$ is not certified. The column order is thus zero-free for $2.48\le\Re s\le2.53$ and for
+$\Re s\ge2.531$ only (tier B proposed); NaCl is not affected.
+\paragraph{Proposed, not set.} Everything else, notably the Leech bracket A3, the convergence section and its
+Lean files (Sect.~\ref{sec:convergence}), and a closed formula for the zero edge of the Niemeier lattices
+$A_1^{24}$ and $A_2^{12}$ ($12.5690747\ldots$ and $12.1941267\ldots$; three lemmas proved by hand, recomputed by a
+second family; the general method is known, the values were not found in the sources searched).
+\paragraph{Left open.} Whether $\sigma^*$ is attained (Leech, NaCl); the gap $[1.855,2.065]$; the column gap
+above; a run on the second sign change of a smoothed zero sum (L7) was still computing at closing, and its result,
+whatever it is, will be logged in the repository, not in this article. Every result, failure and verdict is in
+\nolinkurl{RESULTS_LOG.md}, \nolinkurl{LL.md} and \nolinkurl{RETRACTIONS.md}.
+
 \section{Limitations and disclosure}
 
 \paragraph{Contributions to an external repository (v3.20).} The method was also tested outside the lab. In December 2026,
@@ -1172,7 +1193,7 @@ mutation audits of checkers, certified guards, a test of sign-reset controls) we
 Smith forms of sign resets, reviewed by a second model family before sending), is upstream commit \texttt{d0e415c9}.
 The maintainer's corrections and clarifications are kept as lessons in \texttt{program/RETRO\_PR\_QUEUE.md}.
 
-\paragraph{Human review and aim (29 December 2026).} The author read this version again. The perspective section (Section~\ref{sec:convergence}, v3.19) and the additions of version~3.20 were made after that reading and have not been reviewed by him. He is a mathematician by training, not by profession, and a specialist in neuro-symbolic AI; this is not a review by a professional mathematician. The aim of the programme is the method (preregistration, certified computation, kernel-checked statements, verification by a second model family, failures kept on record) more than the results themselves.
+\paragraph{Human review and aim (29 December 2026).} The author read this version again. The perspective section (Section~\ref{sec:convergence}, v3.19) and the additions of versions~3.20--3.22 were made after that reading and have not been reviewed by him. He is a mathematician by training, not by profession, and a specialist in neuro-symbolic AI; this is not a review by a professional mathematician. The aim of the programme is the method (preregistration, certified computation, kernel-checked statements, verification by a second model family, failures kept on record) more than the results themselves.
 
 The certified computations have not been re-run by a person outside the project. Our literature searches used
 zbMATH and citation trails; MathSciNet and Google Scholar were not available, and most physics sources of
