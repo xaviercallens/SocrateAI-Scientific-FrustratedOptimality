@@ -12,3 +12,6 @@
 - 2026-12-30. Le tag `prereg/NIEMEIER_SUP` existe en local sur le commit `7ed1f6b` mais **n'a pas pu être poussé** depuis
   la session du producteur (les tags y sont refusés). La référence du gel est donc le commit `7ed1f6b` et le fichier
   `.sha256`. Xav peut poser le tag : `git tag prereg/NIEMEIER_SUP 7ed1f6b && git push origin prereg/NIEMEIER_SUP`.
+- 2026-12-30. Sur ordre de Xav, demandes VR-32 (vérification) et VR-33 (littérature) écrites pour agy : `V2_agy/BRIEF.md`,
+  `LIT_agy/BRIEF.md`, enveloppe `V2_agy/amcp_event.json`. L'enveloppe **n'est pas publiée** sur le bus AMCP : la session du
+  producteur n'a pas d'accès au broker ; signature et émission à faire sur node1 (`agora-share`).
