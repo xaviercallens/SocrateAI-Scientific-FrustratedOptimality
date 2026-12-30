@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- journal de labo du programme (registre daté de chaque ronde ; l'article qui en est tiré est \texttt{paper/article\_charged\_lattice\_zeros.tex}),\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.19, 29 décembre 2026 --- relue par l'auteur, non relue par des pairs}
+\date{Version 3.20, 30 décembre 2026 --- relue par l'auteur jusqu'à la version 3.18, non relue par des pairs}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ matériau n'est revendiqué. Nous terminons par des usages possibles et des pist
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
 fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
-de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}). La version~3.19 ajoute une perspective (section~\ref{sec:convergence}) : CHSH, le Max-Cut frustré et le pentagone relèvent d'un même certificat dual, et le projet KEPA en est la clé de voûte ; cette section ne contient aucun résultat nouveau posé.
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}). La version~3.19 ajoute une perspective (section~\ref{sec:convergence}) : CHSH, le Max-Cut frustré et le pentagone relèvent d'un même certificat dual, et le projet KEPA en est la clé de voûte ; cette section ne contient aucun résultat nouveau posé. La version~3.20 consigne la relecture de cette section par une seconde famille de modèles (acceptée avec notes, toutes appliquées), un nouveau contrôle pré-enregistré avec marge sur la valeur propre (aucun désaccord), l'intégration en amont de notre dixième contribution à un dépôt extérieur, et une pince $[1{,}855 ; 2{,}065]$ pour le $\sigma^*$ de NaCl chargé (borne basse au palier B, borne haute proposée ; section~\ref{sec:further}).
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -1144,12 +1144,30 @@ $\varphi(A_2)=\varphi(E_8)=-\tfrac12$. Nous ne le supposons pas. L'archive a ét
 un audit \cite{Schiller26} ne la certifie pas. Nous gardons donc RH et GRH comme hypothèses de chaque énoncé, et traitons l'archive comme un
 objet d'audit (fidélité des énoncés, empreinte axiomatique, non-vacuité des prédicats) plutôt que comme une importation.
 
+\paragraph{Version 3.20 : une pince pour le $\sigma^*$ de NaCl chargé.} Soit $\sigma^*(\mathrm{NaCl})$ la borne
+supérieure des parties réelles des zéros de $Z(s)=\sum(-1)^{x+y+z}(x^2+y^2+z^2)^{-s}$.
+\emph{Borne basse \tier{B}, posée par l'auteur le 29 décembre 2026 (recalculée par une seconde famille de modèles,
+acceptée avec notes).} Pour un caractère tordu explicite $\chi_\varphi$, complètement multiplicatif et non réel (phases
+sur les premiers $3,5,11,17,29,41$), un test de Krawczyk à deux dimensions en Arb certifie un zéro de
+$F_\varphi(1{,}855)=\sum_n(-1)^nr_3(n)\chi_\varphi(n)n^{-1{,}855}$ dans une boîte de rayon $10^{-5}$. Par le théorème~B
+de Righetti \cite{Rig16} (équivalence de Bohr ; lu, ni refait ni formalisé) et la relation de Hecke de $r_3$ (prouvée
+dans le dépôt, relue par une seconde famille), cela donne $\sigma^*(\mathrm{NaCl})\ge1{,}855$. Le certificat est au
+palier B ; la conséquence l'est sous ces deux appuis et retombe en C si l'un d'eux tombe.
+\emph{Borne haute, palier B proposé, non posé (relecture de seconde famille acceptée avec notes).} Des certificats
+lissés sur le tore de Bohr, la méthode de la version~3.15, couvrent 21 bandes contiguës : aucun zéro pour
+$2{,}065\le\Re s\le2{,}24$. Avec les demi-plans de la version~3.13, cela donne $\sigma^*(\mathrm{NaCl})\le2{,}065$ ;
+cela s'appuie sur la bande $[2{,}24 ; 2{,}29]$ du tour sur le tore de Bohr, dont la vérification croisée feuille par
+feuille reste due. Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
+$[1{,}855 ; 2{,}065]$, contre $[1{,}79 ; 2{,}24]$ avant ; les zéros flottants trouvés jusqu'ici, jusqu'à
+$\Re s\approx1{,}934$, sont dedans. Détails : \nolinkurl{experiments/PINCE}, \nolinkurl{experiments/SIGMA_STAR_PC}.
+
 \section{Perspective : une première convergence, et sa clé de voûte}\label{sec:convergence}
 
 \emph{Section ajoutée en version~3.19. Elle décrit une perspective de programme. Les énoncés cités de la littérature
 portent le statut \tier{L}. Les éléments produits ici (contrôle numérique et fichier Lean du dossier
-\texttt{experiments/CV1\_certificats\_duaux}) sont \emph{proposés} et attendent la vérification d'une seconde famille de
-modèles : aucun n'est posé comme résultat.}
+\texttt{experiments/CV1\_certificats\_duaux}) ont été relus par une seconde famille de modèles (deux exécutions, acceptés avec notes, notes
+appliquées en version~3.20) ; leurs paliers restent \emph{proposés} jusqu'à ce que l'auteur les pose, et aucun n'est
+posé comme résultat.}
 
 \paragraph{La question commune.} Trois chantiers du laboratoire posent la même question :
 \begin{itemize}[nosep]
@@ -1186,6 +1204,15 @@ effective $R_{\mathrm{sat}}(e)$ du réseau satisfait ($+\infty$ entre deux compo
 Elles découlent aussitôt de \cite{WJSJC18} ; aucune nouveauté n'est revendiquée. Notre première recherche de
 littérature avait manqué ces articles ; la relecture de \texttt{CV1} par une seconde famille de modèles les a trouvés.
 
+\paragraph{Nouveau contrôle avec marge \tier{X} (v3.20).} La relecture a aussi noté que le contrôle des graphes de
+\texttt{CV1} n'avait pas de marge sur la valeur propre du certificat : près de la frontière, l'écart du SDP est
+quadratique dans cette marge et peut passer sous la tolérance du solveur. Un tour pré-enregistré (\texttt{CV1b}, graine
+neuve, hors des familles WP5) met de côté les instances dont la valeur propre est à moins de $10^{-4}$ de zéro. Sur
+303 graphes et 319 cycles, aucun désaccord ; la borne nécessaire n'échoue jamais sur une instance exacte ; la borne
+suffisante est vraie sur 90 graphes, tous exacts ; un critère faux littéral ($a\sum w$ au lieu de $a\sum 1/w$) se
+trompe sur 21~\% des cycles. Sans la marge, le même tirage ne donne pas non plus de désaccord : la marge est une
+précaution, pas la correction d'un compte faux.
+
 \paragraph{La clé de voûte : KEPA.} Les deux piliers sont la voie ascendante (physique, mathématiques) et la voie
 descendante (IA, données). Le projet KEPA (dépôt \texttt{SocrateAI-Scientific-Kepa}) est l'endroit où ils se
 rejoignent. Un modèle du monde JEPA planifie sur des actions binaires $a\in\{\pm1\}^m$. Une fois le prédicteur
@@ -1201,7 +1228,16 @@ revendiqué entre les zéros de sa fonction zêta et la planification. L'article
 
 \section{Limites et déclaration}
 
-\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) a été ajoutée après cette relecture et n'a pas été relue par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
+\paragraph{Contributions à un dépôt extérieur (v3.20).} La méthode a aussi été mise à l'épreuve hors du laboratoire. En
+décembre 2026, dix demandes de fusion vers le dépôt public \texttt{Absolute-shtukas-reverse-engineering} (rejeux
+exacts, audits Lean, audits de vérificateurs par mutation, gardes certifiées, test des contrôles de changement de
+signe) ont chacune été auditées par son mainteneur (plusieurs avec son propre rejeu indépendant), puis intégrées avec
+attribution ;
+aucune n'a été fusionnée telle quelle. La dernière, la PR~97 (formes de Smith conjointes des changements de signe,
+relue par une seconde famille de modèles avant l'envoi), est le commit amont \texttt{d0e415c9}. Ses corrections et
+précisions sont gardées comme leçons dans \texttt{program/RETRO\_PR\_QUEUE.md}.
+
+\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) et les ajouts de la version~3.20 ont été faits après cette relecture et n'ont pas été relus par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
 
 Les calculs certifiés n'ont pas été réexécutés par une personne extérieure au projet. Nos recherches bibliographiques ont
 utilisé zbMATH et le suivi des citations ; MathSciNet et Google Scholar n'étaient pas accessibles, et la plupart des sources de
@@ -1292,6 +1328,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{NP16} T.~Nakamura, \L.~Pa\'nkowski, \emph{Value distribution for the derivatives of the logarithm of $L$-functions from the Selberg class in the half-plane of absolute convergence}, J.~Math.\ Anal.\ Appl.\ 433 (2016), 566--577; arXiv:1501.02045 (numéros de corollaire et de page cités d'après arXiv v5 ; version de la revue non lue).
 \bibitem{Pro12} N.~V.~Proskurin, \emph{On the zeros of the zeta function of the Leech lattice} (in Russian), Zap.\ Nauchn.\ Semin.\ POMI 404 (2012), 214--221; English transl.\ J.~Math.\ Sci.\ 193 (2013), 124--128.
 \bibitem{PR23} \L.~Pa\'nkowski, M.~Righetti, \emph{Zeros of $L(s)+L(2s)+\dots+L(Ns)$ in the region of absolute convergence}, J.~Number Theory 242 (2023), 647--659.
+\bibitem{Rig16} M.~Righetti, \emph{On Bohr's equivalence theorem}, arXiv:1601.05212 (2016) (Th.~B).
 \bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Uspekhi Mat.\ Nauk 66:2 (2011), 15--66; Russian Math.\ Surveys 66 (2011), 221--270.
 \bibitem{Banks26} W.~D.~Banks, \emph{Zeros of the Dirichlet series of even zeta values}, arXiv:2607.20758 (2026, preprint).
 \bibitem{Man26} M.~Mantovanelli, \emph{The right edge of the zero set of the Fibonacci zeta function}, arXiv:2609.04993 (2026, preprint).
