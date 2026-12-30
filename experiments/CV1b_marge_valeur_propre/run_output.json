@@ -1,0 +1,32 @@
+{
+ "seed": 20261230,
+ "eig_margin": 0.0001,
+ "graphs": {
+  "instances": 303,
+  "set_aside_margin": 7,
+  "set_aside_gap": 1,
+  "exact": 129,
+  "inexact": 174,
+  "disagree_loewner": 0,
+  "necessary_violated_on_exact": 0,
+  "sufficient_true": 90,
+  "sufficient_true_but_inexact": 0
+ },
+ "cycles": {
+  "instances": 319,
+  "set_aside_margin": 0,
+  "set_aside_gap": 1,
+  "exact": 63,
+  "inexact": 256,
+  "disagree": 0,
+  "literal_wrong_disagree": 67
+ },
+ "checks": {
+  "P1_graphs_loewner": true,
+  "P2_necessary_bound": true,
+  "P3_sufficient_bound": true,
+  "P4_cycles_three_way": true,
+  "P5_literal_wrong_criterion": true,
+  "P6_both_classes": true
+ }
+}

@@ -1,0 +1,193 @@
+{
+  "seed": 987654321,
+  "solver": "Clarabel 0.11.1 (primal SDP) + multi-start Burer-Monteiro",
+  "chsh": {
+    "discrete": 2.0,
+    "sdp_clarabel": 2.8284271247461747,
+    "tsirelson": 2.8284271247461903,
+    "abs_err_clarabel": 1.554312234475219e-14,
+    "cert_min_eig": -0.6180339887498948,
+    "exact_golden_conjugate": -0.6180339887498949
+  },
+  "cycles_L3_to_10": {
+    "frustrated_tested": 798,
+    "frustrated_set_aside": 2,
+    "frustrated_exact": 142,
+    "frustrated_inexact": 656,
+    "frustrated_disagreements": 0,
+    "unfrustrated_tested": 160,
+    "unfrustrated_exact": 160,
+    "unfrustrated_disagreements": 0,
+    "clarabel_vs_bm_max_gap": 0.00010314207934669639,
+    "any_vs_all_optima_disagreements": 0,
+    "per_length": {
+      "3": {
+        "frustrated_exact": 57,
+        "frustrated_inexact": 43,
+        "set_aside": 0,
+        "disagree": 0
+      },
+      "4": {
+        "frustrated_exact": 37,
+        "frustrated_inexact": 63,
+        "set_aside": 0,
+        "disagree": 0
+      },
+      "5": {
+        "frustrated_exact": 19,
+        "frustrated_inexact": 81,
+        "set_aside": 0,
+        "disagree": 0
+      },
+      "6": {
+        "frustrated_exact": 15,
+        "frustrated_inexact": 84,
+        "set_aside": 1,
+        "disagree": 0
+      },
+      "7": {
+        "frustrated_exact": 10,
+        "frustrated_inexact": 89,
+        "set_aside": 1,
+        "disagree": 0
+      },
+      "8": {
+        "frustrated_exact": 1,
+        "frustrated_inexact": 99,
+        "set_aside": 0,
+        "disagree": 0
+      },
+      "9": {
+        "frustrated_exact": 2,
+        "frustrated_inexact": 98,
+        "set_aside": 0,
+        "disagree": 0
+      },
+      "10": {
+        "frustrated_exact": 1,
+        "frustrated_inexact": 99,
+        "set_aside": 0,
+        "disagree": 0
+      }
+    }
+  },
+  "graphs_n4_to_9": {
+    "tested": 480,
+    "set_aside": 0,
+    "exact": 183,
+    "inexact": 297,
+    "disagree_cert_any": 0,
+    "disagree_cert_all": 0,
+    "disagree_loewner": 0,
+    "disagree_schur_matrix_criterion": 0,
+    "necessary_violated_on_exact_any": 0,
+    "necessary_violated_on_exact_all": 0,
+    "sufficient_true_count": 144,
+    "sufficient_true_but_inexact": 0,
+    "disconnected_sat_at_opt_on_connected_G": 0,
+    "disconnected_G_count": 17,
+    "clarabel_vs_bm_max_gap": 1.0130385525997099e-05,
+    "per_n": {
+      "4": {
+        "tested": 80,
+        "exact": 53,
+        "inexact": 27,
+        "sufficient_true": 50,
+        "disagree": 0
+      },
+      "5": {
+        "tested": 80,
+        "exact": 41,
+        "inexact": 39,
+        "sufficient_true": 34,
+        "disagree": 0
+      },
+      "6": {
+        "tested": 80,
+        "exact": 27,
+        "inexact": 53,
+        "sufficient_true": 25,
+        "disagree": 0
+      },
+      "7": {
+        "tested": 80,
+        "exact": 29,
+        "inexact": 51,
+        "sufficient_true": 20,
+        "disagree": 0
+      },
+      "8": {
+        "tested": 80,
+        "exact": 12,
+        "inexact": 68,
+        "sufficient_true": 5,
+        "disagree": 0
+      },
+      "9": {
+        "tested": 80,
+        "exact": 21,
+        "inexact": 59,
+        "sufficient_true": 10,
+        "disagree": 0
+      }
+    }
+  },
+  "adversarial_edge_cases": {
+    "nonoptimal_x_disconnected_sat": {
+      "loewner_psd": false,
+      "true_r_eff": "inf",
+      "raw_pinv_quadratic_form": 0.0,
+      "b_in_im_L_sat": false,
+      "raw_pinv_falsely_satisfies_le_1": true
+    },
+    "disconnected_exact_graph_multiple_optima": {
+      "num_optima_mod_sign": 4,
+      "exact_sdp": true,
+      "all_optima_cert_psd": true,
+      "all_optima_Z_identical": true
+    },
+    "connected_exact_multiple_optima_asymmetric_sufficient_bound": {
+      "num_optima_mod_sign": 2,
+      "exact_sdp": true,
+      "all_optima_cert_psd": true,
+      "all_optima_Z_identical": true,
+      "sufficient_sums_across_optima": [
+        1.2395970875617692,
+        1.2395970875617768
+      ],
+      "necessary_maxes_across_optima": [
+        0.615384615384613,
+        0.30989927189044425
+      ]
+    },
+    "connected_inexact_multiple_optima_tied_cycle": {
+      "num_optima_mod_sign": 2,
+      "disc": 4.0,
+      "sdp": 4.079999999999947,
+      "exact_sdp": false,
+      "cert_min_eigs": [
+        -0.1166010488516722,
+        -0.11660104885167219
+      ],
+      "Z_matrices_differ": true
+    },
+    "boundary_exact_zero_lambda2": {
+      "cycle_boundary_exact": true,
+      "cycle_Z_eigs": [
+        -1.1216698271086277e-16,
+        1.1446802483471037e-18,
+        3.0
+      ],
+      "bhardwaj_ex2_unique_cut_mod_sign": true,
+      "bhardwaj_ex2_exact": true,
+      "bhardwaj_ex2_Z_eigs": [
+        -9.556927057955885e-15,
+        0.0,
+        1.5633212806547525e-15,
+        33.0
+      ],
+      "bhardwaj_ex2_interior_point_primal_rank": 3
+    }
+  },
+  "all_assertions_passed": true
+}

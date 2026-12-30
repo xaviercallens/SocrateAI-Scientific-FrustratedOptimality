@@ -1,0 +1,170 @@
+=== TOOLCHAIN ===
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+
+=== ORIGINAL SeriesCriterion.lean (expect: 0) ===
+CMD: lake env lean <checkout>/experiments/CV1_certificats_duaux/lean/SeriesCriterion.lean
+EXIT_CODE: 0
+
+=== AXIOMS COPY SeriesCriterion_axioms.lean (expect: 0) ===
+CMD: lake env lean <OUT>/lean/SeriesCriterion_axioms.lean
+'Convergence.series_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convergence.cycle_certificate_psd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convergence.equal_weights_not_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE: 0
+
+=== EXISTING MUTANT M1_sum_not_reciprocal.lean (expect: nonzero) ===
+CMD: lake env lean <checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:40:35: error: Application type mismatch: The argument
+  this
+has type
+  (a * ∑ j ∈ range n, 1 / w j) * ∑ j ∈ range n, 1 / w j ≤ 1 * ∑ j ∈ range n, 1 / w j
+but is expected to have type
+  (a * ∑ j ∈ range n, w j) * ∑ i ∈ range n, 1 / w i ≤ 1 * ∑ i ∈ range n, 1 / w i
+in the application
+  le_of_mul_le_mul_right this
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:41:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ range n, 1 / w i
+in the target expression
+  a * ∑ j ∈ range n, w j ≤ 1
+
+case mp.inr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+hpos : ∀ j ∈ range n, 0 < 1 / w j
+h : ∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2
+hS : ∑ j ∈ range n, w j * (1 / w j) ^ 2 = ∑ j ∈ range n, 1 / w j
+h1 : a * (∑ j ∈ range n, 1 / w j) ^ 2 ≤ ∑ j ∈ range n, 1 / w j
+hS0 : 0 = ∑ i ∈ range n, 1 / w i
+⊢ a * ∑ j ∈ range n, w j ≤ 1
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:60:74: error: Application type mismatch: The argument
+  hcrit
+has type
+  a * ∑ j ∈ range n, w j ≤ 1
+but is expected to have type
+  a * ∑ j ∈ range n, 1 / w j ≤ 1
+in the application
+  mul_le_mul_of_nonneg_left hcrit
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M1_sum_not_reciprocal.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a * ∑ j ∈ range n, w j ≤ 1
+in the target expression
+  (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j ≤ 1
+
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+⊢ (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j ≤ 1
+EXIT_CODE: 1
+
+=== EXISTING MUTANT M2_strict.lean (expect: nonzero) ===
+CMD: lake env lean <checkout>/experiments/CV1_certificats_duaux/lean/mutants/M2_strict.lean
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M2_strict.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a * ∑ j ∈ range n, 1 / w j ≤ 1
+in the target expression
+  (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j < 1
+
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+⊢ (∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ) ↔ a * ∑ j ∈ range n, 1 / w j < 1
+EXIT_CODE: 1
+
+=== EXISTING MUTANT M3_one_bond.lean (expect: nonzero) ===
+CMD: lake env lean <checkout>/experiments/CV1_certificats_duaux/lean/mutants/M3_one_bond.lean
+<checkout>/experiments/CV1_certificats_duaux/lean/mutants/M3_one_bond.lean:92:27: error: mod_cast has type
+  1 ≤ n
+but is expected to have type
+  2 ≤ n
+EXIT_CODE: 1
+
+=== NEW MUTANT M4_parallel_conductance_sum.lean (expect: nonzero) ===
+CMD: lake env lean <OUT>/lean/mutants/M4_parallel_conductance_sum.lean
+<OUT>/lean/mutants/M4_parallel_conductance_sum.lean:23:4: error: linarith failed to find a contradiction
+case mp
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (φ : ℕ → ℝ), 0 ≤ cycleForm n w a φ
+h1 : 0 ≤ ∑ x ∈ range n, w x * (↑(x + 1) - ↑x) ^ 2 - a * (↑n - ↑0) ^ 2
+a✝ : ∑ j ∈ range n, w j < a
+⊢ False
+failed
+<OUT>/lean/mutants/M4_parallel_conductance_sum.lean:26:4: error: linarith failed to find a contradiction
+case mpr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : a ≤ ∑ j ∈ range n, w j
+φ : ℕ → ℝ
+a✝ : ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2 - a * (φ n - φ 0) ^ 2 < 0
+⊢ False
+failed
+EXIT_CODE: 1
+
+=== NEW MUTANT M5_off_by_one_closing_bond.lean (expect: nonzero) ===
+CMD: lake env lean <OUT>/lean/mutants/M5_off_by_one_closing_bond.lean
+<OUT>/lean/mutants/M5_off_by_one_closing_bond.lean:61:4: error: linarith failed to find a contradiction
+case mp
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (φ : ℕ → ℝ), 0 ≤ cycleFormMut n w a φ
+d : ℕ → ℝ
+h1 : 0 ≤ ∑ x ∈ range n, w x * d x ^ 2 - a * (∑ j ∈ range (n - 1), d j) ^ 2
+a✝ : ∑ j ∈ range n, w j * d j ^ 2 < a * (∑ j ∈ range n, d j) ^ 2
+⊢ False
+failed
+<OUT>/lean/mutants/M5_off_by_one_closing_bond.lean:66:4: error: linarith failed to find a contradiction
+case mpr
+n : ℕ
+w : ℕ → ℝ
+hw : ∀ j < n, 0 < w j
+a : ℝ
+ha : 0 ≤ a
+h : ∀ (d : ℕ → ℝ), a * (∑ j ∈ range n, d j) ^ 2 ≤ ∑ j ∈ range n, w j * d j ^ 2
+φ : ℕ → ℝ
+h1 : a * (φ n - φ 0) ^ 2 ≤ ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2
+a✝ : ∑ j ∈ range n, w j * (φ (j + 1) - φ j) ^ 2 - a * (φ (n - 1) - φ 0) ^ 2 < 0
+⊢ False
+failed
+EXIT_CODE: 1
+
+=== NEW MUTANT M6_drop_weight_positivity.lean (expect: nonzero) ===
+CMD: lake env lean <OUT>/lean/mutants/M6_drop_weight_positivity.lean
+<OUT>/lean/mutants/M6_drop_weight_positivity.lean:16:72: error: Application type mismatch: The argument
+  hw j (mem_range.mp hj)
+has type
+  0 ≤ w j
+but is expected to have type
+  0 < w j
+in the application
+  one_div_pos.mpr (hw j (mem_range.mp hj))
+<OUT>/lean/mutants/M6_drop_weight_positivity.lean:21:39: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hw j (mem_range.mp hj)
+of type `Real.le✝ 0 (w j)`
+<OUT>/lean/mutants/M6_drop_weight_positivity.lean:38:39: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hw j (mem_range.mp hj)
+of type `Real.le✝ 0 (w j)`
+EXIT_CODE: 1
+
+=== FORMAL REFUTATIONS RefuteAllMutants.lean (expect: 0) ===
+CMD: lake env lean <OUT>/lean/RefuteAllMutants.lean
+'ConvergenceRefutations.refute_M1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceRefutations.refute_M2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceRefutations.refute_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceRefutations.refute_M4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceRefutations.refute_M5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvergenceRefutations.refute_M6' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE: 0
