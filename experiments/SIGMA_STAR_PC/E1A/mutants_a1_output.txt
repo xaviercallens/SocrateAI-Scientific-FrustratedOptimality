@@ -1,0 +1,11 @@
+﻿baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree']  -> OK
+drop_quadratic_remainder     CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+plus_linear_term             CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+drop_first_order_variation   CAUGHT (T1 rc=2 FAIL ['C5_bounds_below_point_values'])
+E_not_added_to_slack         CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+E_zero                       CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+nonsmooth_dropped            CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+nonsmooth_zeroed             CAUGHT (T1 rc=2 FAIL ['C6_strip_term_bounds_sigma_variation'])
+tail_halved                  CAUGHT (T1 rc=2 FAIL ['C2_tail_formula_exceeds_lower_bound_of_true_tail'])
+partition_bypassed           CAUGHT (T2 rc=2 ['STRIP_CERTIFIED']: crafted non-cover not rejected by C1)
+mutants caught: 9/9 ALL_CAUGHT

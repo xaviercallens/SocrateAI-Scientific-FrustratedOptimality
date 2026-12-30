@@ -37,6 +37,14 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 
 **Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer σ_B : fait pour NaCl et `col` (F32, F33, B proposé), F34 pour la blende et CsCl, énoncé Lean à écrire ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr : prédictions préenregistrées sur matériaux nouveaux ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
 
+## Nouveau dans v3.19 (29–30 décembre 2026) : la pince de σ*(NaCl) passe à [1,855 ; 2,065]
+
+σ* est la borne des parties réelles des zéros de la somme de NaCl Z(s) = Σ (−1)^(x+y+z) (x²+y²+z²)^(−s). Rien de ceci n'est dans les articles.
+
+- **Borne basse 1,855** (PB2 étage B, `experiments/PINCE/RESULT_PB2_B.md`) : zéro complexe certifié en Arb (Krawczyk) d'une série tordue ; avec le théorème B de Righetti (non formalisé), σ*(NaCl) ≥ 1,855. **Palier B posé par Xav** (LL-52). V2 agy : accept_with_notes.
+- **Structure (P-C étage 0, `experiments/SIGMA_STAR_PC/RESULT_PC0.md`)** : par la relation de Hecke de r₃, Z = (produit eulérien sans zéro) × G, où G est une somme infinie de produits eulériens pondérés par des nombres de classes ; les zéros rebelles sont ceux de G. Zéros flottants (palier X) jusqu'à Re s = 1,934. Identité probablement classique (non revendiquée). V2 agy : accept_with_notes.
+- **Borne haute 2,065** (P-C étage 1A, `experiments/SIGMA_STAR_PC/RESULT_PC1A.md`) : 21 bandes contiguës certifiées en Arb sans zéro pour 2,065 ≤ Re s ≤ 2,24 (troncature lisse de F42) ; avec F33 et F32, σ*(NaCl) ≤ 2,065 (contre 2,24). B proposé, **non posé** ; dépend de F33, dont la vérification croisée est due. V2 agy : accept_with_notes (certificats refaits par un vérificateur indépendant).
+
 ## Où s'arrêtent les zéros « rebelles » des cristaux chargés (résultats proposés, non vérifiés)
 
 Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne par le haut l'abscisse σ_B au-delà de laquelle il n'y a plus de zéro. Tier **B proposé** (calcul Arb, bornes de queue) ; **aucun vérificateur extérieur n'a encore relu** ces lignes, d'où leur absence des articles (règle : seuls les résultats acceptés y entrent). Un vérificateur de la même famille de modèles a relu F32 (NaCl, pent2) et F30 : accept_with_notes.

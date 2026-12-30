@@ -1,0 +1,4 @@
+== nacl [2.050,2.055] search at 2.0525, pad 0.0612, cap 20000000
+nacl sigma=2.0525 UNDECIDED nodes=20000001 open=41 min|Ztrunc| centre=1.4452 slack=1.4476 certified_volume=0.010387
+nacl [2.050,2.055] SEARCH UNDECIDED (no certificate)
+rc=search_undecided
