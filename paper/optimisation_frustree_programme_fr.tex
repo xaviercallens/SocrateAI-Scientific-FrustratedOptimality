@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- journal de labo du programme (registre daté de chaque ronde ; l'article qui en est tiré est \texttt{paper/article\_charged\_lattice\_zeros.tex}),\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.20, 30 décembre 2026 --- relue par l'auteur jusqu'à la version 3.18, non relue par des pairs}
+\date{Version 3.22 (finale), 30 décembre 2026 --- relue par l'auteur jusqu'à la version 3.18, non relue par des pairs}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ matériau n'est revendiqué. Nous terminons par des usages possibles et des pist
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
 fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
-de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}). La version~3.19 ajoute une perspective (section~\ref{sec:convergence}) : CHSH, le Max-Cut frustré et le pentagone relèvent d'un même certificat dual, et le projet KEPA en est la clé de voûte ; cette section ne contient aucun résultat nouveau posé. La version~3.20 consigne la relecture de cette section par une seconde famille de modèles (acceptée avec notes, toutes appliquées), un nouveau contrôle pré-enregistré avec marge sur la valeur propre (aucun désaccord), l'intégration en amont de notre dixième contribution à un dépôt extérieur, et une pince $[1{,}855 ; 2{,}065]$ pour le $\sigma^*$ de NaCl chargé (les deux bornes au palier B sous leurs appuis déclarés ; section~\ref{sec:further}).
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}). La version~3.19 ajoute une perspective (section~\ref{sec:convergence}) : CHSH, le Max-Cut frustré et le pentagone relèvent d'un même certificat dual, et le projet KEPA en est la clé de voûte ; cette section ne contient aucun résultat nouveau posé. La version~3.20 consigne la relecture de cette section par une seconde famille de modèles (acceptée avec notes, toutes appliquées), un nouveau contrôle pré-enregistré avec marge sur la valeur propre (aucun désaccord), l'intégration en amont de notre dixième contribution à un dépôt extérieur, et une pince $[1{,}855 ; 2{,}065]$ pour le $\sigma^*$ de NaCl chargé (les deux bornes au palier B sous leurs appuis déclarés ; section~\ref{sec:further}). La version~3.22 clôt le journal : elle trie les résultats par statut, consigne la vérification croisée du dernier maillon de la chaîne de NaCl et corrige un trou dans le demi-plan de l'ordre en colonnes (section~\ref{sec:closing}).
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -1107,7 +1107,7 @@ de queue sur les nombres premiers manque encore.
 \emph{Limites.} Le jouet explique l'espacement et non l'existence (CsCl a des zéros alors que son jouet est à $\sigma_0=-1$) ; la règle des intervalles est en partie a posteriori ; les vraies fonctions de cristaux ne se factorisent pas, ce qui pousse en dimension trois les zéros à droite de $1$ (« inharmonicité », comme les partiels relevés d'une corde de piano raide : analogie seulement).
 
 \paragraph{Version 3.13 : demi-plans sans zéro pour des ordres chargés (proposé, non vérifié hors de la famille de modèles du producteur ; contrôle inter-familles dû).}
-Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé)}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
+Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé ; corrigé en v3.22 : l'intervalle $(2{,}530 ; 2{,}53078\ldots)$ n'est pas certifié, section~\ref{sec:closing})}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
 
 \paragraph{Version 3.15 : demi-plans certifiés pour CsCl et la blende, recensement hors échantillon de l'alignement (rejoués par une seconde famille de modèles ; tiers proposés, posés par l'auteur seul).}
 \emph{Demi-plans} (\nolinkurl{experiments/F42_smooth_torus}). Certificats lissés sur le tore de Bohr avec une borne d'ordre deux, vérifiés par un programme Arb indépendant ; les neuf mutants défaillants du vérificateur sont tous attrapés. Pour CsCl, les onze bandes $2{,}310\le\sigma\le2{,}365$ sont certifiées ; avec la borne de dominance $2{,}363$, la somme chargée de CsCl n'a aucun zéro pour $\Re s\ge2{,}310$. Pour la blende, seules les deux bandes du haut sont certifiées : les six bandes sous $2{,}200$ échouent en Arb alors qu'une recherche flottante non fiable les avait acceptées. Le demi-plan est donc $\Re s\ge2{,}200$ (avec la borne de dominance $2{,}2065$), et non la cible $2{,}17$.
@@ -1157,7 +1157,7 @@ palier B ; la conséquence l'est sous ces deux appuis et retombe en C si l'un d'
 lissés sur le tore de Bohr, la méthode de la version~3.15, couvrent 21 bandes contiguës : aucun zéro pour
 $2{,}065\le\Re s\le2{,}24$. Avec les demi-plans de la version~3.13, cela donne $\sigma^*(\mathrm{NaCl})\le2{,}065$ ;
 cela s'appuie sur la bande $[2{,}24 ; 2{,}29]$ du tour sur le tore de Bohr, dont la vérification croisée feuille par
-feuille reste due ; si cette bande tombe, ce qui reste certifié est la bande sans zéro $[2{,}065 ; 2{,}24]$. Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
+feuille, due quand ceci a été écrit, a depuis été faite par une seconde famille de modèles (section~\ref{sec:closing}). Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
 $[1{,}855 ; 2{,}065]$, contre $[1{,}79 ; 2{,}24]$ avant ; les zéros flottants trouvés jusqu'ici, jusqu'à
 $\Re s\approx1{,}934$, sont dedans. Détails : \nolinkurl{experiments/PINCE}, \nolinkurl{experiments/SIGMA_STAR_PC}.
 
@@ -1226,6 +1226,30 @@ matériels sont exploratoires \tier{X}, dont un essai d'entraînement qui n'a pa
 le même objet que celui des sections précédentes, mais pour une autre question (la quantification). Aucun lien n'est
 revendiqué entre les zéros de sa fonction zêta et la planification. L'article de programme de KEPA décrit cette arche.
 
+\section{Clôture du programme (v3.22)}\label{sec:closing}
+Cette version clôt le journal de labo. Rien ci-dessous n'est nouveau : on trie par statut ce que disent les sections
+précédentes.
+\paragraph{Posé par l'auteur.} Palier~A : les jalons Lean sur le réseau de Leech (zéros dans le demi-plan, les
+$51$ disques, un zéro avec $\Re s>12{,}6864$ ; LL-14 du dépôt), chacun vérifié par un second agent. Palier~B : les
+tours F18 (E1--E3) et F22b dans leur couverture déclarée (LL-21, par délégation) ; les deux bornes de la pince
+$\sigma^*(\mathrm{NaCl})\in[1{,}855 ; 2{,}065]$ (LL-52, LL-56), la borne basse sous le théorème~B de Righetti et la
+relation de Hecke. La vérification croisée feuille par feuille de la bande $[2{,}24 ; 2{,}29]$ du tore de Bohr, due
+quand la borne haute a été posée, a depuis été faite par une seconde famille de modèles : la chaîne
+$[2{,}065 ; +\infty)$ n'a plus de maillon non vérifié.
+\paragraph{Corrigé à la clôture.} La même vérification a trouvé que, pour l'ordre en colonnes, le demi-plan de la
+version~3.13 n'est pas continu : entre la dernière bande certifiée ($2{,}530$) et la borne de dominance,
+l'intervalle $(2{,}530 ; 2{,}53078\ldots)$ n'est pas certifié. L'ordre en colonnes n'a donc pas de zéro pour
+$2{,}48\le\Re s\le2{,}53$ et pour $\Re s\ge2{,}531$ seulement (palier B proposé) ; NaCl n'est pas touché.
+\paragraph{Proposé, non posé.} Tout le reste, notamment l'encadrement A3 de Leech, la section de convergence et ses
+fichiers Lean (section~\ref{sec:convergence}), et une formule close du bord des zéros des réseaux de Niemeier
+$A_1^{24}$ et $A_2^{12}$ ($12{,}5690747\ldots$ et $12{,}1941267\ldots$ ; trois lemmes prouvés à la main, recalculés
+par une seconde famille ; la méthode générale est connue, les valeurs n'ont pas été trouvées dans les sources
+consultées).
+\paragraph{Resté ouvert.} L'atteinte de $\sigma^*$ (Leech, NaCl) ; l'écart $[1{,}855 ; 2{,}065]$ ; le trou de
+l'ordre en colonnes ; un calcul sur le second changement de signe d'une somme lissée sur les zéros (L7) tournait
+encore à la clôture, et son résultat, quel qu'il soit, sera consigné dans le dépôt, pas dans cet article. Chaque
+résultat, échec et verdict est dans \nolinkurl{RESULTS_LOG.md}, \nolinkurl{LL.md} et \nolinkurl{RETRACTIONS.md}.
+
 \section{Limites et déclaration}
 
 \paragraph{Contributions à un dépôt extérieur (v3.20).} La méthode a aussi été mise à l'épreuve hors du laboratoire. En
@@ -1237,7 +1261,7 @@ aucune n'a été fusionnée telle quelle. La dernière, la PR~97 (formes de Smit
 relue par une seconde famille de modèles avant l'envoi), est le commit amont \texttt{d0e415c9}. Ses corrections et
 précisions sont gardées comme leçons dans \texttt{program/RETRO\_PR\_QUEUE.md}.
 
-\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) et les ajouts de la version~3.20 ont été faits après cette relecture et n'ont pas été relus par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
+\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) et les ajouts des versions~3.20 à 3.22 ont été faits après cette relecture et n'ont pas été relus par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
 
 Les calculs certifiés n'ont pas été réexécutés par une personne extérieure au projet. Nos recherches bibliographiques ont
 utilisé zbMATH et le suivi des citations ; MathSciNet et Google Scholar n'étaient pas accessibles, et la plupart des sources de

@@ -37,6 +37,16 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 
 **Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer σ_B : fait pour NaCl et `col` (F32, F33, B proposé), F34 pour la blende et CsCl, énoncé Lean à écrire ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr : prédictions préenregistrées sur matériaux nouveaux ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
 
+## Projet clos (v3.22, 30 décembre 2026)
+
+Le journal de labo est clos. La section « Closing the programme » / « Clôture du programme » des articles ([EN](paper/frustrated_optimization_programme.pdf), [FR](paper/optimisation_frustree_programme_fr.pdf)) trie les résultats par statut :
+- **posés par Xav** : palier A pour les jalons Lean de Leech (LL-14) ; palier B pour F18 et F22b (LL-21) et pour les deux bornes de la pince σ*(NaCl) ∈ [1,855 ; 2,065] (LL-52, LL-56), dont la chaîne [2,065 ; +∞) est maintenant vérifiée de bout en bout par une autre famille ;
+- **corrigé à la clôture** : le demi-plan de l'ordre en colonnes a un trou non certifié (2,530 ; 2,53078…) (V2 F33, D1) ;
+- **proposé, non posé** : tout le reste (encadrement A3 de Leech, convergence CV1, bord des zéros de A₁²⁴ et A₂¹²…) ;
+- **ouvert** : atteinte de σ*, écart [1,855 ; 2,065], trou de l'ordre en colonnes ; le calcul L7 tournait encore à la clôture, son résultat sera consigné dans `RESULTS_LOG.md` tel quel.
+
+Aucun nouveau tour n'est lancé. Les relectures et réplications restent bienvenues (`VERIFICATION_REQUESTS.md`).
+
 ## Nouveau dans v3.21 (30 décembre 2026) : quatre vérifications d'une autre famille de modèles
 
 Aucun résultat nouveau, aucun palier promu : ce sont des rapports de vérification d'agy (Gemini), fusionnés tels quels.
