@@ -39,11 +39,11 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 
 ## Nouveau dans v3.19 (29–30 décembre 2026) : la pince de σ*(NaCl) passe à [1,855 ; 2,065]
 
-σ* est la borne des parties réelles des zéros de la somme de NaCl Z(s) = Σ (−1)^(x+y+z) (x²+y²+z²)^(−s). Depuis la v3.20 (30 déc.), la pince est aussi dans les articles (section « Going further » / « Aller plus loin »), borne basse au palier B, borne haute proposée.
+σ* est la borne des parties réelles des zéros de la somme de NaCl Z(s) = Σ (−1)^(x+y+z) (x²+y²+z²)^(−s). Depuis la v3.20 (30 déc.), la pince est aussi dans les articles (section « Going further » / « Aller plus loin »), les deux bornes au palier B (LL-52, LL-56).
 
 - **Borne basse 1,855** (PB2 étage B, `experiments/PINCE/RESULT_PB2_B.md`) : zéro complexe certifié en Arb (Krawczyk) d'une série tordue ; avec le théorème B de Righetti (non formalisé), σ*(NaCl) ≥ 1,855. **Palier B posé par Xav** (LL-52). V2 agy : accept_with_notes.
 - **Structure (P-C étage 0, `experiments/SIGMA_STAR_PC/RESULT_PC0.md`)** : par la relation de Hecke de r₃, Z = (produit eulérien sans zéro) × G, où G est une somme infinie de produits eulériens pondérés par des nombres de classes ; les zéros rebelles sont ceux de G. Zéros flottants (palier X) jusqu'à Re s = 1,934. Identité probablement classique (non revendiquée). V2 agy : accept_with_notes.
-- **Borne haute 2,065** (P-C étage 1A, `experiments/SIGMA_STAR_PC/RESULT_PC1A.md`) : 21 bandes contiguës certifiées en Arb sans zéro pour 2,065 ≤ Re s ≤ 2,24 (troncature lisse de F42) ; avec F33 et F32, σ*(NaCl) ≤ 2,065 (contre 2,24). B proposé, **non posé** ; dépend de F33, dont la vérification croisée est due. V2 agy : accept_with_notes (certificats refaits par un vérificateur indépendant).
+- **Borne haute 2,065** (P-C étage 1A, `experiments/SIGMA_STAR_PC/RESULT_PC1A.md`) : 21 bandes contiguës certifiées en Arb sans zéro pour 2,065 ≤ Re s ≤ 2,24 (troncature lisse de F42) ; avec F33 et F32, σ*(NaCl) ≤ 2,065 (contre 2,24). **Palier B posé par Xav le 30 déc. 2026** (LL-56) ; dépend de F33, dont la vérification croisée est due. V2 agy : accept_with_notes (certificats refaits par un vérificateur indépendant).
 
 ## Où s'arrêtent les zéros « rebelles » des cristaux chargés (résultats proposés, non vérifiés)
 

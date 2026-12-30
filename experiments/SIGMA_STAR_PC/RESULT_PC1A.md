@@ -1,7 +1,7 @@
 # P-C, étage 1A : borne haute certifiée de σ*(NaCl) — résultat (30 déc. 2026)
 
-Producteur : Claude (XAVGAMSRV). Pré-enregistrement `PREREG_PC1A.md` (tag `prereg/SIGMA-PC-1A`). Aucun palier n'est posé ; le
-palier est la décision de Xav. **V2 agy (VR-31) : accept_with_notes** (`V2_agy_1A/REPORT.md`), notes traitées au §5. `paper/` non touché.
+Producteur : Claude (XAVGAMSRV). Pré-enregistrement `PREREG_PC1A.md` (tag `prereg/SIGMA-PC-1A`). **Palier B posé par Xav le 30 déc. 2026** (LL-56), sous la dépendance
+déclarée à F33 (§1). (Ligne ajoutée après le verdict ; le reste du fichier est inchangé.) **V2 agy (VR-31) : accept_with_notes** (`V2_agy_1A/REPORT.md`), notes traitées au §5. `paper/` non touché.
 
 ## 1. Résultat
 
