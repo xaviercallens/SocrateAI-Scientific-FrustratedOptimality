@@ -37,13 +37,22 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 
 **Directions** (détail et « à ne pas faire » : [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) §7), du plus modeste au plus novateur : (1) hygiène, journal, appel aux relecteurs ; (2) vérification inter-familles ; (3) Lean : factorisation du damier, puis triangulaire ; (4) encadrer σ_B : fait pour NaCl et `col` (F32, F33, B proposé), F34 pour la blende et CsCl, énoncé Lean à écrire ; (5) certifier d'autres zéros (CsCl à σ ≈ 2,01, `col`) ; (6) règle d'existence par le tore de Bohr : prédictions préenregistrées sur matériaux nouveaux ; (7) quasi-cristaux, dimensions ≥ 4, ordres de charge aléatoires. Nous ne présentons **pas** la règle des intervalles musicaux comme nouveauté (c'est le principe classique des deux exponentielles dominantes, et un test décisif a échoué) ; l'image des cordes est une explication.
 
+## Nouveau dans v3.21 (30 décembre 2026) : quatre vérifications d'une autre famille de modèles
+
+Aucun résultat nouveau, aucun palier promu : ce sont des rapports de vérification d'agy (Gemini), fusionnés tels quels.
+
+- **F33** (`experiments/F33_torus_cert/V2_agy/REPORT.md`) : les certificats de NaCl sur [2,24 ; 2,29] et de col sur [2,48 ; 2,53] revérifiés feuille par feuille par un vérificateur Arb écrit à neuf ; la dominance F32 refaite pour NaCl (2,29) et col (seuls ces deux matériaux). La borne σ*(NaCl) ≤ 2,065 n'a plus de maillon non vérifié. **D1 : pour col, trou non certifié (2,530 ; 2,53078…)** entre la dernière bande F33 et la dominance F32 ; le demi-plan de col n'est donc pas continu au-dessus de 2,48 (NaCl n'est pas touché). D2–D3 : l'ancien vérificateur F33 laisse passer deux mutants (M4, M8) ; D4 : il plante (IndexError) sur M7 au lieu d'un échec nommé ; les nombres ne changent pas (refaits ici). D5–D6 mineures, D7 déjà divulguée.
+- **NIEMEIER-SUP**, VR-32 (`experiments/NIEMEIER_SUP/V2_agy/REPORT.md`) : les trois lemmes relus, les deux racines refaites en PARI/GP, accept_with_notes.
+- **NIEMEIER-SUP**, antériorité VR-33 (`experiments/NIEMEIER_SUP/LIT_agy/REPORT.md`) : Z_N = Z_Leech + 24h·L(Δ) est connue ; le seuil 2730/691, la formule close de σ*, les valeurs 12,569… et 12,194… et la non-atteinte n'ont pas été trouvés, mais la méthode générale est connue (Bombieri–Ghosh, Righetti).
+- **CP-193** (`program/retro_prs/cp193_readout_c23/verify_agy/REPORT.md`) : accept with corrections ; corrections pas encore appliquées.
+
 ## Nouveau dans v3.19 (29–30 décembre 2026) : la pince de σ*(NaCl) passe à [1,855 ; 2,065]
 
 σ* est la borne des parties réelles des zéros de la somme de NaCl Z(s) = Σ (−1)^(x+y+z) (x²+y²+z²)^(−s). Depuis la v3.20 (30 déc.), la pince est aussi dans les articles (section « Going further » / « Aller plus loin »), les deux bornes au palier B (LL-52, LL-56).
 
 - **Borne basse 1,855** (PB2 étage B, `experiments/PINCE/RESULT_PB2_B.md`) : zéro complexe certifié en Arb (Krawczyk) d'une série tordue ; avec le théorème B de Righetti (non formalisé), σ*(NaCl) ≥ 1,855. **Palier B posé par Xav** (LL-52). V2 agy : accept_with_notes.
 - **Structure (P-C étage 0, `experiments/SIGMA_STAR_PC/RESULT_PC0.md`)** : par la relation de Hecke de r₃, Z = (produit eulérien sans zéro) × G, où G est une somme infinie de produits eulériens pondérés par des nombres de classes ; les zéros rebelles sont ceux de G. Zéros flottants (palier X) jusqu'à Re s = 1,934. Identité probablement classique (non revendiquée). V2 agy : accept_with_notes.
-- **Borne haute 2,065** (P-C étage 1A, `experiments/SIGMA_STAR_PC/RESULT_PC1A.md`) : 21 bandes contiguës certifiées en Arb sans zéro pour 2,065 ≤ Re s ≤ 2,24 (troncature lisse de F42) ; avec F33 et F32, σ*(NaCl) ≤ 2,065 (contre 2,24). **Palier B posé par Xav le 30 déc. 2026** (LL-56) ; dépend de F33, dont la vérification croisée est due. V2 agy : accept_with_notes (certificats refaits par un vérificateur indépendant).
+- **Borne haute 2,065** (P-C étage 1A, `experiments/SIGMA_STAR_PC/RESULT_PC1A.md`) : 21 bandes contiguës certifiées en Arb sans zéro pour 2,065 ≤ Re s ≤ 2,24 (troncature lisse de F42) ; avec F33 et F32, σ*(NaCl) ≤ 2,065 (contre 2,24). **Palier B posé par Xav le 30 déc. 2026** (LL-56) ; F33 revérifié feuille par feuille par agy (PR #94), d'où une chaîne [2,065 ; +∞) sans trou. V2 agy : accept_with_notes (certificats refaits par un vérificateur indépendant).
 
 ## Où s'arrêtent les zéros « rebelles » des cristaux chargés (résultats proposés, non vérifiés)
 
@@ -52,7 +61,7 @@ Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne
 | Ordre | zéro rebelle observé le plus à droite | demi-plan sans zéro, dominance (F32) | demi-plan sans zéro, tore de Bohr (F33) |
 |---|---|---|---|
 | NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
-| col | Re ≈ 2,27 | Re s ≥ 2,531 | **Re s ≥ 2,48** |
+| col | Re ≈ 2,27 | Re s ≥ 2,531 | **2,48 ≤ Re s ≤ 2,53 et Re s ≥ 2,531** (trou non certifié (2,530 ; 2,53078…), V2 F33 D1) |
 | blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée ; F42 (exploration f64, non certifiée) : CsCl sans zéro à σ = 2,315 en f64 avec le mode « lisse » |
 
 Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
