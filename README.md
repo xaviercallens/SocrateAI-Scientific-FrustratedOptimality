@@ -41,7 +41,7 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 
 Aucun résultat nouveau, aucun palier promu : ce sont des rapports de vérification d'agy (Gemini), fusionnés tels quels.
 
-- **F33** (`experiments/F33_torus_cert/V2_agy/REPORT.md`) : les certificats de NaCl sur [2,24 ; 2,29] et de col sur [2,48 ; 2,53] revérifiés feuille par feuille par un vérificateur Arb écrit à neuf ; la dominance F32 refaite. La borne σ*(NaCl) ≤ 2,065 n'a plus de maillon non vérifié. **D1 : pour col, trou non certifié (2,530 ; 2,5308)** entre la dernière bande F33 et la dominance F32 ; le demi-plan de col n'est donc pas continu au-dessus de 2,48 (NaCl n'est pas touché). D2–D4 : l'ancien vérificateur F33 laisse passer trois mutants (les nombres ne changent pas, refaits ici) ; D5–D7 mineures.
+- **F33** (`experiments/F33_torus_cert/V2_agy/REPORT.md`) : les certificats de NaCl sur [2,24 ; 2,29] et de col sur [2,48 ; 2,53] revérifiés feuille par feuille par un vérificateur Arb écrit à neuf ; la dominance F32 refaite pour NaCl (2,29) et col (seuls ces deux matériaux). La borne σ*(NaCl) ≤ 2,065 n'a plus de maillon non vérifié. **D1 : pour col, trou non certifié (2,530 ; 2,53078…)** entre la dernière bande F33 et la dominance F32 ; le demi-plan de col n'est donc pas continu au-dessus de 2,48 (NaCl n'est pas touché). D2–D3 : l'ancien vérificateur F33 laisse passer deux mutants (M4, M8) ; D4 : il plante (IndexError) sur M7 au lieu d'un échec nommé ; les nombres ne changent pas (refaits ici). D5–D6 mineures, D7 déjà divulguée.
 - **NIEMEIER-SUP**, VR-32 (`experiments/NIEMEIER_SUP/V2_agy/REPORT.md`) : les trois lemmes relus, les deux racines refaites en PARI/GP, accept_with_notes.
 - **NIEMEIER-SUP**, antériorité VR-33 (`experiments/NIEMEIER_SUP/LIT_agy/REPORT.md`) : Z_N = Z_Leech + 24h·L(Δ) est connue ; le seuil 2730/691, la formule close de σ*, les valeurs 12,569… et 12,194… et la non-atteinte n'ont pas été trouvés, mais la méthode générale est connue (Bombieri–Ghosh, Righetti).
 - **CP-193** (`program/retro_prs/cp193_readout_c23/verify_agy/REPORT.md`) : accept with corrections ; corrections pas encore appliquées.
@@ -61,7 +61,7 @@ Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne
 | Ordre | zéro rebelle observé le plus à droite | demi-plan sans zéro, dominance (F32) | demi-plan sans zéro, tore de Bohr (F33) |
 |---|---|---|---|
 | NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
-| col | Re ≈ 2,27 | Re s ≥ 2,531 | **Re s ≥ 2,48** |
+| col | Re ≈ 2,27 | Re s ≥ 2,531 | **2,48 ≤ Re s ≤ 2,53 et Re s ≥ 2,531** (trou non certifié (2,530 ; 2,53078…), V2 F33 D1) |
 | blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée ; F42 (exploration f64, non certifiée) : CsCl sans zéro à σ = 2,315 en f64 avec le mode « lisse » |
 
 Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
