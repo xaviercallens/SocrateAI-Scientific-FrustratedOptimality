@@ -9,3 +9,6 @@
   droite, t ≤ 1000) recoupent ce lot. Le recoupement est fait après coup dans `RESULT_NIEMEIER_SUP.md`.
 - Tour non aveugle pour les deux zéros de A₁²⁴ lus dans le dépôt Ramanujan ; aveugle pour U(2), U(3) de F21, que
   le producteur n'avait pas lus avant de calculer.
+- 2026-12-30. Le tag `prereg/NIEMEIER_SUP` existe en local sur le commit `7ed1f6b` mais **n'a pas pu être poussé** depuis
+  la session du producteur (les tags y sont refusés). La référence du gel est donc le commit `7ed1f6b` et le fichier
+  `.sha256`. Xav peut poser le tag : `git tag prereg/NIEMEIER_SUP 7ed1f6b && git push origin prereg/NIEMEIER_SUP`.
