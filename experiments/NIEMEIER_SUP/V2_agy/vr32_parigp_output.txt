@@ -1,0 +1,35 @@
+   realprecision = 77 significant digits (60 digits displayed)
+PARI/GP version: [2, 15, 4] | Primes <= 100000: 9592 | init: 859 ms
+
+=== TASK 1: Lemma 1 grid check (p <= 100, sigma in {12.01, 12.2, 12.57, 13}) ===
+  sigma=12.01 | 25 primes x (1999+6) angles | violations=0 | min_drop=4.766 e-8 | p=2 loss/gain ratio=9.8826
+  sigma=12.20 | 25 primes x (1999+6) angles | violations=0 | min_drop=2.021 e-8 | p=2 loss/gain ratio=10.7738
+  sigma=12.57 | 25 primes x (1999+6) angles | violations=0 | min_drop=3.744 e-9 | p=2 loss/gain ratio=12.4741
+  sigma=13.00 | 25 primes x (1999+6) angles | violations=0 | min_drop=5.244 e-10 | p=2 loss/gain ratio=14.3220
+
+=== TASK 2: Lemmas 2 & 3 verification ===
+  Lemma 2 min_{p<=1000} (2*p^11/3 - (2*p^5.5+1)/0.978) = 1271.7652 (> 0)
+  sig=12.1941 | S_closed=1.424478641457716 (tail<=1.19 e-29) | |S_cl - S_dir(6k)|=4.794 e-25 (Dir tail<=9.15 e-21) | |S_cl - S_eu(100k)|=3.546 e-2 (asymp~4.79 e-2)
+  sig=12.5691 | S_closed=0.705654637934840 (tail<=1.49 e-31) | |S_cl - S_dir(6k)|=1.795 e-26 (Dir tail<=3.27 e-22) | |S_cl - S_eu(100k)|=1.915 e-4 (asymp~2.18 e-4)
+  sig=12.8000 | S_closed=0.525985341607212 (tail<=1.00 e-32) | |S_cl - S_dir(6k)|=2.376 e-27 (Dir tail<=4.21 e-23) | |S_cl - S_eu(100k)|=9.860 e-6 (asymp~1.09 e-5)
+  Control -log G(12.8) [untwisted] = 0.63579582724746916200027166997392172 (tail <= 1.00 e-32)
+
+=== TASK 3: Independent PARI/GP roots (P_MAX=100000, 60-digit prec) ===
+  h=2 (A1^24): target log(1365/674) = 0.70567959670675307323274607905060390
+    sigma*(A1^24) = 12.56907475897405163909206314858780995
+    rigorous |err| <= 1.026 e-30 (tail_S=1.489 e-31, |S'|>=0.1451)
+    -log G(r2)     = 0.868591099970117 | sum_max_arg(r2) <= 0.793481046088 (< 2*Pi)
+  h=3 (A2^12): target log(910/219)  = 1.42437286969439490468947754533179427
+    sigma*(A2^12) = 12.19412678602763187294651883703046907
+    rigorous |err| <= 6.321 e-29 (tail_S=1.189 e-29, |S'|>=0.1881)
+    -log G(r3)     = 1.752903855503685 | sum_max_arg(r3) <= 2.100363665782 (< 2*Pi)
+
+=== TASK 7: F21 criterion (ii) vs E(sigma)^-1 ===
+  F21 crit(ii) exact threshold h=2: 12.581464 (F21 grid U(2)=12.582) vs sigma*=12.569075 (gap=+0.012389)
+  F21 crit(ii) exact threshold h=3: 12.198242 (F21 grid U(3)=12.199) vs sigma*=12.194127 (gap=+0.004115)
+  Gap mechanism: L_lambda(r2)=1.00364682 vs zeta(r2-5.5)^2=1.01594910 (ratio 1.01226)
+  Gap mechanism: L_lambda(r3)=1.00465473 vs zeta(r3-5.5)^2=1.02095219 (ratio 1.01622)
+
+=== PREREG kappa=1 positive control check ===
+  E(12.9263417) = 1.577905168772, E(15) = 1.078730036607, E(20) = 1.002028384029 (always > 1 => E(s)=1 has NO finite root!)
+Total PARI/GP elapsed: 11968 ms
