@@ -40,10 +40,11 @@ Mode d'emploi, demandes ouvertes et brief prêt à coller : [`VERIFICATION_REQUE
 ## Projet clos (v3.22, 30 décembre 2026)
 
 Le journal de labo est clos. La section « Closing the programme » / « Clôture du programme » des articles ([EN](paper/frustrated_optimization_programme.pdf), [FR](paper/optimisation_frustree_programme_fr.pdf)) trie les résultats par statut :
-- **posés par Xav** : palier A pour les jalons Lean de Leech (LL-14) ; palier B pour F18 et F22b (LL-21) et pour les deux bornes de la pince σ*(NaCl) ∈ [1,855 ; 2,065] (LL-52, LL-56), dont la chaîne [2,065 ; +∞) est maintenant vérifiée de bout en bout par une autre famille ;
-- **corrigé à la clôture** : le demi-plan de l'ordre en colonnes a un trou non certifié (2,530 ; 2,53078…) (V2 F33, D1) ;
-- **proposé, non posé** : tout le reste (encadrement A3 de Leech, convergence CV1, bord des zéros de A₁²⁴ et A₂¹²…) ;
-- **ouvert** : atteinte de σ*, écart [1,855 ; 2,065], trou de l'ordre en colonnes ; le calcul L7 tournait encore à la clôture, son résultat sera consigné dans `RESULTS_LOG.md` tel quel.
+- **posés par Xav** : palier A pour les jalons Lean de Leech (LL-14) ; palier B (LL-21, par délégation) pour F18 (E1–E3), les inégalités Arb de F18b, F18c, F18e (leurs demi-plans restent au palier C) et les zéros de F22b ; palier B (LL-52, LL-56) pour les deux bornes de la pince σ*(NaCl) ∈ [1,855 ; 2,065], chacune sous ses appuis (borne haute : F33 et F32, palier B proposé). Chaque étage de la chaîne [2,065 ; +∞) a été revu par une autre famille (vérificateur et 4 bandes sur 21 feuille par feuille sur [2,065 ; 2,24], 5 bandes sur 5 feuille par feuille sur [2,24 ; 2,29], dominance à 2,29) ;
+- **corrigé à la clôture** : le demi-plan de l'ordre en colonnes n'est pas continu ; les certificats couvrent 2,48 ≤ Re s ≤ 2,53 et Re s ≥ 2,531 seulement, l'intervalle (2,530 ; 2,531) n'est pas couvert (la dominance échoue jusqu'à 2,53078…) (V2 F33, D1) ;
+- **proposé, non posé** : tout le reste (encadrement A3 de Leech, non-atteinte du σ* de Leech (PINCE-PA, palier C proposé), convergence CV1, bord des zéros de A₁²⁴ et A₂¹²…) ;
+- **ouvert** : atteinte de σ*(NaCl), écart [1,855 ; 2,065], intervalle de l'ordre en colonnes ; l'estimation L7 (palier X, deuxième changement de signe de M₉) tournait encore à la clôture, son résultat sera consigné dans `RESULTS_LOG.md` tel quel.
+- **relecture de la clôture** : agy (Gemini), accept_with_notes, dix constats appliqués (`program/release_reviews/v3.22.0_agy_REPORT.md`).
 
 Aucun nouveau tour n'est lancé. Les relectures et réplications restent bienvenues (`VERIFICATION_REQUESTS.md`).
 
@@ -66,12 +67,12 @@ Aucun résultat nouveau, aucun palier promu : ce sont des rapports de vérificat
 
 ## Où s'arrêtent les zéros « rebelles » des cristaux chargés (résultats proposés, non vérifiés)
 
-Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne par le haut l'abscisse σ_B au-delà de laquelle il n'y a plus de zéro. Tier **B proposé** (calcul Arb, bornes de queue) ; **aucun vérificateur extérieur n'a encore relu** ces lignes, d'où leur absence des articles (règle : seuls les résultats acceptés y entrent). Un vérificateur de la même famille de modèles a relu F32 (NaCl, pent2) et F30 : accept_with_notes.
+Pour une somme chargée Z(s) = Σ a(n) n^(−s) sur le réseau cubique, on borne par le haut l'abscisse σ_B au-delà de laquelle il n'y a plus de zéro. Tier **B proposé** (calcul Arb, bornes de queue) ; F33 et F32 pour NaCl et col ont été revus par une autre famille (agy, PR #94) ; les autres lignes n'ont **pas encore été relues par un vérificateur extérieur** ; ces lignes, d'où leur absence des articles (règle : seuls les résultats acceptés y entrent). Un vérificateur de la même famille de modèles a relu F32 (NaCl, pent2) et F30 : accept_with_notes.
 
 | Ordre | zéro rebelle observé le plus à droite | demi-plan sans zéro, dominance (F32) | demi-plan sans zéro, tore de Bohr (F33) |
 |---|---|---|---|
 | NaCl | Re ≈ 1,77 | Re s ≥ 2,29 | **Re s ≥ 2,24** |
-| col | Re ≈ 2,27 | Re s ≥ 2,531 | **2,48 ≤ Re s ≤ 2,53 et Re s ≥ 2,531** (trou non certifié (2,530 ; 2,53078…), V2 F33 D1) |
+| col | Re ≈ 2,27 | Re s ≥ 2,531 | **2,48 ≤ Re s ≤ 2,53 et Re s ≥ 2,531** ((2,530 ; 2,531) non couvert ; la dominance échoue jusqu'à 2,53078…, V2 F33 D1) |
 | blende, CsCl | 1,85 ; 2,01 | 2,2065 ; 2,363 | F34 : aucune bande certifiée (échec annoncé), dominance inchangée ; F42 (exploration f64, non certifiée) : CsCl sans zéro à σ = 2,315 en f64 avec le mode « lisse » |
 
 Méthode F33 : le programme Rust `rust/frustopt/src/bin/torus.rs` (flottants, non fiable) propose un arbre de boîtes sur le tore des phases p^(−it) ; le vérificateur Arb `experiments/F33_torus_cert/E1/check_cert.py` recalcule tout (complétude de l'arbre en rationnels exacts, coefficients entiers exacts, queue Z³). L'écart entre le zéro observé et la borne reste ouvert : ce sont des bornes supérieures de σ_B, pas sa valeur. Premier essai : NaCl non certifié (marge de remplissage préenregistrée trop faible), corrigé par un addendum post hoc, signalé dans `experiments/F33_torus_cert/RESULT.md`. Aucune nouveauté revendiquée. Journal : [`RESULTS_LOG.md`](RESULTS_LOG.md).
