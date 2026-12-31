@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<repo>/experiments/L7_second_sign_change/l7.py", line 16, in <module>
+    if v[0] == "REAL": reals.append((float(v[1]), 1/(float(v[1])*KK*float(v[5])*float(v[2]))))
+                                                  ~^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
