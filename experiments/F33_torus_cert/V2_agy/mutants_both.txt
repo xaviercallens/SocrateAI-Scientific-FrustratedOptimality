@@ -1,0 +1,9 @@
+M0_genuine_control             | V2_cert=True  (gate=OK) [failed=0,worst_lo=0.121317831812782] | PROD rc=0 | control STRIP_CERTIFIED: pass
+M1_drop_leaf                   | V2_cert=False (gate=OK) [C1_failed:incomplete_internal_node_missing_child] | PROD rc=2 | NO VERDICT: control failure in C1_complete_tree
+M2_duplicate_leaf              | V2_cert=False (gate=OK) [C1_failed:duplicate_or_prefix_at_leaf_4512] | PROD rc=2 | NO VERDICT: control failure in C1_complete_tree
+M3_prefix_collision            | V2_cert=False (gate=OK) [C1_failed:prefix_collision_leaf_ancestor_at_leaf_1] | PROD rc=2 | NO VERDICT: control failure in C1_complete_tree
+M4_mixed_axis_overlap_kraft1   | V2_cert=False (gate=OK) [C1_failed:mixed_split_axis_leaf_2257_depth_5_expected_3_got_2] | PROD rc=0 | control STRIP_CERTIFIED: pass
+M5_plant_zero_a1               | V2_cert=False (gate=OK) [failed=1660,worst_lo=-5.60366888759813] | PROD rc=0 | control C3_planted_zero_not_certified: pass
+M6_shift_strip_below_2.20      | V2_cert=False (gate=OK) [failed=4502,worst_lo=-1.15077901926673] | PROD rc=2 | NO VERDICT: control failure in STRIP_CERTIFIED
+M7_oob_axis_step               | V2_cert=False (gate=OK) [C1_failed:invalid_step_leaf_0_depth_0_val_20] | PROD rc=1 | IndexError: list index out of range
+M8_material_mismatch           | V2_cert=False (gate=OK) [material_mismatch_col_vs_nacl] | PROD rc=0 | control STRIP_CERTIFIED: pass

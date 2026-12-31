@@ -1,0 +1,3 @@
+series a2 P 41 (13 primes) N 200000: 38830 terms, 1691 torus classes
+A2 negative control: PASS (no zero)
+sigma_max = None, starts with a zero: 0/64, 3 s

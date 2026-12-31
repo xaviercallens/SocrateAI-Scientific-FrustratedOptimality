@@ -1,0 +1,56 @@
+baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree']  -> OK
+drop_quadratic_remainder     CAUGHT (T1 rc=1 FAIL [])
+plus_linear_term             CAUGHT (T1 rc=1 FAIL [])
+drop_first_order_variation   CAUGHT (T1 rc=1 FAIL [])
+E_not_added_to_slack         CAUGHT (T1 rc=1 FAIL [])
+E_zero                       CAUGHT (T1 rc=1 FAIL [])
+nonsmooth_dropped            CAUGHT (T1 rc=1 FAIL [])
+nonsmooth_zeroed             CAUGHT (T1 rc=1 FAIL [])
+tail_halved                  CAUGHT (T1 rc=1 FAIL [])
+partition_bypassed           CAUGHT (T1 rc=1 FAIL [])
+mutants caught: 9/9 ALL_CAUGHT
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 3952, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+nacl strip [2.230,2.240] M=13 N=20000 terms=851 slack=[0.630963 +/- 4.43e-7] leaves=3952 first_order=0 second_order=0 certified=False worst_lower_bound=[-1.4046897 +/- 4.87e-8]
+control C3_planted_zero_not_certified: pass 
+control --plant rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '8191/8192', 'leaves': 3951, 'exact_partition': False}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+control drop_leaf rc=2
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 3952, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.0442869 +/- 1.94e-8]', 'slack_decomposition': True}
+control --sound rc=0
+nacl_1.850_1.860: nacl sigma=1.8550 UNDECIDED nodes=2000001 open=71 min|Ztrunc| centre=2.8749 slack=4.5645 certified_volume=-0.000000 nacl [1.850,1.860] SEARCH UNDECIDED (no certificate) rc=search_undecided rc=search_undecided
+nacl_2.050_2.055: nacl sigma=2.0525 UNDECIDED nodes=20000001 open=41 min|Ztrunc| centre=1.4452 slack=1.4476 certified_volume=0.010387 nacl [2.050,2.055] SEARCH UNDECIDED (no certificate) rc=search_undecided rc=search_undecided
+nacl_2.055_2.060: nacl sigma=2.0575 UNDECIDED nodes=20000001 open=41 min|Ztrunc| centre=1.4108 slack=1.4112 certified_volume=0.023965 nacl [2.055,2.060] SEARCH UNDECIDED (no certificate) rc=search_undecided rc=search_undecided
+nacl_2.060_2.065: nacl sigma=2.0625 UNDECIDED nodes=20000001 open=29 min|Ztrunc| centre=1.3758 slack=1.3761 certified_volume=0.131981 nacl [2.060,2.065] SEARCH UNDECIDED (no certificate) rc=search_undecided rc=search_undecided
+nacl_2.065_2.070: nacl strip [2.065,2.070] M=13 N=20000 terms=852 slack=[1.33192 +/- 8.21e-7] leaves=655422 first_order=7402 second_order=648020 certified=True worst_lower_bound=[3.8782827e-5 +/- 4.61e-13] rc=0
+nacl_2.070_2.075: nacl strip [2.070,2.075] M=13 N=20000 terms=852 slack=[1.29875 +/- 4.01e-7] leaves=386056 first_order=6964 second_order=379092 certified=True worst_lower_bound=[1.9227611e-5 +/- 2.88e-14] rc=0
+nacl_2.075_2.080: nacl strip [2.075,2.080] M=13 N=20000 terms=852 slack=[1.26654 +/- 3.85e-7] leaves=273210 first_order=6714 second_order=266496 certified=True worst_lower_bound=[0.00010199303 +/- 1.11e-12] rc=0
+nacl_2.080_2.085: nacl strip [2.080,2.085] M=13 N=20000 terms=852 slack=[1.23526 +/- 5.56e-7] leaves=201798 first_order=6354 second_order=195444 certified=True worst_lower_bound=[0.00022089750 +/- 2.97e-12] rc=0
+nacl_2.085_2.090: nacl strip [2.085,2.090] M=13 N=20000 terms=852 slack=[1.20488 +/- 1.22e-6] leaves=155632 first_order=5936 second_order=149696 certified=True worst_lower_bound=[6.1964343e-5 +/- 2.04e-13] rc=0
+nacl_2.090_2.095: nacl strip [2.090,2.095] M=13 N=20000 terms=852 slack=[1.17536 +/- 4.98e-6] leaves=122802 first_order=5454 second_order=117348 certified=True worst_lower_bound=[1.9388399e-5 +/- 3.57e-13] rc=0
+nacl_2.095_2.100: nacl strip [2.095,2.100] M=13 N=20000 terms=852 slack=[1.14669 +/- 2.04e-7] leaves=101896 first_order=5160 second_order=96736 certified=True worst_lower_bound=[8.5984777e-5 +/- 6.9e-15] rc=0
+nacl_2.100_2.110: nacl strip [2.100,2.110] M=13 N=20000 terms=852 slack=[1.14826 +/- 6.65e-7] leaves=90092 first_order=5010 second_order=85082 certified=True worst_lower_bound=[3.4002723e-5 +/- 2.39e-13] rc=0
+nacl_2.110_2.120: nacl strip [2.110,2.120] M=13 N=20000 terms=852 slack=[1.09420 +/- 4.85e-6] leaves=67740 first_order=4714 second_order=63026 certified=True worst_lower_bound=[3.8222812e-5 +/- 3.38e-13] rc=0
+nacl_2.120_2.130: nacl strip [2.120,2.130] M=13 N=20000 terms=852 slack=[1.04309 +/- 2.99e-6] leaves=50448 first_order=4402 second_order=46046 certified=True worst_lower_bound=[0.00081847033 +/- 5.63e-13] rc=0
+nacl_2.130_2.140: nacl strip [2.130,2.140] M=13 N=20000 terms=852 slack=[0.994749 +/- 2.86e-7] leaves=37660 first_order=4062 second_order=33598 certified=True worst_lower_bound=[0.00043490653 +/- 3.83e-12] rc=0
+nacl_2.140_2.150: nacl strip [2.140,2.150] M=13 N=20000 terms=852 slack=[0.949006 +/- 4.75e-7] leaves=27770 first_order=3754 second_order=24016 certified=True worst_lower_bound=[0.00027392677 +/- 2.78e-12] rc=0
+nacl_2.150_2.160: nacl strip [2.150,2.160] M=13 N=20000 terms=852 slack=[0.905699 +/- 1.07e-7] leaves=20570 first_order=3824 second_order=16746 certified=True worst_lower_bound=[5.7256536e-6 +/- 8.47e-15] rc=0
+nacl_2.160_2.170: nacl strip [2.160,2.170] M=13 N=20000 terms=852 slack=[0.864677 +/- 3.55e-8] leaves=14860 first_order=3720 second_order=11140 certified=True worst_lower_bound=[0.00031890061 +/- 1.59e-12] rc=0
+nacl_2.170_2.180: nacl strip [2.170,2.180] M=13 N=20000 terms=852 slack=[0.825801 +/- 1.39e-9] leaves=11218 first_order=3462 second_order=7756 certified=True worst_lower_bound=[0.00017036755 +/- 1.69e-12] rc=0
+nacl_2.180_2.190: nacl strip [2.180,2.190] M=13 N=20000 terms=852 slack=[0.788942 +/- 9.49e-8] leaves=8788 first_order=3422 second_order=5366 certified=True worst_lower_bound=[0.00033699177 +/- 2.19e-12] rc=0
+nacl_2.190_2.200: nacl strip [2.190,2.200] M=13 N=20000 terms=852 slack=[0.753979 +/- 3.23e-7] leaves=7464 first_order=3444 second_order=4020 certified=True worst_lower_bound=[0.0010419504 +/- 4.77e-11] rc=0
+nacl_2.200_2.210: nacl strip [2.200,2.210] M=13 N=20000 terms=852 slack=[0.720801 +/- 1.47e-7] leaves=6486 first_order=3282 second_order=3204 certified=True worst_lower_bound=[0.00015226520 +/- 4.00e-12] rc=0
+nacl_2.210_2.220: nacl strip [2.210,2.220] M=13 N=20000 terms=852 slack=[0.689303 +/- 1.27e-7] leaves=6122 first_order=3186 second_order=2936 certified=True worst_lower_bound=[4.3200985e-5 +/- 2.25e-13] rc=0
+nacl_2.220_2.230: nacl strip [2.220,2.230] M=13 N=20000 terms=852 slack=[0.659387 +/- 1.49e-8] leaves=4838 first_order=2976 second_order=1862 certified=True worst_lower_bound=[0.0017196782 +/- 1.80e-11] rc=0
+nacl_2.230_2.240: nacl strip [2.230,2.240] M=13 N=20000 terms=852 slack=[0.630963 +/- 4.43e-7] leaves=3952 first_order=2764 second_order=1188 certified=True worst_lower_bound=[0.0013790400 +/- 3.81e-11] rc=0
+ALLDONE

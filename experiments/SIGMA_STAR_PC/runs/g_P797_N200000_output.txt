@@ -1,0 +1,19 @@
+series g P 797 (139 primes) N 200000: 136675 terms, 54131 torus classes
+certified PB2 point: |F|/ref = 9.443e-06
+start  0: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (84 s)
+start  1: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (165 s)
+start  2: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (245 s)
+start  3: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (327 s)
+start  4: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (393 s)
+start  5: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (460 s)
+start  6: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (526 s)
+start  7: sigma0 1.80 -> SLSQP 1.93075 -> polished 1.9307   (583 s)
+start  8: sigma0 1.80 -> SLSQP 1.93076 -> polished 1.9307   (631 s)
+start  9: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (667 s)
+start 10: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (703 s)
+start 11: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (745 s)
+start 12: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (781 s)
+start 13: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (818 s)
+start 14: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (854 s)
+start 15: sigma0 1.80 -> SLSQP 1.93077 -> polished 1.9307   (891 s)
+sigma_max = 1.9307, starts with a zero: 16/64, 891 s

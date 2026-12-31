@@ -1,0 +1,6 @@
+﻿S: mismatches 0
+a: mismatches 14295  first [9, 18, 36, 45, 49]
+b: mismatches 17829  first [4, 12, 20, 36, 44]
+c: mismatches 19084  first [9, 18, 25, 36, 45]
+N 200000, nonzero g: 136675 of 200000 (0.683), nonzero b: 166670
+P1 HOLDS | false arms all fail (good)

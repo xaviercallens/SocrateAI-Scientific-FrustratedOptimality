@@ -1,0 +1,10 @@
+== nacl [2.180,2.190] search at 2.1850, pad 0.0764, cap 20000000
+nacl sigma=2.1850 CERT_NO_ZERO(f64) nodes=17575 open=0 min|Ztrunc| centre=2.0594 slack=0.7989 certified_volume=1.000000
+c622c0f4d079bd6988359b56e8fb143cefb2ee904ea1959a5ed2c22757cde529  cert_nacl_2.1850.json
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 8788, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+nacl strip [2.180,2.190] M=13 N=20000 terms=852 slack=[0.788942 +/- 9.49e-8] leaves=8788 first_order=3422 second_order=5366 certified=True worst_lower_bound=[0.00033699177 +/- 2.19e-12]
+control STRIP_CERTIFIED: pass 
+rc=0

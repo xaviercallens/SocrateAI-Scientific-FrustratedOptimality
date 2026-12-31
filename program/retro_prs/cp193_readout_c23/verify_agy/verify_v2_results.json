@@ -1,0 +1,135 @@
+{
+  "task_2a_frobenius": {
+    "bruteforce_primes_checked": 303,
+    "bruteforce_mismatches": 0,
+    "q_expansion_limit": 100000,
+    "prime_powers_checked": 9700,
+    "prime_power_mismatches": 0,
+    "coprime_pairs_checked": 59088,
+    "coprime_mismatches": 0,
+    "seconds": 0.53
+  },
+  "task_2b_mpmath_spectral": {
+    "max_laplace_kernel_error": 6.493750208694672e-41,
+    "phi_at_0": 4.805096840660731e-41,
+    "phi_at_minus_log96": 1.3728848116173518e-40,
+    "zeros_found_up_to_35": 25,
+    "zeros_up_to_18": 9,
+    "first_9_bracket_checks": [
+      {
+        "index": 0,
+        "mpmath_zero": "5.1156833288151176",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 1,
+        "mpmath_zero": "7.15926229054170384",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 2,
+        "mpmath_zero": "8.88139657368917747",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 3,
+        "mpmath_zero": "10.2820274008521321",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 4,
+        "mpmath_zero": "11.4300363530481331",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 5,
+        "mpmath_zero": "12.9344096677184118",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 6,
+        "mpmath_zero": "14.6624809545746591",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 7,
+        "mpmath_zero": "16.4982325133624013",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      },
+      {
+        "index": 8,
+        "mpmath_zero": "17.1012633035818316",
+        "inside_bracket": true,
+        "bracket_width": 4.656612873077393e-11
+      }
+    ],
+    "all_9_inside_brackets": true,
+    "Lambda_0": "0.28119957432296184651",
+    "Lambda_1": "0.28119957432296184651",
+    "target_term_B": "0.370482261083549 + -3.818644055e-9j",
+    "guarded_other_sum": "0.00046192717442 + 0.000794393423021j",
+    "remote_zeros_18_to_35_abs": 8.090613779566059e-12,
+    "trivial_s0_term": "2.167069953e-6 + 1.032633325e-5j (abs=1.055e-05)",
+    "left_contour_numerical": "1.310874009e-8 + 3.1233074e-9j (abs=1.348e-08)",
+    "C_spectral_no_contour": "-0.370946355319875 + -0.000804715936788j",
+    "C_spectral_with_contour": "-0.3709463422111349 + -0.00080471281348j",
+    "diff_without_contour": 2.0407558108483978e-08,
+    "diff_with_contour": 7.377806738566594e-09,
+    "seconds": 407.86
+  },
+  "task_3_budget_audit": {
+    "flint_max_on_overlapping_arbs_bug_demonstrated": true,
+    "flint_max_demo": {
+      "a": "[1.0 +/- 0.0501]",
+      "b": "[1.0 +/- 0.0701]",
+      "max_a_b": "[1.0 +/- 0.0501]"
+    },
+    "e2_loop_overlap_events": 0,
+    "e2_worst_orig_float": 0.00010053321703140037,
+    "e2_worst_strict_float": 0.00010053321703150092,
+    "run_main_E_total": 0.013302771592646137,
+    "run_main_exceeds_0_0133": true,
+    "run_no_nulls_E_total": 0.18566139257185643,
+    "run_no_nulls_exceeds_0_18566": true,
+    "max_cot_deviation_from_1": 2.9582283945787943e-31,
+    "seconds": 0.57
+  },
+  "task_4_mutants": {
+    "mut1_flip_chi23_recursion": {
+      "ReC": "[0.48207559208988438262302522245834634031 +/- 9.16e-39]",
+      "decided_n1": false,
+      "consistent": [],
+      "caught": true
+    },
+    "mut2_wrong_target_bracket": {
+      "ReB_wrong": "[-0.00014783698 +/- 4.94e-12]",
+      "decided_n1": false,
+      "consistent": [],
+      "caught": true
+    },
+    "mut3_negated_C": {
+      "ReC": "[0.370946334979930651900743173 +/- 1.10e-28]",
+      "decided_n1": false,
+      "consistent": [],
+      "caught": true
+    },
+    "mut4_simulated_order2": {
+      "ReC": "[-0.741892669959861303801486346 +/- 2.19e-28]",
+      "decided_n1": false,
+      "consistent": [
+        2
+      ],
+      "caught": true
+    },
+    "all_4_mutants_caught": true,
+    "seconds": 6.29
+  }
+}

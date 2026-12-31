@@ -23,7 +23,7 @@
 \title{\textbf{Zero-free half-planes of charged lattice sums\\ and beat-aligned zeros of rock salt}\\[0.4em]
 \large Certified computation (ball arithmetic) and kernel-checked statements (Lean~4)}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
-\small Version of 24 December 2026, read and approved by the author,\\ \small who is responsible for its content; not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
+\small Version of 29 December 2026, read and approved by the author,\\ \small who is responsible for its content; not peer reviewed.\\ \small Prepared with AI assistance (Claude, Anthropic); see Section~\ref{sec:disclosure}.}
 \date{}
 
 \begin{document}
@@ -459,13 +459,17 @@ Trav\v{e}nec and \v{S}amaj generate off-critical zeros, including pairs of real 
 Ribeiro and Yakubovich study zeros of a class of Dirichlet series through a Selberg--Chowla continuation of Epstein functions \cite{RY24}.
 Robles-Navarro and Schwerdtfeger expand inhomogeneous Epstein functions, which include the rock-salt Madelung sum, in Bessel functions and discuss
 their trivial zeros only \cite{RS26}. All these zeros lie in or near the critical strip of uncharged forms; none of these works, as far as we read
-them, considers charged sums to the right of their abscissa of absolute convergence.
+them, considers charged sums to the right of their abscissa of absolute convergence. The closest exception we know concerns the
+\emph{uncharged} sum: Proskurin \cite{Pr11,Pr15} computed zeros of the Epstein zeta function of $x^2+y^2+z^2$ to the right of $\Re s=3/2$, the
+rightmost found at $\Re s\approx 1.801$, in floating point and without certificate.
 \item \emph{Zeros beyond absolute convergence.} The prototype is Davenport--Heilbronn \cite{DH36}. Saias and Weingartner \cite{SW09} treat periodic
 coefficients; Bombieri and Ghosh survey the Davenport--Heilbronn function \cite{BG11}.
 \item \emph{Almost periodicity and density.} Bohr--Jessen \cite{BJ30} give the value distribution. Jessen--Tornehave \cite{JT45} relate the density of
 zeros in a strip to the Jessen function. A Monte Carlo estimate of this density for rock salt predicted $2.33$ zeros in the out-of-sample window of
 Theorem~\ref{thm:alignment}, against $1$ observed; that agreement is weak and is not used here.
-\item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS18}.
+\item \emph{Certified numerics and formal proof.} The ball arithmetic is Arb \cite{Arb}. Platt and Trudgian \cite{PlT16} certified zero-free
+half-planes of finite partial sums of $\zeta$ by covering a reduced Bohr torus with boxes checked in interval arithmetic; Theorem~\ref{thm:halfplanes}
+uses the same idea for infinite series, with the tail bound of Lemma~\ref{lem:tail} and the second-order box bound $B_2$ of Lemma~\ref{lem:box}. For random lattices, the location of the zero-free half-plane of Epstein zeta functions is studied in \cite{SS18}.
 \item \emph{What we did not find, and how we searched.} On 21 December 2026 we ran six arXiv queries (alphaXiv) on zeros of charged lattice
 sums, off-critical Epstein zeros, zeros in the half-plane of absolute convergence, zero-free half-planes, almost-periodic zeros and certified
 computation of Epstein functions, and followed the citations of \cite{RS26,McP16}. We found
@@ -515,15 +519,16 @@ No tier is set on any of these.
 
 \section{Data, code and disclosure}\label{sec:disclosure}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality}, release 3.16.3 (git tag \texttt{v3.16.3}), which contains this article.
-Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}; release 3.16.3 is deposited on Zenodo
-with the DOI \href{https://doi.org/10.5281/zenodo.25485659}{10.5281/zenodo.25485659}. A preprint of this article is on alphaXiv (AI Track),
+\item \emph{Code and data.} Everything is in the repository \texttt{SocrateAI-Scientific-FrustratedOptimality}, release 3.18.0 (git tag \texttt{v3.18.0}), which contains this article.
+Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25205382}{10.5281/zenodo.25205382}; release 3.18.0 is deposited on Zenodo
+with the DOI \href{https://doi.org/10.5281/zenodo.25763319}{10.5281/zenodo.25763319}. A preprint of this article is on alphaXiv (AI Track),
 \url{https://www.alphaxiv.org/abs/2612.charged-lattice-sums-zero-free}.
 \item \emph{Where to look.} Half-planes: \nolinkurl{experiments/F32_dominance}, \nolinkurl{F33_torus_cert} and \nolinkurl{F42_smooth_torus}. Zeros:
 \nolinkurl{F22b_crystal_zeros} and \nolinkurl{F22c_crystals_why}. Alignment: \nolinkurl{F37_harmonic_localisation} and \nolinkurl{F40_beat_outofsample}. Lean:
 \nolinkurl{lean/Harmonic}. The full dated record of the programme, including failed rounds and retractions, is the lab journal
 \nolinkurl{paper/frustrated_optimization_programme.tex}.
 \item \emph{Toolchain.} Lean v4.34.0-rc2; Mathlib \texttt{85e3a25e}; python-flint (Arb).
+\item \emph{Human review and aim.} This version was read again by the author on 29 December 2026. The author is a mathematician by training, not by profession, and a specialist in neuro-symbolic AI. The aim of this work is the method (preregistration, certified computation, kernel-checked statements, verification by a second model family, failures kept on record) more than the results themselves.
 \item \emph{AI assistance.} The computations, proofs and text were produced with an AI model (Claude, Anthropic) and verified by a model of another
 family (Gemini, Google), under the author's direction. The author has read and approved the article, is responsible for its content, and has not yet set any tier of confidence.
 \end{itemize}
@@ -543,8 +548,14 @@ preprint, arXiv:2307.06002 (2023) (abstract read).
 \bibitem{Epstein03} P.~Epstein, \emph{Zur Theorie allgemeiner Zetafunctionen}, Math.\ Ann.\ 56 (1903) 615--644.$^\dagger$
 \bibitem{JT45} B.~Jessen, H.~Tornehave, \emph{Mean motions and zeros of almost periodic functions}, Acta Math.\ 77 (1945) 137--279.$^\dagger$
 \bibitem{McP16} R.~C.~McPhedran, \emph{Zeros of lattice sums: 1. Zeros off the critical line}, preprint, arXiv:1601.01724 (2016) (abstract read).
+\bibitem{PlT16} D.~J.~Platt, T.~S.~Trudgian, \emph{Zeroes of partial sums of the zeta-function}, LMS J.\ Comput.\ Math.\ 19 (2016) 37--41;
+arXiv:1507.01340 (read).
 \bibitem{PT35} H.~S.~A.~Potter, E.~C.~Titchmarsh, \emph{The zeros of Epstein's zeta-functions}, Proc.\ London Math.\ Soc.\ (2) 39 (1935) 372--384,
 doi:10.1112/plms/s2-39.1.372.$^\dagger$
+\bibitem{Pr11} N.~V.~Proskurin, \emph{On the zeros of one ternary quadratic form zeta function}, Zap.\ Nauchn.\ Sem.\ POMI 392 (2011) 159--162;
+J.~Math.\ Sci.\ 184 (2012) 753--754, doi:10.1007/s10958-012-0896-y (read by the verifier, not by us).$^\dagger$
+\bibitem{Pr15} N.~V.~Proskurin, \emph{On the zeros of the zeta-function of the quadratic form $x^2+y^2+z^2$}, Algebra i Analiz 27:2 (2015) 1--19;
+St.~Petersburg Math.\ J.\ 27 (2016) 177--189 (read by the verifier, not by us).$^\dagger$
 \bibitem{RS26} A.~Robles-Navarro, P.~Schwerdtfeger, \emph{Bessel-function expansions and Terras decomposition of the inhomogeneous Epstein zeta function
 with applications to lattice theory}, preprint, arXiv:2612.10574 (2026) (partly read).
 \bibitem{RY24} P.~Ribeiro, S.~Yakubovich, \emph{On the Epstein zeta function and the zeros of a class of Dirichlet series}, J.~Math.\ Anal.\ Appl.\ 530 (2024)

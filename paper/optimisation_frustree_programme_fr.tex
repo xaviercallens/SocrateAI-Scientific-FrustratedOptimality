@@ -32,7 +32,7 @@ et un solveur Rust}
 \author{SocrateAI Lab --- journal de labo du programme (registre daté de chaque ronde ; l'article qui en est tiré est \texttt{paper/article\_charged\_lattice\_zeros.tex}),\\ préparé avec Claude (Anthropic)\\
 \small Dépôts : \texttt{SocrateAI-Scientific-FrustratedOptimality},
 \texttt{triangular-universal-optimality-lean}}
-\date{Version 3.15, 21 décembre 2026 --- non relu par des pairs}
+\date{Version 3.22 (finale), 30 décembre 2026 --- relue par l'auteur jusqu'à la version 3.18, non relue par des pairs}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ matériau n'est revendiqué. Nous terminons par des usages possibles et des pist
 proposent, des vérificateurs symboliques décident, chaque affirmation porte un statut ; rien ici n'est relu par des
 pairs, et la nouveauté n'est pas confirmée. La version~3.10 ajoute un demi-plan sans zéro $\Re s\ge1{,}1323$ pour une
 fonction zêta hors réseau ($q=5$) et trois zéros certifiés de sommes de réseau cristallines (section~\ref{sec:further}). La version~3.11 ajoute les premiers zéros certifiés
-de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}).
+de la blende et de CsCl, un zéro de la chaîne de Fibonacci recertifié, et des modules Lean~4 pour le critère $q=5$ (section~\ref{sec:further}). La version~3.12 ajoute une lecture harmonique des zéros de cristaux (partiels qui battent, intervalles musicaux), des théorèmes Lean~4 sur le jouet à deux partiels et un test hors échantillon préenregistré. La version~3.15 ajoute des demi-plans sans zéro certifiés en Arb pour CsCl et la blende et un recensement hors échantillon des zéros du sel chargé, tous deux rejoués par une seconde famille de modèles (section~\ref{sec:further}). La version~3.19 ajoute une perspective (section~\ref{sec:convergence}) : CHSH, le Max-Cut frustré et le pentagone relèvent d'un même certificat dual, et le projet KEPA en est la clé de voûte ; cette section ne contient aucun résultat nouveau posé. La version~3.20 consigne la relecture de cette section par une seconde famille de modèles (acceptée avec notes, toutes appliquées), un nouveau contrôle pré-enregistré avec marge sur la valeur propre (aucun désaccord), l'intégration en amont de notre dixième contribution à un dépôt extérieur, et une pince $[1{,}855 ; 2{,}065]$ pour le $\sigma^*$ de NaCl chargé (les deux bornes au palier B sous leurs appuis déclarés ; section~\ref{sec:further}). La version~3.22 clôt le journal : elle trie les résultats par statut, consigne la vérification croisée du dernier maillon de la chaîne de NaCl et corrige un trou dans le demi-plan de l'ordre en colonnes (section~\ref{sec:closing}).
 \end{abstract}
 
 \section{Introduction : ce que « frustré » signifie ici}
@@ -842,6 +842,8 @@ Trois revues de littérature et d'analogies ont produit huit hypothèses classé
 \end{itemize}
 H1 relie les deux indices sur une famille finie naturelle (nous n'avons trouvé aucun lien antérieur de ce type dans les sources lues) : dans $\mathrm{II}_{24}$, le réseau optimal à toutes les échelles est le plus frustré arithmétiquement. H2 en est le pendant du côté des échelles : un potentiel à deux échelles complètement monotone peut avoir un état fondamental réticulaire qui n'est ni FCC ni BCC.
 
+\paragraph{Changements de signe des sommes de Niemeier inversées (ajouté le 29 décembre 2026).} Notons $1/Z_h(s)=\sum m(n)n^{-s}$ l'inverse de Dirichlet de la somme de réseau d'un réseau de Niemeier de nombre de Coxeter $h$, et $M_h(x)=\sum_{n\le x}m(n)$. Un comptage exact jusqu'à $x=10^6$ trouve entre $173$ et $16\,996$ changements de signe pour $h=2,\dots,8$, et un seul (en $n=2$) pour chaque valeur $h\ge9$. Le théorème de Landau, avec un zéro complexe de $Z_h$ certifié en arithmétique de boules et un certificat qu'aucun zéro réel n'est à sa droite, montre que $M_h$ change pourtant de signe une infinité de fois pour $h=2,\dots,9$ (\texttt{experiments/L3\_landau} ; contrôlé par un modèle d'une autre famille, accepté avec corrections ; niveau B proposé pour les certificats, non posé). Le cas $h\ge10$ n'est \emph{pas} revendiqué ici : une preuve pour toutes les hauteurs et une loi pour le nombre de zéros responsables sont en relecture, et leur méthode est classique \cite{BJ48}.
+
 \section{Géométrie aux grandes échelles des états fondamentaux à double échelle (F11--F12)}\label{sec:geom}
 Cette section porte sur la gaussienne à deux échelles autoduale $f_a(r^2)=e^{-\pi a r^2}+a^{-3/2}e^{-\pi r^2/a}$, complètement monotone en $r^2$. Pour un réseau $L$ de dimension trois et de covolume un, la formule de Poisson ramène son énergie réticulaire à $\theta_L(a)+\theta_{L^*}(a)$, à une constante près. Chaque point ci-dessous a été contrôlé par un vérificateur indépendant qui a relancé les calculs, et chaque verdict est « accepté avec réserves » ; les rapports sont dans \texttt{experiments/F11\_rust\_phase} et \texttt{experiments/F12\_tropical}. Luo et Wei~\cite{LW26} laissent ouvert le cas des mélanges de gaussiennes dont le support traverse la transition FCC/BCC. Dans les sources lues, nous n'avons trouvé aucun état fondamental réticulaire autre que FCC ou BCC pour un potentiel complètement monotone en dimension trois. Ce n'est pas une revendication de nouveauté.
 \begin{itemize}
@@ -1105,7 +1107,7 @@ de queue sur les nombres premiers manque encore.
 \emph{Limites.} Le jouet explique l'espacement et non l'existence (CsCl a des zéros alors que son jouet est à $\sigma_0=-1$) ; la règle des intervalles est en partie a posteriori ; les vraies fonctions de cristaux ne se factorisent pas, ce qui pousse en dimension trois les zéros à droite de $1$ (« inharmonicité », comme les partiels relevés d'une corde de piano raide : analogie seulement).
 
 \paragraph{Version 3.13 : demi-plans sans zéro pour des ordres chargés (proposé, non vérifié hors de la famille de modèles du producteur ; contrôle inter-familles dû).}
-Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé)}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
+Pour les ordres du sel et de la colonne, l'inégalité de dominance de la première couche donne, en Arb avec une queue $\mathbb{Z}^3$ explicite, des demi-plans sans zéro $\mathrm{Re}\,s\ge2{,}29$ (sel), $2{,}531$ (colonne), $2{,}363$ (CsCl), $2{,}2065$ (blende) \emph{(tier B proposé ; un lecteur de même famille a accepté le sel et pent2 avec réserves)}. Une recherche arborescente en Rust sur le tore de Bohr propose des arbres de boîtes qu'un vérificateur Arb indépendant refait : le sel n'a pas de zéro pour $\mathrm{Re}\,s\ge2{,}24$ et la colonne pour $\mathrm{Re}\,s\ge2{,}48$ \emph{(tier B proposé ; corrigé en v3.22 : les certificats archivés couvrent seulement $2{,}48\le\mathrm{Re}\,s\le2{,}53$ et $\mathrm{Re}\,s\ge2{,}531$, section~\ref{sec:closing})}. Le premier essai pour le sel n'a pas été certifié (marge préenregistrée trop faible) ; un addendum post hoc, signalé, l'a corrigé. Pour CsCl et la blende la même méthode n'a rien certifié (deux essais préenregistrés). Ce sont des bornes supérieures de l'abscisse du dernier zéro rebelle (observé à $\mathrm{Re}\,s\approx1{,}77$ pour le sel et $2{,}27$ pour la colonne) ; l'écart reste ouvert. Quatre zéros de l'ordre à cinq états \texttt{pent2} sont certifiés par Rouch\'e (tier B proposé, accord de même famille avec réserves). Les fichiers Lean~4 $\mathrm{Checkerboard}$ et $\mathrm{Triangular}$ démontrent les factorisations $\mathrm{LSeries}\,c\,s=-4(1-2^{1-s})\zeta(s)L(\chi_4,s)$ et $\mathrm{LSeries}\,r\,s=6\zeta(s)L(\chi_3,s)$ pour $\mathrm{Re}\,s>1$, avec les identités classiques des deux carrés et d'Eisenstein en hypothèses explicites (axiomes standard). Aucune nouveauté revendiquée ; voir \nolinkurl{experiments/LIT_REVIEW_2026-12}. Détails et échecs : \nolinkurl{RESULTS_LOG.md}.
 
 \paragraph{Version 3.15 : demi-plans certifiés pour CsCl et la blende, recensement hors échantillon de l'alignement (rejoués par une seconde famille de modèles ; tiers proposés, posés par l'auteur seul).}
 \emph{Demi-plans} (\nolinkurl{experiments/F42_smooth_torus}). Certificats lissés sur le tore de Bohr avec une borne d'ordre deux, vérifiés par un programme Arb indépendant ; les neuf mutants défaillants du vérificateur sont tous attrapés. Pour CsCl, les onze bandes $2{,}310\le\sigma\le2{,}365$ sont certifiées ; avec la borne de dominance $2{,}363$, la somme chargée de CsCl n'a aucun zéro pour $\Re s\ge2{,}310$. Pour la blende, seules les deux bandes du haut sont certifiées : les six bandes sous $2{,}200$ échouent en Arb alors qu'une recherche flottante non fiable les avait acceptées. Le demi-plan est donc $\Re s\ge2{,}200$ (avec la borne de dominance $2{,}2065$), et non la cible $2{,}17$.
@@ -1142,7 +1144,137 @@ $\varphi(A_2)=\varphi(E_8)=-\tfrac12$. Nous ne le supposons pas. L'archive a ét
 un audit \cite{Schiller26} ne la certifie pas. Nous gardons donc RH et GRH comme hypothèses de chaque énoncé, et traitons l'archive comme un
 objet d'audit (fidélité des énoncés, empreinte axiomatique, non-vacuité des prédicats) plutôt que comme une importation.
 
+\paragraph{Version 3.20 : une pince pour le $\sigma^*$ de NaCl chargé.} Soit $\sigma^*(\mathrm{NaCl})$ la borne
+supérieure des parties réelles des zéros de $Z(s)=\sum(-1)^{x+y+z}(x^2+y^2+z^2)^{-s}$.
+\emph{Borne basse \tier{B}, posée par l'auteur le 29 décembre 2026 (recalculée par une seconde famille de modèles,
+acceptée avec notes).} Pour un caractère tordu explicite $\chi_\varphi$, complètement multiplicatif et non réel (phases
+sur les premiers $3,5,11,17,29,41$), un test de Krawczyk à deux dimensions en Arb certifie un zéro de
+$F_\varphi(1{,}855)=\sum_n(-1)^nr_3(n)\chi_\varphi(n)n^{-1{,}855}$ dans une boîte de rayon $10^{-5}$. Par le théorème~B
+de Righetti \cite{Rig16} (équivalence de Bohr ; lu, ni refait ni formalisé) et la relation de Hecke de $r_3$ (prouvée
+dans le dépôt, relue par une seconde famille), cela donne $\sigma^*(\mathrm{NaCl})\ge1{,}855$. Le certificat est au
+palier B ; la conséquence l'est sous ces deux appuis et retombe en C si l'un d'eux tombe.
+\emph{Borne haute \tier{B}, posée par l'auteur le 30 décembre 2026 (relecture de seconde famille acceptée avec notes).} Des certificats
+lissés sur le tore de Bohr, la méthode de la version~3.15, couvrent 21 bandes contiguës : aucun zéro pour
+$2{,}065\le\Re s\le2{,}24$. Avec les demi-plans de la version~3.13, cela donne $\sigma^*(\mathrm{NaCl})\le2{,}065$ ;
+cela s'appuie sur la bande $[2{,}24 ; 2{,}29]$ du tour sur le tore de Bohr, dont la vérification croisée feuille par
+feuille, due quand ceci a été écrit, a depuis été faite par une seconde famille de modèles (section~\ref{sec:closing}) ; si l'un des appuis tombe, il reste la bande sans zéro $[2{,}065 ; 2{,}24]$. Sous $2{,}065$, la méthode, à cette troncature, s'arrête sans conclure. La pince est donc
+$[1{,}855 ; 2{,}065]$, contre $[1{,}79 ; 2{,}24]$ avant ; les zéros flottants trouvés jusqu'ici, jusqu'à
+$\Re s\approx1{,}934$, sont dedans. Détails : \nolinkurl{experiments/PINCE}, \nolinkurl{experiments/SIGMA_STAR_PC}.
+
+\section{Perspective : une première convergence, et sa clé de voûte}\label{sec:convergence}
+
+\emph{Section ajoutée en version~3.19. Elle décrit une perspective de programme. Les énoncés cités de la littérature
+portent le statut \tier{L}. Les éléments produits ici (contrôle numérique et fichier Lean du dossier
+\texttt{experiments/CV1\_certificats\_duaux}) ont été relus par une seconde famille de modèles (deux exécutions, acceptés avec notes, notes
+appliquées en version~3.20) ; leurs paliers restent \emph{proposés} jusqu'à ce que l'auteur les pose, et aucun n'est
+posé comme résultat.}
+
+\paragraph{La question commune.} Trois chantiers du laboratoire posent la même question :
+\begin{itemize}[nosep]
+\item la physique de CHSH et des cycles frustrés (dépôt \texttt{SocrateAI-Scientific-FrustratedMatter}) ;
+\item le Max-Cut et l'Ising frustrés (lot WP5 du hub \texttt{DualScale-OptDL}) ;
+\item le pentagone KCBS, avec le nombre de Lov\'asz.
+\end{itemize}
+Quand la version « vecteurs » d'un problème frustré donne-t-elle exactement la valeur « signes » ? La réponse
+a toujours la même forme : il faut un \emph{certificat dual}, une matrice semi-définie positive qui a la solution
+discrète dans son noyau.
+
+\paragraph{Le certificat est forcé \tier{L}.} On maximise $x^\top Jx$ sur $x\in\{\pm1\}^n$. La relaxation de
+Goemans--Williamson \cite{GW95} est exacte en $x$ si et seulement si
+\[ Z_x=\operatorname{Diag}(x\circ Jx)-J\succeq0 . \]
+La complémentarité fixe le dual : il n'y a rien à chercher, seulement à tester \cite{DP93,HLW21} ; la version stricte, $\lambda_2(Z_x)>0$, donne l'unicité \cite{Ban15}. Dans la jauge
+$x=\mathbf 1$, $Z_x=L_{\mathrm{sat}}-L_{\mathrm{viol}}$ est un laplacien signé. L'exactitude devient une question
+d'électricité : le réseau des liaisons satisfaites domine-t-il celui des liaisons violées ?
+
+\paragraph{CHSH est un Max-Cut \tier{L}.} Le maximum de CHSH sur des vecteurs unitaires est la relaxation de
+Goemans--Williamson d'un $4$-cycle signé frustré. Sur les signes, il vaut $2$ ; sur les vecteurs, $2\sqrt2$
+\cite{Tsi80,CHTW04}. Sur un cycle frustré, l'exactitude équivaut au critère des résistances en série
+\[ \frac{1}{w_{\min}}\;\ge\;\sum_{j\neq\min}\frac{1}{w_j}, \]
+dans les deux sens et pour toute longueur \cite{HLW21}. Une formalisation Lean du côté dual (forme du certificat
+positive $\Leftrightarrow$ critère ; échec à poids égaux) est proposée dans \texttt{CV1}. Le côté primal, dans l'espace
+de Born, est formalisé dans FrustratedMatter. Sur un graphe quelconque, l'exactitude est la positivité d'un laplacien
+signé, déjà caractérisée en automatique \cite{ZB14,WJSJC18} : $L_{\mathrm{sat}}-L_{\mathrm{viol}}\succeq0$ si et seulement si les
+deux extrémités de chaque liaison violée sont dans une même composante du réseau satisfait et
+$W_{\mathrm{viol}}^{-1}\succeq B_{\mathrm{viol}}^\top L_{\mathrm{sat}}^{+}B_{\mathrm{viol}}$. Sa diagonale et sa trace donnent deux bornes par la résistance
+effective $R_{\mathrm{sat}}(e)$ du réseau satisfait ($+\infty$ entre deux composantes) :
+\begin{itemize}[nosep]
+\item une borne nécessaire, $w_eR_{\mathrm{sat}}(e)\le1$ pour chaque liaison violée~$e$ ;
+\item une borne suffisante, $\sum_ew_eR_{\mathrm{sat}}(e)\le1$.
+\end{itemize}
+Elles découlent aussitôt de \cite{WJSJC18} ; aucune nouveauté n'est revendiquée. Notre première recherche de
+littérature avait manqué ces articles ; la relecture de \texttt{CV1} par une seconde famille de modèles les a trouvés.
+
+\paragraph{Nouveau contrôle avec marge \tier{X} (v3.20).} La relecture a aussi noté que le contrôle des graphes de
+\texttt{CV1} n'avait pas de marge sur la valeur propre du certificat : près de la frontière, l'écart du SDP est
+quadratique dans cette marge et peut passer sous la tolérance du solveur. Un tour pré-enregistré (\texttt{CV1b}, graine
+neuve, hors des familles WP5) met de côté les instances dont la valeur propre est à moins de $10^{-4}$ de zéro. Sur
+303 graphes et 319 cycles, aucun désaccord ; la borne nécessaire n'échoue jamais sur une instance exacte ; la borne
+suffisante est vraie sur 90 graphes, tous exacts ; un critère faux littéral ($a\sum w$ au lieu de $a\sum 1/w$) se
+trompe sur 21~\% des cycles. Sans la marge, le même tirage ne donne pas non plus de désaccord : la marge est une
+précaution, pas la correction d'un compte faux.
+
+\paragraph{La clé de voûte : KEPA.} Les deux piliers sont la voie ascendante (physique, mathématiques) et la voie
+descendante (IA, données). Le projet KEPA (dépôt \texttt{SocrateAI-Scientific-Kepa}) est l'endroit où ils se
+rejoignent. Un modèle du monde JEPA planifie sur des actions binaires $a\in\{\pm1\}^m$. Une fois le prédicteur
+linéarisé, la planification est un problème quadratique binaire, donc un Max-Cut, frustré ou non. KEPA y applique le
+certificat $Z_{\hat x}\succeq0$ \emph{en arithmétique rationnelle exacte} pour décider s'il faut encore chercher. Il
+mesure en joules ce que ce test économise, et il quantifie les latents sur $E_8$ et sur le réseau de Leech. Le même
+objet de calcul sert ainsi les trois chantiers. KEPA en fait aussi l'usage pratique qui donne sens au reste.
+
+Il n'y a \emph{aucun résultat KEPA} à ce jour. Le préenregistrement DSDL-WP5B-01 n'est pas gelé, et les pilotes
+matériels sont exploratoires \tier{X}, dont un essai d'entraînement qui n'a pas abouti. Le réseau de Leech de KEPA est
+le même objet que celui des sections précédentes, mais pour une autre question (la quantification). Aucun lien n'est
+revendiqué entre les zéros de sa fonction zêta et la planification. L'article de programme de KEPA décrit cette arche.
+
+\section{Clôture du programme (v3.22)}\label{sec:closing}
+Cette version clôt le journal de labo. Rien ci-dessous n'est nouveau : on trie par statut ce que disent les sections
+précédentes. Dans les sections~\ref{sec:status} à \ref{sec:phys}, les étiquettes \tier{B} nues (et « A,
+conditionnel ») des versions~3.1 à 3.18 indiquent la nature de la preuve, pas un palier posé par l'auteur ; selon les
+règles du dépôt, seuls les éléments du paragraphe suivant portent un verdict de l'auteur (\nolinkurl{LL.md}).
+\paragraph{Posé par l'auteur.} Palier~A (LL-14) : les jalons Lean sur le réseau de Leech, chacun vérifié par un second
+agent, dont le demi-plan sans zéro $\Re s\ge13{,}412$, des zéros explicites et une infinité de zéros dans $\Re s>12$,
+les $51$ disques avec un zéro de partie réelle $>12{,}6864$, les énoncés figés de F1, et le pont M5 de comptage des
+vecteurs sous une base de confiance nommée (la bibliothèque tierce TauCeti). Palier~B (LL-21, par délégation, dans la
+couverture déclarée) : F18 (E1--E3), les inégalités Arb certifiées de F18b, F18c et F18e (les demi-plans sans zéro qui
+s'en déduisent restent au palier~C), et les trois zéros de cristaux de F22b ; F18 et F18b--e n'ont été vérifiés que
+par la même famille de modèles et retombent en C si une vérification d'une autre famille trouve un défaut. Palier~B
+(LL-52, LL-56) : les deux bornes de la pince $\sigma^*(\mathrm{NaCl})\in[1{,}855 ; 2{,}065]$, chacune sous ses appuis :
+la borne basse sous le théorème~B de Righetti et la relation de Hecke ; la borne haute sous la bande du tore de Bohr
+$[2{,}24 ; 2{,}29]$ (F33) et la dominance de la première couche pour $\Re s\ge2{,}29$ (F32), toutes deux au palier~B
+proposé. Depuis la pose de la borne haute, une seconde famille de modèles a vérifié chaque étage de la chaîne
+$[2{,}065 ; +\infty)$ : le vérificateur et $4$ des $21$ bandes feuille par feuille sur $[2{,}065 ; 2{,}24]$, les $5$
+bandes feuille par feuille sur $[2{,}24 ; 2{,}29]$, et la dominance à $2{,}29$.
+\paragraph{Corrigé à la clôture.} La même vérification a trouvé que le demi-plan de l'ordre en colonnes de la
+version~3.13 n'est pas continu. Les certificats archivés couvrent seulement $2{,}48\le\Re s\le2{,}53$ (F33) et
+$\Re s\ge2{,}531$ (F32) ; l'intervalle $(2{,}530 ; 2{,}531)$ n'est pas couvert, et la dominance de la première couche
+elle-même échoue sur $(2{,}530 ; 2{,}53078\ldots)$. NaCl n'est pas touché.
+\paragraph{Proposé, non posé.} Tout le reste, notamment : l'encadrement A3 de Leech ; une preuve, avec des théorèmes
+Lean conditionnels, que le $\sigma^*$ du réseau de Leech n'est pas atteint (\nolinkurl{experiments/PINCE}, tour PA ;
+palier~C proposé, relu par une seconde famille) ; la section de convergence et ses fichiers Lean
+(section~\ref{sec:convergence}) ; et la formule close du bord des zéros des réseaux de Niemeier $A_1^{24}$ et
+$A_2^{12}$ de la section~\ref{sec:f9} ($12{,}5690747\ldots$ et $12{,}1941267\ldots$ ; \nolinkurl{experiments/NIEMEIER_SUP} :
+trois lemmes prouvés à la main, relus, et les deux racines recalculées en PARI/GP par une seconde famille, qui a aussi
+complété une étape esquissée ; la décomposition de $Z_N$ et la méthode générale du tore de Bohr sont connues, les
+valeurs n'ont pas été trouvées dans des recherches web et arXiv, où zbMATH n'a pas été interrogé).
+\paragraph{Resté ouvert.} L'atteinte de $\sigma^*(\mathrm{NaCl})$, et une preuve formelle sans condition que celui de
+Leech n'est pas atteint ; l'écart $[1{,}855 ; 2{,}065]$ ; l'intervalle de l'ordre en colonnes ci-dessus. Une estimation
+exploratoire (palier~X) du deuxième changement de signe de la somme de Niemeier inversée $M_9(x)$ (L7,
+section~\ref{sec:f9}), par une somme lissée sur les zéros, tournait encore à la clôture ; trois de ses contrôles figés
+avaient déjà échoué. Son résultat, quel qu'il soit, sera consigné dans le dépôt, pas dans cet article. Chaque
+résultat, échec et verdict est dans \nolinkurl{RESULTS_LOG.md}, \nolinkurl{LL.md} et \nolinkurl{RETRACTIONS.md}.
+
 \section{Limites et déclaration}
+
+\paragraph{Contributions à un dépôt extérieur (v3.20).} La méthode a aussi été mise à l'épreuve hors du laboratoire. En
+décembre 2026, dix demandes de fusion vers le dépôt public \texttt{Absolute-shtukas-reverse-engineering} (rejeux
+exacts, audits Lean, audits de vérificateurs par mutation, gardes certifiées, test des contrôles de changement de
+signe) ont chacune été auditées par son mainteneur (plusieurs avec son propre rejeu indépendant), puis intégrées avec
+attribution ;
+aucune n'a été fusionnée telle quelle. La dernière, la PR~97 (formes de Smith conjointes des changements de signe,
+relue par une seconde famille de modèles avant l'envoi), est le commit amont \texttt{d0e415c9}. Ses corrections et
+précisions sont gardées comme leçons dans \texttt{program/RETRO\_PR\_QUEUE.md}.
+
+\paragraph{Relecture humaine et objectif (29 décembre 2026).} L'auteur a relu cette version. La section de perspective (section~\ref{sec:convergence}, v3.19) et les ajouts des versions~3.20 à 3.22 ont été faits après cette relecture et n'ont pas été relus par lui. Il est mathématicien de formation, non de profession, et spécialiste de l'IA neuro-symbolique ; ce n'est pas une relecture par un mathématicien professionnel. L'objectif du programme est la méthode (pré-enregistrement, calcul certifié, énoncés vérifiés par le noyau, vérification par une seconde famille de modèles, échecs consignés) plus que les résultats eux-mêmes.
 
 Les calculs certifiés n'ont pas été réexécutés par une personne extérieure au projet. Nos recherches bibliographiques ont
 utilisé zbMATH et le suivi des citations ; MathSciNet et Google Scholar n'étaient pas accessibles, et la plupart des sources de
@@ -1233,6 +1365,7 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{NP16} T.~Nakamura, \L.~Pa\'nkowski, \emph{Value distribution for the derivatives of the logarithm of $L$-functions from the Selberg class in the half-plane of absolute convergence}, J.~Math.\ Anal.\ Appl.\ 433 (2016), 566--577; arXiv:1501.02045 (numéros de corollaire et de page cités d'après arXiv v5 ; version de la revue non lue).
 \bibitem{Pro12} N.~V.~Proskurin, \emph{On the zeros of the zeta function of the Leech lattice} (in Russian), Zap.\ Nauchn.\ Semin.\ POMI 404 (2012), 214--221; English transl.\ J.~Math.\ Sci.\ 193 (2013), 124--128.
 \bibitem{PR23} \L.~Pa\'nkowski, M.~Righetti, \emph{Zeros of $L(s)+L(2s)+\dots+L(Ns)$ in the region of absolute convergence}, J.~Number Theory 242 (2023), 647--659.
+\bibitem{Rig16} M.~Righetti, \emph{On Bohr's equivalence theorem}, arXiv:1601.05212 (2016) (Th.~B).
 \bibitem{BG11} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Uspekhi Mat.\ Nauk 66:2 (2011), 15--66; Russian Math.\ Surveys 66 (2011), 221--270.
 \bibitem{Banks26} W.~D.~Banks, \emph{Zeros of the Dirichlet series of even zeta values}, arXiv:2607.20758 (2026, preprint).
 \bibitem{Man26} M.~Mantovanelli, \emph{The right edge of the zero set of the Fibonacci zeta function}, arXiv:2609.04993 (2026, preprint).
@@ -1289,5 +1422,15 @@ Comput.\ J.\ 7 (1965) 308--313.
 \bibitem{CKS09} Cohn, Kumar, Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116 ; arXiv:0911.2169.
 \bibitem{NakRMJ23} T.~Nakamura, \emph{On zeros of bilateral Hurwitz and periodic zeta and zeta star functions}, Rocky Mountain J.\ Math.\ 53 (2023) 157--176 (résumé lu).
 \bibitem{PT21} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull.\ London Math.\ Soc.\ 53 (2021) 792--797; arXiv:2004.09765.
+\bibitem{BJ48} V.~Borchsenius, B.~Jessen, \emph{Mean motions and values of the Riemann zeta function}, Acta Math. 80 (1948) 97--166.
+
+\bibitem{GW95} M.~X.~Goemans, D.~P.~Williamson, \emph{Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming}, J.~ACM 42 (1995) 1115--1145.
+\bibitem{Ban15} A.~S.~Bandeira, \emph{Random Laplacian matrices and convex relaxations}, Found.\ Comput.\ Math.\ 18 (2018) 345--379; arXiv:1504.03987 (lemmes/lemmas 2.1--2.2).
+\bibitem{DP93} C.~Delorme, S.~Poljak, \emph{Laplacian eigenvalues and the maximum cut problem}, Math.\ Programming 62 (1993) 557--574.
+\bibitem{Tsi80} B.~S.~Tsirelson, \emph{Quantum generalizations of Bell's inequality}, Lett.\ Math.\ Phys.\ 4 (1980) 93--100.
+\bibitem{CHTW04} R.~Cleve, P.~H{\o}yer, B.~Toner, J.~Watrous, \emph{Consequences and limits of nonlocal strategies}, Proc.\ 19th IEEE CCC (2004) 236--249; arXiv:quant-ph/0404076.
+\bibitem{HLW21} D.~Hong, H.~Lee, A.~Wei, \emph{Optimal solutions and ranks in the max-cut SDP}, arXiv:2109.02238 (2021) (th.~2).
+\bibitem{ZB14} D.~Zelazo, M.~B\"urger, \emph{On the definiteness of the weighted Laplacian and its connection to effective resistance}, Proc.\ 53rd IEEE CDC (2014) 2895--2900; arXiv:1408.2187 (Thm.~III.3).
+\bibitem{WJSJC18} J.~Wei, A.~Johansson, H.~Sandberg, K.~H.~Johansson, J.~Chen, \emph{Optimal weight allocation of dynamic distribution networks and positive semi-definiteness of signed Laplacians}, arXiv:1803.05640 (2018) (Thm.~3).
 \end{thebibliography}
 \end{document}

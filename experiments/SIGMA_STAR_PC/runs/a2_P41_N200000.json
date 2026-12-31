@@ -1,0 +1,283 @@
+{
+ "series": "a2",
+ "P": 41,
+ "N": 200000,
+ "primes": [
+  2,
+  3,
+  5,
+  7,
+  11,
+  13,
+  17,
+  19,
+  23,
+  29,
+  31,
+  37,
+  41
+ ],
+ "runs": [
+  {
+   "start": 0,
+   "zero0": null
+  },
+  {
+   "start": 1,
+   "zero0": null
+  },
+  {
+   "start": 2,
+   "zero0": null
+  },
+  {
+   "start": 3,
+   "zero0": null
+  },
+  {
+   "start": 4,
+   "zero0": null
+  },
+  {
+   "start": 5,
+   "zero0": null
+  },
+  {
+   "start": 6,
+   "zero0": null
+  },
+  {
+   "start": 7,
+   "zero0": null
+  },
+  {
+   "start": 8,
+   "zero0": null
+  },
+  {
+   "start": 9,
+   "zero0": null
+  },
+  {
+   "start": 10,
+   "zero0": null
+  },
+  {
+   "start": 11,
+   "zero0": null
+  },
+  {
+   "start": 12,
+   "zero0": null
+  },
+  {
+   "start": 13,
+   "zero0": null
+  },
+  {
+   "start": 14,
+   "zero0": null
+  },
+  {
+   "start": 15,
+   "zero0": null
+  },
+  {
+   "start": 16,
+   "zero0": null
+  },
+  {
+   "start": 17,
+   "zero0": null
+  },
+  {
+   "start": 18,
+   "zero0": null
+  },
+  {
+   "start": 19,
+   "zero0": null
+  },
+  {
+   "start": 20,
+   "zero0": null
+  },
+  {
+   "start": 21,
+   "zero0": null
+  },
+  {
+   "start": 22,
+   "zero0": null
+  },
+  {
+   "start": 23,
+   "zero0": null
+  },
+  {
+   "start": 24,
+   "zero0": null
+  },
+  {
+   "start": 25,
+   "zero0": null
+  },
+  {
+   "start": 26,
+   "zero0": null
+  },
+  {
+   "start": 27,
+   "zero0": null
+  },
+  {
+   "start": 28,
+   "zero0": null
+  },
+  {
+   "start": 29,
+   "zero0": null
+  },
+  {
+   "start": 30,
+   "zero0": null
+  },
+  {
+   "start": 31,
+   "zero0": null
+  },
+  {
+   "start": 32,
+   "zero0": null
+  },
+  {
+   "start": 33,
+   "zero0": null
+  },
+  {
+   "start": 34,
+   "zero0": null
+  },
+  {
+   "start": 35,
+   "zero0": null
+  },
+  {
+   "start": 36,
+   "zero0": null
+  },
+  {
+   "start": 37,
+   "zero0": null
+  },
+  {
+   "start": 38,
+   "zero0": null
+  },
+  {
+   "start": 39,
+   "zero0": null
+  },
+  {
+   "start": 40,
+   "zero0": null
+  },
+  {
+   "start": 41,
+   "zero0": null
+  },
+  {
+   "start": 42,
+   "zero0": null
+  },
+  {
+   "start": 43,
+   "zero0": null
+  },
+  {
+   "start": 44,
+   "zero0": null
+  },
+  {
+   "start": 45,
+   "zero0": null
+  },
+  {
+   "start": 46,
+   "zero0": null
+  },
+  {
+   "start": 47,
+   "zero0": null
+  },
+  {
+   "start": 48,
+   "zero0": null
+  },
+  {
+   "start": 49,
+   "zero0": null
+  },
+  {
+   "start": 50,
+   "zero0": null
+  },
+  {
+   "start": 51,
+   "zero0": null
+  },
+  {
+   "start": 52,
+   "zero0": null
+  },
+  {
+   "start": 53,
+   "zero0": null
+  },
+  {
+   "start": 54,
+   "zero0": null
+  },
+  {
+   "start": 55,
+   "zero0": null
+  },
+  {
+   "start": 56,
+   "zero0": null
+  },
+  {
+   "start": 57,
+   "zero0": null
+  },
+  {
+   "start": 58,
+   "zero0": null
+  },
+  {
+   "start": 59,
+   "zero0": null
+  },
+  {
+   "start": 60,
+   "zero0": null
+  },
+  {
+   "start": 61,
+   "zero0": null
+  },
+  {
+   "start": 62,
+   "zero0": null
+  },
+  {
+   "start": 63,
+   "zero0": null
+  }
+ ],
+ "n_zero0": 0,
+ "sigma_max": null,
+ "best": null,
+ "seconds": 3.2009103298187256,
+ "control_a2": "PASS (no zero)"
+}

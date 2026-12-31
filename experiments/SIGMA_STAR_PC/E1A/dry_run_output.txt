@@ -1,0 +1,43 @@
+﻿nacl sigma=2.2550 CERT_NO_ZERO(f64) nodes=5775 open=0 min|Ztrunc| centre=2.3342 slack=0.5838 certified_volume=1.000000
+b0773bd661dc6a299b5e9be6fd98fb5937c4dc320ea8bfd5e32fb1eff9cefa95  cert_nacl_2.2550.json
+selftest: 4 valid trees accepted, 7 invalid trees rejected
+partition selftest rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 2888, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+nacl strip [2.250,2.260] M=13 N=20000 terms=852 slack=[0.578253 +/- 2.81e-7] leaves=2888 first_order=2384 second_order=504 certified=True worst_lower_bound=[0.0010783519 +/- 2.99e-11]
+control STRIP_CERTIFIED: pass 
+normal rc=0 (22.5293548 s)
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 2888, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+nacl strip [2.250,2.260] M=13 N=20000 terms=851 slack=[0.578253 +/- 2.81e-7] leaves=2888 first_order=0 second_order=0 certified=False worst_lower_bound=[-1.2028992 +/- 9.85e-9]
+control C3_planted_zero_not_certified: pass 
+control --plant rc=0
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree_drop_leaf: FAIL {'kraft': '8191/8192', 'leaves': 2887, 'exact_partition': False}
+NO VERDICT: control failure in C1_complete_tree_drop_leaf
+control drop_leaf rc=2
+control PI: pass [3.14159265358979323846264338328 +/- 4.98e-31]
+control C0_cert_header: pass {'M': 13, 'N': 20000, 'material': 'nacl'}
+control C1_complete_tree: pass {'kraft': '1', 'leaves': 2888, 'exact_partition': True}
+control C2_tail_formula_exceeds_lower_bound_of_true_tail: pass {'tail_2.2': '[0.0090747225 +/- 1.21e-11]', 'lower_2.2': '[0.0086657192 +/- 3.94e-11]'}
+control C5_bounds_below_point_values: pass {'boxes': 70, 'violations': 0}
+control C6_strip_term_bounds_sigma_variation: pass {'points': 40, 'violations': 0, 'E': '[0.0424895 +/- 2.30e-8]', 'slack_decomposition': True}
+control --sound rc=0
+baseline: T1 rc=0 []  T2 rc=2 ['C1_complete_tree']  -> OK
+drop_quadratic_remainder     CAUGHT (T1 rc=1 FAIL [])
+plus_linear_term             CAUGHT (T1 rc=1 FAIL [])
+drop_first_order_variation   CAUGHT (T1 rc=1 FAIL [])
+E_not_added_to_slack         CAUGHT (T1 rc=1 FAIL [])
+E_zero                       CAUGHT (T1 rc=1 FAIL [])
+nonsmooth_dropped            CAUGHT (T1 rc=1 FAIL [])
+nonsmooth_zeroed             CAUGHT (T1 rc=1 FAIL [])
+tail_halved                  CAUGHT (T1 rc=1 FAIL [])
+partition_bypassed           CAUGHT (T1 rc=1 FAIL [])
+mutants caught: 9/9 ALL_CAUGHT
+mutant gate rc=0
+DRYDONE
