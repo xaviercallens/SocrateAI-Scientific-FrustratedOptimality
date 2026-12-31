@@ -20,8 +20,8 @@
  ],
  "cert": {
   "centre": [
-   "np.float64(12.494303941330944)",
-   "np.float64(231499.05081779868)"
+   "12.494303941330944",
+   "231499.05081779868"
   ],
   "box_half_width": 1e-09,
   "newton_image_inside_box": true,

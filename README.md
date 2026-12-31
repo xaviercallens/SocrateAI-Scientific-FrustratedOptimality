@@ -315,6 +315,7 @@ bienvenues (issues).
 | `experiments/F1_leech_zeros/` | recherche, double vérification, certificat |
 | `lean/`, `lean-m5/` | preuves Lean 4 et énoncés cibles ; pont vers le réseau de Leech (M5) |
 | `paper/` | articles (XeLaTeX) et démonstration à la main |
+| `experiments/F9_frontier/H1/`, `experiments/NIEMEIER_SUP/` | zéros des 24 réseaux de Niemeier ; partie en Lean dans le dépôt voisin [Ramanujan, `lean-niemeier`](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/tree/main/dualscale/lean-niemeier) |
 
 Travail mené avec l'aide de Claude (Anthropic), avec une seconde certification et un audit red team indépendants par
 Google Antigravity (Gemini) sur une autre machine au commit `1da4783`
