@@ -16,3 +16,4 @@ Rédigé avec l'assistance d'une IA (Claude).
   log₁₀ x₂(10⁵) = 16,55. Aucun verdict de L7-a ou L7-b n'est écrit avant la fin de la somme T = 10⁶.
 - 29 déc. 2026, 23 h : la somme T = 10⁶ tourne de nouveau (L6c fini) ; 23 h 49 de CPU sur le cœur 4 à cet instant. Pas de sortie
   intermédiaire, durée restante inconnue.
+- 31 déc. 2026, 16 h 26 : somme T = 10⁶ finie (`out/sum_T1e6.txt`), puis la mesure de l'addendum (T = 10⁵, bord 11,42) à 17 h 01 ; `l7.py` terminé. Verdicts dans `RESULT.md` : L7-a MANQUÉE (14,59), L7-b TENUE (écart 1,95) ; contrôles en échec : K-a (haut), K-b (deux lignes), K-e [T1e6].
