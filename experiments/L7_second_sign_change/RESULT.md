@@ -60,3 +60,11 @@ y = 120. Elle croît avec y ; sa valeur au croisement (y ≈ 33,6) n'a pas été
 - Pas de relance : le projet est clos. Un tour suivant devrait d'abord réparer le recensement haut (K-a) et le Newton en
   boules (K-b), et figer un ε indépendant de T.
 - Rien de ceci ne touche un énoncé des articles. Aucun lien avec Riemann ou une hypothèse de Riemann n'est revendiqué.
+
+## 5. Note de Xav (31 déc. 2026)
+
+Xav, dans le fil du projet, 31 déc. 2026 : « on prend note de seuil plus modeste mais assez positifs ». Consigné tel quel :
+le croisement de la somme lissée arrive à un seuil bien plus modeste que prévu (x vers 10¹⁴·⁶ à 10¹⁶·⁵, contre 10²² à
+10³⁶), ce qui est encourageant pour un tour futur. Ce n'est pas un verdict de palier : le résultat reste au palier X et,
+tant que K-a et K-b n'auront pas été réparés, ce seuil n'est qu'une indication.
+
