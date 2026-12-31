@@ -37,4 +37,5 @@ Fire of 2026-12-24: skipped (one PR already opened that day, three open).
    - Lessons from his landed note (to apply next time): (1) the joint Smith list does **not** classify labelled orientations: say what an invariant does not separate; (2) state the rank-zero exception explicitly (our second-family review had flagged r ≥ 1 as implicit; we left it implicit); (3) distinguish a fresh common cap from the image of a deeper cap; (4) keep the cited rational result (Denham) visibly separate from the integral contribution.
 
 Fire of 2026-12-30: skipped. No candidate ready: item 12 still needs Xav's go-ahead and a cross-family review; none of ours is open upstream.
+Fire of 2026-12-31: skipped. No candidate ready: item 9 lacks a second-family review; item 12 has the agy review (accept with corrections, PR #81) but the corrections are not applied and Xav's go-ahead is missing; none of ours is open upstream; the project is closed (v3.22).
 
