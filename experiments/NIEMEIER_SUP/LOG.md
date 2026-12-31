@@ -21,3 +21,5 @@
 - 2026-12-30. **Doublon trouvé en traitant les défauts** : H1 (`../F9_frontier/H1/`, 14 déc.) donnait déjà la forme close et les deux encadrements. LL-55 n'avait relevé que
   F21 et N3, alors que F21 renvoie lui-même à H1. Voir LL-57.
 - Le témoin positif du pré-enregistrement avait été remplacé par −log G(12,8) sans que ce soit dit (D2). Écart déclaré ici. Le PREREG, figé, n'est pas modifié.
+- 2026-12-31. Fusion avec `main` après la clôture du projet (v3.22). La relecture de clôture par agy (`program/release_reviews/v3.22.0_agy_REPORT.md`, constat 7) avait relevé de son
+  côté le recoupement avec H1. Ces corrections ne sont pas dans la v3.22 publiée ; aucun nouveau calcul de recherche n'est lancé.
