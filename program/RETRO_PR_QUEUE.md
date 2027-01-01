@@ -38,4 +38,5 @@ Fire of 2026-12-24: skipped (one PR already opened that day, three open).
 
 Fire of 2026-12-30: skipped. No candidate ready: item 12 still needs Xav's go-ahead and a cross-family review; none of ours is open upstream.
 Fire of 2026-12-31: skipped. No candidate ready: item 9 lacks a second-family review; item 12 has the agy review (accept with corrections, PR #81) but the corrections are not applied and Xav's go-ahead is missing; none of ours is open upstream; the project is closed (v3.22).
+Fire of 2027-01-01: skipped. Same state as on 31 Dec: item 9 lacks a second-family review; item 12 corrections (PR #81) not applied, Xav's go-ahead missing; none of ours is open upstream.
 
