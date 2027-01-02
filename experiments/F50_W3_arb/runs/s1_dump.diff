@@ -1,0 +1,19 @@
+1298a1299,1310
+>     // F15-H: full leaf dump (10 f64 little-endian: lo[5], hi[5]; then one byte: 1 closed, 2 infeasible, 3 local/near)
+>     let mut leaf_dump: Option<std::io::BufWriter<std::fs::File>> =
+>         std::env::var("F15H_DUMP").ok().map(|p| std::io::BufWriter::new(std::fs::File::create(p).unwrap()));
+>     let mut dump_leaf = |bx: &Bx, kind: u8| {
+>         if let Some(f) = leaf_dump.as_mut() {
+>             use std::io::Write;
+>             for x in bx.0.iter().chain(bx.1.iter()) {
+>                 f.write_all(&x.to_le_bytes()).unwrap();
+>             }
+>             f.write_all(&[kind]).unwrap();
+>         }
+>     };
+1334a1347
+>                     dump_leaf(bx, 1);
+1351a1365
+>                     dump_leaf(bx, 2);
+1357a1372
+>                     dump_leaf(bx, 3);
