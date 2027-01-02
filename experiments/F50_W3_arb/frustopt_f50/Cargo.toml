@@ -1,0 +1,11 @@
+[package]
+name = "frustopt"
+version = "0.1.0"
+edition = "2021"
+description = "Frustrated-optimization solver with dual-scale (scale / inverse scale) evaluation: frustration index of scale families, lattice theta minimax, Epstein zeta by Riemann splitting. Floating point (Tier X), no certification yet."
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

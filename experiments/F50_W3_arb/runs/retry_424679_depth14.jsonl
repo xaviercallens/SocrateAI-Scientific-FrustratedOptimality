@@ -1,0 +1,1 @@
+{"chunk": 424679, "n": 1, "closed": 1, "closed_ok": 1, "closed_direct": 0, "infeasible": 0, "infeasible_ok": 0, "infeasible_direct": 0, "local": 0, "local_ok": 0, "near_direct": 0, "sball_direct": 0, "local_split": 0, "failed_idx": [], "nodes": 245, "minmargin": 7.003966880596041e-07, "T2": 123, "seconds": 0.1}

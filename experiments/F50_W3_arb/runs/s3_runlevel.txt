@@ -1,0 +1,8 @@
+True | R1 ln2 - pi a g11lo - Phi*(a) > 0 at both ends
+True | R2 root box
+True | R4 counts equal F15-W w3.line
+True | R5 Rust phistar.hi above Arb
+True | alo = 11813725711446 / 2^40
+True | a0 near = 10.744140625 <= alo
+True | alo < 10.74452094275914 (< a_c, cited) < ahi
+ALL RUN-LEVEL CHECKS: True

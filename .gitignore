@@ -34,3 +34,4 @@ paper/*.toc
 experiments/N3_rightmost_zero/rust/target/
 experiments/F49_z6_temoin/E3/certs/
 experiments/F49_z6_temoin/E3/certs2/
+experiments/F50_W3_arb/scratch/
