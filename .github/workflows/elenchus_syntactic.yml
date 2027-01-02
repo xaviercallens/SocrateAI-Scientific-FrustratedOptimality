@@ -1,0 +1,27 @@
+name: elenchus-syntactic
+
+# Text-only wind-egg scan of every tracked .lean file (see scripts/elenchus_syntactic_gate.py).
+# It does not read axioms and does not replace the Lean workflows.
+on:
+  pull_request:
+    paths: ["**/*.lean", "scripts/elenchus_syntactic_gate.py", "scripts/elenchus_baseline.json", ".github/workflows/elenchus_syntactic.yml"]
+  push:
+    branches: [main]
+    paths: ["**/*.lean"]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the detector at a pinned commit
+        run: |
+          curl -sSfL -o /tmp/elenchus_check.py \
+            https://raw.githubusercontent.com/xaviercallens/SocrateAI-Scientific-Elenchus/c9ae8cd4af776c3b0d69a3a4b4d868d03d1bf497/tools/elenchus_check.py
+          echo "51f62b8d8186958f5d24a74ad7ef7e3121dcbf6c800771038ce641af117820ef  /tmp/elenchus_check.py" | sha256sum -c -
+      - name: Gate
+        run: python3 scripts/elenchus_syntactic_gate.py /tmp/elenchus_check.py scripts/elenchus_baseline.json
